@@ -2,7 +2,8 @@
 
 	<PropertyGroup>
 		<OutputType>Exe</OutputType>
-		<TargetFramework>net11.0</TargetFramework>
+		<!-- Not net11.0 yet: there, on linux-arm64, the tests stop seeing the copies they start exit. See issue #25. -->
+		<TargetFramework>net10.0</TargetFramework>
 		<IsPackable>false</IsPackable>
 		<IsTestProject>true</IsTestProject>
 		<!-- wxWidgets has to own the main thread, so Program.cs is the entry point instead of xUnit's. -->
