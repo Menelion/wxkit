@@ -5,8 +5,10 @@ internal static class Windows {
 	public static void Apply(Binding.Tweaks tweaks) {
 		// Written by hand, because they track ownership or need the shim's own helpers.
 		tweaks.Class("wxEvtHandler").Handwritten();
-		tweaks.Class("wxMenu").Handwritten().Wrappable().Internal("wxMenu", "Append", "AppendSeparator", "AppendSubMenu", "GetParent", "IsAttached");
-		tweaks.Class("wxMenuItem").Handwritten().Internal("GetId", "Enable", "IsEnabled", "Check", "IsChecked", "GetItemLabel", "SetItemLabel", "GetHelp", "SetHelp", "IsSeparator", "GetSubMenu");
+		tweaks.Class("wxMenu").Handwritten().Wrappable().Internal("wxMenu", "Append", "AppendSeparator", "AppendSubMenu", "GetParent", "IsAttached", "GetMenuItemCount", "FindItemByPosition", "FindItem")
+			// FindItem by label gives an id, which items can share, so the shim has its own, which gives the item.
+			.IgnoreOverload("FindItem", "itemString", "const wxString &");
+		tweaks.Class("wxMenuItem").Handwritten().Internal("GetId", "Enable", "IsEnabled", "Check", "IsChecked", "GetItemLabel", "SetItemLabel", "GetHelp", "SetHelp", "IsSeparator", "GetSubMenu", "GetMenu");
 		tweaks.Class("wxWindow", window => window
 			.NoConstructors()
 			// wxWidgets calls these itself as it makes a window, and a class overrides the first.

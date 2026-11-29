@@ -268,6 +268,10 @@ WXK_FUNCTION(void) wxk_Window_SetValidator(wxk_Window* window, wxk_Object* valid
 // isn't generated, as the toolbar's other members are.
 WXK_FUNCTION(wxk_Window*) wxk_ToolBarTool_GetToolBar(wxk_ToolBarTool* tool) WXK_NOEXCEPT;
 
+// The item with a label, in a menu or its submenus, compared and searched for as wxMenu::FindItem
+// does, or null when there is none. wxMenu::FindItem gives the item's id, which other items can share.
+WXK_FUNCTION(wxk_MenuItem*) wxk_Menu_FindItemByLabel(wxk_Menu* menu, const char16_t* label, size_t labelLength) WXK_NOEXCEPT;
+
 // A credential dialog's user name and password, as strings.
 WXK_FUNCTION(wxk_String*) wxk_CredentialEntryDialog_GetUserName(wxk_Window* dialog) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_CredentialEntryDialog_SetUserName(wxk_Window* dialog, const char16_t* user, size_t userLength) WXK_NOEXCEPT;

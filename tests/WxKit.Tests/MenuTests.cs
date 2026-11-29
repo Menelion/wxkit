@@ -23,6 +23,56 @@ public class MenuTests {
 		Assert.Same(next, frame.MenuBar);
 	});
 
+	// The items are the objects Append returned, found in order, by id, or by label, in submenus too.
+	[Fact]
+	public Task ListsAndFindsItems() => Gui.WithFrame(frame => {
+		Menu file = new();
+		Assert.Equal(0, file.ItemCount);
+		Assert.Empty(file.Items);
+		MenuItem open = file.Append(StandardId.Open, "&Open	Ctrl+O");
+		MenuItem separator = file.AppendSeparator();
+		Menu recent = new();
+		MenuItem first = recent.Append(StandardId.Any, "&First file");
+		MenuItem submenu = file.AppendSubMenu(recent, "&Recent");
+		MenuItem exit = file.Append(StandardId.Exit);
+		Assert.Equal(4, file.ItemCount);
+		Assert.Equal([open, separator, submenu, exit], file.Items);
+		Assert.True(file.Items[1].IsSeparator);
+		Assert.Same(recent, file.Items[2].SubMenu);
+		Assert.Same(open, file.FindItem(StandardId.Open));
+		Assert.Same(first, file.FindItem(first.Id));
+		Assert.Same(recent, file.FindItem(first.Id)!.Menu);
+		Assert.Null(recent.FindItem(StandardId.Open));
+		Assert.Null(file.FindItem(StandardId.Copy));
+		Assert.Same(open, file.FindItem("Open"));
+		Assert.Same(open, file.FindItem("&Open"));
+		Assert.Same(first, file.FindItem("First file"));
+		Assert.Same(submenu, file.FindItem("Recent"));
+		Assert.Null(file.FindItem("Close"));
+		Assert.Throws<ArgumentNullException>(() => file.FindItem(null!));
+		MenuBar bar = new();
+		bar.Append(file, "&File");
+		frame.MenuBar = bar;
+		Assert.Same(open, bar.GetMenu(0)!.Items[0]);
+	});
+
+	// wxWidgets lets items share an id, so a label finds its own item, not the first with its id.
+	[Fact]
+	public Task FindsAnItemByLabelAmongItemsThatShareItsId() => Gui.Run(() => {
+		using Menu menu = new();
+		MenuItem first = menu.Append(1000, "&First");
+		Menu more = new();
+		MenuItem second = more.Append(1000, "&Second");
+		MenuItem submenu = menu.AppendSubMenu(more, "&More");
+		MenuItem third = menu.Append(1000, "&Third");
+		Assert.Same(first, menu.FindItem("First"));
+		Assert.Same(second, menu.FindItem("Second"));
+		Assert.Same(more, menu.FindItem("Second")!.Menu);
+		Assert.Same(submenu, menu.FindItem("More"));
+		Assert.Same(third, menu.FindItem("&Third"));
+		Assert.Same(first, menu.FindItem(1000));
+	});
+
 	[Fact]
 	public Task EnablesChecksAndRelabelsItems() => Gui.WithFrame(frame => {
 		Menu menu = new();

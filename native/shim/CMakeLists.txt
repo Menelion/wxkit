@@ -112,6 +112,7 @@ set(WXK_SOURCES
 	src/printing.cpp
 	src/imagedata.cpp
 	src/liveregion.cpp
+	src/menu.cpp
 	src/translations.cpp
 	src/handlers/png.cpp
 	src/handlers/jpeg.cpp

@@ -224,6 +224,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* ToolBarToolGetToolBar(WxkToolBarTool* tool);
 
+	[LibraryImport(Library, EntryPoint = "wxk_Menu_FindItemByLabel")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkMenuItem* MenuFindItemByLabel(WxkMenu* menu, char* label, nuint labelLength);
+
 	[LibraryImport(Library, EntryPoint = "wxk_CredentialEntryDialog_GetUserName")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* CredentialEntryDialogGetUserName(WxkWindow* dialog);
