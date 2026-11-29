@@ -466,6 +466,8 @@ WXK_FUNCTION(void*) wxk_Bitmap_GetHandle(wxk_Object* bitmap) WXK_NOEXCEPT;
 // An icon's own handle: an HICON on Windows, and elsewhere, where an icon is a bitmap, what
 // wxk_Bitmap_GetHandle gives. The icon keeps it.
 WXK_FUNCTION(void*) wxk_Icon_GetHandle(wxk_Object* icon) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_Image_CanSave(int32_t type, const char16_t* mimeType, size_t mimeTypeLength) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_Bitmap_CanSave(int32_t type) WXK_NOEXCEPT;
 
 // The desktop. Its free functions, such as wxBell, are generated, as wxk_Desktop_Bell, and so
 // are wxDisplay's and the other classes' that aren't wxObjects, each a handle of its own type.
