@@ -20,7 +20,7 @@ public class StaticTests {
 		text.SetFocus();
 		if (OperatingSystem.IsMacOS()) {
 			try {
-				await Gui.WaitUntil(() => Window.FindFocus() is not null);
+				await Gui.WaitUntil(() => Window.FindFocus() is not null, TimeSpan.FromSeconds(3));
 			} catch (TimeoutException) {
 				Assert.Skip("macOS gives the keyboard focus only to the active application, which this test run is not.");
 			}
