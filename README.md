@@ -41,7 +41,7 @@ dotnet test --project tests/WxKit.Tests
 
 On Linux, you need CMake, Ninja, PowerShell 7, the .NET 11 SDK, the development files of GTK 3 and WebKitGTK 4.1, such as Ubuntu's `libgtk-3-dev` and `libwebkit2gtk-4.1-dev`, and, for Native AOT, `clang` and zlib's development files, such as `zlib1g-dev`. The same commands build and test, and the build script defaults to the machine's own runtime, such as `linux-x64`.
 
-On macOS, you need Xcode, the .NET 11 SDK, PowerShell 7, and CMake and Ninja, such as from Homebrew. A Mac with Apple Silicon builds both `osx-arm64` and `osx-x64`, and runs the latter through Rosetta.
+On macOS, you need Xcode, the .NET 11 SDK, the .NET 10 runtime, which `WxKit.Tests` runs on for now, PowerShell 7, CMake, and Ninja. Homebrew installs the last three with `brew install powershell cmake ninja`; PowerShell is a formula there, not a cask. A Mac with Apple Silicon builds both `osx-arm64` and `osx-x64`, and runs the latter through Rosetta.
 
 The tests create real windows, so they need a desktop session. On Linux without one, run them under `xvfb-run`. `test-aot.ps1` publishes the samples with Native AOT and checks that each starts and exits cleanly.
 
