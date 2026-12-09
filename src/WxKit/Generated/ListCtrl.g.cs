@@ -286,10 +286,10 @@ public unsafe partial class ListCtrl : Control {
 	public int FindItem(int start, Point point, ListFindDirection direction) => WxKitNative.ListCtrlFindItemIntPointListFindDirection(Native, start, point, (int)direction);
 
 	/// <summary>Gets the column index from its position in visual order.</summary>
-	public int GetColumnIndexFromOrder(int position) => WxKitNative.ListCtrlGetColumnIndexFromOrder(Native, position);
+	public int GetColumnAtPosition(int position) => WxKitNative.ListCtrlGetColumnIndexFromOrder(Native, position);
 
 	/// <summary>Gets the column visual order position.</summary>
-	public int GetColumnOrder(int column) => WxKitNative.ListCtrlGetColumnOrder(Native, column);
+	public int GetColumnPosition(int column) => WxKitNative.ListCtrlGetColumnOrder(Native, column);
 
 	/// <summary>Gets the column width (report view only).</summary>
 	public int GetColumnWidth(int column) => WxKitNative.ListCtrlGetColumnWidth(Native, column);
