@@ -28,6 +28,10 @@ public readonly record struct DataViewItem(nint Value) {
 /// A control keeps the model it shows alive. The model tells its controls what changed through its
 /// notifying members, such as <see cref="NotifyItemChanged"/>, and they ask for the new values.
 /// </para>
+/// <para>
+/// A model isn't <see cref="IDisposable"/>, since what frees it is the controls that show it: the
+/// native model goes once no control shows it and the model is collected.
+/// </para>
 /// <para>An exception in a member the control calls goes to <see cref="Application.UnhandledException"/>, and the control gets nothing.</para>
 /// </remarks>
 public abstract unsafe class DataViewModel {
@@ -82,7 +86,8 @@ public abstract unsafe class DataViewModel {
 	internal static T? Of<T>(void* userdata) where T : DataViewModel => GCHandle.FromIntPtr((nint)userdata).Target as T;
 
 	// The model's reference, released on the GUI thread when the model is collected. Its controls
-	// hold references of their own.
+	// hold references of their own, and keep the model alive while they do, so a Dispose would
+	// only take away the reference the model's members use while a control still shows it.
 	private sealed class ModelHandle : SafeHandle {
 		public ModelHandle(WxkDataViewModel* native) : base(0, ownsHandle: true) => SetHandle((nint)native);
 
