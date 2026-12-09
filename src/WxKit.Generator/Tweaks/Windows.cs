@@ -54,6 +54,14 @@ internal static class Windows {
 			// Windows sends a top-level window this, which passes it on to its children, as it does
 			// wxEVT_SYS_COLOUR_CHANGED. It is documented only on its event class.
 			.AddEvent("EVT_SYS_METRIC_CHANGED", "wxEVT_SYS_METRIC_CHANGED", "wxSysMetricChangedEvent", "SystemMetricChanged", "Process a wxEVT_SYS_METRIC_CHANGED event (a system metric, which SystemSettings.GetMetric() gives, has changed). Only Windows sends it, when the cursor size changes. See wxSysMetricChangedEvent.")
+			// Touch gestures, which wxWidgets documents on their event classes, and sends only once
+			// EnableTouchEvents asks for them.
+			.AddEvent("EVT_GESTURE_PAN", "wxEVT_GESTURE_PAN", "wxPanGestureEvent", "Panned", "Process a wxEVT_GESTURE_PAN event (the user moves a finger on the surface; wxGTK also sends it as the mouse is dragged with its left button, and macOS needs the primary mouse button pressed). Sent once EnableTouchEvents asks for it. See wxPanGestureEvent.")
+			.AddEvent("EVT_GESTURE_ZOOM", "wxEVT_GESTURE_ZOOM", "wxZoomGestureEvent", "Pinched", "Process a wxEVT_GESTURE_ZOOM event (two fingers pinch the surface to zoom in or out). Sent once EnableTouchEvents asks for it. See wxZoomGestureEvent.")
+			.AddEvent("EVT_GESTURE_ROTATE", "wxEVT_GESTURE_ROTATE", "wxRotateGestureEvent", "Rotated", "Process a wxEVT_GESTURE_ROTATE event (two fingers move in opposite directions on the surface). Sent once EnableTouchEvents asks for it. See wxRotateGestureEvent.")
+			.AddEvent("EVT_TWO_FINGER_TAP", "wxEVT_TWO_FINGER_TAP", "wxTwoFingerTapEvent", "TwoFingerTapped", "Process a wxEVT_TWO_FINGER_TAP event (two fingers touch the surface at the same time). Sent once EnableTouchEvents asks for it. See wxTwoFingerTapEvent.")
+			.AddEvent("EVT_LONG_PRESS", "wxEVT_LONG_PRESS", "wxLongPressEvent", "LongPressed", "Process a wxEVT_LONG_PRESS event (one finger touches the surface and stays still; wxGTK also sends it when the left mouse button is held down). Only Linux and macOS send it, once EnableTouchEvents asks for it. See wxLongPressEvent.")
+			.AddEvent("EVT_PRESS_AND_TAP", "wxEVT_PRESS_AND_TAP", "wxPressAndTapEvent", "PressedAndTapped", "Process a wxEVT_PRESS_AND_TAP event (the user presses the surface with one finger and taps with another, and then as the pressed finger moves). Sent once EnableTouchEvents asks for it. See wxPressAndTapEvent.")
 			// Abbreviations .NET spells out, as its naming guidelines ask.
 			.Rename("GetScrollPos", "GetScrollPosition")
 			.Rename("SetScrollPos", "SetScrollPosition")

@@ -1791,6 +1791,7 @@ static class WxKit.EventType
     static EventType<ListEvent> ListItemSelected { get; }
     static EventType<ListEvent> ListItemUnchecked { get; }
     static EventType<ListEvent> ListKeyDown { get; }
+    static EventType<LongPressEvent> LongPress { get; }
     static EventType<MaximizeEvent> Maximize { get; }
     static EventType<MenuEvent> MenuClose { get; }
     static EventType<MenuEvent> MenuHighlight { get; }
@@ -1821,8 +1822,11 @@ static class WxKit.EventType
     static EventType<MoveEvent> Moving { get; }
     static EventType<NavigationKeyEvent> NavigationKey { get; }
     static EventType<PaintEvent> Paint { get; }
+    static EventType<PanGestureEvent> GesturePan { get; }
     static EventType<PowerEvent> PowerResume { get; }
     static EventType<PowerEvent> PowerSuspended { get; }
+    static EventType<PressAndTapEvent> PressAndTap { get; }
+    static EventType<RotateGestureEvent> GestureRotate { get; }
     static EventType<ScrollEvent> ScrollBar { get; }
     static EventType<ScrollEvent> ScrollBottom { get; }
     static EventType<ScrollEvent> ScrollChanged { get; }
@@ -1930,6 +1934,7 @@ static class WxKit.EventType
     static EventType<TreeListEvent> TreeListItemExpanded { get; }
     static EventType<TreeListEvent> TreeListItemExpanding { get; }
     static EventType<TreeListEvent> TreeListSelectionChanged { get; }
+    static EventType<TwoFingerTapEvent> TwoFingerTap { get; }
     static EventType<UpdateUIEvent> UpdateUI { get; }
     static EventType<WebViewEvent> WebViewBrowsingDataCleared { get; }
     static EventType<WebViewEvent> WebViewCreated { get; }
@@ -1953,6 +1958,7 @@ static class WxKit.EventType
     static EventType<WizardEvent> WizardPageChanged { get; }
     static EventType<WizardEvent> WizardPageChanging { get; }
     static EventType<WizardEvent> WizardPageShown { get; }
+    static EventType<ZoomGestureEvent> GestureZoom { get; }
 sealed class WxKit.EventType`1<TEvent>
     int Value { get; }
 abstract class WxKit.EvtHandler
@@ -2465,6 +2471,10 @@ class WxKit.GenericDirCtrl : Control
     ThreeDInternal = 128
     VerticalScrollBar = -2147483648
     WantsChars = 262144
+class WxKit.GestureEvent : Event
+    Point Position { get; }
+    bool IsGestureEnd { get; }
+    bool IsGestureStart { get; }
 static class WxKit.Gettext
     static string _(string text)
     static string _(string text, params object?[] args)
@@ -3268,6 +3278,7 @@ sealed class WxKit.LiveRegion : Control
     LiveRegion(Window parent)
     bool Announce(string message, AnnouncementPriority priority = AnnouncementPriority.High)
     bool Prepare()
+class WxKit.LongPressEvent : GestureEvent
 enum WxKit.MappingMode : int
     LowMetric = 3
     Metric = 2
@@ -3615,6 +3626,8 @@ class WxKit.PageSetupDialogData : NativeObject
 class WxKit.PaintDC : ClientDC
 class WxKit.PaintEvent : Event
     PaintDC DC { get; }
+class WxKit.PanGestureEvent : GestureEvent
+    Point Delta { get; }
 class WxKit.Panel : Window
     Panel(Window parent, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.TabTraversal)
     event EventHandler<NavigationKeyEvent>? NavigationKey
@@ -3830,6 +3843,7 @@ static class WxKit.PowerResource
 enum WxKit.PowerResourceKind : int
     Screen = 0
     System = 1
+class WxKit.PressAndTapEvent : GestureEvent
 enum WxKit.PrintBin : int
     Auto = 7
     Cassette = 12
@@ -4118,6 +4132,8 @@ class WxKit.RichMessageDialog : Dialog
     string OkLabel { get; set; }
     string YesLabel { get; }
     void ShowCheckBox(string checkBoxText, bool checked = false)
+class WxKit.RotateGestureEvent : GestureEvent
+    double RotationAngle { get; }
 enum WxKit.ScaleMode : int
     AspectFill = 3
     AspectFit = 2
@@ -9154,6 +9170,7 @@ class WxKit.Treebook : BookCtrlBase
     event EventHandler<BookCtrlEvent>? PageChanged
     event EventHandler<BookCtrlEvent>? PageChanging
     int GetPageParent(int page)
+class WxKit.TwoFingerTapEvent : GestureEvent
 static class WxKit.UIActionSimulator
     static bool Char(KeyCode key, KeyModifiers modifiers = KeyModifiers.None)
     static bool KeyDown(KeyCode key, KeyModifiers modifiers = KeyModifiers.None)
@@ -9451,6 +9468,7 @@ class WxKit.Window : EvtHandler
     event EventHandler<KeyEvent>? HotKeyPressed
     event EventHandler<KeyEvent>? KeyDown
     event EventHandler<KeyEvent>? KeyUp
+    event EventHandler<LongPressEvent>? LongPressed
     event EventHandler<MouseEvent>? LeftDoubleClick
     event EventHandler<MouseEvent>? LeftDown
     event EventHandler<MouseEvent>? LeftUp
@@ -9464,10 +9482,15 @@ class WxKit.Window : EvtHandler
     event EventHandler<MouseEvent>? RightDown
     event EventHandler<MouseEvent>? RightUp
     event EventHandler<PaintEvent>? Paint
+    event EventHandler<PanGestureEvent>? Panned
+    event EventHandler<PressAndTapEvent>? PressedAndTapped
+    event EventHandler<RotateGestureEvent>? Rotated
     event EventHandler<SetCursorEvent>? CursorRequested
     event EventHandler<SizeEvent>? SizeChanged
     event EventHandler<SysColorChangedEvent>? SystemColorsChanged
     event EventHandler<SysMetricChangedEvent>? SystemMetricChanged
+    event EventHandler<TwoFingerTapEvent>? TwoFingerTapped
+    event EventHandler<ZoomGestureEvent>? Pinched
     int CharHeight { get; }
     int CharWidth { get; }
     int FromDip(int value)
@@ -9635,3 +9658,5 @@ class WxKit.WrapSizer : BoxSizer
     ExtendLastOnEachLine = 1
     None = 0
     RemoveLeadingSpaces = 2
+class WxKit.ZoomGestureEvent : GestureEvent
+    double ZoomFactor { get; }
