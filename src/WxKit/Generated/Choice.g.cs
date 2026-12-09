@@ -28,6 +28,7 @@ public unsafe partial class Choice : Control {
 	/// <summary>Returns true if the control is empty or false if it has some items.</summary>
 	public bool IsEmpty => WxKitNative.ChoiceIsEmpty(Native) != 0;
 
+	/// <summary>Whether the control sorts its items alphabetically, as ChoiceStyle.Sort makes it.</summary>
 	public bool IsSorted => WxKitNative.ChoiceIsSorted(Native) != 0;
 
 	/// <summary>Returns the index of the selected item or wxNOT_FOUND if no item is selected.</summary>

@@ -12,5 +12,6 @@ public unsafe partial class MoveEvent : Event {
 	/// <summary>Returns the position of the window generating the move change event.</summary>
 	public Point Position => WxKitNative.MoveEventGetPosition(Handle);
 
+	/// <summary>In a Moving event, which only Windows sends, the bounds the window is moving to, in screen coordinates. It is empty in the other move events, whose Position is where the window is.</summary>
 	public Rect Rect => WxKitNative.MoveEventGetRect(Handle);
 }

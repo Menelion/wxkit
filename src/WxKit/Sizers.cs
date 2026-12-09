@@ -18,6 +18,7 @@ public abstract unsafe class Sizer {
 
 	// A sizer nothing owns is freed with its managed object. Its finalizer runs on the finalizer
 	// thread, and wxWidgets objects must be freed on the GUI thread, so the free is posted there.
+	/// <summary>Frees a sizer that never got an owner, on the GUI thread.</summary>
 	~Sizer() {
 		if (_native is null || _owner is not null) return;
 		nint native = (nint)_native;
@@ -34,6 +35,7 @@ public abstract unsafe class Sizer {
 		}
 	}
 
+	/// <summary>Adds a window, laid out as <paramref name="flags"/> say, after the items already there.</summary>
 	public void Add(Window window, SizerFlags flags = default) {
 		ArgumentNullException.ThrowIfNull(window);
 		WxKitNative.SizerAddWindowIntIntInt(Native, window.Native, flags.ProportionValue, flags.FlagsValue, Border(flags));
@@ -127,6 +129,7 @@ public readonly struct SizerFlags {
 	// A negative border is the platform's default, which a sizer asks wxWidgets for as it adds the item.
 	internal int BorderValue => _defaultBorder ? -1 : _border;
 
+	/// <summary>How much of the space left over in the sizer's direction the item gets, in proportion to the others', or 0 to keep its own size.</summary>
 	public SizerFlags Proportion(int proportion) => new(proportion, _flags, _border, _defaultBorder);
 
 	/// <summary>Fills the space the sizer gives the item across its direction.</summary>
@@ -135,18 +138,25 @@ public readonly struct SizerFlags {
 	/// <summary>Grows the item while keeping its shape.</summary>
 	public SizerFlags Shaped() => WithFlags(_flags | ShapedFlag);
 
+	/// <summary>Centers the item in the space the sizer gives it, both ways.</summary>
 	public SizerFlags Center() => WithFlags((_flags & ~(HorizontalAlignment | VerticalAlignment)) | AlignCenterHorizontal | AlignCenterVertical);
 
+	/// <summary>Centers the item horizontally in the space the sizer gives it.</summary>
 	public SizerFlags CenterHorizontal() => WithFlags((_flags & ~HorizontalAlignment) | AlignCenterHorizontal);
 
+	/// <summary>Centers the item vertically in the space the sizer gives it.</summary>
 	public SizerFlags CenterVertical() => WithFlags((_flags & ~VerticalAlignment) | AlignCenterVertical);
 
+	/// <summary>Puts the item at the left of the space the sizer gives it, as it is by default.</summary>
 	public SizerFlags Left() => WithFlags(_flags & ~HorizontalAlignment);
 
+	/// <summary>Puts the item at the right of the space the sizer gives it.</summary>
 	public SizerFlags Right() => WithFlags((_flags & ~HorizontalAlignment) | AlignRight);
 
+	/// <summary>Puts the item at the top of the space the sizer gives it, as it is by default.</summary>
 	public SizerFlags Top() => WithFlags(_flags & ~VerticalAlignment);
 
+	/// <summary>Puts the item at the bottom of the space the sizer gives it.</summary>
 	public SizerFlags Bottom() => WithFlags((_flags & ~VerticalAlignment) | AlignBottom);
 
 	/// <summary>Adds the platform's standard border on the given sides, scaled for the display.</summary>

@@ -24,6 +24,7 @@ public unsafe partial class DataViewEvent : NotifyEvent {
 	/// <summary>Returns a pointer to the wxDataViewColumn from which the event was emitted or nullptr.</summary>
 	public DataViewColumn? DataViewColumn => DataViewColumn.Wrap(WxKitNative.DataViewEventGetDataViewColumn(Handle));
 
+	/// <summary>Whether a drag the event starts can move the item as well as copy it, and which it does by default.</summary>
 	public DragFlags DragFlags {
 		get => (DragFlags)WxKitNative.DataViewEventGetDragFlags(Handle);
 		set => WxKitNative.DataViewEventSetDragFlags(Handle, (int)value);

@@ -13,8 +13,10 @@ public unsafe partial class MenuBar : Window {
 	internal MenuBar(WxkWindow* native) : base(native) {
 	}
 
+	/// <summary>The frame the menu bar is on, or null when it is on none.</summary>
 	public Frame? Frame => ObjectRegistry.Wrap<Frame>(WxKitNative.MenuBarGetFrame(Native));
 
+	/// <summary>Whether the menu bar is on a frame.</summary>
 	public bool IsAttached => WxKitNative.MenuBarIsAttached(Native) != 0;
 
 	/// <summary>Enables you to get the global menubar on Mac, that is, the menubar displayed when the app is running without any frames open.</summary>

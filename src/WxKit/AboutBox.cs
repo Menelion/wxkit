@@ -34,12 +34,16 @@ public sealed class AboutDialogInfo {
 	/// <summary>The icon, or null for the application's own.</summary>
 	public Icon? Icon { get; set; }
 
+	/// <summary>The people who wrote the application, to add to.</summary>
 	public IList<string> Developers { get; } = [];
 
+	/// <summary>The people who wrote its documentation, to add to.</summary>
 	public IList<string> DocumentationWriters { get; } = [];
 
+	/// <summary>The people who made its art, such as its icons, to add to.</summary>
 	public IList<string> Artists { get; } = [];
 
+	/// <summary>The people who translated it, to add to.</summary>
 	public IList<string> Translators { get; } = [];
 }
 

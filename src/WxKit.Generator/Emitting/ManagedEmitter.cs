@@ -33,7 +33,7 @@ internal static class ManagedEmitter {
 		}
 		foreach (BoundFunction constructor in bound.Constructors) {
 			Gap();
-			Summary(writer, constructor.Source.Brief);
+			Summary(writer, Brief(bound, constructor));
 			string arguments = string.Join(", ", constructor.ManagedParameters.Select(static parameter => parameter.Name).Prepend(bound.HasDirector ? "out DirectorTarget director" : null).OfType<string>());
 			writer.Open($"public {bound.Name}({ParameterList(constructor.ManagedParameters, withDefaults: true)}) : this(CreateNative({arguments}))");
 			// The director finds this object through the target it was made with.
@@ -115,7 +115,7 @@ internal static class ManagedEmitter {
 	}
 
 	private static void WriteProperty(CodeWriter writer, BoundClass bound, BoundProperty property) {
-		Summary(writer, property.Getter.Source.Brief);
+		Summary(writer, Brief(bound, property.Getter));
 		string type = property.Getter.Returns.ManagedReturnType(nullable: property.Getter.ReturnsNullable);
 		// A property gives a list as a read-only one, as .NET's do, rather than an array, which says it
 		// can be changed in place. A method that returns one still returns an array.
@@ -150,7 +150,7 @@ internal static class ManagedEmitter {
 
 	private static void WriteMethod(CodeWriter writer, BoundClass bound, BoundMethod method, string? modifiers = null) {
 		BoundFunction function = method.Function;
-		Summary(writer, function.Source.Brief);
+		Summary(writer, Brief(bound, function));
 		string returns = function.Returns.ManagedReturnType(nullable: function.ReturnsNullable);
 		string signature = $"{modifiers ?? Modifiers(function, method.Hides)} {returns} {method.Name}({ParameterList(function.ManagedParameters, withDefaults: true)})";
 		bool isVoid = function.Returns is VoidConversion;
@@ -359,6 +359,9 @@ internal static class ManagedEmitter {
 		writer.Close();
 		return writer.ToString();
 	}
+
+	// What the interface headers say of a member, or where they say nothing, what a tweak does.
+	private static string Brief(BoundClass bound, BoundFunction function) => function.Source.Brief.Length > 0 ? function.Source.Brief : bound.Tweak.Summaries.GetValueOrDefault(function.Source.Name, string.Empty);
 
 	private static void Summary(CodeWriter writer, string text, bool escape = true) {
 		if (text.Length == 0) return;

@@ -303,11 +303,13 @@ public sealed class AssertFailedEventArgs(string file, int line, string function
 	public string Message { get; } = message;
 	/// <summary>Set to true to leave out the trace and the break into an attached debugger.</summary>
 	public bool Handled { get; set; }
+	/// <summary>The assertion as one line: the condition, the function, the file and line, and the message.</summary>
 	public override string ToString() => $"wxWidgets assertion \"{Condition}\" failed in {Function} at {File}:{Line}{(Message.Length > 0 ? ": " + Message : string.Empty)}";
 }
 
 /// <summary>An exception that escaped an event handler. See <see cref="Application.UnhandledException"/>.</summary>
 public sealed class ApplicationExceptionEventArgs(Exception exception) : EventArgs {
+	/// <summary>The exception the handler threw.</summary>
 	public Exception Exception { get; } = exception;
 
 	/// <summary>Set to true to keep the application running.</summary>

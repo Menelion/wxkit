@@ -112,6 +112,7 @@ public abstract unsafe class DataViewModel {
 public abstract unsafe class DataViewTreeModel : DataViewModel {
 	private static bool _callbacksSet;
 
+	/// <summary>Creates the model, which has no items until a control asks for them.</summary>
 	protected DataViewTreeModel() : base(isVirtualList: false, 0) {
 	}
 
@@ -337,14 +338,19 @@ public abstract class DataViewTreeModel<T> : DataViewTreeModel where T : class {
 	/// <summary>Whether a container shows values in every column, rather than only in the first.</summary>
 	protected virtual bool HasContainerColumns(T item) => false;
 
+	/// <inheritdoc/>
 	protected sealed override object? GetValue(DataViewItem item, int column) => ObjectOf(item) is T found ? GetValue(found, column) : null;
 
+	/// <inheritdoc/>
 	protected sealed override bool SetValue(object? value, DataViewItem item, int column) => ObjectOf(item) is T found && SetValue(value, found, column);
 
+	/// <inheritdoc/>
 	protected sealed override DataViewItem GetParent(DataViewItem item) => ObjectOf(item) is T found ? ItemOf(GetParent(found)) : DataViewItem.Root;
 
+	/// <inheritdoc/>
 	protected sealed override bool IsContainer(DataViewItem item) => ObjectOf(item) is T found && IsContainer(found);
 
+	/// <inheritdoc/>
 	protected sealed override IEnumerable<DataViewItem> GetChildren(DataViewItem item) {
 		T? parent = ObjectOf(item);
 		if (item.IsOk && parent is null) return [];
@@ -370,8 +376,10 @@ public abstract class DataViewTreeModel<T> : DataViewTreeModel where T : class {
 		}
 	}
 
+	/// <inheritdoc/>
 	protected sealed override bool IsEnabled(DataViewItem item, int column) => ObjectOf(item) is not T found || IsEnabled(found, column);
 
+	/// <inheritdoc/>
 	protected sealed override bool HasContainerColumns(DataViewItem item) => ObjectOf(item) is T found && HasContainerColumns(found);
 }
 

@@ -54,7 +54,9 @@ public unsafe partial class PickerBase : Control {
 		set => WxKitNative.WindowSetWindowStyleFlag((WxkWindow*)Native, (long)value);
 	}
 
+	/// <summary>Sets the picker's value from its text control's text, as it does when the text changes.</summary>
 	public void UpdatePickerFromTextCtrl() => WxKitNative.PickerBaseUpdatePickerFromTextCtrl(Native);
 
+	/// <summary>Sets the text of the picker's text control from the picker's value, as it does when the value changes.</summary>
 	public void UpdateTextCtrlFromPicker() => WxKitNative.PickerBaseUpdateTextCtrlFromPicker(Native);
 }

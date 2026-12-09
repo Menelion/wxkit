@@ -67,10 +67,13 @@ public abstract unsafe class EvtHandler {
 		AddHandler(type, id, lastId, handler, this);
 	}
 
+	/// <summary>Stops calling <paramref name="handler"/> for events of <paramref name="type"/>, as <see cref="Bind{TEvent}(EventType{TEvent}, EventHandler{TEvent})"/> began to.</summary>
 	public void Unbind<TEvent>(EventType<TEvent> type, EventHandler<TEvent> handler) where TEvent : Event => Unbind(type, StandardId.Any, StandardId.Any, handler);
 
+	/// <summary>Stops calling <paramref name="handler"/> for events of <paramref name="type"/> from <paramref name="id"/>, as <see cref="Bind{TEvent}(EventType{TEvent}, int, EventHandler{TEvent})"/> began to.</summary>
 	public void Unbind<TEvent>(EventType<TEvent> type, int id, EventHandler<TEvent> handler) where TEvent : Event => Unbind(type, id, id, handler);
 
+	/// <summary>Stops calling <paramref name="handler"/> for events of <paramref name="type"/> from ids <paramref name="id"/> to <paramref name="lastId"/>, as <see cref="Bind{TEvent}(EventType{TEvent}, int, int, EventHandler{TEvent})"/> began to.</summary>
 	public void Unbind<TEvent>(EventType<TEvent> type, int id, int lastId, EventHandler<TEvent> handler) where TEvent : Event {
 		ArgumentNullException.ThrowIfNull(type);
 		RemoveHandler(type, id, lastId, handler);

@@ -7,11 +7,14 @@ namespace WxKit;
 /// Dispose it when you are done with it; wxWidgets does not free timers on its own.
 /// </summary>
 public sealed unsafe class Timer : EvtHandler, IDisposable {
+	/// <summary>Creates a timer, which doesn't run until <see cref="Start"/>.</summary>
 	public Timer() : base(Create()) {
 	}
 
+	/// <summary>Whether the timer is running, which a one-shot timer stops doing once it ticks.</summary>
 	public bool IsRunning => WxKitNative.TimerIsRunning(Handle) != 0;
 
+	/// <summary>Raised on the GUI thread each time the interval passes.</summary>
 	public event EventHandler<TimerEvent>? Tick {
 		add => AddHandler(EventType.TimerTick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TimerTick, StandardId.Any, StandardId.Any, value);
@@ -24,8 +27,10 @@ public sealed unsafe class Timer : EvtHandler, IDisposable {
 		return (oneShot ? WxKitNative.TimerStartOnce(Handle, milliseconds) : WxKitNative.TimerStart(Handle, milliseconds)) != 0;
 	}
 
+	/// <summary>Stops the timer, so it doesn't tick again until it is started.</summary>
 	public void Stop() => WxKitNative.TimerStop(Handle);
 
+	/// <summary>Stops the timer and frees it.</summary>
 	public void Dispose() {
 		if (!IsDisposed) WxKitNative.ObjectFree((WxkObject*)Handle);
 	}

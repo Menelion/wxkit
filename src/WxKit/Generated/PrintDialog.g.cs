@@ -10,6 +10,7 @@ public unsafe partial class PrintDialog : NativeObject {
 	public PrintDialog(Window parent, PrintDialogData? data = null) : this(CreateNative(parent, data)) {
 	}
 
+	/// <summary>Creates a print dialog that starts with the settings of data, such as the printer and the paper.</summary>
 	public PrintDialog(Window parent, PrintData data) : this(CreateNative(parent, data)) {
 	}
 

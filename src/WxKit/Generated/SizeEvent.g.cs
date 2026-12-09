@@ -9,6 +9,7 @@ public unsafe partial class SizeEvent : Event {
 	internal SizeEvent(WxkEvent* native) : base(native) {
 	}
 
+	/// <summary>In a SizeChanging event, which only Windows sends, the bounds the window is being sized to, in screen coordinates, which a handler can set to other bounds. It is empty in a SizeChanged event, whose Size is the window's.</summary>
 	public Rect Rect {
 		get => WxKitNative.SizeEventGetRect(Handle);
 		set => WxKitNative.SizeEventSetRect(Handle, value);

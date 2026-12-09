@@ -32,7 +32,7 @@ The generator loads the XML into a model, drops what WxKit does not bind, shapes
 - The managed API in `src/WxKit/Generated`: a partial class for each class, `EventType.g.cs`, `Styles.g.cs`, `Enums.g.cs`, the constant classes, `ArtIds.g.cs`, and `ObjectRegistry.g.cs`, the table that wraps native objects in their managed classes.
 - `artifacts/generator-report.txt`, which lists everything skipped and why.
 
-Each managed type and member gets an XML documentation comment from its wxWidgets brief description. A type's comment ends by naming the class it wraps, as in "Wraps wxButton." Detailed descriptions are left to the wxWidgets reference.
+Each managed type and member gets an XML documentation comment from its wxWidgets brief description. A type's comment ends by naming the class it wraps, as in "Wraps wxButton." Detailed descriptions are left to the wxWidgets reference. A member the interface headers don't describe gets its summary from the table in `Tweaks/Summaries.cs`, since every public member needs one: the build fails on a public member without a comment, so a new member wxWidgets leaves undescribed needs a line there, and a hand-written one a comment of its own.
 
 Today 194 classes bind 3341 functions and 295 event types. The report lists about 620 entries, mostly members whose types have no conversion yet, such as C arrays and classes not bound yet, like tool tips and drop targets, and event macros whose event type the headers do not declare. Classes that need more than the generator can express are written by hand beside it, such as `EvtHandler`, `Sizer`, `Menu`, `AboutBox`, `Clipboard`, `Accessible`, and the data view models. [Managed API](managed-api.md) describes them.
 

@@ -6,6 +6,7 @@ namespace WxKit;
 
 /// <summary>If supported by the platform this class will provide the platform's native progress dialog, else it will simply be the wxGenericProgressDialog. Wraps wxProgressDialog.</summary>
 public unsafe partial class ProgressDialog : Dialog {
+	/// <summary>Creates a progress dialog with a title, a message, and the value at which the work is done, and shows it.</summary>
 	public ProgressDialog(string title, string message, int maximum = 100, Window? parent = null, ProgressDialogStyle style = ProgressDialogStyle.AppModal | ProgressDialogStyle.AutoHide) : this(CreateNative(title, message, maximum, parent, style)) {
 	}
 

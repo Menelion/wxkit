@@ -19,8 +19,10 @@ public readonly record struct GridSpan(int Rows, int Columns) {
 
 /// <summary>A rectangle in pixels. Wraps wxRect, and crosses into the shim as it is.</summary>
 public readonly record struct Rect(int X, int Y, int Width, int Height) {
+	/// <summary>The rectangle's top left corner.</summary>
 	public Point Position => new(X, Y);
 
+	/// <summary>The rectangle's width and height.</summary>
 	public Size Size => new(Width, Height);
 }
 

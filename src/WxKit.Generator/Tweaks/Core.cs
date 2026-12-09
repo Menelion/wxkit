@@ -17,5 +17,6 @@ internal static class Core {
 		Desktop.Apply(tweaks);
 		Libraries.Apply(tweaks);
 		Internals.Apply(tweaks);
+		Summaries.Apply(tweaks);
 	}
 }
