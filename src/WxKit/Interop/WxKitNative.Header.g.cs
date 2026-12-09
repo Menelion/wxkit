@@ -248,6 +248,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte PrintDialogDataGetEnable(WxkObject* data, int part);
 
+	[LibraryImport(Library, EntryPoint = "wxk_HyperlinkCtrl_Create")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkWindow* HyperlinkCtrlCreate(WxkWindow* parent, int id, char* label, nuint labelLength, char* url, nuint urlLength, Point position, Size size, long style);
+
 	[LibraryImport(Library, EntryPoint = "wxk_PrintData_GetPaperSize")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial Size PrintDataGetPaperSize(WxkObject* data);

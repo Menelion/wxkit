@@ -3682,10 +3682,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial Point HelpEventGetPosition(WxkEvent* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_HyperlinkCtrl_new")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkWindow* HyperlinkCtrlNew(WxkWindow* parent, int id, char* label, nuint labelLength, char* url, nuint urlLength, Point position, Size size, long style);
-
 	[LibraryImport(Library, EntryPoint = "wxk_HyperlinkCtrl_GetVisited")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte HyperlinkCtrlGetVisited(WxkWindow* self);

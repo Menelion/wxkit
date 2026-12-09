@@ -283,6 +283,10 @@ WXK_FUNCTION(void) wxk_CredentialEntryDialog_SetPassword(wxk_Window* dialog, con
 // leave these getters out, so they aren't generated.
 WXK_FUNCTION(uint8_t) wxk_PrintDialogData_GetEnable(wxk_Object* data, int32_t part) WXK_NOEXCEPT;
 
+// Creates a link that shows label and goes to url, or to the label when url is empty, on every
+// port, as wxWidgets' Windows link doesn't. Takes the place of the generated constructor.
+WXK_FUNCTION(wxk_Window*) wxk_HyperlinkCtrl_Create(wxk_Window* parent, int32_t id, const char16_t* label, size_t labelLength, const char16_t* url, size_t urlLength, wxk_Point position, wxk_Size size, int64_t style) WXK_NOEXCEPT;
+
 // The paper size print data has, in millimeters, which wxPrintData::GetPaperSize gives, though
 // the interface headers leave it out, so it isn't generated.
 WXK_FUNCTION(wxk_Size) wxk_PrintData_GetPaperSize(wxk_Object* data) WXK_NOEXCEPT;

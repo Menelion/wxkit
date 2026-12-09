@@ -40,7 +40,7 @@ public class MoreControlTests {
 		Assert.Null(link.Url);
 		HyperlinkCtrl typed = new(frame, "Mail", "mailto:someone@example.com");
 		Assert.Equal("mailto", typed.Url?.Scheme);
-		// Without an address, wxWidgets takes the label as the address.
+		// Without an address, the label is the address, on every platform.
 		HyperlinkCtrl labelled = new(frame, "https://example.com/", (Uri?)null);
 		Assert.Equal(new Uri("https://example.com/"), labelled.Url);
 		HyperlinkCtrl odd = new(frame, "Odd", "http://a b/");

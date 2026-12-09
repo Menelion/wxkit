@@ -1179,7 +1179,6 @@ WXK_FUNCTION(wxk_Point) wxk_HelpEvent_GetPosition(wxk_Event* self) WXK_NOEXCEPT;
 
 // wxHyperlinkCtrl
 
-WXK_FUNCTION(wxk_Window*) wxk_HyperlinkCtrl_new(wxk_Window* parent, int32_t id, const char16_t* label, size_t labelLength, const char16_t* url, size_t urlLength, wxk_Point position, wxk_Size size, int64_t style) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_HyperlinkCtrl_GetVisited(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_HyperlinkCtrl_SetVisited(wxk_Window* self, uint8_t visited) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Colour) wxk_HyperlinkCtrl_GetHoverColour(wxk_Window* self) WXK_NOEXCEPT;

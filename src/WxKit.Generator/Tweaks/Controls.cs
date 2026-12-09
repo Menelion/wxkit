@@ -26,10 +26,10 @@ internal static class Controls {
 		]) {
 			tweaks.Class(control);
 		}
-		// A link's address is a Uri, as WebView.Source is, and null for none, though a link made
-		// without one takes its label as its address. HyperlinkCtrl.cs adds the constructor that
-		// takes it as text.
-		tweaks.Class("wxHyperlinkCtrl").ParameterUri("wxHyperlinkCtrl", "url").ParameterUri("GetURL", "return").ParameterUri("SetURL", "url");
+		// A link's address is a Uri, as WebView.Source is, and null for none. HyperlinkCtrl.cs has
+		// the constructors, which take the address as a Uri or as text, and the label as the
+		// address when there is none on every port, through the shim's wxk_HyperlinkCtrl_Create.
+		tweaks.Class("wxHyperlinkCtrl").Ignore("wxHyperlinkCtrl").ParameterUri("GetURL", "return").ParameterUri("SetURL", "url");
 		tweaks.Class("wxHyperlinkEvent").ParameterUri("GetURL", "return");
 		// An item's data is an object, which the control deletes with the item. Detaching it would
 		// leave no one to free it.
