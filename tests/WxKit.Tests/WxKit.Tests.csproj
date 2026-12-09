@@ -2,10 +2,7 @@
 
 	<PropertyGroup>
 		<OutputType>Exe</OutputType>
-		<!-- Not net11.0 yet: there, on Linux, the tests stop seeing the copies they start exit. See issue #25.
-		     They still run where only .NET 11 is installed, such as a Mac, and on .NET 10 where it is, as on CI. -->
-		<TargetFramework>net10.0</TargetFramework>
-		<RollForward>Major</RollForward>
+		<TargetFramework>net11.0</TargetFramework>
 		<IsPackable>false</IsPackable>
 		<IsTestProject>true</IsTestProject>
 		<!-- wxWidgets has to own the main thread, so Program.cs is the entry point instead of xUnit's. -->

@@ -10,11 +10,17 @@
 	#include <pthread.h>
 #endif
 #ifdef __WXGTK__
+	#include <cerrno>
+	#include <csignal>
+	#include <sys/wait.h>
+	#include <unistd.h>
 // The shim is built without GTK's headers, so the calls it makes are declared here. A
-// GtkTextDirection is none, left to right, or right to left.
+// GtkTextDirection is none, left to right, or right to left. A GPid is a pid_t on Linux.
 extern "C" {
 int gtk_widget_get_default_direction(void);
 void gtk_widget_set_default_direction(int direction);
+const char* glib_check_version(unsigned int major, unsigned int minor, unsigned int micro);
+void* g_child_watch_source_new(pid_t pid);
 }
 #endif
 
@@ -116,12 +122,38 @@ HINSTANCE ThisModule() {
 }
 #endif
 
+#ifdef __WXGTK__
+// GLib before 2.74 watches child processes with a SIGCHLD handler of its own. It installs it over
+// whatever handler there was, and sets SIGCHLD back to its default once it watches no child.
+// .NET learns that its own children exit from SIGCHLD, and installs its handler only once, so
+// after a web view's helper processes are watched and let go, .NET never sees another child exit
+// (#25). One watch kept for the whole process keeps GLib from ever setting the default back. It
+// is made before .NET starts a process, which is when .NET installs its handler, so .NET's goes
+// over GLib's and calls it. GLib 2.74 and later watch with a pidfd, and leave SIGCHLD alone.
+void KeepGLibFromResettingSigChld() {
+	if (glib_check_version(2, 74, 0) == nullptr) return;
+	// The watch is of a child that has exited, which GLib reaps as it starts watching, so it never
+	// waits for it, or warns that something else reaped it.
+	const pid_t child = fork();
+	if (child < 0) return;
+	if (child == 0) _exit(0);
+	siginfo_t info{};
+	while (waitid(P_PID, static_cast<id_t>(child), &info, WEXITED | WNOWAIT) != 0 && errno == EINTR) {
+	}
+	// Never unreferenced, since letting go of it would set SIGCHLD back to its default.
+	g_child_watch_source_new(child);
+}
+#endif
+
 } // namespace
 
 WXK_FUNCTION(int32_t) wxk_App_Run(wxk_AppInitCallback onInit, void* userdata) noexcept {
 	return wxk::Guard(-1, [&] {
 #ifdef __WXMSW__
 		wxSetInstance(ThisModule());
+#endif
+#ifdef __WXGTK__
+		KeepGLibFromResettingSigChld();
 #endif
 		wxApp::SetInstance(new App(onInit, userdata));
 		int argc = 0;

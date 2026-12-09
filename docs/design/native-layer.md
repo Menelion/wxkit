@@ -44,6 +44,10 @@ For the virtual members a binding tweak lists, such as a virtual list control's 
 
 `native/shim/src/liveregion.cpp` exports `wxk_LiveRegion_Prepare` and `wxk_LiveRegion_Announce`, which speak a message through screen readers with a priority of 0, 1, or 2, for low, medium, and high. It raises a UI Automation notification on Windows, posts `AXAnnouncementRequested` on macOS, and emits an ATK signal on Linux. Other ports get stubs that return 0. The announcements section of [Managed API](managed-api.md) describes each backend.
 
+## Child processes on Linux
+
+GLib before 2.74 watches child processes with a `SIGCHLD` handler of its own, installed over whatever handler there was, and sets `SIGCHLD` back to its default once it watches no child. .NET installs its handler once, when it starts its first process, and learns from it that its children exit, so after a web view's helper processes are watched and let go, `Process.WaitForExit` never returns. `wxk_App_Run` keeps one GLib child watch for the whole process, of a child that has already exited, so GLib never sets the default back. .NET's handler, installed later, calls GLib's. A process started before `Application.Run` installs .NET's handler first, and GLib's first watch replaces it, so the fix needs an application to start processes once it runs. GLib 2.74 and later watch children with a pidfd and leave `SIGCHLD` alone, so there `wxk_App_Run` does nothing.
+
 ## Linking only what an application uses
 
 A linker loads a static library's object file whole, along with every wxWidgets object file it refers to, even from functions nothing calls. So the generator writes a file for each class, and the hand-written shim keeps features apart the same way, such as a file for each image format in `native/shim/src/handlers`. An application that never creates a data view links no data view code.
