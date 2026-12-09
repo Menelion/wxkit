@@ -317,7 +317,7 @@ type EditorFrame() as this =
             AboutDialogInfo(
                 Name = AppName,
                 Description = $"A text editor, as a WxKit sample in F#, built with {Application.WxWidgetsVersion}.",
-                WebSite = "https://github.com/trypsynth/wxkit"
+                WebSite = Uri "https://github.com/trypsynth/wxkit"
             )
         AboutBox.Show(info, this)
 

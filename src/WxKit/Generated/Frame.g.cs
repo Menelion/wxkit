@@ -75,11 +75,13 @@ public unsafe partial class Frame : TopLevelWindow {
 		}
 	}
 
+	/// <summary>Shows the text a field of the status bar showed before the last PushStatusText.</summary>
 	public void PopStatusText(int field = 0) => WxKitNative.FramePopStatusText(Native, field);
 
 	/// <summary>Simulate a menu command.</summary>
 	public bool ProcessCommand(int id) => WxKitNative.FrameProcessCommand(Native, id) != 0;
 
+	/// <summary>Shows text in a field of the status bar, and keeps what the field showed, which PopStatusText shows again.</summary>
 	public void PushStatusText(string text, int field = 0) {
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {

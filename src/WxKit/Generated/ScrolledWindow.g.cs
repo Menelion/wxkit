@@ -16,18 +16,22 @@ public unsafe partial class ScrolledWindow : Panel {
 	/// <summary>Are we generating the autoscroll events?</summary>
 	public bool IsAutoScrolling => WxKitNative.ScrolledWindowIsAutoScrolling(Native) != 0;
 
+	/// <summary>How much the horizontal coordinates of drawing are scaled by, as SetScale sets them.</summary>
 	public double ScaleX => WxKitNative.ScrolledWindowGetScaleX(Native);
 
+	/// <summary>How much the vertical coordinates of drawing are scaled by, as SetScale sets them.</summary>
 	public double ScaleY => WxKitNative.ScrolledWindowGetScaleY(Native);
 
 	/// <summary>Get the number of pixels per scroll unit (line), in each direction, as set by SetScrollbars().</summary>
 	public Size ScrollPixelsPerUnit => WxKitNative.ScrolledWindowGetScrollPixelsPerUnit(Native);
 
+	/// <summary>The part of the target window that scrolls, or an empty rectangle for all of it.</summary>
 	public Rect TargetRect {
 		get => WxKitNative.ScrolledWindowGetTargetRect(Native);
 		set => WxKitNative.ScrolledWindowSetTargetRect(Native, value);
 	}
 
+	/// <summary>The window that scrolls, which is this one unless it is set to another, such as a child the content is drawn in.</summary>
 	public Window? TargetWindow {
 		get => ObjectRegistry.Wrap<Window>(WxKitNative.ScrolledWindowGetTargetWindow(Native));
 		set {
@@ -96,10 +100,13 @@ public unsafe partial class ScrolledWindow : Panel {
 		remove => RemoveHandler(EventType.ScrolledWindowScrollWinTop, StandardId.Any, StandardId.Any, value);
 	}
 
+	/// <summary>Fits the scroll bars to the window's size and its virtual size again, as it does when either changes.</summary>
 	public void AdjustScrollBars() => WxKitNative.ScrolledWindowAdjustScrollbars(Native);
 
+	/// <summary>Turns a position in the content, as if nothing were scrolled, into one in the window, where scrolling has moved it.</summary>
 	public Point CalcScrolledPosition(Point point) => WxKitNative.ScrolledWindowCalcScrolledPosition(Native, point);
 
+	/// <summary>Turns a position in the window into one in the content, as if nothing were scrolled, such as where the mouse is.</summary>
 	public Point CalcUnscrolledPosition(Point point) => WxKitNative.ScrolledWindowCalcUnscrolledPosition(Native, point);
 
 	/// <summary>By default, autoscrolling is triggered when the mouse is anywhere outside of the window.</summary>
@@ -126,8 +133,10 @@ public unsafe partial class ScrolledWindow : Panel {
 	/// <summary>Enable or disable use of wxWindow::ScrollWindow() for scrolling.</summary>
 	public void EnableScrolling(bool xScrolling, bool yScrolling) => WxKitNative.ScrolledWindowEnableScrolling(Native, xScrolling ? (byte)1 : (byte)0, yScrolling ? (byte)1 : (byte)0);
 
+	/// <summary>How many scroll units the content is, in that direction.</summary>
 	public int GetScrollLines(Orientation orientation) => WxKitNative.ScrolledWindowGetScrollLines(Native, (int)orientation);
 
+	/// <summary>How many scroll units a page scrolls, in that direction.</summary>
 	public int GetScrollPageSize(Orientation orientation) => WxKitNative.ScrolledWindowGetScrollPageSize(Native, (int)orientation);
 
 	/// <summary>This is an overload of Scroll(int,int); see that function for more info.</summary>
@@ -136,6 +145,7 @@ public unsafe partial class ScrolledWindow : Panel {
 	/// <summary>Set the scaling factor for the window.</summary>
 	public void SetScale(double xScale, double yScale) => WxKitNative.ScrolledWindowSetScale(Native, xScale, yScale);
 
+	/// <summary>Sets how many scroll units a page scrolls, in that direction.</summary>
 	public void SetScrollPageSize(Orientation orientation, int pageSize) => WxKitNative.ScrolledWindowSetScrollPageSize(Native, (int)orientation, pageSize);
 
 	/// <summary>Set the horizontal and vertical scrolling increment only.</summary>

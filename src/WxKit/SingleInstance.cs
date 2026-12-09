@@ -95,7 +95,9 @@ public sealed partial class SingleInstance : IDisposable {
 		_pipe = pipe;
 		_socket = socket;
 		_socketPath = socketPath;
-		_ = Task.Run(ListenAsync);
+		// The token is taken here, since Dispose can dispose of its source before the task starts.
+		CancellationToken closing = _closing.Token;
+		_ = Task.Run(() => ListenAsync(closing));
 	}
 
 	/// <summary>
@@ -165,6 +167,8 @@ public sealed partial class SingleInstance : IDisposable {
 			}
 		}
 		_checker.Dispose();
+		// Its token, which was cancelled first, still says so to the listener as it stops.
+		_closing.Dispose();
 	}
 
 	internal static byte[] Encode(IEnumerable<string> message) {
@@ -275,26 +279,32 @@ public sealed partial class SingleInstance : IDisposable {
 	}
 
 	private static bool DeliverToSocket(string path, byte[] frame) {
-		Socket socket = new(AddressFamily.Unix, SocketType.Stream, ProtocolType.Unspecified);
-		using NetworkStream? stream = Connect(socket, path);
+		using NetworkStream? stream = Connect(path);
 		if (stream is null) return false;
 		Send(stream, frame);
 		return true;
 	}
 
-	// The first copy listens just after it claims its place, so this waits a moment for it.
-	private static NetworkStream? Connect(Socket socket, string path) {
-		DateTime deadline = DateTime.UtcNow + ConnectTimeout;
-		while (true) {
-			try {
-				socket.Connect(new UnixDomainSocketEndPoint(path));
-				return new NetworkStream(socket, true);
-			} catch (SocketException) when (DateTime.UtcNow < deadline) {
-				Thread.Sleep(100);
-			} catch (SocketException) {
-				socket.Dispose();
-				return null;
+	// The first copy listens just after it claims its place, so this waits a moment for it. The
+	// stream owns the socket, which is disposed of here when there is no stream, however it fails.
+	private static NetworkStream? Connect(string path) {
+		Socket socket = new(AddressFamily.Unix, SocketType.Stream, ProtocolType.Unspecified);
+		try {
+			DateTime deadline = DateTime.UtcNow + ConnectTimeout;
+			while (true) {
+				try {
+					socket.Connect(new UnixDomainSocketEndPoint(path));
+					return new NetworkStream(socket, true);
+				} catch (SocketException) when (DateTime.UtcNow < deadline) {
+					Thread.Sleep(100);
+				}
 			}
+		} catch (SocketException) {
+			socket.Dispose();
+			return null;
+		} catch {
+			socket.Dispose();
+			throw;
 		}
 	}
 
@@ -317,8 +327,7 @@ public sealed partial class SingleInstance : IDisposable {
 		return await stream.ReadAsync(answer, token).ConfigureAwait(false) == 1 ? answer[0] : 0;
 	}
 
-	private async Task ListenAsync() {
-		CancellationToken closing = _closing.Token;
+	private async Task ListenAsync(CancellationToken closing) {
 		while (!closing.IsCancellationRequested) {
 			try {
 				if (_pipe is not null) {

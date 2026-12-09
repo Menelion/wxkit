@@ -176,6 +176,7 @@ public unsafe partial class ListBox : Control {
 		}
 	}
 
+	/// <summary>Selects the item with the text, or with select false deselects it, and returns false when no item has the text.</summary>
 	public bool SetStringSelection(string text, bool select) {
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {

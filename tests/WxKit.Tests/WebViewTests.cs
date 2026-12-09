@@ -47,9 +47,9 @@ public class WebViewTests {
 		view.Loaded += (_, _) => loaded.TrySetResult();
 		TaskCompletionSource<string> refused = new(TaskCreationOptions.RunContinuationsAsynchronously);
 		view.Navigating += (_, e) => {
-			if (!e.Url.Contains("refused", StringComparison.Ordinal)) return;
+			if (e.Url is not Uri url || !url.AbsolutePath.Contains("refused", StringComparison.Ordinal)) return;
 			e.Veto();
-			refused.TrySetResult(e.Url);
+			refused.TrySetResult(url.AbsoluteUri);
 		};
 		frame.Show();
 		view.NavigateToString("<html><body>Start</body></html>");

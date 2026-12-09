@@ -63,6 +63,8 @@ public class SingleInstanceTests {
 		string name = UniqueName();
 		SingleInstance? first = SingleInstance.Claim(name, []);
 		Assert.NotNull(first);
+		// At once, before its listener may have started, and again, which does nothing.
+		first.Dispose();
 		first.Dispose();
 		Assert.Equal(First, await RunAnotherCopy("claim", name));
 	});

@@ -28,6 +28,10 @@ public readonly record struct DataViewItem(nint Value) {
 /// A control keeps the model it shows alive. The model tells its controls what changed through its
 /// notifying members, such as <see cref="NotifyItemChanged"/>, and they ask for the new values.
 /// </para>
+/// <para>
+/// A model isn't <see cref="IDisposable"/>, since what frees it is the controls that show it: the
+/// native model goes once no control shows it and the model is collected.
+/// </para>
 /// <para>An exception in a member the control calls goes to <see cref="Application.UnhandledException"/>, and the control gets nothing.</para>
 /// </remarks>
 public abstract unsafe class DataViewModel {
@@ -82,7 +86,8 @@ public abstract unsafe class DataViewModel {
 	internal static T? Of<T>(void* userdata) where T : DataViewModel => GCHandle.FromIntPtr((nint)userdata).Target as T;
 
 	// The model's reference, released on the GUI thread when the model is collected. Its controls
-	// hold references of their own.
+	// hold references of their own, and keep the model alive while they do, so a Dispose would
+	// only take away the reference the model's members use while a control still shows it.
 	private sealed class ModelHandle : SafeHandle {
 		public ModelHandle(WxkDataViewModel* native) : base(0, ownsHandle: true) => SetHandle((nint)native);
 
@@ -107,6 +112,7 @@ public abstract unsafe class DataViewModel {
 public abstract unsafe class DataViewTreeModel : DataViewModel {
 	private static bool _callbacksSet;
 
+	/// <summary>Creates the model, which has no items until a control asks for them.</summary>
 	protected DataViewTreeModel() : base(isVirtualList: false, 0) {
 	}
 
@@ -332,14 +338,19 @@ public abstract class DataViewTreeModel<T> : DataViewTreeModel where T : class {
 	/// <summary>Whether a container shows values in every column, rather than only in the first.</summary>
 	protected virtual bool HasContainerColumns(T item) => false;
 
+	/// <inheritdoc/>
 	protected sealed override object? GetValue(DataViewItem item, int column) => ObjectOf(item) is T found ? GetValue(found, column) : null;
 
+	/// <inheritdoc/>
 	protected sealed override bool SetValue(object? value, DataViewItem item, int column) => ObjectOf(item) is T found && SetValue(value, found, column);
 
+	/// <inheritdoc/>
 	protected sealed override DataViewItem GetParent(DataViewItem item) => ObjectOf(item) is T found ? ItemOf(GetParent(found)) : DataViewItem.Root;
 
+	/// <inheritdoc/>
 	protected sealed override bool IsContainer(DataViewItem item) => ObjectOf(item) is T found && IsContainer(found);
 
+	/// <inheritdoc/>
 	protected sealed override IEnumerable<DataViewItem> GetChildren(DataViewItem item) {
 		T? parent = ObjectOf(item);
 		if (item.IsOk && parent is null) return [];
@@ -365,8 +376,10 @@ public abstract class DataViewTreeModel<T> : DataViewTreeModel where T : class {
 		}
 	}
 
+	/// <inheritdoc/>
 	protected sealed override bool IsEnabled(DataViewItem item, int column) => ObjectOf(item) is not T found || IsEnabled(found, column);
 
+	/// <inheritdoc/>
 	protected sealed override bool HasContainerColumns(DataViewItem item) => ObjectOf(item) is T found && HasContainerColumns(found);
 }
 

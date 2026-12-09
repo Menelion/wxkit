@@ -41,7 +41,11 @@ internal static class Lists {
 			// SetItemData takes the same data.
 			.Ignore("SetItemPtrData")
 			.Rename("GetItemRect", "TryGetItemRect")
-			.Rename("GetSubItemRect", "TryGetSubItemRect"));
+			.Rename("GetSubItemRect", "TryGetSubItemRect")
+			// ColumnOrder is every column's index in the order they're shown, so the members for one
+			// column are named for positions, which they give and take.
+			.Rename("GetColumnOrder", "GetColumnPosition")
+			.Rename("GetColumnIndexFromOrder", "GetColumnAtPosition"));
 		tweaks.Class("wxListView");
 		// SetData stays a method beside the data, as it was before the data could be read.
 		tweaks.Class("wxListItem", item => item.ValueObject().Property("Data", "GetData")

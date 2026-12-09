@@ -7,7 +7,7 @@ namespace WxKit;
 /// <summary>This class shows a static text element which links to an URL. Wraps wxHyperlinkCtrl.</summary>
 public unsafe partial class HyperlinkCtrl : Control {
 	/// <summary>Constructor.</summary>
-	public HyperlinkCtrl(Window parent, string label, string url, int id = StandardId.Any, Point? position = null, Size? size = null, HyperlinkCtrlStyle style = HyperlinkCtrlStyle.Default) : this(CreateNative(parent, label, url, id, position, size, style)) {
+	public HyperlinkCtrl(Window parent, string label, Uri? url, int id = StandardId.Any, Point? position = null, Size? size = null, HyperlinkCtrlStyle style = HyperlinkCtrlStyle.Default) : this(CreateNative(parent, label, url, id, position, size, style)) {
 	}
 
 	internal HyperlinkCtrl(WxkWindow* native) : base(native) {
@@ -32,12 +32,12 @@ public unsafe partial class HyperlinkCtrl : Control {
 	}
 
 	/// <summary>Returns the URL associated with the hyperlink.</summary>
-	public string Url {
-		get => NativeString.Take(WxKitNative.HyperlinkCtrlGetURL(Native));
+	public Uri? Url {
+		get => NativeUri.Take(WxKitNative.HyperlinkCtrlGetURL(Native));
 		set {
-			ArgumentNullException.ThrowIfNull(value);
-			fixed (char* valueText = value) {
-				WxKitNative.HyperlinkCtrlSetURL(Native, valueText, NativeString.Length(value));
+			string valueAddress = NativeUri.ToText(value);
+			fixed (char* valueText = valueAddress) {
+				WxKitNative.HyperlinkCtrlSetURL(Native, valueText, NativeString.Length(valueAddress));
 			}
 		}
 	}
@@ -60,14 +60,14 @@ public unsafe partial class HyperlinkCtrl : Control {
 		remove => RemoveHandler(EventType.HyperlinkCtrlClick, StandardId.Any, StandardId.Any, value);
 	}
 
-	private static WxkWindow* CreateNative(Window parent, string label, string url, int id, Point? position, Size? size, HyperlinkCtrlStyle style) {
+	private static WxkWindow* CreateNative(Window parent, string label, Uri? url, int id, Point? position, Size? size, HyperlinkCtrlStyle style) {
 		Application.VerifyAccess();
 		ArgumentNullException.ThrowIfNull(parent);
 		ArgumentNullException.ThrowIfNull(label);
-		ArgumentNullException.ThrowIfNull(url);
+		string urlAddress = NativeUri.ToText(url);
 		fixed (char* labelText = label)
-		fixed (char* urlText = url) {
-			return WxKitNative.HyperlinkCtrlNew((WxkWindow*)parent.Native, id, labelText, NativeString.Length(label), urlText, NativeString.Length(url), position ?? global::WxKit.Point.Default, size ?? global::WxKit.Size.Default, (long)style);
+		fixed (char* urlText = urlAddress) {
+			return WxKitNative.HyperlinkCtrlNew((WxkWindow*)parent.Native, id, labelText, NativeString.Length(label), urlText, NativeString.Length(urlAddress), position ?? global::WxKit.Point.Default, size ?? global::WxKit.Size.Default, (long)style);
 		}
 	}
 }

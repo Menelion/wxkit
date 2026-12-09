@@ -17,6 +17,7 @@ public abstract unsafe class CustomValidator : Validator {
 	// The shim's handle is weak, so the validator keeps its holder alive itself.
 	private readonly Target _target;
 
+	/// <summary>Creates a validator, to give to controls with <see cref="Window.Validator"/>.</summary>
 	protected CustomValidator() : this(new Target()) {
 	}
 

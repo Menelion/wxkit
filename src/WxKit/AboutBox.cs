@@ -25,8 +25,8 @@ public sealed class AboutDialogInfo {
 	/// <summary>The license's text. On Windows and macOS, a license makes wxWidgets show its own About box, rather than the platform's.</summary>
 	public string? License { get; set; }
 
-	/// <summary>The application's web site.</summary>
-	public string? WebSite { get; set; }
+	/// <summary>The address of the application's web site, or null for none.</summary>
+	public Uri? WebSite { get; set; }
 
 	/// <summary>The text of the link to the web site, or null for its address.</summary>
 	public string? WebSiteDescription { get; set; }
@@ -34,12 +34,16 @@ public sealed class AboutDialogInfo {
 	/// <summary>The icon, or null for the application's own.</summary>
 	public Icon? Icon { get; set; }
 
+	/// <summary>The people who wrote the application, to add to.</summary>
 	public IList<string> Developers { get; } = [];
 
+	/// <summary>The people who wrote its documentation, to add to.</summary>
 	public IList<string> DocumentationWriters { get; } = [];
 
+	/// <summary>The people who made its art, such as its icons, to add to.</summary>
 	public IList<string> Artists { get; } = [];
 
+	/// <summary>The people who translated it, to add to.</summary>
 	public IList<string> Translators { get; } = [];
 }
 
@@ -64,7 +68,7 @@ public static unsafe class AboutBox {
 			Description = NativeString.Create(info.Description),
 			Copyright = NativeString.Create(info.Copyright),
 			License = NativeString.Create(info.License),
-			WebSite = NativeString.Create(info.WebSite),
+			WebSite = NativeString.Create(NativeUri.ToText(info.WebSite)),
 			WebSiteDescription = NativeString.Create(info.WebSiteDescription),
 			Developers = info.Developers.Count > 0 ? developers.Handle : null,
 			DocWriters = info.DocumentationWriters.Count > 0 ? docWriters.Handle : null,

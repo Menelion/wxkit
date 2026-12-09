@@ -6,25 +6,36 @@ namespace WxKit;
 
 /// <summary>A toolbar tool represents one item on the toolbar. Wraps wxToolBarToolBase.</summary>
 public unsafe partial class ToolBarTool {
+	/// <summary>Whether the tool is a check or radio button, which stays pressed.</summary>
 	public bool CanBeToggled => WxKitNative.ToolBarToolBaseCanBeToggled(Native) != 0;
 
+	/// <summary>The control the tool is, or null when it is a button or a separator.</summary>
 	public Control? Control => ObjectRegistry.Wrap<Control>(WxKitNative.ToolBarToolBaseGetControl(Native));
 
+	/// <summary>The bitmap shown while the tool is disabled, or null for one made from its bitmap.</summary>
 	public Bitmap? DisabledBitmap => global::WxKit.Bitmap.Take(WxKitNative.ToolBarToolBaseGetDisabledBitmap(Native));
 
+	/// <summary>The tool's id, which its events and the toolbar's members that find a tool take.</summary>
 	public int Id => WxKitNative.ToolBarToolBaseGetId(Native);
 
+	/// <summary>Whether the tool is a button, rather than a control or a separator.</summary>
 	public bool IsButton => WxKitNative.ToolBarToolBaseIsButton(Native) != 0;
 
+	/// <summary>Whether the tool is a control.</summary>
 	public bool IsControl => WxKitNative.ToolBarToolBaseIsControl(Native) != 0;
 
+	/// <summary>Whether the tool is a separator, or a stretchable space.</summary>
 	public bool IsSeparator => WxKitNative.ToolBarToolBaseIsSeparator(Native) != 0;
 
+	/// <summary>Whether the tool is a stretchable space, which takes the room the other tools leave.</summary>
 	public bool IsStretchableSpace => WxKitNative.ToolBarToolBaseIsStretchableSpace(Native) != 0;
 
+	/// <summary>Whether the tool is a normal button, a check button, which stays pressed until pressed again, or a radio button, one of a group of which one is pressed.</summary>
 	public MenuItemKind Kind => (MenuItemKind)WxKitNative.ToolBarToolBaseGetKind(Native);
 
+	/// <summary>The tool's label, shown below or beside its bitmap when the toolbar shows text.</summary>
 	public string Label => NativeString.Take(WxKitNative.ToolBarToolBaseGetLabel(Native));
 
+	/// <summary>The tool's bitmap.</summary>
 	public Bitmap? NormalBitmap => global::WxKit.Bitmap.Take(WxKitNative.ToolBarToolBaseGetNormalBitmap(Native));
 }

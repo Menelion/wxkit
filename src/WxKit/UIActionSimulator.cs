@@ -17,18 +17,22 @@ public static unsafe class UIActionSimulator {
 	/// <summary>Moves the mouse to a point, in screen coordinates.</summary>
 	public static bool MouseMove(Point point) => WxKitNative.UIActionSimulatorMouseMovePoint(Simulator, point) != 0;
 
+	/// <summary>Presses a mouse button where the mouse is, without releasing it.</summary>
 	public static bool MouseDown(MouseButton button = MouseButton.Left) => WxKitNative.UIActionSimulatorMouseDown(Simulator, (int)button) != 0;
 
+	/// <summary>Releases a mouse button where the mouse is.</summary>
 	public static bool MouseUp(MouseButton button = MouseButton.Left) => WxKitNative.UIActionSimulatorMouseUp(Simulator, (int)button) != 0;
 
 	/// <summary>Presses and releases a mouse button where the mouse is.</summary>
 	public static bool MouseClick(MouseButton button = MouseButton.Left) => WxKitNative.UIActionSimulatorMouseClick(Simulator, (int)button) != 0;
 
+	/// <summary>Presses and releases a mouse button twice, quickly, where the mouse is.</summary>
 	public static bool MouseDoubleClick(MouseButton button = MouseButton.Left) => WxKitNative.UIActionSimulatorMouseDblClick(Simulator, (int)button) != 0;
 
 	/// <summary>Presses a key, holding the modifiers, without releasing it.</summary>
 	public static bool KeyDown(KeyCode key, KeyModifiers modifiers = KeyModifiers.None) => WxKitNative.UIActionSimulatorKeyDown(Simulator, (int)key, (int)modifiers) != 0;
 
+	/// <summary>Releases a key that <see cref="KeyDown"/> pressed, with the modifiers held for it.</summary>
 	public static bool KeyUp(KeyCode key, KeyModifiers modifiers = KeyModifiers.None) => WxKitNative.UIActionSimulatorKeyUp(Simulator, (int)key, (int)modifiers) != 0;
 
 	/// <summary>Presses and releases a key, holding the modifiers, such as Ctrl+S, which a letter's code is the character of, as in <c>(KeyCode)'S'</c>.</summary>

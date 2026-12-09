@@ -360,6 +360,7 @@ public readonly struct AccessibleElement {
 	/// <summary>The element's own accessible object, when it has one.</summary>
 	public Accessible? Object { get; }
 
+	/// <summary>Whether this is <see cref="None"/>, no element.</summary>
 	public bool IsNone { get; }
 
 	/// <summary>A part the accessible object describes itself, numbered from 1.</summary>

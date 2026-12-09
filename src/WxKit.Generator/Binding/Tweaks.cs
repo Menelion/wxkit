@@ -207,6 +207,12 @@ internal sealed class ClassTweak(string name) {
 
 	public HashSet<(string Member, string Parameter)> Milliseconds { get; } = [];
 
+	/// <summary>Summaries for members the interface headers don't describe, by their C++ names, a constructor's being the class's.</summary>
+	public Dictionary<string, string> Summaries { get; } = new(StringComparer.Ordinal);
+
+	/// <summary>The text parameters and returns that are addresses, which are Uris.</summary>
+	public HashSet<(string Member, string Parameter)> Uris { get; } = [];
+
 	/// <summary>The number of milliseconds that means forever, for the members that take one, which Timeout.InfiniteTimeSpan is.</summary>
 	public Dictionary<(string Member, string Parameter), int> MillisecondsForever { get; } = [];
 
@@ -565,6 +571,18 @@ internal sealed class ClassTweak(string name) {
 	public ClassTweak ParameterMilliseconds(string member, string parameter, int? forever = null) {
 		Milliseconds.Add((member, parameter));
 		if (forever is int value) MillisecondsForever[(member, parameter)] = value;
+		return this;
+	}
+
+	/// <summary>Describes a member the interface headers don't, or its overloads they don't, as a property's getter names the property. A member they describe keeps their description.</summary>
+	public ClassTweak Summary(string member, string text) {
+		Summaries.Add(member, text);
+		return this;
+	}
+
+	/// <summary>Makes text that is an address, such as a URL, a Uri, which can be null for none. The parameter "return" names the return value, and the class's name its constructor.</summary>
+	public ClassTweak ParameterUri(string member, params string[] parameters) {
+		foreach (string parameter in parameters) Uris.Add((member, parameter));
 		return this;
 	}
 

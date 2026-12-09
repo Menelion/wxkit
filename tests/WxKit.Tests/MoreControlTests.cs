@@ -27,6 +27,37 @@ public class MoreControlTests {
 	});
 
 	// A progress dialog shows how far a task has got, and says whether the user canceled it.
+	// A link's address is a Uri, and no address is null. Text the constructor takes is kept as it
+	// is, and text that can't be a Uri comes back as null rather than an exception.
+	[Fact]
+	public Task GivesALinksAddressAsAUri() => Gui.WithFrame(frame => {
+		HyperlinkCtrl link = new(frame, "Site", new Uri("https://example.com/page?q=a b"));
+		Assert.Equal(new Uri("https://example.com/page?q=a b"), link.Url);
+		link.Url = new Uri("help/index.html", UriKind.Relative);
+		Assert.Equal("help/index.html", link.Url?.OriginalString);
+		Assert.False(link.Url?.IsAbsoluteUri);
+		link.Url = null;
+		Assert.Null(link.Url);
+		HyperlinkCtrl typed = new(frame, "Mail", "mailto:someone@example.com");
+		Assert.Equal("mailto", typed.Url?.Scheme);
+		// Without an address, wxWidgets takes the label as the address.
+		HyperlinkCtrl labelled = new(frame, "https://example.com/", (Uri?)null);
+		Assert.Equal(new Uri("https://example.com/"), labelled.Url);
+		HyperlinkCtrl odd = new(frame, "Odd", "http://a b/");
+		Assert.Null(odd.Url);
+	});
+
+	[Fact]
+	public void ReadsAddressesWxWidgetsGives() {
+		Assert.Equal("about:blank", NativeUri.FromText("about:blank")?.AbsoluteUri);
+		string page = "data:text/html," + new string('a', 100_000);
+		Assert.Equal("data", NativeUri.FromText(page)?.Scheme);
+		Assert.Null(NativeUri.FromText(string.Empty));
+		Assert.Equal(string.Empty, NativeUri.ToText(null));
+		Assert.Equal("https://example.com/a%20b", NativeUri.ToText(new Uri("https://example.com/a b")));
+		Assert.True(NativeUri.FromText(Path.Combine(Path.GetTempPath(), "page.pdf"))?.IsFile);
+	}
+
 	[Fact]
 	public Task ShowsProgress() => Gui.WithFrame(frame => {
 		ProgressDialog progress = new("Copying", "Starting", 10, frame, ProgressDialogStyle.CanAbort);

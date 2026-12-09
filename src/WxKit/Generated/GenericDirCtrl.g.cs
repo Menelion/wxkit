@@ -125,6 +125,7 @@ public unsafe partial class GenericDirCtrl : Control {
 		WxKitNative.GenericDirCtrlSelectPaths(Native, pathsNative.Handle);
 	}
 
+	/// <summary>Shows the hidden files and folders, or hides them.</summary>
 	public void ShowHidden(bool show) => WxKitNative.GenericDirCtrlShowHidden(Native, show ? (byte)1 : (byte)0);
 
 	/// <summary>Removes the selection from all currently selected items.</summary>

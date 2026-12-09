@@ -32,6 +32,7 @@ public abstract unsafe class NativeObject : IDisposable {
 		}
 	}
 
+	/// <summary>Releases the native object, or this object's reference to it, at once rather than when the object is collected.</summary>
 	public void Dispose() {
 		_handle.Dispose();
 		GC.SuppressFinalize(this);

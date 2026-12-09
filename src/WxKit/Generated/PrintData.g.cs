@@ -40,6 +40,7 @@ public unsafe partial class PrintData : NativeObject {
 		set => WxKitNative.PrintDataSetDuplex(Native, (int)value);
 	}
 
+	/// <summary>The file to print to, when PrintMode is File.</summary>
 	public string FileName {
 		get => NativeString.Take(WxKitNative.PrintDataGetFilename(Native));
 		set {
@@ -71,6 +72,7 @@ public unsafe partial class PrintData : NativeObject {
 		set => WxKitNative.PrintDataSetPaperId(Native, (int)value);
 	}
 
+	/// <summary>Where printing goes: to a printer, a file, a preview, or a stream.</summary>
 	public PrintMode PrintMode {
 		get => (PrintMode)WxKitNative.PrintDataGetPrintMode(Native);
 		set => WxKitNative.PrintDataSetPrintMode(Native, (int)value);

@@ -25,8 +25,11 @@ let addressFrom (typed: string) =
     | text -> Some("https://" + text)
 
 /// What the address box shows for a page. The start page has no address of its own.
-let shownAddress (url: string) =
-    if url.StartsWith("data:", StringComparison.Ordinal) || url = "about:blank" then "" else url
+let shownAddress (url: Uri | null) =
+    match url with
+    | null -> ""
+    | url when url.IsAbsoluteUri && (url.Scheme = "data" || url.Scheme = "about") -> ""
+    | url -> string url
 
 [<EntryPoint>]
 let main args =

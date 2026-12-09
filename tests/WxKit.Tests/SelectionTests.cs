@@ -60,6 +60,10 @@ public class SelectionTests {
 		list.InsertColumn(2, "Kind");
 		list.ColumnOrder = [2, 0, 1];
 		Assert.Equal([2, 0, 1], list.ColumnOrder);
+		Assert.Equal(0, list.GetColumnPosition(2));
+		Assert.Equal(2, list.GetColumnPosition(1));
+		Assert.Equal(2, list.GetColumnAtPosition(0));
+		Assert.Equal(1, list.GetColumnAtPosition(2));
 	});
 
 	[Fact]

@@ -58,7 +58,7 @@ public unsafe partial class WebView {
 
 	/// <summary>The address of the page shown, or null before one is. Setting it navigates there.</summary>
 	public Uri? Source {
-		get => Uri.TryCreate(NativeString.Take(WxKitNative.WebViewGetCurrentURL(Native)), UriKind.Absolute, out Uri? address) ? address : null;
+		get => NativeUri.Take(WxKitNative.WebViewGetCurrentURL(Native));
 		set {
 			ArgumentNullException.ThrowIfNull(value);
 			Navigate(value);
@@ -87,16 +87,16 @@ public unsafe partial class WebView {
 
 	private static string UrlOf(Uri address, [System.Runtime.CompilerServices.CallerArgumentExpression(nameof(address))] string? parameter = null) {
 		ArgumentNullException.ThrowIfNull(address, parameter);
-		return address.IsAbsoluteUri ? address.AbsoluteUri : address.OriginalString;
+		return NativeUri.ToText(address);
 	}
 
-	/// <summary>Shows <paramref name="html"/>, whose relative links are resolved against <paramref name="baseUrl"/>.</summary>
-	public void NavigateToString(string html, string baseUrl = "") {
+	/// <summary>Shows <paramref name="html"/>, whose relative links are resolved against <paramref name="baseUrl"/>, or with none, null, against nothing.</summary>
+	public void NavigateToString(string html, Uri? baseUrl = null) {
 		ArgumentNullException.ThrowIfNull(html);
-		ArgumentNullException.ThrowIfNull(baseUrl);
+		string baseAddress = NativeUri.ToText(baseUrl);
 		fixed (char* htmlText = html)
-		fixed (char* baseText = baseUrl) {
-			WxKitNative.WebViewSetPage(Native, htmlText, NativeString.Length(html), baseText, NativeString.Length(baseUrl));
+		fixed (char* baseText = baseAddress) {
+			WxKitNative.WebViewSetPage(Native, htmlText, NativeString.Length(html), baseText, NativeString.Length(baseAddress));
 		}
 	}
 

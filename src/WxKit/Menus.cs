@@ -11,6 +11,7 @@ public sealed unsafe class Menu : EvtHandler, IDisposable {
 	// One object for each item, however it was found, since nothing removes an item from its menu.
 	private readonly Dictionary<nint, MenuItem> _items = [];
 
+	/// <summary>Creates an empty menu, to append items to.</summary>
 	public Menu() : base(Create()) {
 	}
 
@@ -33,6 +34,7 @@ public sealed unsafe class Menu : EvtHandler, IDisposable {
 		}
 	}
 
+	/// <summary>Adds a line between the items before it and those after it.</summary>
 	public MenuItem AppendSeparator() => MenuItem.Wrap(this, WxKitNative.MenuAppendSeparator(Native));
 
 	/// <summary>Adds a submenu, which this menu then owns, as an item that opens it.</summary>

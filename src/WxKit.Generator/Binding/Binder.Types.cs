@@ -23,12 +23,14 @@ internal sealed partial class Binder {
 		return api.Enums.ContainsKey(nested) ? new CallbackOutConversion(nested, "int32_t", "int", byReference: false) : null;
 	}
 
-	// A number a tweak says is milliseconds is a TimeSpan over whatever the number would have been.
+	// A number a tweak says is milliseconds is a TimeSpan over whatever the number would have been,
+	// and text a tweak says is an address a Uri.
 	private Conversion? Map(CppType type, BoundClass owner, string member, string? parameter, bool isReturn) {
 		Conversion? conversion = MapType(type, owner, member, parameter, isReturn);
 		if (conversion == NumberConversion.Long && (owner.Tweak.HasIntIndexes || (parameter is not null && owner.Tweak.IntParameters.Contains((member, parameter)))) && !(parameter is not null && owner.Tweak.LongParameters.Contains((member, parameter)))) conversion = NumberConversion.Index;
 		if (conversion == OutConversion.Long && owner.Tweak.HasIntIndexes) conversion = OutConversion.Index;
 		(string, string) key = (member, isReturn ? "return" : parameter ?? string.Empty);
+		if (owner.Tweak.Uris.Contains(key)) return conversion == StringConversion.Instance ? UriConversion.Instance : throw new InvalidOperationException($"A tweak makes {owner.CppName}::{member}'s {key.Item2} a Uri, which isn't text.");
 		return conversion is not null and not MillisecondsConversion && owner.Tweak.Milliseconds.Contains(key) ? new MillisecondsConversion(conversion, owner.Tweak.MillisecondsForever.TryGetValue(key, out int forever) ? forever : null) : conversion;
 	}
 
