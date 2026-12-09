@@ -313,6 +313,15 @@ WXK_FUNCTION(void) wxk_DataViewItems_Add(wxk_DataViewItems* items, wxk_ItemId it
 // The accessible object's members, and its director, are generated.
 WXK_FUNCTION(uint8_t) wxk_Window_GiveAccessible(wxk_Window* window, wxk_Accessible* accessible) WXK_NOEXCEPT;
 
+// Keyboard shortcuts that work without a menu item. Each entry is three numbers: its KeyModifiers,
+// its key code, and the command id its menu event carries. None removes the window's shortcuts.
+WXK_FUNCTION(void) wxk_Window_SetAccelerators(wxk_Window* window, const int32_t* entries, size_t count) WXK_NOEXCEPT;
+// Reads a shortcut such as "Ctrl+Shift+O", in English or the application's language. 0 when the
+// text isn't one.
+WXK_FUNCTION(uint8_t) wxk_Accelerator_Parse(const char16_t* text, size_t textLength, int32_t* modifiers, int32_t* key) WXK_NOEXCEPT;
+// A shortcut's text, as a menu shows it, in the application's language.
+WXK_FUNCTION(wxk_String*) wxk_Accelerator_ToString(int32_t modifiers, int32_t key) WXK_NOEXCEPT;
+
 // Parts and rows of a window that draws itself, which wxWidgets shows screen readers on macOS and
 // GTK 3, as it does its own list control's and status bar's. They do nothing elsewhere.
 

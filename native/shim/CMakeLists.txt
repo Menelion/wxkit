@@ -109,6 +109,7 @@ set(WXK_SOURCES
 	src/labels.cpp
 	src/handlers/all.cpp
 	src/hyperlink.cpp
+	src/accelerators.cpp
 	src/numbers.cpp
 	src/printing.cpp
 	src/imagedata.cpp

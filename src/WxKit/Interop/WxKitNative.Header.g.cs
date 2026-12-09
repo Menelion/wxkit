@@ -278,6 +278,18 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte WindowGiveAccessible(WxkWindow* window, WxkAccessible* accessible);
 
+	[LibraryImport(Library, EntryPoint = "wxk_Window_SetAccelerators")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void WindowSetAccelerators(WxkWindow* window, int* entries, nuint count);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Accelerator_Parse")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte AcceleratorParse(char* text, nuint textLength, int* modifiers, int* key);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Accelerator_ToString")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkString* AcceleratorToString(int modifiers, int key);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Window_SetAccessibleParts")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void WindowSetAccessibleParts(WxkWindow* window, WxkStringArray* labels, Rect* rects);

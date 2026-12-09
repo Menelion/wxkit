@@ -15,6 +15,20 @@ sealed class WxKit.AboutDialogInfo
     string? Name { get; set; }
     string? Version { get; set; }
     string? WebSiteDescription { get; set; }
+readonly record struct WxKit.Accelerator : IEquatable<Accelerator>
+    Accelerator(KeyModifiers modifiers, KeyCode key, int id)
+    Accelerator(KeyModifiers modifiers, char key, int id)
+    KeyCode Key { get; }
+    KeyModifiers Modifiers { get; }
+    bool Equals(Accelerator other)
+    int Id { get; }
+    override bool Equals(object obj)
+    override int GetHashCode()
+    override string ToString()
+    static Accelerator Parse(string shortcut, int id)
+    static bool TryParse(string shortcut, int id, out Accelerator accelerator)
+    static bool op_Equality(Accelerator left, Accelerator right)
+    static bool op_Inequality(Accelerator left, Accelerator right)
 sealed record WxKit.AccessibilityInfo : IEquatable<AccessibilityInfo>
     AccessibilityInfo(AccessibleRole Role, string Name, string PlatformRole, bool IsEnabled, bool IsFocused, bool IsChecked)
     AccessibleRole Role { get; init; }
@@ -9290,6 +9304,7 @@ class WxKit.Window : EvtHandler
     DropTarget? DropTarget { get; set; }
     Font? Font { get; set; }
     HitTestResult HitTest(Point point)
+    IReadOnlyList<Accelerator> Accelerators { get; set; }
     IReadOnlyList<Window> Children { get; }
     LayoutDirection LayoutDirection { get; set; }
     Point ClientAreaOrigin { get; }

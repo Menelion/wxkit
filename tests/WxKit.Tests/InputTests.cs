@@ -75,6 +75,26 @@ public partial class InputTests {
 		await Gui.WaitUntil(() => chosen == 1, Wait);
 	});
 
+	// A shortcut with no menu item sends its menu event to the frame it is set on, from a control
+	// inside it.
+	[Fact]
+	public Task SendsAnAcceleratorsMenuEvent() => Gui.WithFrame(async frame => {
+		int chosen = 0;
+		frame.Bind(EventType.MenuItemClick, 6200, (_, _) => chosen++);
+		frame.Accelerators = [new Accelerator(KeyModifiers.Control, 'k', 6200)];
+		TextCtrl text = new(frame);
+		bool typed = false;
+		text.KeyDown += (_, e) => {
+			typed |= e.KeyCode == KeyCode.Right && e.Modifiers.HasFlag(KeyModifiers.Control);
+			e.Skip();
+		};
+		await Activate(frame, text);
+		Assert.True(UIActionSimulator.Char(KeyCode.Right, KeyModifiers.Control));
+		await Probe(() => typed);
+		Assert.True(UIActionSimulator.Char((KeyCode)'K', KeyModifiers.Control));
+		await Gui.WaitUntil(() => chosen == 1, Wait);
+	});
+
 	// A key assigned a command by Scintilla's code for it runs the command, where KeyCode's code for
 	// the same key assigned none.
 	[Fact]
