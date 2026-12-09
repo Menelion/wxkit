@@ -25,5 +25,5 @@ public unsafe partial class WebViewEvent : NotifyEvent {
 	public string Target => NativeString.Take(WxKitNative.WebViewEventGetTarget(Handle));
 
 	/// <summary>Get the URL being visited.</summary>
-	public string Url => NativeString.Take(WxKitNative.WebViewEventGetURL(Handle));
+	public Uri? Url => NativeUri.Take(WxKitNative.WebViewEventGetURL(Handle));
 }

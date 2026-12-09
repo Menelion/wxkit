@@ -11,7 +11,7 @@ public class AboutBoxTests {
 			Description = "Checks the About box.",
 			Copyright = "(c) 2026 WxKit",
 			License = "MIT",
-			WebSite = "https://github.com/trypsynth/wxkit",
+			WebSite = new Uri("https://github.com/trypsynth/wxkit"),
 			Developers = { "Ada", "Grace" },
 		};
 		string? title = null;

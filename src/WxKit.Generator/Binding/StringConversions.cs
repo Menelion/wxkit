@@ -101,6 +101,44 @@ internal class StringConversion : Conversion {
 	private static string Pinned(string name) => name.TrimStart('@') + "Text";
 }
 
+// Text that is an address, such as a URL, which is a Uri in the managed API, and null for none,
+// which wxWidgets holds as empty text. It crosses as text, which NativeUri converts.
+internal sealed class UriConversion : Conversion {
+	public static UriConversion Instance { get; } = new();
+
+	public override string Suffix => StringConversion.Instance.Suffix;
+
+	public override string CReturnType => StringConversion.Instance.CReturnType;
+
+	public override string Fallback => StringConversion.Instance.Fallback;
+
+	public override string InteropReturnType => StringConversion.Instance.InteropReturnType;
+
+	public override IEnumerable<string> CParameters(string name) => StringConversion.Instance.CParameters(name);
+
+	public override string ToCpp(string name) => StringConversion.Instance.ToCpp(name);
+
+	public override string FromCpp(string expression) => StringConversion.Instance.FromCpp(expression);
+
+	public override IEnumerable<string> InteropParameters(string name) => StringConversion.Instance.InteropParameters(name);
+
+	public override string ManagedType(bool nullable) => "Uri?";
+
+	public override string? Prepare(string name) => $"string {Text(name)} = NativeUri.ToText({name});";
+
+	public override string? Fixed(string name) => $"fixed (char* {Pinned(name)} = {Text(name)})";
+
+	public override IEnumerable<string> InteropArguments(string name, bool nullable) => [Pinned(name), $"NativeString.Length({Text(name)})"];
+
+	public override string ManagedReturn(string expression) => $"NativeUri.Take({expression})";
+
+	public override bool AcceptsNull => true;
+
+	private static string Text(string name) => name.TrimStart('@') + "Address";
+
+	private static string Pinned(string name) => name.TrimStart('@') + "Text";
+}
+
 // UTF-8 text a function takes as a const char*, as wxUIActionSimulator::Text does, which .NET
 // gives as a string, and the shim converts for the call.
 internal sealed class Utf8StringConversion : StringConversion {

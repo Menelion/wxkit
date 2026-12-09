@@ -38,7 +38,7 @@ return Application.Run(() => {
 	reload.Click += (_, _) => view.Reload();
 	// The address and the buttons follow the page, and the window is named after it.
 	view.Navigated += (_, e) => {
-		address.Value = e.Url.StartsWith("data:", StringComparison.Ordinal) || e.Url == "about:blank" ? string.Empty : e.Url;
+		address.Value = e.Url is null or { IsAbsoluteUri: true, Scheme: "data" or "about" } ? string.Empty : e.Url.ToString();
 		back.IsEnabled = view.CanGoBack;
 		forward.IsEnabled = view.CanGoForward;
 	};

@@ -104,7 +104,7 @@ internal sealed class EditorFrame : Frame {
 		help.Append(StandardId.About).Click += (_, _) => AboutBox.Show(new AboutDialogInfo {
 			Name = AppName,
 			Description = $"A text editor, as a WxKit sample, built with {Application.WxWidgetsVersion}.",
-			WebSite = "https://github.com/trypsynth/wxkit",
+			WebSite = new Uri("https://github.com/trypsynth/wxkit"),
 		}, this);
 		MenuBar bar = new();
 		bar.Append(file, "&File");

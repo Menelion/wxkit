@@ -98,6 +98,7 @@ internal static class Libraries {
 			.IgnoreEvent("EVT_WEBVIEW_SCRIPT_RESULT")
 			.AddEvent("EVT_WEBVIEW_BROWSING_DATA_CLEARED", "wxEVT_WEBVIEW_BROWSING_DATA_CLEARED", "wxWebViewEvent", "BrowsingDataCleared", "Process a wxEVT_WEBVIEW_BROWSING_DATA_CLEARED event, generated when a ClearBrowsingData() operation completes. Use wxWebViewEvent::IsError() to check whether it succeeded.")
 			.Event("EVT_WEBVIEW_PDF_SAVED", "PdfSaved"));
-		tweaks.Class("wxWebViewEvent", e => e.Ignore("GetTargetWindowFeatures").Rename("GetURL", "Url"));
+		// The address is a Uri, as WebView.Source is. A PdfSaved event's is the file's, a file: Uri.
+		tweaks.Class("wxWebViewEvent", e => e.Ignore("GetTargetWindowFeatures").Rename("GetURL", "Url").ParameterUri("GetURL", "return"));
 	}
 }

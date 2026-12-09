@@ -142,6 +142,20 @@ public class BinderTests {
 		Assert.Equal("Orientation.Both", direction.Default);
 	}
 
+	// Text a tweak says is an address is a Uri in the managed API, and text everywhere else, so the
+	// shim's function stays the same.
+	[Fact]
+	public void MakesAnAddressAUri() {
+		BindingResult result = Bind(static tweaks => tweaks.Class("wxButton").ParameterUri("GetNote", "return").ParameterUri("SetNote", "text"));
+		BoundClass button = Bound(result, "wxButton");
+		List<BoundFunction> functions = [.. button.Methods.Select(static method => method.Function), .. button.Properties.SelectMany(static property => property.Setter is null ? [property.Getter] : new[] { property.Getter, property.Setter })];
+		Assert.IsType<UriConversion>(functions.Single(static function => function.Source.Name == "GetNote").Returns);
+		BoundFunction setter = functions.Single(static function => function.Source.Name == "SetNote" && function.Parameters.Single().CppName == "text");
+		Assert.Equal("Uri?", setter.Parameters.Single().Conversion.ManagedType(false));
+		Assert.Equal(Emitting.ShimEmitter.Files(Bind()).Single(static file => file.FileName == "Button.cpp").Text, Emitting.ShimEmitter.Files(result).Single(static file => file.FileName == "Button.cpp").Text);
+		Assert.Throws<InvalidOperationException>(() => Bind(static tweaks => tweaks.Class("wxButton").ParameterUri("SetNote", "number")));
+	}
+
 	[Fact]
 	public void SkipsWhatItCannotConvert() {
 		BindingResult result = Bind();

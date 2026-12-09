@@ -7,13 +7,13 @@ sealed class WxKit.AboutDialogInfo
     IList<string> DocumentationWriters { get; }
     IList<string> Translators { get; }
     Icon? Icon { get; set; }
+    Uri? WebSite { get; set; }
     string? Copyright { get; set; }
     string? Description { get; set; }
     string? License { get; set; }
     string? LongVersion { get; set; }
     string? Name { get; set; }
     string? Version { get; set; }
-    string? WebSite { get; set; }
     string? WebSiteDescription { get; set; }
 sealed record WxKit.AccessibilityInfo : IEquatable<AccessibilityInfo>
     AccessibilityInfo(AccessibleRole Role, string Name, string PlatformRole, bool IsEnabled, bool IsFocused, bool IsChecked)
@@ -2557,11 +2557,12 @@ class WxKit.HyperlinkCtrl : Control
     Color? HoverColor { get; set; }
     Color? NormalColor { get; set; }
     Color? VisitedColor { get; set; }
+    HyperlinkCtrl(Window parent, string label, Uri? url, int id = -1, Point? position = null, Size? size = null, HyperlinkCtrlStyle style = HyperlinkCtrlStyle.Default)
     HyperlinkCtrl(Window parent, string label, string url, int id = -1, Point? position = null, Size? size = null, HyperlinkCtrlStyle style = HyperlinkCtrlStyle.Default)
     HyperlinkCtrlStyle Style { get; set; }
+    Uri? Url { get; set; }
     bool IsVisited { get; set; }
     event EventHandler<HyperlinkEvent>? Click
-    string Url { get; set; }
 [Flags] enum WxKit.HyperlinkCtrlStyle : long
     AlignCenter = 8
     AlignLeft = 2
@@ -2583,7 +2584,7 @@ class WxKit.HyperlinkCtrl : Control
     VerticalScrollBar = -2147483648
     WantsChars = 262144
 class WxKit.HyperlinkEvent : CommandEvent
-    string Url { get; }
+    Uri? Url { get; }
 interface WxKit.IItemContainer
     abstract IReadOnlyList<string> Strings { get; }
     abstract int Append(IEnumerable<string> items)
@@ -9226,7 +9227,7 @@ class WxKit.WebView : Control
     void GoForward()
     void Navigate(Uri address)
     void Navigate(string url)
-    void NavigateToString(string html, string baseUrl = "")
+    void NavigateToString(string html, Uri? baseUrl = null)
     void Paste()
     void Print()
     void Print(PrintData printData, WebViewPrintFlags flags = WebViewPrintFlags.HideHeaderFooter)
@@ -9244,12 +9245,12 @@ class WxKit.WebView : Control
     None = 0
     Other = 8
 class WxKit.WebViewEvent : NotifyEvent
+    Uri? Url { get; }
     WebViewNavigationAction NavigationAction { get; }
     bool IsError { get; }
     bool IsTargetMainFrame { get; }
     string MessageHandler { get; }
     string Target { get; }
-    string Url { get; }
 [Flags] enum WxKit.WebViewFindFlags : int
     Backwards = 16
     Default = 0

@@ -10,5 +10,5 @@ public unsafe partial class HyperlinkEvent : CommandEvent {
 	}
 
 	/// <summary>Returns the URL of the hyperlink where the user has just clicked.</summary>
-	public string Url => NativeString.Take(WxKitNative.HyperlinkEventGetURL(Handle));
+	public Uri? Url => NativeUri.Take(WxKitNative.HyperlinkEventGetURL(Handle));
 }
