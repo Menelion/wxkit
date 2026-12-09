@@ -41,43 +41,43 @@ public unsafe partial class TreeListCtrl : Window {
 	}
 
 	/// <summary>Process wxEVT_TREELIST_COLUMN_SORTED event indicating that the control contents has just been resorted using the specified column. The event doesn't carry the sort direction, use GetSortColumn() method if you need to know it.</summary>
-	public event EventHandler<TreeListEvent>? ColumnSorted {
+	public event EventHandler<TreeListEventArgs>? ColumnSorted {
 		add => AddHandler(EventType.TreeListCtrlColumnSorted, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreeListCtrlColumnSorted, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process wxEVT_TREELIST_ITEM_ACTIVATED event notifying about the user double clicking the item or activating it from keyboard.</summary>
-	public event EventHandler<TreeListEvent>? ItemActivated {
+	public event EventHandler<TreeListEventArgs>? ItemActivated {
 		add => AddHandler(EventType.TreeListCtrlItemActivated, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreeListCtrlItemActivated, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process wxEVT_TREELIST_ITEM_CHECKED event notifying about the user checking or unchecking the item. You can use wxTreeListCtrl::GetCheckedState() to retrieve the new item state and wxTreeListEvent::GetOldCheckedState() to get the previous one.</summary>
-	public event EventHandler<TreeListEvent>? ItemChecked {
+	public event EventHandler<TreeListEventArgs>? ItemChecked {
 		add => AddHandler(EventType.TreeListCtrlItemChecked, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreeListCtrlItemChecked, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process wxEVT_TREELIST_ITEM_CONTEXT_MENU event indicating that the popup menu for the given item should be displayed.</summary>
-	public event EventHandler<TreeListEvent>? ItemContextMenu {
+	public event EventHandler<TreeListEventArgs>? ItemContextMenu {
 		add => AddHandler(EventType.TreeListCtrlItemContextMenu, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreeListCtrlItemContextMenu, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process wxEVT_TREELIST_ITEM_EXPANDED event notifying about the expansion of the given branch. This event is sent after the expansion occurs and can't be vetoed.</summary>
-	public event EventHandler<TreeListEvent>? ItemExpanded {
+	public event EventHandler<TreeListEventArgs>? ItemExpanded {
 		add => AddHandler(EventType.TreeListCtrlItemExpanded, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreeListCtrlItemExpanded, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process wxEVT_TREELIST_ITEM_EXPANDING event notifying about the given branch being expanded. This event is sent before the expansion occurs and can be vetoed to prevent it from happening.</summary>
-	public event EventHandler<TreeListEvent>? ItemExpanding {
+	public event EventHandler<TreeListEventArgs>? ItemExpanding {
 		add => AddHandler(EventType.TreeListCtrlItemExpanding, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreeListCtrlItemExpanding, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process wxEVT_TREELIST_SELECTION_CHANGED event and notifies about the selection change in the control. In the single selection case the item indicated by the event has been selected and previously selected item, if any, was deselected. In multiple selection case, the selection of this item has just changed (it may have been either selected or deselected) but notice that the selection of other items could have changed as well, use wxTreeListCtrl::GetSelections() to retrieve the new selection if necessary.</summary>
-	public event EventHandler<TreeListEvent>? SelectionChanged {
+	public event EventHandler<TreeListEventArgs>? SelectionChanged {
 		add => AddHandler(EventType.TreeListCtrlSelectionChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreeListCtrlSelectionChanged, StandardId.Any, StandardId.Any, value);
 	}

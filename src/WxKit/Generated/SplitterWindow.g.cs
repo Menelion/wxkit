@@ -65,31 +65,31 @@ public unsafe partial class SplitterWindow : Window {
 	}
 
 	/// <summary>The sash was double clicked. The default behaviour is to unsplit the window when this happens (unless the minimum pane size has been set to a value greater than zero). Processes a wxEVT_SPLITTER_DOUBLECLICKED event.</summary>
-	public event EventHandler<SplitterEvent>? SashDoubleClicked {
+	public event EventHandler<SplitterEventArgs>? SashDoubleClicked {
 		add => AddHandler(EventType.SplitterWindowSashDoubleClicked, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.SplitterWindowSashDoubleClicked, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The sash position was changed. May be used to modify the sash position before it is set, or to prevent the change from taking place. Processes a wxEVT_SPLITTER_SASH_POS_CHANGED event.</summary>
-	public event EventHandler<SplitterEvent>? SashPositionChanged {
+	public event EventHandler<SplitterEventArgs>? SashPositionChanged {
 		add => AddHandler(EventType.SplitterWindowSashPositionChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.SplitterWindowSashPositionChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The sash position is in the process of being changed. May be used to modify the position of the tracking bar to properly reflect the position that would be set if the drag were to be completed at this point. Processes a wxEVT_SPLITTER_SASH_POS_CHANGING event.</summary>
-	public event EventHandler<SplitterEvent>? SashPositionChanging {
+	public event EventHandler<SplitterEventArgs>? SashPositionChanging {
 		add => AddHandler(EventType.SplitterWindowSashPositionChanging, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.SplitterWindowSashPositionChanging, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The sash position is in the process of being updated. May be used to modify the position of the tracking bar to properly reflect the position that would be set if the update were to be completed. This can happen e.g. when the window is resized and the sash is moved according to the gravity setting. This event is sent when the window is resized and allows the application to select the desired new sash position. If it doesn't process the event, the position is determined by the gravity setting. Processes a wxEVT_SPLITTER_SASH_POS_RESIZE event and is only available in wxWidgets 3.1.6 or newer.</summary>
-	public event EventHandler<SplitterEvent>? SashPositionResizing {
+	public event EventHandler<SplitterEventArgs>? SashPositionResizing {
 		add => AddHandler(EventType.SplitterWindowSashPositionResizing, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.SplitterWindowSashPositionResizing, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The splitter has been just unsplit. Processes a wxEVT_SPLITTER_UNSPLIT event.</summary>
-	public event EventHandler<SplitterEvent>? WindowRemoved {
+	public event EventHandler<SplitterEventArgs>? WindowRemoved {
 		add => AddHandler(EventType.SplitterWindowWindowRemoved, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.SplitterWindowWindowRemoved, StandardId.Any, StandardId.Any, value);
 	}

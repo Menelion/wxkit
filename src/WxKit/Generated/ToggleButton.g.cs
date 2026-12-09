@@ -20,7 +20,7 @@ public unsafe partial class ToggleButton : AnyButton {
 	}
 
 	/// <summary>Handles a wxEVT_TOGGLEBUTTON event.</summary>
-	public event EventHandler<CommandEvent>? Toggled {
+	public event EventHandler<CommandEventArgs>? Toggled {
 		add => AddHandler(EventType.ToggleButtonToggled, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ToggleButtonToggled, StandardId.Any, StandardId.Any, value);
 	}

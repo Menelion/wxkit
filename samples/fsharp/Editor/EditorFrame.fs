@@ -322,7 +322,7 @@ type EditorFrame() as this =
         AboutBox.Show(info, this)
 
     // The menu items, and the text control, ask whether they apply as the window goes idle.
-    let onUpdateUi (e: UpdateUIEvent) =
+    let onUpdateUi (e: UpdateUIEventArgs) =
         match e.Id with
         | StandardId.Undo -> e.IsEnabled <- text.CanUndo
         | StandardId.Redo -> e.IsEnabled <- text.CanRedo
@@ -336,7 +336,7 @@ type EditorFrame() as this =
 
     // A close the user asks for waits for an answer about unsaved changes, which may mean saving,
     // so it's vetoed, and the window closes itself once the answer allows it.
-    let onClosing (e: CloseEvent) =
+    let onClosing (e: CloseEventArgs) =
         if e.CanVeto && text.IsModified then
             e.Veto() |> ignore
             start (fun () ->

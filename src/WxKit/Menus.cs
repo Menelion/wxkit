@@ -177,7 +177,7 @@ public sealed unsafe class MenuItem {
 	}
 
 	/// <summary>Raised when the user chooses the item.</summary>
-	public event EventHandler<CommandEvent>? Click {
+	public event EventHandler<CommandEventArgs>? Click {
 		add => Menu.AddHandler(EventType.MenuItemClick, Id, Id, value, this);
 		remove => Menu.RemoveHandler(EventType.MenuItemClick, Id, Id, value);
 	}

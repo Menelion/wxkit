@@ -109,7 +109,7 @@ type LibraryFrame() as this =
         // The buttons that act on a book only apply while one is selected.
         this.Bind(
             EventType.UpdateUI,
-            fun _ (e: UpdateUIEvent) ->
+            fun _ (e: UpdateUIEventArgs) ->
                 if e.Id = remove.Id || e.Id = markRead.Id then
                     e.IsEnabled <- selectedRow () |> Option.isSome
         )

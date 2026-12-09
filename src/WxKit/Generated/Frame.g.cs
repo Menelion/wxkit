@@ -38,25 +38,25 @@ public unsafe partial class Frame : TopLevelWindow {
 	}
 
 	/// <summary>A menu has been just closed. See wxMenuEvent.</summary>
-	public event EventHandler<MenuEvent>? MenuClosed {
+	public event EventHandler<MenuEventArgs>? MenuClosed {
 		add => AddHandler(EventType.FrameMenuClosed, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.FrameMenuClosed, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The menu item with the specified id has been highlighted: used to show help prompts in the status bar by wxFrame. See wxMenuEvent.</summary>
-	public event EventHandler<MenuEvent>? MenuHighlighted {
+	public event EventHandler<MenuEventArgs>? MenuHighlighted {
 		add => AddHandler(EventType.FrameMenuHighlighted, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.FrameMenuHighlighted, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>A menu is about to be opened. See wxMenuEvent.</summary>
-	public event EventHandler<MenuEvent>? MenuOpened {
+	public event EventHandler<MenuEventArgs>? MenuOpened {
 		add => AddHandler(EventType.FrameMenuOpened, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.FrameMenuOpened, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_ICONIZE event. See wxIconizeEvent.</summary>
-	public event EventHandler<MinimizeEvent>? Minimized {
+	public event EventHandler<MinimizeEventArgs>? Minimized {
 		add => AddHandler(EventType.FrameMinimized, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.FrameMinimized, StandardId.Any, StandardId.Any, value);
 	}

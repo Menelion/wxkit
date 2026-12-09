@@ -309,235 +309,235 @@ public unsafe partial class Window : EvtHandler {
 	}
 
 	/// <summary>Process a wxEVT_ACTIVATE event. See wxActivateEvent.</summary>
-	public event EventHandler<ActivateEvent>? Activated {
+	public event EventHandler<ActivateEventArgs>? Activated {
 		add => AddHandler(EventType.Activated, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.Activated, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_CHAR_HOOK event. See wxKeyEvent.</summary>
-	public event EventHandler<KeyEvent>? CharHook {
+	public event EventHandler<KeyEventArgs>? CharHook {
 		add => AddHandler(EventType.CharHook, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.CharHook, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_CHAR event. See wxKeyEvent.</summary>
-	public event EventHandler<KeyEvent>? CharTyped {
+	public event EventHandler<KeyEventArgs>? CharTyped {
 		add => AddHandler(EventType.CharTyped, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.CharTyped, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_CHILD_FOCUS event. See wxChildFocusEvent.</summary>
-	public event EventHandler<ChildFocusEvent>? ChildFocused {
+	public event EventHandler<ChildFocusEventArgs>? ChildFocused {
 		add => AddHandler(EventType.ChildFocused, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ChildFocused, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>A right click (or other context menu command depending on platform) has been detected. See wxContextMenuEvent.</summary>
-	public event EventHandler<ContextMenuEvent>? ContextMenu {
+	public event EventHandler<ContextMenuEventArgs>? ContextMenu {
 		add => AddHandler(EventType.ContextMenu, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ContextMenu, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_SET_CURSOR event. See wxSetCursorEvent.</summary>
-	public event EventHandler<SetCursorEvent>? CursorRequested {
+	public event EventHandler<SetCursorEventArgs>? CursorRequested {
 		add => AddHandler(EventType.CursorRequested, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.CursorRequested, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DROP_FILES event. See wxDropFilesEvent.</summary>
-	public event EventHandler<DropFilesEvent>? DropFiles {
+	public event EventHandler<DropFilesEventArgs>? DropFiles {
 		add => AddHandler(EventType.DropFiles, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DropFiles, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_ERASE_BACKGROUND event. See wxEraseEvent.</summary>
-	public event EventHandler<EraseEvent>? EraseBackground {
+	public event EventHandler<EraseEventArgs>? EraseBackground {
 		add => AddHandler(EventType.EraseBackground, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.EraseBackground, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_SET_FOCUS event. See wxFocusEvent.</summary>
-	public event EventHandler<FocusEvent>? GotFocus {
+	public event EventHandler<FocusEventArgs>? GotFocus {
 		add => AddHandler(EventType.GotFocus, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.GotFocus, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_HELP event. See wxHelpEvent.</summary>
-	public event EventHandler<HelpEvent>? HelpRequested {
+	public event EventHandler<HelpEventArgs>? HelpRequested {
 		add => AddHandler(EventType.HelpRequested, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.HelpRequested, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_HOTKEY event (a hot key RegisterHotKey registered has been pressed, anywhere on the system). The event's Id is the hot key's id. See wxKeyEvent.</summary>
-	public event EventHandler<KeyEvent>? HotKeyPressed {
+	public event EventHandler<KeyEventArgs>? HotKeyPressed {
 		add => AddHandler(EventType.HotKeyPressed, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.HotKeyPressed, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_IDLE event. See wxIdleEvent.</summary>
-	public event EventHandler<IdleEvent>? Idle {
+	public event EventHandler<IdleEventArgs>? Idle {
 		add => AddHandler(EventType.Idle, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.Idle, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_KEY_DOWN event (any key has been pressed). See wxKeyEvent.</summary>
-	public event EventHandler<KeyEvent>? KeyDown {
+	public event EventHandler<KeyEventArgs>? KeyDown {
 		add => AddHandler(EventType.KeyDown, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.KeyDown, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_KEY_UP event (any key has been released). See wxKeyEvent.</summary>
-	public event EventHandler<KeyEvent>? KeyUp {
+	public event EventHandler<KeyEventArgs>? KeyUp {
 		add => AddHandler(EventType.KeyUp, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.KeyUp, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_LEFT_DCLICK event.</summary>
-	public event EventHandler<MouseEvent>? LeftDoubleClick {
+	public event EventHandler<MouseEventArgs>? LeftDoubleClick {
 		add => AddHandler(EventType.LeftDoubleClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.LeftDoubleClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_LEFT_DOWN event. The handler of this event should normally call event.Skip() to allow the default processing to take place as otherwise the window under mouse wouldn't get the focus.</summary>
-	public event EventHandler<MouseEvent>? LeftDown {
+	public event EventHandler<MouseEventArgs>? LeftDown {
 		add => AddHandler(EventType.LeftDown, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.LeftDown, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_LEFT_UP event.</summary>
-	public event EventHandler<MouseEvent>? LeftUp {
+	public event EventHandler<MouseEventArgs>? LeftUp {
 		add => AddHandler(EventType.LeftUp, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.LeftUp, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_LONG_PRESS event (one finger touches the surface and stays still; wxGTK also sends it when the left mouse button is held down). Only Linux and macOS send it, once EnableTouchEvents asks for it. See wxLongPressEvent.</summary>
-	public event EventHandler<LongPressEvent>? LongPressed {
+	public event EventHandler<LongPressEventArgs>? LongPressed {
 		add => AddHandler(EventType.LongPressed, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.LongPressed, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_KILL_FOCUS event. See wxFocusEvent.</summary>
-	public event EventHandler<FocusEvent>? LostFocus {
+	public event EventHandler<FocusEventArgs>? LostFocus {
 		add => AddHandler(EventType.LostFocus, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.LostFocus, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_MIDDLE_DOWN event.</summary>
-	public event EventHandler<MouseEvent>? MiddleDown {
+	public event EventHandler<MouseEventArgs>? MiddleDown {
 		add => AddHandler(EventType.MiddleDown, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.MiddleDown, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_MIDDLE_UP event.</summary>
-	public event EventHandler<MouseEvent>? MiddleUp {
+	public event EventHandler<MouseEventArgs>? MiddleUp {
 		add => AddHandler(EventType.MiddleUp, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.MiddleUp, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_MOUSE_CAPTURE_CHANGED event. See wxMouseCaptureChangedEvent.</summary>
-	public event EventHandler<Event>? MouseCaptureChanged {
+	public event EventHandler<NativeEventArgs>? MouseCaptureChanged {
 		add => AddHandler(EventType.MouseCaptureChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.MouseCaptureChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_MOUSE_CAPTURE_LOST event. See wxMouseCaptureLostEvent.</summary>
-	public event EventHandler<Event>? MouseCaptureLost {
+	public event EventHandler<NativeEventArgs>? MouseCaptureLost {
 		add => AddHandler(EventType.MouseCaptureLost, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.MouseCaptureLost, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_ENTER_WINDOW event.</summary>
-	public event EventHandler<MouseEvent>? MouseEntered {
+	public event EventHandler<MouseEventArgs>? MouseEntered {
 		add => AddHandler(EventType.MouseEntered, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.MouseEntered, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_LEAVE_WINDOW event.</summary>
-	public event EventHandler<MouseEvent>? MouseLeft {
+	public event EventHandler<MouseEventArgs>? MouseLeft {
 		add => AddHandler(EventType.MouseLeft, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.MouseLeft, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_MOTION event.</summary>
-	public event EventHandler<MouseEvent>? MouseMoved {
+	public event EventHandler<MouseEventArgs>? MouseMoved {
 		add => AddHandler(EventType.MouseMoved, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.MouseMoved, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_MOUSEWHEEL event.</summary>
-	public event EventHandler<MouseEvent>? MouseWheel {
+	public event EventHandler<MouseEventArgs>? MouseWheel {
 		add => AddHandler(EventType.MouseWheel, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.MouseWheel, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_PAINT event. See wxPaintEvent.</summary>
-	public event EventHandler<PaintEvent>? Paint {
+	public event EventHandler<PaintEventArgs>? Paint {
 		add => AddHandler(EventType.Paint, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.Paint, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_GESTURE_PAN event (the user moves a finger on the surface; wxGTK also sends it as the mouse is dragged with its left button, and macOS needs the primary mouse button pressed). Sent once EnableTouchEvents asks for it. See wxPanGestureEvent.</summary>
-	public event EventHandler<PanGestureEvent>? Panned {
+	public event EventHandler<PanGestureEventArgs>? Panned {
 		add => AddHandler(EventType.Panned, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.Panned, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_GESTURE_ZOOM event (two fingers pinch the surface to zoom in or out). Sent once EnableTouchEvents asks for it. See wxZoomGestureEvent.</summary>
-	public event EventHandler<ZoomGestureEvent>? Pinched {
+	public event EventHandler<ZoomGestureEventArgs>? Pinched {
 		add => AddHandler(EventType.Pinched, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.Pinched, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_PRESS_AND_TAP event (the user presses the surface with one finger and taps with another, and then as the pressed finger moves). Sent once EnableTouchEvents asks for it. See wxPressAndTapEvent.</summary>
-	public event EventHandler<PressAndTapEvent>? PressedAndTapped {
+	public event EventHandler<PressAndTapEventArgs>? PressedAndTapped {
 		add => AddHandler(EventType.PressedAndTapped, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.PressedAndTapped, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_RIGHT_DCLICK event.</summary>
-	public event EventHandler<MouseEvent>? RightDoubleClick {
+	public event EventHandler<MouseEventArgs>? RightDoubleClick {
 		add => AddHandler(EventType.RightDoubleClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.RightDoubleClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_RIGHT_DOWN event.</summary>
-	public event EventHandler<MouseEvent>? RightDown {
+	public event EventHandler<MouseEventArgs>? RightDown {
 		add => AddHandler(EventType.RightDown, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.RightDown, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_RIGHT_UP event.</summary>
-	public event EventHandler<MouseEvent>? RightUp {
+	public event EventHandler<MouseEventArgs>? RightUp {
 		add => AddHandler(EventType.RightUp, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.RightUp, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_GESTURE_ROTATE event (two fingers move in opposite directions on the surface). Sent once EnableTouchEvents asks for it. See wxRotateGestureEvent.</summary>
-	public event EventHandler<RotateGestureEvent>? Rotated {
+	public event EventHandler<RotateGestureEventArgs>? Rotated {
 		add => AddHandler(EventType.Rotated, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.Rotated, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_SIZE event. See wxSizeEvent.</summary>
-	public event EventHandler<SizeEvent>? SizeChanged {
+	public event EventHandler<SizeEventArgs>? SizeChanged {
 		add => AddHandler(EventType.SizeChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.SizeChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_SYS_COLOUR_CHANGED event. See wxSysColourChangedEvent.</summary>
-	public event EventHandler<SystemColorsChangedEvent>? SystemColorsChanged {
+	public event EventHandler<SystemColorsChangedEventArgs>? SystemColorsChanged {
 		add => AddHandler(EventType.SystemColorsChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.SystemColorsChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_SYS_METRIC_CHANGED event (a system metric, which SystemSettings.GetMetric() gives, has changed). Only Windows sends it, when the cursor size changes. See wxSysMetricChangedEvent.</summary>
-	public event EventHandler<SystemMetricChangedEvent>? SystemMetricChanged {
+	public event EventHandler<SystemMetricChangedEventArgs>? SystemMetricChanged {
 		add => AddHandler(EventType.SystemMetricChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.SystemMetricChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_TWO_FINGER_TAP event (two fingers touch the surface at the same time). Sent once EnableTouchEvents asks for it. See wxTwoFingerTapEvent.</summary>
-	public event EventHandler<TwoFingerTapEvent>? TwoFingerTapped {
+	public event EventHandler<TwoFingerTapEventArgs>? TwoFingerTapped {
 		add => AddHandler(EventType.TwoFingerTapped, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TwoFingerTapped, StandardId.Any, StandardId.Any, value);
 	}

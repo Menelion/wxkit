@@ -52,7 +52,7 @@ public unsafe partial class RadioBox : Control {
 	}
 
 	/// <summary>Process a wxEVT_RADIOBOX event, when a radiobutton is clicked.</summary>
-	public event EventHandler<CommandEvent>? SelectionChanged {
+	public event EventHandler<CommandEventArgs>? SelectionChanged {
 		add => AddHandler(EventType.RadioBoxSelectionChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.RadioBoxSelectionChanged, StandardId.Any, StandardId.Any, value);
 	}

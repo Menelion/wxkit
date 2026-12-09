@@ -76,25 +76,25 @@ public unsafe partial class FileCtrl : Control {
 	}
 
 	/// <summary>The user activated a file(by double-clicking or pressing Enter)</summary>
-	public event EventHandler<FileCtrlEvent>? FileActivated {
+	public event EventHandler<FileCtrlEventArgs>? FileActivated {
 		add => AddHandler(EventType.FileCtrlFileActivated, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.FileCtrlFileActivated, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The current file filter of the file control has been changed.</summary>
-	public event EventHandler<FileCtrlEvent>? FilterChanged {
+	public event EventHandler<FileCtrlEventArgs>? FilterChanged {
 		add => AddHandler(EventType.FileCtrlFilterChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.FileCtrlFilterChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The current folder of the file control has been changed</summary>
-	public event EventHandler<FileCtrlEvent>? FolderChanged {
+	public event EventHandler<FileCtrlEventArgs>? FolderChanged {
 		add => AddHandler(EventType.FileCtrlFolderChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.FileCtrlFolderChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The user changed the current selection(by selecting or deselecting a file)</summary>
-	public event EventHandler<FileCtrlEvent>? SelectionChanged {
+	public event EventHandler<FileCtrlEventArgs>? SelectionChanged {
 		add => AddHandler(EventType.FileCtrlSelectionChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.FileCtrlSelectionChanged, StandardId.Any, StandardId.Any, value);
 	}

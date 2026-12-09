@@ -956,205 +956,205 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Process a wxEVT_STC_AUTOCOMP_CANCELLED event.</summary>
-	public event EventHandler<StyledTextEvent>? AutoCompleteCanceled {
+	public event EventHandler<StyledTextEventArgs>? AutoCompleteCanceled {
 		add => AddHandler(EventType.StyledTextCtrlAutoCompleteCanceled, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlAutoCompleteCanceled, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_AUTOCOMP_CHAR_DELETED event.</summary>
-	public event EventHandler<StyledTextEvent>? AutoCompleteCharDeleted {
+	public event EventHandler<StyledTextEventArgs>? AutoCompleteCharDeleted {
 		add => AddHandler(EventType.StyledTextCtrlAutoCompleteCharDeleted, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlAutoCompleteCharDeleted, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_AUTOCOMP_COMPLETED event.</summary>
-	public event EventHandler<StyledTextEvent>? AutoCompleteCompleted {
+	public event EventHandler<StyledTextEventArgs>? AutoCompleteCompleted {
 		add => AddHandler(EventType.StyledTextCtrlAutoCompleteCompleted, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlAutoCompleteCompleted, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_AUTOCOMP_SELECTION event.</summary>
-	public event EventHandler<StyledTextEvent>? AutoCompleteSelected {
+	public event EventHandler<StyledTextEventArgs>? AutoCompleteSelected {
 		add => AddHandler(EventType.StyledTextCtrlAutoCompleteSelected, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlAutoCompleteSelected, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_AUTOCOMP_SELECTION_CHANGE event.</summary>
-	public event EventHandler<StyledTextEvent>? AutoCompleteSelectionChanged {
+	public event EventHandler<StyledTextEventArgs>? AutoCompleteSelectionChanged {
 		add => AddHandler(EventType.StyledTextCtrlAutoCompleteSelectionChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlAutoCompleteSelectionChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_CALLTIP_CLICK event.</summary>
-	public event EventHandler<StyledTextEvent>? CallTipClick {
+	public event EventHandler<StyledTextEventArgs>? CallTipClick {
 		add => AddHandler(EventType.StyledTextCtrlCallTipClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlCallTipClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_CHANGE event.</summary>
-	public event EventHandler<StyledTextEvent>? Changed {
+	public event EventHandler<StyledTextEventArgs>? Changed {
 		add => AddHandler(EventType.StyledTextCtrlChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_CHARADDED event.</summary>
-	public event EventHandler<StyledTextEvent>? CharAdded {
+	public event EventHandler<StyledTextEventArgs>? CharAdded {
 		add => AddHandler(EventType.StyledTextCtrlCharAdded, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlCharAdded, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_CLIPBOARD_COPY event.</summary>
-	public event EventHandler<StyledTextEvent>? ClipboardCopying {
+	public event EventHandler<StyledTextEventArgs>? ClipboardCopying {
 		add => AddHandler(EventType.StyledTextCtrlClipboardCopying, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlClipboardCopying, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_CLIPBOARD_PASTE event.</summary>
-	public event EventHandler<StyledTextEvent>? ClipboardPasting {
+	public event EventHandler<StyledTextEventArgs>? ClipboardPasting {
 		add => AddHandler(EventType.StyledTextCtrlClipboardPasting, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlClipboardPasting, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_DOUBLECLICK event.</summary>
-	public event EventHandler<StyledTextEvent>? DoubleClick {
+	public event EventHandler<StyledTextEventArgs>? DoubleClick {
 		add => AddHandler(EventType.StyledTextCtrlDoubleClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlDoubleClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_DRAG_OVER event.</summary>
-	public event EventHandler<StyledTextEvent>? DragOver {
+	public event EventHandler<StyledTextEventArgs>? DragOver {
 		add => AddHandler(EventType.StyledTextCtrlDragOver, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlDragOver, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_START_DRAG event.</summary>
-	public event EventHandler<StyledTextEvent>? DragStarting {
+	public event EventHandler<StyledTextEventArgs>? DragStarting {
 		add => AddHandler(EventType.StyledTextCtrlDragStarting, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlDragStarting, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_DWELLEND event.</summary>
-	public event EventHandler<StyledTextEvent>? DwellEnded {
+	public event EventHandler<StyledTextEventArgs>? DwellEnded {
 		add => AddHandler(EventType.StyledTextCtrlDwellEnded, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlDwellEnded, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_DWELLSTART event.</summary>
-	public event EventHandler<StyledTextEvent>? DwellStarted {
+	public event EventHandler<StyledTextEventArgs>? DwellStarted {
 		add => AddHandler(EventType.StyledTextCtrlDwellStarted, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlDwellStarted, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_HOTSPOT_CLICK event.</summary>
-	public event EventHandler<StyledTextEvent>? HotSpotClick {
+	public event EventHandler<StyledTextEventArgs>? HotSpotClick {
 		add => AddHandler(EventType.StyledTextCtrlHotSpotClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlHotSpotClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_HOTSPOT_DCLICK event.</summary>
-	public event EventHandler<StyledTextEvent>? HotSpotDoubleClick {
+	public event EventHandler<StyledTextEventArgs>? HotSpotDoubleClick {
 		add => AddHandler(EventType.StyledTextCtrlHotSpotDoubleClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlHotSpotDoubleClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_HOTSPOT_RELEASE_CLICK event.</summary>
-	public event EventHandler<StyledTextEvent>? HotSpotReleaseClick {
+	public event EventHandler<StyledTextEventArgs>? HotSpotReleaseClick {
 		add => AddHandler(EventType.StyledTextCtrlHotSpotReleaseClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlHotSpotReleaseClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_INDICATOR_CLICK event.</summary>
-	public event EventHandler<StyledTextEvent>? IndicatorClick {
+	public event EventHandler<StyledTextEventArgs>? IndicatorClick {
 		add => AddHandler(EventType.StyledTextCtrlIndicatorClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlIndicatorClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_INDICATOR_RELEASE event.</summary>
-	public event EventHandler<StyledTextEvent>? IndicatorReleased {
+	public event EventHandler<StyledTextEventArgs>? IndicatorReleased {
 		add => AddHandler(EventType.StyledTextCtrlIndicatorReleased, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlIndicatorReleased, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_MACRORECORD event.</summary>
-	public event EventHandler<StyledTextEvent>? MacroRecorded {
+	public event EventHandler<StyledTextEventArgs>? MacroRecorded {
 		add => AddHandler(EventType.StyledTextCtrlMacroRecorded, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlMacroRecorded, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_MARGINCLICK event.</summary>
-	public event EventHandler<StyledTextEvent>? MarginClick {
+	public event EventHandler<StyledTextEventArgs>? MarginClick {
 		add => AddHandler(EventType.StyledTextCtrlMarginClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlMarginClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_MARGIN_RIGHT_CLICK event.</summary>
-	public event EventHandler<StyledTextEvent>? MarginRightClick {
+	public event EventHandler<StyledTextEventArgs>? MarginRightClick {
 		add => AddHandler(EventType.StyledTextCtrlMarginRightClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlMarginRightClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_MODIFIED event.</summary>
-	public event EventHandler<StyledTextEvent>? Modified {
+	public event EventHandler<StyledTextEventArgs>? Modified {
 		add => AddHandler(EventType.StyledTextCtrlModified, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlModified, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_PAINTED event.</summary>
-	public event EventHandler<StyledTextEvent>? Painted {
+	public event EventHandler<StyledTextEventArgs>? Painted {
 		add => AddHandler(EventType.StyledTextCtrlPainted, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlPainted, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_ROMODIFYATTEMPT event.</summary>
-	public event EventHandler<StyledTextEvent>? ReadOnlyModifyAttempt {
+	public event EventHandler<StyledTextEventArgs>? ReadOnlyModifyAttempt {
 		add => AddHandler(EventType.StyledTextCtrlReadOnlyModifyAttempt, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlReadOnlyModifyAttempt, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_SAVEPOINTLEFT event.</summary>
-	public event EventHandler<StyledTextEvent>? SavePointLeft {
+	public event EventHandler<StyledTextEventArgs>? SavePointLeft {
 		add => AddHandler(EventType.StyledTextCtrlSavePointLeft, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlSavePointLeft, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_SAVEPOINTREACHED event.</summary>
-	public event EventHandler<StyledTextEvent>? SavePointReached {
+	public event EventHandler<StyledTextEventArgs>? SavePointReached {
 		add => AddHandler(EventType.StyledTextCtrlSavePointReached, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlSavePointReached, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_NEEDSHOWN event.</summary>
-	public event EventHandler<StyledTextEvent>? ShowNeeded {
+	public event EventHandler<StyledTextEventArgs>? ShowNeeded {
 		add => AddHandler(EventType.StyledTextCtrlShowNeeded, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlShowNeeded, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_STYLENEEDED event.</summary>
-	public event EventHandler<StyledTextEvent>? StyleNeeded {
+	public event EventHandler<StyledTextEventArgs>? StyleNeeded {
 		add => AddHandler(EventType.StyledTextCtrlStyleNeeded, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlStyleNeeded, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_DO_DROP event.</summary>
-	public event EventHandler<StyledTextEvent>? TextDropping {
+	public event EventHandler<StyledTextEventArgs>? TextDropping {
 		add => AddHandler(EventType.StyledTextCtrlTextDropping, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlTextDropping, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_UPDATEUI event.</summary>
-	public event EventHandler<StyledTextEvent>? UIUpdated {
+	public event EventHandler<StyledTextEventArgs>? UIUpdated {
 		add => AddHandler(EventType.StyledTextCtrlUIUpdated, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlUIUpdated, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_USERLISTSELECTION event.</summary>
-	public event EventHandler<StyledTextEvent>? UserListSelected {
+	public event EventHandler<StyledTextEventArgs>? UserListSelected {
 		add => AddHandler(EventType.StyledTextCtrlUserListSelected, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlUserListSelected, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_ZOOM event.</summary>
-	public event EventHandler<StyledTextEvent>? Zoomed {
+	public event EventHandler<StyledTextEventArgs>? Zoomed {
 		add => AddHandler(EventType.StyledTextCtrlZoomed, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlZoomed, StandardId.Any, StandardId.Any, value);
 	}

@@ -67,7 +67,7 @@ type ScrapbookFrame() as this =
         let needsSelection = set [ copy.Id; remove.Id; StandardId.Copy; StandardId.Delete ]
         this.Bind(
             EventType.UpdateUI,
-            fun _ (e: UpdateUIEvent) ->
+            fun _ (e: UpdateUIEventArgs) ->
                 if needsSelection.Contains e.Id then
                     e.IsEnabled <- selected () |> Option.isSome
         )

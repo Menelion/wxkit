@@ -64,6 +64,11 @@ public class NamingTests {
 	public void WritesAcronymsInTypesAsDotNetDoes(string cpp, string managed) => Assert.Equal(managed, Naming.Type(cpp));
 
 	[Theory]
+	[InlineData("MouseEvent", "MouseEventArgs")]
+	[InlineData("DropEventArgs", "DropEventArgs")]
+	public void NamesEventClassesAsDotNetDoes(string type, string managed) => Assert.Equal(managed, Naming.EventClass(type));
+
+	[Theory]
 	[InlineData("URL", "url")]
 	[InlineData("baseURL", "baseUrl")]
 	public void WritesAcronymsInParametersAsDotNetDoes(string cpp, string managed) => Assert.Equal(managed, Naming.Parameter(cpp));

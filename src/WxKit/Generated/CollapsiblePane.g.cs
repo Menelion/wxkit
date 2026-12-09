@@ -32,13 +32,13 @@ public unsafe partial class CollapsiblePane : Control {
 	}
 
 	/// <summary>The user expanded or collapsed the collapsible pane.</summary>
-	public event EventHandler<CollapsiblePaneEvent>? CollapsedChanged {
+	public event EventHandler<CollapsiblePaneEventArgs>? CollapsedChanged {
 		add => AddHandler(EventType.CollapsiblePaneCollapsedChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.CollapsiblePaneCollapsedChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a navigation key event.</summary>
-	public event EventHandler<NavigationKeyEvent>? NavigationKey {
+	public event EventHandler<NavigationKeyEventArgs>? NavigationKey {
 		add => AddHandler(EventType.NavigationKey, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.NavigationKey, StandardId.Any, StandardId.Any, value);
 	}

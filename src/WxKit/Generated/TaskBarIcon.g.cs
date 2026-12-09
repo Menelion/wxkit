@@ -24,49 +24,49 @@ public unsafe partial class TaskBarIcon : EvtHandler {
 	public bool IsOk => WxKitNative.TaskBarIconIsOk(NativeHandler) != 0;
 
 	/// <summary>This is a synonym for either EVT_TASKBAR_RIGHT_DOWN or UP depending on the platform, use this event macro to catch the event which should result in the menu being displayed on the current platform.</summary>
-	public event EventHandler<TaskBarIconEvent>? Click {
+	public event EventHandler<TaskBarIconEventArgs>? Click {
 		add => AddHandler(EventType.TaskBarIconClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TaskBarIconClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_TASKBAR_LEFT_DCLICK event.</summary>
-	public event EventHandler<TaskBarIconEvent>? LeftDoubleClick {
+	public event EventHandler<TaskBarIconEventArgs>? LeftDoubleClick {
 		add => AddHandler(EventType.TaskBarIconLeftDoubleClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TaskBarIconLeftDoubleClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_TASKBAR_LEFT_DOWN event.</summary>
-	public event EventHandler<TaskBarIconEvent>? LeftDown {
+	public event EventHandler<TaskBarIconEventArgs>? LeftDown {
 		add => AddHandler(EventType.TaskBarIconLeftDown, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TaskBarIconLeftDown, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_TASKBAR_LEFT_UP event.</summary>
-	public event EventHandler<TaskBarIconEvent>? LeftUp {
+	public event EventHandler<TaskBarIconEventArgs>? LeftUp {
 		add => AddHandler(EventType.TaskBarIconLeftUp, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TaskBarIconLeftUp, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_TASKBAR_MOVE event.</summary>
-	public event EventHandler<TaskBarIconEvent>? MouseMoved {
+	public event EventHandler<TaskBarIconEventArgs>? MouseMoved {
 		add => AddHandler(EventType.TaskBarIconMouseMoved, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TaskBarIconMouseMoved, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_TASKBAR_RIGHT_DCLICK event.</summary>
-	public event EventHandler<TaskBarIconEvent>? RightDoubleClick {
+	public event EventHandler<TaskBarIconEventArgs>? RightDoubleClick {
 		add => AddHandler(EventType.TaskBarIconRightDoubleClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TaskBarIconRightDoubleClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_TASKBAR_RIGHT_DOWN event.</summary>
-	public event EventHandler<TaskBarIconEvent>? RightDown {
+	public event EventHandler<TaskBarIconEventArgs>? RightDown {
 		add => AddHandler(EventType.TaskBarIconRightDown, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TaskBarIconRightDown, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_TASKBAR_RIGHT_UP event.</summary>
-	public event EventHandler<TaskBarIconEvent>? RightUp {
+	public event EventHandler<TaskBarIconEventArgs>? RightUp {
 		add => AddHandler(EventType.TaskBarIconRightUp, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TaskBarIconRightUp, StandardId.Any, StandardId.Any, value);
 	}

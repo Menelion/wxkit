@@ -14,25 +14,25 @@ public unsafe partial class Treebook : BookCtrlBase {
 	}
 
 	/// <summary>The page node is going to be collapsed. Processes a wxEVT_TREEBOOK_NODE_COLLAPSED event.</summary>
-	public event EventHandler<BookCtrlEvent>? NodeCollapsed {
+	public event EventHandler<BookCtrlEventArgs>? NodeCollapsed {
 		add => AddHandler(EventType.TreebookNodeCollapsed, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreebookNodeCollapsed, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The page node is going to be expanded. Processes a wxEVT_TREEBOOK_NODE_EXPANDED event.</summary>
-	public event EventHandler<BookCtrlEvent>? NodeExpanded {
+	public event EventHandler<BookCtrlEventArgs>? NodeExpanded {
 		add => AddHandler(EventType.TreebookNodeExpanded, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreebookNodeExpanded, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The page selection was changed. Processes a wxEVT_TREEBOOK_PAGE_CHANGED event.</summary>
-	public event EventHandler<BookCtrlEvent>? PageChanged {
+	public event EventHandler<BookCtrlEventArgs>? PageChanged {
 		add => AddHandler(EventType.TreebookPageChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreebookPageChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The page selection is about to be changed. Processes a wxEVT_TREEBOOK_PAGE_CHANGING event. This event can be vetoed.</summary>
-	public event EventHandler<BookCtrlEvent>? PageChanging {
+	public event EventHandler<BookCtrlEventArgs>? PageChanging {
 		add => AddHandler(EventType.TreebookPageChanging, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreebookPageChanging, StandardId.Any, StandardId.Any, value);
 	}

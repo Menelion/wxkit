@@ -15,7 +15,7 @@ public unsafe partial class Dialog : IDisposable {
 	/// </summary>
 	public Task<int> ShowWindowModalAsync() {
 		TaskCompletionSource<int> closed = new(TaskCreationOptions.RunContinuationsAsynchronously);
-		EventHandler<WindowModalDialogEvent>? handler = null;
+		EventHandler<WindowModalDialogEventArgs>? handler = null;
 		handler = (_, e) => {
 			WindowModalClosed -= handler;
 			closed.TrySetResult(e.ReturnCode);

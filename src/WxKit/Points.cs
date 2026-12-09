@@ -132,7 +132,7 @@ public unsafe partial class Window {
 	public void WarpPointer(Point point) => WxKitNative.WindowWarpPointer(Native, point.X, point.Y);
 }
 
-public unsafe partial class SplitterEvent {
+public unsafe partial class SplitterEventArgs {
 	/// <summary>Where the pointer was when the sash was double clicked, for the event that says it was.</summary>
 	public Point Position => new(WxKitNative.SplitterEventGetX(Handle), WxKitNative.SplitterEventGetY(Handle));
 }

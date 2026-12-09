@@ -55,23 +55,23 @@ public abstract unsafe class EvtHandler {
 	}
 
 	/// <summary>Calls <paramref name="handler"/> for every event of <paramref name="type"/> this object receives.</summary>
-	public void Bind<TEvent>(EventType<TEvent> type, EventHandler<TEvent> handler) where TEvent : Event => Bind(type, StandardId.Any, StandardId.Any, handler);
+	public void Bind<TEventArgs>(EventType<TEventArgs> type, EventHandler<TEventArgs> handler) where TEventArgs : NativeEventArgs => Bind(type, StandardId.Any, StandardId.Any, handler);
 
 	/// <summary>Calls <paramref name="handler"/> for events of <paramref name="type"/> from the window or menu item with <paramref name="id"/>.</summary>
-	public void Bind<TEvent>(EventType<TEvent> type, int id, EventHandler<TEvent> handler) where TEvent : Event => Bind(type, id, id, handler);
+	public void Bind<TEventArgs>(EventType<TEventArgs> type, int id, EventHandler<TEventArgs> handler) where TEventArgs : NativeEventArgs => Bind(type, id, id, handler);
 
 	/// <summary>Calls <paramref name="handler"/> for events of <paramref name="type"/> from ids <paramref name="id"/> to <paramref name="lastId"/>, inclusive.</summary>
-	public void Bind<TEvent>(EventType<TEvent> type, int id, int lastId, EventHandler<TEvent> handler) where TEvent : Event {
+	public void Bind<TEventArgs>(EventType<TEventArgs> type, int id, int lastId, EventHandler<TEventArgs> handler) where TEventArgs : NativeEventArgs {
 		ArgumentNullException.ThrowIfNull(type);
 		ArgumentNullException.ThrowIfNull(handler);
 		AddHandler(type, id, lastId, handler, this);
 	}
 
-	public void Unbind<TEvent>(EventType<TEvent> type, EventHandler<TEvent> handler) where TEvent : Event => Unbind(type, StandardId.Any, StandardId.Any, handler);
+	public void Unbind<TEventArgs>(EventType<TEventArgs> type, EventHandler<TEventArgs> handler) where TEventArgs : NativeEventArgs => Unbind(type, StandardId.Any, StandardId.Any, handler);
 
-	public void Unbind<TEvent>(EventType<TEvent> type, int id, EventHandler<TEvent> handler) where TEvent : Event => Unbind(type, id, id, handler);
+	public void Unbind<TEventArgs>(EventType<TEventArgs> type, int id, EventHandler<TEventArgs> handler) where TEventArgs : NativeEventArgs => Unbind(type, id, id, handler);
 
-	public void Unbind<TEvent>(EventType<TEvent> type, int id, int lastId, EventHandler<TEvent> handler) where TEvent : Event {
+	public void Unbind<TEventArgs>(EventType<TEventArgs> type, int id, int lastId, EventHandler<TEventArgs> handler) where TEventArgs : NativeEventArgs {
 		ArgumentNullException.ThrowIfNull(type);
 		RemoveHandler(type, id, lastId, handler);
 	}
@@ -86,13 +86,13 @@ public abstract unsafe class EvtHandler {
 	// and never unbinds it: once the last handler is removed, the functor skips the event, which
 	// leaves wxWidgets to handle it as if nothing were bound. The functor is released, and the
 	// slot with it, when wxWidgets destroys this object.
-	internal void AddHandler<TEvent>(EventType<TEvent> type, int id, int lastId, EventHandler<TEvent>? handler, object sender) where TEvent : Event {
+	internal void AddHandler<TEventArgs>(EventType<TEventArgs> type, int id, int lastId, EventHandler<TEventArgs>? handler, object sender) where TEventArgs : NativeEventArgs {
 		if (handler is null) return;
 		WxkEvtHandler* native = Handle;
 		(int, int, int) key = (type.Value, id, lastId);
 		_slots ??= [];
 		if (!_slots.TryGetValue(key, out EventSlot? slot)) {
-			slot = new EventSlot<TEvent>(type, sender);
+			slot = new EventSlot<TEventArgs>(type, sender);
 			GCHandle handle = GCHandle.Alloc(slot);
 			if (WxKitNative.EvtHandlerBind(native, key.Item1, id, lastId, &Dispatch, (void*)GCHandle.ToIntPtr(handle), &Release) == 0) {
 				handle.Free();
@@ -100,13 +100,13 @@ public abstract unsafe class EvtHandler {
 			}
 			_slots.Add(key, slot);
 		}
-		((EventSlot<TEvent>)slot).Handlers += handler;
+		((EventSlot<TEventArgs>)slot).Handlers += handler;
 	}
 
-	internal void RemoveHandler<TEvent>(EventType<TEvent> type, int id, int lastId, EventHandler<TEvent>? handler) where TEvent : Event {
+	internal void RemoveHandler<TEventArgs>(EventType<TEventArgs> type, int id, int lastId, EventHandler<TEventArgs>? handler) where TEventArgs : NativeEventArgs {
 		if (handler is null || _native is null) return;
 		Application.VerifyAccess();
-		if (_slots is not null && _slots.TryGetValue((type.Value, id, lastId), out EventSlot? slot)) ((EventSlot<TEvent>)slot).Handlers -= handler;
+		if (_slots is not null && _slots.TryGetValue((type.Value, id, lastId), out EventSlot? slot)) ((EventSlot<TEventArgs>)slot).Handlers -= handler;
 	}
 
 	// As the application ends, the objects wxWidgets never destroyed, which its own clean-up of the
@@ -142,17 +142,17 @@ public abstract unsafe class EvtHandler {
 		public abstract void Dispatch(WxkEvent* native);
 	}
 
-	private sealed class EventSlot<TEvent>(EventType<TEvent> type, object sender) : EventSlot where TEvent : Event {
-		public EventHandler<TEvent>? Handlers { get; set; }
+	private sealed class EventSlot<TEventArgs>(EventType<TEventArgs> type, object sender) : EventSlot where TEventArgs : NativeEventArgs {
+		public EventHandler<TEventArgs>? Handlers { get; set; }
 
 		public override void Dispatch(WxkEvent* native) {
 			// With no handler left, the event goes on as if nothing were bound, and no object is made for it.
-			EventHandler<TEvent>? handlers = Handlers;
+			EventHandler<TEventArgs>? handlers = Handlers;
 			if (handlers is null) {
 				WxKitNative.EventSkip(native, 1);
 				return;
 			}
-			TEvent e = type.Create(native);
+			TEventArgs e = type.Create(native);
 			try {
 				handlers(sender, e);
 				e.OnHandled();

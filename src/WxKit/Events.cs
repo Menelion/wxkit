@@ -2,17 +2,17 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// The part of Event the generator cannot write: an event only exists while its handlers run.
+// The part of NativeEventArgs the generator cannot write: an event only exists while its handlers run.
 /// <remarks>
 /// An event only exists while its handlers run: after they return, every member throws
 /// <see cref="ObjectDisposedException"/>, so copy out anything you need later, such as before an
 /// <c>await</c>. A handler consumes its event unless it calls <see cref="Skip"/>, which lets
 /// wxWidgets keep processing it, so a command event reaches the parent windows.
 /// </remarks>
-public unsafe partial class Event : EventArgs {
+public unsafe partial class NativeEventArgs : EventArgs {
 	private WxkEvent* _native;
 
-	internal Event(WxkEvent* native) => _native = native;
+	internal NativeEventArgs(WxkEvent* native) => _native = native;
 
 	private protected WxkEvent* Handle {
 		get {
@@ -35,9 +35,9 @@ public unsafe partial class Event : EventArgs {
 /// <remarks>
 /// Paint on <see cref="DC"/>, which the event makes the first time a handler asks for it, and
 /// disposes when the handlers return. A handler that leaves the painting to wxWidgets, such as
-/// one on a control that draws itself, calls <see cref="Event.Skip"/> instead.
+/// one on a control that draws itself, calls <see cref="NativeEventArgs.Skip"/> instead.
 /// </remarks>
-public unsafe partial class PaintEvent {
+public unsafe partial class PaintEventArgs {
 	private PaintDC? _dc;
 
 	/// <summary>The DC to paint the window's client area on, which only lasts while the handlers run.</summary>
@@ -65,7 +65,7 @@ public unsafe partial class PaintEvent {
 /// Unlike other events, the window closes after the handlers return unless one of them calls
 /// <see cref="Veto"/>.
 /// </remarks>
-public unsafe partial class CloseEvent {
+public unsafe partial class CloseEventArgs {
 	/// <summary>Keeps the window open. Throws when <see cref="CanVeto"/> is false.</summary>
 	public void Veto(bool veto = true) {
 		if (veto && !CanVeto) throw new InvalidOperationException("This close cannot be vetoed.");

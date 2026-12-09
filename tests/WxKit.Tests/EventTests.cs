@@ -39,8 +39,8 @@ public class EventTests {
 	public Task CallsEveryHandlerAndStopsCallingRemovedOnes() => Gui.WithFrame(frame => {
 		TextCtrl text = new(frame);
 		List<string> calls = [];
-		EventHandler<CommandEvent> first = (_, _) => calls.Add("first");
-		EventHandler<CommandEvent> second = (_, _) => calls.Add("second");
+		EventHandler<CommandEventArgs> first = (_, _) => calls.Add("first");
+		EventHandler<CommandEventArgs> second = (_, _) => calls.Add("second");
 		text.TextChanged += first;
 		text.TextChanged += second;
 		text.Value = "one";
@@ -54,7 +54,7 @@ public class EventTests {
 	[Fact]
 	public Task MakesEventsUnusableAfterTheirHandlersReturn() => Gui.WithFrame(frame => {
 		TextCtrl text = new(frame);
-		CommandEvent? kept = null;
+		CommandEventArgs? kept = null;
 		text.TextChanged += (_, e) => kept = e;
 		text.Value = "kept";
 		Assert.NotNull(kept);
@@ -213,12 +213,12 @@ public class EventTests {
 	public Task TakesAHandlerForEachGesture() => Gui.WithFrame(frame => {
 		Panel panel = new(frame);
 		int gestures = 0;
-		EventHandler<PanGestureEvent> pan = (_, e) => gestures += e.Delta.X;
-		EventHandler<ZoomGestureEvent> zoom = (_, e) => gestures += (int)e.ZoomFactor;
-		EventHandler<RotateGestureEvent> rotate = (_, e) => gestures += (int)e.RotationAngle;
-		EventHandler<TwoFingerTapEvent> twoFingerTap = (_, e) => gestures += e.Position.X;
-		EventHandler<LongPressEvent> longPress = (_, e) => gestures += e.IsGestureStart ? 1 : 0;
-		EventHandler<PressAndTapEvent> pressAndTap = (_, e) => gestures += e.IsGestureEnd ? 1 : 0;
+		EventHandler<PanGestureEventArgs> pan = (_, e) => gestures += e.Delta.X;
+		EventHandler<ZoomGestureEventArgs> zoom = (_, e) => gestures += (int)e.ZoomFactor;
+		EventHandler<RotateGestureEventArgs> rotate = (_, e) => gestures += (int)e.RotationAngle;
+		EventHandler<TwoFingerTapEventArgs> twoFingerTap = (_, e) => gestures += e.Position.X;
+		EventHandler<LongPressEventArgs> longPress = (_, e) => gestures += e.IsGestureStart ? 1 : 0;
+		EventHandler<PressAndTapEventArgs> pressAndTap = (_, e) => gestures += e.IsGestureEnd ? 1 : 0;
 		panel.Panned += pan;
 		panel.Pinched += zoom;
 		panel.Rotated += rotate;
@@ -307,7 +307,7 @@ public class CloseTests {
 	[Fact]
 	public Task ClosesWhenTheLastHandlerIsRemoved() => Gui.Run(async () => {
 		Frame frame = new(null, "Removed");
-		EventHandler<CloseEvent> veto = (_, e) => e.Veto();
+		EventHandler<CloseEventArgs> veto = (_, e) => e.Veto();
 		frame.Closing += veto;
 		Assert.False(frame.Close());
 		frame.Closing -= veto;

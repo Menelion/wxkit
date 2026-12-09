@@ -31,7 +31,7 @@ public unsafe partial class DirPickerCtrl : PickerBase {
 	}
 
 	/// <summary>The user changed the directory selected in the control either using the button or using text control (see wxDIRP_USE_TEXTCTRL; note that in this case the event is fired only if the user's input is valid, e.g. an existing directory path).</summary>
-	public event EventHandler<FileDirPickerEvent>? PathChanged {
+	public event EventHandler<FileDirPickerEventArgs>? PathChanged {
 		add => AddHandler(EventType.DirPickerCtrlPathChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DirPickerCtrlPathChanged, StandardId.Any, StandardId.Any, value);
 	}

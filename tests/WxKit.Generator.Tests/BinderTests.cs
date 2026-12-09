@@ -174,6 +174,16 @@ public class BinderTests {
 		Assert.Same(Bound(result, "wxCommandEvent"), click.Type.EventClass);
 	}
 
+	// An event class is named as .NET names its events' arguments, with a name a tweak gives kept
+	// when it already ends in EventArgs, as wxEvent's must, since EventArgs is System.EventArgs.
+	[Fact]
+	public void NamesEventClassesEventArgs() {
+		Assert.Equal("CommandEventArgs", Bound(Bind(), "wxCommandEvent").Name);
+		Assert.Equal("ClickEventArgs", Bound(Bind(static tweaks => tweaks.Class("wxCommandEvent").Named("ClickEvent")), "wxCommandEvent").Name);
+		Assert.Equal("NativeEventArgs", Bound(Bind(static tweaks => tweaks.Class("wxEvent").Named("NativeEventArgs")), "wxEvent").Name);
+		Assert.Equal("Button", Bound(Bind(), "wxButton").Name);
+	}
+
 	// An event type is named for its event, after the class that sends it, except a Window's, and
 	// its shim function keeps the name its constant gives.
 	[Fact]

@@ -91,7 +91,8 @@ internal sealed class BoundClass(DoxygenClass source, ClassTweak tweak, HandleKi
 
 	public string CppName => Source.Name;
 
-	public string Name => Tweak.ManagedName ?? Naming.Type(Source.Name);
+	/// <summary>The managed name: an event class's ends in EventArgs, as <see cref="Naming.EventClass"/> says.</summary>
+	public string Name => Handle == HandleKind.Event ? Naming.EventClass(Tweak.ManagedName ?? Naming.Type(Source.Name)) : Tweak.ManagedName ?? Naming.Type(Source.Name);
 
 	/// <summary>The nearest ancestor WxKit also binds.</summary>
 	public BoundClass? Base { get; set; }

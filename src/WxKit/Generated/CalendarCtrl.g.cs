@@ -26,31 +26,31 @@ public unsafe partial class CalendarCtrl : Control {
 	}
 
 	/// <summary>A day was double clicked in the calendar, or chosen by pressing Return.</summary>
-	public event EventHandler<CalendarEvent>? DateActivated {
+	public event EventHandler<CalendarEventArgs>? DateActivated {
 		add => AddHandler(EventType.CalendarCtrlDateActivated, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.CalendarCtrlDateActivated, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The selected month (and/or year) changed.</summary>
-	public event EventHandler<CalendarEvent>? PageChanged {
+	public event EventHandler<CalendarEventArgs>? PageChanged {
 		add => AddHandler(EventType.CalendarCtrlPageChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.CalendarCtrlPageChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The selected date changed.</summary>
-	public event EventHandler<CalendarEvent>? SelectionChanged {
+	public event EventHandler<CalendarEventArgs>? SelectionChanged {
 		add => AddHandler(EventType.CalendarCtrlSelectionChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.CalendarCtrlSelectionChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>User clicked on the week of the year number (only generic).</summary>
-	public event EventHandler<CalendarEvent>? WeekClicked {
+	public event EventHandler<CalendarEventArgs>? WeekClicked {
 		add => AddHandler(EventType.CalendarCtrlWeekClicked, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.CalendarCtrlWeekClicked, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>User clicked on the week day header (only generic).</summary>
-	public event EventHandler<CalendarEvent>? WeekDayClicked {
+	public event EventHandler<CalendarEventArgs>? WeekDayClicked {
 		add => AddHandler(EventType.CalendarCtrlWeekDayClicked, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.CalendarCtrlWeekDayClicked, StandardId.Any, StandardId.Any, value);
 	}

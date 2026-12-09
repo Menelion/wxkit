@@ -99,79 +99,79 @@ public unsafe partial class WebView : Control {
 	}
 
 	/// <summary>Process a wxEVT_WEBVIEW_BROWSING_DATA_CLEARED event, generated when a ClearBrowsingData() operation completes. Use wxWebViewEvent::IsError() to check whether it succeeded.</summary>
-	public event EventHandler<WebViewEvent>? BrowsingDataCleared {
+	public event EventHandler<WebViewEventArgs>? BrowsingDataCleared {
 		add => AddHandler(EventType.WebViewBrowsingDataCleared, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WebViewBrowsingDataCleared, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_WEBVIEW_CREATED event, generated when the object is fully initialized. For the backends using asynchronous initialization, such as wxWebViewChromium, most of this class member functions can be only used once this event is received. Available only in wxWidgets 3.3.0 or later.</summary>
-	public event EventHandler<WebViewEvent>? Created {
+	public event EventHandler<WebViewEventArgs>? Created {
 		add => AddHandler(EventType.WebViewCreated, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WebViewCreated, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_WEBVIEW_FULLSCREEN_CHANGED event, generated when the page wants to enter or leave fullscreen. Use GetInt to get the status. Not implemented for the IE backend. Available only in wxWidgets 3.1.5 or later.</summary>
-	public event EventHandler<WebViewEvent>? FullScreenChanged {
+	public event EventHandler<WebViewEventArgs>? FullScreenChanged {
 		add => AddHandler(EventType.WebViewFullScreenChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WebViewFullScreenChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_WEBVIEW_LOADED event generated when the document is fully loaded and displayed. Note that if the displayed HTML document has several frames, one such event will be generated per frame.</summary>
-	public event EventHandler<WebViewEvent>? Loaded {
+	public event EventHandler<WebViewEventArgs>? Loaded {
 		add => AddHandler(EventType.WebViewLoaded, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WebViewLoaded, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_WEBVIEW_NAVIGATED event generated after it was confirmed that a resource would be requested. This event may not be vetoed. Note that if the displayed HTML document has several frames, one such event will be generated per frame.</summary>
-	public event EventHandler<WebViewEvent>? Navigated {
+	public event EventHandler<WebViewEventArgs>? Navigated {
 		add => AddHandler(EventType.WebViewNavigated, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WebViewNavigated, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_WEBVIEW_NAVIGATING event, generated before trying to get a resource. This event may be vetoed to prevent navigating to this resource. Note that if the displayed HTML document has several frames, one such event will be generated per frame.</summary>
-	public event EventHandler<WebViewEvent>? Navigating {
+	public event EventHandler<WebViewEventArgs>? Navigating {
 		add => AddHandler(EventType.WebViewNavigating, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WebViewNavigating, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_WEBVIEW_ERROR event generated when a navigation error occurs. The integer associated with this event will be a wxWebNavigationError item. The string associated with this event may contain a backend-specific more precise error message/code.</summary>
-	public event EventHandler<WebViewEvent>? NavigationFailed {
+	public event EventHandler<WebViewEventArgs>? NavigationFailed {
 		add => AddHandler(EventType.WebViewNavigationFailed, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WebViewNavigationFailed, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_WEBVIEW_NEWWINDOW_FEATURES event, generated when window features are available for the new window. For usage details see wxWebViewWindowFeatures. Available only in wxWidgets 3.3.0 or later.</summary>
-	public event EventHandler<WebViewEvent>? NewWindowFeatures {
+	public event EventHandler<WebViewEventArgs>? NewWindowFeatures {
 		add => AddHandler(EventType.WebViewNewWindowFeatures, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WebViewNewWindowFeatures, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_WEBVIEW_NEWWINDOW event, generated when a new window is created. You must handle this event if you want anything to happen, for example to load the page in a new window or tab. For usage details see wxWebViewWindowFeatures.</summary>
-	public event EventHandler<WebViewEvent>? NewWindowRequested {
+	public event EventHandler<WebViewEventArgs>? NewWindowRequested {
 		add => AddHandler(EventType.WebViewNewWindowRequested, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WebViewNewWindowRequested, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_WEBVIEW_PDF_SAVED event, generated when a PrintToPDF() operation completes. Use wxWebViewEvent::GetURL() to retrieve the output file path and wxWebViewEvent::IsError() to check whether the save succeeded. Only available in wxWidgets 3.3.3 or later.</summary>
-	public event EventHandler<WebViewEvent>? PdfSaved {
+	public event EventHandler<WebViewEventArgs>? PdfSaved {
 		add => AddHandler(EventType.WebViewPdfSaved, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WebViewPdfSaved, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_WEBVIEW_SCRIPT_MESSAGE_RECEIVED event. Available only in wxWidgets 3.1.5 or later. For usage details see AddScriptMessageHandler().</summary>
-	public event EventHandler<WebViewEvent>? ScriptMessageReceived {
+	public event EventHandler<WebViewEventArgs>? ScriptMessageReceived {
 		add => AddHandler(EventType.WebViewScriptMessageReceived, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WebViewScriptMessageReceived, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_WEBVIEW_TITLE_CHANGED event, generated when the page title changes. Use GetString to get the title.</summary>
-	public event EventHandler<WebViewEvent>? TitleChanged {
+	public event EventHandler<WebViewEventArgs>? TitleChanged {
 		add => AddHandler(EventType.WebViewTitleChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WebViewTitleChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_WEBVIEW_WINDOW_CLOSE_REQUESTED event, generated when a window is requested to be closed. Available only in wxWidgets 3.3.0 or later.</summary>
-	public event EventHandler<WebViewEvent>? WindowCloseRequested {
+	public event EventHandler<WebViewEventArgs>? WindowCloseRequested {
 		add => AddHandler(EventType.WebViewWindowCloseRequested, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WebViewWindowCloseRequested, StandardId.Any, StandardId.Any, value);
 	}

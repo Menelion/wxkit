@@ -44,7 +44,7 @@ public unsafe partial class FontPickerCtrl : PickerBase {
 	}
 
 	/// <summary>The user changed the font selected in the control either using the button or using text control (see wxFNTP_USE_TEXTCTRL; note that in this case the event is fired only if the user's input is valid, i.e. recognizable).</summary>
-	public event EventHandler<FontPickerEvent>? FontChanged {
+	public event EventHandler<FontPickerEventArgs>? FontChanged {
 		add => AddHandler(EventType.FontPickerCtrlFontChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.FontPickerCtrlFontChanged, StandardId.Any, StandardId.Any, value);
 	}

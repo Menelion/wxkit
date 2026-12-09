@@ -49,7 +49,7 @@ type ChecklistControl(parent: Window, texts: string seq) as this =
             items <- items |> Array.updateAt current { items[current] with IsDone = not items[current].IsDone }
             update ()
 
-    let onKeyDown (e: KeyEvent) =
+    let onKeyDown (e: KeyEventArgs) =
         match e.KeyCode with
         | KeyCode.Up -> moveTo (current - 1)
         | KeyCode.Down -> moveTo (current + 1)

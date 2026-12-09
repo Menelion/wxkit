@@ -77,67 +77,67 @@ public unsafe partial class TopLevelWindow : Window {
 	}
 
 	/// <summary>Process a wxEVT_CLOSE_WINDOW command event, supplying the member function. This event applies to wxFrame and wxDialog classes.</summary>
-	public event EventHandler<CloseEvent>? Closing {
+	public event EventHandler<CloseEventArgs>? Closing {
 		add => AddHandler(EventType.Closing, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.Closing, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DISPLAY_CHANGED event (the display resolution has changed). Only Windows sends it. See wxDisplayChangedEvent.</summary>
-	public event EventHandler<DisplayChangedEvent>? DisplayChanged {
+	public event EventHandler<DisplayChangedEventArgs>? DisplayChanged {
 		add => AddHandler(EventType.DisplayChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DisplayChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_FULLSCREEN event. See wxFullScreenEvent.</summary>
-	public event EventHandler<FullScreenEvent>? FullScreenChanged {
+	public event EventHandler<FullScreenEventArgs>? FullScreenChanged {
 		add => AddHandler(EventType.FullScreenChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.FullScreenChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_MAXIMIZE event. See wxMaximizeEvent.</summary>
-	public event EventHandler<MaximizeEvent>? Maximized {
+	public event EventHandler<MaximizeEventArgs>? Maximized {
 		add => AddHandler(EventType.Maximized, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.Maximized, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_MOVE_END event, which is generated when the user stops moving or sizing a window. wxMSW only. See wxMoveEvent.</summary>
-	public event EventHandler<MoveEvent>? MoveEnded {
+	public event EventHandler<MoveEventArgs>? MoveEnded {
 		add => AddHandler(EventType.MoveEnded, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.MoveEnded, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_MOVE_START event, which is generated when the user starts to move or size a window. wxMSW only. See wxMoveEvent.</summary>
-	public event EventHandler<MoveEvent>? MoveStarted {
+	public event EventHandler<MoveEventArgs>? MoveStarted {
 		add => AddHandler(EventType.MoveStarted, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.MoveStarted, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_MOVE event, which is generated when a window is moved. See wxMoveEvent.</summary>
-	public event EventHandler<MoveEvent>? Moved {
+	public event EventHandler<MoveEventArgs>? Moved {
 		add => AddHandler(EventType.Moved, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.Moved, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>System resumed from suspend: normally the application should restore the state in which it had been before the suspension. Linux and macOS only send it while PowerResource.Acquire(PowerResourceKind.System, reason, PowerBlockKind.Delay) holds the system. See wxPowerEvent.</summary>
-	public event EventHandler<PowerEvent>? PowerResumed {
+	public event EventHandler<PowerEventArgs>? PowerResumed {
 		add => AddHandler(EventType.PowerResumed, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.PowerResumed, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>System is about to suspend: normally the application should quickly (i.e. without user intervention) close all the open files and network connections here, possibly remembering them to reopen them later when the system is resumed. Linux and macOS only send it while PowerResource.Acquire(PowerResourceKind.System, reason, PowerBlockKind.Delay) holds the system. See wxPowerEvent.</summary>
-	public event EventHandler<PowerEvent>? PowerSuspended {
+	public event EventHandler<PowerEventArgs>? PowerSuspended {
 		add => AddHandler(EventType.PowerSuspended, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.PowerSuspended, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_SIZING event (the user is resizing the window). The event's Rect is the window's new bounds, in screen coordinates, and a handler can set it to other bounds. Only Windows sends it. See wxSizeEvent.</summary>
-	public event EventHandler<SizeEvent>? SizeChanging {
+	public event EventHandler<SizeEventArgs>? SizeChanging {
 		add => AddHandler(EventType.SizeChanging, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.SizeChanging, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_SHOW event. See wxShowEvent.</summary>
-	public event EventHandler<ShowEvent>? VisibilityChanged {
+	public event EventHandler<ShowEventArgs>? VisibilityChanged {
 		add => AddHandler(EventType.VisibilityChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.VisibilityChanged, StandardId.Any, StandardId.Any, value);
 	}

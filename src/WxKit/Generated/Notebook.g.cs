@@ -29,13 +29,13 @@ public unsafe partial class Notebook : BookCtrlBase {
 	}
 
 	/// <summary>The page selection was changed. Processes a wxEVT_NOTEBOOK_PAGE_CHANGED event.</summary>
-	public event EventHandler<BookCtrlEvent>? PageChanged {
+	public event EventHandler<BookCtrlEventArgs>? PageChanged {
 		add => AddHandler(EventType.NotebookPageChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.NotebookPageChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The page selection is about to be changed. Processes a wxEVT_NOTEBOOK_PAGE_CHANGING event. This event can be vetoed.</summary>
-	public event EventHandler<BookCtrlEvent>? PageChanging {
+	public event EventHandler<BookCtrlEventArgs>? PageChanging {
 		add => AddHandler(EventType.NotebookPageChanging, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.NotebookPageChanging, StandardId.Any, StandardId.Any, value);
 	}

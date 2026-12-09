@@ -38,7 +38,7 @@ public unsafe partial class CheckBox : Control {
 	}
 
 	/// <summary>Process a wxEVT_CHECKBOX event, when the checkbox is clicked.</summary>
-	public event EventHandler<CommandEvent>? CheckedChanged {
+	public event EventHandler<CommandEventArgs>? CheckedChanged {
 		add => AddHandler(EventType.CheckBoxCheckedChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.CheckBoxCheckedChanged, StandardId.Any, StandardId.Any, value);
 	}

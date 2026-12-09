@@ -25,19 +25,19 @@ public unsafe partial class Control : Window {
 	}
 
 	/// <summary>Some or all of the controls content was copied to the clipboard.</summary>
-	public event EventHandler<CommandEvent>? TextCopy {
+	public event EventHandler<CommandEventArgs>? TextCopy {
 		add => AddHandler(EventType.ControlTextCopy, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ControlTextCopy, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Some or all of the controls content was cut (i.e. copied and deleted).</summary>
-	public event EventHandler<CommandEvent>? TextCut {
+	public event EventHandler<CommandEventArgs>? TextCut {
 		add => AddHandler(EventType.ControlTextCut, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ControlTextCut, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Clipboard content was pasted into the control.</summary>
-	public event EventHandler<CommandEvent>? TextPaste {
+	public event EventHandler<CommandEventArgs>? TextPaste {
 		add => AddHandler(EventType.ControlTextPaste, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ControlTextPaste, StandardId.Any, StandardId.Any, value);
 	}

@@ -28,7 +28,7 @@ public unsafe partial class WebView {
 	/// <exception cref="InvalidOperationException">The project does not set <c>WxKitWebView</c>.</exception>
 	/// <exception cref="PlatformNotSupportedException">The system has no browser engine for it, as <see cref="IsAvailable"/> says.</exception>
 	public WebView(Window parent, string url = "about:blank", int id = StandardId.Any, Point? position = null, Size? size = null) : this(CreateNative(parent, url, id, position, size)) {
-		AddHandler<WebViewEvent>(EventType.WebViewScriptResult, StandardId.Any, StandardId.Any, OnScriptResult, this);
+		AddHandler<WebViewEventArgs>(EventType.WebViewScriptResult, StandardId.Any, StandardId.Any, OnScriptResult, this);
 		Created += OnCreated;
 		Loaded += OnFirstPageDone;
 		NavigationFailed += OnFirstPageDone;
@@ -128,13 +128,13 @@ public unsafe partial class WebView {
 	// sends it before it starts to load the page the web view was made with, and a script run
 	// before that page has loaded can come back as null, or not at all, so on Windows the scripts
 	// given until then wait for it.
-	private void OnCreated(object? sender, WebViewEvent e) {
+	private void OnCreated(object? sender, WebViewEventArgs e) {
 		e.Skip();
 		if (OperatingSystem.IsWindows()) _isLoadingFirstPage = true;
 		else RunWaiting();
 	}
 
-	private void OnFirstPageDone(object? sender, WebViewEvent e) {
+	private void OnFirstPageDone(object? sender, WebViewEventArgs e) {
 		e.Skip();
 		if (!_isLoadingFirstPage) return;
 		_isLoadingFirstPage = false;
@@ -177,14 +177,14 @@ public unsafe partial class WebView {
 		return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), application, "WebView2");
 	}
 
-	private void OnScriptResult(object? sender, WebViewEvent e) {
+	private void OnScriptResult(object? sender, WebViewEventArgs e) {
 		if (!_scripts.Remove(e.Request, out TaskCompletionSource<string>? completion)) return;
 		if (e.IsError) completion.SetException(new InvalidOperationException(e.Text.Length > 0 ? e.Text : "The script could not run."));
 		else completion.SetResult(e.Text);
 	}
 }
 
-public unsafe partial class WebViewEvent {
+public unsafe partial class WebViewEventArgs {
 	// The number ExecuteScriptAsync gave the script whose result this is.
 	internal long Request => WxKitNative.WebViewEventGetRequest(Handle);
 }

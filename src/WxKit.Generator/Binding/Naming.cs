@@ -229,7 +229,7 @@ internal static partial class Naming {
 		{ "ACCELERATORCHANGE", "AcceleratorChange" },
 		// Words in enum members that the headers run together.
 		{ "TASKBAR", "TaskBar" },
-		// UI stays in upper case, as in UpdateUIEvent.
+		// UI stays in upper case, as in UpdateUIEventArgs.
 		{ "UI", "UI" },
 		{ "DROPHILITED", "DropHighlighted" },
 		{ "FIXEDPITCH", "FixedPitch" },
@@ -637,6 +637,14 @@ internal static partial class Naming {
 
 	/// <summary>wxButton to Button.</summary>
 	public static string Type(string name) => Acronyms(Respell(name.StartsWith("wx", StringComparison.Ordinal) ? name[2..] : name));
+
+	/// <summary>
+	/// An event class's name, MouseEvent (from wxMouseEvent) to MouseEventArgs: .NET names what its
+	/// events pass their handlers EventArgs, so a handler takes (object? sender, MouseEventArgs e). A
+	/// name a tweak gives that already ends in EventArgs is kept. wxEvent itself would be EventArgs,
+	/// System.EventArgs's name, so a tweak names it.
+	/// </summary>
+	public static string EventClass(string name) => name.EndsWith("EventArgs", StringComparison.Ordinal) ? name : name + "Args";
 
 	/// <summary>A method or property name, respelled. A leading digit is spelled out, as Get3StateValue gives ThreeStateValue.</summary>
 	public static string Member(string name) => Singular(Acronyms(Respell(name.Length > 0 && char.IsDigit(name[0]) ? Digits[name[0] - '0'] + name[1..] : name)));

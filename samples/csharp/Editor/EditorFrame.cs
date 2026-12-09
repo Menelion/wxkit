@@ -114,7 +114,7 @@ internal sealed class EditorFrame : Frame {
 		return bar;
 	}
 
-	private void OnUpdateUi(object? sender, UpdateUIEvent e) {
+	private void OnUpdateUi(object? sender, UpdateUIEventArgs e) {
 		switch (e.Id) {
 			case StandardId.Undo:
 				e.IsEnabled = _text.CanUndo;
@@ -168,7 +168,7 @@ internal sealed class EditorFrame : Frame {
 
 	// A close the user asks for waits for an answer about unsaved changes, which may mean saving,
 	// so it is vetoed, and the window closes itself once the answer allows it.
-	private void OnClosing(object? sender, CloseEvent e) {
+	private void OnClosing(object? sender, CloseEventArgs e) {
 		if (!e.CanVeto || !_text.IsModified) return;
 		e.Veto();
 		_ = CloseWhenConfirmedAsync();

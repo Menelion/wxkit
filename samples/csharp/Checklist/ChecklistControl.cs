@@ -44,7 +44,7 @@ internal sealed class ChecklistControl : Panel {
 
 	private int RowHeight => CharHeight + 8;
 
-	private void OnKeyDown(object? sender, KeyEvent e) {
+	private void OnKeyDown(object? sender, KeyEventArgs e) {
 		switch (e.KeyCode) {
 			case KeyCode.Up:
 				MoveTo(_current - 1);

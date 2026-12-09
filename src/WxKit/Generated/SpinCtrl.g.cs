@@ -45,7 +45,7 @@ public unsafe partial class SpinCtrl : Control {
 	}
 
 	/// <summary>Process a wxEVT_SPINCTRL event, which is generated whenever the numeric value of the spin control is updated.</summary>
-	public event EventHandler<SpinEvent>? ValueChanged {
+	public event EventHandler<SpinEventArgs>? ValueChanged {
 		add => AddHandler(EventType.SpinCtrlValueChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.SpinCtrlValueChanged, StandardId.Any, StandardId.Any, value);
 	}

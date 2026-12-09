@@ -32,19 +32,19 @@ public unsafe partial class SpinButton : Control {
 	}
 
 	/// <summary>Generated whenever pressing an arrow changed the spin button value.</summary>
-	public event EventHandler<SpinEvent>? Spin {
+	public event EventHandler<SpinEventArgs>? Spin {
 		add => AddHandler(EventType.SpinButtonSpin, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.SpinButtonSpin, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Generated whenever pressing right/down arrow changed the spin button value.</summary>
-	public event EventHandler<SpinEvent>? SpinDown {
+	public event EventHandler<SpinEventArgs>? SpinDown {
 		add => AddHandler(EventType.SpinButtonSpinDown, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.SpinButtonSpinDown, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Generated whenever pressing left/up arrow changed the spin button value.</summary>
-	public event EventHandler<SpinEvent>? SpinUp {
+	public event EventHandler<SpinEventArgs>? SpinUp {
 		add => AddHandler(EventType.SpinButtonSpinUp, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.SpinButtonSpinUp, StandardId.Any, StandardId.Any, value);
 	}

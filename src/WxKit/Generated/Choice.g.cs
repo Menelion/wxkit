@@ -57,7 +57,7 @@ public unsafe partial class Choice : Control {
 	}
 
 	/// <summary>Process a wxEVT_CHOICE event, when an item on the list is selected.</summary>
-	public event EventHandler<CommandEvent>? SelectionChanged {
+	public event EventHandler<CommandEventArgs>? SelectionChanged {
 		add => AddHandler(EventType.ChoiceSelectionChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ChoiceSelectionChanged, StandardId.Any, StandardId.Any, value);
 	}

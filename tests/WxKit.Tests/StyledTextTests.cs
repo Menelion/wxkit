@@ -106,10 +106,10 @@ public class StyledTextTests {
 	// Scintilla numbers the modifier keys its own way, which an event gives as KeyModifiers.
 	[Fact]
 	public void ConvertsScintillasModifiers() {
-		Assert.Equal(KeyModifiers.None, StyledTextEvent.FromScintilla(0));
-		Assert.Equal(KeyModifiers.Shift, StyledTextEvent.FromScintilla(1));
-		Assert.Equal(KeyModifiers.Control | KeyModifiers.Alt, StyledTextEvent.FromScintilla(2 | 4));
-		Assert.Equal(KeyModifiers.Meta, StyledTextEvent.FromScintilla(8));
-		Assert.Equal(KeyModifiers.RawControl | KeyModifiers.Shift, StyledTextEvent.FromScintilla(16 | 1));
+		Assert.Equal(KeyModifiers.None, StyledTextEventArgs.FromScintilla(0));
+		Assert.Equal(KeyModifiers.Shift, StyledTextEventArgs.FromScintilla(1));
+		Assert.Equal(KeyModifiers.Control | KeyModifiers.Alt, StyledTextEventArgs.FromScintilla(2 | 4));
+		Assert.Equal(KeyModifiers.Meta, StyledTextEventArgs.FromScintilla(8));
+		Assert.Equal(KeyModifiers.RawControl | KeyModifiers.Shift, StyledTextEventArgs.FromScintilla(16 | 1));
 	}
 }

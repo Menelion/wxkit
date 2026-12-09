@@ -15,31 +15,31 @@ public unsafe partial class FindReplaceDialog : Dialog {
 	}
 
 	/// <summary>The dialog is being destroyed, any pointers to it cannot be used any longer.</summary>
-	public event EventHandler<FindDialogEvent>? FindClosed {
+	public event EventHandler<FindDialogEventArgs>? FindClosed {
 		add => AddHandler(EventType.FindReplaceDialogFindClosed, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.FindReplaceDialogFindClosed, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Find next button was pressed in the dialog.</summary>
-	public event EventHandler<FindDialogEvent>? FindNextRequested {
+	public event EventHandler<FindDialogEventArgs>? FindNextRequested {
 		add => AddHandler(EventType.FindReplaceDialogFindNextRequested, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.FindReplaceDialogFindNextRequested, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Find button was pressed in the dialog.</summary>
-	public event EventHandler<FindDialogEvent>? FindRequested {
+	public event EventHandler<FindDialogEventArgs>? FindRequested {
 		add => AddHandler(EventType.FindReplaceDialogFindRequested, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.FindReplaceDialogFindRequested, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Replace all button was pressed in the dialog.</summary>
-	public event EventHandler<FindDialogEvent>? ReplaceAllRequested {
+	public event EventHandler<FindDialogEventArgs>? ReplaceAllRequested {
 		add => AddHandler(EventType.FindReplaceDialogReplaceAllRequested, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.FindReplaceDialogReplaceAllRequested, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Replace button was pressed in the dialog.</summary>
-	public event EventHandler<FindDialogEvent>? ReplaceRequested {
+	public event EventHandler<FindDialogEventArgs>? ReplaceRequested {
 		add => AddHandler(EventType.FindReplaceDialogReplaceRequested, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.FindReplaceDialogReplaceRequested, StandardId.Any, StandardId.Any, value);
 	}

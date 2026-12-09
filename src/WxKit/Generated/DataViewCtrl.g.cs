@@ -86,109 +86,109 @@ public unsafe partial class DataViewCtrl : Control {
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_COLUMN_HEADER_CLICK event.</summary>
-	public event EventHandler<DataViewEvent>? ColumnHeaderClick {
+	public event EventHandler<DataViewEventArgs>? ColumnHeaderClick {
 		add => AddHandler(EventType.DataViewCtrlColumnHeaderClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DataViewCtrlColumnHeaderClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_COLUMN_HEADER_RIGHT_CLICK event.</summary>
-	public event EventHandler<DataViewEvent>? ColumnHeaderRightClick {
+	public event EventHandler<DataViewEventArgs>? ColumnHeaderRightClick {
 		add => AddHandler(EventType.DataViewCtrlColumnHeaderRightClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DataViewCtrlColumnHeaderRightClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_COLUMN_REORDERED event.</summary>
-	public event EventHandler<DataViewEvent>? ColumnReordered {
+	public event EventHandler<DataViewEventArgs>? ColumnReordered {
 		add => AddHandler(EventType.DataViewCtrlColumnReordered, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DataViewCtrlColumnReordered, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_COLUMN_SORTED event.</summary>
-	public event EventHandler<DataViewEvent>? ColumnSorted {
+	public event EventHandler<DataViewEventArgs>? ColumnSorted {
 		add => AddHandler(EventType.DataViewCtrlColumnSorted, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DataViewCtrlColumnSorted, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_ACTIVATED event. This event is triggered by double clicking an item or pressing some special key (usually "Enter") when it is focused.</summary>
-	public event EventHandler<DataViewEvent>? ItemActivated {
+	public event EventHandler<DataViewEventArgs>? ItemActivated {
 		add => AddHandler(EventType.DataViewCtrlItemActivated, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DataViewCtrlItemActivated, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_BEGIN_DRAG event which is generated when the user starts dragging a valid item. This event must be processed and wxDataViewEvent::SetDataObject() must be called to actually start dragging the item.</summary>
-	public event EventHandler<DataViewEvent>? ItemBeginDrag {
+	public event EventHandler<DataViewEventArgs>? ItemBeginDrag {
 		add => AddHandler(EventType.DataViewCtrlItemBeginDrag, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DataViewCtrlItemBeginDrag, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_COLLAPSED event.</summary>
-	public event EventHandler<DataViewEvent>? ItemCollapsed {
+	public event EventHandler<DataViewEventArgs>? ItemCollapsed {
 		add => AddHandler(EventType.DataViewCtrlItemCollapsed, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DataViewCtrlItemCollapsed, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_COLLAPSING event.</summary>
-	public event EventHandler<DataViewEvent>? ItemCollapsing {
+	public event EventHandler<DataViewEventArgs>? ItemCollapsing {
 		add => AddHandler(EventType.DataViewCtrlItemCollapsing, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DataViewCtrlItemCollapsing, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_CONTEXT_MENU event generated when the user right clicks inside the control. Notice that this menu is generated even if the click didn't occur on any valid item, in this case wxDataViewEvent::GetItem() simply returns an invalid item.</summary>
-	public event EventHandler<DataViewEvent>? ItemContextMenu {
+	public event EventHandler<DataViewEventArgs>? ItemContextMenu {
 		add => AddHandler(EventType.DataViewCtrlItemContextMenu, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DataViewCtrlItemContextMenu, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_DROP event.</summary>
-	public event EventHandler<DataViewEvent>? ItemDrop {
+	public event EventHandler<DataViewEventArgs>? ItemDrop {
 		add => AddHandler(EventType.DataViewCtrlItemDrop, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DataViewCtrlItemDrop, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_DROP_POSSIBLE event.</summary>
-	public event EventHandler<DataViewEvent>? ItemDropPossible {
+	public event EventHandler<DataViewEventArgs>? ItemDropPossible {
 		add => AddHandler(EventType.DataViewCtrlItemDropPossible, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DataViewCtrlItemDropPossible, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_EDITING_DONE event.</summary>
-	public event EventHandler<DataViewEvent>? ItemEditingDone {
+	public event EventHandler<DataViewEventArgs>? ItemEditingDone {
 		add => AddHandler(EventType.DataViewCtrlItemEditingDone, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DataViewCtrlItemEditingDone, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_EDITING_STARTED event.</summary>
-	public event EventHandler<DataViewEvent>? ItemEditingStarted {
+	public event EventHandler<DataViewEventArgs>? ItemEditingStarted {
 		add => AddHandler(EventType.DataViewCtrlItemEditingStarted, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DataViewCtrlItemEditingStarted, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_START_EDITING event. This event can be vetoed in order to prevent editing on an item by item basis.</summary>
-	public event EventHandler<DataViewEvent>? ItemEditingStarting {
+	public event EventHandler<DataViewEventArgs>? ItemEditingStarting {
 		add => AddHandler(EventType.DataViewCtrlItemEditingStarting, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DataViewCtrlItemEditingStarting, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_EXPANDED event.</summary>
-	public event EventHandler<DataViewEvent>? ItemExpanded {
+	public event EventHandler<DataViewEventArgs>? ItemExpanded {
 		add => AddHandler(EventType.DataViewCtrlItemExpanded, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DataViewCtrlItemExpanded, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_EXPANDING event.</summary>
-	public event EventHandler<DataViewEvent>? ItemExpanding {
+	public event EventHandler<DataViewEventArgs>? ItemExpanding {
 		add => AddHandler(EventType.DataViewCtrlItemExpanding, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DataViewCtrlItemExpanding, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_VALUE_CHANGED event.</summary>
-	public event EventHandler<DataViewEvent>? ItemValueChanged {
+	public event EventHandler<DataViewEventArgs>? ItemValueChanged {
 		add => AddHandler(EventType.DataViewCtrlItemValueChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DataViewCtrlItemValueChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_SELECTION_CHANGED event.</summary>
-	public event EventHandler<DataViewEvent>? SelectionChanged {
+	public event EventHandler<DataViewEventArgs>? SelectionChanged {
 		add => AddHandler(EventType.DataViewCtrlSelectionChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DataViewCtrlSelectionChanged, StandardId.Any, StandardId.Any, value);
 	}

@@ -47,13 +47,13 @@ public unsafe partial class Dialog : TopLevelWindow {
 	}
 
 	/// <summary>Process a wxEVT_INIT_DIALOG event. See wxInitDialogEvent.</summary>
-	public event EventHandler<InitDialogEvent>? Initializing {
+	public event EventHandler<InitDialogEventArgs>? Initializing {
 		add => AddHandler(EventType.DialogInitializing, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DialogInitializing, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_WINDOW_MODAL_DIALOG_CLOSED event (a dialog ShowWindowModal() showed has been closed). See wxWindowModalDialogEvent.</summary>
-	public event EventHandler<WindowModalDialogEvent>? WindowModalClosed {
+	public event EventHandler<WindowModalDialogEventArgs>? WindowModalClosed {
 		add => AddHandler(EventType.DialogWindowModalClosed, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DialogWindowModalClosed, StandardId.Any, StandardId.Any, value);
 	}

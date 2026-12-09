@@ -68,61 +68,61 @@ public unsafe partial class Slider : Control {
 	}
 
 	/// <summary>Process wxEVT_SCROLL_BOTTOM scroll-to-bottom events (maximum position).</summary>
-	public event EventHandler<ScrollEvent>? ScrollBottom {
+	public event EventHandler<ScrollEventArgs>? ScrollBottom {
 		add => AddHandler(EventType.ScrollBottom, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ScrollBottom, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process wxEVT_SCROLL_CHANGED end of scrolling events (MSW only).</summary>
-	public event EventHandler<ScrollEvent>? ScrollChanged {
+	public event EventHandler<ScrollEventArgs>? ScrollChanged {
 		add => AddHandler(EventType.ScrollChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ScrollChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process wxEVT_SCROLL_LINEDOWN line down events.</summary>
-	public event EventHandler<ScrollEvent>? ScrollLineDown {
+	public event EventHandler<ScrollEventArgs>? ScrollLineDown {
 		add => AddHandler(EventType.ScrollLineDown, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ScrollLineDown, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process wxEVT_SCROLL_LINEUP line up events.</summary>
-	public event EventHandler<ScrollEvent>? ScrollLineUp {
+	public event EventHandler<ScrollEventArgs>? ScrollLineUp {
 		add => AddHandler(EventType.ScrollLineUp, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ScrollLineUp, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process wxEVT_SCROLL_PAGEDOWN page down events.</summary>
-	public event EventHandler<ScrollEvent>? ScrollPageDown {
+	public event EventHandler<ScrollEventArgs>? ScrollPageDown {
 		add => AddHandler(EventType.ScrollPageDown, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ScrollPageDown, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process wxEVT_SCROLL_PAGEUP page up events.</summary>
-	public event EventHandler<ScrollEvent>? ScrollPageUp {
+	public event EventHandler<ScrollEventArgs>? ScrollPageUp {
 		add => AddHandler(EventType.ScrollPageUp, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ScrollPageUp, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process wxEVT_SCROLL_THUMBRELEASE thumb release events.</summary>
-	public event EventHandler<ScrollEvent>? ScrollThumbRelease {
+	public event EventHandler<ScrollEventArgs>? ScrollThumbRelease {
 		add => AddHandler(EventType.ScrollThumbRelease, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ScrollThumbRelease, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process wxEVT_SCROLL_THUMBTRACK thumbtrack events (frequent events sent as the user drags the thumbtrack).</summary>
-	public event EventHandler<ScrollEvent>? ScrollThumbTrack {
+	public event EventHandler<ScrollEventArgs>? ScrollThumbTrack {
 		add => AddHandler(EventType.ScrollThumbTrack, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ScrollThumbTrack, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process wxEVT_SCROLL_TOP scroll-to-top events (minimum position).</summary>
-	public event EventHandler<ScrollEvent>? ScrollTop {
+	public event EventHandler<ScrollEventArgs>? ScrollTop {
 		add => AddHandler(EventType.ScrollTop, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ScrollTop, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process wxEVT_SLIDER which is generated after any change of wxSlider position in addition to one of the events above. Notice that the handler of this event receives a wxCommandEvent as argument and not wxScrollEvent, as all the other handlers.</summary>
-	public event EventHandler<CommandEvent>? ValueChanged {
+	public event EventHandler<CommandEventArgs>? ValueChanged {
 		add => AddHandler(EventType.SliderValueChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.SliderValueChanged, StandardId.Any, StandardId.Any, value);
 	}

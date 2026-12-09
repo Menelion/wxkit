@@ -238,7 +238,7 @@ sealed record WxKit.AccessibleRow : IEquatable<AccessibleRow>
     Selected = 8388608
     SelfVoicing = 16777216
     Unavailable = 33554432
-class WxKit.ActivateEvent : Event
+class WxKit.ActivateEventArgs : NativeEventArgs
     ActivationReason ActivationReason { get; }
     bool IsActive { get; }
 enum WxKit.ActivationReason : int
@@ -533,7 +533,7 @@ class WxKit.BookCtrlBase : Control
     void AdvanceSelection(bool forward = true)
     void SetImages(IEnumerable<Bitmap> images)
     void SetPageSize(Size size)
-class WxKit.BookCtrlEvent : NotifyEvent
+class WxKit.BookCtrlEventArgs : NotifyEventArgs
     int OldSelection { get; }
 enum WxKit.Border : int
     Default = 0
@@ -577,7 +577,7 @@ class WxKit.Button : AnyButton
     ButtonStyle Style { get; set; }
     Window? SetDefault()
     bool IsAuthenticationNeeded { get; set; }
-    event EventHandler<CommandEvent>? Click
+    event EventHandler<CommandEventArgs>? Click
     static Size GetDefaultSize(Window? window = null)
 [Flags] enum WxKit.ButtonStyle : long
     AlwaysShowScrollBar = 8388608
@@ -612,11 +612,11 @@ class WxKit.CalendarCtrl : Control
     DateTime? Date { get; set; }
     bool EnableMonthChange(bool enable = true)
     bool SetDateRange(DateTime? earliest = null, DateTime? latest = null)
-    event EventHandler<CalendarEvent>? DateActivated
-    event EventHandler<CalendarEvent>? PageChanged
-    event EventHandler<CalendarEvent>? SelectionChanged
-    event EventHandler<CalendarEvent>? WeekClicked
-    event EventHandler<CalendarEvent>? WeekDayClicked
+    event EventHandler<CalendarEventArgs>? DateActivated
+    event EventHandler<CalendarEventArgs>? PageChanged
+    event EventHandler<CalendarEventArgs>? SelectionChanged
+    event EventHandler<CalendarEventArgs>? WeekClicked
+    event EventHandler<CalendarEventArgs>? WeekDayClicked
     void EnableHolidayDisplay(bool display = true)
     void Mark(int day, bool mark)
     void ResetAttributes(int day)
@@ -644,7 +644,7 @@ class WxKit.CalendarCtrl : Control
     TabTraversal = 524288
     VerticalScrollBar = -2147483648
     WantsChars = 262144
-class WxKit.CalendarEvent : DateEvent
+class WxKit.CalendarEventArgs : DateEventArgs
     DayOfWeek DayOfWeek { get; }
 enum WxKit.CalendarHitTestResult : int
     Day = 2
@@ -664,7 +664,7 @@ class WxKit.CheckBox : Control
     bool IsChecked { get; set; }
     bool IsThirdStateAllowedForUser { get; }
     bool IsThreeState { get; }
-    event EventHandler<CommandEvent>? CheckedChanged
+    event EventHandler<CommandEventArgs>? CheckedChanged
 enum WxKit.CheckBoxState : int
     Checked = 1
     Unchecked = 0
@@ -692,9 +692,9 @@ class WxKit.CheckListBox : ListBox
     CheckListBox(Window parent, IEnumerable<string>? choices = null, int id = -1, Point? position = null, Size? size = null, ListBoxStyle style = ListBoxStyle.None)
     IReadOnlyList<int> CheckedItems { get; }
     bool IsChecked(int item)
-    event EventHandler<CommandEvent>? ItemCheckedChanged
+    event EventHandler<CommandEventArgs>? ItemCheckedChanged
     void Check(int item, bool check = true)
-class WxKit.ChildFocusEvent : CommandEvent
+class WxKit.ChildFocusEventArgs : CommandEventArgs
     Window? Window { get; }
 class WxKit.Choice : Control, IItemContainer
     Choice(Window parent, IEnumerable<string>? choices = null, int id = -1, Point? position = null, Size? size = null, ChoiceStyle style = ChoiceStyle.None)
@@ -702,7 +702,7 @@ class WxKit.Choice : Control, IItemContainer
     IReadOnlyList<string> Strings { get; }
     bool IsEmpty { get; }
     bool IsSorted { get; }
-    event EventHandler<CommandEvent>? SelectionChanged
+    event EventHandler<CommandEventArgs>? SelectionChanged
     int Append(IEnumerable<string> items)
     int Append(string item)
     int Append(string item, object? data)
@@ -742,8 +742,8 @@ class WxKit.Choicebook : BookCtrlBase
     Choice? ChoiceCtrl { get; }
     Choicebook(Window parent, int id = -1, Point? position = null, Size? size = null, ChoicebookStyle style = ChoicebookStyle.None)
     ChoicebookStyle Style { get; set; }
-    event EventHandler<BookCtrlEvent>? PageChanged
-    event EventHandler<BookCtrlEvent>? PageChanging
+    event EventHandler<BookCtrlEventArgs>? PageChanged
+    event EventHandler<BookCtrlEventArgs>? PageChanging
 [Flags] enum WxKit.ChoicebookStyle : long
     AlwaysShowScrollBar = 8388608
     BorderNone = 2097152
@@ -792,7 +792,7 @@ sealed class WxKit.ClipboardContent
     string? Html { get; set; }
     string? Text { get; set; }
     void Add(DataFormat format, ReadOnlySpan<byte> data)
-class WxKit.CloseEvent : Event
+class WxKit.CloseEventArgs : NativeEventArgs
     bool CanVeto { get; }
     bool IsLoggingOff { get; }
     bool IsVetoed { get; }
@@ -803,10 +803,10 @@ class WxKit.CollapsiblePane : Control
     Window? Pane { get; }
     bool IsCollapsed { get; set; }
     bool IsExpanded { get; }
-    event EventHandler<CollapsiblePaneEvent>? CollapsedChanged
-    event EventHandler<NavigationKeyEvent>? NavigationKey
+    event EventHandler<CollapsiblePaneEventArgs>? CollapsedChanged
+    event EventHandler<NavigationKeyEventArgs>? NavigationKey
     void Expand()
-class WxKit.CollapsiblePaneEvent : CommandEvent
+class WxKit.CollapsiblePaneEventArgs : CommandEventArgs
     bool IsCollapsed { get; }
 [Flags] enum WxKit.CollapsiblePaneStyle : long
     AlwaysShowScrollBar = 8388608
@@ -848,16 +848,16 @@ class WxKit.ColorData : NativeObject
 class WxKit.ColorDialog : Dialog
     ColorData? ColorData { get; }
     ColorDialog(Window? parent, ColorData? data = null)
-    event EventHandler<ColorDialogEvent>? ColorChanged
-class WxKit.ColorDialogEvent : CommandEvent
+    event EventHandler<ColorDialogEventArgs>? ColorChanged
+class WxKit.ColorDialogEventArgs : CommandEventArgs
     Color? Color { get; }
 class WxKit.ColorPickerCtrl : PickerBase
     Color? Color { get; set; }
     ColorPickerCtrl(Window parent, Color? color = null, int id = -1, Point? position = null, Size? size = null, ColorPickerCtrlStyle style = ColorPickerCtrlStyle.None)
     ColorPickerCtrlStyle Style { get; set; }
-    event EventHandler<ColorPickerEvent>? ColorChanged
-    event EventHandler<ColorPickerEvent>? CurrentColorChanged
-    event EventHandler<ColorPickerEvent>? DialogCanceled
+    event EventHandler<ColorPickerEventArgs>? ColorChanged
+    event EventHandler<ColorPickerEventArgs>? CurrentColorChanged
+    event EventHandler<ColorPickerEventArgs>? DialogCanceled
 [Flags] enum WxKit.ColorPickerCtrlStyle : long
     AlwaysShowScrollBar = 8388608
     BorderNone = 2097152
@@ -876,7 +876,7 @@ class WxKit.ColorPickerCtrl : PickerBase
     UseTextCtrl = 2
     VerticalScrollBar = -2147483648
     WantsChars = 262144
-class WxKit.ColorPickerEvent : CommandEvent
+class WxKit.ColorPickerEventArgs : CommandEventArgs
     Color? Color { get; }
 static class WxKit.ColumnWidth
     const int AutoSize = -2
@@ -899,11 +899,11 @@ class WxKit.ComboBox : Control, IItemContainer
     bool IsSorted { get; }
     bool IsTextEmpty { get; }
     bool SetMargins(int left, int top = -1)
-    event EventHandler<CommandEvent>? DropDownClosed
-    event EventHandler<CommandEvent>? DropDownOpened
-    event EventHandler<CommandEvent>? SelectionChanged
-    event EventHandler<CommandEvent>? TextChanged
-    event EventHandler<CommandEvent>? TextEnter
+    event EventHandler<CommandEventArgs>? DropDownClosed
+    event EventHandler<CommandEventArgs>? DropDownOpened
+    event EventHandler<CommandEventArgs>? SelectionChanged
+    event EventHandler<CommandEventArgs>? TextChanged
+    event EventHandler<CommandEventArgs>? TextEnter
     int Append(IEnumerable<string> items)
     int Append(string item)
     int Append(string item, object? data)
@@ -967,7 +967,7 @@ class WxKit.ComboBox : Control, IItemContainer
     TabTraversal = 524288
     VerticalScrollBar = -2147483648
     WantsChars = 262144
-class WxKit.CommandEvent : Event
+class WxKit.CommandEventArgs : NativeEventArgs
     bool IsChecked { get; }
     bool IsSelection { get; }
     int Selection { get; }
@@ -982,16 +982,16 @@ class WxKit.CommandLinkButton : Button
 enum WxKit.ContentProtection : int
     Enabled = 1
     None = 0
-class WxKit.ContextMenuEvent : CommandEvent
+class WxKit.ContextMenuEventArgs : CommandEventArgs
     Point Position { get; }
 class WxKit.Control : Window
     Control(Window parent, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
     Size GetSizeFromText(string text)
     Size GetSizeFromTextSize(Size textSize)
     bool SetLabelMarkup(string markup)
-    event EventHandler<CommandEvent>? TextCopy
-    event EventHandler<CommandEvent>? TextCut
-    event EventHandler<CommandEvent>? TextPaste
+    event EventHandler<CommandEventArgs>? TextCopy
+    event EventHandler<CommandEventArgs>? TextCut
+    event EventHandler<CommandEventArgs>? TextPaste
     static string EscapeMnemonics(string text)
     static string RemoveMnemonics(string text)
     string LabelText { get; set; }
@@ -1208,24 +1208,24 @@ class WxKit.DataViewCtrl : Control
     bool IsSelected(DataViewItem item)
     bool SetAlternateRowColor(Color? color)
     bool SetRowHeight(int rowHeight)
-    event EventHandler<DataViewEvent>? ColumnHeaderClick
-    event EventHandler<DataViewEvent>? ColumnHeaderRightClick
-    event EventHandler<DataViewEvent>? ColumnReordered
-    event EventHandler<DataViewEvent>? ColumnSorted
-    event EventHandler<DataViewEvent>? ItemActivated
-    event EventHandler<DataViewEvent>? ItemBeginDrag
-    event EventHandler<DataViewEvent>? ItemCollapsed
-    event EventHandler<DataViewEvent>? ItemCollapsing
-    event EventHandler<DataViewEvent>? ItemContextMenu
-    event EventHandler<DataViewEvent>? ItemDrop
-    event EventHandler<DataViewEvent>? ItemDropPossible
-    event EventHandler<DataViewEvent>? ItemEditingDone
-    event EventHandler<DataViewEvent>? ItemEditingStarted
-    event EventHandler<DataViewEvent>? ItemEditingStarting
-    event EventHandler<DataViewEvent>? ItemExpanded
-    event EventHandler<DataViewEvent>? ItemExpanding
-    event EventHandler<DataViewEvent>? ItemValueChanged
-    event EventHandler<DataViewEvent>? SelectionChanged
+    event EventHandler<DataViewEventArgs>? ColumnHeaderClick
+    event EventHandler<DataViewEventArgs>? ColumnHeaderRightClick
+    event EventHandler<DataViewEventArgs>? ColumnReordered
+    event EventHandler<DataViewEventArgs>? ColumnSorted
+    event EventHandler<DataViewEventArgs>? ItemActivated
+    event EventHandler<DataViewEventArgs>? ItemBeginDrag
+    event EventHandler<DataViewEventArgs>? ItemCollapsed
+    event EventHandler<DataViewEventArgs>? ItemCollapsing
+    event EventHandler<DataViewEventArgs>? ItemContextMenu
+    event EventHandler<DataViewEventArgs>? ItemDrop
+    event EventHandler<DataViewEventArgs>? ItemDropPossible
+    event EventHandler<DataViewEventArgs>? ItemEditingDone
+    event EventHandler<DataViewEventArgs>? ItemEditingStarted
+    event EventHandler<DataViewEventArgs>? ItemEditingStarting
+    event EventHandler<DataViewEventArgs>? ItemExpanded
+    event EventHandler<DataViewEventArgs>? ItemExpanding
+    event EventHandler<DataViewEventArgs>? ItemValueChanged
+    event EventHandler<DataViewEventArgs>? SelectionChanged
     int ColumnCount { get; }
     int CountPerPage { get; }
     int GetColumnPosition(DataViewColumn column)
@@ -1263,7 +1263,7 @@ class WxKit.DataViewCtrl : Control
     VerticalRules = 8
     VerticalScrollBar = -2147483648
     WantsChars = 262144
-class WxKit.DataViewEvent : NotifyEvent
+class WxKit.DataViewEventArgs : NotifyEventArgs
     DataViewColumn? DataViewColumn { get; }
     DataViewItem Item { get; }
     DragFlags DragFlags { get; set; }
@@ -1395,13 +1395,13 @@ abstract class WxKit.DataViewVirtualListModel : DataViewModel
     void NotifyRowPrepended()
     void NotifyRowValueChanged(int row, int column)
     void Reset(int count)
-class WxKit.DateEvent : CommandEvent
+class WxKit.DateEventArgs : CommandEventArgs
     DateTime? Date { get; }
 class WxKit.DatePickerCtrl : Control
     DatePickerCtrl(Window parent, DateTime? date = null, int id = -1, Point? position = null, Size? size = null, DatePickerCtrlStyle style = DatePickerCtrlStyle.ShowCentury)
     DatePickerCtrlStyle Style { get; set; }
     DateTime? Value { get; set; }
-    event EventHandler<DateEvent>? DateChanged
+    event EventHandler<DateEventArgs>? DateChanged
     void SetNullText(string text)
     void SetRange(DateTime? earliest, DateTime? latest)
 [Flags] enum WxKit.DatePickerCtrlStyle : long
@@ -1437,8 +1437,8 @@ class WxKit.Dialog : TopLevelWindow, IDisposable
     Window? ContentWindow { get; }
     bool IsMainButtonId(int id)
     bool IsModal { get; }
-    event EventHandler<InitDialogEvent>? Initializing
-    event EventHandler<WindowModalDialogEvent>? WindowModalClosed
+    event EventHandler<InitDialogEventArgs>? Initializing
+    event EventHandler<WindowModalDialogEventArgs>? WindowModalClosed
     int AffirmativeId { get; set; }
     int EscapeId { get; set; }
     int ReturnCode { get; set; }
@@ -1509,7 +1509,7 @@ class WxKit.DirDialog : Dialog
 class WxKit.DirPickerCtrl : PickerBase
     DirPickerCtrl(Window parent, string path = "", string? message = null, int id = -1, Point? position = null, Size? size = null, DirPickerCtrlStyle? style = null)
     DirPickerCtrlStyle Style { get; set; }
-    event EventHandler<FileDirPickerEvent>? PathChanged
+    event EventHandler<FileDirPickerEventArgs>? PathChanged
     string Path { get; set; }
     void SetInitialDirectory(string directory)
 [Flags] enum WxKit.DirPickerCtrlStyle : long
@@ -1556,8 +1556,8 @@ sealed record WxKit.Display : IEquatable<Display>
     static bool op_Inequality(Display? left, Display? right)
     string Name { get; init; }
     void Deconstruct(out int Index, out string Name, out Rect Bounds, out Rect WorkArea, out bool IsPrimary, out double ScaleFactor)
-class WxKit.DisplayChangedEvent : Event
-class WxKit.DpiChangedEvent : Event
+class WxKit.DisplayChangedEventArgs : NativeEventArgs
+class WxKit.DpiChangedEventArgs : NativeEventArgs
     Point Scale(Point point)
     Rect Scale(Rect rect)
     Size NewDpi { get; }
@@ -1588,7 +1588,7 @@ sealed class WxKit.DropEventArgs : DragEventArgs
     byte[]? Data { get; }
     string? Html { get; }
     string? Text { get; }
-class WxKit.DropFilesEvent : Event
+class WxKit.DropFilesEventArgs : NativeEventArgs
     IReadOnlyList<string> Files { get; }
     Point Position { get; }
 sealed class WxKit.DropTarget
@@ -1638,351 +1638,342 @@ sealed class WxKit.EmbeddedTranslationsLoader : TranslationsLoader
     EmbeddedTranslationsLoader(IEnumerable<Assembly> assemblies)
     override IEnumerable<string> GetAvailableTranslations(string domain)
     override byte[]? LoadCatalog(string domain, string language)
-class WxKit.EraseEvent : Event
-class WxKit.Event : EventArgs
-    EvtHandler? EventObject { get; }
-    bool IsSkipped { get; }
-    bool ShouldPropagate()
-    int Id { get; }
-    int StopPropagation()
-    long Timestamp { get; }
-    void ResumePropagation(int propagationLevel)
-    void Skip(bool skip = true)
+class WxKit.EraseEventArgs : NativeEventArgs
 static class WxKit.EventType
-    static EventType<ActivateEvent> ActivateApp { get; }
-    static EventType<ActivateEvent> Activated { get; }
-    static EventType<BookCtrlEvent> ChoicebookPageChanged { get; }
-    static EventType<BookCtrlEvent> ChoicebookPageChanging { get; }
-    static EventType<BookCtrlEvent> ListbookPageChanged { get; }
-    static EventType<BookCtrlEvent> ListbookPageChanging { get; }
-    static EventType<BookCtrlEvent> NotebookPageChanged { get; }
-    static EventType<BookCtrlEvent> NotebookPageChanging { get; }
-    static EventType<BookCtrlEvent> ToolbookPageChanged { get; }
-    static EventType<BookCtrlEvent> ToolbookPageChanging { get; }
-    static EventType<BookCtrlEvent> TreebookNodeCollapsed { get; }
-    static EventType<BookCtrlEvent> TreebookNodeExpanded { get; }
-    static EventType<BookCtrlEvent> TreebookPageChanged { get; }
-    static EventType<BookCtrlEvent> TreebookPageChanging { get; }
-    static EventType<CalendarEvent> CalendarCtrlDateActivated { get; }
-    static EventType<CalendarEvent> CalendarCtrlPageChanged { get; }
-    static EventType<CalendarEvent> CalendarCtrlSelectionChanged { get; }
-    static EventType<CalendarEvent> CalendarCtrlWeekClicked { get; }
-    static EventType<CalendarEvent> CalendarCtrlWeekDayClicked { get; }
-    static EventType<ChildFocusEvent> ChildFocused { get; }
-    static EventType<CloseEvent> Closing { get; }
-    static EventType<CloseEvent> EndSession { get; }
-    static EventType<CloseEvent> QueryEndSession { get; }
-    static EventType<CollapsiblePaneEvent> CollapsiblePaneCollapsedChanged { get; }
-    static EventType<ColorDialogEvent> ColorDialogColorChanged { get; }
-    static EventType<ColorPickerEvent> ColorPickerCtrlColorChanged { get; }
-    static EventType<ColorPickerEvent> ColorPickerCtrlCurrentColorChanged { get; }
-    static EventType<ColorPickerEvent> ColorPickerCtrlDialogCanceled { get; }
-    static EventType<CommandEvent> ButtonClick { get; }
-    static EventType<CommandEvent> CheckBoxCheckedChanged { get; }
-    static EventType<CommandEvent> CheckListBoxItemCheckedChanged { get; }
-    static EventType<CommandEvent> ChoiceSelectionChanged { get; }
-    static EventType<CommandEvent> ComboBoxDropDownClosed { get; }
-    static EventType<CommandEvent> ComboBoxDropDownOpened { get; }
-    static EventType<CommandEvent> ComboBoxSelectionChanged { get; }
-    static EventType<CommandEvent> CommandEnter { get; }
-    static EventType<CommandEvent> CommandGotFocus { get; }
-    static EventType<CommandEvent> CommandLeftClick { get; }
-    static EventType<CommandEvent> CommandLeftDoubleClick { get; }
-    static EventType<CommandEvent> CommandLostFocus { get; }
-    static EventType<CommandEvent> CommandRightClick { get; }
-    static EventType<CommandEvent> ControlTextCopy { get; }
-    static EventType<CommandEvent> ControlTextCut { get; }
-    static EventType<CommandEvent> ControlTextPaste { get; }
-    static EventType<CommandEvent> ListBoxItemDoubleClicked { get; }
-    static EventType<CommandEvent> ListBoxSelectionChanged { get; }
-    static EventType<CommandEvent> MenuItemClick { get; }
-    static EventType<CommandEvent> NotificationMessageActionSelected { get; }
-    static EventType<CommandEvent> NotificationMessageClick { get; }
-    static EventType<CommandEvent> NotificationMessageDismissed { get; }
-    static EventType<CommandEvent> RadioBoxSelectionChanged { get; }
-    static EventType<CommandEvent> RadioButtonSelected { get; }
-    static EventType<CommandEvent> SearchCtrlSearchCanceled { get; }
-    static EventType<CommandEvent> SearchCtrlSearchRequested { get; }
-    static EventType<CommandEvent> SliderValueChanged { get; }
-    static EventType<CommandEvent> TextChanged { get; }
-    static EventType<CommandEvent> TextCtrlMaxLengthReached { get; }
-    static EventType<CommandEvent> TextCtrlUrlClicked { get; }
-    static EventType<CommandEvent> TextEnter { get; }
-    static EventType<CommandEvent> ToggleButtonToggled { get; }
-    static EventType<CommandEvent> ToolBarToolClicked { get; }
-    static EventType<CommandEvent> ToolBarToolDropDown { get; }
-    static EventType<CommandEvent> ToolBarToolHovered { get; }
-    static EventType<CommandEvent> ToolBarToolRightClicked { get; }
-    static EventType<ContextMenuEvent> ContextMenu { get; }
-    static EventType<DataViewEvent> DataViewCacheHint { get; }
-    static EventType<DataViewEvent> DataViewCtrlColumnHeaderClick { get; }
-    static EventType<DataViewEvent> DataViewCtrlColumnHeaderRightClick { get; }
-    static EventType<DataViewEvent> DataViewCtrlColumnReordered { get; }
-    static EventType<DataViewEvent> DataViewCtrlColumnSorted { get; }
-    static EventType<DataViewEvent> DataViewCtrlItemActivated { get; }
-    static EventType<DataViewEvent> DataViewCtrlItemBeginDrag { get; }
-    static EventType<DataViewEvent> DataViewCtrlItemCollapsed { get; }
-    static EventType<DataViewEvent> DataViewCtrlItemCollapsing { get; }
-    static EventType<DataViewEvent> DataViewCtrlItemContextMenu { get; }
-    static EventType<DataViewEvent> DataViewCtrlItemDrop { get; }
-    static EventType<DataViewEvent> DataViewCtrlItemDropPossible { get; }
-    static EventType<DataViewEvent> DataViewCtrlItemEditingDone { get; }
-    static EventType<DataViewEvent> DataViewCtrlItemEditingStarted { get; }
-    static EventType<DataViewEvent> DataViewCtrlItemEditingStarting { get; }
-    static EventType<DataViewEvent> DataViewCtrlItemExpanded { get; }
-    static EventType<DataViewEvent> DataViewCtrlItemExpanding { get; }
-    static EventType<DataViewEvent> DataViewCtrlItemValueChanged { get; }
-    static EventType<DataViewEvent> DataViewCtrlSelectionChanged { get; }
-    static EventType<DateEvent> DatePickerCtrlDateChanged { get; }
-    static EventType<DateEvent> TimePickerCtrlTimeChanged { get; }
-    static EventType<DisplayChangedEvent> DisplayChanged { get; }
-    static EventType<DpiChangedEvent> DpiChanged { get; }
-    static EventType<DropFilesEvent> DropFiles { get; }
-    static EventType<EraseEvent> EraseBackground { get; }
-    static EventType<Event> MouseCaptureChanged { get; }
-    static EventType<Event> MouseCaptureLost { get; }
-    static EventType<FileCtrlEvent> FileCtrlFileActivated { get; }
-    static EventType<FileCtrlEvent> FileCtrlFilterChanged { get; }
-    static EventType<FileCtrlEvent> FileCtrlFolderChanged { get; }
-    static EventType<FileCtrlEvent> FileCtrlSelectionChanged { get; }
-    static EventType<FileDirPickerEvent> DirPickerCtrlPathChanged { get; }
-    static EventType<FileDirPickerEvent> FilePickerCtrlPathChanged { get; }
-    static EventType<FindDialogEvent> FindReplaceDialogFindClosed { get; }
-    static EventType<FindDialogEvent> FindReplaceDialogFindNextRequested { get; }
-    static EventType<FindDialogEvent> FindReplaceDialogFindRequested { get; }
-    static EventType<FindDialogEvent> FindReplaceDialogReplaceAllRequested { get; }
-    static EventType<FindDialogEvent> FindReplaceDialogReplaceRequested { get; }
-    static EventType<FocusEvent> GotFocus { get; }
-    static EventType<FocusEvent> LostFocus { get; }
-    static EventType<FontPickerEvent> FontPickerCtrlFontChanged { get; }
-    static EventType<FullScreenEvent> FullScreenChanged { get; }
-    static EventType<HelpEvent> HelpRequested { get; }
-    static EventType<HyperlinkEvent> HyperlinkCtrlClick { get; }
-    static EventType<IdleEvent> Idle { get; }
-    static EventType<InitDialogEvent> DialogInitializing { get; }
-    static EventType<KeyEvent> CharHook { get; }
-    static EventType<KeyEvent> CharTyped { get; }
-    static EventType<KeyEvent> HotKeyPressed { get; }
-    static EventType<KeyEvent> KeyDown { get; }
-    static EventType<KeyEvent> KeyUp { get; }
-    static EventType<ListEvent> ListCtrlAllItemsDeleted { get; }
-    static EventType<ListEvent> ListCtrlBeginDrag { get; }
-    static EventType<ListEvent> ListCtrlBeginLabelEdit { get; }
-    static EventType<ListEvent> ListCtrlBeginRightDrag { get; }
-    static EventType<ListEvent> ListCtrlCacheHint { get; }
-    static EventType<ListEvent> ListCtrlColumnBeginDrag { get; }
-    static EventType<ListEvent> ListCtrlColumnClick { get; }
-    static EventType<ListEvent> ListCtrlColumnDragging { get; }
-    static EventType<ListEvent> ListCtrlColumnEndDrag { get; }
-    static EventType<ListEvent> ListCtrlColumnRightClick { get; }
-    static EventType<ListEvent> ListCtrlEndLabelEdit { get; }
-    static EventType<ListEvent> ListCtrlItemActivated { get; }
-    static EventType<ListEvent> ListCtrlItemChecked { get; }
-    static EventType<ListEvent> ListCtrlItemDeleted { get; }
-    static EventType<ListEvent> ListCtrlItemDeselected { get; }
-    static EventType<ListEvent> ListCtrlItemFocused { get; }
-    static EventType<ListEvent> ListCtrlItemInserted { get; }
-    static EventType<ListEvent> ListCtrlItemKeyDown { get; }
-    static EventType<ListEvent> ListCtrlItemMiddleClick { get; }
-    static EventType<ListEvent> ListCtrlItemRightClick { get; }
-    static EventType<ListEvent> ListCtrlItemSelected { get; }
-    static EventType<ListEvent> ListCtrlItemUnchecked { get; }
-    static EventType<LongPressEvent> LongPressed { get; }
-    static EventType<MaximizeEvent> Maximized { get; }
-    static EventType<MenuEvent> FrameMenuClosed { get; }
-    static EventType<MenuEvent> FrameMenuHighlighted { get; }
-    static EventType<MenuEvent> FrameMenuOpened { get; }
-    static EventType<MinimizeEvent> FrameMinimized { get; }
-    static EventType<MouseEvent> Aux1DoubleClick { get; }
-    static EventType<MouseEvent> Aux1Down { get; }
-    static EventType<MouseEvent> Aux1Up { get; }
-    static EventType<MouseEvent> Aux2DoubleClick { get; }
-    static EventType<MouseEvent> Aux2Down { get; }
-    static EventType<MouseEvent> Aux2Up { get; }
-    static EventType<MouseEvent> LeftDoubleClick { get; }
-    static EventType<MouseEvent> LeftDown { get; }
-    static EventType<MouseEvent> LeftUp { get; }
-    static EventType<MouseEvent> Magnify { get; }
-    static EventType<MouseEvent> MiddleDoubleClick { get; }
-    static EventType<MouseEvent> MiddleDown { get; }
-    static EventType<MouseEvent> MiddleUp { get; }
-    static EventType<MouseEvent> MouseEntered { get; }
-    static EventType<MouseEvent> MouseLeft { get; }
-    static EventType<MouseEvent> MouseMoved { get; }
-    static EventType<MouseEvent> MouseWheel { get; }
-    static EventType<MouseEvent> RightDoubleClick { get; }
-    static EventType<MouseEvent> RightDown { get; }
-    static EventType<MouseEvent> RightUp { get; }
-    static EventType<MoveEvent> MoveEnded { get; }
-    static EventType<MoveEvent> MoveStarted { get; }
-    static EventType<MoveEvent> Moved { get; }
-    static EventType<MoveEvent> Moving { get; }
-    static EventType<NavigationKeyEvent> NavigationKey { get; }
-    static EventType<PaintEvent> Paint { get; }
-    static EventType<PanGestureEvent> Panned { get; }
-    static EventType<PowerEvent> PowerResumed { get; }
-    static EventType<PowerEvent> PowerSuspended { get; }
-    static EventType<PressAndTapEvent> PressedAndTapped { get; }
-    static EventType<RotateGestureEvent> Rotated { get; }
-    static EventType<ScrollEvent> ScrollBar { get; }
-    static EventType<ScrollEvent> ScrollBottom { get; }
-    static EventType<ScrollEvent> ScrollChanged { get; }
-    static EventType<ScrollEvent> ScrollLineDown { get; }
-    static EventType<ScrollEvent> ScrollLineUp { get; }
-    static EventType<ScrollEvent> ScrollPageDown { get; }
-    static EventType<ScrollEvent> ScrollPageUp { get; }
-    static EventType<ScrollEvent> ScrollThumbRelease { get; }
-    static EventType<ScrollEvent> ScrollThumbTrack { get; }
-    static EventType<ScrollEvent> ScrollTop { get; }
-    static EventType<ScrollWinEvent> ScrolledWindowScrollWinBottom { get; }
-    static EventType<ScrollWinEvent> ScrolledWindowScrollWinLineDown { get; }
-    static EventType<ScrollWinEvent> ScrolledWindowScrollWinLineUp { get; }
-    static EventType<ScrollWinEvent> ScrolledWindowScrollWinPageDown { get; }
-    static EventType<ScrollWinEvent> ScrolledWindowScrollWinPageUp { get; }
-    static EventType<ScrollWinEvent> ScrolledWindowScrollWinThumbRelease { get; }
-    static EventType<ScrollWinEvent> ScrolledWindowScrollWinThumbTrack { get; }
-    static EventType<ScrollWinEvent> ScrolledWindowScrollWinTop { get; }
-    static EventType<SetCursorEvent> CursorRequested { get; }
-    static EventType<ShowEvent> VisibilityChanged { get; }
-    static EventType<SizeEvent> SizeChanged { get; }
-    static EventType<SizeEvent> SizeChanging { get; }
-    static EventType<SpinDoubleEvent> SpinCtrlDoubleValueChanged { get; }
-    static EventType<SpinEvent> SpinButtonSpin { get; }
-    static EventType<SpinEvent> SpinButtonSpinDown { get; }
-    static EventType<SpinEvent> SpinButtonSpinUp { get; }
-    static EventType<SpinEvent> SpinCtrlValueChanged { get; }
-    static EventType<SplitterEvent> SplitterWindowSashDoubleClicked { get; }
-    static EventType<SplitterEvent> SplitterWindowSashPositionChanged { get; }
-    static EventType<SplitterEvent> SplitterWindowSashPositionChanging { get; }
-    static EventType<SplitterEvent> SplitterWindowSashPositionResizing { get; }
-    static EventType<SplitterEvent> SplitterWindowWindowRemoved { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlAutoCompleteCanceled { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlAutoCompleteCharDeleted { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlAutoCompleteCompleted { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlAutoCompleteSelected { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlAutoCompleteSelectionChanged { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlCallTipClick { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlChanged { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlCharAdded { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlClipboardCopying { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlClipboardPasting { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlDoubleClick { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlDragOver { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlDragStarting { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlDwellEnded { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlDwellStarted { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlHotSpotClick { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlHotSpotDoubleClick { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlHotSpotReleaseClick { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlIndicatorClick { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlIndicatorReleased { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlMacroRecorded { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlMarginClick { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlMarginRightClick { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlModified { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlPainted { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlReadOnlyModifyAttempt { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlSavePointLeft { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlSavePointReached { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlShowNeeded { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlStyleNeeded { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlTextDropping { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlUIUpdated { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlUserListSelected { get; }
-    static EventType<StyledTextEvent> StyledTextCtrlZoomed { get; }
-    static EventType<SystemColorsChangedEvent> SystemColorsChanged { get; }
-    static EventType<SystemMetricChangedEvent> SystemMetricChanged { get; }
-    static EventType<TaskBarIconEvent> TaskBarIconClick { get; }
-    static EventType<TaskBarIconEvent> TaskBarIconLeftDoubleClick { get; }
-    static EventType<TaskBarIconEvent> TaskBarIconLeftDown { get; }
-    static EventType<TaskBarIconEvent> TaskBarIconLeftUp { get; }
-    static EventType<TaskBarIconEvent> TaskBarIconMouseMoved { get; }
-    static EventType<TaskBarIconEvent> TaskBarIconRightDoubleClick { get; }
-    static EventType<TaskBarIconEvent> TaskBarIconRightDown { get; }
-    static EventType<TaskBarIconEvent> TaskBarIconRightUp { get; }
-    static EventType<TimerEvent> TimerTick { get; }
-    static EventType<TreeEvent> GenericDirCtrlFileActivated { get; }
-    static EventType<TreeEvent> GenericDirCtrlSelectionChanged { get; }
-    static EventType<TreeEvent> TreeCtrlBeginDrag { get; }
-    static EventType<TreeEvent> TreeCtrlBeginLabelEdit { get; }
-    static EventType<TreeEvent> TreeCtrlBeginRightDrag { get; }
-    static EventType<TreeEvent> TreeCtrlEndDrag { get; }
-    static EventType<TreeEvent> TreeCtrlEndLabelEdit { get; }
-    static EventType<TreeEvent> TreeCtrlItemActivated { get; }
-    static EventType<TreeEvent> TreeCtrlItemCollapsed { get; }
-    static EventType<TreeEvent> TreeCtrlItemCollapsing { get; }
-    static EventType<TreeEvent> TreeCtrlItemContextMenu { get; }
-    static EventType<TreeEvent> TreeCtrlItemDeleted { get; }
-    static EventType<TreeEvent> TreeCtrlItemExpanded { get; }
-    static EventType<TreeEvent> TreeCtrlItemExpanding { get; }
-    static EventType<TreeEvent> TreeCtrlItemInfoRequested { get; }
-    static EventType<TreeEvent> TreeCtrlItemInfoSet { get; }
-    static EventType<TreeEvent> TreeCtrlItemKeyDown { get; }
-    static EventType<TreeEvent> TreeCtrlItemMiddleClick { get; }
-    static EventType<TreeEvent> TreeCtrlItemRightClick { get; }
-    static EventType<TreeEvent> TreeCtrlItemToolTipRequested { get; }
-    static EventType<TreeEvent> TreeCtrlSelectionChanged { get; }
-    static EventType<TreeEvent> TreeCtrlSelectionChanging { get; }
-    static EventType<TreeEvent> TreeCtrlStateImageClick { get; }
-    static EventType<TreeListEvent> TreeListCtrlColumnSorted { get; }
-    static EventType<TreeListEvent> TreeListCtrlItemActivated { get; }
-    static EventType<TreeListEvent> TreeListCtrlItemChecked { get; }
-    static EventType<TreeListEvent> TreeListCtrlItemContextMenu { get; }
-    static EventType<TreeListEvent> TreeListCtrlItemExpanded { get; }
-    static EventType<TreeListEvent> TreeListCtrlItemExpanding { get; }
-    static EventType<TreeListEvent> TreeListCtrlSelectionChanged { get; }
-    static EventType<TwoFingerTapEvent> TwoFingerTapped { get; }
-    static EventType<UpdateUIEvent> UpdateUI { get; }
-    static EventType<WebViewEvent> WebViewBrowsingDataCleared { get; }
-    static EventType<WebViewEvent> WebViewCreated { get; }
-    static EventType<WebViewEvent> WebViewFullScreenChanged { get; }
-    static EventType<WebViewEvent> WebViewLoaded { get; }
-    static EventType<WebViewEvent> WebViewNavigated { get; }
-    static EventType<WebViewEvent> WebViewNavigating { get; }
-    static EventType<WebViewEvent> WebViewNavigationFailed { get; }
-    static EventType<WebViewEvent> WebViewNewWindowFeatures { get; }
-    static EventType<WebViewEvent> WebViewNewWindowRequested { get; }
-    static EventType<WebViewEvent> WebViewPdfSaved { get; }
-    static EventType<WebViewEvent> WebViewScriptMessageReceived { get; }
-    static EventType<WebViewEvent> WebViewScriptResult { get; }
-    static EventType<WebViewEvent> WebViewTitleChanged { get; }
-    static EventType<WebViewEvent> WebViewWindowCloseRequested { get; }
-    static EventType<WindowModalDialogEvent> DialogWindowModalClosed { get; }
-    static EventType<WizardEvent> WizardBeforePageChanged { get; }
-    static EventType<WizardEvent> WizardCanceling { get; }
-    static EventType<WizardEvent> WizardFinished { get; }
-    static EventType<WizardEvent> WizardHelp { get; }
-    static EventType<WizardEvent> WizardPageChanged { get; }
-    static EventType<WizardEvent> WizardPageChanging { get; }
-    static EventType<WizardEvent> WizardPageShown { get; }
-    static EventType<ZoomGestureEvent> Pinched { get; }
-sealed class WxKit.EventType`1<TEvent>
+    static EventType<ActivateEventArgs> ActivateApp { get; }
+    static EventType<ActivateEventArgs> Activated { get; }
+    static EventType<BookCtrlEventArgs> ChoicebookPageChanged { get; }
+    static EventType<BookCtrlEventArgs> ChoicebookPageChanging { get; }
+    static EventType<BookCtrlEventArgs> ListbookPageChanged { get; }
+    static EventType<BookCtrlEventArgs> ListbookPageChanging { get; }
+    static EventType<BookCtrlEventArgs> NotebookPageChanged { get; }
+    static EventType<BookCtrlEventArgs> NotebookPageChanging { get; }
+    static EventType<BookCtrlEventArgs> ToolbookPageChanged { get; }
+    static EventType<BookCtrlEventArgs> ToolbookPageChanging { get; }
+    static EventType<BookCtrlEventArgs> TreebookNodeCollapsed { get; }
+    static EventType<BookCtrlEventArgs> TreebookNodeExpanded { get; }
+    static EventType<BookCtrlEventArgs> TreebookPageChanged { get; }
+    static EventType<BookCtrlEventArgs> TreebookPageChanging { get; }
+    static EventType<CalendarEventArgs> CalendarCtrlDateActivated { get; }
+    static EventType<CalendarEventArgs> CalendarCtrlPageChanged { get; }
+    static EventType<CalendarEventArgs> CalendarCtrlSelectionChanged { get; }
+    static EventType<CalendarEventArgs> CalendarCtrlWeekClicked { get; }
+    static EventType<CalendarEventArgs> CalendarCtrlWeekDayClicked { get; }
+    static EventType<ChildFocusEventArgs> ChildFocused { get; }
+    static EventType<CloseEventArgs> Closing { get; }
+    static EventType<CloseEventArgs> EndSession { get; }
+    static EventType<CloseEventArgs> QueryEndSession { get; }
+    static EventType<CollapsiblePaneEventArgs> CollapsiblePaneCollapsedChanged { get; }
+    static EventType<ColorDialogEventArgs> ColorDialogColorChanged { get; }
+    static EventType<ColorPickerEventArgs> ColorPickerCtrlColorChanged { get; }
+    static EventType<ColorPickerEventArgs> ColorPickerCtrlCurrentColorChanged { get; }
+    static EventType<ColorPickerEventArgs> ColorPickerCtrlDialogCanceled { get; }
+    static EventType<CommandEventArgs> ButtonClick { get; }
+    static EventType<CommandEventArgs> CheckBoxCheckedChanged { get; }
+    static EventType<CommandEventArgs> CheckListBoxItemCheckedChanged { get; }
+    static EventType<CommandEventArgs> ChoiceSelectionChanged { get; }
+    static EventType<CommandEventArgs> ComboBoxDropDownClosed { get; }
+    static EventType<CommandEventArgs> ComboBoxDropDownOpened { get; }
+    static EventType<CommandEventArgs> ComboBoxSelectionChanged { get; }
+    static EventType<CommandEventArgs> CommandEnter { get; }
+    static EventType<CommandEventArgs> CommandGotFocus { get; }
+    static EventType<CommandEventArgs> CommandLeftClick { get; }
+    static EventType<CommandEventArgs> CommandLeftDoubleClick { get; }
+    static EventType<CommandEventArgs> CommandLostFocus { get; }
+    static EventType<CommandEventArgs> CommandRightClick { get; }
+    static EventType<CommandEventArgs> ControlTextCopy { get; }
+    static EventType<CommandEventArgs> ControlTextCut { get; }
+    static EventType<CommandEventArgs> ControlTextPaste { get; }
+    static EventType<CommandEventArgs> ListBoxItemDoubleClicked { get; }
+    static EventType<CommandEventArgs> ListBoxSelectionChanged { get; }
+    static EventType<CommandEventArgs> MenuItemClick { get; }
+    static EventType<CommandEventArgs> NotificationMessageActionSelected { get; }
+    static EventType<CommandEventArgs> NotificationMessageClick { get; }
+    static EventType<CommandEventArgs> NotificationMessageDismissed { get; }
+    static EventType<CommandEventArgs> RadioBoxSelectionChanged { get; }
+    static EventType<CommandEventArgs> RadioButtonSelected { get; }
+    static EventType<CommandEventArgs> SearchCtrlSearchCanceled { get; }
+    static EventType<CommandEventArgs> SearchCtrlSearchRequested { get; }
+    static EventType<CommandEventArgs> SliderValueChanged { get; }
+    static EventType<CommandEventArgs> TextChanged { get; }
+    static EventType<CommandEventArgs> TextCtrlMaxLengthReached { get; }
+    static EventType<CommandEventArgs> TextCtrlUrlClicked { get; }
+    static EventType<CommandEventArgs> TextEnter { get; }
+    static EventType<CommandEventArgs> ToggleButtonToggled { get; }
+    static EventType<CommandEventArgs> ToolBarToolClicked { get; }
+    static EventType<CommandEventArgs> ToolBarToolDropDown { get; }
+    static EventType<CommandEventArgs> ToolBarToolHovered { get; }
+    static EventType<CommandEventArgs> ToolBarToolRightClicked { get; }
+    static EventType<ContextMenuEventArgs> ContextMenu { get; }
+    static EventType<DataViewEventArgs> DataViewCacheHint { get; }
+    static EventType<DataViewEventArgs> DataViewCtrlColumnHeaderClick { get; }
+    static EventType<DataViewEventArgs> DataViewCtrlColumnHeaderRightClick { get; }
+    static EventType<DataViewEventArgs> DataViewCtrlColumnReordered { get; }
+    static EventType<DataViewEventArgs> DataViewCtrlColumnSorted { get; }
+    static EventType<DataViewEventArgs> DataViewCtrlItemActivated { get; }
+    static EventType<DataViewEventArgs> DataViewCtrlItemBeginDrag { get; }
+    static EventType<DataViewEventArgs> DataViewCtrlItemCollapsed { get; }
+    static EventType<DataViewEventArgs> DataViewCtrlItemCollapsing { get; }
+    static EventType<DataViewEventArgs> DataViewCtrlItemContextMenu { get; }
+    static EventType<DataViewEventArgs> DataViewCtrlItemDrop { get; }
+    static EventType<DataViewEventArgs> DataViewCtrlItemDropPossible { get; }
+    static EventType<DataViewEventArgs> DataViewCtrlItemEditingDone { get; }
+    static EventType<DataViewEventArgs> DataViewCtrlItemEditingStarted { get; }
+    static EventType<DataViewEventArgs> DataViewCtrlItemEditingStarting { get; }
+    static EventType<DataViewEventArgs> DataViewCtrlItemExpanded { get; }
+    static EventType<DataViewEventArgs> DataViewCtrlItemExpanding { get; }
+    static EventType<DataViewEventArgs> DataViewCtrlItemValueChanged { get; }
+    static EventType<DataViewEventArgs> DataViewCtrlSelectionChanged { get; }
+    static EventType<DateEventArgs> DatePickerCtrlDateChanged { get; }
+    static EventType<DateEventArgs> TimePickerCtrlTimeChanged { get; }
+    static EventType<DisplayChangedEventArgs> DisplayChanged { get; }
+    static EventType<DpiChangedEventArgs> DpiChanged { get; }
+    static EventType<DropFilesEventArgs> DropFiles { get; }
+    static EventType<EraseEventArgs> EraseBackground { get; }
+    static EventType<FileCtrlEventArgs> FileCtrlFileActivated { get; }
+    static EventType<FileCtrlEventArgs> FileCtrlFilterChanged { get; }
+    static EventType<FileCtrlEventArgs> FileCtrlFolderChanged { get; }
+    static EventType<FileCtrlEventArgs> FileCtrlSelectionChanged { get; }
+    static EventType<FileDirPickerEventArgs> DirPickerCtrlPathChanged { get; }
+    static EventType<FileDirPickerEventArgs> FilePickerCtrlPathChanged { get; }
+    static EventType<FindDialogEventArgs> FindReplaceDialogFindClosed { get; }
+    static EventType<FindDialogEventArgs> FindReplaceDialogFindNextRequested { get; }
+    static EventType<FindDialogEventArgs> FindReplaceDialogFindRequested { get; }
+    static EventType<FindDialogEventArgs> FindReplaceDialogReplaceAllRequested { get; }
+    static EventType<FindDialogEventArgs> FindReplaceDialogReplaceRequested { get; }
+    static EventType<FocusEventArgs> GotFocus { get; }
+    static EventType<FocusEventArgs> LostFocus { get; }
+    static EventType<FontPickerEventArgs> FontPickerCtrlFontChanged { get; }
+    static EventType<FullScreenEventArgs> FullScreenChanged { get; }
+    static EventType<HelpEventArgs> HelpRequested { get; }
+    static EventType<HyperlinkEventArgs> HyperlinkCtrlClick { get; }
+    static EventType<IdleEventArgs> Idle { get; }
+    static EventType<InitDialogEventArgs> DialogInitializing { get; }
+    static EventType<KeyEventArgs> CharHook { get; }
+    static EventType<KeyEventArgs> CharTyped { get; }
+    static EventType<KeyEventArgs> HotKeyPressed { get; }
+    static EventType<KeyEventArgs> KeyDown { get; }
+    static EventType<KeyEventArgs> KeyUp { get; }
+    static EventType<ListEventArgs> ListCtrlAllItemsDeleted { get; }
+    static EventType<ListEventArgs> ListCtrlBeginDrag { get; }
+    static EventType<ListEventArgs> ListCtrlBeginLabelEdit { get; }
+    static EventType<ListEventArgs> ListCtrlBeginRightDrag { get; }
+    static EventType<ListEventArgs> ListCtrlCacheHint { get; }
+    static EventType<ListEventArgs> ListCtrlColumnBeginDrag { get; }
+    static EventType<ListEventArgs> ListCtrlColumnClick { get; }
+    static EventType<ListEventArgs> ListCtrlColumnDragging { get; }
+    static EventType<ListEventArgs> ListCtrlColumnEndDrag { get; }
+    static EventType<ListEventArgs> ListCtrlColumnRightClick { get; }
+    static EventType<ListEventArgs> ListCtrlEndLabelEdit { get; }
+    static EventType<ListEventArgs> ListCtrlItemActivated { get; }
+    static EventType<ListEventArgs> ListCtrlItemChecked { get; }
+    static EventType<ListEventArgs> ListCtrlItemDeleted { get; }
+    static EventType<ListEventArgs> ListCtrlItemDeselected { get; }
+    static EventType<ListEventArgs> ListCtrlItemFocused { get; }
+    static EventType<ListEventArgs> ListCtrlItemInserted { get; }
+    static EventType<ListEventArgs> ListCtrlItemKeyDown { get; }
+    static EventType<ListEventArgs> ListCtrlItemMiddleClick { get; }
+    static EventType<ListEventArgs> ListCtrlItemRightClick { get; }
+    static EventType<ListEventArgs> ListCtrlItemSelected { get; }
+    static EventType<ListEventArgs> ListCtrlItemUnchecked { get; }
+    static EventType<LongPressEventArgs> LongPressed { get; }
+    static EventType<MaximizeEventArgs> Maximized { get; }
+    static EventType<MenuEventArgs> FrameMenuClosed { get; }
+    static EventType<MenuEventArgs> FrameMenuHighlighted { get; }
+    static EventType<MenuEventArgs> FrameMenuOpened { get; }
+    static EventType<MinimizeEventArgs> FrameMinimized { get; }
+    static EventType<MouseEventArgs> Aux1DoubleClick { get; }
+    static EventType<MouseEventArgs> Aux1Down { get; }
+    static EventType<MouseEventArgs> Aux1Up { get; }
+    static EventType<MouseEventArgs> Aux2DoubleClick { get; }
+    static EventType<MouseEventArgs> Aux2Down { get; }
+    static EventType<MouseEventArgs> Aux2Up { get; }
+    static EventType<MouseEventArgs> LeftDoubleClick { get; }
+    static EventType<MouseEventArgs> LeftDown { get; }
+    static EventType<MouseEventArgs> LeftUp { get; }
+    static EventType<MouseEventArgs> Magnify { get; }
+    static EventType<MouseEventArgs> MiddleDoubleClick { get; }
+    static EventType<MouseEventArgs> MiddleDown { get; }
+    static EventType<MouseEventArgs> MiddleUp { get; }
+    static EventType<MouseEventArgs> MouseEntered { get; }
+    static EventType<MouseEventArgs> MouseLeft { get; }
+    static EventType<MouseEventArgs> MouseMoved { get; }
+    static EventType<MouseEventArgs> MouseWheel { get; }
+    static EventType<MouseEventArgs> RightDoubleClick { get; }
+    static EventType<MouseEventArgs> RightDown { get; }
+    static EventType<MouseEventArgs> RightUp { get; }
+    static EventType<MoveEventArgs> MoveEnded { get; }
+    static EventType<MoveEventArgs> MoveStarted { get; }
+    static EventType<MoveEventArgs> Moved { get; }
+    static EventType<MoveEventArgs> Moving { get; }
+    static EventType<NativeEventArgs> MouseCaptureChanged { get; }
+    static EventType<NativeEventArgs> MouseCaptureLost { get; }
+    static EventType<NavigationKeyEventArgs> NavigationKey { get; }
+    static EventType<PaintEventArgs> Paint { get; }
+    static EventType<PanGestureEventArgs> Panned { get; }
+    static EventType<PowerEventArgs> PowerResumed { get; }
+    static EventType<PowerEventArgs> PowerSuspended { get; }
+    static EventType<PressAndTapEventArgs> PressedAndTapped { get; }
+    static EventType<RotateGestureEventArgs> Rotated { get; }
+    static EventType<ScrollEventArgs> ScrollBar { get; }
+    static EventType<ScrollEventArgs> ScrollBottom { get; }
+    static EventType<ScrollEventArgs> ScrollChanged { get; }
+    static EventType<ScrollEventArgs> ScrollLineDown { get; }
+    static EventType<ScrollEventArgs> ScrollLineUp { get; }
+    static EventType<ScrollEventArgs> ScrollPageDown { get; }
+    static EventType<ScrollEventArgs> ScrollPageUp { get; }
+    static EventType<ScrollEventArgs> ScrollThumbRelease { get; }
+    static EventType<ScrollEventArgs> ScrollThumbTrack { get; }
+    static EventType<ScrollEventArgs> ScrollTop { get; }
+    static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinBottom { get; }
+    static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinLineDown { get; }
+    static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinLineUp { get; }
+    static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinPageDown { get; }
+    static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinPageUp { get; }
+    static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinThumbRelease { get; }
+    static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinThumbTrack { get; }
+    static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinTop { get; }
+    static EventType<SetCursorEventArgs> CursorRequested { get; }
+    static EventType<ShowEventArgs> VisibilityChanged { get; }
+    static EventType<SizeEventArgs> SizeChanged { get; }
+    static EventType<SizeEventArgs> SizeChanging { get; }
+    static EventType<SpinDoubleEventArgs> SpinCtrlDoubleValueChanged { get; }
+    static EventType<SpinEventArgs> SpinButtonSpin { get; }
+    static EventType<SpinEventArgs> SpinButtonSpinDown { get; }
+    static EventType<SpinEventArgs> SpinButtonSpinUp { get; }
+    static EventType<SpinEventArgs> SpinCtrlValueChanged { get; }
+    static EventType<SplitterEventArgs> SplitterWindowSashDoubleClicked { get; }
+    static EventType<SplitterEventArgs> SplitterWindowSashPositionChanged { get; }
+    static EventType<SplitterEventArgs> SplitterWindowSashPositionChanging { get; }
+    static EventType<SplitterEventArgs> SplitterWindowSashPositionResizing { get; }
+    static EventType<SplitterEventArgs> SplitterWindowWindowRemoved { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlAutoCompleteCanceled { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlAutoCompleteCharDeleted { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlAutoCompleteCompleted { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlAutoCompleteSelected { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlAutoCompleteSelectionChanged { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlCallTipClick { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlChanged { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlCharAdded { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlClipboardCopying { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlClipboardPasting { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlDoubleClick { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlDragOver { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlDragStarting { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlDwellEnded { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlDwellStarted { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlHotSpotClick { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlHotSpotDoubleClick { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlHotSpotReleaseClick { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlIndicatorClick { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlIndicatorReleased { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlMacroRecorded { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlMarginClick { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlMarginRightClick { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlModified { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlPainted { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlReadOnlyModifyAttempt { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlSavePointLeft { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlSavePointReached { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlShowNeeded { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlStyleNeeded { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlTextDropping { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlUIUpdated { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlUserListSelected { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlZoomed { get; }
+    static EventType<SystemColorsChangedEventArgs> SystemColorsChanged { get; }
+    static EventType<SystemMetricChangedEventArgs> SystemMetricChanged { get; }
+    static EventType<TaskBarIconEventArgs> TaskBarIconClick { get; }
+    static EventType<TaskBarIconEventArgs> TaskBarIconLeftDoubleClick { get; }
+    static EventType<TaskBarIconEventArgs> TaskBarIconLeftDown { get; }
+    static EventType<TaskBarIconEventArgs> TaskBarIconLeftUp { get; }
+    static EventType<TaskBarIconEventArgs> TaskBarIconMouseMoved { get; }
+    static EventType<TaskBarIconEventArgs> TaskBarIconRightDoubleClick { get; }
+    static EventType<TaskBarIconEventArgs> TaskBarIconRightDown { get; }
+    static EventType<TaskBarIconEventArgs> TaskBarIconRightUp { get; }
+    static EventType<TimerEventArgs> TimerTick { get; }
+    static EventType<TreeEventArgs> GenericDirCtrlFileActivated { get; }
+    static EventType<TreeEventArgs> GenericDirCtrlSelectionChanged { get; }
+    static EventType<TreeEventArgs> TreeCtrlBeginDrag { get; }
+    static EventType<TreeEventArgs> TreeCtrlBeginLabelEdit { get; }
+    static EventType<TreeEventArgs> TreeCtrlBeginRightDrag { get; }
+    static EventType<TreeEventArgs> TreeCtrlEndDrag { get; }
+    static EventType<TreeEventArgs> TreeCtrlEndLabelEdit { get; }
+    static EventType<TreeEventArgs> TreeCtrlItemActivated { get; }
+    static EventType<TreeEventArgs> TreeCtrlItemCollapsed { get; }
+    static EventType<TreeEventArgs> TreeCtrlItemCollapsing { get; }
+    static EventType<TreeEventArgs> TreeCtrlItemContextMenu { get; }
+    static EventType<TreeEventArgs> TreeCtrlItemDeleted { get; }
+    static EventType<TreeEventArgs> TreeCtrlItemExpanded { get; }
+    static EventType<TreeEventArgs> TreeCtrlItemExpanding { get; }
+    static EventType<TreeEventArgs> TreeCtrlItemInfoRequested { get; }
+    static EventType<TreeEventArgs> TreeCtrlItemInfoSet { get; }
+    static EventType<TreeEventArgs> TreeCtrlItemKeyDown { get; }
+    static EventType<TreeEventArgs> TreeCtrlItemMiddleClick { get; }
+    static EventType<TreeEventArgs> TreeCtrlItemRightClick { get; }
+    static EventType<TreeEventArgs> TreeCtrlItemToolTipRequested { get; }
+    static EventType<TreeEventArgs> TreeCtrlSelectionChanged { get; }
+    static EventType<TreeEventArgs> TreeCtrlSelectionChanging { get; }
+    static EventType<TreeEventArgs> TreeCtrlStateImageClick { get; }
+    static EventType<TreeListEventArgs> TreeListCtrlColumnSorted { get; }
+    static EventType<TreeListEventArgs> TreeListCtrlItemActivated { get; }
+    static EventType<TreeListEventArgs> TreeListCtrlItemChecked { get; }
+    static EventType<TreeListEventArgs> TreeListCtrlItemContextMenu { get; }
+    static EventType<TreeListEventArgs> TreeListCtrlItemExpanded { get; }
+    static EventType<TreeListEventArgs> TreeListCtrlItemExpanding { get; }
+    static EventType<TreeListEventArgs> TreeListCtrlSelectionChanged { get; }
+    static EventType<TwoFingerTapEventArgs> TwoFingerTapped { get; }
+    static EventType<UpdateUIEventArgs> UpdateUI { get; }
+    static EventType<WebViewEventArgs> WebViewBrowsingDataCleared { get; }
+    static EventType<WebViewEventArgs> WebViewCreated { get; }
+    static EventType<WebViewEventArgs> WebViewFullScreenChanged { get; }
+    static EventType<WebViewEventArgs> WebViewLoaded { get; }
+    static EventType<WebViewEventArgs> WebViewNavigated { get; }
+    static EventType<WebViewEventArgs> WebViewNavigating { get; }
+    static EventType<WebViewEventArgs> WebViewNavigationFailed { get; }
+    static EventType<WebViewEventArgs> WebViewNewWindowFeatures { get; }
+    static EventType<WebViewEventArgs> WebViewNewWindowRequested { get; }
+    static EventType<WebViewEventArgs> WebViewPdfSaved { get; }
+    static EventType<WebViewEventArgs> WebViewScriptMessageReceived { get; }
+    static EventType<WebViewEventArgs> WebViewScriptResult { get; }
+    static EventType<WebViewEventArgs> WebViewTitleChanged { get; }
+    static EventType<WebViewEventArgs> WebViewWindowCloseRequested { get; }
+    static EventType<WindowModalDialogEventArgs> DialogWindowModalClosed { get; }
+    static EventType<WizardEventArgs> WizardBeforePageChanged { get; }
+    static EventType<WizardEventArgs> WizardCanceling { get; }
+    static EventType<WizardEventArgs> WizardFinished { get; }
+    static EventType<WizardEventArgs> WizardHelp { get; }
+    static EventType<WizardEventArgs> WizardPageChanged { get; }
+    static EventType<WizardEventArgs> WizardPageChanging { get; }
+    static EventType<WizardEventArgs> WizardPageShown { get; }
+    static EventType<ZoomGestureEventArgs> Pinched { get; }
+sealed class WxKit.EventType`1<TEventArgs>
     int Value { get; }
 abstract class WxKit.EvtHandler
     bool IsDisposed { get; }
     event EventHandler? Disposed
-    void Bind<TEvent>(EventType<TEvent> type, EventHandler<TEvent> handler)
-    void Bind<TEvent>(EventType<TEvent> type, int id, EventHandler<TEvent> handler)
-    void Bind<TEvent>(EventType<TEvent> type, int id, int lastId, EventHandler<TEvent> handler)
-    void Unbind<TEvent>(EventType<TEvent> type, EventHandler<TEvent> handler)
-    void Unbind<TEvent>(EventType<TEvent> type, int id, EventHandler<TEvent> handler)
-    void Unbind<TEvent>(EventType<TEvent> type, int id, int lastId, EventHandler<TEvent> handler)
+    void Bind<TEventArgs>(EventType<TEventArgs> type, EventHandler<TEventArgs> handler)
+    void Bind<TEventArgs>(EventType<TEventArgs> type, int id, EventHandler<TEventArgs> handler)
+    void Bind<TEventArgs>(EventType<TEventArgs> type, int id, int lastId, EventHandler<TEventArgs> handler)
+    void Unbind<TEventArgs>(EventType<TEventArgs> type, EventHandler<TEventArgs> handler)
+    void Unbind<TEventArgs>(EventType<TEventArgs> type, int id, EventHandler<TEventArgs> handler)
+    void Unbind<TEventArgs>(EventType<TEventArgs> type, int id, int lastId, EventHandler<TEventArgs> handler)
 class WxKit.FileCtrl : Control
     FileCtrl(Window parent, string defaultDirectory = "", string defaultFileName = "", string? wildcard = null, FileCtrlStyle style = FileCtrlStyle.Open, int id = -1, Point? position = null, Size? size = null)
     FileCtrlStyle Style { get; set; }
     IReadOnlyList<string> FileNames { get; }
     IReadOnlyList<string> Paths { get; }
-    event EventHandler<FileCtrlEvent>? FileActivated
-    event EventHandler<FileCtrlEvent>? FilterChanged
-    event EventHandler<FileCtrlEvent>? FolderChanged
-    event EventHandler<FileCtrlEvent>? SelectionChanged
+    event EventHandler<FileCtrlEventArgs>? FileActivated
+    event EventHandler<FileCtrlEventArgs>? FilterChanged
+    event EventHandler<FileCtrlEventArgs>? FolderChanged
+    event EventHandler<FileCtrlEventArgs>? SelectionChanged
     int FilterIndex { get; set; }
     string Directory { get; set; }
     string FileName { get; set; }
     string Path { get; set; }
     string Wildcard { get; set; }
     void ShowHidden(bool show)
-class WxKit.FileCtrlEvent : CommandEvent
+class WxKit.FileCtrlEventArgs : CommandEventArgs
     IReadOnlyList<string> FileNames { get; }
     int FilterIndex { get; }
     string Directory { get; }
@@ -2051,12 +2042,12 @@ enum WxKit.FileDialogShortcut : int
     TabTraversal = 524288
     VerticalScrollBar = -2147483648
     WantsChars = 262144
-class WxKit.FileDirPickerEvent : CommandEvent
+class WxKit.FileDirPickerEventArgs : CommandEventArgs
     string Path { get; }
 class WxKit.FilePickerCtrl : PickerBase
     FilePickerCtrl(Window parent, string path = "", string? message = null, string? wildcard = null, int id = -1, Point? position = null, Size? size = null, FilePickerCtrlStyle? style = null)
     FilePickerCtrlStyle Style { get; set; }
-    event EventHandler<FileDirPickerEvent>? PathChanged
+    event EventHandler<FileDirPickerEventArgs>? PathChanged
     string Path { get; set; }
     void SetInitialDirectory(string directory)
 [Flags] enum WxKit.FilePickerCtrlStyle : long
@@ -2081,7 +2072,7 @@ class WxKit.FilePickerCtrl : PickerBase
     UseTextCtrl = 2
     VerticalScrollBar = -2147483648
     WantsChars = 262144
-class WxKit.FindDialogEvent : CommandEvent
+class WxKit.FindDialogEventArgs : CommandEventArgs
     FindReplaceDialog? Dialog { get; }
     FindReplaceFlags Flags { get; }
     string FindString { get; }
@@ -2093,11 +2084,11 @@ class WxKit.FindReplaceData : NativeObject
     string ReplaceString { get; set; }
 class WxKit.FindReplaceDialog : Dialog
     FindReplaceDialog(Window? parent, FindReplaceData data, string title, FindReplaceDialogStyle style = FindReplaceDialogStyle.None)
-    event EventHandler<FindDialogEvent>? FindClosed
-    event EventHandler<FindDialogEvent>? FindNextRequested
-    event EventHandler<FindDialogEvent>? FindRequested
-    event EventHandler<FindDialogEvent>? ReplaceAllRequested
-    event EventHandler<FindDialogEvent>? ReplaceRequested
+    event EventHandler<FindDialogEventArgs>? FindClosed
+    event EventHandler<FindDialogEventArgs>? FindNextRequested
+    event EventHandler<FindDialogEventArgs>? FindRequested
+    event EventHandler<FindDialogEventArgs>? ReplaceAllRequested
+    event EventHandler<FindDialogEventArgs>? ReplaceRequested
 [Flags] enum WxKit.FindReplaceDialogStyle : int
     NoMatchCase = 4
     NoUpDown = 2
@@ -2128,7 +2119,7 @@ enum WxKit.FlexSizerGrowMode : int
 enum WxKit.FloodFillStyle : int
     Border = 2
     Surface = 1
-class WxKit.FocusEvent : Event
+class WxKit.FocusEventArgs : NativeEventArgs
     Window? Window { get; }
 class WxKit.Font : NativeObject
     Font()
@@ -2288,7 +2279,7 @@ class WxKit.FontPickerCtrl : PickerBase
     Font? SelectedFont { get; set; }
     FontPickerCtrl(Window parent, Font? font = null, int id = -1, Point? position = null, Size? size = null, FontPickerCtrlStyle style = FontPickerCtrlStyle.Default)
     FontPickerCtrlStyle Style { get; set; }
-    event EventHandler<FontPickerEvent>? FontChanged
+    event EventHandler<FontPickerEventArgs>? FontChanged
     int MaxPointSize { get; set; }
     int MinPointSize { get; set; }
 [Flags] enum WxKit.FontPickerCtrlStyle : long
@@ -2310,7 +2301,7 @@ class WxKit.FontPickerCtrl : PickerBase
     UseTextCtrl = 2
     VerticalScrollBar = -2147483648
     WantsChars = 262144
-class WxKit.FontPickerEvent : CommandEvent
+class WxKit.FontPickerEventArgs : CommandEventArgs
     Font? Font { get; }
 [Flags] enum WxKit.FontRestriction : int
     FixedPitch = 2
@@ -2348,10 +2339,10 @@ class WxKit.Frame : TopLevelWindow
     ToolBar? CreateToolBar(ToolBarStyle style = ToolBarStyle.Default, int id = -1, string? name = null)
     ToolBar? ToolBar { get; set; }
     bool ProcessCommand(int id)
-    event EventHandler<MenuEvent>? MenuClosed
-    event EventHandler<MenuEvent>? MenuHighlighted
-    event EventHandler<MenuEvent>? MenuOpened
-    event EventHandler<MinimizeEvent>? Minimized
+    event EventHandler<MenuEventArgs>? MenuClosed
+    event EventHandler<MenuEventArgs>? MenuHighlighted
+    event EventHandler<MenuEventArgs>? MenuOpened
+    event EventHandler<MinimizeEventArgs>? Minimized
     int StatusBarPane { get; set; }
     void PopStatusText(int field = 0)
     void PushStatusText(string text, int field = 0)
@@ -2387,7 +2378,7 @@ class WxKit.Frame : TopLevelWindow
     ToolWindow = 4
     VerticalScrollBar = -2147483648
     WantsChars = 262144
-class WxKit.FullScreenEvent : Event
+class WxKit.FullScreenEventArgs : NativeEventArgs
     bool IsFullScreen { get; }
 [Flags] enum WxKit.FullScreenStyle : int
     All = 31
@@ -2433,8 +2424,8 @@ class WxKit.GenericDirCtrl : Control
     TreeItemId RootItem { get; }
     bool CollapsePath(string path)
     bool ExpandPath(string path)
-    event EventHandler<TreeEvent>? FileActivated
-    event EventHandler<TreeEvent>? SelectionChanged
+    event EventHandler<TreeEventArgs>? FileActivated
+    event EventHandler<TreeEventArgs>? SelectionChanged
     int FilterIndex { get; set; }
     string DefaultPath { get; set; }
     string FilePath { get; }
@@ -2468,7 +2459,7 @@ class WxKit.GenericDirCtrl : Control
     ThreeDInternal = 128
     VerticalScrollBar = -2147483648
     WantsChars = 262144
-class WxKit.GestureEvent : Event
+class WxKit.GestureEventArgs : NativeEventArgs
     Point Position { get; }
     bool IsGestureEnd { get; }
     bool IsGestureStart { get; }
@@ -2532,7 +2523,7 @@ readonly record struct WxKit.GridSpan : IEquatable<GridSpan>
     static bool op_Equality(GridSpan left, GridSpan right)
     static bool op_Inequality(GridSpan left, GridSpan right)
     void Deconstruct(out int Rows, out int Columns)
-class WxKit.HelpEvent : CommandEvent
+class WxKit.HelpEventArgs : CommandEventArgs
     HelpOrigin Origin { get; }
     Point Position { get; }
 enum WxKit.HelpOrigin : int
@@ -2560,7 +2551,7 @@ class WxKit.HyperlinkCtrl : Control
     HyperlinkCtrl(Window parent, string label, string url, int id = -1, Point? position = null, Size? size = null, HyperlinkCtrlStyle style = HyperlinkCtrlStyle.Default)
     HyperlinkCtrlStyle Style { get; set; }
     bool IsVisited { get; set; }
-    event EventHandler<HyperlinkEvent>? Click
+    event EventHandler<HyperlinkEventArgs>? Click
     string Url { get; set; }
 [Flags] enum WxKit.HyperlinkCtrlStyle : long
     AlignCenter = 8
@@ -2582,7 +2573,7 @@ class WxKit.HyperlinkCtrl : Control
     TabTraversal = 524288
     VerticalScrollBar = -2147483648
     WantsChars = 262144
-class WxKit.HyperlinkEvent : CommandEvent
+class WxKit.HyperlinkEventArgs : CommandEventArgs
     string Url { get; }
 interface WxKit.IItemContainer
     abstract IReadOnlyList<string> Strings { get; }
@@ -2616,7 +2607,7 @@ class WxKit.Icon : NativeObject
     nint NativeHandle { get; }
     static Icon FromBitmap(Bitmap bitmap)
     static Icon? FromFile(string fileName, BitmapType? type = null, Size? desiredSize = null)
-class WxKit.IdleEvent : Event
+class WxKit.IdleEventArgs : NativeEventArgs
     bool IsMoreRequested { get; set; }
     static IdleMode Mode { get; set; }
 enum WxKit.IdleMode : int
@@ -2731,7 +2722,7 @@ class WxKit.InfoBar : Control
     void RemoveButton(int buttonId)
     void ShowCheckBox(string checkBoxText, bool isChecked)
     void ShowMessage(string message, MessageIcon icon = MessageIcon.Information)
-class WxKit.InitDialogEvent : Event
+class WxKit.InitDialogEventArgs : NativeEventArgs
 [Flags] enum WxKit.KeyCategory : int
     Arrow = 1
     Cut = 16
@@ -2921,7 +2912,7 @@ enum WxKit.KeyCode : int
     WindowsLeft = 393
     WindowsMenu = 395
     WindowsRight = 394
-class WxKit.KeyEvent : Event
+class WxKit.KeyEventArgs : NativeEventArgs
     KeyCode KeyCode { get; }
     KeyModifiers Modifiers { get; }
     Point Position { get; }
@@ -2979,8 +2970,8 @@ class WxKit.ListBox : Control, IItemContainer
     bool IsSelected(int index)
     bool IsSorted { get; }
     bool SetStringSelection(string text, bool select)
-    event EventHandler<CommandEvent>? ItemDoubleClicked
-    event EventHandler<CommandEvent>? SelectionChanged
+    event EventHandler<CommandEventArgs>? ItemDoubleClicked
+    event EventHandler<CommandEventArgs>? SelectionChanged
     int Append(IEnumerable<string> items)
     int Append(string item)
     int Append(string item, object? data)
@@ -3075,28 +3066,28 @@ class WxKit.ListCtrl : Control
     bool SetItemState(int item, ListItemState state, ListItemState stateMask)
     bool TryGetItemRect(int item, out Rect rect, ListRect code = ListRect.Bounds)
     bool TryGetSubItemRect(int item, int subItem, out Rect rect, ListRect code = ListRect.Bounds)
-    event EventHandler<ListEvent>? AllItemsDeleted
-    event EventHandler<ListEvent>? BeginDrag
-    event EventHandler<ListEvent>? BeginLabelEdit
-    event EventHandler<ListEvent>? BeginRightDrag
-    event EventHandler<ListEvent>? CacheHint
-    event EventHandler<ListEvent>? ColumnBeginDrag
-    event EventHandler<ListEvent>? ColumnClick
-    event EventHandler<ListEvent>? ColumnDragging
-    event EventHandler<ListEvent>? ColumnEndDrag
-    event EventHandler<ListEvent>? ColumnRightClick
-    event EventHandler<ListEvent>? EndLabelEdit
-    event EventHandler<ListEvent>? ItemActivated
-    event EventHandler<ListEvent>? ItemChecked
-    event EventHandler<ListEvent>? ItemDeleted
-    event EventHandler<ListEvent>? ItemDeselected
-    event EventHandler<ListEvent>? ItemFocused
-    event EventHandler<ListEvent>? ItemInserted
-    event EventHandler<ListEvent>? ItemKeyDown
-    event EventHandler<ListEvent>? ItemMiddleClick
-    event EventHandler<ListEvent>? ItemRightClick
-    event EventHandler<ListEvent>? ItemSelected
-    event EventHandler<ListEvent>? ItemUnchecked
+    event EventHandler<ListEventArgs>? AllItemsDeleted
+    event EventHandler<ListEventArgs>? BeginDrag
+    event EventHandler<ListEventArgs>? BeginLabelEdit
+    event EventHandler<ListEventArgs>? BeginRightDrag
+    event EventHandler<ListEventArgs>? CacheHint
+    event EventHandler<ListEventArgs>? ColumnBeginDrag
+    event EventHandler<ListEventArgs>? ColumnClick
+    event EventHandler<ListEventArgs>? ColumnDragging
+    event EventHandler<ListEventArgs>? ColumnEndDrag
+    event EventHandler<ListEventArgs>? ColumnRightClick
+    event EventHandler<ListEventArgs>? EndLabelEdit
+    event EventHandler<ListEventArgs>? ItemActivated
+    event EventHandler<ListEventArgs>? ItemChecked
+    event EventHandler<ListEventArgs>? ItemDeleted
+    event EventHandler<ListEventArgs>? ItemDeselected
+    event EventHandler<ListEventArgs>? ItemFocused
+    event EventHandler<ListEventArgs>? ItemInserted
+    event EventHandler<ListEventArgs>? ItemKeyDown
+    event EventHandler<ListEventArgs>? ItemMiddleClick
+    event EventHandler<ListEventArgs>? ItemRightClick
+    event EventHandler<ListEventArgs>? ItemSelected
+    event EventHandler<ListEventArgs>? ItemUnchecked
     int AppendColumn(string heading, ListColumnAlignment alignment = ListColumnAlignment.Left, int width = -1)
     int ColumnCount { get; }
     int CountPerPage { get; }
@@ -3169,7 +3160,7 @@ class WxKit.ListCtrl : Control
     VerticalScrollBar = -2147483648
     Virtual = 512
     WantsChars = 262144
-class WxKit.ListEvent : NotifyEvent
+class WxKit.ListEventArgs : NotifyEventArgs
     KeyCode KeyCode { get; }
     ListItem? Item { get; }
     ListItemMask Mask { get; }
@@ -3240,8 +3231,8 @@ class WxKit.Listbook : BookCtrlBase
     ListView? ListView { get; }
     Listbook(Window parent, int id = -1, Point? position = null, Size? size = null, ListbookStyle style = ListbookStyle.None)
     ListbookStyle Style { get; set; }
-    event EventHandler<BookCtrlEvent>? PageChanged
-    event EventHandler<BookCtrlEvent>? PageChanging
+    event EventHandler<BookCtrlEventArgs>? PageChanged
+    event EventHandler<BookCtrlEventArgs>? PageChanging
 [Flags] enum WxKit.ListbookStyle : long
     AlwaysShowScrollBar = 8388608
     BorderNone = 2097152
@@ -3265,14 +3256,14 @@ sealed class WxKit.LiveRegion : Control
     LiveRegion(Window parent)
     bool Announce(string message, AnnouncementPriority priority = AnnouncementPriority.High)
     bool Prepare()
-class WxKit.LongPressEvent : GestureEvent
+class WxKit.LongPressEventArgs : GestureEventArgs
 enum WxKit.MappingMode : int
     LowMetric = 3
     Metric = 2
     Points = 5
     Text = 1
     Twips = 4
-class WxKit.MaximizeEvent : Event
+class WxKit.MaximizeEventArgs : NativeEventArgs
 class WxKit.MemoryDC : DC
     Bitmap? SelectedBitmap { get; set; }
     MemoryDC()
@@ -3309,7 +3300,7 @@ class WxKit.MenuBar : Window
     string GetMenuLabelText(int position)
     void EnableTop(int position, bool enable)
     void SetMenuLabel(int position, string label)
-class WxKit.MenuEvent : Event
+class WxKit.MenuEventArgs : NativeEventArgs
     Menu? Menu { get; }
     bool IsPopup { get; }
     int MenuId { get; }
@@ -3319,7 +3310,7 @@ sealed class WxKit.MenuItem
     bool IsChecked { get; set; }
     bool IsEnabled { get; set; }
     bool IsSeparator { get; }
-    event EventHandler<CommandEvent>? Click
+    event EventHandler<CommandEventArgs>? Click
     int Id { get; }
     string Help { get; set; }
     string Label { get; set; }
@@ -3394,7 +3385,7 @@ class WxKit.MiniFrame : Frame
     TabTraversal = 524288
     VerticalScrollBar = -2147483648
     WantsChars = 262144
-class WxKit.MinimizeEvent : Event
+class WxKit.MinimizeEventArgs : NativeEventArgs
     bool IsMinimized { get; }
 static class WxKit.Mouse
     static Point Position { get; }
@@ -3406,7 +3397,7 @@ enum WxKit.MouseButton : int
     Middle = 2
     None = 0
     Right = 3
-class WxKit.MouseEvent : Event
+class WxKit.MouseEventArgs : NativeEventArgs
     KeyModifiers Modifiers { get; }
     MouseButton Button { get; }
     MouseWheelAxis WheelAxis { get; }
@@ -3456,7 +3447,7 @@ class WxKit.MouseEvent : Event
 enum WxKit.MouseWheelAxis : int
     Horizontal = 1
     Vertical = 0
-class WxKit.MoveEvent : Event
+class WxKit.MoveEventArgs : NativeEventArgs
     Point Position { get; }
     Rect Rect { get; }
 class WxKit.MultiChoiceDialog : Dialog
@@ -3486,6 +3477,15 @@ class WxKit.MultiChoiceDialog : Dialog
     TabTraversal = 524288
     VerticalScrollBar = -2147483648
     WantsChars = 262144
+class WxKit.NativeEventArgs : EventArgs
+    EvtHandler? EventObject { get; }
+    bool IsSkipped { get; }
+    bool ShouldPropagate()
+    int Id { get; }
+    int StopPropagation()
+    long Timestamp { get; }
+    void ResumePropagation(int propagationLevel)
+    void Skip(bool skip = true)
 abstract class WxKit.NativeObject : IDisposable
     bool IsDisposed { get; }
     void Dispose()
@@ -3503,7 +3503,7 @@ enum WxKit.NavigationDirection : int
     Forward = 1
     FromTab = 4
     WindowChange = 2
-class WxKit.NavigationKeyEvent : Event
+class WxKit.NavigationKeyEventArgs : NativeEventArgs
     Window? CurrentFocus { get; }
     bool IsForward { get; }
     bool IsFromTab { get; }
@@ -3514,8 +3514,8 @@ class WxKit.Notebook : BookCtrlBase
     Notebook(Window parent, int id = -1, Point? position = null, Size? size = null, NotebookStyle style = NotebookStyle.None)
     NotebookStyle Style { get; set; }
     Rect GetTabRect(int page)
-    event EventHandler<BookCtrlEvent>? PageChanged
-    event EventHandler<BookCtrlEvent>? PageChanging
+    event EventHandler<BookCtrlEventArgs>? PageChanged
+    event EventHandler<BookCtrlEventArgs>? PageChanging
     int RowCount { get; }
     void SetPadding(Size padding)
 [Flags] enum WxKit.NotebookStyle : long
@@ -3546,9 +3546,9 @@ sealed class WxKit.NotificationMessage : EvtHandler, IDisposable
     bool AddAction(int actionId, string label = "")
     bool Close()
     bool Show(TimeSpan? timeout = null)
-    event EventHandler<CommandEvent>? ActionSelected
-    event EventHandler<CommandEvent>? Click
-    event EventHandler<CommandEvent>? Dismissed
+    event EventHandler<CommandEventArgs>? ActionSelected
+    event EventHandler<CommandEventArgs>? Click
+    event EventHandler<CommandEventArgs>? Dismissed
     static TaskBarIcon? UseTaskBarIcon(TaskBarIcon icon)
     static bool MswUseToasts(string shortcutPath = "", string appId = "")
     void Dispose()
@@ -3557,7 +3557,7 @@ sealed class WxKit.NotificationMessage : EvtHandler, IDisposable
     void SetMessage(string message)
     void SetParent(Window parent)
     void SetTitle(string title)
-class WxKit.NotifyEvent : CommandEvent
+class WxKit.NotifyEventArgs : CommandEventArgs
     bool IsAllowed { get; }
     void Allow()
     void Veto()
@@ -3605,13 +3605,13 @@ class WxKit.PageSetupDialogData : NativeObject
     bool EnablePrinter { get; set; }
     bool IsOk { get; }
 class WxKit.PaintDC : ClientDC
-class WxKit.PaintEvent : Event
+class WxKit.PaintEventArgs : NativeEventArgs
     PaintDC DC { get; }
-class WxKit.PanGestureEvent : GestureEvent
+class WxKit.PanGestureEventArgs : GestureEventArgs
     Point Delta { get; }
 class WxKit.Panel : Window
     Panel(Window parent, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.TabTraversal)
-    event EventHandler<NavigationKeyEvent>? NavigationKey
+    event EventHandler<NavigationKeyEventArgs>? NavigationKey
     void SetFocusIgnoringChildren()
 enum WxKit.PaperKind : int
     A2 = 64
@@ -3816,14 +3816,14 @@ readonly record struct WxKit.Point : IEquatable<Point>
 enum WxKit.PowerBlockKind : int
     Delay = 1
     Prevent = 0
-class WxKit.PowerEvent : Event
+class WxKit.PowerEventArgs : NativeEventArgs
 static class WxKit.PowerResource
     static bool Acquire(PowerResourceKind kind, string reason = "", PowerBlockKind blockKind = PowerBlockKind.Prevent)
     static void Release(PowerResourceKind kind)
 enum WxKit.PowerResourceKind : int
     Screen = 0
     System = 1
-class WxKit.PressAndTapEvent : GestureEvent
+class WxKit.PressAndTapEventArgs : GestureEventArgs
 enum WxKit.PrintBin : int
     Auto = 7
     Cassette = 12
@@ -3988,7 +3988,7 @@ class WxKit.RadioBox : Control
     bool IsItemEnabled(int index)
     bool IsItemShown(int index)
     bool ShowItem(int index, bool show = true)
-    event EventHandler<CommandEvent>? SelectionChanged
+    event EventHandler<CommandEventArgs>? SelectionChanged
     int ColumnCount { get; }
     int Count { get; }
     int FindString(string text, bool caseSensitive = false)
@@ -4026,7 +4026,7 @@ class WxKit.RadioButton : Control
     RadioButton? PreviousInGroup { get; }
     RadioButtonStyle Style { get; set; }
     bool IsChecked { get; set; }
-    event EventHandler<CommandEvent>? Selected
+    event EventHandler<CommandEventArgs>? Selected
 [Flags] enum WxKit.RadioButtonStyle : long
     AlwaysShowScrollBar = 8388608
     BorderNone = 2097152
@@ -4113,7 +4113,7 @@ class WxKit.RichMessageDialog : Dialog
     string OkLabel { get; set; }
     string YesLabel { get; }
     void ShowCheckBox(string checkBoxText, bool isChecked = false)
-class WxKit.RotateGestureEvent : GestureEvent
+class WxKit.RotateGestureEventArgs : GestureEventArgs
     double RotationAngle { get; }
 enum WxKit.ScaleMode : int
     AspectFill = 3
@@ -4129,15 +4129,15 @@ class WxKit.ScrollBar : Control
     ScrollBar(Window parent, int id = -1, Point? position = null, Size? size = null, ScrollBarStyle style = ScrollBarStyle.Horizontal)
     ScrollBarStyle Style { get; set; }
     bool IsVertical { get; }
-    event EventHandler<ScrollEvent>? ScrollBottom
-    event EventHandler<ScrollEvent>? ScrollChanged
-    event EventHandler<ScrollEvent>? ScrollLineDown
-    event EventHandler<ScrollEvent>? ScrollLineUp
-    event EventHandler<ScrollEvent>? ScrollPageDown
-    event EventHandler<ScrollEvent>? ScrollPageUp
-    event EventHandler<ScrollEvent>? ScrollThumbRelease
-    event EventHandler<ScrollEvent>? ScrollThumbTrack
-    event EventHandler<ScrollEvent>? ScrollTop
+    event EventHandler<ScrollEventArgs>? ScrollBottom
+    event EventHandler<ScrollEventArgs>? ScrollChanged
+    event EventHandler<ScrollEventArgs>? ScrollLineDown
+    event EventHandler<ScrollEventArgs>? ScrollLineUp
+    event EventHandler<ScrollEventArgs>? ScrollPageDown
+    event EventHandler<ScrollEventArgs>? ScrollPageUp
+    event EventHandler<ScrollEventArgs>? ScrollThumbRelease
+    event EventHandler<ScrollEventArgs>? ScrollThumbTrack
+    event EventHandler<ScrollEventArgs>? ScrollTop
     int PageSize { get; }
     int Range { get; }
     int ThumbPosition { get; set; }
@@ -4164,10 +4164,10 @@ enum WxKit.ScrollBarVisibility : int
     Always = 1
     Default = 0
     Never = -1
-class WxKit.ScrollEvent : CommandEvent
+class WxKit.ScrollEventArgs : CommandEventArgs
     Orientation Orientation { get; }
     int Position { get; }
-class WxKit.ScrollWinEvent : Event
+class WxKit.ScrollWinEventArgs : NativeEventArgs
     Orientation Orientation { get; }
     int PixelOffset { get; }
     int Position { get; }
@@ -4184,14 +4184,14 @@ class WxKit.ScrolledWindow : Panel
     bool IsAutoScrolling { get; }
     double ScaleX { get; }
     double ScaleY { get; }
-    event EventHandler<ScrollWinEvent>? ScrollWinBottom
-    event EventHandler<ScrollWinEvent>? ScrollWinLineDown
-    event EventHandler<ScrollWinEvent>? ScrollWinLineUp
-    event EventHandler<ScrollWinEvent>? ScrollWinPageDown
-    event EventHandler<ScrollWinEvent>? ScrollWinPageUp
-    event EventHandler<ScrollWinEvent>? ScrollWinThumbRelease
-    event EventHandler<ScrollWinEvent>? ScrollWinThumbTrack
-    event EventHandler<ScrollWinEvent>? ScrollWinTop
+    event EventHandler<ScrollWinEventArgs>? ScrollWinBottom
+    event EventHandler<ScrollWinEventArgs>? ScrollWinLineDown
+    event EventHandler<ScrollWinEventArgs>? ScrollWinLineUp
+    event EventHandler<ScrollWinEventArgs>? ScrollWinPageDown
+    event EventHandler<ScrollWinEventArgs>? ScrollWinPageUp
+    event EventHandler<ScrollWinEventArgs>? ScrollWinThumbRelease
+    event EventHandler<ScrollWinEventArgs>? ScrollWinThumbTrack
+    event EventHandler<ScrollWinEventArgs>? ScrollWinTop
     int GetScrollLines(Orientation orientation)
     int GetScrollPageSize(Orientation orientation)
     void AdjustScrollBars()
@@ -4242,9 +4242,9 @@ class WxKit.SearchCtrl : Control
     bool IsEmpty { get; }
     bool IsSearchButtonVisible { get; set; }
     bool SetMargins(int left, int top = -1)
-    event EventHandler<CommandEvent>? SearchCanceled
-    event EventHandler<CommandEvent>? SearchRequested
-    event EventHandler<CommandEvent>? TextChanged
+    event EventHandler<CommandEventArgs>? SearchCanceled
+    event EventHandler<CommandEventArgs>? SearchRequested
+    event EventHandler<CommandEventArgs>? TextChanged
     int InsertionPoint { get; set; }
     int LastPosition { get; }
     int SelectionLength { get; set; }
@@ -4292,7 +4292,7 @@ class WxKit.SearchCtrl : Control
 [Flags] enum WxKit.SendSizeEventFlags : int
     None = 0
     Post = 1
-class WxKit.SetCursorEvent : Event
+class WxKit.SetCursorEventArgs : NativeEventArgs
     Cursor? Cursor { get; set; }
     Point Position { get; }
     bool HasCursor { get; }
@@ -4308,7 +4308,7 @@ enum WxKit.ShowEffect : int
     SlideToLeft = 5
     SlideToRight = 6
     SlideToTop = 7
-class WxKit.ShowEvent : Event
+class WxKit.ShowEventArgs : NativeEventArgs
     bool IsShown { get; }
 class WxKit.Simplebook : BookCtrlBase
     Simplebook(Window parent, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
@@ -4368,7 +4368,7 @@ readonly record struct WxKit.Size : IEquatable<Size>
     static bool op_Equality(Size left, Size right)
     static bool op_Inequality(Size left, Size right)
     void Deconstruct(out int Width, out int Height)
-class WxKit.SizeEvent : Event
+class WxKit.SizeEventArgs : NativeEventArgs
     Rect Rect { get; set; }
     Size Size { get; }
 [Flags] enum WxKit.SizeFlags : int
@@ -4405,16 +4405,16 @@ readonly struct WxKit.SizerFlags
 class WxKit.Slider : Control
     Slider(Window parent, int value, int min, int max, int id = -1, Point? position = null, Size? size = null, SliderStyle style = SliderStyle.Horizontal)
     SliderStyle Style { get; set; }
-    event EventHandler<CommandEvent>? ValueChanged
-    event EventHandler<ScrollEvent>? ScrollBottom
-    event EventHandler<ScrollEvent>? ScrollChanged
-    event EventHandler<ScrollEvent>? ScrollLineDown
-    event EventHandler<ScrollEvent>? ScrollLineUp
-    event EventHandler<ScrollEvent>? ScrollPageDown
-    event EventHandler<ScrollEvent>? ScrollPageUp
-    event EventHandler<ScrollEvent>? ScrollThumbRelease
-    event EventHandler<ScrollEvent>? ScrollThumbTrack
-    event EventHandler<ScrollEvent>? ScrollTop
+    event EventHandler<CommandEventArgs>? ValueChanged
+    event EventHandler<ScrollEventArgs>? ScrollBottom
+    event EventHandler<ScrollEventArgs>? ScrollChanged
+    event EventHandler<ScrollEventArgs>? ScrollLineDown
+    event EventHandler<ScrollEventArgs>? ScrollLineUp
+    event EventHandler<ScrollEventArgs>? ScrollPageDown
+    event EventHandler<ScrollEventArgs>? ScrollPageUp
+    event EventHandler<ScrollEventArgs>? ScrollThumbRelease
+    event EventHandler<ScrollEventArgs>? ScrollThumbTrack
+    event EventHandler<ScrollEventArgs>? ScrollTop
     int LineSize { get; set; }
     int Max { get; set; }
     int Min { get; set; }
@@ -4470,9 +4470,9 @@ class WxKit.Sound : NativeObject
 class WxKit.SpinButton : Control
     SpinButton(Window parent, int id = -1, Point? position = null, Size? size = null, SpinButtonStyle style = SpinButtonStyle.Vertical)
     SpinButtonStyle Style { get; set; }
-    event EventHandler<SpinEvent>? Spin
-    event EventHandler<SpinEvent>? SpinDown
-    event EventHandler<SpinEvent>? SpinUp
+    event EventHandler<SpinEventArgs>? Spin
+    event EventHandler<SpinEventArgs>? SpinDown
+    event EventHandler<SpinEventArgs>? SpinUp
     int Increment { get; set; }
     int Max { get; set; }
     int Min { get; set; }
@@ -4500,7 +4500,7 @@ class WxKit.SpinButton : Control
 class WxKit.SpinCtrl : Control
     SpinCtrl(Window parent, int value = 0, int min = 0, int max = 100, int id = -1, Point? position = null, Size? size = null, SpinCtrlStyle style = SpinCtrlStyle.ArrowKeys)
     SpinCtrlStyle Style { get; set; }
-    event EventHandler<SpinEvent>? ValueChanged
+    event EventHandler<SpinEventArgs>? ValueChanged
     int Base { get; set; }
     int Increment { get; set; }
     int Max { get; set; }
@@ -4516,7 +4516,7 @@ class WxKit.SpinCtrlDouble : Control
     double Max { get; set; }
     double Min { get; set; }
     double Value { get; set; }
-    event EventHandler<SpinDoubleEvent>? ValueChanged
+    event EventHandler<SpinDoubleEventArgs>? ValueChanged
     int Digits { get; set; }
     string TextValue { get; set; }
     void SetRange(double min, double max)
@@ -4560,13 +4560,13 @@ class WxKit.SpinCtrlDouble : Control
     VerticalScrollBar = -2147483648
     WantsChars = 262144
     Wrap = 32768
-class WxKit.SpinDoubleEvent : NotifyEvent
+class WxKit.SpinDoubleEventArgs : NotifyEventArgs
     double Value { get; }
-class WxKit.SpinEvent : NotifyEvent
+class WxKit.SpinEventArgs : NotifyEventArgs
 enum WxKit.SplitMode : int
     Horizontal = 1
     Vertical = 2
-class WxKit.SplitterEvent : NotifyEvent
+class WxKit.SplitterEventArgs : NotifyEventArgs
     Point Position { get; }
     Window? WindowBeingRemoved { get; }
     int NewSize { get; }
@@ -4586,11 +4586,11 @@ class WxKit.SplitterWindow : Window
     bool SplitVertically(Window window1, Window window2, int sashPosition = 0)
     bool Unsplit(Window? toRemove = null)
     double SashGravity { get; set; }
-    event EventHandler<SplitterEvent>? SashDoubleClicked
-    event EventHandler<SplitterEvent>? SashPositionChanged
-    event EventHandler<SplitterEvent>? SashPositionChanging
-    event EventHandler<SplitterEvent>? SashPositionResizing
-    event EventHandler<SplitterEvent>? WindowRemoved
+    event EventHandler<SplitterEventArgs>? SashDoubleClicked
+    event EventHandler<SplitterEventArgs>? SashPositionChanged
+    event EventHandler<SplitterEventArgs>? SashPositionChanging
+    event EventHandler<SplitterEventArgs>? SashPositionResizing
+    event EventHandler<SplitterEventArgs>? WindowRemoved
     int DefaultSashSize { get; }
     int MinimumPaneSize { get; set; }
     int SashPosition { get; set; }
@@ -7440,40 +7440,40 @@ class WxKit.StyledTextCtrl : Control
     bool UseVerticalScrollBar { get; set; }
     bool ViewEol { get; set; }
     double StyleGetSizeFractional(int style)
-    event EventHandler<StyledTextEvent>? AutoCompleteCanceled
-    event EventHandler<StyledTextEvent>? AutoCompleteCharDeleted
-    event EventHandler<StyledTextEvent>? AutoCompleteCompleted
-    event EventHandler<StyledTextEvent>? AutoCompleteSelected
-    event EventHandler<StyledTextEvent>? AutoCompleteSelectionChanged
-    event EventHandler<StyledTextEvent>? CallTipClick
-    event EventHandler<StyledTextEvent>? Changed
-    event EventHandler<StyledTextEvent>? CharAdded
-    event EventHandler<StyledTextEvent>? ClipboardCopying
-    event EventHandler<StyledTextEvent>? ClipboardPasting
-    event EventHandler<StyledTextEvent>? DoubleClick
-    event EventHandler<StyledTextEvent>? DragOver
-    event EventHandler<StyledTextEvent>? DragStarting
-    event EventHandler<StyledTextEvent>? DwellEnded
-    event EventHandler<StyledTextEvent>? DwellStarted
-    event EventHandler<StyledTextEvent>? HotSpotClick
-    event EventHandler<StyledTextEvent>? HotSpotDoubleClick
-    event EventHandler<StyledTextEvent>? HotSpotReleaseClick
-    event EventHandler<StyledTextEvent>? IndicatorClick
-    event EventHandler<StyledTextEvent>? IndicatorReleased
-    event EventHandler<StyledTextEvent>? MacroRecorded
-    event EventHandler<StyledTextEvent>? MarginClick
-    event EventHandler<StyledTextEvent>? MarginRightClick
-    event EventHandler<StyledTextEvent>? Modified
-    event EventHandler<StyledTextEvent>? Painted
-    event EventHandler<StyledTextEvent>? ReadOnlyModifyAttempt
-    event EventHandler<StyledTextEvent>? SavePointLeft
-    event EventHandler<StyledTextEvent>? SavePointReached
-    event EventHandler<StyledTextEvent>? ShowNeeded
-    event EventHandler<StyledTextEvent>? StyleNeeded
-    event EventHandler<StyledTextEvent>? TextDropping
-    event EventHandler<StyledTextEvent>? UIUpdated
-    event EventHandler<StyledTextEvent>? UserListSelected
-    event EventHandler<StyledTextEvent>? Zoomed
+    event EventHandler<StyledTextEventArgs>? AutoCompleteCanceled
+    event EventHandler<StyledTextEventArgs>? AutoCompleteCharDeleted
+    event EventHandler<StyledTextEventArgs>? AutoCompleteCompleted
+    event EventHandler<StyledTextEventArgs>? AutoCompleteSelected
+    event EventHandler<StyledTextEventArgs>? AutoCompleteSelectionChanged
+    event EventHandler<StyledTextEventArgs>? CallTipClick
+    event EventHandler<StyledTextEventArgs>? Changed
+    event EventHandler<StyledTextEventArgs>? CharAdded
+    event EventHandler<StyledTextEventArgs>? ClipboardCopying
+    event EventHandler<StyledTextEventArgs>? ClipboardPasting
+    event EventHandler<StyledTextEventArgs>? DoubleClick
+    event EventHandler<StyledTextEventArgs>? DragOver
+    event EventHandler<StyledTextEventArgs>? DragStarting
+    event EventHandler<StyledTextEventArgs>? DwellEnded
+    event EventHandler<StyledTextEventArgs>? DwellStarted
+    event EventHandler<StyledTextEventArgs>? HotSpotClick
+    event EventHandler<StyledTextEventArgs>? HotSpotDoubleClick
+    event EventHandler<StyledTextEventArgs>? HotSpotReleaseClick
+    event EventHandler<StyledTextEventArgs>? IndicatorClick
+    event EventHandler<StyledTextEventArgs>? IndicatorReleased
+    event EventHandler<StyledTextEventArgs>? MacroRecorded
+    event EventHandler<StyledTextEventArgs>? MarginClick
+    event EventHandler<StyledTextEventArgs>? MarginRightClick
+    event EventHandler<StyledTextEventArgs>? Modified
+    event EventHandler<StyledTextEventArgs>? Painted
+    event EventHandler<StyledTextEventArgs>? ReadOnlyModifyAttempt
+    event EventHandler<StyledTextEventArgs>? SavePointLeft
+    event EventHandler<StyledTextEventArgs>? SavePointReached
+    event EventHandler<StyledTextEventArgs>? ShowNeeded
+    event EventHandler<StyledTextEventArgs>? StyleNeeded
+    event EventHandler<StyledTextEventArgs>? TextDropping
+    event EventHandler<StyledTextEventArgs>? UIUpdated
+    event EventHandler<StyledTextEventArgs>? UserListSelected
+    event EventHandler<StyledTextEventArgs>? Zoomed
     int AdditionalSelectionAlpha { get; set; }
     int AllocateExtendedStyles(int numberStyles)
     int AllocateSubStyles(int styleBase, int numberStyles)
@@ -7965,7 +7965,7 @@ enum WxKit.StyledTextEolMode : int
     Cr = 1
     CrLf = 0
     Lf = 2
-class WxKit.StyledTextEvent : CommandEvent
+class WxKit.StyledTextEventArgs : CommandEventArgs
     DragFlags DragFlags { get; set; }
     DragResult DragResult { get; set; }
     KeyModifiers Modifiers { get; }
@@ -8440,7 +8440,7 @@ enum WxKit.SystemColor : int
     Window = 5
     WindowFrame = 6
     WindowText = 8
-class WxKit.SystemColorsChangedEvent : Event
+class WxKit.SystemColorsChangedEventArgs : NativeEventArgs
 enum WxKit.SystemFeature : int
     CanDrawFrameDecorations = 1
     CanMinimizeFrame = 2
@@ -8493,7 +8493,7 @@ enum WxKit.SystemMetric : int
     VerticalThumbY = 31
     WindowMinX = 19
     WindowMinY = 20
-class WxKit.SystemMetricChangedEvent : Event
+class WxKit.SystemMetricChangedEventArgs : NativeEventArgs
     ChangedSystemMetric Metric { get; }
 enum WxKit.SystemScreenType : int
     Desktop = 4
@@ -8518,17 +8518,17 @@ sealed class WxKit.TaskBarIcon : EvtHandler, IDisposable
     bool PopupMenu(Menu menu)
     bool RemoveIcon()
     bool SetIcon(Bitmap icon, string toolTip = "")
-    event EventHandler<TaskBarIconEvent>? Click
-    event EventHandler<TaskBarIconEvent>? LeftDoubleClick
-    event EventHandler<TaskBarIconEvent>? LeftDown
-    event EventHandler<TaskBarIconEvent>? LeftUp
-    event EventHandler<TaskBarIconEvent>? MouseMoved
-    event EventHandler<TaskBarIconEvent>? RightDoubleClick
-    event EventHandler<TaskBarIconEvent>? RightDown
-    event EventHandler<TaskBarIconEvent>? RightUp
+    event EventHandler<TaskBarIconEventArgs>? Click
+    event EventHandler<TaskBarIconEventArgs>? LeftDoubleClick
+    event EventHandler<TaskBarIconEventArgs>? LeftDown
+    event EventHandler<TaskBarIconEventArgs>? LeftUp
+    event EventHandler<TaskBarIconEventArgs>? MouseMoved
+    event EventHandler<TaskBarIconEventArgs>? RightDoubleClick
+    event EventHandler<TaskBarIconEventArgs>? RightDown
+    event EventHandler<TaskBarIconEventArgs>? RightUp
     static bool IsAvailable { get; }
     void Dispose()
-class WxKit.TaskBarIconEvent : Event
+class WxKit.TaskBarIconEventArgs : NativeEventArgs
 enum WxKit.TaskBarIconType : int
     CustomStatusItem = 1
     Dock = 0
@@ -8558,10 +8558,10 @@ class WxKit.TextCtrl : Control
     bool SaveFile(string fileName = "", TextFileType fileType = TextFileType.Any)
     bool SetMargins(int left, int top = -1)
     bool TryGetColumnAndLine(int position, out int column, out int line)
-    event EventHandler<CommandEvent>? MaxLengthReached
-    event EventHandler<CommandEvent>? TextChanged
-    event EventHandler<CommandEvent>? TextEnter
-    event EventHandler<CommandEvent>? UrlClicked
+    event EventHandler<CommandEventArgs>? MaxLengthReached
+    event EventHandler<CommandEventArgs>? TextChanged
+    event EventHandler<CommandEventArgs>? TextEnter
+    event EventHandler<CommandEventArgs>? UrlClicked
     int GetLineLength(int lineNumber)
     int InsertionPoint { get; set; }
     int LastPosition { get; }
@@ -8684,20 +8684,20 @@ class WxKit.TextValidator : Validator
 class WxKit.TimePickerCtrl : Control
     TimeOnly Value { get; set; }
     TimePickerCtrl(Window parent, TimeOnly? time = null, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
-    event EventHandler<DateEvent>? TimeChanged
+    event EventHandler<DateEventArgs>? TimeChanged
 sealed class WxKit.Timer : EvtHandler, IDisposable
     Timer()
     bool IsRunning { get; }
     bool Start(TimeSpan interval, bool oneShot = false)
-    event EventHandler<TimerEvent>? Tick
+    event EventHandler<TimerEventArgs>? Tick
     void Dispose()
     void Stop()
-class WxKit.TimerEvent : Event
+class WxKit.TimerEventArgs : NativeEventArgs
     TimeSpan Interval { get; }
 class WxKit.ToggleButton : AnyButton
     ToggleButton(Window parent, string label, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
     bool IsChecked { get; set; }
-    event EventHandler<CommandEvent>? Toggled
+    event EventHandler<CommandEventArgs>? Toggled
 class WxKit.ToolBar : Control
     Control? FindControl(int id)
     Size Margins { get; set; }
@@ -8723,10 +8723,10 @@ class WxKit.ToolBar : Control
     bool DeleteToolByPosition(int position)
     bool Realize()
     bool SetDropdownMenu(int id, Menu menu)
-    event EventHandler<CommandEvent>? ToolClicked
-    event EventHandler<CommandEvent>? ToolDropDown
-    event EventHandler<CommandEvent>? ToolHovered
-    event EventHandler<CommandEvent>? ToolRightClicked
+    event EventHandler<CommandEventArgs>? ToolClicked
+    event EventHandler<CommandEventArgs>? ToolDropDown
+    event EventHandler<CommandEventArgs>? ToolHovered
+    event EventHandler<CommandEventArgs>? ToolRightClicked
     int GetToolPosition(int toolId)
     int ToolCount { get; }
     int ToolPacking { get; set; }
@@ -8786,8 +8786,8 @@ class WxKit.Toolbook : BookCtrlBase
     ToolbookStyle Style { get; set; }
     bool EnablePage(Window page, bool enable)
     bool EnablePage(int page, bool enable)
-    event EventHandler<BookCtrlEvent>? PageChanged
-    event EventHandler<BookCtrlEvent>? PageChanging
+    event EventHandler<BookCtrlEventArgs>? PageChanged
+    event EventHandler<BookCtrlEventArgs>? PageChanging
 [Flags] enum WxKit.ToolbookStyle : long
     AlwaysShowScrollBar = 8388608
     BorderNone = 2097152
@@ -8821,17 +8821,17 @@ class WxKit.TopLevelWindow : Window
     bool IsMinimized { get; set; }
     bool OsxIsModified { get; set; }
     bool ShowFullScreen(bool show, FullScreenStyle style = FullScreenStyle.All)
-    event EventHandler<CloseEvent>? Closing
-    event EventHandler<DisplayChangedEvent>? DisplayChanged
-    event EventHandler<FullScreenEvent>? FullScreenChanged
-    event EventHandler<MaximizeEvent>? Maximized
-    event EventHandler<MoveEvent>? MoveEnded
-    event EventHandler<MoveEvent>? MoveStarted
-    event EventHandler<MoveEvent>? Moved
-    event EventHandler<PowerEvent>? PowerResumed
-    event EventHandler<PowerEvent>? PowerSuspended
-    event EventHandler<ShowEvent>? VisibilityChanged
-    event EventHandler<SizeEvent>? SizeChanging
+    event EventHandler<CloseEventArgs>? Closing
+    event EventHandler<DisplayChangedEventArgs>? DisplayChanged
+    event EventHandler<FullScreenEventArgs>? FullScreenChanged
+    event EventHandler<MaximizeEventArgs>? Maximized
+    event EventHandler<MoveEventArgs>? MoveEnded
+    event EventHandler<MoveEventArgs>? MoveStarted
+    event EventHandler<MoveEventArgs>? Moved
+    event EventHandler<PowerEventArgs>? PowerResumed
+    event EventHandler<PowerEventArgs>? PowerSuspended
+    event EventHandler<ShowEventArgs>? VisibilityChanged
+    event EventHandler<SizeEventArgs>? SizeChanging
     static Size DefaultSize { get; }
     string Title { get; set; }
     void CenterOnScreen(Orientation direction = Orientation.Both)
@@ -8907,27 +8907,27 @@ class WxKit.TreeCtrl : Control
     bool ItemHasChildren(TreeItemId item)
     bool QuickBestSize { get; set; }
     bool TryGetBoundingRect(TreeItemId item, out Rect rect, bool textOnly = false)
-    event EventHandler<TreeEvent>? BeginDrag
-    event EventHandler<TreeEvent>? BeginLabelEdit
-    event EventHandler<TreeEvent>? BeginRightDrag
-    event EventHandler<TreeEvent>? EndDrag
-    event EventHandler<TreeEvent>? EndLabelEdit
-    event EventHandler<TreeEvent>? ItemActivated
-    event EventHandler<TreeEvent>? ItemCollapsed
-    event EventHandler<TreeEvent>? ItemCollapsing
-    event EventHandler<TreeEvent>? ItemContextMenu
-    event EventHandler<TreeEvent>? ItemDeleted
-    event EventHandler<TreeEvent>? ItemExpanded
-    event EventHandler<TreeEvent>? ItemExpanding
-    event EventHandler<TreeEvent>? ItemInfoRequested
-    event EventHandler<TreeEvent>? ItemInfoSet
-    event EventHandler<TreeEvent>? ItemKeyDown
-    event EventHandler<TreeEvent>? ItemMiddleClick
-    event EventHandler<TreeEvent>? ItemRightClick
-    event EventHandler<TreeEvent>? ItemToolTipRequested
-    event EventHandler<TreeEvent>? SelectionChanged
-    event EventHandler<TreeEvent>? SelectionChanging
-    event EventHandler<TreeEvent>? StateImageClick
+    event EventHandler<TreeEventArgs>? BeginDrag
+    event EventHandler<TreeEventArgs>? BeginLabelEdit
+    event EventHandler<TreeEventArgs>? BeginRightDrag
+    event EventHandler<TreeEventArgs>? EndDrag
+    event EventHandler<TreeEventArgs>? EndLabelEdit
+    event EventHandler<TreeEventArgs>? ItemActivated
+    event EventHandler<TreeEventArgs>? ItemCollapsed
+    event EventHandler<TreeEventArgs>? ItemCollapsing
+    event EventHandler<TreeEventArgs>? ItemContextMenu
+    event EventHandler<TreeEventArgs>? ItemDeleted
+    event EventHandler<TreeEventArgs>? ItemExpanded
+    event EventHandler<TreeEventArgs>? ItemExpanding
+    event EventHandler<TreeEventArgs>? ItemInfoRequested
+    event EventHandler<TreeEventArgs>? ItemInfoSet
+    event EventHandler<TreeEventArgs>? ItemKeyDown
+    event EventHandler<TreeEventArgs>? ItemMiddleClick
+    event EventHandler<TreeEventArgs>? ItemRightClick
+    event EventHandler<TreeEventArgs>? ItemToolTipRequested
+    event EventHandler<TreeEventArgs>? SelectionChanged
+    event EventHandler<TreeEventArgs>? SelectionChanging
+    event EventHandler<TreeEventArgs>? StateImageClick
     int Count { get; }
     int GetChildrenCount(TreeItemId item, bool recursively = true)
     int GetItemImage(TreeItemId item, TreeItemIcon which = TreeItemIcon.Normal)
@@ -8999,7 +8999,7 @@ class WxKit.TreeCtrl : Control
     TwistButtons = 16
     VerticalScrollBar = -2147483648
     WantsChars = 262144
-class WxKit.TreeEvent : NotifyEvent
+class WxKit.TreeEventArgs : NotifyEventArgs
     KeyCode KeyCode { get; }
     Point Position { get; }
     TreeItemId? Item { get; }
@@ -9040,13 +9040,13 @@ class WxKit.TreeListCtrl : Window
     bool DeleteColumn(int column)
     bool IsExpanded(TreeListItem item)
     bool IsSelected(TreeListItem item)
-    event EventHandler<TreeListEvent>? ColumnSorted
-    event EventHandler<TreeListEvent>? ItemActivated
-    event EventHandler<TreeListEvent>? ItemChecked
-    event EventHandler<TreeListEvent>? ItemContextMenu
-    event EventHandler<TreeListEvent>? ItemExpanded
-    event EventHandler<TreeListEvent>? ItemExpanding
-    event EventHandler<TreeListEvent>? SelectionChanged
+    event EventHandler<TreeListEventArgs>? ColumnSorted
+    event EventHandler<TreeListEventArgs>? ItemActivated
+    event EventHandler<TreeListEventArgs>? ItemChecked
+    event EventHandler<TreeListEventArgs>? ItemContextMenu
+    event EventHandler<TreeListEventArgs>? ItemExpanded
+    event EventHandler<TreeListEventArgs>? ItemExpanding
+    event EventHandler<TreeListEventArgs>? SelectionChanged
     int AppendColumn(string title, int width = -2, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
     int ColumnCount { get; }
     int GetColumnWidth(int column)
@@ -9093,7 +9093,7 @@ class WxKit.TreeListCtrl : Window
     UserThreeState = 8
     VerticalScrollBar = -2147483648
     WantsChars = 262144
-class WxKit.TreeListEvent : NotifyEvent
+class WxKit.TreeListEventArgs : NotifyEventArgs
     CheckBoxState OldCheckedState { get; }
     TreeListItem? Item { get; }
     int Column { get; }
@@ -9111,12 +9111,12 @@ class WxKit.Treebook : BookCtrlBase
     bool ExpandNode(int page, bool expand = true)
     bool InsertSubPage(int index, Window page, string text, bool select = false, int image = -1)
     bool IsNodeExpanded(int page)
-    event EventHandler<BookCtrlEvent>? NodeCollapsed
-    event EventHandler<BookCtrlEvent>? NodeExpanded
-    event EventHandler<BookCtrlEvent>? PageChanged
-    event EventHandler<BookCtrlEvent>? PageChanging
+    event EventHandler<BookCtrlEventArgs>? NodeCollapsed
+    event EventHandler<BookCtrlEventArgs>? NodeExpanded
+    event EventHandler<BookCtrlEventArgs>? PageChanged
+    event EventHandler<BookCtrlEventArgs>? PageChanging
     int GetPageParent(int page)
-class WxKit.TwoFingerTapEvent : GestureEvent
+class WxKit.TwoFingerTapEventArgs : GestureEventArgs
 static class WxKit.UIActionSimulator
     static bool Char(KeyCode key, KeyModifiers modifiers = KeyModifiers.None)
     static bool KeyDown(KeyCode key, KeyModifiers modifiers = KeyModifiers.None)
@@ -9132,7 +9132,7 @@ static class WxKit.UILocale
     static IReadOnlyList<string> PreferredLanguages { get; }
     static bool UseDefault()
     static string CurrentName { get; }
-class WxKit.UpdateUIEvent : CommandEvent
+class WxKit.UpdateUIEventArgs : CommandEventArgs
     CheckBoxState ThreeStateValue { get; set; }
     bool IsCheckable { get; }
     bool IsChecked { get; set; }
@@ -9194,19 +9194,19 @@ class WxKit.WebView : Control
     bool SetProxy(string proxy)
     bool ShowDevTools()
     double ZoomFactor { get; set; }
-    event EventHandler<WebViewEvent>? BrowsingDataCleared
-    event EventHandler<WebViewEvent>? Created
-    event EventHandler<WebViewEvent>? FullScreenChanged
-    event EventHandler<WebViewEvent>? Loaded
-    event EventHandler<WebViewEvent>? Navigated
-    event EventHandler<WebViewEvent>? Navigating
-    event EventHandler<WebViewEvent>? NavigationFailed
-    event EventHandler<WebViewEvent>? NewWindowFeatures
-    event EventHandler<WebViewEvent>? NewWindowRequested
-    event EventHandler<WebViewEvent>? PdfSaved
-    event EventHandler<WebViewEvent>? ScriptMessageReceived
-    event EventHandler<WebViewEvent>? TitleChanged
-    event EventHandler<WebViewEvent>? WindowCloseRequested
+    event EventHandler<WebViewEventArgs>? BrowsingDataCleared
+    event EventHandler<WebViewEventArgs>? Created
+    event EventHandler<WebViewEventArgs>? FullScreenChanged
+    event EventHandler<WebViewEventArgs>? Loaded
+    event EventHandler<WebViewEventArgs>? Navigated
+    event EventHandler<WebViewEventArgs>? Navigating
+    event EventHandler<WebViewEventArgs>? NavigationFailed
+    event EventHandler<WebViewEventArgs>? NewWindowFeatures
+    event EventHandler<WebViewEventArgs>? NewWindowRequested
+    event EventHandler<WebViewEventArgs>? PdfSaved
+    event EventHandler<WebViewEventArgs>? ScriptMessageReceived
+    event EventHandler<WebViewEventArgs>? TitleChanged
+    event EventHandler<WebViewEventArgs>? WindowCloseRequested
     int Find(string text, WebViewFindFlags flags = WebViewFindFlags.Default)
     static bool IsAvailable { get; }
     static string? DataFolder { get; set; }
@@ -9243,7 +9243,7 @@ class WxKit.WebView : Control
     DomStorage = 4
     None = 0
     Other = 8
-class WxKit.WebViewEvent : NotifyEvent
+class WxKit.WebViewEventArgs : NotifyEventArgs
     WebViewNavigationAction NavigationAction { get; }
     bool IsError { get; }
     bool IsTargetMainFrame { get; }
@@ -9397,45 +9397,45 @@ class WxKit.Window : EvtHandler
     bool Validate()
     double ContentScaleFactor { get; }
     double DpiScaleFactor { get; }
-    event EventHandler<ActivateEvent>? Activated
-    event EventHandler<ChildFocusEvent>? ChildFocused
-    event EventHandler<ContextMenuEvent>? ContextMenu
-    event EventHandler<DropFilesEvent>? DropFiles
-    event EventHandler<EraseEvent>? EraseBackground
-    event EventHandler<Event>? MouseCaptureChanged
-    event EventHandler<Event>? MouseCaptureLost
-    event EventHandler<FocusEvent>? GotFocus
-    event EventHandler<FocusEvent>? LostFocus
-    event EventHandler<HelpEvent>? HelpRequested
-    event EventHandler<IdleEvent>? Idle
-    event EventHandler<KeyEvent>? CharHook
-    event EventHandler<KeyEvent>? CharTyped
-    event EventHandler<KeyEvent>? HotKeyPressed
-    event EventHandler<KeyEvent>? KeyDown
-    event EventHandler<KeyEvent>? KeyUp
-    event EventHandler<LongPressEvent>? LongPressed
-    event EventHandler<MouseEvent>? LeftDoubleClick
-    event EventHandler<MouseEvent>? LeftDown
-    event EventHandler<MouseEvent>? LeftUp
-    event EventHandler<MouseEvent>? MiddleDown
-    event EventHandler<MouseEvent>? MiddleUp
-    event EventHandler<MouseEvent>? MouseEntered
-    event EventHandler<MouseEvent>? MouseLeft
-    event EventHandler<MouseEvent>? MouseMoved
-    event EventHandler<MouseEvent>? MouseWheel
-    event EventHandler<MouseEvent>? RightDoubleClick
-    event EventHandler<MouseEvent>? RightDown
-    event EventHandler<MouseEvent>? RightUp
-    event EventHandler<PaintEvent>? Paint
-    event EventHandler<PanGestureEvent>? Panned
-    event EventHandler<PressAndTapEvent>? PressedAndTapped
-    event EventHandler<RotateGestureEvent>? Rotated
-    event EventHandler<SetCursorEvent>? CursorRequested
-    event EventHandler<SizeEvent>? SizeChanged
-    event EventHandler<SystemColorsChangedEvent>? SystemColorsChanged
-    event EventHandler<SystemMetricChangedEvent>? SystemMetricChanged
-    event EventHandler<TwoFingerTapEvent>? TwoFingerTapped
-    event EventHandler<ZoomGestureEvent>? Pinched
+    event EventHandler<ActivateEventArgs>? Activated
+    event EventHandler<ChildFocusEventArgs>? ChildFocused
+    event EventHandler<ContextMenuEventArgs>? ContextMenu
+    event EventHandler<DropFilesEventArgs>? DropFiles
+    event EventHandler<EraseEventArgs>? EraseBackground
+    event EventHandler<FocusEventArgs>? GotFocus
+    event EventHandler<FocusEventArgs>? LostFocus
+    event EventHandler<HelpEventArgs>? HelpRequested
+    event EventHandler<IdleEventArgs>? Idle
+    event EventHandler<KeyEventArgs>? CharHook
+    event EventHandler<KeyEventArgs>? CharTyped
+    event EventHandler<KeyEventArgs>? HotKeyPressed
+    event EventHandler<KeyEventArgs>? KeyDown
+    event EventHandler<KeyEventArgs>? KeyUp
+    event EventHandler<LongPressEventArgs>? LongPressed
+    event EventHandler<MouseEventArgs>? LeftDoubleClick
+    event EventHandler<MouseEventArgs>? LeftDown
+    event EventHandler<MouseEventArgs>? LeftUp
+    event EventHandler<MouseEventArgs>? MiddleDown
+    event EventHandler<MouseEventArgs>? MiddleUp
+    event EventHandler<MouseEventArgs>? MouseEntered
+    event EventHandler<MouseEventArgs>? MouseLeft
+    event EventHandler<MouseEventArgs>? MouseMoved
+    event EventHandler<MouseEventArgs>? MouseWheel
+    event EventHandler<MouseEventArgs>? RightDoubleClick
+    event EventHandler<MouseEventArgs>? RightDown
+    event EventHandler<MouseEventArgs>? RightUp
+    event EventHandler<NativeEventArgs>? MouseCaptureChanged
+    event EventHandler<NativeEventArgs>? MouseCaptureLost
+    event EventHandler<PaintEventArgs>? Paint
+    event EventHandler<PanGestureEventArgs>? Panned
+    event EventHandler<PressAndTapEventArgs>? PressedAndTapped
+    event EventHandler<RotateGestureEventArgs>? Rotated
+    event EventHandler<SetCursorEventArgs>? CursorRequested
+    event EventHandler<SizeEventArgs>? SizeChanged
+    event EventHandler<SystemColorsChangedEventArgs>? SystemColorsChanged
+    event EventHandler<SystemMetricChangedEventArgs>? SystemMetricChanged
+    event EventHandler<TwoFingerTapEventArgs>? TwoFingerTapped
+    event EventHandler<ZoomGestureEventArgs>? Pinched
     int CharHeight { get; }
     int CharWidth { get; }
     int FromDip(int value)
@@ -9521,7 +9521,7 @@ sealed class WxKit.WindowDisabler : IDisposable
     ProcessUIUpdates = 32
     ThemedBackground = 8
     Transient = 4
-class WxKit.WindowModalDialogEvent : CommandEvent
+class WxKit.WindowModalDialogEventArgs : CommandEventArgs
     Dialog? Dialog { get; }
     int ReturnCode { get; }
 enum WxKit.WindowMode : int
@@ -9558,12 +9558,12 @@ class WxKit.Wizard : Dialog
     bool HasNextPage(WizardPage page)
     bool HasPreviousPage(WizardPage page)
     bool RunWizard(WizardPage firstPage)
-    event EventHandler<WizardEvent>? BeforePageChanged
-    event EventHandler<WizardEvent>? Canceling
-    event EventHandler<WizardEvent>? Finished
-    event EventHandler<WizardEvent>? PageChanged
-    event EventHandler<WizardEvent>? PageChanging
-    event EventHandler<WizardEvent>? PageShown
+    event EventHandler<WizardEventArgs>? BeforePageChanged
+    event EventHandler<WizardEventArgs>? Canceling
+    event EventHandler<WizardEventArgs>? Finished
+    event EventHandler<WizardEventArgs>? PageChanged
+    event EventHandler<WizardEventArgs>? PageChanging
+    event EventHandler<WizardEventArgs>? PageShown
     int MinimumBitmapWidth { get; set; }
     void FitToPage(WizardPage firstPage)
     void SetBorder(int border)
@@ -9576,7 +9576,7 @@ class WxKit.Wizard : Dialog
     VerticalAlignBottom = 4
     VerticalAlignCenter = 2
     VerticalAlignTop = 1
-class WxKit.WizardEvent : NotifyEvent
+class WxKit.WizardEventArgs : NotifyEventArgs
     WizardPage? Page { get; }
     bool IsForward { get; }
 class WxKit.WizardPage : Panel
@@ -9595,5 +9595,5 @@ class WxKit.WrapSizer : BoxSizer
     ExtendLastOnEachLine = 1
     None = 0
     RemoveLeadingSpaces = 2
-class WxKit.ZoomGestureEvent : GestureEvent
+class WxKit.ZoomGestureEventArgs : GestureEventArgs
     double ZoomFactor { get; }

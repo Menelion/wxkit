@@ -18,19 +18,19 @@ public unsafe partial class NotificationMessage : EvtHandler {
 	}
 
 	/// <summary>Process a wxEVT_NOTIFICATION_MESSAGE_ACTION event, when the user selects on of the actions added by AddAction()</summary>
-	public event EventHandler<CommandEvent>? ActionSelected {
+	public event EventHandler<CommandEventArgs>? ActionSelected {
 		add => AddHandler(EventType.NotificationMessageActionSelected, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.NotificationMessageActionSelected, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_NOTIFICATION_MESSAGE_CLICK event, when a notification is clicked.</summary>
-	public event EventHandler<CommandEvent>? Click {
+	public event EventHandler<CommandEventArgs>? Click {
 		add => AddHandler(EventType.NotificationMessageClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.NotificationMessageClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_NOTIFICATION_MESSAGE_DISMISSED event, when a notification is dismissed by the user or times out. Since wxWidgets 3.3.0, on platforms supporting it, the reason for dismissal can be obtained from wxCommandEvent::GetInt(), with values corresponding to those of wxNotificationMessage::DismissalReason.</summary>
-	public event EventHandler<CommandEvent>? Dismissed {
+	public event EventHandler<CommandEventArgs>? Dismissed {
 		add => AddHandler(EventType.NotificationMessageDismissed, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.NotificationMessageDismissed, StandardId.Any, StandardId.Any, value);
 	}

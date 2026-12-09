@@ -107,31 +107,31 @@ public unsafe partial class ComboBox : Control {
 	}
 
 	/// <summary>Process a wxEVT_COMBOBOX_CLOSEUP event, which is generated when the list box of the combo box disappears (closes up). This event is only generated for the same platforms as wxEVT_COMBOBOX_DROPDOWN above.</summary>
-	public event EventHandler<CommandEvent>? DropDownClosed {
+	public event EventHandler<CommandEventArgs>? DropDownClosed {
 		add => AddHandler(EventType.ComboBoxDropDownClosed, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ComboBoxDropDownClosed, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_COMBOBOX_DROPDOWN event, which is generated when the list box part of the combo box is shown (drops down). Notice that this event is only supported by wxMSW, wxGTK with GTK+ 2.10 or later, and wxOSX/Cocoa.</summary>
-	public event EventHandler<CommandEvent>? DropDownOpened {
+	public event EventHandler<CommandEventArgs>? DropDownOpened {
 		add => AddHandler(EventType.ComboBoxDropDownOpened, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ComboBoxDropDownOpened, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_COMBOBOX event, when an item on the list is selected. Note that calling GetValue() returns the new value of selection.</summary>
-	public event EventHandler<CommandEvent>? SelectionChanged {
+	public event EventHandler<CommandEventArgs>? SelectionChanged {
 		add => AddHandler(EventType.ComboBoxSelectionChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ComboBoxSelectionChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_TEXT event, when the combobox text changes.</summary>
-	public event EventHandler<CommandEvent>? TextChanged {
+	public event EventHandler<CommandEventArgs>? TextChanged {
 		add => AddHandler(EventType.TextChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TextChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_TEXT_ENTER event, when RETURN is pressed in the combobox (notice that the combobox must have been created with wxTE_PROCESS_ENTER style to receive this event).</summary>
-	public event EventHandler<CommandEvent>? TextEnter {
+	public event EventHandler<CommandEventArgs>? TextEnter {
 		add => AddHandler(EventType.TextEnter, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TextEnter, StandardId.Any, StandardId.Any, value);
 	}

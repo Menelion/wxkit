@@ -55,7 +55,7 @@ public unsafe partial class HyperlinkCtrl : Control {
 	}
 
 	/// <summary>The hyperlink was (left) clicked. If this event is not handled in user's code (or it's skipped; see wxEvent::Skip), then a call to wxLaunchDefaultBrowser is done with the hyperlink's URL.</summary>
-	public event EventHandler<HyperlinkEvent>? Click {
+	public event EventHandler<HyperlinkEventArgs>? Click {
 		add => AddHandler(EventType.HyperlinkCtrlClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.HyperlinkCtrlClick, StandardId.Any, StandardId.Any, value);
 	}

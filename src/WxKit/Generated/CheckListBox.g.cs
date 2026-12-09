@@ -17,7 +17,7 @@ public unsafe partial class CheckListBox : ListBox {
 	public IReadOnlyList<int> CheckedItems => NativeNumbers.TakeInts(WxKitNative.CheckListBoxGetCheckedItems(Native));
 
 	/// <summary>Process a wxEVT_CHECKLISTBOX event, when an item in the check list box is checked or unchecked. wxCommandEvent::GetInt() will contain the index of the item that was checked or unchecked. wxCommandEvent::IsChecked() is not valid! Use wxCheckListBox::IsChecked() instead.</summary>
-	public event EventHandler<CommandEvent>? ItemCheckedChanged {
+	public event EventHandler<CommandEventArgs>? ItemCheckedChanged {
 		add => AddHandler(EventType.CheckListBoxItemCheckedChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.CheckListBoxItemCheckedChanged, StandardId.Any, StandardId.Any, value);
 	}

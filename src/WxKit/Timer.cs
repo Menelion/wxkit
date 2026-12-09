@@ -12,7 +12,7 @@ public sealed unsafe class Timer : EvtHandler, IDisposable {
 
 	public bool IsRunning => WxKitNative.TimerIsRunning(Handle) != 0;
 
-	public event EventHandler<TimerEvent>? Tick {
+	public event EventHandler<TimerEventArgs>? Tick {
 		add => AddHandler(EventType.TimerTick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TimerTick, StandardId.Any, StandardId.Any, value);
 	}

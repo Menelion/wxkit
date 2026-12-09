@@ -4,7 +4,10 @@ namespace WxKit.Generator.Tweaks;
 // the control.
 internal static class Events {
 	public static void Apply(Binding.Tweaks tweaks) {
-		tweaks.Class("wxEvent", e => e.NoConstructors().Rename("GetSkipped", "IsSkipped"));
+		// Every event class is named XxxEventArgs, but wxEvent's EventArgs would be System.EventArgs's
+		// name, which it derives from. It is the arguments of an event wxWidgets sends, which only last
+		// while the handlers run, apart from the EventArgs WxKit makes itself, such as DropEventArgs.
+		tweaks.Class("wxEvent", e => e.Named("NativeEventArgs").NoConstructors().Rename("GetSkipped", "IsSkipped"));
 		// An event does not delete the item data it is given, so only the item's data comes out.
 		tweaks.Class("wxCommandEvent").Ignore("SetClientObject").Property("ItemData", "GetClientObject");
 		// A command's number and text are named for what they are, not their types: the number is a
@@ -94,14 +97,14 @@ internal static class Events {
 			tweaks.Class(eventClass);
 		}
 		// A window is minimized, as TopLevelWindow.IsMinimized says, rather than iconized.
-		tweaks.Class("wxIconizeEvent").Named("MinimizeEvent").Rename("IsIconized", "IsMinimized");
+		tweaks.Class("wxIconizeEvent").Named("MinimizeEventArgs").Rename("IsIconized", "IsMinimized");
 		tweaks.NameEnumMember("wxID_ICONIZE_FRAME", "MinimizeFrame");
 		tweaks.NameEnumMember("wxSYS_CAN_ICONIZE_FRAME", "CanMinimizeFrame");
 		// The system's events are named in full, as Window's SystemColorsChanged and
 		// SystemMetricChanged are. The metric that changed is an enum of its own, since it names
 		// changes, not the metrics SystemSettings.GetMetric gives, which are SystemMetric.
-		tweaks.Class("wxSysColourChangedEvent").Named("SystemColorsChangedEvent");
-		tweaks.Class("wxSysMetricChangedEvent").Named("SystemMetricChangedEvent");
+		tweaks.Class("wxSysColourChangedEvent").Named("SystemColorsChangedEventArgs");
+		tweaks.Class("wxSysMetricChangedEvent").Named("SystemMetricChangedEventArgs");
 		tweaks.Enum("wxSysMetric", "ChangedSystemMetric");
 		// A suspend is vetoed only from wxEVT_POWER_SUSPENDING, which no system WxKit runs on sends,
 		// as none sends wxEVT_POWER_SUSPEND_CANCEL.

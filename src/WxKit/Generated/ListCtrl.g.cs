@@ -93,133 +93,133 @@ public unsafe partial class ListCtrl : Control {
 	}
 
 	/// <summary>All items were deleted. Processes a wxEVT_LIST_DELETE_ALL_ITEMS event type.</summary>
-	public event EventHandler<ListEvent>? AllItemsDeleted {
+	public event EventHandler<ListEventArgs>? AllItemsDeleted {
 		add => AddHandler(EventType.ListCtrlAllItemsDeleted, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlAllItemsDeleted, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Begin dragging with the left mouse button. Processes a wxEVT_LIST_BEGIN_DRAG event type.</summary>
-	public event EventHandler<ListEvent>? BeginDrag {
+	public event EventHandler<ListEventArgs>? BeginDrag {
 		add => AddHandler(EventType.ListCtrlBeginDrag, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlBeginDrag, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Begin editing a label. This can be prevented by calling Veto(). Processes a wxEVT_LIST_BEGIN_LABEL_EDIT event type.</summary>
-	public event EventHandler<ListEvent>? BeginLabelEdit {
+	public event EventHandler<ListEventArgs>? BeginLabelEdit {
 		add => AddHandler(EventType.ListCtrlBeginLabelEdit, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlBeginLabelEdit, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Begin dragging with the right mouse button. Processes a wxEVT_LIST_BEGIN_RDRAG event type.</summary>
-	public event EventHandler<ListEvent>? BeginRightDrag {
+	public event EventHandler<ListEventArgs>? BeginRightDrag {
 		add => AddHandler(EventType.ListCtrlBeginRightDrag, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlBeginRightDrag, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Prepare cache for a virtual list control. Processes a wxEVT_LIST_CACHE_HINT event type.</summary>
-	public event EventHandler<ListEvent>? CacheHint {
+	public event EventHandler<ListEventArgs>? CacheHint {
 		add => AddHandler(EventType.ListCtrlCacheHint, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlCacheHint, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The user started resizing a column - can be vetoed. Processes a wxEVT_LIST_COL_BEGIN_DRAG event type.</summary>
-	public event EventHandler<ListEvent>? ColumnBeginDrag {
+	public event EventHandler<ListEventArgs>? ColumnBeginDrag {
 		add => AddHandler(EventType.ListCtrlColumnBeginDrag, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlColumnBeginDrag, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>A column (m_col) has been left-clicked. Processes a wxEVT_LIST_COL_CLICK event type.</summary>
-	public event EventHandler<ListEvent>? ColumnClick {
+	public event EventHandler<ListEventArgs>? ColumnClick {
 		add => AddHandler(EventType.ListCtrlColumnClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlColumnClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The divider between columns is being dragged. Processes a wxEVT_LIST_COL_DRAGGING event type.</summary>
-	public event EventHandler<ListEvent>? ColumnDragging {
+	public event EventHandler<ListEventArgs>? ColumnDragging {
 		add => AddHandler(EventType.ListCtrlColumnDragging, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlColumnDragging, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>A column has been resized by the user. Processes a wxEVT_LIST_COL_END_DRAG event type.</summary>
-	public event EventHandler<ListEvent>? ColumnEndDrag {
+	public event EventHandler<ListEventArgs>? ColumnEndDrag {
 		add => AddHandler(EventType.ListCtrlColumnEndDrag, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlColumnEndDrag, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>A column (m_col) has been right-clicked. Processes a wxEVT_LIST_COL_RIGHT_CLICK event type.</summary>
-	public event EventHandler<ListEvent>? ColumnRightClick {
+	public event EventHandler<ListEventArgs>? ColumnRightClick {
 		add => AddHandler(EventType.ListCtrlColumnRightClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlColumnRightClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Finish editing a label. This can be prevented by calling Veto(). Processes a wxEVT_LIST_END_LABEL_EDIT event type.</summary>
-	public event EventHandler<ListEvent>? EndLabelEdit {
+	public event EventHandler<ListEventArgs>? EndLabelEdit {
 		add => AddHandler(EventType.ListCtrlEndLabelEdit, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlEndLabelEdit, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The item has been activated (ENTER or double click). Processes a wxEVT_LIST_ITEM_ACTIVATED event type.</summary>
-	public event EventHandler<ListEvent>? ItemActivated {
+	public event EventHandler<ListEventArgs>? ItemActivated {
 		add => AddHandler(EventType.ListCtrlItemActivated, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlItemActivated, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The item has been checked. Processes a wxEVT_LIST_ITEM_CHECKED event type (new since wxWidgets 3.1.0).</summary>
-	public event EventHandler<ListEvent>? ItemChecked {
+	public event EventHandler<ListEventArgs>? ItemChecked {
 		add => AddHandler(EventType.ListCtrlItemChecked, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlItemChecked, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>An item was deleted. Processes a wxEVT_LIST_DELETE_ITEM event type.</summary>
-	public event EventHandler<ListEvent>? ItemDeleted {
+	public event EventHandler<ListEventArgs>? ItemDeleted {
 		add => AddHandler(EventType.ListCtrlItemDeleted, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlItemDeleted, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The item has been deselected. Processes a wxEVT_LIST_ITEM_DESELECTED event type.</summary>
-	public event EventHandler<ListEvent>? ItemDeselected {
+	public event EventHandler<ListEventArgs>? ItemDeselected {
 		add => AddHandler(EventType.ListCtrlItemDeselected, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlItemDeselected, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The currently focused item has changed. Processes a wxEVT_LIST_ITEM_FOCUSED event type.</summary>
-	public event EventHandler<ListEvent>? ItemFocused {
+	public event EventHandler<ListEventArgs>? ItemFocused {
 		add => AddHandler(EventType.ListCtrlItemFocused, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlItemFocused, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>An item has been inserted. Processes a wxEVT_LIST_INSERT_ITEM event type.</summary>
-	public event EventHandler<ListEvent>? ItemInserted {
+	public event EventHandler<ListEventArgs>? ItemInserted {
 		add => AddHandler(EventType.ListCtrlItemInserted, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlItemInserted, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>A key has been pressed. Processes a wxEVT_LIST_KEY_DOWN event type.</summary>
-	public event EventHandler<ListEvent>? ItemKeyDown {
+	public event EventHandler<ListEventArgs>? ItemKeyDown {
 		add => AddHandler(EventType.ListCtrlItemKeyDown, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlItemKeyDown, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The middle mouse button has been clicked on an item. This is only supported by the generic control. Processes a wxEVT_LIST_ITEM_MIDDLE_CLICK event type.</summary>
-	public event EventHandler<ListEvent>? ItemMiddleClick {
+	public event EventHandler<ListEventArgs>? ItemMiddleClick {
 		add => AddHandler(EventType.ListCtrlItemMiddleClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlItemMiddleClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The right mouse button has been clicked on an item. Processes a wxEVT_LIST_ITEM_RIGHT_CLICK event type.</summary>
-	public event EventHandler<ListEvent>? ItemRightClick {
+	public event EventHandler<ListEventArgs>? ItemRightClick {
 		add => AddHandler(EventType.ListCtrlItemRightClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlItemRightClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The item has been selected. Notice that the mouse is captured by the control itself when this event is generated, see event handling overview. Processes a wxEVT_LIST_ITEM_SELECTED event type.</summary>
-	public event EventHandler<ListEvent>? ItemSelected {
+	public event EventHandler<ListEventArgs>? ItemSelected {
 		add => AddHandler(EventType.ListCtrlItemSelected, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlItemSelected, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The item has been unchecked. Processes a wxEVT_LIST_ITEM_UNCHECKED event type (new since wxWidgets 3.1.0).</summary>
-	public event EventHandler<ListEvent>? ItemUnchecked {
+	public event EventHandler<ListEventArgs>? ItemUnchecked {
 		add => AddHandler(EventType.ListCtrlItemUnchecked, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlItemUnchecked, StandardId.Any, StandardId.Any, value);
 	}

@@ -2,7 +2,7 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-public unsafe partial class StyledTextEvent {
+public unsafe partial class StyledTextEventArgs {
 	/// <summary>Where the pointer was, in the control, for the events of dwelling and of dragging.</summary>
 	public Point MousePosition => new(WxKitNative.StyledTextEventGetX(Handle), WxKitNative.StyledTextEventGetY(Handle));
 

@@ -10,7 +10,7 @@ public unsafe partial class TimePickerCtrl : Control {
 	}
 
 	/// <summary>Process a wxEVT_TIME_CHANGED event, which fires when the user changes the current selection in the control.</summary>
-	public event EventHandler<DateEvent>? TimeChanged {
+	public event EventHandler<DateEventArgs>? TimeChanged {
 		add => AddHandler(EventType.TimePickerCtrlTimeChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TimePickerCtrlTimeChanged, StandardId.Any, StandardId.Any, value);
 	}
