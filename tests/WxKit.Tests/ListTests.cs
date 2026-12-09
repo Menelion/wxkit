@@ -22,7 +22,7 @@ public class ListTests {
 	public Task FillsAReportListView() => Gui.WithFrame(frame => {
 		ListView list = new(frame);
 		list.InsertColumn(0, "Name");
-		list.InsertColumn(1, "Size", ListColumnFormat.Right);
+		list.InsertColumn(1, "Size", ListColumnAlignment.Right);
 		Assert.Equal(2, list.ColumnCount);
 		int first = list.InsertItem(0, "readme.md");
 		list.SetItem(first, 1, "4 KB");

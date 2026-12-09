@@ -25,9 +25,9 @@ let main args =
         showStatus ()
         panel.Sizer <-
             column {
-                item label |> border (Direction.Left ||| Direction.Right ||| Direction.Top)
-                item list |> grow
-                item status |> fill |> noBorder
+                label |> border (Direction.Left ||| Direction.Right ||| Direction.Top)
+                list |> grow
+                status |> fill |> noBorder
             }
         frame.Center()
         frame.Show() |> ignore

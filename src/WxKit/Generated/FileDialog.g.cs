@@ -7,7 +7,7 @@ namespace WxKit;
 /// <summary>This class represents the file chooser dialog. Wraps wxFileDialog.</summary>
 public unsafe partial class FileDialog : Dialog {
 	/// <summary>Constructor.</summary>
-	public FileDialog(Window? parent, string? message = null, string defaultDirectory = "", string defaultFile = "", string? wildcard = null, FileDialogStyle style = FileDialogStyle.Default, Point? position = null, Size? size = null) : this(CreateNative(parent, message, defaultDirectory, defaultFile, wildcard, style, position, size)) {
+	public FileDialog(Window? parent, string? message = null, string defaultDirectory = "", string defaultFileName = "", string? wildcard = null, FileDialogStyle style = FileDialogStyle.Default, Point? position = null, Size? size = null) : this(CreateNative(parent, message, defaultDirectory, defaultFileName, wildcard, style, position, size)) {
 	}
 
 	internal FileDialog(WxkWindow* native) : base(native) {
@@ -96,22 +96,22 @@ public unsafe partial class FileDialog : Dialog {
 	}
 
 	/// <summary>Add a directory to the list of shortcuts shown in the dialog.</summary>
-	public bool AddShortcut(string directory, FileDialogShortcut flags = 0) {
+	public bool AddShortcut(string directory, FileDialogShortcut placement = FileDialogShortcut.Default) {
 		ArgumentNullException.ThrowIfNull(directory);
 		fixed (char* directoryText = directory) {
-			return WxKitNative.FileDialogAddShortcut(Native, directoryText, NativeString.Length(directory), (int)flags) != 0;
+			return WxKitNative.FileDialogAddShortcut(Native, directoryText, NativeString.Length(directory), (int)placement) != 0;
 		}
 	}
 
-	private static WxkWindow* CreateNative(Window? parent, string? message, string defaultDirectory, string defaultFile, string? wildcard, FileDialogStyle style, Point? position, Size? size) {
+	private static WxkWindow* CreateNative(Window? parent, string? message, string defaultDirectory, string defaultFileName, string? wildcard, FileDialogStyle style, Point? position, Size? size) {
 		Application.VerifyAccess();
 		ArgumentNullException.ThrowIfNull(defaultDirectory);
-		ArgumentNullException.ThrowIfNull(defaultFile);
+		ArgumentNullException.ThrowIfNull(defaultFileName);
 		fixed (char* messageText = message)
 		fixed (char* defaultDirectoryText = defaultDirectory)
-		fixed (char* defaultFileText = defaultFile)
+		fixed (char* defaultFileNameText = defaultFileName)
 		fixed (char* wildcardText = wildcard) {
-			return WxKitNative.FileDialogNew(parent is null ? null : (WxkWindow*)parent.Native, messageText, message is null ? 0 : NativeString.Length(message), defaultDirectoryText, NativeString.Length(defaultDirectory), defaultFileText, NativeString.Length(defaultFile), wildcardText, wildcard is null ? 0 : NativeString.Length(wildcard), (long)style, position ?? global::WxKit.Point.Default, size ?? global::WxKit.Size.Default);
+			return WxKitNative.FileDialogNew(parent is null ? null : (WxkWindow*)parent.Native, messageText, message is null ? 0 : NativeString.Length(message), defaultDirectoryText, NativeString.Length(defaultDirectory), defaultFileNameText, NativeString.Length(defaultFileName), wildcardText, wildcard is null ? 0 : NativeString.Length(wildcard), (long)style, position ?? global::WxKit.Point.Default, size ?? global::WxKit.Size.Default);
 		}
 	}
 }

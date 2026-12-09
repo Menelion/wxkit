@@ -27,10 +27,10 @@ let main _ =
         name.TextEnter.Add(fun _ -> sayHello ())
         panel.Sizer <-
             column {
-                item nameLabel |> border (Direction.Left ||| Direction.Right ||| Direction.Top)
-                item name |> fill
+                nameLabel |> border (Direction.Left ||| Direction.Right ||| Direction.Top)
+                name |> fill
                 greet
-                item greeting |> fill
+                greeting |> fill
             }
         frame.Center()
         frame.Show() |> ignore

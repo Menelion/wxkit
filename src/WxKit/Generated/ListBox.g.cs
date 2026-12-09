@@ -62,14 +62,14 @@ public unsafe partial class ListBox : Control {
 
 	/// <summary>Process a wxEVT_LISTBOX_DCLICK event, when the listbox is double-clicked. On some platforms (notably wxGTK2) pressing the enter key is handled as an equivalent of a double-click.</summary>
 	public event EventHandler<CommandEvent>? ItemDoubleClicked {
-		add => AddHandler(EventType.ListBoxDoubleClick, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ListBoxDoubleClick, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ListBoxItemDoubleClicked, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ListBoxItemDoubleClicked, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_LISTBOX event, when an item on the list is selected or the selection changes.</summary>
 	public event EventHandler<CommandEvent>? SelectionChanged {
-		add => AddHandler(EventType.ListBox, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ListBox, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ListBoxSelectionChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ListBoxSelectionChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Appends item into the control.</summary>
@@ -147,9 +147,6 @@ public unsafe partial class ListBox : Control {
 	/// <summary>Determines whether an item is selected.</summary>
 	public bool IsSelected(int index) => WxKitNative.ListBoxIsSelected(Native, index) != 0;
 
-	/// <summary>This is the same as SetSelection() and exists only because it is slightly more natural for controls which support multiple selection.</summary>
-	public void Select(int index) => WxKitNative.ListBoxSelect(Native, index);
-
 	/// <summary>Replaces the current control contents with the given items.</summary>
 	public void Set(IEnumerable<string> items) {
 		ArgumentNullException.ThrowIfNull(items);
@@ -179,10 +176,10 @@ public unsafe partial class ListBox : Control {
 		}
 	}
 
-	public bool SetStringSelection(string s, bool select) {
-		ArgumentNullException.ThrowIfNull(s);
-		fixed (char* sText = s) {
-			return WxKitNative.ListBoxSetStringSelectionStringBool(Native, sText, NativeString.Length(s), select ? (byte)1 : (byte)0) != 0;
+	public bool SetStringSelection(string text, bool select) {
+		ArgumentNullException.ThrowIfNull(text);
+		fixed (char* textText = text) {
+			return WxKitNative.ListBoxSetStringSelectionStringBool(Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0) != 0;
 		}
 	}
 

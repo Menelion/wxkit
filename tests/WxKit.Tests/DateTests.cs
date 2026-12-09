@@ -17,8 +17,9 @@ public class DateTests {
 	[Fact]
 	public Task PicksATime() => Gui.WithFrame(frame => {
 		TimePickerCtrl picker = new(frame);
-		Assert.True(picker.SetTime(13, 45, 30));
-		Assert.Equal(new TimeSpan(13, 45, 30), picker.Value?.TimeOfDay);
+		picker.Value = new TimeOnly(13, 45, 30);
+		Assert.Equal(new TimeOnly(13, 45, 30), picker.Value);
+		Assert.Equal(new TimeOnly(9, 5), new TimePickerCtrl(frame, new TimeOnly(9, 5)).Value);
 	});
 
 	[Fact]

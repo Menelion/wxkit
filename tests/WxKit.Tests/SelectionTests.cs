@@ -5,8 +5,9 @@ public class SelectionTests {
 	[Fact]
 	public Task GivesBackAListBoxsSelections() => Gui.WithFrame(frame => {
 		ListBox list = new(frame, ["Milk", "Bread", "Eggs", "Tea"], style: ListBoxStyle.Multiple);
-		list.Select(1);
-		list.Select(3);
+		// Setting a list box's selection, where it selects more than one, adds to it.
+		list.Selection = 1;
+		list.Selection = 3;
 		Assert.Equal([1, 3], list.Selections);
 	});
 
@@ -57,7 +58,17 @@ public class SelectionTests {
 		list.InsertColumn(0, "Name");
 		list.InsertColumn(1, "Size");
 		list.InsertColumn(2, "Kind");
-		list.ColumnsOrder = [2, 0, 1];
-		Assert.Equal([2, 0, 1], list.ColumnsOrder);
+		list.ColumnOrder = [2, 0, 1];
+		Assert.Equal([2, 0, 1], list.ColumnOrder);
+	});
+
+	[Fact]
+	public Task FocusesAListItem() => Gui.WithFrame(frame => {
+		ListView list = new(frame);
+		list.InsertColumn(0, "Name");
+		list.InsertItem(0, "One");
+		list.InsertItem(1, "Two");
+		list.FocusedItem = 1;
+		Assert.Equal(1, list.FocusedItem);
 	});
 }

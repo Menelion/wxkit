@@ -283,6 +283,10 @@ WXK_FUNCTION(void) wxk_CredentialEntryDialog_SetPassword(wxk_Window* dialog, con
 // leave these getters out, so they aren't generated.
 WXK_FUNCTION(uint8_t) wxk_PrintDialogData_GetEnable(wxk_Object* data, int32_t part) WXK_NOEXCEPT;
 
+// The paper size print data has, in millimeters, which wxPrintData::GetPaperSize gives, though
+// the interface headers leave it out, so it isn't generated.
+WXK_FUNCTION(wxk_Size) wxk_PrintData_GetPaperSize(wxk_Object* data) WXK_NOEXCEPT;
+
 // Shows a preview of printout in a frame of its own, and returns the frame, or null when the
 // preview could not be made. The preview takes the printouts, and deletes them when it closes.
 WXK_FUNCTION(wxk_Window*) wxk_PrintPreview_Show(wxk_Object* printout, wxk_Object* printoutForPrinting, wxk_Object* data, wxk_Window* parent, const char16_t* title, size_t titleLength, wxk_Size size) WXK_NOEXCEPT;

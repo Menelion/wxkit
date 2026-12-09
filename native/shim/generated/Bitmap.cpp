@@ -57,6 +57,10 @@ WXK_FUNCTION(wxk_Object*) wxk_Bitmap_new_StringBitmapType(const char16_t* name, 
 	});
 }
 
+WXK_FUNCTION(uint8_t) wxk_Bitmap_CopyFromIcon(wxk_Object* self, const wxk_Object* icon) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxBitmap*>(wxk::Unwrap(self))->CopyFromIcon(wxk::ValueOf<wxIcon>(icon))) ? 1 : 0; });
+}
+
 WXK_FUNCTION(uint8_t) wxk_Bitmap_CreateWithDIPSize(wxk_Object* self, wxk_Size size, double scale, int32_t depth) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxBitmap*>(wxk::Unwrap(self))->CreateWithDIPSize(wxk::FromSize(size), static_cast<double>(scale), static_cast<int>(depth))) ? 1 : 0; });
 }
@@ -73,6 +77,14 @@ WXK_FUNCTION(uint8_t) wxk_Bitmap_SaveFile(wxk_Object* self, const char16_t* file
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxBitmap*>(wxk::Unwrap(self))->SaveFile(wxk::FromUtf16(fileName, fileNameLength), static_cast<wxBitmapType>(type))) ? 1 : 0; });
 }
 
+WXK_FUNCTION(void) wxk_Bitmap_Rescale(wxk_Object* bitmap, wxk_Size sizeNeeded) noexcept {
+	wxk::Guard([&] { wxBitmap::Rescale(wxk::ValueRef<wxBitmap>(bitmap), wxk::FromSize(sizeNeeded)); });
+}
+
+WXK_FUNCTION(void) wxk_Bitmap_MakeDisabled(wxk_Object* bitmap) noexcept {
+	wxk::Guard([&] { wxBitmap::MakeDisabled(wxk::ValueRef<wxBitmap>(bitmap)); });
+}
+
 WXK_FUNCTION(wxk_Object*) wxk_Bitmap_ConvertToDisabled(wxk_Object* self, uint8_t brightness) noexcept {
 	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxBitmap>(static_cast<wxBitmap*>(wxk::Unwrap(self))->ConvertToDisabled(static_cast<unsigned char>(brightness))); });
 }
@@ -81,24 +93,12 @@ WXK_FUNCTION(wxk_Object*) wxk_Bitmap_ConvertToImage(wxk_Object* self) noexcept {
 	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxImage>(static_cast<wxBitmap*>(wxk::Unwrap(self))->ConvertToImage()); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_Bitmap_CopyFromIcon(wxk_Object* self, const wxk_Object* icon) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxBitmap*>(wxk::Unwrap(self))->CopyFromIcon(wxk::ValueOf<wxIcon>(icon))) ? 1 : 0; });
-}
-
 WXK_FUNCTION(wxk_Object*) wxk_Bitmap_GetSubBitmap(wxk_Object* self, wxk_Rect rect) noexcept {
 	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxBitmap>(static_cast<wxBitmap*>(wxk::Unwrap(self))->GetSubBitmap(wxk::FromRect(rect))); });
 }
 
 WXK_FUNCTION(void) wxk_Bitmap_ResetAlpha(wxk_Object* self) noexcept {
 	wxk::Guard([&] { static_cast<wxBitmap*>(wxk::Unwrap(self))->ResetAlpha(); });
-}
-
-WXK_FUNCTION(void) wxk_Bitmap_Rescale(wxk_Object* bitmap, wxk_Size sizeNeeded) noexcept {
-	wxk::Guard([&] { wxBitmap::Rescale(wxk::ValueRef<wxBitmap>(bitmap), wxk::FromSize(sizeNeeded)); });
-}
-
-WXK_FUNCTION(void) wxk_Bitmap_MakeDisabled(wxk_Object* bitmap) noexcept {
-	wxk::Guard([&] { wxBitmap::MakeDisabled(wxk::ValueRef<wxBitmap>(bitmap)); });
 }
 
 WXK_FUNCTION(uint8_t) wxk_Bitmap_HasAlpha(wxk_Object* self) noexcept {

@@ -62,7 +62,7 @@ public unsafe partial class GenericDirCtrl : Control {
 	public IReadOnlyList<string> Paths => NativeStringArray.Take(WxKitNative.GenericDirCtrlGetPaths(Native));
 
 	/// <summary>Returns the root id for the tree control.</summary>
-	public TreeItemId RootId => new global::WxKit.TreeItemId(WxKitNative.GenericDirCtrlGetRootId(Native));
+	public TreeItemId RootItem => new global::WxKit.TreeItemId(WxKitNative.GenericDirCtrlGetRootId(Native));
 
 	/// <summary>Returns a pointer to the tree control.</summary>
 	public TreeCtrl? TreeCtrl => ObjectRegistry.Wrap<TreeCtrl>(WxKitNative.GenericDirCtrlGetTreeCtrl(Native));
@@ -105,10 +105,10 @@ public unsafe partial class GenericDirCtrl : Control {
 	}
 
 	/// <summary>Gets the path corresponding to the given tree control item.</summary>
-	public string GetPath(TreeItemId itemId) => NativeString.Take(WxKitNative.GenericDirCtrlGetPathTreeItemId(Native, itemId.Value));
+	public string GetPath(TreeItemId item) => NativeString.Take(WxKitNative.GenericDirCtrlGetPathTreeItemId(Native, item.Value));
 
 	/// <summary>Collapse and expand the tree, thus re-creating it from scratch.</summary>
-	public void ReCreateTree() => WxKitNative.GenericDirCtrlReCreateTree(Native);
+	public void RecreateTree() => WxKitNative.GenericDirCtrlReCreateTree(Native);
 
 	/// <summary>Selects the given item.</summary>
 	public void SelectPath(string path, bool select = true) {

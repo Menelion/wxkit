@@ -25,7 +25,7 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_A68K_LABEL.</summary>
 	public const int A68kLabel = 12;
 	/// <summary>Wraps wxSTC_A68K_MACRO_ARG.</summary>
-	public const int A68kMacroArg = 11;
+	public const int A68kMacroArgument = 11;
 	/// <summary>Wraps wxSTC_A68K_MACRO_DECLARATION.</summary>
 	public const int A68kMacroDeclaration = 15;
 	/// <summary>Wraps wxSTC_A68K_NUMBER_BIN.</summary>
@@ -69,35 +69,35 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_ABAQUS_WORD.</summary>
 	public const int AbaqusWord = 6;
 	/// <summary>Wraps wxSTC_ABL_ANNOTATION.</summary>
-	public const int AblAnnotation = 13;
+	public const int ProgressAnnotation = 13;
 	/// <summary>Wraps wxSTC_ABL_BLOCK.</summary>
-	public const int AblBlock = 8;
+	public const int ProgressBlock = 8;
 	/// <summary>Wraps wxSTC_ABL_CHARACTER.</summary>
-	public const int AblCharacter = 4;
+	public const int ProgressCharacter = 4;
 	/// <summary>Wraps wxSTC_ABL_COMMENT.</summary>
-	public const int AblComment = 10;
+	public const int ProgressComment = 10;
 	/// <summary>Wraps wxSTC_ABL_DEFAULT.</summary>
-	public const int AblDefault = 0;
+	public const int ProgressDefault = 0;
 	/// <summary>Wraps wxSTC_ABL_END.</summary>
-	public const int AblEnd = 9;
+	public const int ProgressEnd = 9;
 	/// <summary>Wraps wxSTC_ABL_IDENTIFIER.</summary>
-	public const int AblIdentifier = 7;
+	public const int ProgressIdentifier = 7;
 	/// <summary>Wraps wxSTC_ABL_LINECOMMENT.</summary>
-	public const int AblLineComment = 12;
+	public const int ProgressLineComment = 12;
 	/// <summary>Wraps wxSTC_ABL_NUMBER.</summary>
-	public const int AblNumber = 1;
+	public const int ProgressNumber = 1;
 	/// <summary>Wraps wxSTC_ABL_OPERATOR.</summary>
-	public const int AblOperator = 6;
+	public const int ProgressOperator = 6;
 	/// <summary>Wraps wxSTC_ABL_PREPROCESSOR.</summary>
-	public const int AblPreprocessor = 5;
+	public const int ProgressPreprocessor = 5;
 	/// <summary>Wraps wxSTC_ABL_STRING.</summary>
-	public const int AblString = 3;
+	public const int ProgressString = 3;
 	/// <summary>Wraps wxSTC_ABL_TASKMARKER.</summary>
-	public const int AblTaskMarker = 11;
+	public const int ProgressTaskMarker = 11;
 	/// <summary>Wraps wxSTC_ABL_TYPEDANNOTATION.</summary>
-	public const int AblTypedAnnotation = 14;
+	public const int ProgressTypedAnnotation = 14;
 	/// <summary>Wraps wxSTC_ABL_WORD.</summary>
-	public const int AblWord = 2;
+	public const int ProgressWord = 2;
 	/// <summary>Wraps wxSTC_ADA_CHARACTER.</summary>
 	public const int AdaCharacter = 5;
 	/// <summary>Wraps wxSTC_ADA_CHARACTEREOL.</summary>
@@ -155,17 +155,17 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_APDL_WORD.</summary>
 	public const int ApdlWord = 6;
 	/// <summary>Wraps wxSTC_ASCIIDOC_ATTRIB.</summary>
-	public const int AsciiDocAttrib = 21;
+	public const int AsciiDocAttribute = 21;
 	/// <summary>Wraps wxSTC_ASCIIDOC_ATTRIBVAL.</summary>
-	public const int AsciiDocAttribVal = 22;
+	public const int AsciiDocAttributeValue = 22;
 	/// <summary>Wraps wxSTC_ASCIIDOC_BLOCKQUOTE.</summary>
 	public const int AsciiDocBlockQuote = 13;
 	/// <summary>Wraps wxSTC_ASCIIDOC_CODEBK.</summary>
-	public const int AsciiDocCodeBk = 15;
+	public const int AsciiDocCodeBlock = 15;
 	/// <summary>Wraps wxSTC_ASCIIDOC_COMMENT.</summary>
 	public const int AsciiDocComment = 17;
 	/// <summary>Wraps wxSTC_ASCIIDOC_COMMENTBK.</summary>
-	public const int AsciiDocCommentBk = 18;
+	public const int AsciiDocCommentBlock = 18;
 	/// <summary>Wraps wxSTC_ASCIIDOC_DEFAULT.</summary>
 	public const int AsciiDocDefault = 0;
 	/// <summary>Wraps wxSTC_ASCIIDOC_EM1.</summary>
@@ -189,13 +189,13 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_ASCIIDOC_LITERAL.</summary>
 	public const int AsciiDocLiteral = 19;
 	/// <summary>Wraps wxSTC_ASCIIDOC_LITERALBK.</summary>
-	public const int AsciiDocLiteralBk = 20;
+	public const int AsciiDocLiteralBlock = 20;
 	/// <summary>Wraps wxSTC_ASCIIDOC_MACRO.</summary>
 	public const int AsciiDocMacro = 23;
 	/// <summary>Wraps wxSTC_ASCIIDOC_OLIST_ITEM.</summary>
 	public const int AsciiDocOlistItem = 12;
 	/// <summary>Wraps wxSTC_ASCIIDOC_PASSBK.</summary>
-	public const int AsciiDocPassBk = 16;
+	public const int AsciiDocPassBlock = 16;
 	/// <summary>Wraps wxSTC_ASCIIDOC_STRONG1.</summary>
 	public const int AsciiDocStrong1 = 1;
 	/// <summary>Wraps wxSTC_ASCIIDOC_STRONG2.</summary>
@@ -259,29 +259,29 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_ASN1_TYPE.</summary>
 	public const int Asn1Type = 9;
 	/// <summary>Wraps wxSTC_ASY_CHARACTER.</summary>
-	public const int AsyCharacter = 6;
+	public const int AsymptoteCharacter = 6;
 	/// <summary>Wraps wxSTC_ASY_COMMENT.</summary>
-	public const int AsyComment = 1;
+	public const int AsymptoteComment = 1;
 	/// <summary>Wraps wxSTC_ASY_COMMENTLINE.</summary>
-	public const int AsyCommentLine = 2;
+	public const int AsymptoteCommentLine = 2;
 	/// <summary>Wraps wxSTC_ASY_COMMENTLINEDOC.</summary>
-	public const int AsyCommentLineDoc = 10;
+	public const int AsymptoteCommentLineDoc = 10;
 	/// <summary>Wraps wxSTC_ASY_DEFAULT.</summary>
-	public const int AsyDefault = 0;
+	public const int AsymptoteDefault = 0;
 	/// <summary>Wraps wxSTC_ASY_IDENTIFIER.</summary>
-	public const int AsyIdentifier = 8;
+	public const int AsymptoteIdentifier = 8;
 	/// <summary>Wraps wxSTC_ASY_NUMBER.</summary>
-	public const int AsyNumber = 3;
+	public const int AsymptoteNumber = 3;
 	/// <summary>Wraps wxSTC_ASY_OPERATOR.</summary>
-	public const int AsyOperator = 7;
+	public const int AsymptoteOperator = 7;
 	/// <summary>Wraps wxSTC_ASY_STRING.</summary>
-	public const int AsyString = 5;
+	public const int AsymptoteString = 5;
 	/// <summary>Wraps wxSTC_ASY_STRINGEOL.</summary>
-	public const int AsyStringEol = 9;
+	public const int AsymptoteStringEol = 9;
 	/// <summary>Wraps wxSTC_ASY_WORD.</summary>
-	public const int AsyWord = 4;
+	public const int AsymptoteWord = 4;
 	/// <summary>Wraps wxSTC_ASY_WORD2.</summary>
-	public const int AsyWord2 = 11;
+	public const int AsymptoteWord2 = 11;
 	/// <summary>Wraps wxSTC_AU3_COMMENT.</summary>
 	public const int Au3Comment = 1;
 	/// <summary>Wraps wxSTC_AU3_COMMENTBLOCK.</summary>
@@ -373,7 +373,7 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_AVS_TRIPLESTRING.</summary>
 	public const int AvsTripleString = 8;
 	/// <summary>Wraps wxSTC_AVS_USERDFN.</summary>
-	public const int AvsUserDfn = 14;
+	public const int AvsUserDefinedFunction = 14;
 	/// <summary>Wraps wxSTC_BAAN_COMMENT.</summary>
 	public const int BaanComment = 1;
 	/// <summary>Wraps wxSTC_BAAN_COMMENTDOC.</summary>
@@ -381,9 +381,9 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_BAAN_DEFAULT.</summary>
 	public const int BaanDefault = 0;
 	/// <summary>Wraps wxSTC_BAAN_DEFINEDEF.</summary>
-	public const int BaanDefinedef = 24;
+	public const int BaanDefineDefinition = 24;
 	/// <summary>Wraps wxSTC_BAAN_DOMDEF.</summary>
-	public const int BaanDomdef = 21;
+	public const int BaanDomainDefinition = 21;
 	/// <summary>Wraps wxSTC_BAAN_FUNCDEF.</summary>
 	public const int BaanFuncDef = 22;
 	/// <summary>Wraps wxSTC_BAAN_FUNCTION.</summary>
@@ -425,23 +425,23 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_BAAN_WORD9.</summary>
 	public const int BaanWord9 = 17;
 	/// <summary>Wraps wxSTC_BAT_AFTER_LABEL.</summary>
-	public const int BatAfterLabel = 8;
+	public const int BatchAfterLabel = 8;
 	/// <summary>Wraps wxSTC_BAT_COMMAND.</summary>
-	public const int BatCommand = 5;
+	public const int BatchCommand = 5;
 	/// <summary>Wraps wxSTC_BAT_COMMENT.</summary>
-	public const int BatComment = 1;
+	public const int BatchComment = 1;
 	/// <summary>Wraps wxSTC_BAT_DEFAULT.</summary>
-	public const int BatDefault = 0;
+	public const int BatchDefault = 0;
 	/// <summary>Wraps wxSTC_BAT_HIDE.</summary>
-	public const int BatHide = 4;
+	public const int BatchHide = 4;
 	/// <summary>Wraps wxSTC_BAT_IDENTIFIER.</summary>
-	public const int BatIdentifier = 6;
+	public const int BatchIdentifier = 6;
 	/// <summary>Wraps wxSTC_BAT_LABEL.</summary>
-	public const int BatLabel = 3;
+	public const int BatchLabel = 3;
 	/// <summary>Wraps wxSTC_BAT_OPERATOR.</summary>
-	public const int BatOperator = 7;
+	public const int BatchOperator = 7;
 	/// <summary>Wraps wxSTC_BAT_WORD.</summary>
-	public const int BatWord = 2;
+	public const int BatchWord = 2;
 	/// <summary>Wraps wxSTC_BIBTEX_COMMENT.</summary>
 	public const int BibTexComment = 6;
 	/// <summary>Wraps wxSTC_BIBTEX_DEFAULT.</summary>
@@ -457,51 +457,51 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_BIBTEX_VALUE.</summary>
 	public const int BibTexValue = 5;
 	/// <summary>Wraps wxSTC_B_ASM.</summary>
-	public const int BAsm = 14;
+	public const int BasicAsm = 14;
 	/// <summary>Wraps wxSTC_B_BINNUMBER.</summary>
-	public const int BBinNumber = 18;
+	public const int BasicBinNumber = 18;
 	/// <summary>Wraps wxSTC_B_COMMENT.</summary>
-	public const int BComment = 1;
+	public const int BasicComment = 1;
 	/// <summary>Wraps wxSTC_B_COMMENTBLOCK.</summary>
-	public const int BCommentBlock = 19;
+	public const int BasicCommentBlock = 19;
 	/// <summary>Wraps wxSTC_B_CONSTANT.</summary>
-	public const int BConstant = 13;
+	public const int BasicConstant = 13;
 	/// <summary>Wraps wxSTC_B_DATE.</summary>
-	public const int BDate = 8;
+	public const int BasicDate = 8;
 	/// <summary>Wraps wxSTC_B_DEFAULT.</summary>
-	public const int BDefault = 0;
+	public const int BasicDefault = 0;
 	/// <summary>Wraps wxSTC_B_DOCBLOCK.</summary>
-	public const int BDocBlock = 21;
+	public const int BasicDocBlock = 21;
 	/// <summary>Wraps wxSTC_B_DOCKEYWORD.</summary>
-	public const int BDocKeyword = 22;
+	public const int BasicDocKeyword = 22;
 	/// <summary>Wraps wxSTC_B_DOCLINE.</summary>
-	public const int BDocLine = 20;
+	public const int BasicDocLine = 20;
 	/// <summary>Wraps wxSTC_B_ERROR.</summary>
-	public const int BError = 16;
+	public const int BasicError = 16;
 	/// <summary>Wraps wxSTC_B_HEXNUMBER.</summary>
-	public const int BHexNumber = 17;
+	public const int BasicHexNumber = 17;
 	/// <summary>Wraps wxSTC_B_IDENTIFIER.</summary>
-	public const int BIdentifier = 7;
+	public const int BasicIdentifier = 7;
 	/// <summary>Wraps wxSTC_B_KEYWORD.</summary>
-	public const int BKeyword = 3;
+	public const int BasicKeyword = 3;
 	/// <summary>Wraps wxSTC_B_KEYWORD2.</summary>
-	public const int BKeyword2 = 10;
+	public const int BasicKeyword2 = 10;
 	/// <summary>Wraps wxSTC_B_KEYWORD3.</summary>
-	public const int BKeyword3 = 11;
+	public const int BasicKeyword3 = 11;
 	/// <summary>Wraps wxSTC_B_KEYWORD4.</summary>
-	public const int BKeyword4 = 12;
+	public const int BasicKeyword4 = 12;
 	/// <summary>Wraps wxSTC_B_LABEL.</summary>
-	public const int BLabel = 15;
+	public const int BasicLabel = 15;
 	/// <summary>Wraps wxSTC_B_NUMBER.</summary>
-	public const int BNumber = 2;
+	public const int BasicNumber = 2;
 	/// <summary>Wraps wxSTC_B_OPERATOR.</summary>
-	public const int BOperator = 6;
+	public const int BasicOperator = 6;
 	/// <summary>Wraps wxSTC_B_PREPROCESSOR.</summary>
-	public const int BPreprocessor = 5;
+	public const int BasicPreprocessor = 5;
 	/// <summary>Wraps wxSTC_B_STRING.</summary>
-	public const int BString = 4;
+	public const int BasicString = 4;
 	/// <summary>Wraps wxSTC_B_STRINGEOL.</summary>
-	public const int BStringEol = 9;
+	public const int BasicStringEol = 9;
 	/// <summary>Wraps wxSTC_CAML_CHAR.</summary>
 	public const int CamlChar = 9;
 	/// <summary>Wraps wxSTC_CAML_COMMENT.</summary>
@@ -523,7 +523,7 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_CAML_KEYWORD3.</summary>
 	public const int CamlKeyword3 = 5;
 	/// <summary>Wraps wxSTC_CAML_LINENUM.</summary>
-	public const int CamlLineNum = 6;
+	public const int CamlLineNumber = 6;
 	/// <summary>Wraps wxSTC_CAML_NUMBER.</summary>
 	public const int CamlNumber = 8;
 	/// <summary>Wraps wxSTC_CAML_OPERATOR.</summary>
@@ -607,13 +607,13 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_CMAKE_PARAMETERS.</summary>
 	public const int CMakeParameters = 6;
 	/// <summary>Wraps wxSTC_CMAKE_STRINGDQ.</summary>
-	public const int CMakeStringDq = 2;
+	public const int CMakeStringDoubleQuoted = 2;
 	/// <summary>Wraps wxSTC_CMAKE_STRINGLQ.</summary>
-	public const int CMakeStringLq = 3;
+	public const int CMakeStringLeftQuoted = 3;
 	/// <summary>Wraps wxSTC_CMAKE_STRINGRQ.</summary>
-	public const int CMakeStringRq = 4;
+	public const int CMakeStringRightQuoted = 4;
 	/// <summary>Wraps wxSTC_CMAKE_STRINGVAR.</summary>
-	public const int CMakeStringVar = 13;
+	public const int CMakeStringVariable = 13;
 	/// <summary>Wraps wxSTC_CMAKE_USERDEFINED.</summary>
 	public const int CMakeUserDefined = 8;
 	/// <summary>Wraps wxSTC_CMAKE_VARIABLE.</summary>
@@ -731,7 +731,7 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_CSOUND_GLOBAL_VAR.</summary>
 	public const int CsoundGlobalVariable = 14;
 	/// <summary>Wraps wxSTC_CSOUND_HEADERSTMT.</summary>
-	public const int CsoundHeaderStmt = 7;
+	public const int CsoundHeaderStatement = 7;
 	/// <summary>Wraps wxSTC_CSOUND_IDENTIFIER.</summary>
 	public const int CsoundIdentifier = 5;
 	/// <summary>Wraps wxSTC_CSOUND_INSTR.</summary>
@@ -747,7 +747,7 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_CSOUND_OPERATOR.</summary>
 	public const int CsoundOperator = 3;
 	/// <summary>Wraps wxSTC_CSOUND_PARAM.</summary>
-	public const int CsoundParam = 10;
+	public const int CsoundParameter = 10;
 	/// <summary>Wraps wxSTC_CSOUND_STRINGEOL.</summary>
 	public const int CsoundStringEol = 15;
 	/// <summary>Wraps wxSTC_CSOUND_USERKEYWORD.</summary>
@@ -801,61 +801,61 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_CSS_VARIABLE.</summary>
 	public const int CssVariable = 23;
 	/// <summary>Wraps wxSTC_C_CHARACTER.</summary>
-	public const int CCharacter = 7;
+	public const int CppCharacter = 7;
 	/// <summary>Wraps wxSTC_C_COMMENT.</summary>
-	public const int CComment = 1;
+	public const int CppComment = 1;
 	/// <summary>Wraps wxSTC_C_COMMENTDOC.</summary>
-	public const int CCommentDoc = 3;
+	public const int CppCommentDoc = 3;
 	/// <summary>Wraps wxSTC_C_COMMENTDOCKEYWORD.</summary>
-	public const int CCommentDocKeyword = 17;
+	public const int CppCommentDocKeyword = 17;
 	/// <summary>Wraps wxSTC_C_COMMENTDOCKEYWORDERROR.</summary>
-	public const int CCommentDocKeywordError = 18;
+	public const int CppCommentDocKeywordError = 18;
 	/// <summary>Wraps wxSTC_C_COMMENTLINE.</summary>
-	public const int CCommentLine = 2;
+	public const int CppCommentLine = 2;
 	/// <summary>Wraps wxSTC_C_COMMENTLINEDOC.</summary>
-	public const int CCommentLineDoc = 15;
+	public const int CppCommentLineDoc = 15;
 	/// <summary>Wraps wxSTC_C_DEFAULT.</summary>
-	public const int CDefault = 0;
+	public const int CppDefault = 0;
 	/// <summary>Wraps wxSTC_C_ESCAPESEQUENCE.</summary>
-	public const int CEscapeSequence = 27;
+	public const int CppEscapeSequence = 27;
 	/// <summary>Wraps wxSTC_C_GLOBALCLASS.</summary>
-	public const int CGlobalClass = 19;
+	public const int CppGlobalClass = 19;
 	/// <summary>Wraps wxSTC_C_HASHQUOTEDSTRING.</summary>
-	public const int CHashQuotedString = 22;
+	public const int CppHashQuotedString = 22;
 	/// <summary>Wraps wxSTC_C_IDENTIFIER.</summary>
-	public const int CIdentifier = 11;
+	public const int CppIdentifier = 11;
 	/// <summary>Wraps wxSTC_C_NUMBER.</summary>
-	public const int CNumber = 4;
+	public const int CppNumber = 4;
 	/// <summary>Wraps wxSTC_C_OPERATOR.</summary>
-	public const int COperator = 10;
+	public const int CppOperator = 10;
 	/// <summary>Wraps wxSTC_C_PREPROCESSOR.</summary>
-	public const int CPreprocessor = 9;
+	public const int CppPreprocessor = 9;
 	/// <summary>Wraps wxSTC_C_PREPROCESSORCOMMENT.</summary>
-	public const int CPreprocessorComment = 23;
+	public const int CppPreprocessorComment = 23;
 	/// <summary>Wraps wxSTC_C_PREPROCESSORCOMMENTDOC.</summary>
-	public const int CPreprocessorCommentDoc = 24;
+	public const int CppPreprocessorCommentDoc = 24;
 	/// <summary>Wraps wxSTC_C_REGEX.</summary>
-	public const int CRegex = 14;
+	public const int CppRegex = 14;
 	/// <summary>Wraps wxSTC_C_STRING.</summary>
-	public const int CString = 6;
+	public const int CppString = 6;
 	/// <summary>Wraps wxSTC_C_STRINGEOL.</summary>
-	public const int CStringEol = 12;
+	public const int CppStringEol = 12;
 	/// <summary>Wraps wxSTC_C_STRINGRAW.</summary>
-	public const int CStringRaw = 20;
+	public const int CppStringRaw = 20;
 	/// <summary>Wraps wxSTC_C_TASKMARKER.</summary>
-	public const int CTaskMarker = 26;
+	public const int CppTaskMarker = 26;
 	/// <summary>Wraps wxSTC_C_TRIPLEVERBATIM.</summary>
-	public const int CTripleVerbatim = 21;
+	public const int CppTripleVerbatim = 21;
 	/// <summary>Wraps wxSTC_C_USERLITERAL.</summary>
-	public const int CUserLiteral = 25;
+	public const int CppUserLiteral = 25;
 	/// <summary>Wraps wxSTC_C_UUID.</summary>
-	public const int CUuid = 8;
+	public const int CppUuid = 8;
 	/// <summary>Wraps wxSTC_C_VERBATIM.</summary>
-	public const int CVerbatim = 13;
+	public const int CppVerbatim = 13;
 	/// <summary>Wraps wxSTC_C_WORD.</summary>
-	public const int CWord = 5;
+	public const int CppWord = 5;
 	/// <summary>Wraps wxSTC_C_WORD2.</summary>
-	public const int CWord2 = 16;
+	public const int CppWord2 = 16;
 	/// <summary>Wraps wxSTC_DART_COMMENTBLOCK.</summary>
 	public const int DartCommentBlock = 3;
 	/// <summary>Wraps wxSTC_DART_COMMENTBLOCKDOC.</summary>
@@ -875,13 +875,13 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_DART_KEY.</summary>
 	public const int DartKey = 21;
 	/// <summary>Wraps wxSTC_DART_KW_PRIMARY.</summary>
-	public const int DartKwPrimary = 23;
+	public const int DartKeywordPrimary = 23;
 	/// <summary>Wraps wxSTC_DART_KW_SECONDARY.</summary>
-	public const int DartKwSecondary = 24;
+	public const int DartKeywordSecondary = 24;
 	/// <summary>Wraps wxSTC_DART_KW_TERTIARY.</summary>
-	public const int DartKwTertiary = 25;
+	public const int DartKeywordTertiary = 25;
 	/// <summary>Wraps wxSTC_DART_KW_TYPE.</summary>
-	public const int DartKwType = 26;
+	public const int DartKeywordType = 26;
 	/// <summary>Wraps wxSTC_DART_METADATA.</summary>
 	public const int DartMetadata = 22;
 	/// <summary>Wraps wxSTC_DART_NUMBER.</summary>
@@ -891,57 +891,57 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_DART_OPERATOR_STRING.</summary>
 	public const int DartOperatorString = 17;
 	/// <summary>Wraps wxSTC_DART_RAWSTRING_DQ.</summary>
-	public const int DartRawStringDq = 10;
+	public const int DartRawStringDoubleQuoted = 10;
 	/// <summary>Wraps wxSTC_DART_RAWSTRING_SQ.</summary>
-	public const int DartRawStringSq = 9;
+	public const int DartRawStringSingleQuoted = 9;
 	/// <summary>Wraps wxSTC_DART_STRINGEOL.</summary>
 	public const int DartStringEol = 27;
 	/// <summary>Wraps wxSTC_DART_STRING_DQ.</summary>
-	public const int DartStringDq = 6;
+	public const int DartStringDoubleQuoted = 6;
 	/// <summary>Wraps wxSTC_DART_STRING_SQ.</summary>
-	public const int DartStringSq = 5;
+	public const int DartStringSingleQuoted = 5;
 	/// <summary>Wraps wxSTC_DART_SYMBOL_IDENTIFIER.</summary>
 	public const int DartSymbolIdentifier = 18;
 	/// <summary>Wraps wxSTC_DART_SYMBOL_OPERATOR.</summary>
 	public const int DartSymbolOperator = 19;
 	/// <summary>Wraps wxSTC_DART_TRIPLE_RAWSTRING_DQ.</summary>
-	public const int DartTripleRawStringDq = 12;
+	public const int DartTripleRawStringDoubleQuoted = 12;
 	/// <summary>Wraps wxSTC_DART_TRIPLE_RAWSTRING_SQ.</summary>
-	public const int DartTripleRawStringSq = 11;
+	public const int DartTripleRawStringSingleQuoted = 11;
 	/// <summary>Wraps wxSTC_DART_TRIPLE_STRING_DQ.</summary>
-	public const int DartTripleStringDq = 8;
+	public const int DartTripleStringDoubleQuoted = 8;
 	/// <summary>Wraps wxSTC_DART_TRIPLE_STRING_SQ.</summary>
-	public const int DartTripleStringSq = 7;
+	public const int DartTripleStringSingleQuoted = 7;
 	/// <summary>Wraps wxSTC_DF_COMMENTLINE.</summary>
-	public const int DfCommentLine = 4;
+	public const int DataFlexCommentLine = 4;
 	/// <summary>Wraps wxSTC_DF_DEFAULT.</summary>
-	public const int DfDefault = 0;
+	public const int DataFlexDefault = 0;
 	/// <summary>Wraps wxSTC_DF_HEXNUMBER.</summary>
-	public const int DfHexNumber = 8;
+	public const int DataFlexHexNumber = 8;
 	/// <summary>Wraps wxSTC_DF_ICODE.</summary>
-	public const int DfIcode = 14;
+	public const int DataFlexIcode = 14;
 	/// <summary>Wraps wxSTC_DF_IDENTIFIER.</summary>
-	public const int DfIdentifier = 1;
+	public const int DataFlexIdentifier = 1;
 	/// <summary>Wraps wxSTC_DF_IMAGE.</summary>
-	public const int DfImage = 3;
+	public const int DataFlexImage = 3;
 	/// <summary>Wraps wxSTC_DF_METATAG.</summary>
-	public const int DfMetaTag = 2;
+	public const int DataFlexMetaTag = 2;
 	/// <summary>Wraps wxSTC_DF_NUMBER.</summary>
-	public const int DfNumber = 7;
+	public const int DataFlexNumber = 7;
 	/// <summary>Wraps wxSTC_DF_OPERATOR.</summary>
-	public const int DfOperator = 13;
+	public const int DataFlexOperator = 13;
 	/// <summary>Wraps wxSTC_DF_PREPROCESSOR.</summary>
-	public const int DfPreprocessor = 5;
+	public const int DataFlexPreprocessor = 5;
 	/// <summary>Wraps wxSTC_DF_PREPROCESSOR2.</summary>
-	public const int DfPreprocessor2 = 6;
+	public const int DataFlexPreprocessor2 = 6;
 	/// <summary>Wraps wxSTC_DF_SCOPEWORD.</summary>
-	public const int DfScopeWord = 12;
+	public const int DataFlexScopeWord = 12;
 	/// <summary>Wraps wxSTC_DF_STRING.</summary>
-	public const int DfString = 10;
+	public const int DataFlexString = 10;
 	/// <summary>Wraps wxSTC_DF_STRINGEOL.</summary>
-	public const int DfStringEol = 11;
+	public const int DataFlexStringEol = 11;
 	/// <summary>Wraps wxSTC_DF_WORD.</summary>
-	public const int DfWord = 9;
+	public const int DataFlexWord = 9;
 	/// <summary>Wraps wxSTC_DIFF_ADDED.</summary>
 	public const int DiffAdded = 6;
 	/// <summary>Wraps wxSTC_DIFF_CHANGED.</summary>
@@ -1111,25 +1111,23 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_ECL_WORD5.</summary>
 	public const int EclWord5 = 22;
 	/// <summary>Wraps wxSTC_EDI_BADSEGMENT.</summary>
-	public const int EdiBadSegment = 8;
+	public const int EdifactBadSegment = 8;
 	/// <summary>Wraps wxSTC_EDI_DEFAULT.</summary>
-	public const int EdiDefault = 0;
+	public const int EdifactDefault = 0;
 	/// <summary>Wraps wxSTC_EDI_SEGMENTEND.</summary>
-	public const int EdiSegmentEnd = 2;
+	public const int EdifactSegmentEnd = 2;
 	/// <summary>Wraps wxSTC_EDI_SEGMENTSTART.</summary>
-	public const int EdiSegmentStart = 1;
+	public const int EdifactSegmentStart = 1;
 	/// <summary>Wraps wxSTC_EDI_SEP_COMPOSITE.</summary>
-	public const int EdiSepComposite = 4;
+	public const int EdifactSepComposite = 4;
 	/// <summary>Wraps wxSTC_EDI_SEP_ELEMENT.</summary>
-	public const int EdiSepElement = 3;
+	public const int EdifactSepElement = 3;
 	/// <summary>Wraps wxSTC_EDI_SEP_RELEASE.</summary>
-	public const int EdiSepRelease = 5;
+	public const int EdifactSepRelease = 5;
 	/// <summary>Wraps wxSTC_EDI_UNA.</summary>
-	public const int EdiUna = 6;
+	public const int EdifactUna = 6;
 	/// <summary>Wraps wxSTC_EDI_UNH.</summary>
-	public const int EdiUnh = 7;
-	/// <summary>Wraps wxSTC_EFF_QUALITY_MASK.</summary>
-	public const int EffQualityMask = 15;
+	public const int EdifactUnh = 7;
 	/// <summary>Wraps wxSTC_EIFFEL_CHARACTER.</summary>
 	public const int EiffelCharacter = 5;
 	/// <summary>Wraps wxSTC_EIFFEL_COMMENTLINE.</summary>
@@ -1189,7 +1187,7 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_ERLANG_OPERATOR.</summary>
 	public const int ErlangOperator = 6;
 	/// <summary>Wraps wxSTC_ERLANG_PREPROC.</summary>
-	public const int ErlangPreproc = 12;
+	public const int ErlangPreprocessor = 12;
 	/// <summary>Wraps wxSTC_ERLANG_RECORD.</summary>
 	public const int ErlangRecord = 11;
 	/// <summary>Wraps wxSTC_ERLANG_RECORD_QUOTED.</summary>
@@ -1201,91 +1199,91 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_ERLANG_VARIABLE.</summary>
 	public const int ErlangVariable = 2;
 	/// <summary>Wraps wxSTC_ERR_ABSF.</summary>
-	public const int ErrAbsf = 18;
+	public const int ErrorListAbsf = 18;
 	/// <summary>Wraps wxSTC_ERR_BASH.</summary>
-	public const int ErrBash = 26;
+	public const int ErrorListBash = 26;
 	/// <summary>Wraps wxSTC_ERR_BORLAND.</summary>
-	public const int ErrBorland = 5;
+	public const int ErrorListBorland = 5;
 	/// <summary>Wraps wxSTC_ERR_CMD.</summary>
-	public const int ErrCmd = 4;
+	public const int ErrorListCommand = 4;
 	/// <summary>Wraps wxSTC_ERR_CTAG.</summary>
-	public const int ErrCtag = 9;
+	public const int ErrorListCtag = 9;
 	/// <summary>Wraps wxSTC_ERR_DEFAULT.</summary>
-	public const int ErrDefault = 0;
+	public const int ErrorListDefault = 0;
 	/// <summary>Wraps wxSTC_ERR_DIFF_ADDITION.</summary>
-	public const int ErrDiffAddition = 11;
+	public const int ErrorListDiffAddition = 11;
 	/// <summary>Wraps wxSTC_ERR_DIFF_CHANGED.</summary>
-	public const int ErrDiffChanged = 10;
+	public const int ErrorListDiffChanged = 10;
 	/// <summary>Wraps wxSTC_ERR_DIFF_DELETION.</summary>
-	public const int ErrDiffDeletion = 12;
+	public const int ErrorListDiffDeletion = 12;
 	/// <summary>Wraps wxSTC_ERR_DIFF_MESSAGE.</summary>
-	public const int ErrDiffMessage = 13;
+	public const int ErrorListDiffMessage = 13;
 	/// <summary>Wraps wxSTC_ERR_ELF.</summary>
-	public const int ErrElf = 15;
+	public const int ErrorListElf = 15;
 	/// <summary>Wraps wxSTC_ERR_ESCSEQ.</summary>
-	public const int ErrEscapeSequence = 23;
+	public const int ErrorListEscapeSequence = 23;
 	/// <summary>Wraps wxSTC_ERR_ESCSEQ_UNKNOWN.</summary>
-	public const int ErrEscapeSequenceUnknown = 24;
+	public const int ErrorListEscapeSequenceUnknown = 24;
 	/// <summary>Wraps wxSTC_ERR_ES_BLACK.</summary>
-	public const int ErrEsBlack = 40;
+	public const int ErrorListEscapeSequenceBlack = 40;
 	/// <summary>Wraps wxSTC_ERR_ES_BLUE.</summary>
-	public const int ErrEsBlue = 44;
+	public const int ErrorListEscapeSequenceBlue = 44;
 	/// <summary>Wraps wxSTC_ERR_ES_BRIGHT_BLUE.</summary>
-	public const int ErrEsBrightBlue = 52;
+	public const int ErrorListEscapeSequenceBrightBlue = 52;
 	/// <summary>Wraps wxSTC_ERR_ES_BRIGHT_CYAN.</summary>
-	public const int ErrEsBrightCyan = 54;
+	public const int ErrorListEscapeSequenceBrightCyan = 54;
 	/// <summary>Wraps wxSTC_ERR_ES_BRIGHT_GREEN.</summary>
-	public const int ErrEsBrightGreen = 50;
+	public const int ErrorListEscapeSequenceBrightGreen = 50;
 	/// <summary>Wraps wxSTC_ERR_ES_BRIGHT_MAGENTA.</summary>
-	public const int ErrEsBrightMagenta = 53;
+	public const int ErrorListEscapeSequenceBrightMagenta = 53;
 	/// <summary>Wraps wxSTC_ERR_ES_BRIGHT_RED.</summary>
-	public const int ErrEsBrightRed = 49;
+	public const int ErrorListEscapeSequenceBrightRed = 49;
 	/// <summary>Wraps wxSTC_ERR_ES_BROWN.</summary>
-	public const int ErrEsBrown = 43;
+	public const int ErrorListEscapeSequenceBrown = 43;
 	/// <summary>Wraps wxSTC_ERR_ES_CYAN.</summary>
-	public const int ErrEsCyan = 46;
+	public const int ErrorListEscapeSequenceCyan = 46;
 	/// <summary>Wraps wxSTC_ERR_ES_DARK_GRAY.</summary>
-	public const int ErrEsDarkGray = 48;
+	public const int ErrorListEscapeSequenceDarkGray = 48;
 	/// <summary>Wraps wxSTC_ERR_ES_GRAY.</summary>
-	public const int ErrEsGray = 47;
+	public const int ErrorListEscapeSequenceGray = 47;
 	/// <summary>Wraps wxSTC_ERR_ES_GREEN.</summary>
-	public const int ErrEsGreen = 42;
+	public const int ErrorListEscapeSequenceGreen = 42;
 	/// <summary>Wraps wxSTC_ERR_ES_MAGENTA.</summary>
-	public const int ErrEsMagenta = 45;
+	public const int ErrorListEscapeSequenceMagenta = 45;
 	/// <summary>Wraps wxSTC_ERR_ES_RED.</summary>
-	public const int ErrEsRed = 41;
+	public const int ErrorListEscapeSequenceRed = 41;
 	/// <summary>Wraps wxSTC_ERR_ES_WHITE.</summary>
-	public const int ErrEsWhite = 55;
+	public const int ErrorListEscapeSequenceWhite = 55;
 	/// <summary>Wraps wxSTC_ERR_ES_YELLOW.</summary>
-	public const int ErrEsYellow = 51;
+	public const int ErrorListEscapeSequenceYellow = 51;
 	/// <summary>Wraps wxSTC_ERR_GCC.</summary>
-	public const int ErrGcc = 2;
+	public const int ErrorListGcc = 2;
 	/// <summary>Wraps wxSTC_ERR_GCC_EXCERPT.</summary>
-	public const int ErrGccExcerpt = 25;
+	public const int ErrorListGccExcerpt = 25;
 	/// <summary>Wraps wxSTC_ERR_GCC_INCLUDED_FROM.</summary>
-	public const int ErrGccIncludedFrom = 22;
+	public const int ErrorListGccIncludedFrom = 22;
 	/// <summary>Wraps wxSTC_ERR_IFC.</summary>
-	public const int ErrIfc = 16;
+	public const int ErrorListIfc = 16;
 	/// <summary>Wraps wxSTC_ERR_IFORT.</summary>
-	public const int ErrIfort = 17;
+	public const int ErrorListIfort = 17;
 	/// <summary>Wraps wxSTC_ERR_JAVA_STACK.</summary>
-	public const int ErrJavaStack = 20;
+	public const int ErrorListJavaStack = 20;
 	/// <summary>Wraps wxSTC_ERR_LUA.</summary>
-	public const int ErrLua = 8;
+	public const int ErrorListLua = 8;
 	/// <summary>Wraps wxSTC_ERR_MS.</summary>
-	public const int ErrMs = 3;
+	public const int ErrorListMs = 3;
 	/// <summary>Wraps wxSTC_ERR_NET.</summary>
-	public const int ErrNet = 7;
+	public const int ErrorListNet = 7;
 	/// <summary>Wraps wxSTC_ERR_PERL.</summary>
-	public const int ErrPerl = 6;
+	public const int ErrorListPerl = 6;
 	/// <summary>Wraps wxSTC_ERR_PHP.</summary>
-	public const int ErrPhp = 14;
+	public const int ErrorListPhp = 14;
 	/// <summary>Wraps wxSTC_ERR_PYTHON.</summary>
-	public const int ErrPython = 1;
+	public const int ErrorListPython = 1;
 	/// <summary>Wraps wxSTC_ERR_TIDY.</summary>
-	public const int ErrTidy = 19;
+	public const int ErrorListTidy = 19;
 	/// <summary>Wraps wxSTC_ERR_VALUE.</summary>
-	public const int ErrValue = 21;
+	public const int ErrorListValue = 21;
 	/// <summary>Wraps wxSTC_ESCRIPT_BRACE.</summary>
 	public const int EscriptBrace = 9;
 	/// <summary>Wraps wxSTC_ESCRIPT_COMMENT.</summary>
@@ -1646,8 +1644,6 @@ public static partial class StyledText {
 	public const int FoldLevelNumberMask = 4095;
 	/// <summary>Wraps wxSTC_FOLDLEVELWHITEFLAG.</summary>
 	public const int FoldLevelWhiteFlag = 4096;
-	/// <summary>Wraps wxSTC_FONT_SIZE_MULTIPLIER.</summary>
-	public const int FontSizeMultiplier = 100;
 	/// <summary>Wraps wxSTC_FORTH_COMMENT.</summary>
 	public const int ForthComment = 1;
 	/// <summary>Wraps wxSTC_FORTH_COMMENT_ML.</summary>
@@ -1697,7 +1693,7 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_FSHARP_KEYWORD5.</summary>
 	public const int FSharpKeyword5 = 5;
 	/// <summary>Wraps wxSTC_FSHARP_LINENUM.</summary>
-	public const int FSharpLineNum = 11;
+	public const int FSharpLineNumber = 11;
 	/// <summary>Wraps wxSTC_FSHARP_NUMBER.</summary>
 	public const int FSharpNumber = 13;
 	/// <summary>Wraps wxSTC_FSHARP_OPERATOR.</summary>
@@ -1713,99 +1709,99 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_FSHARP_VERBATIM.</summary>
 	public const int FSharpVerbatim = 16;
 	/// <summary>Wraps wxSTC_FS_COMMENT.</summary>
-	public const int FsComment = 1;
+	public const int FlagshipComment = 1;
 	/// <summary>Wraps wxSTC_FS_COMMENTDOC.</summary>
-	public const int FsCommentDoc = 3;
+	public const int FlagshipCommentDoc = 3;
 	/// <summary>Wraps wxSTC_FS_COMMENTDOCKEYWORD.</summary>
-	public const int FsCommentDocKeyword = 5;
+	public const int FlagshipCommentDocKeyword = 5;
 	/// <summary>Wraps wxSTC_FS_COMMENTDOCKEYWORDERROR.</summary>
-	public const int FsCommentDocKeywordError = 6;
+	public const int FlagshipCommentDocKeywordError = 6;
 	/// <summary>Wraps wxSTC_FS_COMMENTDOC_C.</summary>
-	public const int FsCommentDocC = 22;
+	public const int FlagshipCommentDocC = 22;
 	/// <summary>Wraps wxSTC_FS_COMMENTLINE.</summary>
-	public const int FsCommentLine = 2;
+	public const int FlagshipCommentLine = 2;
 	/// <summary>Wraps wxSTC_FS_COMMENTLINEDOC.</summary>
-	public const int FsCommentLineDoc = 4;
+	public const int FlagshipCommentLineDoc = 4;
 	/// <summary>Wraps wxSTC_FS_COMMENTLINEDOC_C.</summary>
-	public const int FsCommentLineDocC = 23;
+	public const int FlagshipCommentLineDocC = 23;
 	/// <summary>Wraps wxSTC_FS_CONSTANT.</summary>
-	public const int FsConstant = 18;
+	public const int FlagshipConstant = 18;
 	/// <summary>Wraps wxSTC_FS_DATE.</summary>
-	public const int FsDate = 16;
+	public const int FlagshipDate = 16;
 	/// <summary>Wraps wxSTC_FS_DEFAULT.</summary>
-	public const int FsDefault = 0;
+	public const int FlagshipDefault = 0;
 	/// <summary>Wraps wxSTC_FS_DEFAULT_C.</summary>
-	public const int FsDefaultC = 21;
+	public const int FlagshipDefaultC = 21;
 	/// <summary>Wraps wxSTC_FS_DISABLEDCODE.</summary>
-	public const int FsDisabledCode = 20;
+	public const int FlagshipDisabledCode = 20;
 	/// <summary>Wraps wxSTC_FS_IDENTIFIER.</summary>
-	public const int FsIdentifier = 15;
+	public const int FlagshipIdentifier = 15;
 	/// <summary>Wraps wxSTC_FS_IDENTIFIER_C.</summary>
-	public const int FsIdentifierC = 30;
+	public const int FlagshipIdentifierC = 30;
 	/// <summary>Wraps wxSTC_FS_KEYWORD.</summary>
-	public const int FsKeyword = 7;
+	public const int FlagshipKeyword = 7;
 	/// <summary>Wraps wxSTC_FS_KEYWORD2.</summary>
-	public const int FsKeyword2 = 8;
+	public const int FlagshipKeyword2 = 8;
 	/// <summary>Wraps wxSTC_FS_KEYWORD2_C.</summary>
-	public const int FsKeyword2C = 25;
+	public const int FlagshipKeyword2C = 25;
 	/// <summary>Wraps wxSTC_FS_KEYWORD3.</summary>
-	public const int FsKeyword3 = 9;
+	public const int FlagshipKeyword3 = 9;
 	/// <summary>Wraps wxSTC_FS_KEYWORD4.</summary>
-	public const int FsKeyword4 = 10;
+	public const int FlagshipKeyword4 = 10;
 	/// <summary>Wraps wxSTC_FS_KEYWORD_C.</summary>
-	public const int FsKeywordC = 24;
+	public const int FlagshipKeywordC = 24;
 	/// <summary>Wraps wxSTC_FS_NUMBER.</summary>
-	public const int FsNumber = 11;
+	public const int FlagshipNumber = 11;
 	/// <summary>Wraps wxSTC_FS_NUMBER_C.</summary>
-	public const int FsNumberC = 26;
+	public const int FlagshipNumberC = 26;
 	/// <summary>Wraps wxSTC_FS_OPERATOR.</summary>
-	public const int FsOperator = 14;
+	public const int FlagshipOperator = 14;
 	/// <summary>Wraps wxSTC_FS_OPERATOR_C.</summary>
-	public const int FsOperatorC = 29;
+	public const int FlagshipOperatorC = 29;
 	/// <summary>Wraps wxSTC_FS_PREPROCESSOR.</summary>
-	public const int FsPreprocessor = 13;
+	public const int FlagshipPreprocessor = 13;
 	/// <summary>Wraps wxSTC_FS_PREPROCESSOR_C.</summary>
-	public const int FsPreprocessorC = 28;
+	public const int FlagshipPreprocessorC = 28;
 	/// <summary>Wraps wxSTC_FS_STRING.</summary>
-	public const int FsString = 12;
+	public const int FlagshipString = 12;
 	/// <summary>Wraps wxSTC_FS_STRINGEOL.</summary>
-	public const int FsStringEol = 17;
+	public const int FlagshipStringEol = 17;
 	/// <summary>Wraps wxSTC_FS_STRINGEOL_C.</summary>
-	public const int FsStringEolC = 31;
+	public const int FlagshipStringEolC = 31;
 	/// <summary>Wraps wxSTC_FS_STRING_C.</summary>
-	public const int FsStringC = 27;
+	public const int FlagshipStringC = 27;
 	/// <summary>Wraps wxSTC_FS_WORDOPERATOR.</summary>
-	public const int FsWordOperator = 19;
+	public const int FlagshipWordOperator = 19;
 	/// <summary>Wraps wxSTC_F_COMMENT.</summary>
-	public const int FComment = 1;
+	public const int FortranComment = 1;
 	/// <summary>Wraps wxSTC_F_CONTINUATION.</summary>
-	public const int FContinuation = 14;
+	public const int FortranContinuation = 14;
 	/// <summary>Wraps wxSTC_F_DEFAULT.</summary>
-	public const int FDefault = 0;
+	public const int FortranDefault = 0;
 	/// <summary>Wraps wxSTC_F_IDENTIFIER.</summary>
-	public const int FIdentifier = 7;
+	public const int FortranIdentifier = 7;
 	/// <summary>Wraps wxSTC_F_LABEL.</summary>
-	public const int FLabel = 13;
+	public const int FortranLabel = 13;
 	/// <summary>Wraps wxSTC_F_NUMBER.</summary>
-	public const int FNumber = 2;
+	public const int FortranNumber = 2;
 	/// <summary>Wraps wxSTC_F_OPERATOR.</summary>
-	public const int FOperator = 6;
+	public const int FortranOperator = 6;
 	/// <summary>Wraps wxSTC_F_OPERATOR2.</summary>
-	public const int FOperator2 = 12;
+	public const int FortranOperator2 = 12;
 	/// <summary>Wraps wxSTC_F_PREPROCESSOR.</summary>
-	public const int FPreprocessor = 11;
+	public const int FortranPreprocessor = 11;
 	/// <summary>Wraps wxSTC_F_STRING1.</summary>
-	public const int FString1 = 3;
+	public const int FortranString1 = 3;
 	/// <summary>Wraps wxSTC_F_STRING2.</summary>
-	public const int FString2 = 4;
+	public const int FortranString2 = 4;
 	/// <summary>Wraps wxSTC_F_STRINGEOL.</summary>
-	public const int FStringEol = 5;
+	public const int FortranStringEol = 5;
 	/// <summary>Wraps wxSTC_F_WORD.</summary>
-	public const int FWord = 8;
+	public const int FortranWord = 8;
 	/// <summary>Wraps wxSTC_F_WORD2.</summary>
-	public const int FWord2 = 9;
+	public const int FortranWord2 = 9;
 	/// <summary>Wraps wxSTC_F_WORD3.</summary>
-	public const int FWord3 = 10;
+	public const int FortranWord3 = 10;
 	/// <summary>Wraps wxSTC_GAP_CHAR.</summary>
 	public const int GapChar = 7;
 	/// <summary>Wraps wxSTC_GAP_COMMENT.</summary>
@@ -1831,137 +1827,137 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_GAP_STRINGEOL.</summary>
 	public const int GapStringEol = 11;
 	/// <summary>Wraps wxSTC_GC_ATTRIBUTE.</summary>
-	public const int GcAttribute = 5;
+	public const int Gui4CliAttribute = 5;
 	/// <summary>Wraps wxSTC_GC_COMMAND.</summary>
-	public const int GcCommand = 7;
+	public const int Gui4CliCommand = 7;
 	/// <summary>Wraps wxSTC_GC_COMMENTBLOCK.</summary>
-	public const int GcCommentBlock = 2;
+	public const int Gui4CliCommentBlock = 2;
 	/// <summary>Wraps wxSTC_GC_COMMENTLINE.</summary>
-	public const int GcCommentLine = 1;
+	public const int Gui4CliCommentLine = 1;
 	/// <summary>Wraps wxSTC_GC_CONTROL.</summary>
-	public const int GcControl = 6;
+	public const int Gui4CliControl = 6;
 	/// <summary>Wraps wxSTC_GC_DEFAULT.</summary>
-	public const int GcDefault = 0;
+	public const int Gui4CliDefault = 0;
 	/// <summary>Wraps wxSTC_GC_EVENT.</summary>
-	public const int GcEvent = 4;
+	public const int Gui4CliEvent = 4;
 	/// <summary>Wraps wxSTC_GC_GLOBAL.</summary>
-	public const int GcGlobal = 3;
+	public const int Gui4CliGlobal = 3;
 	/// <summary>Wraps wxSTC_GC_OPERATOR.</summary>
-	public const int GcOperator = 9;
+	public const int Gui4CliOperator = 9;
 	/// <summary>Wraps wxSTC_GC_STRING.</summary>
-	public const int GcString = 8;
+	public const int Gui4CliString = 8;
 	/// <summary>Wraps wxSTC_GD_ANNOTATION.</summary>
-	public const int GdAnnotation = 15;
+	public const int GDScriptAnnotation = 15;
 	/// <summary>Wraps wxSTC_GD_CHARACTER.</summary>
-	public const int GdCharacter = 4;
+	public const int GDScriptCharacter = 4;
 	/// <summary>Wraps wxSTC_GD_CLASSNAME.</summary>
-	public const int GdClassName = 8;
+	public const int GDScriptClassName = 8;
 	/// <summary>Wraps wxSTC_GD_COMMENTBLOCK.</summary>
-	public const int GdCommentBlock = 12;
+	public const int GDScriptCommentBlock = 12;
 	/// <summary>Wraps wxSTC_GD_COMMENTLINE.</summary>
-	public const int GdCommentLine = 1;
+	public const int GDScriptCommentLine = 1;
 	/// <summary>Wraps wxSTC_GD_DEFAULT.</summary>
-	public const int GdDefault = 0;
+	public const int GDScriptDefault = 0;
 	/// <summary>Wraps wxSTC_GD_FUNCNAME.</summary>
-	public const int GdFuncName = 9;
+	public const int GDScriptFunctionName = 9;
 	/// <summary>Wraps wxSTC_GD_IDENTIFIER.</summary>
-	public const int GdIdentifier = 11;
+	public const int GDScriptIdentifier = 11;
 	/// <summary>Wraps wxSTC_GD_NODEPATH.</summary>
-	public const int GdNodePath = 16;
+	public const int GDScriptNodePath = 16;
 	/// <summary>Wraps wxSTC_GD_NUMBER.</summary>
-	public const int GdNumber = 2;
+	public const int GDScriptNumber = 2;
 	/// <summary>Wraps wxSTC_GD_OPERATOR.</summary>
-	public const int GdOperator = 10;
+	public const int GDScriptOperator = 10;
 	/// <summary>Wraps wxSTC_GD_STRING.</summary>
-	public const int GdString = 3;
+	public const int GDScriptString = 3;
 	/// <summary>Wraps wxSTC_GD_STRINGEOL.</summary>
-	public const int GdStringEol = 13;
+	public const int GDScriptStringEol = 13;
 	/// <summary>Wraps wxSTC_GD_TRIPLE.</summary>
-	public const int GdTriple = 6;
+	public const int GDScriptTriple = 6;
 	/// <summary>Wraps wxSTC_GD_TRIPLEDOUBLE.</summary>
-	public const int GdTripleDouble = 7;
+	public const int GDScriptTripleDouble = 7;
 	/// <summary>Wraps wxSTC_GD_WORD.</summary>
-	public const int GdWord = 5;
+	public const int GDScriptWord = 5;
 	/// <summary>Wraps wxSTC_GD_WORD2.</summary>
-	public const int GdWord2 = 14;
+	public const int GDScriptWord2 = 14;
 	/// <summary>Wraps wxSTC_HA_CAPITAL.</summary>
-	public const int HaCapital = 8;
+	public const int HaskellCapital = 8;
 	/// <summary>Wraps wxSTC_HA_CHARACTER.</summary>
-	public const int HaCharacter = 5;
+	public const int HaskellCharacter = 5;
 	/// <summary>Wraps wxSTC_HA_CLASS.</summary>
-	public const int HaClass = 6;
+	public const int HaskellClass = 6;
 	/// <summary>Wraps wxSTC_HA_COMMENTBLOCK.</summary>
-	public const int HaCommentBlock = 14;
+	public const int HaskellCommentBlock = 14;
 	/// <summary>Wraps wxSTC_HA_COMMENTBLOCK2.</summary>
-	public const int HaCommentBlock2 = 15;
+	public const int HaskellCommentBlock2 = 15;
 	/// <summary>Wraps wxSTC_HA_COMMENTBLOCK3.</summary>
-	public const int HaCommentBlock3 = 16;
+	public const int HaskellCommentBlock3 = 16;
 	/// <summary>Wraps wxSTC_HA_COMMENTLINE.</summary>
-	public const int HaCommentLine = 13;
+	public const int HaskellCommentLine = 13;
 	/// <summary>Wraps wxSTC_HA_DATA.</summary>
-	public const int HaData = 9;
+	public const int HaskellData = 9;
 	/// <summary>Wraps wxSTC_HA_DEFAULT.</summary>
-	public const int HaDefault = 0;
+	public const int HaskellDefault = 0;
 	/// <summary>Wraps wxSTC_HA_IDENTIFIER.</summary>
-	public const int HaIdentifier = 1;
+	public const int HaskellIdentifier = 1;
 	/// <summary>Wraps wxSTC_HA_IMPORT.</summary>
-	public const int HaImport = 10;
+	public const int HaskellImport = 10;
 	/// <summary>Wraps wxSTC_HA_INSTANCE.</summary>
-	public const int HaInstance = 12;
+	public const int HaskellInstance = 12;
 	/// <summary>Wraps wxSTC_HA_KEYWORD.</summary>
-	public const int HaKeyword = 2;
+	public const int HaskellKeyword = 2;
 	/// <summary>Wraps wxSTC_HA_LITERATE_CODEDELIM.</summary>
-	public const int HaLiterateCodeDelim = 22;
+	public const int HaskellLiterateCodeDelimiter = 22;
 	/// <summary>Wraps wxSTC_HA_LITERATE_COMMENT.</summary>
-	public const int HaLiterateComment = 21;
+	public const int HaskellLiterateComment = 21;
 	/// <summary>Wraps wxSTC_HA_MODULE.</summary>
-	public const int HaModule = 7;
+	public const int HaskellModule = 7;
 	/// <summary>Wraps wxSTC_HA_NUMBER.</summary>
-	public const int HaNumber = 3;
+	public const int HaskellNumber = 3;
 	/// <summary>Wraps wxSTC_HA_OPERATOR.</summary>
-	public const int HaOperator = 11;
+	public const int HaskellOperator = 11;
 	/// <summary>Wraps wxSTC_HA_PRAGMA.</summary>
-	public const int HaPragma = 17;
+	public const int HaskellPragma = 17;
 	/// <summary>Wraps wxSTC_HA_PREPROCESSOR.</summary>
-	public const int HaPreprocessor = 18;
+	public const int HaskellPreprocessor = 18;
 	/// <summary>Wraps wxSTC_HA_RESERVED_OPERATOR.</summary>
-	public const int HaReservedOperator = 20;
+	public const int HaskellReservedOperator = 20;
 	/// <summary>Wraps wxSTC_HA_STRING.</summary>
-	public const int HaString = 4;
+	public const int HaskellString = 4;
 	/// <summary>Wraps wxSTC_HA_STRINGEOL.</summary>
-	public const int HaStringEol = 19;
+	public const int HaskellStringEol = 19;
 	/// <summary>Wraps wxSTC_HBA_COMMENTLINE.</summary>
-	public const int HbaCommentLine = 82;
+	public const int HtmlAspVBScriptCommentLine = 82;
 	/// <summary>Wraps wxSTC_HBA_DEFAULT.</summary>
-	public const int HbaDefault = 81;
+	public const int HtmlAspVBScriptDefault = 81;
 	/// <summary>Wraps wxSTC_HBA_IDENTIFIER.</summary>
-	public const int HbaIdentifier = 86;
+	public const int HtmlAspVBScriptIdentifier = 86;
 	/// <summary>Wraps wxSTC_HBA_NUMBER.</summary>
-	public const int HbaNumber = 83;
+	public const int HtmlAspVBScriptNumber = 83;
 	/// <summary>Wraps wxSTC_HBA_START.</summary>
-	public const int HbaStart = 80;
+	public const int HtmlAspVBScriptStart = 80;
 	/// <summary>Wraps wxSTC_HBA_STRING.</summary>
-	public const int HbaString = 85;
+	public const int HtmlAspVBScriptString = 85;
 	/// <summary>Wraps wxSTC_HBA_STRINGEOL.</summary>
-	public const int HbaStringEol = 87;
+	public const int HtmlAspVBScriptStringEol = 87;
 	/// <summary>Wraps wxSTC_HBA_WORD.</summary>
-	public const int HbaWord = 84;
+	public const int HtmlAspVBScriptWord = 84;
 	/// <summary>Wraps wxSTC_HB_COMMENTLINE.</summary>
-	public const int HbCommentLine = 72;
+	public const int HtmlVBScriptCommentLine = 72;
 	/// <summary>Wraps wxSTC_HB_DEFAULT.</summary>
-	public const int HbDefault = 71;
+	public const int HtmlVBScriptDefault = 71;
 	/// <summary>Wraps wxSTC_HB_IDENTIFIER.</summary>
-	public const int HbIdentifier = 76;
+	public const int HtmlVBScriptIdentifier = 76;
 	/// <summary>Wraps wxSTC_HB_NUMBER.</summary>
-	public const int HbNumber = 73;
+	public const int HtmlVBScriptNumber = 73;
 	/// <summary>Wraps wxSTC_HB_START.</summary>
-	public const int HbStart = 70;
+	public const int HtmlVBScriptStart = 70;
 	/// <summary>Wraps wxSTC_HB_STRING.</summary>
-	public const int HbString = 75;
+	public const int HtmlVBScriptString = 75;
 	/// <summary>Wraps wxSTC_HB_STRINGEOL.</summary>
-	public const int HbStringEol = 77;
+	public const int HtmlVBScriptStringEol = 77;
 	/// <summary>Wraps wxSTC_HB_WORD.</summary>
-	public const int HbWord = 74;
+	public const int HtmlVBScriptWord = 74;
 	/// <summary>Wraps wxSTC_HEX_ADDRESSFIELD_UNKNOWN.</summary>
 	public const int HexAddressFieldUnknown = 10;
 	/// <summary>Wraps wxSTC_HEX_BYTECOUNT.</summary>
@@ -2001,61 +1997,61 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_HEX_STARTADDRESS.</summary>
 	public const int HexStartAddress = 9;
 	/// <summary>Wraps wxSTC_HJA_COMMENT.</summary>
-	public const int HjaComment = 57;
+	public const int HtmlAspJavaScriptComment = 57;
 	/// <summary>Wraps wxSTC_HJA_COMMENTDOC.</summary>
-	public const int HjaCommentDoc = 59;
+	public const int HtmlAspJavaScriptCommentDoc = 59;
 	/// <summary>Wraps wxSTC_HJA_COMMENTLINE.</summary>
-	public const int HjaCommentLine = 58;
+	public const int HtmlAspJavaScriptCommentLine = 58;
 	/// <summary>Wraps wxSTC_HJA_DEFAULT.</summary>
-	public const int HjaDefault = 56;
+	public const int HtmlAspJavaScriptDefault = 56;
 	/// <summary>Wraps wxSTC_HJA_DOUBLESTRING.</summary>
-	public const int HjaDoubleString = 63;
+	public const int HtmlAspJavaScriptDoubleString = 63;
 	/// <summary>Wraps wxSTC_HJA_KEYWORD.</summary>
-	public const int HjaKeyword = 62;
+	public const int HtmlAspJavaScriptKeyword = 62;
 	/// <summary>Wraps wxSTC_HJA_NUMBER.</summary>
-	public const int HjaNumber = 60;
+	public const int HtmlAspJavaScriptNumber = 60;
 	/// <summary>Wraps wxSTC_HJA_REGEX.</summary>
-	public const int HjaRegex = 67;
+	public const int HtmlAspJavaScriptRegex = 67;
 	/// <summary>Wraps wxSTC_HJA_SINGLESTRING.</summary>
-	public const int HjaSingleString = 64;
+	public const int HtmlAspJavaScriptSingleString = 64;
 	/// <summary>Wraps wxSTC_HJA_START.</summary>
-	public const int HjaStart = 55;
+	public const int HtmlAspJavaScriptStart = 55;
 	/// <summary>Wraps wxSTC_HJA_STRINGEOL.</summary>
-	public const int HjaStringEol = 66;
+	public const int HtmlAspJavaScriptStringEol = 66;
 	/// <summary>Wraps wxSTC_HJA_SYMBOLS.</summary>
-	public const int HjaSymbols = 65;
+	public const int HtmlAspJavaScriptSymbols = 65;
 	/// <summary>Wraps wxSTC_HJA_TEMPLATELITERAL.</summary>
-	public const int HjaTemplateLiteral = 68;
+	public const int HtmlAspJavaScriptTemplateLiteral = 68;
 	/// <summary>Wraps wxSTC_HJA_WORD.</summary>
-	public const int HjaWord = 61;
+	public const int HtmlAspJavaScriptWord = 61;
 	/// <summary>Wraps wxSTC_HJ_COMMENT.</summary>
-	public const int HjComment = 42;
+	public const int HtmlJavaScriptComment = 42;
 	/// <summary>Wraps wxSTC_HJ_COMMENTDOC.</summary>
-	public const int HjCommentDoc = 44;
+	public const int HtmlJavaScriptCommentDoc = 44;
 	/// <summary>Wraps wxSTC_HJ_COMMENTLINE.</summary>
-	public const int HjCommentLine = 43;
+	public const int HtmlJavaScriptCommentLine = 43;
 	/// <summary>Wraps wxSTC_HJ_DEFAULT.</summary>
-	public const int HjDefault = 41;
+	public const int HtmlJavaScriptDefault = 41;
 	/// <summary>Wraps wxSTC_HJ_DOUBLESTRING.</summary>
-	public const int HjDoubleString = 48;
+	public const int HtmlJavaScriptDoubleString = 48;
 	/// <summary>Wraps wxSTC_HJ_KEYWORD.</summary>
-	public const int HjKeyword = 47;
+	public const int HtmlJavaScriptKeyword = 47;
 	/// <summary>Wraps wxSTC_HJ_NUMBER.</summary>
-	public const int HjNumber = 45;
+	public const int HtmlJavaScriptNumber = 45;
 	/// <summary>Wraps wxSTC_HJ_REGEX.</summary>
-	public const int HjRegex = 52;
+	public const int HtmlJavaScriptRegex = 52;
 	/// <summary>Wraps wxSTC_HJ_SINGLESTRING.</summary>
-	public const int HjSingleString = 49;
+	public const int HtmlJavaScriptSingleString = 49;
 	/// <summary>Wraps wxSTC_HJ_START.</summary>
-	public const int HjStart = 40;
+	public const int HtmlJavaScriptStart = 40;
 	/// <summary>Wraps wxSTC_HJ_STRINGEOL.</summary>
-	public const int HjStringEol = 51;
+	public const int HtmlJavaScriptStringEol = 51;
 	/// <summary>Wraps wxSTC_HJ_SYMBOLS.</summary>
-	public const int HjSymbols = 50;
+	public const int HtmlJavaScriptSymbols = 50;
 	/// <summary>Wraps wxSTC_HJ_TEMPLATELITERAL.</summary>
-	public const int HjTemplateLiteral = 53;
+	public const int HtmlJavaScriptTemplateLiteral = 53;
 	/// <summary>Wraps wxSTC_HJ_WORD.</summary>
-	public const int HjWord = 46;
+	public const int HtmlJavaScriptWord = 46;
 	/// <summary>Wraps wxSTC_HOLLYWOOD_COMMENT.</summary>
 	public const int HollywoodComment = 1;
 	/// <summary>Wraps wxSTC_HOLLYWOOD_COMMENTBLOCK.</summary>
@@ -2087,143 +2083,143 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_HOLLYWOOD_STRINGBLOCK.</summary>
 	public const int HollywoodStringBlock = 9;
 	/// <summary>Wraps wxSTC_HPA_CHARACTER.</summary>
-	public const int HpaCharacter = 110;
+	public const int HtmlAspPythonCharacter = 110;
 	/// <summary>Wraps wxSTC_HPA_CLASSNAME.</summary>
-	public const int HpaClassName = 114;
+	public const int HtmlAspPythonClassName = 114;
 	/// <summary>Wraps wxSTC_HPA_COMMENTLINE.</summary>
-	public const int HpaCommentLine = 107;
+	public const int HtmlAspPythonCommentLine = 107;
 	/// <summary>Wraps wxSTC_HPA_DEFAULT.</summary>
-	public const int HpaDefault = 106;
+	public const int HtmlAspPythonDefault = 106;
 	/// <summary>Wraps wxSTC_HPA_DEFNAME.</summary>
-	public const int HpaDefName = 115;
+	public const int HtmlAspPythonDefName = 115;
 	/// <summary>Wraps wxSTC_HPA_IDENTIFIER.</summary>
-	public const int HpaIdentifier = 117;
+	public const int HtmlAspPythonIdentifier = 117;
 	/// <summary>Wraps wxSTC_HPA_NUMBER.</summary>
-	public const int HpaNumber = 108;
+	public const int HtmlAspPythonNumber = 108;
 	/// <summary>Wraps wxSTC_HPA_OPERATOR.</summary>
-	public const int HpaOperator = 116;
+	public const int HtmlAspPythonOperator = 116;
 	/// <summary>Wraps wxSTC_HPA_START.</summary>
-	public const int HpaStart = 105;
+	public const int HtmlAspPythonStart = 105;
 	/// <summary>Wraps wxSTC_HPA_STRING.</summary>
-	public const int HpaString = 109;
+	public const int HtmlAspPythonString = 109;
 	/// <summary>Wraps wxSTC_HPA_TRIPLE.</summary>
-	public const int HpaTriple = 112;
+	public const int HtmlAspPythonTriple = 112;
 	/// <summary>Wraps wxSTC_HPA_TRIPLEDOUBLE.</summary>
-	public const int HpaTripleDouble = 113;
+	public const int HtmlAspPythonTripleDouble = 113;
 	/// <summary>Wraps wxSTC_HPA_WORD.</summary>
-	public const int HpaWord = 111;
+	public const int HtmlAspPythonWord = 111;
 	/// <summary>Wraps wxSTC_HPHP_COMMENT.</summary>
-	public const int HphpComment = 124;
+	public const int HtmlPhpComment = 124;
 	/// <summary>Wraps wxSTC_HPHP_COMMENTLINE.</summary>
-	public const int HphpCommentLine = 125;
+	public const int HtmlPhpCommentLine = 125;
 	/// <summary>Wraps wxSTC_HPHP_COMPLEX_VARIABLE.</summary>
-	public const int HphpComplexVariable = 104;
+	public const int HtmlPhpComplexVariable = 104;
 	/// <summary>Wraps wxSTC_HPHP_DEFAULT.</summary>
-	public const int HphpDefault = 118;
+	public const int HtmlPhpDefault = 118;
 	/// <summary>Wraps wxSTC_HPHP_HSTRING.</summary>
-	public const int HphpHString = 119;
+	public const int HtmlPhpHString = 119;
 	/// <summary>Wraps wxSTC_HPHP_HSTRING_VARIABLE.</summary>
-	public const int HphpHStringVariable = 126;
+	public const int HtmlPhpHStringVariable = 126;
 	/// <summary>Wraps wxSTC_HPHP_NUMBER.</summary>
-	public const int HphpNumber = 122;
+	public const int HtmlPhpNumber = 122;
 	/// <summary>Wraps wxSTC_HPHP_OPERATOR.</summary>
-	public const int HphpOperator = 127;
+	public const int HtmlPhpOperator = 127;
 	/// <summary>Wraps wxSTC_HPHP_SIMPLESTRING.</summary>
-	public const int HphpSimpleString = 120;
+	public const int HtmlPhpSimpleString = 120;
 	/// <summary>Wraps wxSTC_HPHP_VARIABLE.</summary>
-	public const int HphpVariable = 123;
+	public const int HtmlPhpVariable = 123;
 	/// <summary>Wraps wxSTC_HPHP_WORD.</summary>
-	public const int HphpWord = 121;
+	public const int HtmlPhpWord = 121;
 	/// <summary>Wraps wxSTC_HP_CHARACTER.</summary>
-	public const int HpCharacter = 95;
+	public const int HtmlPythonCharacter = 95;
 	/// <summary>Wraps wxSTC_HP_CLASSNAME.</summary>
-	public const int HpClassName = 99;
+	public const int HtmlPythonClassName = 99;
 	/// <summary>Wraps wxSTC_HP_COMMENTLINE.</summary>
-	public const int HpCommentLine = 92;
+	public const int HtmlPythonCommentLine = 92;
 	/// <summary>Wraps wxSTC_HP_DEFAULT.</summary>
-	public const int HpDefault = 91;
+	public const int HtmlPythonDefault = 91;
 	/// <summary>Wraps wxSTC_HP_DEFNAME.</summary>
-	public const int HpDefName = 100;
+	public const int HtmlPythonDefName = 100;
 	/// <summary>Wraps wxSTC_HP_IDENTIFIER.</summary>
-	public const int HpIdentifier = 102;
+	public const int HtmlPythonIdentifier = 102;
 	/// <summary>Wraps wxSTC_HP_NUMBER.</summary>
-	public const int HpNumber = 93;
+	public const int HtmlPythonNumber = 93;
 	/// <summary>Wraps wxSTC_HP_OPERATOR.</summary>
-	public const int HpOperator = 101;
+	public const int HtmlPythonOperator = 101;
 	/// <summary>Wraps wxSTC_HP_START.</summary>
-	public const int HpStart = 90;
+	public const int HtmlPythonStart = 90;
 	/// <summary>Wraps wxSTC_HP_STRING.</summary>
-	public const int HpString = 94;
+	public const int HtmlPythonString = 94;
 	/// <summary>Wraps wxSTC_HP_TRIPLE.</summary>
-	public const int HpTriple = 97;
+	public const int HtmlPythonTriple = 97;
 	/// <summary>Wraps wxSTC_HP_TRIPLEDOUBLE.</summary>
-	public const int HpTripleDouble = 98;
+	public const int HtmlPythonTripleDouble = 98;
 	/// <summary>Wraps wxSTC_HP_WORD.</summary>
-	public const int HpWord = 96;
+	public const int HtmlPythonWord = 96;
 	/// <summary>Wraps wxSTC_H_ASP.</summary>
-	public const int HAsp = 15;
+	public const int HtmlAsp = 15;
 	/// <summary>Wraps wxSTC_H_ASPAT.</summary>
-	public const int HAspat = 16;
+	public const int HtmlAspat = 16;
 	/// <summary>Wraps wxSTC_H_ATTRIBUTE.</summary>
-	public const int HAttribute = 3;
+	public const int HtmlAttribute = 3;
 	/// <summary>Wraps wxSTC_H_ATTRIBUTEUNKNOWN.</summary>
-	public const int HAttributeUnknown = 4;
+	public const int HtmlAttributeUnknown = 4;
 	/// <summary>Wraps wxSTC_H_CDATA.</summary>
-	public const int HCdata = 17;
+	public const int HtmlCdata = 17;
 	/// <summary>Wraps wxSTC_H_COMMENT.</summary>
-	public const int HComment = 9;
+	public const int HtmlComment = 9;
 	/// <summary>Wraps wxSTC_H_DEFAULT.</summary>
-	public const int HDefault = 0;
+	public const int HtmlDefault = 0;
 	/// <summary>Wraps wxSTC_H_DOUBLESTRING.</summary>
-	public const int HDoubleString = 6;
+	public const int HtmlDoubleString = 6;
 	/// <summary>Wraps wxSTC_H_ENTITY.</summary>
-	public const int HEntity = 10;
+	public const int HtmlEntity = 10;
 	/// <summary>Wraps wxSTC_H_NUMBER.</summary>
-	public const int HNumber = 5;
+	public const int HtmlNumber = 5;
 	/// <summary>Wraps wxSTC_H_OTHER.</summary>
-	public const int HOther = 8;
+	public const int HtmlOther = 8;
 	/// <summary>Wraps wxSTC_H_QUESTION.</summary>
-	public const int HQuestion = 18;
+	public const int HtmlQuestion = 18;
 	/// <summary>Wraps wxSTC_H_SCRIPT.</summary>
-	public const int HScript = 14;
+	public const int HtmlScript = 14;
 	/// <summary>Wraps wxSTC_H_SGML_1ST_PARAM.</summary>
-	public const int HSgml1stParam = 23;
+	public const int HtmlSgmlFirstParameter = 23;
 	/// <summary>Wraps wxSTC_H_SGML_1ST_PARAM_COMMENT.</summary>
-	public const int HSgml1stParamComment = 30;
+	public const int HtmlSgmlFirstParameterComment = 30;
 	/// <summary>Wraps wxSTC_H_SGML_BLOCK_DEFAULT.</summary>
-	public const int HSgmlBlockDefault = 31;
+	public const int HtmlSgmlBlockDefault = 31;
 	/// <summary>Wraps wxSTC_H_SGML_COMMAND.</summary>
-	public const int HSgmlCommand = 22;
+	public const int HtmlSgmlCommand = 22;
 	/// <summary>Wraps wxSTC_H_SGML_COMMENT.</summary>
-	public const int HSgmlComment = 29;
+	public const int HtmlSgmlComment = 29;
 	/// <summary>Wraps wxSTC_H_SGML_DEFAULT.</summary>
-	public const int HSgmlDefault = 21;
+	public const int HtmlSgmlDefault = 21;
 	/// <summary>Wraps wxSTC_H_SGML_DOUBLESTRING.</summary>
-	public const int HSgmlDoubleString = 24;
+	public const int HtmlSgmlDoubleString = 24;
 	/// <summary>Wraps wxSTC_H_SGML_ENTITY.</summary>
-	public const int HSgmlEntity = 28;
+	public const int HtmlSgmlEntity = 28;
 	/// <summary>Wraps wxSTC_H_SGML_ERROR.</summary>
-	public const int HSgmlError = 26;
+	public const int HtmlSgmlError = 26;
 	/// <summary>Wraps wxSTC_H_SGML_SIMPLESTRING.</summary>
-	public const int HSgmlSimpleString = 25;
+	public const int HtmlSgmlSimpleString = 25;
 	/// <summary>Wraps wxSTC_H_SGML_SPECIAL.</summary>
-	public const int HSgmlSpecial = 27;
+	public const int HtmlSgmlSpecial = 27;
 	/// <summary>Wraps wxSTC_H_SINGLESTRING.</summary>
-	public const int HSingleString = 7;
+	public const int HtmlSingleString = 7;
 	/// <summary>Wraps wxSTC_H_TAG.</summary>
-	public const int HTag = 1;
+	public const int HtmlTag = 1;
 	/// <summary>Wraps wxSTC_H_TAGEND.</summary>
-	public const int HTagEnd = 11;
+	public const int HtmlTagEnd = 11;
 	/// <summary>Wraps wxSTC_H_TAGUNKNOWN.</summary>
-	public const int HTagUnknown = 2;
+	public const int HtmlTagUnknown = 2;
 	/// <summary>Wraps wxSTC_H_VALUE.</summary>
-	public const int HValue = 19;
+	public const int HtmlValue = 19;
 	/// <summary>Wraps wxSTC_H_XCCOMMENT.</summary>
-	public const int HXccomment = 20;
+	public const int HtmlXccomment = 20;
 	/// <summary>Wraps wxSTC_H_XMLEND.</summary>
-	public const int HXmlEnd = 13;
+	public const int HtmlXmlEnd = 13;
 	/// <summary>Wraps wxSTC_H_XMLSTART.</summary>
-	public const int HXmlStart = 12;
+	public const int HtmlXmlStart = 12;
 	/// <summary>Wraps wxSTC_INDICATOR_CONTAINER.</summary>
 	public const int IndicatorContainer = 8;
 	/// <summary>Wraps wxSTC_INDICATOR_IME.</summary>
@@ -2237,31 +2233,31 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_INDICVALUEMASK.</summary>
 	public const int IndicatorValueMask = 16777215;
 	/// <summary>Wraps wxSTC_INNO_COMMENT.</summary>
-	public const int InnoComment = 1;
+	public const int InnoSetupComment = 1;
 	/// <summary>Wraps wxSTC_INNO_COMMENT_PASCAL.</summary>
-	public const int InnoCommentPascal = 7;
+	public const int InnoSetupCommentPascal = 7;
 	/// <summary>Wraps wxSTC_INNO_DEFAULT.</summary>
-	public const int InnoDefault = 0;
+	public const int InnoSetupDefault = 0;
 	/// <summary>Wraps wxSTC_INNO_IDENTIFIER.</summary>
-	public const int InnoIdentifier = 12;
+	public const int InnoSetupIdentifier = 12;
 	/// <summary>Wraps wxSTC_INNO_INLINE_EXPANSION.</summary>
-	public const int InnoInlineExpansion = 6;
+	public const int InnoSetupInlineExpansion = 6;
 	/// <summary>Wraps wxSTC_INNO_KEYWORD.</summary>
-	public const int InnoKeyword = 2;
+	public const int InnoSetupKeyword = 2;
 	/// <summary>Wraps wxSTC_INNO_KEYWORD_PASCAL.</summary>
-	public const int InnoKeywordPascal = 8;
+	public const int InnoSetupKeywordPascal = 8;
 	/// <summary>Wraps wxSTC_INNO_KEYWORD_USER.</summary>
-	public const int InnoKeywordUser = 9;
+	public const int InnoSetupKeywordUser = 9;
 	/// <summary>Wraps wxSTC_INNO_PARAMETER.</summary>
-	public const int InnoParameter = 3;
+	public const int InnoSetupParameter = 3;
 	/// <summary>Wraps wxSTC_INNO_PREPROC.</summary>
-	public const int InnoPreproc = 5;
+	public const int InnoSetupPreprocessor = 5;
 	/// <summary>Wraps wxSTC_INNO_SECTION.</summary>
-	public const int InnoSection = 4;
+	public const int InnoSetupSection = 4;
 	/// <summary>Wraps wxSTC_INNO_STRING_DOUBLE.</summary>
-	public const int InnoStringDouble = 10;
+	public const int InnoSetupStringDouble = 10;
 	/// <summary>Wraps wxSTC_INNO_STRING_SINGLE.</summary>
-	public const int InnoStringSingle = 11;
+	public const int InnoSetupStringSingle = 11;
 	/// <summary>Wraps wxSTC_INVALID_POSITION.</summary>
 	public const int InvalidPosition = -1;
 	/// <summary>Wraps wxSTC_JSON_BLOCKCOMMENT.</summary>
@@ -2338,46 +2334,6 @@ public static partial class StyledText {
 	public const int JuliaTypeOperator = 21;
 	/// <summary>Wraps wxSTC_KEYWORDSET_MAX.</summary>
 	public const int KeywordSetMax = 8;
-	/// <summary>Wraps wxSTC_KEY_ADD.</summary>
-	public const int KeyAdd = 310;
-	/// <summary>Wraps wxSTC_KEY_BACK.</summary>
-	public const int KeyBack = 8;
-	/// <summary>Wraps wxSTC_KEY_DELETE.</summary>
-	public const int KeyDelete = 308;
-	/// <summary>Wraps wxSTC_KEY_DIVIDE.</summary>
-	public const int KeyDivide = 312;
-	/// <summary>Wraps wxSTC_KEY_DOWN.</summary>
-	public const int KeyDown = 300;
-	/// <summary>Wraps wxSTC_KEY_END.</summary>
-	public const int KeyEnd = 305;
-	/// <summary>Wraps wxSTC_KEY_ESCAPE.</summary>
-	public const int KeyEscape = 7;
-	/// <summary>Wraps wxSTC_KEY_HOME.</summary>
-	public const int KeyHome = 304;
-	/// <summary>Wraps wxSTC_KEY_INSERT.</summary>
-	public const int KeyInsert = 309;
-	/// <summary>Wraps wxSTC_KEY_LEFT.</summary>
-	public const int KeyLeft = 302;
-	/// <summary>Wraps wxSTC_KEY_MENU.</summary>
-	public const int KeyMenu = 315;
-	/// <summary>Wraps wxSTC_KEY_NEXT.</summary>
-	public const int KeyNext = 307;
-	/// <summary>Wraps wxSTC_KEY_PRIOR.</summary>
-	public const int KeyPrior = 306;
-	/// <summary>Wraps wxSTC_KEY_RETURN.</summary>
-	public const int KeyReturn = 13;
-	/// <summary>Wraps wxSTC_KEY_RIGHT.</summary>
-	public const int KeyRight = 303;
-	/// <summary>Wraps wxSTC_KEY_RWIN.</summary>
-	public const int KeyRightWin = 314;
-	/// <summary>Wraps wxSTC_KEY_SUBTRACT.</summary>
-	public const int KeySubtract = 311;
-	/// <summary>Wraps wxSTC_KEY_TAB.</summary>
-	public const int KeyTab = 9;
-	/// <summary>Wraps wxSTC_KEY_UP.</summary>
-	public const int KeyUp = 301;
-	/// <summary>Wraps wxSTC_KEY_WIN.</summary>
-	public const int KeyWin = 313;
 	/// <summary>Wraps wxSTC_KIX_COMMENT.</summary>
 	public const int KixComment = 1;
 	/// <summary>Wraps wxSTC_KIX_COMMENTSTREAM.</summary>
@@ -2428,8 +2384,6 @@ public static partial class StyledText {
 	public const int KvircVariable = 8;
 	/// <summary>Wraps wxSTC_KVIRC_WORD.</summary>
 	public const int KvircWord = 4;
-	/// <summary>Wraps wxSTC_LEXER_START.</summary>
-	public const int LexerStart = 4000;
 	/// <summary>Wraps wxSTC_LISP_COMMENT.</summary>
 	public const int LispComment = 1;
 	/// <summary>Wraps wxSTC_LISP_DEFAULT.</summary>
@@ -2439,7 +2393,7 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_LISP_KEYWORD.</summary>
 	public const int LispKeyword = 3;
 	/// <summary>Wraps wxSTC_LISP_KEYWORD_KW.</summary>
-	public const int LispKeywordKw = 4;
+	public const int LispKeywordKeyword = 4;
 	/// <summary>Wraps wxSTC_LISP_MULTI_COMMENT.</summary>
 	public const int LispMultiComment = 12;
 	/// <summary>Wraps wxSTC_LISP_NUMBER.</summary>
@@ -2533,31 +2487,31 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_LUA_WORD8.</summary>
 	public const int LuaWord8 = 19;
 	/// <summary>Wraps wxSTC_L_CMDOPT.</summary>
-	public const int LCmdOpt = 11;
+	public const int LatexCommandOption = 11;
 	/// <summary>Wraps wxSTC_L_COMMAND.</summary>
-	public const int LCommand = 1;
+	public const int LatexCommand = 1;
 	/// <summary>Wraps wxSTC_L_COMMENT.</summary>
-	public const int LComment = 4;
+	public const int LatexComment = 4;
 	/// <summary>Wraps wxSTC_L_COMMENT2.</summary>
-	public const int LComment2 = 7;
+	public const int LatexComment2 = 7;
 	/// <summary>Wraps wxSTC_L_DEFAULT.</summary>
-	public const int LDefault = 0;
+	public const int LatexDefault = 0;
 	/// <summary>Wraps wxSTC_L_ERROR.</summary>
-	public const int LError = 12;
+	public const int LatexError = 12;
 	/// <summary>Wraps wxSTC_L_MATH.</summary>
-	public const int LMath = 3;
+	public const int LatexMath = 3;
 	/// <summary>Wraps wxSTC_L_MATH2.</summary>
-	public const int LMath2 = 6;
+	public const int LatexMath2 = 6;
 	/// <summary>Wraps wxSTC_L_SHORTCMD.</summary>
-	public const int LShortCmd = 9;
+	public const int LatexShortCommand = 9;
 	/// <summary>Wraps wxSTC_L_SPECIAL.</summary>
-	public const int LSpecial = 10;
+	public const int LatexSpecial = 10;
 	/// <summary>Wraps wxSTC_L_TAG.</summary>
-	public const int LTag = 2;
+	public const int LatexTag = 2;
 	/// <summary>Wraps wxSTC_L_TAG2.</summary>
-	public const int LTag2 = 5;
+	public const int LatexTag2 = 5;
 	/// <summary>Wraps wxSTC_L_VERBATIM.</summary>
-	public const int LVerbatim = 8;
+	public const int LatexVerbatim = 8;
 	/// <summary>Wraps wxSTC_MAGIK_BRACE_BLOCK.</summary>
 	public const int MagikBraceBlock = 10;
 	/// <summary>Wraps wxSTC_MAGIK_BRACKET_BLOCK.</summary>
@@ -2585,7 +2539,7 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_MAGIK_PRAGMA.</summary>
 	public const int MagikPragma = 14;
 	/// <summary>Wraps wxSTC_MAGIK_SQBRACKET_BLOCK.</summary>
-	public const int MagikSqBracketBlock = 11;
+	public const int MagikSquareBracketBlock = 11;
 	/// <summary>Wraps wxSTC_MAGIK_STRING.</summary>
 	public const int MagikString = 2;
 	/// <summary>Wraps wxSTC_MAGIK_SYMBOL.</summary>
@@ -2593,19 +2547,19 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_MAGIK_UNKNOWN_KEYWORD.</summary>
 	public const int MagikUnknownKeyword = 12;
 	/// <summary>Wraps wxSTC_MAKE_COMMENT.</summary>
-	public const int MakeComment = 1;
+	public const int MakefileComment = 1;
 	/// <summary>Wraps wxSTC_MAKE_DEFAULT.</summary>
-	public const int MakeDefault = 0;
+	public const int MakefileDefault = 0;
 	/// <summary>Wraps wxSTC_MAKE_IDENTIFIER.</summary>
-	public const int MakeIdentifier = 3;
+	public const int MakefileIdentifier = 3;
 	/// <summary>Wraps wxSTC_MAKE_IDEOL.</summary>
-	public const int MakeIdEol = 9;
+	public const int MakefileIdEol = 9;
 	/// <summary>Wraps wxSTC_MAKE_OPERATOR.</summary>
-	public const int MakeOperator = 4;
+	public const int MakefileOperator = 4;
 	/// <summary>Wraps wxSTC_MAKE_PREPROCESSOR.</summary>
-	public const int MakePreprocessor = 2;
+	public const int MakefilePreprocessor = 2;
 	/// <summary>Wraps wxSTC_MAKE_TARGET.</summary>
-	public const int MakeTarget = 5;
+	public const int MakefileTarget = 5;
 	/// <summary>Wraps wxSTC_MARKDOWN_BLOCKQUOTE.</summary>
 	public const int MarkdownBlockQuote = 15;
 	/// <summary>Wraps wxSTC_MARKDOWN_CODE.</summary>
@@ -2613,7 +2567,7 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_MARKDOWN_CODE2.</summary>
 	public const int MarkdownCode2 = 20;
 	/// <summary>Wraps wxSTC_MARKDOWN_CODEBK.</summary>
-	public const int MarkdownCodeBk = 21;
+	public const int MarkdownCodeBlock = 21;
 	/// <summary>Wraps wxSTC_MARKDOWN_DEFAULT.</summary>
 	public const int MarkdownDefault = 0;
 	/// <summary>Wraps wxSTC_MARKDOWN_EM1.</summary>
@@ -2755,9 +2709,9 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_MMIXAL_SYMBOL.</summary>
 	public const int MmixalSymbol = 16;
 	/// <summary>Wraps wxSTC_MODULA_BADSTR.</summary>
-	public const int ModulaBadStr = 17;
+	public const int ModulaBadString = 17;
 	/// <summary>Wraps wxSTC_MODULA_BASENUM.</summary>
-	public const int ModulaBaseNum = 7;
+	public const int ModulaBaseNumber = 7;
 	/// <summary>Wraps wxSTC_MODULA_CHAR.</summary>
 	public const int ModulaChar = 11;
 	/// <summary>Wraps wxSTC_MODULA_CHARSPEC.</summary>
@@ -2789,7 +2743,7 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_MODULA_STRING.</summary>
 	public const int ModulaString = 9;
 	/// <summary>Wraps wxSTC_MODULA_STRSPEC.</summary>
-	public const int ModulaStrSpec = 10;
+	public const int ModulaStringSpecial = 10;
 	/// <summary>Wraps wxSTC_MSSQL_COLUMN_NAME.</summary>
 	public const int MsSqlColumnName = 8;
 	/// <summary>Wraps wxSTC_MSSQL_COLUMN_NAME_2.</summary>
@@ -2833,7 +2787,7 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_MYSQL_DEFAULT.</summary>
 	public const int MySqlDefault = 0;
 	/// <summary>Wraps wxSTC_MYSQL_DQSTRING.</summary>
-	public const int MySqlDqString = 13;
+	public const int MySqlDoubleQuotedString = 13;
 	/// <summary>Wraps wxSTC_MYSQL_FUNCTION.</summary>
 	public const int MySqlFunction = 15;
 	/// <summary>Wraps wxSTC_MYSQL_HIDDENCOMMAND.</summary>
@@ -2857,7 +2811,7 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_MYSQL_QUOTEDIDENTIFIER.</summary>
 	public const int MySqlQuotedIdentifier = 17;
 	/// <summary>Wraps wxSTC_MYSQL_SQSTRING.</summary>
-	public const int MySqlSqString = 12;
+	public const int MySqlSingleQuotedString = 12;
 	/// <summary>Wraps wxSTC_MYSQL_STRING.</summary>
 	public const int MySqlString = 11;
 	/// <summary>Wraps wxSTC_MYSQL_SYSTEMVARIABLE.</summary>
@@ -2885,13 +2839,13 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_NIM_DEFAULT.</summary>
 	public const int NimDefault = 0;
 	/// <summary>Wraps wxSTC_NIM_FUNCNAME.</summary>
-	public const int NimFuncName = 12;
+	public const int NimFunctionName = 12;
 	/// <summary>Wraps wxSTC_NIM_IDENTIFIER.</summary>
 	public const int NimIdentifier = 16;
 	/// <summary>Wraps wxSTC_NIM_NUMBER.</summary>
 	public const int NimNumber = 5;
 	/// <summary>Wraps wxSTC_NIM_NUMERROR.</summary>
-	public const int NimNumerror = 14;
+	public const int NimNumberError = 14;
 	/// <summary>Wraps wxSTC_NIM_OPERATOR.</summary>
 	public const int NimOperator = 15;
 	/// <summary>Wraps wxSTC_NIM_STRING.</summary>
@@ -2985,13 +2939,13 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_NSIS_SECTIONGROUP.</summary>
 	public const int NsisSectionGroup = 15;
 	/// <summary>Wraps wxSTC_NSIS_STRINGDQ.</summary>
-	public const int NsisStringDq = 2;
+	public const int NsisStringDoubleQuoted = 2;
 	/// <summary>Wraps wxSTC_NSIS_STRINGLQ.</summary>
-	public const int NsisStringLq = 3;
+	public const int NsisStringLeftQuoted = 3;
 	/// <summary>Wraps wxSTC_NSIS_STRINGRQ.</summary>
-	public const int NsisStringRq = 4;
+	public const int NsisStringRightQuoted = 4;
 	/// <summary>Wraps wxSTC_NSIS_STRINGVAR.</summary>
-	public const int NsisStringVar = 13;
+	public const int NsisStringVariable = 13;
 	/// <summary>Wraps wxSTC_NSIS_SUBSECTIONDEF.</summary>
 	public const int NsisSubSectionDef = 10;
 	/// <summary>Wraps wxSTC_NSIS_USERDEFINED.</summary>
@@ -3018,8 +2972,6 @@ public static partial class StyledText {
 	public const int OpalSpace = 0;
 	/// <summary>Wraps wxSTC_OPAL_STRING.</summary>
 	public const int OpalString = 6;
-	/// <summary>Wraps wxSTC_OPTIONAL_START.</summary>
-	public const int OptionalStart = 3000;
 	/// <summary>Wraps wxSTC_OSCRIPT_BLOCK_COMMENT.</summary>
 	public const int OscriptBlockComment = 2;
 	/// <summary>Wraps wxSTC_OSCRIPT_CONSTANT.</summary>
@@ -3059,37 +3011,37 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_OSCRIPT_TYPE.</summary>
 	public const int OscriptType = 14;
 	/// <summary>Wraps wxSTC_PAS_ASM.</summary>
-	public const int PasAsm = 14;
+	public const int PascalAsm = 14;
 	/// <summary>Wraps wxSTC_PAS_CHARACTER.</summary>
-	public const int PasCharacter = 12;
+	public const int PascalCharacter = 12;
 	/// <summary>Wraps wxSTC_PAS_COMMENT.</summary>
-	public const int PasComment = 2;
+	public const int PascalComment = 2;
 	/// <summary>Wraps wxSTC_PAS_COMMENT2.</summary>
-	public const int PasComment2 = 3;
+	public const int PascalComment2 = 3;
 	/// <summary>Wraps wxSTC_PAS_COMMENTLINE.</summary>
-	public const int PasCommentLine = 4;
+	public const int PascalCommentLine = 4;
 	/// <summary>Wraps wxSTC_PAS_DEFAULT.</summary>
-	public const int PasDefault = 0;
+	public const int PascalDefault = 0;
 	/// <summary>Wraps wxSTC_PAS_HEXNUMBER.</summary>
-	public const int PasHexNumber = 8;
+	public const int PascalHexNumber = 8;
 	/// <summary>Wraps wxSTC_PAS_IDENTIFIER.</summary>
-	public const int PasIdentifier = 1;
+	public const int PascalIdentifier = 1;
 	/// <summary>Wraps wxSTC_PAS_MULTILINESTRING.</summary>
-	public const int PasMultiLineString = 15;
+	public const int PascalMultiLineString = 15;
 	/// <summary>Wraps wxSTC_PAS_NUMBER.</summary>
-	public const int PasNumber = 7;
+	public const int PascalNumber = 7;
 	/// <summary>Wraps wxSTC_PAS_OPERATOR.</summary>
-	public const int PasOperator = 13;
+	public const int PascalOperator = 13;
 	/// <summary>Wraps wxSTC_PAS_PREPROCESSOR.</summary>
-	public const int PasPreprocessor = 5;
+	public const int PascalPreprocessor = 5;
 	/// <summary>Wraps wxSTC_PAS_PREPROCESSOR2.</summary>
-	public const int PasPreprocessor2 = 6;
+	public const int PascalPreprocessor2 = 6;
 	/// <summary>Wraps wxSTC_PAS_STRING.</summary>
-	public const int PasString = 10;
+	public const int PascalString = 10;
 	/// <summary>Wraps wxSTC_PAS_STRINGEOL.</summary>
-	public const int PasStringEol = 11;
+	public const int PascalStringEol = 11;
 	/// <summary>Wraps wxSTC_PAS_WORD.</summary>
-	public const int PasWord = 9;
+	public const int PascalWord = 9;
 	/// <summary>Wraps wxSTC_PLM_COMMENT.</summary>
 	public const int PlmComment = 1;
 	/// <summary>Wraps wxSTC_PLM_CONTROL.</summary>
@@ -3107,95 +3059,95 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_PLM_STRING.</summary>
 	public const int PlmString = 2;
 	/// <summary>Wraps wxSTC_PL_ARRAY.</summary>
-	public const int PlArray = 13;
+	public const int PerlArray = 13;
 	/// <summary>Wraps wxSTC_PL_BACKTICKS.</summary>
-	public const int PlBackticks = 20;
+	public const int PerlBackticks = 20;
 	/// <summary>Wraps wxSTC_PL_BACKTICKS_VAR.</summary>
-	public const int PlBackticksVariable = 57;
+	public const int PerlBackticksVariable = 57;
 	/// <summary>Wraps wxSTC_PL_CHARACTER.</summary>
-	public const int PlCharacter = 7;
+	public const int PerlCharacter = 7;
 	/// <summary>Wraps wxSTC_PL_COMMENTLINE.</summary>
-	public const int PlCommentLine = 2;
+	public const int PerlCommentLine = 2;
 	/// <summary>Wraps wxSTC_PL_DATASECTION.</summary>
-	public const int PlDataSection = 21;
+	public const int PerlDataSection = 21;
 	/// <summary>Wraps wxSTC_PL_DEFAULT.</summary>
-	public const int PlDefault = 0;
+	public const int PerlDefault = 0;
 	/// <summary>Wraps wxSTC_PL_ERROR.</summary>
-	public const int PlError = 1;
+	public const int PerlError = 1;
 	/// <summary>Wraps wxSTC_PL_FORMAT.</summary>
-	public const int PlFormat = 42;
+	public const int PerlFormat = 42;
 	/// <summary>Wraps wxSTC_PL_FORMAT_IDENT.</summary>
-	public const int PlFormatIdent = 41;
+	public const int PerlFormatIdentifier = 41;
 	/// <summary>Wraps wxSTC_PL_HASH.</summary>
-	public const int PlHash = 14;
+	public const int PerlHash = 14;
 	/// <summary>Wraps wxSTC_PL_HERE_DELIM.</summary>
-	public const int PlHereDelim = 22;
+	public const int PerlHereDelimiter = 22;
 	/// <summary>Wraps wxSTC_PL_HERE_Q.</summary>
-	public const int PlHereQ = 23;
+	public const int PerlHereQ = 23;
 	/// <summary>Wraps wxSTC_PL_HERE_QQ.</summary>
-	public const int PlHereQq = 24;
+	public const int PerlHereQq = 24;
 	/// <summary>Wraps wxSTC_PL_HERE_QQ_VAR.</summary>
-	public const int PlHereQqVariable = 61;
+	public const int PerlHereQqVariable = 61;
 	/// <summary>Wraps wxSTC_PL_HERE_QX.</summary>
-	public const int PlHereQx = 25;
+	public const int PerlHereQx = 25;
 	/// <summary>Wraps wxSTC_PL_HERE_QX_VAR.</summary>
-	public const int PlHereQxVariable = 62;
+	public const int PerlHereQxVariable = 62;
 	/// <summary>Wraps wxSTC_PL_IDENTIFIER.</summary>
-	public const int PlIdentifier = 11;
+	public const int PerlIdentifier = 11;
 	/// <summary>Wraps wxSTC_PL_LONGQUOTE.</summary>
-	public const int PlLongQuote = 19;
+	public const int PerlLongQuote = 19;
 	/// <summary>Wraps wxSTC_PL_NUMBER.</summary>
-	public const int PlNumber = 4;
+	public const int PerlNumber = 4;
 	/// <summary>Wraps wxSTC_PL_OPERATOR.</summary>
-	public const int PlOperator = 10;
+	public const int PerlOperator = 10;
 	/// <summary>Wraps wxSTC_PL_POD.</summary>
-	public const int PlPod = 3;
+	public const int PerlPod = 3;
 	/// <summary>Wraps wxSTC_PL_POD_VERB.</summary>
-	public const int PlPodVerb = 31;
+	public const int PerlPodVerb = 31;
 	/// <summary>Wraps wxSTC_PL_PREPROCESSOR.</summary>
-	public const int PlPreprocessor = 9;
+	public const int PerlPreprocessor = 9;
 	/// <summary>Wraps wxSTC_PL_PUNCTUATION.</summary>
-	public const int PlPunctuation = 8;
+	public const int PerlPunctuation = 8;
 	/// <summary>Wraps wxSTC_PL_REGEX.</summary>
-	public const int PlRegex = 17;
+	public const int PerlRegex = 17;
 	/// <summary>Wraps wxSTC_PL_REGEX_VAR.</summary>
-	public const int PlRegexVariable = 54;
+	public const int PerlRegexVariable = 54;
 	/// <summary>Wraps wxSTC_PL_REGSUBST.</summary>
-	public const int PlRegSubst = 18;
+	public const int PerlRegSubst = 18;
 	/// <summary>Wraps wxSTC_PL_REGSUBST_VAR.</summary>
-	public const int PlRegSubstVariable = 55;
+	public const int PerlRegSubstVariable = 55;
 	/// <summary>Wraps wxSTC_PL_SCALAR.</summary>
-	public const int PlScalar = 12;
+	public const int PerlScalar = 12;
 	/// <summary>Wraps wxSTC_PL_STRING.</summary>
-	public const int PlString = 6;
+	public const int PerlString = 6;
 	/// <summary>Wraps wxSTC_PL_STRING_Q.</summary>
-	public const int PlStringQ = 26;
+	public const int PerlStringQ = 26;
 	/// <summary>Wraps wxSTC_PL_STRING_QQ.</summary>
-	public const int PlStringQq = 27;
+	public const int PerlStringQq = 27;
 	/// <summary>Wraps wxSTC_PL_STRING_QQ_VAR.</summary>
-	public const int PlStringQqVariable = 64;
+	public const int PerlStringQqVariable = 64;
 	/// <summary>Wraps wxSTC_PL_STRING_QR.</summary>
-	public const int PlStringQr = 29;
+	public const int PerlStringQr = 29;
 	/// <summary>Wraps wxSTC_PL_STRING_QR_VAR.</summary>
-	public const int PlStringQrVariable = 66;
+	public const int PerlStringQrVariable = 66;
 	/// <summary>Wraps wxSTC_PL_STRING_QW.</summary>
-	public const int PlStringQw = 30;
+	public const int PerlStringQw = 30;
 	/// <summary>Wraps wxSTC_PL_STRING_QX.</summary>
-	public const int PlStringQx = 28;
+	public const int PerlStringQx = 28;
 	/// <summary>Wraps wxSTC_PL_STRING_QX_VAR.</summary>
-	public const int PlStringQxVariable = 65;
+	public const int PerlStringQxVariable = 65;
 	/// <summary>Wraps wxSTC_PL_STRING_VAR.</summary>
-	public const int PlStringVariable = 43;
+	public const int PerlStringVariable = 43;
 	/// <summary>Wraps wxSTC_PL_SUB_PROTOTYPE.</summary>
-	public const int PlSubPrototype = 40;
+	public const int PerlSubPrototype = 40;
 	/// <summary>Wraps wxSTC_PL_SYMBOLTABLE.</summary>
-	public const int PlSymbolTable = 15;
+	public const int PerlSymbolTable = 15;
 	/// <summary>Wraps wxSTC_PL_VARIABLE_INDEXER.</summary>
-	public const int PlVariableIndexer = 16;
+	public const int PerlVariableIndexer = 16;
 	/// <summary>Wraps wxSTC_PL_WORD.</summary>
-	public const int PlWord = 5;
+	public const int PerlWord = 5;
 	/// <summary>Wraps wxSTC_PL_XLAT.</summary>
-	public const int PlXlat = 44;
+	public const int PerlXlat = 44;
 	/// <summary>Wraps wxSTC_POV_BADDIRECTIVE.</summary>
 	public const int PovBadDirective = 9;
 	/// <summary>Wraps wxSTC_POV_COMMENT.</summary>
@@ -3331,17 +3283,17 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_PO_REFERENCE.</summary>
 	public const int PoReference = 10;
 	/// <summary>Wraps wxSTC_PROPS_ASSIGNMENT.</summary>
-	public const int PropsAssignment = 3;
+	public const int PropertiesAssignment = 3;
 	/// <summary>Wraps wxSTC_PROPS_COMMENT.</summary>
-	public const int PropsComment = 1;
+	public const int PropertiesComment = 1;
 	/// <summary>Wraps wxSTC_PROPS_DEFAULT.</summary>
-	public const int PropsDefault = 0;
+	public const int PropertiesDefault = 0;
 	/// <summary>Wraps wxSTC_PROPS_DEFVAL.</summary>
-	public const int PropsDefVal = 4;
+	public const int PropertiesDefVal = 4;
 	/// <summary>Wraps wxSTC_PROPS_KEY.</summary>
-	public const int PropsKey = 5;
+	public const int PropertiesKey = 5;
 	/// <summary>Wraps wxSTC_PROPS_SECTION.</summary>
-	public const int PropsSection = 2;
+	public const int PropertiesSection = 2;
 	/// <summary>Wraps wxSTC_PS_BADSTRINGCHAR.</summary>
 	public const int PsBadStringChar = 15;
 	/// <summary>Wraps wxSTC_PS_BASE85STRING.</summary>
@@ -3375,47 +3327,47 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_PS_TEXT.</summary>
 	public const int PsText = 12;
 	/// <summary>Wraps wxSTC_P_ATTRIBUTE.</summary>
-	public const int PAttribute = 20;
+	public const int PythonAttribute = 20;
 	/// <summary>Wraps wxSTC_P_CHARACTER.</summary>
-	public const int PCharacter = 4;
+	public const int PythonCharacter = 4;
 	/// <summary>Wraps wxSTC_P_CLASSNAME.</summary>
-	public const int PClassName = 8;
+	public const int PythonClassName = 8;
 	/// <summary>Wraps wxSTC_P_COMMENTBLOCK.</summary>
-	public const int PCommentBlock = 12;
+	public const int PythonCommentBlock = 12;
 	/// <summary>Wraps wxSTC_P_COMMENTLINE.</summary>
-	public const int PCommentLine = 1;
+	public const int PythonCommentLine = 1;
 	/// <summary>Wraps wxSTC_P_DECORATOR.</summary>
-	public const int PDecorator = 15;
+	public const int PythonDecorator = 15;
 	/// <summary>Wraps wxSTC_P_DEFAULT.</summary>
-	public const int PDefault = 0;
+	public const int PythonDefault = 0;
 	/// <summary>Wraps wxSTC_P_DEFNAME.</summary>
-	public const int PDefName = 9;
+	public const int PythonDefName = 9;
 	/// <summary>Wraps wxSTC_P_FCHARACTER.</summary>
-	public const int PFCharacter = 17;
+	public const int PythonFCharacter = 17;
 	/// <summary>Wraps wxSTC_P_FSTRING.</summary>
-	public const int PFString = 16;
+	public const int PythonFString = 16;
 	/// <summary>Wraps wxSTC_P_FTRIPLE.</summary>
-	public const int PFTriple = 18;
+	public const int PythonFTriple = 18;
 	/// <summary>Wraps wxSTC_P_FTRIPLEDOUBLE.</summary>
-	public const int PFTripleDouble = 19;
+	public const int PythonFTripleDouble = 19;
 	/// <summary>Wraps wxSTC_P_IDENTIFIER.</summary>
-	public const int PIdentifier = 11;
+	public const int PythonIdentifier = 11;
 	/// <summary>Wraps wxSTC_P_NUMBER.</summary>
-	public const int PNumber = 2;
+	public const int PythonNumber = 2;
 	/// <summary>Wraps wxSTC_P_OPERATOR.</summary>
-	public const int POperator = 10;
+	public const int PythonOperator = 10;
 	/// <summary>Wraps wxSTC_P_STRING.</summary>
-	public const int PString = 3;
+	public const int PythonString = 3;
 	/// <summary>Wraps wxSTC_P_STRINGEOL.</summary>
-	public const int PStringEol = 13;
+	public const int PythonStringEol = 13;
 	/// <summary>Wraps wxSTC_P_TRIPLE.</summary>
-	public const int PTriple = 6;
+	public const int PythonTriple = 6;
 	/// <summary>Wraps wxSTC_P_TRIPLEDOUBLE.</summary>
-	public const int PTripleDouble = 7;
+	public const int PythonTripleDouble = 7;
 	/// <summary>Wraps wxSTC_P_WORD.</summary>
-	public const int PWord = 5;
+	public const int PythonWord = 5;
 	/// <summary>Wraps wxSTC_P_WORD2.</summary>
-	public const int PWord2 = 14;
+	public const int PythonWord2 = 14;
 	/// <summary>Wraps wxSTC_RAKU_ADVERB.</summary>
 	public const int RakuAdverb = 15;
 	/// <summary>Wraps wxSTC_RAKU_ASSOCIATIVE.</summary>
@@ -3475,81 +3427,81 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_RAKU_WORD.</summary>
 	public const int RakuWord = 19;
 	/// <summary>Wraps wxSTC_RB_BACKTICKS.</summary>
-	public const int RbBackticks = 18;
+	public const int RubyBackticks = 18;
 	/// <summary>Wraps wxSTC_RB_CHARACTER.</summary>
-	public const int RbCharacter = 7;
+	public const int RubyCharacter = 7;
 	/// <summary>Wraps wxSTC_RB_CLASSNAME.</summary>
-	public const int RbClassName = 8;
+	public const int RubyClassName = 8;
 	/// <summary>Wraps wxSTC_RB_CLASS_VAR.</summary>
-	public const int RbClassVariable = 17;
+	public const int RubyClassVariable = 17;
 	/// <summary>Wraps wxSTC_RB_COMMENTLINE.</summary>
-	public const int RbCommentLine = 2;
+	public const int RubyCommentLine = 2;
 	/// <summary>Wraps wxSTC_RB_DATASECTION.</summary>
-	public const int RbDataSection = 19;
+	public const int RubyDataSection = 19;
 	/// <summary>Wraps wxSTC_RB_DEFAULT.</summary>
-	public const int RbDefault = 0;
+	public const int RubyDefault = 0;
 	/// <summary>Wraps wxSTC_RB_DEFNAME.</summary>
-	public const int RbDefName = 9;
+	public const int RubyDefName = 9;
 	/// <summary>Wraps wxSTC_RB_ERROR.</summary>
-	public const int RbError = 1;
+	public const int RubyError = 1;
 	/// <summary>Wraps wxSTC_RB_GLOBAL.</summary>
-	public const int RbGlobal = 13;
+	public const int RubyGlobal = 13;
 	/// <summary>Wraps wxSTC_RB_HERE_DELIM.</summary>
-	public const int RbHereDelim = 20;
+	public const int RubyHereDelimiter = 20;
 	/// <summary>Wraps wxSTC_RB_HERE_Q.</summary>
-	public const int RbHereQ = 21;
+	public const int RubyHereQ = 21;
 	/// <summary>Wraps wxSTC_RB_HERE_QQ.</summary>
-	public const int RbHereQq = 22;
+	public const int RubyHereQq = 22;
 	/// <summary>Wraps wxSTC_RB_HERE_QX.</summary>
-	public const int RbHereQx = 23;
+	public const int RubyHereQx = 23;
 	/// <summary>Wraps wxSTC_RB_IDENTIFIER.</summary>
-	public const int RbIdentifier = 11;
+	public const int RubyIdentifier = 11;
 	/// <summary>Wraps wxSTC_RB_INSTANCE_VAR.</summary>
-	public const int RbInstanceVariable = 16;
+	public const int RubyInstanceVariable = 16;
 	/// <summary>Wraps wxSTC_RB_MODULE_NAME.</summary>
-	public const int RbModuleName = 15;
+	public const int RubyModuleName = 15;
 	/// <summary>Wraps wxSTC_RB_NUMBER.</summary>
-	public const int RbNumber = 4;
+	public const int RubyNumber = 4;
 	/// <summary>Wraps wxSTC_RB_OPERATOR.</summary>
-	public const int RbOperator = 10;
+	public const int RubyOperator = 10;
 	/// <summary>Wraps wxSTC_RB_POD.</summary>
-	public const int RbPod = 3;
+	public const int RubyPod = 3;
 	/// <summary>Wraps wxSTC_RB_REGEX.</summary>
-	public const int RbRegex = 12;
+	public const int RubyRegex = 12;
 	/// <summary>Wraps wxSTC_RB_STDERR.</summary>
-	public const int RbStderr = 40;
+	public const int RubyStderr = 40;
 	/// <summary>Wraps wxSTC_RB_STDIN.</summary>
-	public const int RbStdin = 30;
+	public const int RubyStdin = 30;
 	/// <summary>Wraps wxSTC_RB_STDOUT.</summary>
-	public const int RbStdout = 31;
+	public const int RubyStdout = 31;
 	/// <summary>Wraps wxSTC_RB_STRING.</summary>
-	public const int RbString = 6;
+	public const int RubyString = 6;
 	/// <summary>Wraps wxSTC_RB_STRING_I.</summary>
-	public const int RbStringI = 42;
+	public const int RubyStringI = 42;
 	/// <summary>Wraps wxSTC_RB_STRING_Q.</summary>
-	public const int RbStringQ = 24;
+	public const int RubyStringQ = 24;
 	/// <summary>Wraps wxSTC_RB_STRING_QI.</summary>
-	public const int RbStringQi = 43;
+	public const int RubyStringQi = 43;
 	/// <summary>Wraps wxSTC_RB_STRING_QQ.</summary>
-	public const int RbStringQq = 25;
+	public const int RubyStringQq = 25;
 	/// <summary>Wraps wxSTC_RB_STRING_QR.</summary>
-	public const int RbStringQr = 27;
+	public const int RubyStringQr = 27;
 	/// <summary>Wraps wxSTC_RB_STRING_QS.</summary>
-	public const int RbStringQs = 44;
+	public const int RubyStringQs = 44;
 	/// <summary>Wraps wxSTC_RB_STRING_QW.</summary>
-	public const int RbStringQw = 28;
+	public const int RubyStringQw = 28;
 	/// <summary>Wraps wxSTC_RB_STRING_QX.</summary>
-	public const int RbStringQx = 26;
+	public const int RubyStringQx = 26;
 	/// <summary>Wraps wxSTC_RB_STRING_W.</summary>
-	public const int RbStringW = 41;
+	public const int RubyStringW = 41;
 	/// <summary>Wraps wxSTC_RB_SYMBOL.</summary>
-	public const int RbSymbol = 14;
+	public const int RubySymbol = 14;
 	/// <summary>Wraps wxSTC_RB_UPPER_BOUND.</summary>
-	public const int RbUpperBound = 45;
+	public const int RubyUpperBound = 45;
 	/// <summary>Wraps wxSTC_RB_WORD.</summary>
-	public const int RbWord = 5;
+	public const int RubyWord = 5;
 	/// <summary>Wraps wxSTC_RB_WORD_DEMOTED.</summary>
-	public const int RbWordDemoted = 29;
+	public const int RubyWordDemoted = 29;
 	/// <summary>Wraps wxSTC_REBOL_BINARY.</summary>
 	public const int RebolBinary = 11;
 	/// <summary>Wraps wxSTC_REBOL_BRACEDSTRING.</summary>
@@ -3609,31 +3561,31 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_REBOL_WORD8.</summary>
 	public const int RebolWord8 = 28;
 	/// <summary>Wraps wxSTC_REG_ADDEDKEY.</summary>
-	public const int RegAddedKey = 6;
+	public const int RegistryAddedKey = 6;
 	/// <summary>Wraps wxSTC_REG_COMMENT.</summary>
-	public const int RegComment = 1;
+	public const int RegistryComment = 1;
 	/// <summary>Wraps wxSTC_REG_DEFAULT.</summary>
-	public const int RegDefault = 0;
+	public const int RegistryDefault = 0;
 	/// <summary>Wraps wxSTC_REG_DELETEDKEY.</summary>
-	public const int RegDeletedKey = 7;
+	public const int RegistryDeletedKey = 7;
 	/// <summary>Wraps wxSTC_REG_ESCAPED.</summary>
-	public const int RegEscaped = 8;
+	public const int RegistryEscaped = 8;
 	/// <summary>Wraps wxSTC_REG_HEXDIGIT.</summary>
-	public const int RegHexDigit = 4;
+	public const int RegistryHexDigit = 4;
 	/// <summary>Wraps wxSTC_REG_KEYPATH_GUID.</summary>
-	public const int RegKeyPathGuid = 9;
+	public const int RegistryKeyPathGuid = 9;
 	/// <summary>Wraps wxSTC_REG_OPERATOR.</summary>
-	public const int RegOperator = 12;
+	public const int RegistryOperator = 12;
 	/// <summary>Wraps wxSTC_REG_PARAMETER.</summary>
-	public const int RegParameter = 11;
+	public const int RegistryParameter = 11;
 	/// <summary>Wraps wxSTC_REG_STRING.</summary>
-	public const int RegString = 3;
+	public const int RegistryString = 3;
 	/// <summary>Wraps wxSTC_REG_STRING_GUID.</summary>
-	public const int RegStringGuid = 10;
+	public const int RegistryStringGuid = 10;
 	/// <summary>Wraps wxSTC_REG_VALUENAME.</summary>
-	public const int RegValueName = 2;
+	public const int RegistryValueName = 2;
 	/// <summary>Wraps wxSTC_REG_VALUETYPE.</summary>
-	public const int RegValueType = 5;
+	public const int RegistryValueType = 5;
 	/// <summary>Wraps wxSTC_RUST_BYTECHARACTER.</summary>
 	public const int RustByteCharacter = 23;
 	/// <summary>Wraps wxSTC_RUST_BYTESTRING.</summary>
@@ -3689,7 +3641,7 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_R_BACKTICKS.</summary>
 	public const int RBackticks = 12;
 	/// <summary>Wraps wxSTC_R_BASEKWORD.</summary>
-	public const int RBaseKword = 3;
+	public const int RBaseKeyword = 3;
 	/// <summary>Wraps wxSTC_R_COMMENT.</summary>
 	public const int RComment = 1;
 	/// <summary>Wraps wxSTC_R_DEFAULT.</summary>
@@ -3703,13 +3655,13 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_R_INFIXEOL.</summary>
 	public const int RInfixEol = 11;
 	/// <summary>Wraps wxSTC_R_KWORD.</summary>
-	public const int RKword = 2;
+	public const int RKeyword = 2;
 	/// <summary>Wraps wxSTC_R_NUMBER.</summary>
 	public const int RNumber = 5;
 	/// <summary>Wraps wxSTC_R_OPERATOR.</summary>
 	public const int ROperator = 8;
 	/// <summary>Wraps wxSTC_R_OTHERKWORD.</summary>
-	public const int ROtherKword = 4;
+	public const int ROtherKeyword = 4;
 	/// <summary>Wraps wxSTC_R_RAWSTRING.</summary>
 	public const int RRawString = 13;
 	/// <summary>Wraps wxSTC_R_RAWSTRING2.</summary>
@@ -3783,33 +3735,33 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_SCRIPTOL_WHITE.</summary>
 	public const int ScriptolWhite = 1;
 	/// <summary>Wraps wxSTC_SH_BACKTICKS.</summary>
-	public const int ShBackticks = 11;
+	public const int BashBackticks = 11;
 	/// <summary>Wraps wxSTC_SH_CHARACTER.</summary>
-	public const int ShCharacter = 6;
+	public const int BashCharacter = 6;
 	/// <summary>Wraps wxSTC_SH_COMMENTLINE.</summary>
-	public const int ShCommentLine = 2;
+	public const int BashCommentLine = 2;
 	/// <summary>Wraps wxSTC_SH_DEFAULT.</summary>
-	public const int ShDefault = 0;
+	public const int BashDefault = 0;
 	/// <summary>Wraps wxSTC_SH_ERROR.</summary>
-	public const int ShError = 1;
+	public const int BashError = 1;
 	/// <summary>Wraps wxSTC_SH_HERE_DELIM.</summary>
-	public const int ShHereDelim = 12;
+	public const int BashHereDelimiter = 12;
 	/// <summary>Wraps wxSTC_SH_HERE_Q.</summary>
-	public const int ShHereQ = 13;
+	public const int BashHereQ = 13;
 	/// <summary>Wraps wxSTC_SH_IDENTIFIER.</summary>
-	public const int ShIdentifier = 8;
+	public const int BashIdentifier = 8;
 	/// <summary>Wraps wxSTC_SH_NUMBER.</summary>
-	public const int ShNumber = 3;
+	public const int BashNumber = 3;
 	/// <summary>Wraps wxSTC_SH_OPERATOR.</summary>
-	public const int ShOperator = 7;
+	public const int BashOperator = 7;
 	/// <summary>Wraps wxSTC_SH_PARAM.</summary>
-	public const int ShParam = 10;
+	public const int BashParameter = 10;
 	/// <summary>Wraps wxSTC_SH_SCALAR.</summary>
-	public const int ShScalar = 9;
+	public const int BashScalar = 9;
 	/// <summary>Wraps wxSTC_SH_STRING.</summary>
-	public const int ShString = 5;
+	public const int BashString = 5;
 	/// <summary>Wraps wxSTC_SH_WORD.</summary>
-	public const int ShWord = 4;
+	public const int BashWord = 4;
 	/// <summary>Wraps wxSTC_SINEX_BLOCK_END.</summary>
 	public const int SinexBlockEnd = 3;
 	/// <summary>Wraps wxSTC_SINEX_BLOCK_START.</summary>
@@ -3843,7 +3795,7 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_SML_KEYWORD3.</summary>
 	public const int SmlKeyword3 = 5;
 	/// <summary>Wraps wxSTC_SML_LINENUM.</summary>
-	public const int SmlLineNum = 6;
+	public const int SmlLineNumber = 6;
 	/// <summary>Wraps wxSTC_SML_NUMBER.</summary>
 	public const int SmlNumber = 8;
 	/// <summary>Wraps wxSTC_SML_OPERATOR.</summary>
@@ -3853,37 +3805,37 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_SML_TAGNAME.</summary>
 	public const int SmlTagName = 2;
 	/// <summary>Wraps wxSTC_SN_CODE.</summary>
-	public const int SnCode = 1;
+	public const int SpecmanCode = 1;
 	/// <summary>Wraps wxSTC_SN_COMMENTLINE.</summary>
-	public const int SnCommentLine = 2;
+	public const int SpecmanCommentLine = 2;
 	/// <summary>Wraps wxSTC_SN_COMMENTLINEBANG.</summary>
-	public const int SnCommentLineBang = 3;
+	public const int SpecmanCommentLineBang = 3;
 	/// <summary>Wraps wxSTC_SN_DEFAULT.</summary>
-	public const int SnDefault = 0;
+	public const int SpecmanDefault = 0;
 	/// <summary>Wraps wxSTC_SN_IDENTIFIER.</summary>
-	public const int SnIdentifier = 11;
+	public const int SpecmanIdentifier = 11;
 	/// <summary>Wraps wxSTC_SN_NUMBER.</summary>
-	public const int SnNumber = 4;
+	public const int SpecmanNumber = 4;
 	/// <summary>Wraps wxSTC_SN_OPERATOR.</summary>
-	public const int SnOperator = 10;
+	public const int SpecmanOperator = 10;
 	/// <summary>Wraps wxSTC_SN_PREPROCESSOR.</summary>
-	public const int SnPreprocessor = 9;
+	public const int SpecmanPreprocessor = 9;
 	/// <summary>Wraps wxSTC_SN_REGEXTAG.</summary>
-	public const int SnRegexTag = 13;
+	public const int SpecmanRegexTag = 13;
 	/// <summary>Wraps wxSTC_SN_SIGNAL.</summary>
-	public const int SnSignal = 14;
+	public const int SpecmanSignal = 14;
 	/// <summary>Wraps wxSTC_SN_STRING.</summary>
-	public const int SnString = 6;
+	public const int SpecmanString = 6;
 	/// <summary>Wraps wxSTC_SN_STRINGEOL.</summary>
-	public const int SnStringEol = 12;
+	public const int SpecmanStringEol = 12;
 	/// <summary>Wraps wxSTC_SN_USER.</summary>
-	public const int SnUser = 19;
+	public const int SpecmanUser = 19;
 	/// <summary>Wraps wxSTC_SN_WORD.</summary>
-	public const int SnWord = 5;
+	public const int SpecmanWord = 5;
 	/// <summary>Wraps wxSTC_SN_WORD2.</summary>
-	public const int SnWord2 = 7;
+	public const int SpecmanWord2 = 7;
 	/// <summary>Wraps wxSTC_SN_WORD3.</summary>
-	public const int SnWord3 = 8;
+	public const int SpecmanWord3 = 8;
 	/// <summary>Wraps wxSTC_SORCUS_COMMAND.</summary>
 	public const int SorcusCommand = 1;
 	/// <summary>Wraps wxSTC_SORCUS_COMMENTLINE.</summary>
@@ -3968,8 +3920,6 @@ public static partial class StyledText {
 	public const int SqlWord = 5;
 	/// <summary>Wraps wxSTC_SQL_WORD2.</summary>
 	public const int SqlWord2 = 16;
-	/// <summary>Wraps wxSTC_START.</summary>
-	public const int Start = 2000;
 	/// <summary>Wraps wxSTC_STATA_COMMENT.</summary>
 	public const int StataComment = 1;
 	/// <summary>Wraps wxSTC_STATA_COMMENTBLOCK.</summary>
@@ -4031,7 +3981,7 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_STTXT_TYPE.</summary>
 	public const int SttxtType = 4;
 	/// <summary>Wraps wxSTC_STTXT_VARS.</summary>
-	public const int SttxtVars = 17;
+	public const int SttxtVariables = 17;
 	/// <summary>Wraps wxSTC_STYLE_BRACEBAD.</summary>
 	public const int StyleBraceBad = 35;
 	/// <summary>Wraps wxSTC_STYLE_BRACELIGHT.</summary>
@@ -4053,81 +4003,81 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_STYLE_MAX.</summary>
 	public const int StyleMax = 255;
 	/// <summary>Wraps wxSTC_ST_ASSIGN.</summary>
-	public const int StAssign = 14;
+	public const int SmalltalkAssign = 14;
 	/// <summary>Wraps wxSTC_ST_BINARY.</summary>
-	public const int StBinary = 5;
+	public const int SmalltalkBinary = 5;
 	/// <summary>Wraps wxSTC_ST_BOOL.</summary>
-	public const int StBool = 6;
+	public const int SmalltalkBool = 6;
 	/// <summary>Wraps wxSTC_ST_CHARACTER.</summary>
-	public const int StCharacter = 15;
+	public const int SmalltalkCharacter = 15;
 	/// <summary>Wraps wxSTC_ST_COMMENT.</summary>
-	public const int StComment = 3;
+	public const int SmalltalkComment = 3;
 	/// <summary>Wraps wxSTC_ST_DEFAULT.</summary>
-	public const int StDefault = 0;
+	public const int SmalltalkDefault = 0;
 	/// <summary>Wraps wxSTC_ST_GLOBAL.</summary>
-	public const int StGlobal = 10;
+	public const int SmalltalkGlobal = 10;
 	/// <summary>Wraps wxSTC_ST_KWSEND.</summary>
-	public const int StKwsEnd = 13;
+	public const int SmalltalkKeywordSend = 13;
 	/// <summary>Wraps wxSTC_ST_NIL.</summary>
-	public const int StNil = 9;
+	public const int SmalltalkNil = 9;
 	/// <summary>Wraps wxSTC_ST_NUMBER.</summary>
-	public const int StNumber = 2;
+	public const int SmalltalkNumber = 2;
 	/// <summary>Wraps wxSTC_ST_RETURN.</summary>
-	public const int StReturn = 11;
+	public const int SmalltalkReturn = 11;
 	/// <summary>Wraps wxSTC_ST_SELF.</summary>
-	public const int StSelf = 7;
+	public const int SmalltalkSelf = 7;
 	/// <summary>Wraps wxSTC_ST_SPECIAL.</summary>
-	public const int StSpecial = 12;
+	public const int SmalltalkSpecial = 12;
 	/// <summary>Wraps wxSTC_ST_SPEC_SEL.</summary>
-	public const int StSpecSelection = 16;
+	public const int SmalltalkSpecSelection = 16;
 	/// <summary>Wraps wxSTC_ST_STRING.</summary>
-	public const int StString = 1;
+	public const int SmalltalkString = 1;
 	/// <summary>Wraps wxSTC_ST_SUPER.</summary>
-	public const int StSuper = 8;
+	public const int SmalltalkSuper = 8;
 	/// <summary>Wraps wxSTC_ST_SYMBOL.</summary>
-	public const int StSymbol = 4;
+	public const int SmalltalkSymbol = 4;
 	/// <summary>Wraps wxSTC_T3_BLOCK_COMMENT.</summary>
-	public const int T3BlockComment = 3;
+	public const int Tads3BlockComment = 3;
 	/// <summary>Wraps wxSTC_T3_BRACE.</summary>
-	public const int T3Brace = 20;
+	public const int Tads3Brace = 20;
 	/// <summary>Wraps wxSTC_T3_DEFAULT.</summary>
-	public const int T3Default = 0;
+	public const int Tads3Default = 0;
 	/// <summary>Wraps wxSTC_T3_D_STRING.</summary>
-	public const int T3DString = 10;
+	public const int Tads3DString = 10;
 	/// <summary>Wraps wxSTC_T3_HTML_DEFAULT.</summary>
-	public const int T3HtmlDefault = 15;
+	public const int Tads3HtmlDefault = 15;
 	/// <summary>Wraps wxSTC_T3_HTML_STRING.</summary>
-	public const int T3HtmlString = 16;
+	public const int Tads3HtmlString = 16;
 	/// <summary>Wraps wxSTC_T3_HTML_TAG.</summary>
-	public const int T3HtmlTag = 14;
+	public const int Tads3HtmlTag = 14;
 	/// <summary>Wraps wxSTC_T3_IDENTIFIER.</summary>
-	public const int T3Identifier = 8;
+	public const int Tads3Identifier = 8;
 	/// <summary>Wraps wxSTC_T3_KEYWORD.</summary>
-	public const int T3Keyword = 6;
+	public const int Tads3Keyword = 6;
 	/// <summary>Wraps wxSTC_T3_LIB_DIRECTIVE.</summary>
-	public const int T3LibDirective = 12;
+	public const int Tads3LibDirective = 12;
 	/// <summary>Wraps wxSTC_T3_LINE_COMMENT.</summary>
-	public const int T3LineComment = 4;
+	public const int Tads3LineComment = 4;
 	/// <summary>Wraps wxSTC_T3_MSG_PARAM.</summary>
-	public const int T3MsgParam = 13;
+	public const int Tads3MessageParameter = 13;
 	/// <summary>Wraps wxSTC_T3_NUMBER.</summary>
-	public const int T3Number = 7;
+	public const int Tads3Number = 7;
 	/// <summary>Wraps wxSTC_T3_OPERATOR.</summary>
-	public const int T3Operator = 5;
+	public const int Tads3Operator = 5;
 	/// <summary>Wraps wxSTC_T3_PREPROCESSOR.</summary>
-	public const int T3Preprocessor = 2;
+	public const int Tads3Preprocessor = 2;
 	/// <summary>Wraps wxSTC_T3_S_STRING.</summary>
-	public const int T3SString = 9;
+	public const int Tads3SString = 9;
 	/// <summary>Wraps wxSTC_T3_USER1.</summary>
-	public const int T3User1 = 17;
+	public const int Tads3User1 = 17;
 	/// <summary>Wraps wxSTC_T3_USER2.</summary>
-	public const int T3User2 = 18;
+	public const int Tads3User2 = 18;
 	/// <summary>Wraps wxSTC_T3_USER3.</summary>
-	public const int T3User3 = 19;
+	public const int Tads3User3 = 19;
 	/// <summary>Wraps wxSTC_T3_X_DEFAULT.</summary>
-	public const int T3XDefault = 1;
+	public const int Tads3XDefault = 1;
 	/// <summary>Wraps wxSTC_T3_X_STRING.</summary>
-	public const int T3XString = 11;
+	public const int Tads3XString = 11;
 	/// <summary>Wraps wxSTC_TCL_BLOCK_COMMENT.</summary>
 	public const int TclBlockComment = 21;
 	/// <summary>Wraps wxSTC_TCL_COMMENT.</summary>
@@ -4206,8 +4156,6 @@ public static partial class StyledText {
 	public const int TexSymbol = 3;
 	/// <summary>Wraps wxSTC_TEX_TEXT.</summary>
 	public const int TexText = 5;
-	/// <summary>Wraps wxSTC_TIME_FOREVER.</summary>
-	public const int TimeForever = 10000000;
 	/// <summary>Wraps wxSTC_TOML_COMMENT.</summary>
 	public const int TomlComment = 1;
 	/// <summary>Wraps wxSTC_TOML_DATETIME.</summary>
@@ -4231,15 +4179,15 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_TOML_STRINGEOL.</summary>
 	public const int TomlStringEol = 15;
 	/// <summary>Wraps wxSTC_TOML_STRING_DQ.</summary>
-	public const int TomlStringDq = 10;
+	public const int TomlStringDoubleQuoted = 10;
 	/// <summary>Wraps wxSTC_TOML_STRING_SQ.</summary>
-	public const int TomlStringSq = 9;
+	public const int TomlStringSingleQuoted = 9;
 	/// <summary>Wraps wxSTC_TOML_TABLE.</summary>
 	public const int TomlTable = 5;
 	/// <summary>Wraps wxSTC_TOML_TRIPLE_STRING_DQ.</summary>
-	public const int TomlTripleStringDq = 12;
+	public const int TomlTripleStringDoubleQuoted = 12;
 	/// <summary>Wraps wxSTC_TOML_TRIPLE_STRING_SQ.</summary>
-	public const int TomlTripleStringSq = 11;
+	public const int TomlTripleStringSingleQuoted = 11;
 	/// <summary>Wraps wxSTC_TROFF_COMMAND.</summary>
 	public const int TroffCommand = 2;
 	/// <summary>Wraps wxSTC_TROFF_COMMENT.</summary>
@@ -4303,7 +4251,7 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_TXT2TAGS_CODE2.</summary>
 	public const int Txt2TagsCode2 = 20;
 	/// <summary>Wraps wxSTC_TXT2TAGS_CODEBK.</summary>
-	public const int Txt2TagsCodeBk = 21;
+	public const int Txt2TagsCodeBlock = 21;
 	/// <summary>Wraps wxSTC_TXT2TAGS_COMMENT.</summary>
 	public const int Txt2TagsComment = 22;
 	/// <summary>Wraps wxSTC_TXT2TAGS_DEFAULT.</summary>
@@ -4335,11 +4283,11 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_TXT2TAGS_OPTION.</summary>
 	public const int Txt2TagsOption = 23;
 	/// <summary>Wraps wxSTC_TXT2TAGS_POSTPROC.</summary>
-	public const int Txt2TagsPostProc = 25;
+	public const int Txt2TagsPostProcessor = 25;
 	/// <summary>Wraps wxSTC_TXT2TAGS_PRECHAR.</summary>
 	public const int Txt2TagsPreChar = 12;
 	/// <summary>Wraps wxSTC_TXT2TAGS_PREPROC.</summary>
-	public const int Txt2TagsPreproc = 24;
+	public const int Txt2TagsPreprocessor = 24;
 	/// <summary>Wraps wxSTC_TXT2TAGS_STRIKEOUT.</summary>
 	public const int Txt2TagsStrikeout = 16;
 	/// <summary>Wraps wxSTC_TXT2TAGS_STRONG1.</summary>
@@ -4431,49 +4379,43 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_VISUALPROLOG_VARIABLE.</summary>
 	public const int VisualPrologVariable = 9;
 	/// <summary>Wraps wxSTC_V_COMMENT.</summary>
-	public const int VComment = 1;
+	public const int VerilogComment = 1;
 	/// <summary>Wraps wxSTC_V_COMMENTLINE.</summary>
-	public const int VCommentLine = 2;
+	public const int VerilogCommentLine = 2;
 	/// <summary>Wraps wxSTC_V_COMMENTLINEBANG.</summary>
-	public const int VCommentLineBang = 3;
+	public const int VerilogCommentLineBang = 3;
 	/// <summary>Wraps wxSTC_V_COMMENT_WORD.</summary>
-	public const int VCommentWord = 20;
+	public const int VerilogCommentWord = 20;
 	/// <summary>Wraps wxSTC_V_DEFAULT.</summary>
-	public const int VDefault = 0;
+	public const int VerilogDefault = 0;
 	/// <summary>Wraps wxSTC_V_IDENTIFIER.</summary>
-	public const int VIdentifier = 11;
+	public const int VerilogIdentifier = 11;
 	/// <summary>Wraps wxSTC_V_INOUT.</summary>
-	public const int VInOut = 23;
+	public const int VerilogInOut = 23;
 	/// <summary>Wraps wxSTC_V_INPUT.</summary>
-	public const int VInput = 21;
+	public const int VerilogInput = 21;
 	/// <summary>Wraps wxSTC_V_NUMBER.</summary>
-	public const int VNumber = 4;
+	public const int VerilogNumber = 4;
 	/// <summary>Wraps wxSTC_V_OPERATOR.</summary>
-	public const int VOperator = 10;
+	public const int VerilogOperator = 10;
 	/// <summary>Wraps wxSTC_V_OUTPUT.</summary>
-	public const int VOutput = 22;
+	public const int VerilogOutput = 22;
 	/// <summary>Wraps wxSTC_V_PORT_CONNECT.</summary>
-	public const int VPortConnect = 24;
+	public const int VerilogPortConnect = 24;
 	/// <summary>Wraps wxSTC_V_PREPROCESSOR.</summary>
-	public const int VPreprocessor = 9;
+	public const int VerilogPreprocessor = 9;
 	/// <summary>Wraps wxSTC_V_STRING.</summary>
-	public const int VString = 6;
+	public const int VerilogString = 6;
 	/// <summary>Wraps wxSTC_V_STRINGEOL.</summary>
-	public const int VStringEol = 12;
+	public const int VerilogStringEol = 12;
 	/// <summary>Wraps wxSTC_V_USER.</summary>
-	public const int VUser = 19;
+	public const int VerilogUser = 19;
 	/// <summary>Wraps wxSTC_V_WORD.</summary>
-	public const int VWord = 5;
+	public const int VerilogWord = 5;
 	/// <summary>Wraps wxSTC_V_WORD2.</summary>
-	public const int VWord2 = 7;
+	public const int VerilogWord2 = 7;
 	/// <summary>Wraps wxSTC_V_WORD3.</summary>
-	public const int VWord3 = 8;
-	/// <summary>Wraps wxSTC_WEIGHT_BOLD.</summary>
-	public const int WeightBold = 700;
-	/// <summary>Wraps wxSTC_WEIGHT_NORMAL.</summary>
-	public const int WeightNormal = 400;
-	/// <summary>Wraps wxSTC_WEIGHT_SEMIBOLD.</summary>
-	public const int WeightSemiBold = 600;
+	public const int VerilogWord3 = 8;
 	/// <summary>Wraps wxSTC_X12_BAD.</summary>
 	public const int X12Bad = 1;
 	/// <summary>Wraps wxSTC_X12_DEFAULT.</summary>
@@ -4533,13 +4475,13 @@ public static partial class StyledText {
 	/// <summary>Wraps wxSTC_ZIG_IDENTIFIER_STRING.</summary>
 	public const int ZigIdentifierString = 17;
 	/// <summary>Wraps wxSTC_ZIG_KW_PRIMARY.</summary>
-	public const int ZigKwPrimary = 13;
+	public const int ZigKeywordPrimary = 13;
 	/// <summary>Wraps wxSTC_ZIG_KW_SECONDARY.</summary>
-	public const int ZigKwSecondary = 14;
+	public const int ZigKeywordSecondary = 14;
 	/// <summary>Wraps wxSTC_ZIG_KW_TERTIARY.</summary>
-	public const int ZigKwTertiary = 15;
+	public const int ZigKeywordTertiary = 15;
 	/// <summary>Wraps wxSTC_ZIG_KW_TYPE.</summary>
-	public const int ZigKwType = 16;
+	public const int ZigKeywordType = 16;
 	/// <summary>Wraps wxSTC_ZIG_MULTISTRING.</summary>
 	public const int ZigMultiString = 8;
 	/// <summary>Wraps wxSTC_ZIG_NUMBER.</summary>

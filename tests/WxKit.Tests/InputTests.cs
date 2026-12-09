@@ -75,6 +75,24 @@ public partial class InputTests {
 		await Gui.WaitUntil(() => chosen == 1, Wait);
 	});
 
+	// A key assigned a command by Scintilla's code for it runs the command, where KeyCode's code for
+	// the same key assigned none.
+	[Fact]
+	public Task RunsTheCommandAssignedToAKey() => Gui.WithFrame(async frame => {
+		StyledTextCtrl editor = new(frame) { Value = "one\ntwo\nthree\nfour" };
+		bool typed = false;
+		editor.KeyDown += (_, e) => {
+			typed = true;
+			e.Skip();
+		};
+		editor.CmdKeyAssign(StyledTextKey.Down, StyledTextKeyModifiers.None, StyledTextCommand.DocumentEnd);
+		editor.GoToPosition(0);
+		await Activate(frame, editor);
+		Assert.True(UIActionSimulator.Char(KeyCode.Down));
+		await Probe(() => typed);
+		await Gui.WaitUntil(() => editor.InsertionPoint == editor.LastPosition, Wait);
+	});
+
 	// Shows the frame and focuses the window the input is for, or skips the test when the system
 	// will not make the frame active, as it only lets the foreground application take it.
 	private static async Task Activate(Frame frame, Window focus) {

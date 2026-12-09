@@ -17,8 +17,8 @@ public unsafe partial class ListItem : NativeObject {
 	internal static ListItem? Take(WxkObject* native) => native is null ? null : new ListItem(native);
 
 	/// <summary>Returns the alignment for this item.</summary>
-	public ListColumnFormat Alignment {
-		get => (ListColumnFormat)WxKitNative.ListItemGetAlign(Native);
+	public ListColumnAlignment Alignment {
+		get => (ListColumnAlignment)WxKitNative.ListItemGetAlign(Native);
 		set => WxKitNative.ListItemSetAlign(Native, (int)value);
 	}
 

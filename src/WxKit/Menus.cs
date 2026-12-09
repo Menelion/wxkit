@@ -178,9 +178,18 @@ public sealed unsafe class MenuItem {
 
 	/// <summary>Raised when the user chooses the item.</summary>
 	public event EventHandler<CommandEvent>? Click {
-		add => Menu.AddHandler(EventType.Menu, Id, Id, value, this);
-		remove => Menu.RemoveHandler(EventType.Menu, Id, Id, value);
+		add => Menu.AddHandler(EventType.MenuItemClick, Id, Id, value, this);
+		remove => Menu.RemoveHandler(EventType.MenuItemClick, Id, Id, value);
 	}
 
 	internal static MenuItem Wrap(Menu menu, WxkMenuItem* native) => menu.Item(native);
+}
+
+// A menu bar finds an item by its id, in any of its menus, as a menu does in its own.
+public unsafe partial class MenuBar {
+	/// <summary>The item with an id, in any of the menu bar's menus, or null when there is none. Wraps FindItem.</summary>
+	public MenuItem? FindItem(int id) {
+		WxkMenuItem* found = WxKitNative.MenuBarFindItem(Native, id);
+		return found is null ? null : ObjectRegistry.Wrap<Menu>(WxKitNative.MenuItemGetMenu(found))?.Item(found);
+	}
 }

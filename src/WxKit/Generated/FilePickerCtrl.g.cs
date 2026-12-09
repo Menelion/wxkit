@@ -32,8 +32,8 @@ public unsafe partial class FilePickerCtrl : PickerBase {
 
 	/// <summary>The user changed the file selected in the control either using the button or using text control (see wxFLP_USE_TEXTCTRL; note that in this case the event is fired only if the user's input is valid, e.g. an existing file path if wxFLP_FILE_MUST_EXIST was given).</summary>
 	public event EventHandler<FileDirPickerEvent>? PathChanged {
-		add => AddHandler(EventType.FilePickerChanged, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.FilePickerChanged, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.FilePickerCtrlPathChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.FilePickerCtrlPathChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Set the directory to show when starting to browse for files.</summary>

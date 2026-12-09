@@ -17,6 +17,27 @@ public unsafe partial class DC {
 	/// </summary>
 	public nint NativeHandle => (nint)WxKitNative.DCGetHandle(Native);
 
+	/// <summary>
+	/// Whether text is drawn without its background, which is true to begin with. When it is false,
+	/// the text's cells are filled with <see cref="TextBackground"/>, and on Windows, so are the gaps
+	/// in a hatched brush's pattern and a dashed pen's line. Wraps GetBackgroundMode and SetBackgroundMode.
+	/// </summary>
+	public bool IsBackgroundTransparent {
+		get => WxKitNative.DCGetBackgroundMode(Native) != (int)BrushStyle.Solid;
+		set => WxKitNative.DCSetBackgroundMode(Native, (int)(value ? BrushStyle.Transparent : BrushStyle.Solid));
+	}
+
+	/// <summary>
+	/// Copies what the DC has drawn into a new bitmap, the application's to dispose, or returns
+	/// null where the platform or the kind of DC can't, such as a printer's. Wraps GetAsBitmap.
+	/// </summary>
+	/// <param name="area">The part to copy, in device units, or null for all of it.</param>
+	public Bitmap? ToBitmap(Rect? area = null) {
+		Bitmap? whole = Bitmap.Take(WxKitNative.DCGetAsBitmap(Native));
+		if (whole is null || area is not Rect part) return whole;
+		using (whole) return whole.GetSubBitmap(part);
+	}
+
 	/// <summary>Where the device's origin is, in device units, which is its top left corner to begin with.</summary>
 	public Point DeviceOrigin {
 		get => WxKitNative.DCGetDeviceOrigin(Native);

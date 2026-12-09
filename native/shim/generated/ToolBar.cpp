@@ -20,8 +20,40 @@ WXK_FUNCTION(uint8_t) wxk_ToolBar_DeleteToolByPos(wxk_Window* self, size_t posit
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxToolBar*>(wxk::Unwrap(self))->DeleteToolByPos(position)) ? 1 : 0; });
 }
 
+WXK_FUNCTION(void) wxk_ToolBar_EnableTool(wxk_Window* self, int32_t toolId, uint8_t enable) noexcept {
+	wxk::Guard([&] { static_cast<wxToolBar*>(wxk::Unwrap(self))->EnableTool(static_cast<int>(toolId), enable != 0); });
+}
+
 WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_FindToolForPosition(wxk_Window* self, int32_t x, int32_t y) noexcept {
 	return wxk::Guard<wxk_ToolBarTool*>(nullptr, [&]() -> wxk_ToolBarTool* { return wxk::Wrap(static_cast<wxToolBarToolBase*>(static_cast<wxToolBar*>(wxk::Unwrap(self))->FindToolForPosition(static_cast<int>(x), static_cast<int>(y)))); });
+}
+
+WXK_FUNCTION(uint8_t) wxk_ToolBar_GetToolEnabled(wxk_Window* self, int32_t toolId) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxToolBar*>(wxk::Unwrap(self))->GetToolEnabled(static_cast<int>(toolId))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(wxk_String*) wxk_ToolBar_GetToolLongHelp(wxk_Window* self, int32_t toolId) noexcept {
+	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxToolBar*>(wxk::Unwrap(self))->GetToolLongHelp(static_cast<int>(toolId))); });
+}
+
+WXK_FUNCTION(wxk_String*) wxk_ToolBar_GetToolShortHelp(wxk_Window* self, int32_t toolId) noexcept {
+	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxToolBar*>(wxk::Unwrap(self))->GetToolShortHelp(static_cast<int>(toolId))); });
+}
+
+WXK_FUNCTION(uint8_t) wxk_ToolBar_GetToolState(wxk_Window* self, int32_t toolId) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxToolBar*>(wxk::Unwrap(self))->GetToolState(static_cast<int>(toolId))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(void) wxk_ToolBar_SetToolLongHelp(wxk_Window* self, int32_t toolId, const char16_t* helpString, size_t helpStringLength) noexcept {
+	wxk::Guard([&] { static_cast<wxToolBar*>(wxk::Unwrap(self))->SetToolLongHelp(static_cast<int>(toolId), wxk::FromUtf16(helpString, helpStringLength)); });
+}
+
+WXK_FUNCTION(void) wxk_ToolBar_SetToolShortHelp(wxk_Window* self, int32_t toolId, const char16_t* helpString, size_t helpStringLength) noexcept {
+	wxk::Guard([&] { static_cast<wxToolBar*>(wxk::Unwrap(self))->SetToolShortHelp(static_cast<int>(toolId), wxk::FromUtf16(helpString, helpStringLength)); });
+}
+
+WXK_FUNCTION(void) wxk_ToolBar_ToggleTool(wxk_Window* self, int32_t toolId, uint8_t toggle) noexcept {
+	wxk::Guard([&] { static_cast<wxToolBar*>(wxk::Unwrap(self))->ToggleTool(static_cast<int>(toolId), toggle != 0); });
 }
 
 WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_AddTool_IntStringBitmapStringMenuItemKind(wxk_Window* self, int32_t toolId, const char16_t* label, size_t labelLength, const wxk_Object* bitmap, const char16_t* shortHelp, size_t shortHelpLength, int32_t kind) noexcept {
@@ -56,10 +88,6 @@ WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_AddStretchableSpace(wxk_Window* self)
 	return wxk::Guard<wxk_ToolBarTool*>(nullptr, [&]() -> wxk_ToolBarTool* { return wxk::Wrap(static_cast<wxToolBarToolBase*>(static_cast<wxToolBar*>(wxk::Unwrap(self))->AddStretchableSpace())); });
 }
 
-WXK_FUNCTION(void) wxk_ToolBar_EnableTool(wxk_Window* self, int32_t toolId, uint8_t enable) noexcept {
-	wxk::Guard([&] { static_cast<wxToolBar*>(wxk::Unwrap(self))->EnableTool(static_cast<int>(toolId), enable != 0); });
-}
-
 WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_FindById(wxk_Window* self, int32_t id) noexcept {
 	return wxk::Guard<wxk_ToolBarTool*>(nullptr, [&]() -> wxk_ToolBarTool* { return wxk::Wrap(static_cast<wxToolBarToolBase*>(static_cast<wxToolBar*>(wxk::Unwrap(self))->FindById(static_cast<int>(id)))); });
 }
@@ -72,24 +100,8 @@ WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_GetToolByPos(wxk_Window* self, int32_
 	return wxk::Guard<wxk_ToolBarTool*>(nullptr, [&]() -> wxk_ToolBarTool* { return wxk::Wrap(static_cast<wxToolBarToolBase*>(static_cast<wxToolBar*>(wxk::Unwrap(self))->GetToolByPos(static_cast<int>(position)))); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_ToolBar_GetToolEnabled(wxk_Window* self, int32_t toolId) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxToolBar*>(wxk::Unwrap(self))->GetToolEnabled(static_cast<int>(toolId))) ? 1 : 0; });
-}
-
-WXK_FUNCTION(wxk_String*) wxk_ToolBar_GetToolLongHelp(wxk_Window* self, int32_t toolId) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxToolBar*>(wxk::Unwrap(self))->GetToolLongHelp(static_cast<int>(toolId))); });
-}
-
 WXK_FUNCTION(int32_t) wxk_ToolBar_GetToolPos(wxk_Window* self, int32_t toolId) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxToolBar*>(wxk::Unwrap(self))->GetToolPos(static_cast<int>(toolId))); });
-}
-
-WXK_FUNCTION(wxk_String*) wxk_ToolBar_GetToolShortHelp(wxk_Window* self, int32_t toolId) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxToolBar*>(wxk::Unwrap(self))->GetToolShortHelp(static_cast<int>(toolId))); });
-}
-
-WXK_FUNCTION(uint8_t) wxk_ToolBar_GetToolState(wxk_Window* self, int32_t toolId) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxToolBar*>(wxk::Unwrap(self))->GetToolState(static_cast<int>(toolId))) ? 1 : 0; });
 }
 
 WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_InsertControl(wxk_Window* self, size_t position, wxk_Window* control, const char16_t* label, size_t labelLength) noexcept {
@@ -116,24 +128,8 @@ WXK_FUNCTION(void) wxk_ToolBar_SetToolDisabledBitmap(wxk_Window* self, int32_t i
 	wxk::Guard([&] { static_cast<wxToolBar*>(wxk::Unwrap(self))->SetToolDisabledBitmap(static_cast<int>(id), wxBitmapBundle(wxk::ValueOf<wxBitmap>(bitmap))); });
 }
 
-WXK_FUNCTION(void) wxk_ToolBar_SetToolLongHelp(wxk_Window* self, int32_t toolId, const char16_t* helpString, size_t helpStringLength) noexcept {
-	wxk::Guard([&] { static_cast<wxToolBar*>(wxk::Unwrap(self))->SetToolLongHelp(static_cast<int>(toolId), wxk::FromUtf16(helpString, helpStringLength)); });
-}
-
 WXK_FUNCTION(void) wxk_ToolBar_SetToolNormalBitmap(wxk_Window* self, int32_t id, const wxk_Object* bitmap) noexcept {
 	wxk::Guard([&] { static_cast<wxToolBar*>(wxk::Unwrap(self))->SetToolNormalBitmap(static_cast<int>(id), wxBitmapBundle(wxk::ValueOf<wxBitmap>(bitmap))); });
-}
-
-WXK_FUNCTION(void) wxk_ToolBar_SetToolShortHelp(wxk_Window* self, int32_t toolId, const char16_t* helpString, size_t helpStringLength) noexcept {
-	wxk::Guard([&] { static_cast<wxToolBar*>(wxk::Unwrap(self))->SetToolShortHelp(static_cast<int>(toolId), wxk::FromUtf16(helpString, helpStringLength)); });
-}
-
-WXK_FUNCTION(void) wxk_ToolBar_ToggleTool(wxk_Window* self, int32_t toolId, uint8_t toggle) noexcept {
-	wxk::Guard([&] { static_cast<wxToolBar*>(wxk::Unwrap(self))->ToggleTool(static_cast<int>(toolId), toggle != 0); });
-}
-
-WXK_FUNCTION(size_t) wxk_ToolBar_GetToolsCount(wxk_Window* self) noexcept {
-	return wxk::Guard<size_t>(0, [&]() -> size_t { return static_cast<size_t>(static_cast<wxToolBar*>(wxk::Unwrap(self))->GetToolsCount()); });
 }
 
 WXK_FUNCTION(wxk_Size) wxk_ToolBar_GetMargins(wxk_Window* self) noexcept {
@@ -170,5 +166,9 @@ WXK_FUNCTION(void) wxk_ToolBar_SetToolSeparation(wxk_Window* self, int32_t separ
 
 WXK_FUNCTION(wxk_Size) wxk_ToolBar_GetToolSize(wxk_Window* self) noexcept {
 	return wxk::Guard<wxk_Size>(wxk_Size{-1, -1}, [&]() -> wxk_Size { return wxk::ToSize(static_cast<wxToolBar*>(wxk::Unwrap(self))->GetToolSize()); });
+}
+
+WXK_FUNCTION(size_t) wxk_ToolBar_GetToolsCount(wxk_Window* self) noexcept {
+	return wxk::Guard<size_t>(0, [&]() -> size_t { return static_cast<size_t>(static_cast<wxToolBar*>(wxk::Unwrap(self))->GetToolsCount()); });
 }
 

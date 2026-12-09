@@ -24,6 +24,11 @@ internal sealed class Tweaks {
 
 	public void EventType(string constant, string eventClass) => ExtraEventTypes[constant] = eventClass;
 
+	/// <summary>Events hand-written classes raise, such as wxTimer's Tick, by their event type, which EventType names as it does a generated class's.</summary>
+	public List<(string Constant, string CppClass, string Name)> HandwrittenEvents { get; } = [];
+
+	public void HandwrittenEvent(string constant, string cppClass, string name) => HandwrittenEvents.Add((constant, cppClass, name));
+
 	/// <summary>
 	/// Event types the headers declare only under a condition, such as wxEVT_HOTKEY under
 	/// wxUSE_HOTKEY. Where it doesn't hold, the shim gives a type of its own, which no event has.
@@ -48,6 +53,17 @@ internal sealed class Tweaks {
 	public void EnumMember(string cppName, string name, long value, string description, string wraps) {
 		if (!AddedEnumMembers.TryGetValue(cppName, out List<(string Name, long Value, string Description, string Wraps)>? members)) AddedEnumMembers[cppName] = members = [];
 		members.Add((name, value, description, wraps));
+	}
+
+	/// <summary>
+	/// Enum members, as Enum.Member by their managed names, allowed to have another member's value,
+	/// since they are documented aliases that say something of their own, such as a system color's
+	/// name for where Windows uses it.
+	/// </summary>
+	public HashSet<string> EnumAliases { get; } = new(StringComparer.Ordinal);
+
+	public void AllowEnumAlias(string managedEnum, params string[] members) {
+		foreach (string member in members) EnumAliases.Add($"{managedEnum}.{member}");
 	}
 
 	/// <summary>Names of enum members the naming rules get wrong, by their constant, such as one that repeats its enum's name.</summary>
@@ -85,7 +101,19 @@ internal sealed class Tweaks {
 	/// </summary>
 	public Dictionary<string, string> PrefixConstantClasses { get; } = new(StringComparer.Ordinal);
 
-	public void ConstantClassOf(string managedName, string prefix) => PrefixConstantClasses[prefix] = managedName;
+	/// <summary>Prefixes of the constants a class of prefixed constants leaves out, such as numbers an enum or another type has.</summary>
+	public Dictionary<string, string[]> PrefixConstantExclusions { get; } = new(StringComparer.Ordinal);
+
+	/// <summary>Names for the first word after the prefix, such as a lexer's short code for its name.</summary>
+	public Dictionary<string, IReadOnlyDictionary<string, string>> PrefixConstantLeadingWords { get; } = new(StringComparer.Ordinal);
+
+	/// <param name="exclude">Constants left out, or, ending in an underscore, prefixes of them.</param>
+	/// <param name="leadingWords">The names the first word after the prefix becomes, such as P for Python, which no two constants may then share.</param>
+	public void ConstantClassOf(string managedName, string prefix, string[]? exclude = null, IReadOnlyDictionary<string, string>? leadingWords = null) {
+		PrefixConstantClasses[prefix] = managedName;
+		PrefixConstantExclusions[prefix] = exclude ?? [];
+		if (leadingWords is not null) PrefixConstantLeadingWords[prefix] = leadingWords;
+	}
 
 	/// <summary>Classes wxWidgets makes from a template, such as wxScrolledWindow from wxScrolled&lt;wxPanel&gt;, which the interface headers only give as the template.</summary>
 	public List<TemplateInstanceTweak> TemplateInstances { get; } = [];
@@ -178,6 +206,15 @@ internal sealed class ClassTweak(string name) {
 	public Dictionary<(string Member, string Parameter), string> ParameterEnums { get; } = [];
 
 	public HashSet<(string Member, string Parameter)> Milliseconds { get; } = [];
+
+	/// <summary>The number of milliseconds that means forever, for the members that take one, which Timeout.InfiniteTimeSpan is.</summary>
+	public Dictionary<(string Member, string Parameter), int> MillisecondsForever { get; } = [];
+
+	/// <summary>Words of the class's member names respelled, such as Sel as Selection, by whole word.</summary>
+	public Dictionary<string, string> MemberWords { get; } = new(StringComparer.Ordinal);
+
+	/// <summary>Words of the class's parameter names respelled, such as back as background, by whole word.</summary>
+	public Dictionary<string, string> ParameterWords { get; } = new(StringComparer.Ordinal);
 
 	/// <summary>Managed names of parameters the naming rules get wrong, such as a dir that is a directory, not a direction.</summary>
 	public Dictionary<(string Member, string Parameter), string> ParameterNames { get; } = [];
@@ -524,8 +561,22 @@ internal sealed class ClassTweak(string name) {
 	}
 
 	/// <summary>Makes a number of milliseconds a TimeSpan. The parameter "return" names the return value.</summary>
-	public ClassTweak ParameterMilliseconds(string member, string parameter) {
+	/// <param name="forever">The number that means forever, which Timeout.InfiniteTimeSpan becomes, such as Scintilla's SC_TIME_FOREVER.</param>
+	public ClassTweak ParameterMilliseconds(string member, string parameter, int? forever = null) {
 		Milliseconds.Add((member, parameter));
+		if (forever is int value) MillisecondsForever[(member, parameter)] = value;
+		return this;
+	}
+
+	/// <summary>Respells words in the names of the class's members, and of their parameters, by whole word, as Sel becomes Selection, after the rules that apply everywhere.</summary>
+	public ClassTweak RespellMembers(params (string Word, string Respelling)[] words) {
+		foreach ((string word, string respelling) in words) MemberWords.Add(word, respelling);
+		return this;
+	}
+
+	/// <summary>Respells words in the names of the class's parameters only, by whole word, as Back becomes Background, where a member's name means something else by the word, as BackTab does.</summary>
+	public ClassTweak RespellParameters(params (string Word, string Respelling)[] words) {
+		foreach ((string word, string respelling) in words) ParameterWords.Add(word, respelling);
 		return this;
 	}
 

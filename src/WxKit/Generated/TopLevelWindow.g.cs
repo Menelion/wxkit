@@ -44,11 +44,20 @@ public unsafe partial class TopLevelWindow : Window {
 	/// <summary>Returns true if the window is in fullscreen mode.</summary>
 	public bool IsFullScreen => WxKitNative.TopLevelWindowIsFullScreen(Native) != 0;
 
-	/// <summary>Returns true if the window is iconized.</summary>
-	public bool IsIconized => WxKitNative.TopLevelWindowIsIconized(Native) != 0;
-
 	/// <summary>Returns true if the window is maximized.</summary>
-	public bool IsMaximized => WxKitNative.TopLevelWindowIsMaximized(Native) != 0;
+	public bool IsMaximized {
+		get => WxKitNative.TopLevelWindowIsMaximized(Native) != 0;
+		set => WxKitNative.TopLevelWindowMaximize(Native, value ? (byte)1 : (byte)0);
+	}
+
+	/// <summary>Returns true if the window is iconized.</summary>
+	public bool IsMinimized {
+		get => WxKitNative.TopLevelWindowIsIconized(Native) != 0;
+		set => WxKitNative.TopLevelWindowIconize(Native, value ? (byte)1 : (byte)0);
+	}
+
+	/// <summary>MSW-specific function for accessing the system menu.</summary>
+	public Menu? MswSystemMenu => ObjectRegistry.Wrap<Menu>(WxKitNative.TopLevelWindowMSWGetSystemMenu(Native));
 
 	/// <summary>Returns the current modified state of the wxTopLevelWindow on macOS.</summary>
 	public bool OsxIsModified {
@@ -69,8 +78,8 @@ public unsafe partial class TopLevelWindow : Window {
 
 	/// <summary>Process a wxEVT_CLOSE_WINDOW command event, supplying the member function. This event applies to wxFrame and wxDialog classes.</summary>
 	public event EventHandler<CloseEvent>? Closing {
-		add => AddHandler(EventType.CloseWindow, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.CloseWindow, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.Closing, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.Closing, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DISPLAY_CHANGED event (the display resolution has changed). Only Windows sends it. See wxDisplayChangedEvent.</summary>
@@ -81,38 +90,38 @@ public unsafe partial class TopLevelWindow : Window {
 
 	/// <summary>Process a wxEVT_FULLSCREEN event. See wxFullScreenEvent.</summary>
 	public event EventHandler<FullScreenEvent>? FullScreenChanged {
-		add => AddHandler(EventType.FullScreen, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.FullScreen, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.FullScreenChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.FullScreenChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_MAXIMIZE event. See wxMaximizeEvent.</summary>
 	public event EventHandler<MaximizeEvent>? Maximized {
-		add => AddHandler(EventType.Maximize, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Maximize, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.Maximized, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.Maximized, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_MOVE_END event, which is generated when the user stops moving or sizing a window. wxMSW only. See wxMoveEvent.</summary>
 	public event EventHandler<MoveEvent>? MoveEnded {
-		add => AddHandler(EventType.MoveEnd, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.MoveEnd, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.MoveEnded, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.MoveEnded, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_MOVE_START event, which is generated when the user starts to move or size a window. wxMSW only. See wxMoveEvent.</summary>
 	public event EventHandler<MoveEvent>? MoveStarted {
-		add => AddHandler(EventType.MoveStart, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.MoveStart, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.MoveStarted, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.MoveStarted, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_MOVE event, which is generated when a window is moved. See wxMoveEvent.</summary>
 	public event EventHandler<MoveEvent>? Moved {
-		add => AddHandler(EventType.Move, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Move, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.Moved, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.Moved, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>System resumed from suspend: normally the application should restore the state in which it had been before the suspension. Linux and macOS only send it while PowerResource.Acquire(PowerResourceKind.System, reason, PowerBlockKind.Delay) holds the system. See wxPowerEvent.</summary>
 	public event EventHandler<PowerEvent>? PowerResumed {
-		add => AddHandler(EventType.PowerResume, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.PowerResume, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.PowerResumed, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.PowerResumed, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>System is about to suspend: normally the application should quickly (i.e. without user intervention) close all the open files and network connections here, possibly remembering them to reopen them later when the system is resumed. Linux and macOS only send it while PowerResource.Acquire(PowerResourceKind.System, reason, PowerBlockKind.Delay) holds the system. See wxPowerEvent.</summary>
@@ -123,14 +132,14 @@ public unsafe partial class TopLevelWindow : Window {
 
 	/// <summary>Process a wxEVT_SIZING event (the user is resizing the window). The event's Rect is the window's new bounds, in screen coordinates, and a handler can set it to other bounds. Only Windows sends it. See wxSizeEvent.</summary>
 	public event EventHandler<SizeEvent>? SizeChanging {
-		add => AddHandler(EventType.Sizing, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Sizing, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.SizeChanging, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.SizeChanging, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_SHOW event. See wxShowEvent.</summary>
 	public event EventHandler<ShowEvent>? VisibilityChanged {
-		add => AddHandler(EventType.Show, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Show, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.VisibilityChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.VisibilityChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>A synonym for CentreOnScreen().</summary>
@@ -148,26 +157,11 @@ public unsafe partial class TopLevelWindow : Window {
 	/// <summary>Enables or disables the Minimize button (in the right or left upper corner of a frame or dialog).</summary>
 	public bool EnableMinimizeButton(bool enable = true) => WxKitNative.TopLevelWindowEnableMinimizeButton(Native, enable ? (byte)1 : (byte)0) != 0;
 
-	/// <summary>Iconizes or restores the window.</summary>
-	public void Iconize(bool iconize = true) => WxKitNative.TopLevelWindowIconize(Native, iconize ? (byte)1 : (byte)0);
-
-	/// <summary>Maximizes or restores the window.</summary>
-	public void Maximize(bool maximize = true) => WxKitNative.TopLevelWindowMaximize(Native, maximize ? (byte)1 : (byte)0);
-
-	/// <summary>MSW-specific function for accessing the system menu.</summary>
-	public Menu? MswGetSystemMenu() => ObjectRegistry.Wrap<Menu>(WxKitNative.TopLevelWindowMSWGetSystemMenu(Native));
-
 	/// <summary>Use a system-dependent way to attract users attention to the window when it is in background.</summary>
 	public void RequestUserAttention(UserAttention flags = UserAttention.Info) => WxKitNative.TopLevelWindowRequestUserAttention(Native, (int)flags);
 
 	/// <summary>Restore a previously iconized or maximized window to its normal state.</summary>
 	public void Restore() => WxKitNative.TopLevelWindowRestore(Native);
-
-	/// <summary>Sets several icons of different sizes for this window: this allows using different icons for different situations (e.g. task switching bar, taskbar, window title bar) instead of scaling, with possibly bad looking results, the only icon set by SetIcon().</summary>
-	public void SetIcons(Icon icons) {
-		ArgumentNullException.ThrowIfNull(icons);
-		WxKitNative.TopLevelWindowSetIcons(Native, icons.Native);
-	}
 
 	/// <summary>Sets the file name represented by this wxTopLevelWindow.</summary>
 	public void SetRepresentedFileName(string fileName) {

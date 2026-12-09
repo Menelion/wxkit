@@ -6,6 +6,28 @@ namespace WxKit;
 // bitmap and then creates it.
 
 public unsafe partial class Bitmap {
+	/// <summary>Makes a bitmap from an icon, or returns null if it could not. Wraps CopyFromIcon.</summary>
+	public static Bitmap? FromIcon(Icon icon) {
+		ArgumentNullException.ThrowIfNull(icon);
+		Application.VerifyAccess();
+		Bitmap bitmap = new(WxKitNative.BitmapNewDefault());
+		if (WxKitNative.BitmapCopyFromIcon(bitmap.Native, icon.Native) != 0) return bitmap;
+		bitmap.Dispose();
+		return null;
+	}
+
+	/// <summary>
+	/// Makes the bitmap gray, as a disabled control's is, keeping its size and scale.
+	/// <see cref="ConvertToDisabled"/> returns a dimmed copy instead.
+	/// </summary>
+	public void MakeDisabled() => WxKitNative.BitmapMakeDisabled(Native);
+
+	/// <summary>
+	/// Scales the bitmap to a size, in pixels, with the fastest quality. To choose the quality, use
+	/// <see cref="Image.Rescale"/> on an image.
+	/// </summary>
+	public void Rescale(Size size) => WxKitNative.BitmapRescale(Native, size);
+
 	/// <summary>
 	/// Makes a bitmap whose size is given in device-independent pixels, for a display of this scale,
 	/// so it has that many more pixels. Wraps CreateWithDIPSize.

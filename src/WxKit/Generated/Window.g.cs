@@ -71,7 +71,7 @@ public unsafe partial class Window : EvtHandler {
 	/// <summary>Returns the size of the window 'client area' in pixels.</summary>
 	public Size ClientSize {
 		get => WxKitNative.WindowGetClientSizeDefault(Native);
-		set => WxKitNative.WindowSetClientSizeSize(Native, value);
+		set => WxKitNative.WindowSetClientSize(Native, value);
 	}
 
 	/// <summary>Returns the factor mapping logical pixels of this window to physical pixels.</summary>
@@ -173,7 +173,10 @@ public unsafe partial class Window : EvtHandler {
 	public bool IsFrozen => WxKitNative.WindowIsFrozen(Native) != 0;
 
 	/// <summary>Return true if input method is enabled for this window.</summary>
-	public bool IsInputMethodEnabled => WxKitNative.WindowIsInputMethodEnabled(Native) != 0;
+	public bool IsInputMethodEnabled {
+		get => WxKitNative.WindowIsInputMethodEnabled(Native) != 0;
+		set => WxKitNative.WindowEnableInputMethod(Native, value ? (byte)1 : (byte)0);
+	}
 
 	/// <summary>Returns true if the window is retained, false otherwise.</summary>
 	public bool IsRetained => WxKitNative.WindowIsRetained(Native) != 0;
@@ -222,17 +225,11 @@ public unsafe partial class Window : EvtHandler {
 		set => WxKitNative.WindowSetMaxClientSize(Native, value);
 	}
 
-	/// <summary>Returns the vertical component of window maximal size.</summary>
-	public int MaxHeight => WxKitNative.WindowGetMaxHeight(Native);
-
 	/// <summary>Returns the maximum size of the window.</summary>
 	public Size MaxSize {
 		get => WxKitNative.WindowGetMaxSize(Native);
 		set => WxKitNative.WindowSetMaxSize(Native, value);
 	}
-
-	/// <summary>Returns the horizontal component of window maximal size.</summary>
-	public int MaxWidth => WxKitNative.WindowGetMaxWidth(Native);
 
 	/// <summary>Returns the minimum size of window's client area, an indication to the sizer layout mechanism that this is the minimum required size of its client area.</summary>
 	public Size MinClientSize {
@@ -240,17 +237,11 @@ public unsafe partial class Window : EvtHandler {
 		set => WxKitNative.WindowSetMinClientSize(Native, value);
 	}
 
-	/// <summary>Returns the vertical component of window minimal size.</summary>
-	public int MinHeight => WxKitNative.WindowGetMinHeight(Native);
-
 	/// <summary>Returns the minimum size of the window, an indication to the sizer layout mechanism that this is the minimum required size.</summary>
 	public Size MinSize {
 		get => WxKitNative.WindowGetMinSize(Native);
 		set => WxKitNative.WindowSetMinSize(Native, value);
 	}
-
-	/// <summary>Returns the horizontal component of window minimal size.</summary>
-	public int MinWidth => WxKitNative.WindowGetMinWidth(Native);
 
 	/// <summary>Returns the window's name.</summary>
 	public string Name {
@@ -277,9 +268,6 @@ public unsafe partial class Window : EvtHandler {
 
 	/// <summary>Returns the previous window before this one among the parent's children or nullptr if this window is the first child.</summary>
 	public Window? PreviousSibling => ObjectRegistry.Wrap<Window>(WxKitNative.WindowGetPrevSibling(Native));
-
-	/// <summary>Returns the position and size of the window as a wxRect object.</summary>
-	public Rect Rect => WxKitNative.WindowGetRect(Native);
 
 	/// <summary>Returns the window position in screen coordinates, whether the window is a child window or a top level one.</summary>
 	public Point ScreenPosition => WxKitNative.WindowGetScreenPosition(Native);
@@ -322,8 +310,8 @@ public unsafe partial class Window : EvtHandler {
 
 	/// <summary>Process a wxEVT_ACTIVATE event. See wxActivateEvent.</summary>
 	public event EventHandler<ActivateEvent>? Activated {
-		add => AddHandler(EventType.Activate, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Activate, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.Activated, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.Activated, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_CHAR_HOOK event. See wxKeyEvent.</summary>
@@ -334,14 +322,14 @@ public unsafe partial class Window : EvtHandler {
 
 	/// <summary>Process a wxEVT_CHAR event. See wxKeyEvent.</summary>
 	public event EventHandler<KeyEvent>? CharTyped {
-		add => AddHandler(EventType.Char, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Char, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.CharTyped, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.CharTyped, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_CHILD_FOCUS event. See wxChildFocusEvent.</summary>
 	public event EventHandler<ChildFocusEvent>? ChildFocused {
-		add => AddHandler(EventType.ChildFocus, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ChildFocus, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ChildFocused, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ChildFocused, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>A right click (or other context menu command depending on platform) has been detected. See wxContextMenuEvent.</summary>
@@ -376,14 +364,14 @@ public unsafe partial class Window : EvtHandler {
 
 	/// <summary>Process a wxEVT_HELP event. See wxHelpEvent.</summary>
 	public event EventHandler<HelpEvent>? HelpRequested {
-		add => AddHandler(EventType.Help, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Help, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.HelpRequested, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.HelpRequested, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_HOTKEY event (a hot key RegisterHotKey registered has been pressed, anywhere on the system). The event's Id is the hot key's id. See wxKeyEvent.</summary>
 	public event EventHandler<KeyEvent>? HotKeyPressed {
-		add => AddHandler(EventType.HotKey, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.HotKey, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.HotKeyPressed, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.HotKeyPressed, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_IDLE event. See wxIdleEvent.</summary>
@@ -424,8 +412,8 @@ public unsafe partial class Window : EvtHandler {
 
 	/// <summary>Process a wxEVT_LONG_PRESS event (one finger touches the surface and stays still; wxGTK also sends it when the left mouse button is held down). Only Linux and macOS send it, once EnableTouchEvents asks for it. See wxLongPressEvent.</summary>
 	public event EventHandler<LongPressEvent>? LongPressed {
-		add => AddHandler(EventType.LongPress, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.LongPress, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.LongPressed, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.LongPressed, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_KILL_FOCUS event. See wxFocusEvent.</summary>
@@ -460,20 +448,20 @@ public unsafe partial class Window : EvtHandler {
 
 	/// <summary>Process a wxEVT_ENTER_WINDOW event.</summary>
 	public event EventHandler<MouseEvent>? MouseEntered {
-		add => AddHandler(EventType.EnterWindow, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.EnterWindow, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.MouseEntered, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.MouseEntered, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_LEAVE_WINDOW event.</summary>
 	public event EventHandler<MouseEvent>? MouseLeft {
-		add => AddHandler(EventType.LeaveWindow, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.LeaveWindow, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.MouseLeft, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.MouseLeft, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_MOTION event.</summary>
 	public event EventHandler<MouseEvent>? MouseMoved {
-		add => AddHandler(EventType.Motion, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Motion, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.MouseMoved, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.MouseMoved, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_MOUSEWHEEL event.</summary>
@@ -490,20 +478,20 @@ public unsafe partial class Window : EvtHandler {
 
 	/// <summary>Process a wxEVT_GESTURE_PAN event (the user moves a finger on the surface; wxGTK also sends it as the mouse is dragged with its left button, and macOS needs the primary mouse button pressed). Sent once EnableTouchEvents asks for it. See wxPanGestureEvent.</summary>
 	public event EventHandler<PanGestureEvent>? Panned {
-		add => AddHandler(EventType.GesturePan, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.GesturePan, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.Panned, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.Panned, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_GESTURE_ZOOM event (two fingers pinch the surface to zoom in or out). Sent once EnableTouchEvents asks for it. See wxZoomGestureEvent.</summary>
 	public event EventHandler<ZoomGestureEvent>? Pinched {
-		add => AddHandler(EventType.GestureZoom, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.GestureZoom, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.Pinched, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.Pinched, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_PRESS_AND_TAP event (the user presses the surface with one finger and taps with another, and then as the pressed finger moves). Sent once EnableTouchEvents asks for it. See wxPressAndTapEvent.</summary>
 	public event EventHandler<PressAndTapEvent>? PressedAndTapped {
-		add => AddHandler(EventType.PressAndTap, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.PressAndTap, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.PressedAndTapped, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.PressedAndTapped, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_RIGHT_DCLICK event.</summary>
@@ -526,32 +514,32 @@ public unsafe partial class Window : EvtHandler {
 
 	/// <summary>Process a wxEVT_GESTURE_ROTATE event (two fingers move in opposite directions on the surface). Sent once EnableTouchEvents asks for it. See wxRotateGestureEvent.</summary>
 	public event EventHandler<RotateGestureEvent>? Rotated {
-		add => AddHandler(EventType.GestureRotate, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.GestureRotate, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.Rotated, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.Rotated, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_SIZE event. See wxSizeEvent.</summary>
 	public event EventHandler<SizeEvent>? SizeChanged {
-		add => AddHandler(EventType.Size, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Size, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.SizeChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.SizeChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_SYS_COLOUR_CHANGED event. See wxSysColourChangedEvent.</summary>
-	public event EventHandler<SysColorChangedEvent>? SystemColorsChanged {
-		add => AddHandler(EventType.SysColorChanged, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.SysColorChanged, StandardId.Any, StandardId.Any, value);
+	public event EventHandler<SystemColorsChangedEvent>? SystemColorsChanged {
+		add => AddHandler(EventType.SystemColorsChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.SystemColorsChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_SYS_METRIC_CHANGED event (a system metric, which SystemSettings.GetMetric() gives, has changed). Only Windows sends it, when the cursor size changes. See wxSysMetricChangedEvent.</summary>
-	public event EventHandler<SysMetricChangedEvent>? SystemMetricChanged {
-		add => AddHandler(EventType.SysMetricChanged, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.SysMetricChanged, StandardId.Any, StandardId.Any, value);
+	public event EventHandler<SystemMetricChangedEvent>? SystemMetricChanged {
+		add => AddHandler(EventType.SystemMetricChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.SystemMetricChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_TWO_FINGER_TAP event (two fingers touch the surface at the same time). Sent once EnableTouchEvents asks for it. See wxTwoFingerTapEvent.</summary>
 	public event EventHandler<TwoFingerTapEvent>? TwoFingerTapped {
-		add => AddHandler(EventType.TwoFingerTap, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TwoFingerTap, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TwoFingerTapped, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TwoFingerTapped, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Call this function to force one or both scrollbars to be always shown, even if the window is big enough to show its entire contents without scrolling.</summary>
@@ -613,9 +601,6 @@ public unsafe partial class Window : EvtHandler {
 
 	/// <summary>Allow giving focus to this window using the keyboard navigation keys.</summary>
 	public void EnableFocusFromKeyboard() => WxKitNative.WindowEnableFocusFromKeyboard(Native);
-
-	/// <summary>Enable or disable input method for this window.</summary>
-	public void EnableInputMethod(bool enable = true) => WxKitNative.WindowEnableInputMethod(Native, enable ? (byte)1 : (byte)0);
 
 	/// <summary>Request generation of touch events for this window.</summary>
 	public bool EnableTouchEvents(TouchEvents eventsMask) => WxKitNative.WindowEnableTouchEvents(Native, (int)eventsMask) != 0;
@@ -726,9 +711,6 @@ public unsafe partial class Window : EvtHandler {
 		}
 	}
 
-	/// <summary>Returns true if the window has the given exFlag bit set in its extra styles.</summary>
-	public bool HasExtraStyle(WindowExtraStyle extraFlag) => WxKitNative.WindowHasExtraStyle(Native, (int)extraFlag) != 0;
-
 	/// <summary>Returns true if this window currently has a scroll bar for this orientation.</summary>
 	public bool HasScrollBar(Orientation orientation) => WxKitNative.WindowHasScrollbar(Native, (int)orientation) != 0;
 
@@ -823,7 +805,7 @@ public unsafe partial class Window : EvtHandler {
 	public void RefreshRect(Rect rect, bool eraseBackground = true) => WxKitNative.WindowRefreshRect(Native, rect, eraseBackground ? (byte)1 : (byte)0);
 
 	/// <summary>Registers a system wide hotkey.</summary>
-	public bool RegisterHotKey(int hotkeyId, KeyModifiers modifiers, KeyCode key) => WxKitNative.WindowRegisterHotKey(Native, hotkeyId, (int)modifiers, (int)key) != 0;
+	public bool RegisterHotKey(int hotKeyId, KeyModifiers modifiers, KeyCode key) => WxKitNative.WindowRegisterHotKey(Native, hotKeyId, (int)modifiers, (int)key) != 0;
 
 	/// <summary>Releases mouse input captured with CaptureMouse().</summary>
 	public void ReleaseMouse() => WxKitNative.WindowReleaseMouse(Native);
@@ -855,9 +837,6 @@ public unsafe partial class Window : EvtHandler {
 	/// <summary>This method is only implemented by ports which have support for native TAB traversal (such as GTK+ 2.0).</summary>
 	public void SetCanFocus(bool canFocus) => WxKitNative.WindowSetCanFocus(Native, canFocus ? (byte)1 : (byte)0);
 
-	/// <summary>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.</summary>
-	public void SetClientSize(Rect rect) => WxKitNative.WindowSetClientSizeRect(Native, rect);
-
 	/// <summary>This sets the window to receive keyboard input.</summary>
 	public void SetFocus() => WxKitNative.WindowSetFocus(Native);
 
@@ -882,14 +861,8 @@ public unsafe partial class Window : EvtHandler {
 	/// <summary>Sets the position of one of the built-in scrollbars.</summary>
 	public void SetScrollPosition(Orientation orientation, int position, bool refresh = true) => WxKitNative.WindowSetScrollPos(Native, (int)orientation, position, refresh ? (byte)1 : (byte)0);
 
-	/// <summary>Sets the size of the window in pixels.</summary>
-	public void SetSize(Rect rect) => WxKitNative.WindowSetSizeRect(Native, rect);
-
 	/// <summary>Use of this function for windows which are not toplevel windows (such as wxDialog or wxFrame) is discouraged.</summary>
-	public void SetSizeHints(Size minSize, Size? maxSize = null, Size? incSize = null) => WxKitNative.WindowSetSizeHintsSizeSizeSize(Native, minSize, maxSize ?? global::WxKit.Size.Default, incSize ?? global::WxKit.Size.Default);
-
-	/// <summary>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.</summary>
-	public void SetSizeHints(int minWidth, int minHeight, int maxWidth = -1, int maxHeight = -1, int widthIncrement = -1, int heightIncrement = -1) => WxKitNative.WindowSetSizeHintsIntIntIntIntIntInt(Native, minWidth, minHeight, maxWidth, maxHeight, widthIncrement, heightIncrement);
+	public void SetSizeHints(Size minSize, Size? maxSize = null, Size? sizeIncrement = null) => WxKitNative.WindowSetSizeHints(Native, minSize, maxSize ?? global::WxKit.Size.Default, sizeIncrement ?? global::WxKit.Size.Default);
 
 	/// <summary>Set the transparency of the window.</summary>
 	public bool SetTransparent(byte alpha) => WxKitNative.WindowSetTransparent(Native, alpha) != 0;
@@ -928,7 +901,7 @@ public unsafe partial class Window : EvtHandler {
 	public bool TransferDataToWindow() => WxKitNative.WindowTransferDataToWindow(Native) != 0;
 
 	/// <summary>Unregisters a system wide hotkey.</summary>
-	public bool UnregisterHotKey(int hotkeyId) => WxKitNative.WindowUnregisterHotKey(Native, hotkeyId) != 0;
+	public bool UnregisterHotKey(int hotKeyId) => WxKitNative.WindowUnregisterHotKey(Native, hotKeyId) != 0;
 
 	/// <summary>Unreserve an ID or range of IDs that was reserved by NewControlId().</summary>
 	public static void UnreserveControlId(int id, int count = 1) {

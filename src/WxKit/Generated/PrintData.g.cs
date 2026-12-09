@@ -93,9 +93,6 @@ public unsafe partial class PrintData : NativeObject {
 		set => WxKitNative.PrintDataSetQuality(Native, (int)value);
 	}
 
-	/// <summary>Sets custom paper size.</summary>
-	public void SetPaperSize(Size size) => WxKitNative.PrintDataSetPaperSize(Native, size);
-
 	private static WxkObject* CreateNative() {
 		Application.VerifyAccess();
 		return WxKitNative.PrintDataNew();

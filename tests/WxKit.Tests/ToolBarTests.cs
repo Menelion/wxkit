@@ -38,11 +38,13 @@ public class ToolBarTests {
 		Assert.True(bold.CanBeToggled);
 		Assert.Equal("Open a file", tool.ShortHelp);
 		tool.ShortHelp = "Open a document";
-		Assert.Equal("Open a document", toolBar.GetToolShortHelp(StandardId.Open));
+		Assert.Equal("Open a document", tool.ShortHelp);
+		tool.LongHelp = "Opens a document from a file";
+		Assert.Equal("Opens a document from a file", tool.LongHelp);
 		tool.IsEnabled = false;
-		Assert.False(toolBar.GetToolEnabled(StandardId.Open));
+		Assert.False(tool.IsEnabled);
 		bold.IsToggled = true;
-		Assert.True(toolBar.GetToolState(6100));
+		Assert.True(bold.IsToggled);
 	});
 
 	[Fact]

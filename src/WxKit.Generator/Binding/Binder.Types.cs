@@ -28,7 +28,8 @@ internal sealed partial class Binder {
 		Conversion? conversion = MapType(type, owner, member, parameter, isReturn);
 		if (conversion == NumberConversion.Long && (owner.Tweak.HasIntIndexes || (parameter is not null && owner.Tweak.IntParameters.Contains((member, parameter)))) && !(parameter is not null && owner.Tweak.LongParameters.Contains((member, parameter)))) conversion = NumberConversion.Index;
 		if (conversion == OutConversion.Long && owner.Tweak.HasIntIndexes) conversion = OutConversion.Index;
-		return conversion is not null and not MillisecondsConversion && owner.Tweak.Milliseconds.Contains((member, isReturn ? "return" : parameter ?? string.Empty)) ? new MillisecondsConversion(conversion) : conversion;
+		(string, string) key = (member, isReturn ? "return" : parameter ?? string.Empty);
+		return conversion is not null and not MillisecondsConversion && owner.Tweak.Milliseconds.Contains(key) ? new MillisecondsConversion(conversion, owner.Tweak.MillisecondsForever.TryGetValue(key, out int forever) ? forever : null) : conversion;
 	}
 
 	private Conversion? MapType(CppType type, BoundClass owner, string member, string? parameter, bool isReturn) {
@@ -177,6 +178,10 @@ internal sealed partial class Binder {
 				return true;
 			case NumberConversion number when number == NumberConversion.Int && value == "wxID_ANY":
 				managed = "StandardId.Any";
+				return true;
+			// A header column's special widths are written as the hand-written ColumnWidth's.
+			case NumberConversion number when number == NumberConversion.Int && value is "wxCOL_WIDTH_DEFAULT" or "wxCOL_WIDTH_AUTOSIZE":
+				managed = value == "wxCOL_WIDTH_DEFAULT" ? "ColumnWidth.Default" : "ColumnWidth.AutoSize";
 				return true;
 			case NumberConversion number when number == NumberConversion.Double || number == NumberConversion.Float:
 				if (!double.TryParse(value.TrimEnd('f'), NumberStyles.Float, CultureInfo.InvariantCulture, out double floating)) return false;

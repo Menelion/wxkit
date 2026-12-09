@@ -104,9 +104,6 @@ public unsafe partial class ControlWithItems : Control {
 		return WxKitNative.ControlWithItemsInsertStringsUInt(Native, itemsNative.Handle, checked((uint)position));
 	}
 
-	/// <summary>This is the same as SetSelection() and exists only because it is slightly more natural for controls which support multiple selection.</summary>
-	public void Select(int index) => WxKitNative.ControlWithItemsSelect(Native, index);
-
 	/// <summary>Replaces the current control contents with the given items.</summary>
 	public void Set(IEnumerable<string> items) {
 		ArgumentNullException.ThrowIfNull(items);

@@ -16,12 +16,6 @@ public unsafe partial class DataViewIconText : NativeObject {
 	// Takes ownership of a copy the shim hands out, which is null when the value was empty.
 	internal static DataViewIconText? Take(WxkObject* native) => native is null ? null : new DataViewIconText(native);
 
-	/// <summary>Gets the icon.</summary>
-	public Icon? Icon {
-		get => global::WxKit.Icon.Take(WxKitNative.DataViewIconTextGetIcon(Native));
-		set => WxKitNative.DataViewIconTextSetIcon(Native, value is null ? null : value.Native);
-	}
-
 	/// <summary>Gets the text.</summary>
 	public string Text {
 		get => NativeString.Take(WxKitNative.DataViewIconTextGetText(Native));
@@ -31,12 +25,6 @@ public unsafe partial class DataViewIconText : NativeObject {
 				WxKitNative.DataViewIconTextSetText(Native, valueText, NativeString.Length(value));
 			}
 		}
-	}
-
-	/// <summary>Sets the associated image.</summary>
-	public void SetBitmapBundle(Bitmap bitmap) {
-		ArgumentNullException.ThrowIfNull(bitmap);
-		WxKitNative.DataViewIconTextSetBitmapBundle(Native, bitmap.Native);
 	}
 
 	private static WxkObject* CreateNative(string text, Bitmap? bitmap) {

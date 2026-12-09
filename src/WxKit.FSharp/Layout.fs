@@ -4,9 +4,10 @@ open WxKit
 
 /// <summary>
 /// One thing a layout places, with how it grows, aligns, and the border around it: a window, a
-/// sizer, a label and its field, or space. Make one with <c>item</c>, <c>section</c>,
-/// <c>field</c>, <c>gap</c>, or <c>stretch</c>, and change it with <c>grow</c>, <c>fill</c>,
-/// <c>center</c>, <c>alignRight</c>, <c>border</c>, or <c>noBorder</c>.
+/// sizer, a label and its field, or space. A window or a sizer listed in a layout is one, and
+/// <c>field</c>, <c>gap</c>, and <c>stretch</c> make the others. Change one, or a window or a
+/// sizer, with <c>grow</c>, <c>fill</c>, <c>center</c>, <c>alignRight</c>, <c>border</c>, or
+/// <c>noBorder</c>.
 /// </summary>
 [<Sealed>]
 type LayoutItem internal (add: Sizer -> SizerFlags -> unit, flags: SizerFlags) =
@@ -16,10 +17,14 @@ type LayoutItem internal (add: Sizer -> SizerFlags -> unit, flags: SizerFlags) =
 
     member internal _.AddTo(sizer: Sizer) = add sizer flags
 
-/// <summary>The functions that make and change a layout's items.</summary>
-[<AutoOpen>]
+/// <summary>
+/// The item a window or a sizer is in a layout, which a layout and the functions that change an
+/// item make of one themselves. They aren't opened with the rest, since <c>item</c> is the name of
+/// many a loop's variable, so call them as <c>Layout.item</c> and <c>Layout.section</c>.
+/// </summary>
+[<RequireQualifiedAccess>]
 module Layout =
-    let private bordered = SizerFlags.Default.Border()
+    let internal bordered = SizerFlags.Default.Border()
 
     /// <summary>A window, at the size it asks for, with the platform's usual border around it.</summary>
     let item (window: Window) =
@@ -29,6 +34,9 @@ module Layout =
     let section (inner: Sizer) =
         LayoutItem((fun sizer flags -> sizer.Add(inner, flags)), SizerFlags.Default)
 
+/// <summary>The functions that make a layout's items other than windows and sizers.</summary>
+[<AutoOpen>]
+module LayoutItems =
     /// <summary>
     /// A label and the field it names, in a form: the label centered beside the field, which fills
     /// its column. Create the label just before the field, so screen readers name the field by it.
@@ -38,7 +46,7 @@ module Layout =
             (fun sizer flags ->
                 sizer.Add(label, SizerFlags.Default.CenterVertical().Border())
                 sizer.Add(control, flags)),
-            bordered.Expand()
+            Layout.bordered.Expand()
         )
 
     /// <summary>Space of <paramref name="pixels"/> along the sizer.</summary>
@@ -49,20 +57,32 @@ module Layout =
     let stretch =
         LayoutItem((fun sizer _ -> sizer.AddStretchSpacer 1), SizerFlags.Default)
 
+namespace WxKit.FSharp.Internal
+
+open System.ComponentModel
+open WxKit
+open WxKit.FSharp
+
 /// <summary>
 /// What the functions that change an item take: an item, or a window or a sizer, which become the
-/// <c>item</c> or the <c>section</c> they would be on a line of their own. It is how
-/// <c>row { ... } |> fill</c> and <c>list |> grow</c> work, and isn't for calling.
+/// item they would be on a line of their own. It is how <c>row { ... } |> fill</c> and
+/// <c>list |> grow</c> work, and isn't for calling. It is public only because those functions are
+/// inline, which needs what they call to be.
 /// </summary>
-[<Sealed; AbstractClass>]
+[<Sealed; AbstractClass; EditorBrowsable(EditorBrowsableState.Never)>]
 type LayoutSource =
     static member Item(source: LayoutItem) = source
 
-    static member Item(source: Window) = item source
+    static member Item(source: Window) = Layout.item source
 
-    static member Item(source: Sizer) = section source
+    static member Item(source: Sizer) = Layout.section source
 
     static member Change(source: LayoutItem, change: SizerFlags -> SizerFlags) = source.With(change source.Flags)
+
+namespace WxKit.FSharp
+
+open WxKit
+open WxKit.FSharp.Internal
 
 /// <summary>The functions that change how a layout places an item, a window, or a sizer.</summary>
 [<AutoOpen>]
@@ -92,16 +112,17 @@ module LayoutChanges =
         LayoutSource.Change(((^Source or LayoutSource): (static member Item: ^Source -> LayoutItem) source), (fun flags -> flags.Border(Direction.All, 0)))
 
 /// <summary>
-/// Builds a sizer from the items listed in it, one to a line. A window or a sizer on its own is an
-/// <c>item</c> or a <c>section</c>, and <c>if</c> and <c>for</c> work as in a list.
+/// Builds a sizer from the items listed in it, one to a line. A window or a sizer on its own is
+/// the item <c>Layout.item</c> or <c>Layout.section</c> makes of it, and <c>if</c> and <c>for</c>
+/// work as in a list.
 /// </summary>
 [<Sealed>]
 type LayoutBuilder<'Sizer when 'Sizer :> Sizer> internal (make: unit -> 'Sizer) =
     member _.Yield(added: LayoutItem) = [ added ]
 
-    member _.Yield(window: Window) = [ item window ]
+    member _.Yield(window: Window) = [ Layout.item window ]
 
-    member _.Yield(inner: Sizer) = [ section inner ]
+    member _.Yield(inner: Sizer) = [ Layout.section inner ]
 
     member _.YieldFrom(items: LayoutItem seq) = List.ofSeq items
 

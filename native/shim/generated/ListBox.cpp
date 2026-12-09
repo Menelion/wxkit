@@ -12,8 +12,8 @@ WXK_FUNCTION(void) wxk_ListBox_Deselect(wxk_Window* self, int32_t index) noexcep
 	wxk::Guard([&] { static_cast<wxListBox*>(wxk::Unwrap(self))->Deselect(static_cast<int>(index)); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_ListBox_SetStringSelection_StringBool(wxk_Window* self, const char16_t* s, size_t sLength, uint8_t select) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListBox*>(wxk::Unwrap(self))->SetStringSelection(wxk::FromUtf16(s, sLength), select != 0)) ? 1 : 0; });
+WXK_FUNCTION(uint8_t) wxk_ListBox_SetStringSelection_StringBool(wxk_Window* self, const char16_t* text, size_t textLength, uint8_t select) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListBox*>(wxk::Unwrap(self))->SetStringSelection(wxk::FromUtf16(text, textLength), select != 0)) ? 1 : 0; });
 }
 
 WXK_FUNCTION(uint8_t) wxk_ListBox_IsSelected(wxk_Window* self, int32_t index) noexcept {
@@ -88,10 +88,6 @@ WXK_FUNCTION(void) wxk_ListBox_Delete(wxk_Window* self, uint32_t index) noexcept
 	wxk::Guard([&] { static_cast<wxItemContainer*>(static_cast<wxListBox*>(wxk::Unwrap(self)))->Delete(index); });
 }
 
-WXK_FUNCTION(void) wxk_ListBox_Select(wxk_Window* self, int32_t index) noexcept {
-	wxk::Guard([&] { static_cast<wxItemContainerImmutable*>(static_cast<wxListBox*>(wxk::Unwrap(self)))->Select(static_cast<int>(index)); });
-}
-
 WXK_FUNCTION(uint8_t) wxk_ListBox_HasMultipleSelection(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListBox*>(wxk::Unwrap(self))->HasMultipleSelection()) ? 1 : 0; });
 }
@@ -136,7 +132,7 @@ WXK_FUNCTION(wxk_String*) wxk_ListBox_GetStringSelection(wxk_Window* self) noexc
 	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxItemContainerImmutable*>(static_cast<wxListBox*>(wxk::Unwrap(self)))->GetStringSelection()); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_ListBox_SetStringSelection_String(wxk_Window* self, const char16_t* s, size_t sLength) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListBox*>(wxk::Unwrap(self))->SetStringSelection(wxk::FromUtf16(s, sLength))) ? 1 : 0; });
+WXK_FUNCTION(uint8_t) wxk_ListBox_SetStringSelection_String(wxk_Window* self, const char16_t* text, size_t textLength) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListBox*>(wxk::Unwrap(self))->SetStringSelection(wxk::FromUtf16(text, textLength))) ? 1 : 0; });
 }
 

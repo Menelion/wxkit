@@ -38,7 +38,7 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Get the alpha of the selection.</summary>
-	public int AdditionalSelAlpha {
+	public int AdditionalSelectionAlpha {
 		get => WxKitNative.StyledTextCtrlGetAdditionalSelAlpha(Native);
 		set => WxKitNative.StyledTextCtrlSetAdditionalSelAlpha(Native, value);
 	}
@@ -155,7 +155,7 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Does a backspace pressed when caret is within indentation unindent?</summary>
-	public bool BackSpaceUnIndents {
+	public bool BackspaceUnindents {
 		get => WxKitNative.StyledTextCtrlGetBackSpaceUnIndents(Native) != 0;
 		set => WxKitNative.StyledTextCtrlSetBackSpaceUnIndents(Native, value ? (byte)1 : (byte)0);
 	}
@@ -167,7 +167,7 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Retrieve the position where the caret was before displaying the call tip.</summary>
-	public int CallTipPosAtStart {
+	public int CallTipPositionAtStart {
 		get => WxKitNative.StyledTextCtrlCallTipPosAtStart(Native);
 		set => WxKitNative.StyledTextCtrlCallTipSetPosAtStart(Native, value);
 	}
@@ -193,16 +193,16 @@ public unsafe partial class StyledTextCtrl : Control {
 		set => WxKitNative.StyledTextCtrlSetCaretForeground(Native, global::WxKit.Color.ToNative(value));
 	}
 
-	/// <summary>Get the background alpha of the caret line.</summary>
-	public int CaretLineBackAlpha {
-		get => WxKitNative.StyledTextCtrlGetCaretLineBackAlpha(Native);
-		set => WxKitNative.StyledTextCtrlSetCaretLineBackAlpha(Native, value);
-	}
-
 	/// <summary>Get the colour of the background of the line containing the caret.</summary>
 	public Color? CaretLineBackground {
 		get => global::WxKit.Color.FromNative(WxKitNative.StyledTextCtrlGetCaretLineBackground(Native));
 		set => WxKitNative.StyledTextCtrlSetCaretLineBackground(Native, global::WxKit.Color.ToNative(value));
+	}
+
+	/// <summary>Get the background alpha of the caret line.</summary>
+	public int CaretLineBackgroundAlpha {
+		get => WxKitNative.StyledTextCtrlGetCaretLineBackAlpha(Native);
+		set => WxKitNative.StyledTextCtrlSetCaretLineBackAlpha(Native, value);
 	}
 
 	/// <summary>Retrieve the caret line frame width.</summary>
@@ -224,9 +224,9 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Get the time in milliseconds that the caret is on and off.</summary>
-	public int CaretPeriod {
-		get => WxKitNative.StyledTextCtrlGetCaretPeriod(Native);
-		set => WxKitNative.StyledTextCtrlSetCaretPeriod(Native, value);
+	public TimeSpan CaretPeriod {
+		get => WxKitNative.StyledTextCtrlGetCaretPeriod(Native) switch { 10000000 => global::System.Threading.Timeout.InfiniteTimeSpan, var milliseconds => TimeSpan.FromMilliseconds(milliseconds) };
+		set => WxKitNative.StyledTextCtrlSetCaretPeriod(Native, value == global::System.Threading.Timeout.InfiniteTimeSpan ? 10000000 : checked((int)value.TotalMilliseconds));
 	}
 
 	/// <summary>Can the caret preferred x position only be changed by explicit movement commands?</summary>
@@ -271,11 +271,11 @@ public unsafe partial class StyledTextCtrl : Control {
 		set => WxKitNative.StyledTextCtrlSetControlCharSymbol(Native, value);
 	}
 
-	/// <summary>Retrieve the text of the line containing the caret.</summary>
-	public string CurLine => NativeString.Take(WxKitNative.StyledTextCtrlGetCurLine(Native));
-
 	/// <summary>Returns the line number of the line with the caret.</summary>
 	public int CurrentLine => WxKitNative.StyledTextCtrlGetCurrentLine(Native);
+
+	/// <summary>Retrieve the text of the line containing the caret.</summary>
+	public string CurrentLineText => NativeString.Take(WxKitNative.StyledTextCtrlGetCurLine(Native));
 
 	/// <summary>Get the default fold display text.</summary>
 	public string DefaultFoldDisplayText {
@@ -379,19 +379,25 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Get the back colour for active hotspots.</summary>
-	public Color? HotspotActiveBackground => global::WxKit.Color.FromNative(WxKitNative.StyledTextCtrlGetHotspotActiveBackground(Native));
+	public Color? HotSpotActiveBackground {
+		get => global::WxKit.Color.FromNative(WxKitNative.StyledTextCtrlGetHotspotActiveBackground(Native));
+		set => WxKitNative.StyledTextCtrlSetHotspotActiveBackground(Native, value is not null ? (byte)1 : (byte)0, global::WxKit.Color.ToNative(value.GetValueOrDefault()));
+	}
 
 	/// <summary>Get the fore colour for active hotspots.</summary>
-	public Color? HotspotActiveForeground => global::WxKit.Color.FromNative(WxKitNative.StyledTextCtrlGetHotspotActiveForeground(Native));
+	public Color? HotSpotActiveForeground {
+		get => global::WxKit.Color.FromNative(WxKitNative.StyledTextCtrlGetHotspotActiveForeground(Native));
+		set => WxKitNative.StyledTextCtrlSetHotspotActiveForeground(Native, value is not null ? (byte)1 : (byte)0, global::WxKit.Color.ToNative(value.GetValueOrDefault()));
+	}
 
 	/// <summary>Get whether underlining for active hotspots.</summary>
-	public bool HotspotActiveUnderline {
+	public bool HotSpotActiveUnderline {
 		get => WxKitNative.StyledTextCtrlGetHotspotActiveUnderline(Native) != 0;
 		set => WxKitNative.StyledTextCtrlSetHotspotActiveUnderline(Native, value ? (byte)1 : (byte)0);
 	}
 
 	/// <summary>Get the HotspotSingleLine property.</summary>
-	public bool HotspotSingleLine {
+	public bool HotSpotSingleLine {
 		get => WxKitNative.StyledTextCtrlGetHotspotSingleLine(Native) != 0;
 		set => WxKitNative.StyledTextCtrlSetHotspotSingleLine(Native, value ? (byte)1 : (byte)0);
 	}
@@ -475,7 +481,7 @@ public unsafe partial class StyledTextCtrl : Control {
 	public bool IsSelectionRectangle => WxKitNative.StyledTextCtrlSelectionIsRectangle(Native) != 0;
 
 	/// <summary>Can be used to prevent the EVT_CHAR handler from adding the char.</summary>
-	public bool LastKeydownProcessed {
+	public bool LastKeyDownProcessed {
 		get => WxKitNative.StyledTextCtrlGetLastKeydownProcessed(Native) != 0;
 		set => WxKitNative.StyledTextCtrlSetLastKeydownProcessed(Native, value ? (byte)1 : (byte)0);
 	}
@@ -576,9 +582,9 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Retrieve the time the mouse must sit still to generate a mouse dwell event.</summary>
-	public int MouseDwellTime {
-		get => WxKitNative.StyledTextCtrlGetMouseDwellTime(Native);
-		set => WxKitNative.StyledTextCtrlSetMouseDwellTime(Native, value);
+	public TimeSpan MouseDwellTime {
+		get => WxKitNative.StyledTextCtrlGetMouseDwellTime(Native) switch { 10000000 => global::System.Threading.Timeout.InfiniteTimeSpan, var milliseconds => TimeSpan.FromMilliseconds(milliseconds) };
+		set => WxKitNative.StyledTextCtrlSetMouseDwellTime(Native, value == global::System.Threading.Timeout.InfiniteTimeSpan ? 10000000 : checked((int)value.TotalMilliseconds));
 	}
 
 	/// <summary>Whether switching to rectangular mode while selecting with the mouse is allowed.</summary>
@@ -642,9 +648,9 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Is printing line wrapped?</summary>
-	public int PrintWrapMode {
-		get => WxKitNative.StyledTextCtrlGetPrintWrapMode(Native);
-		set => WxKitNative.StyledTextCtrlSetPrintWrapMode(Native, value);
+	public StyledTextWrapMode PrintWrapMode {
+		get => (StyledTextWrapMode)WxKitNative.StyledTextCtrlGetPrintWrapMode(Native);
+		set => WxKitNative.StyledTextCtrlSetPrintWrapMode(Native, (int)value);
 	}
 
 	/// <summary>Get the set of characters making up punctuation characters.</summary>
@@ -706,20 +712,14 @@ public unsafe partial class StyledTextCtrl : Control {
 		set => WxKitNative.StyledTextCtrlSetSearchFlags(Native, (int)value);
 	}
 
+	/// <summary>Gets the text currently selected in the control.</summary>
+	public string SelectedText => NativeString.Take(WxKitNative.StyledTextCtrlGetStringSelection(Native));
+
 	/// <summary>Get the alpha of the selection.</summary>
-	public int SelAlpha {
+	public int SelectionAlpha {
 		get => WxKitNative.StyledTextCtrlGetSelAlpha(Native);
 		set => WxKitNative.StyledTextCtrlSetSelAlpha(Native, value);
 	}
-
-	/// <summary>Is the selection end of line filled?</summary>
-	public bool SelEolFilled {
-		get => WxKitNative.StyledTextCtrlGetSelEOLFilled(Native) != 0;
-		set => WxKitNative.StyledTextCtrlSetSelEOLFilled(Native, value ? (byte)1 : (byte)0);
-	}
-
-	/// <summary>Gets the text currently selected in the control.</summary>
-	public string SelectedText => NativeString.Take(WxKitNative.StyledTextCtrlGetStringSelection(Native));
 
 	/// <summary>How many selections are there?</summary>
 	public int SelectionCount => WxKitNative.StyledTextCtrlGetSelections(Native);
@@ -728,6 +728,12 @@ public unsafe partial class StyledTextCtrl : Control {
 	public int SelectionEnd {
 		get => WxKitNative.StyledTextCtrlGetSelectionEnd(Native);
 		set => WxKitNative.StyledTextCtrlSetSelectionEnd(Native, value);
+	}
+
+	/// <summary>Is the selection end of line filled?</summary>
+	public bool SelectionEolFilled {
+		get => WxKitNative.StyledTextCtrlGetSelEOLFilled(Native) != 0;
+		set => WxKitNative.StyledTextCtrlSetSelEOLFilled(Native, value ? (byte)1 : (byte)0);
 	}
 
 	/// <summary>Get the mode of the current selection.</summary>
@@ -749,13 +755,13 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Get cursor type.</summary>
-	public StyledTextCursor StcCursor {
+	public StyledTextCursor StyledTextCursor {
 		get => (StyledTextCursor)WxKitNative.StyledTextCtrlGetSTCCursor(Native);
 		set => WxKitNative.StyledTextCtrlSetSTCCursor(Native, (int)value);
 	}
 
 	/// <summary>Get internal focus flag.</summary>
-	public bool StcFocus {
+	public bool StyledTextFocus {
 		get => WxKitNative.StyledTextCtrlGetSTCFocus(Native) != 0;
 		set => WxKitNative.StyledTextCtrlSetSTCFocus(Native, value ? (byte)1 : (byte)0);
 	}
@@ -951,206 +957,206 @@ public unsafe partial class StyledTextCtrl : Control {
 
 	/// <summary>Process a wxEVT_STC_AUTOCOMP_CANCELLED event.</summary>
 	public event EventHandler<StyledTextEvent>? AutoCompleteCanceled {
-		add => AddHandler(EventType.StyledTextAutoCompCanceled, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextAutoCompCanceled, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlAutoCompleteCanceled, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlAutoCompleteCanceled, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_AUTOCOMP_CHAR_DELETED event.</summary>
 	public event EventHandler<StyledTextEvent>? AutoCompleteCharDeleted {
-		add => AddHandler(EventType.StyledTextAutoCompCharDeleted, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextAutoCompCharDeleted, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlAutoCompleteCharDeleted, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlAutoCompleteCharDeleted, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_AUTOCOMP_COMPLETED event.</summary>
 	public event EventHandler<StyledTextEvent>? AutoCompleteCompleted {
-		add => AddHandler(EventType.StyledTextAutoCompCompleted, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextAutoCompCompleted, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlAutoCompleteCompleted, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlAutoCompleteCompleted, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_AUTOCOMP_SELECTION event.</summary>
 	public event EventHandler<StyledTextEvent>? AutoCompleteSelected {
-		add => AddHandler(EventType.StyledTextAutoCompSelection, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextAutoCompSelection, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlAutoCompleteSelected, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlAutoCompleteSelected, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_AUTOCOMP_SELECTION_CHANGE event.</summary>
 	public event EventHandler<StyledTextEvent>? AutoCompleteSelectionChanged {
-		add => AddHandler(EventType.StyledTextAutoCompSelectionChange, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextAutoCompSelectionChange, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlAutoCompleteSelectionChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlAutoCompleteSelectionChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_CALLTIP_CLICK event.</summary>
 	public event EventHandler<StyledTextEvent>? CallTipClick {
-		add => AddHandler(EventType.StyledTextCallTipClick, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextCallTipClick, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlCallTipClick, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlCallTipClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_CHANGE event.</summary>
 	public event EventHandler<StyledTextEvent>? Changed {
-		add => AddHandler(EventType.StyledTextChange, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextChange, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_CHARADDED event.</summary>
 	public event EventHandler<StyledTextEvent>? CharAdded {
-		add => AddHandler(EventType.StyledTextCharAdded, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextCharAdded, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlCharAdded, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlCharAdded, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_CLIPBOARD_COPY event.</summary>
-	public event EventHandler<StyledTextEvent>? ClipboardCopy {
-		add => AddHandler(EventType.StyledTextClipboardCopy, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextClipboardCopy, StandardId.Any, StandardId.Any, value);
+	public event EventHandler<StyledTextEvent>? ClipboardCopying {
+		add => AddHandler(EventType.StyledTextCtrlClipboardCopying, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlClipboardCopying, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_CLIPBOARD_PASTE event.</summary>
-	public event EventHandler<StyledTextEvent>? ClipboardPaste {
-		add => AddHandler(EventType.StyledTextClipboardPaste, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextClipboardPaste, StandardId.Any, StandardId.Any, value);
+	public event EventHandler<StyledTextEvent>? ClipboardPasting {
+		add => AddHandler(EventType.StyledTextCtrlClipboardPasting, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlClipboardPasting, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_DOUBLECLICK event.</summary>
 	public event EventHandler<StyledTextEvent>? DoubleClick {
-		add => AddHandler(EventType.StyledTextDoubleClick, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextDoubleClick, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlDoubleClick, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlDoubleClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_DRAG_OVER event.</summary>
 	public event EventHandler<StyledTextEvent>? DragOver {
-		add => AddHandler(EventType.StyledTextDragOver, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextDragOver, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlDragOver, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlDragOver, StandardId.Any, StandardId.Any, value);
+	}
+
+	/// <summary>Process a wxEVT_STC_START_DRAG event.</summary>
+	public event EventHandler<StyledTextEvent>? DragStarting {
+		add => AddHandler(EventType.StyledTextCtrlDragStarting, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlDragStarting, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_DWELLEND event.</summary>
-	public event EventHandler<StyledTextEvent>? DwellEnd {
-		add => AddHandler(EventType.StyledTextDwellEnd, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextDwellEnd, StandardId.Any, StandardId.Any, value);
+	public event EventHandler<StyledTextEvent>? DwellEnded {
+		add => AddHandler(EventType.StyledTextCtrlDwellEnded, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlDwellEnded, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_DWELLSTART event.</summary>
-	public event EventHandler<StyledTextEvent>? DwellStart {
-		add => AddHandler(EventType.StyledTextDwellStart, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextDwellStart, StandardId.Any, StandardId.Any, value);
+	public event EventHandler<StyledTextEvent>? DwellStarted {
+		add => AddHandler(EventType.StyledTextCtrlDwellStarted, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlDwellStarted, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_HOTSPOT_CLICK event.</summary>
-	public event EventHandler<StyledTextEvent>? HotspotClick {
-		add => AddHandler(EventType.StyledTextHotspotClick, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextHotspotClick, StandardId.Any, StandardId.Any, value);
+	public event EventHandler<StyledTextEvent>? HotSpotClick {
+		add => AddHandler(EventType.StyledTextCtrlHotSpotClick, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlHotSpotClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_HOTSPOT_DCLICK event.</summary>
-	public event EventHandler<StyledTextEvent>? HotspotDoubleClick {
-		add => AddHandler(EventType.StyledTextHotspotDoubleClick, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextHotspotDoubleClick, StandardId.Any, StandardId.Any, value);
+	public event EventHandler<StyledTextEvent>? HotSpotDoubleClick {
+		add => AddHandler(EventType.StyledTextCtrlHotSpotDoubleClick, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlHotSpotDoubleClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_HOTSPOT_RELEASE_CLICK event.</summary>
-	public event EventHandler<StyledTextEvent>? HotspotReleaseClick {
-		add => AddHandler(EventType.StyledTextHotspotReleaseClick, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextHotspotReleaseClick, StandardId.Any, StandardId.Any, value);
+	public event EventHandler<StyledTextEvent>? HotSpotReleaseClick {
+		add => AddHandler(EventType.StyledTextCtrlHotSpotReleaseClick, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlHotSpotReleaseClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_INDICATOR_CLICK event.</summary>
 	public event EventHandler<StyledTextEvent>? IndicatorClick {
-		add => AddHandler(EventType.StyledTextIndicatorClick, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextIndicatorClick, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlIndicatorClick, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlIndicatorClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_INDICATOR_RELEASE event.</summary>
-	public event EventHandler<StyledTextEvent>? IndicatorRelease {
-		add => AddHandler(EventType.StyledTextIndicatorRelease, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextIndicatorRelease, StandardId.Any, StandardId.Any, value);
+	public event EventHandler<StyledTextEvent>? IndicatorReleased {
+		add => AddHandler(EventType.StyledTextCtrlIndicatorReleased, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlIndicatorReleased, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_MACRORECORD event.</summary>
-	public event EventHandler<StyledTextEvent>? MacroRecord {
-		add => AddHandler(EventType.StyledTextMacroRecord, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextMacroRecord, StandardId.Any, StandardId.Any, value);
+	public event EventHandler<StyledTextEvent>? MacroRecorded {
+		add => AddHandler(EventType.StyledTextCtrlMacroRecorded, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlMacroRecorded, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_MARGINCLICK event.</summary>
 	public event EventHandler<StyledTextEvent>? MarginClick {
-		add => AddHandler(EventType.StyledTextMarginClick, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextMarginClick, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlMarginClick, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlMarginClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_MARGIN_RIGHT_CLICK event.</summary>
 	public event EventHandler<StyledTextEvent>? MarginRightClick {
-		add => AddHandler(EventType.StyledTextMarginRightClick, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextMarginRightClick, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlMarginRightClick, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlMarginRightClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_MODIFIED event.</summary>
 	public event EventHandler<StyledTextEvent>? Modified {
-		add => AddHandler(EventType.StyledTextModified, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextModified, StandardId.Any, StandardId.Any, value);
-	}
-
-	/// <summary>Process a wxEVT_STC_NEEDSHOWN event.</summary>
-	public event EventHandler<StyledTextEvent>? NeedShown {
-		add => AddHandler(EventType.StyledTextNeedShown, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextNeedShown, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlModified, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlModified, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_PAINTED event.</summary>
 	public event EventHandler<StyledTextEvent>? Painted {
-		add => AddHandler(EventType.StyledTextPainted, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextPainted, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlPainted, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlPainted, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_ROMODIFYATTEMPT event.</summary>
 	public event EventHandler<StyledTextEvent>? ReadOnlyModifyAttempt {
-		add => AddHandler(EventType.StyledTextReadOnlyModifyAttempt, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextReadOnlyModifyAttempt, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlReadOnlyModifyAttempt, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlReadOnlyModifyAttempt, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_SAVEPOINTLEFT event.</summary>
 	public event EventHandler<StyledTextEvent>? SavePointLeft {
-		add => AddHandler(EventType.StyledTextSavePointLeft, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextSavePointLeft, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlSavePointLeft, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlSavePointLeft, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_SAVEPOINTREACHED event.</summary>
 	public event EventHandler<StyledTextEvent>? SavePointReached {
-		add => AddHandler(EventType.StyledTextSavePointReached, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextSavePointReached, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlSavePointReached, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlSavePointReached, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>Process a wxEVT_STC_START_DRAG event.</summary>
-	public event EventHandler<StyledTextEvent>? StartDrag {
-		add => AddHandler(EventType.StyledTextStartDrag, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextStartDrag, StandardId.Any, StandardId.Any, value);
+	/// <summary>Process a wxEVT_STC_NEEDSHOWN event.</summary>
+	public event EventHandler<StyledTextEvent>? ShowNeeded {
+		add => AddHandler(EventType.StyledTextCtrlShowNeeded, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlShowNeeded, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_STYLENEEDED event.</summary>
 	public event EventHandler<StyledTextEvent>? StyleNeeded {
-		add => AddHandler(EventType.StyledTextStyleNeeded, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextStyleNeeded, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlStyleNeeded, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlStyleNeeded, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_DO_DROP event.</summary>
 	public event EventHandler<StyledTextEvent>? TextDropping {
-		add => AddHandler(EventType.StyledTextTextDropping, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextTextDropping, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlTextDropping, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlTextDropping, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_UPDATEUI event.</summary>
 	public event EventHandler<StyledTextEvent>? UIUpdated {
-		add => AddHandler(EventType.StyledTextUpdateUI, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextUpdateUI, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlUIUpdated, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlUIUpdated, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_USERLISTSELECTION event.</summary>
 	public event EventHandler<StyledTextEvent>? UserListSelected {
-		add => AddHandler(EventType.StyledTextUserListSelection, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextUserListSelection, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlUserListSelected, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlUserListSelected, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_ZOOM event.</summary>
 	public event EventHandler<StyledTextEvent>? Zoomed {
-		add => AddHandler(EventType.StyledTextZoom, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextZoom, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.StyledTextCtrlZoomed, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlZoomed, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Add a selection.</summary>
@@ -1231,7 +1237,7 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void AutoCompComplete() => WxKitNative.StyledTextCtrlAutoCompComplete(Native);
 
 	/// <summary>Retrieve the position of the caret when the auto-completion list was displayed.</summary>
-	public int AutoCompPosStart() => WxKitNative.StyledTextCtrlAutoCompPosStart(Native);
+	public int AutoCompPositionStart() => WxKitNative.StyledTextCtrlAutoCompPosStart(Native);
 
 	/// <summary>Select the item in the auto-completion list that starts with a string.</summary>
 	public void AutoCompSelect(string select) {
@@ -1275,13 +1281,13 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void BraceBadLight(int position) => WxKitNative.StyledTextCtrlBraceBadLight(Native, position);
 
 	/// <summary>Use specified indicator to highlight non matching brace instead of changing its style.</summary>
-	public void BraceBadLightIndicator(bool useSetting, int indicator) => WxKitNative.StyledTextCtrlBraceBadLightIndicator(Native, useSetting ? (byte)1 : (byte)0, indicator);
+	public void BraceBadLightIndicator(int? indicator) => WxKitNative.StyledTextCtrlBraceBadLightIndicator(Native, indicator is not null ? (byte)1 : (byte)0, indicator.GetValueOrDefault());
 
 	/// <summary>Highlight the characters at two positions.</summary>
-	public void BraceHighlight(int posA, int posB) => WxKitNative.StyledTextCtrlBraceHighlight(Native, posA, posB);
+	public void BraceHighlight(int positionA, int positionB) => WxKitNative.StyledTextCtrlBraceHighlight(Native, positionA, positionB);
 
 	/// <summary>Use specified indicator to highlight matching braces instead of changing their style.</summary>
-	public void BraceHighlightIndicator(bool useSetting, int indicator) => WxKitNative.StyledTextCtrlBraceHighlightIndicator(Native, useSetting ? (byte)1 : (byte)0, indicator);
+	public void BraceHighlightIndicator(int? indicator) => WxKitNative.StyledTextCtrlBraceHighlightIndicator(Native, indicator is not null ? (byte)1 : (byte)0, indicator.GetValueOrDefault());
 
 	/// <summary>Find the position of a matching brace or wxSTC_INVALID_POSITION if no match.</summary>
 	public int BraceMatch(int position, int maxReStyle = 0) => WxKitNative.StyledTextCtrlBraceMatch(Native, position, maxReStyle);
@@ -1293,13 +1299,13 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void CallTipCancel() => WxKitNative.StyledTextCtrlCallTipCancel(Native);
 
 	/// <summary>Set the background colour for the call tip.</summary>
-	public void CallTipSetBackground(Color? back) => WxKitNative.StyledTextCtrlCallTipSetBackground(Native, global::WxKit.Color.ToNative(back));
+	public void CallTipSetBackground(Color? background) => WxKitNative.StyledTextCtrlCallTipSetBackground(Native, global::WxKit.Color.ToNative(background));
 
 	/// <summary>Set the foreground colour for the call tip.</summary>
-	public void CallTipSetForeground(Color? fore) => WxKitNative.StyledTextCtrlCallTipSetForeground(Native, global::WxKit.Color.ToNative(fore));
+	public void CallTipSetForeground(Color? foreground) => WxKitNative.StyledTextCtrlCallTipSetForeground(Native, global::WxKit.Color.ToNative(foreground));
 
 	/// <summary>Set the foreground colour for the highlighted part of the call tip.</summary>
-	public void CallTipSetForegroundHighlight(Color? fore) => WxKitNative.StyledTextCtrlCallTipSetForegroundHighlight(Native, global::WxKit.Color.ToNative(fore));
+	public void CallTipSetForegroundHighlight(Color? foreground) => WxKitNative.StyledTextCtrlCallTipSetForegroundHighlight(Native, global::WxKit.Color.ToNative(foreground));
 
 	/// <summary>Highlight a segment of the definition.</summary>
 	public void CallTipSetHighlight(int highlightStart, int highlightEnd) => WxKitNative.StyledTextCtrlCallTipSetHighlight(Native, highlightStart, highlightEnd);
@@ -1385,10 +1391,10 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void ClearTabStops(int line) => WxKitNative.StyledTextCtrlClearTabStops(Native, line);
 
 	/// <summary>When key+modifier combination keyDefinition is pressed perform sciCommand.</summary>
-	public void CmdKeyAssign(int key, StyledTextKeyModifiers modifiers, StyledTextCommand command) => WxKitNative.StyledTextCtrlCmdKeyAssign(Native, key, (int)modifiers, (int)command);
+	public void CmdKeyAssign(StyledTextKey key, StyledTextKeyModifiers modifiers, StyledTextCommand command) => WxKitNative.StyledTextCtrlCmdKeyAssign(Native, (int)key, (int)modifiers, (int)command);
 
 	/// <summary>When key+modifier combination keyDefinition is pressed do nothing.</summary>
-	public void CmdKeyClear(int key, StyledTextKeyModifiers modifiers) => WxKitNative.StyledTextCtrlCmdKeyClear(Native, key, (int)modifiers);
+	public void CmdKeyClear(StyledTextKey key, StyledTextKeyModifiers modifiers) => WxKitNative.StyledTextCtrlCmdKeyClear(Native, (int)key, (int)modifiers);
 
 	/// <summary>Drop all key mappings.</summary>
 	public void CmdKeyClearAll() => WxKitNative.StyledTextCtrlCmdKeyClearAll(Native);
@@ -1478,14 +1484,14 @@ public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Where styles are duplicated by a feature such as active/inactive code return the distance between the two types.</summary>
 	public int DistanceToSecondaryStyles() => WxKitNative.StyledTextCtrlDistanceToSecondaryStyles(Native);
 
-	/// <summary>Find the document line of a display line taking hidden lines into account.</summary>
-	public int DocLineFromVisible(int displayLine) => WxKitNative.StyledTextCtrlDocLineFromVisible(Native, displayLine);
-
 	/// <summary>Move caret to last position in document.</summary>
 	public void DocumentEnd() => WxKitNative.StyledTextCtrlDocumentEnd(Native);
 
 	/// <summary>Move caret to last position in document extending selection to new caret position.</summary>
 	public void DocumentEndExtend() => WxKitNative.StyledTextCtrlDocumentEndExtend(Native);
+
+	/// <summary>Find the document line of a display line taking hidden lines into account.</summary>
+	public int DocumentLineFromVisible(int displayLine) => WxKitNative.StyledTextCtrlDocLineFromVisible(Native, displayLine);
 
 	/// <summary>Move caret to first position in document.</summary>
 	public void DocumentStart() => WxKitNative.StyledTextCtrlDocumentStart(Native);
@@ -1601,10 +1607,10 @@ public unsafe partial class StyledTextCtrl : Control {
 	public int GetLineLength(int lineNumber) => WxKitNative.StyledTextCtrlGetLineLength(Native, lineNumber);
 
 	/// <summary>Retrieve the position of the end of the selection at the given line (wxSTC_INVALID_POSITION if no selection on this line).</summary>
-	public int GetLineSelEndPosition(int line) => WxKitNative.StyledTextCtrlGetLineSelEndPosition(Native, line);
+	public int GetLineSelectionEndPosition(int line) => WxKitNative.StyledTextCtrlGetLineSelEndPosition(Native, line);
 
 	/// <summary>Retrieve the position of the start of the selection at the given line (wxSTC_INVALID_POSITION if no selection on this line).</summary>
-	public int GetLineSelStartPosition(int line) => WxKitNative.StyledTextCtrlGetLineSelStartPosition(Native, line);
+	public int GetLineSelectionStartPosition(int line) => WxKitNative.StyledTextCtrlGetLineSelStartPosition(Native, line);
 
 	/// <summary>Retrieve the extra styling information for a line.</summary>
 	public int GetLineState(int line) => WxKitNative.StyledTextCtrlGetLineState(Native, line);
@@ -1619,7 +1625,7 @@ public unsafe partial class StyledTextCtrl : Control {
 	public Color? GetMarginBackground(int margin) => global::WxKit.Color.FromNative(WxKitNative.StyledTextCtrlGetMarginBackground(Native, margin));
 
 	/// <summary>Retrieve the cursor shown in a margin.</summary>
-	public int GetMarginCursor(int margin) => WxKitNative.StyledTextCtrlGetMarginCursor(Native, margin);
+	public StyledTextCursor GetMarginCursor(int margin) => (StyledTextCursor)WxKitNative.StyledTextCtrlGetMarginCursor(Native, margin);
 
 	/// <summary>Retrieve the marker mask of a margin.</summary>
 	public int GetMarginMask(int margin) => WxKitNative.StyledTextCtrlGetMarginMask(Native, margin);
@@ -1720,10 +1726,10 @@ public unsafe partial class StyledTextCtrl : Control {
 	public string GetTag(int tagNumber) => NativeString.Take(WxKitNative.StyledTextCtrlGetTag(Native, tagNumber));
 
 	/// <summary>Set caret to start of a line and ensure it is visible.</summary>
-	public void GotoLine(int line) => WxKitNative.StyledTextCtrlGotoLine(Native, line);
+	public void GoToLine(int line) => WxKitNative.StyledTextCtrlGotoLine(Native, line);
 
 	/// <summary>Set caret to a position and ensure it is visible.</summary>
-	public void GotoPos(int caret) => WxKitNative.StyledTextCtrlGotoPos(Native, caret);
+	public void GoToPosition(int caret) => WxKitNative.StyledTextCtrlGotoPos(Native, caret);
 
 	/// <summary>Make a range of lines invisible.</summary>
 	public void HideLines(int lineStart, int lineEnd) => WxKitNative.StyledTextCtrlHideLines(Native, lineStart, lineEnd);
@@ -1803,10 +1809,10 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void IndicatorSetFlags(int indicator, StyledTextIndicatorFlags flags) => WxKitNative.StyledTextCtrlIndicatorSetFlags(Native, indicator, (int)flags);
 
 	/// <summary>Set the foreground colour of an indicator.</summary>
-	public void IndicatorSetForeground(int indicator, Color? fore) => WxKitNative.StyledTextCtrlIndicatorSetForeground(Native, indicator, global::WxKit.Color.ToNative(fore));
+	public void IndicatorSetForeground(int indicator, Color? foreground) => WxKitNative.StyledTextCtrlIndicatorSetForeground(Native, indicator, global::WxKit.Color.ToNative(foreground));
 
 	/// <summary>Set the foreground hover colour of an indicator.</summary>
-	public void IndicatorSetHoverForeground(int indicator, Color? fore) => WxKitNative.StyledTextCtrlIndicatorSetHoverForeground(Native, indicator, global::WxKit.Color.ToNative(fore));
+	public void IndicatorSetHoverForeground(int indicator, Color? foreground) => WxKitNative.StyledTextCtrlIndicatorSetHoverForeground(Native, indicator, global::WxKit.Color.ToNative(foreground));
 
 	/// <summary>Set a hover indicator to plain, squiggle or TT.</summary>
 	public void IndicatorSetHoverStyle(int indicator, StyledTextIndicatorStyle indicatorStyle) => WxKitNative.StyledTextCtrlIndicatorSetHoverStyle(Native, indicator, (int)indicatorStyle);
@@ -2011,13 +2017,13 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void MarkerSetAlpha(int markerNumber, int alpha) => WxKitNative.StyledTextCtrlMarkerSetAlpha(Native, markerNumber, alpha);
 
 	/// <summary>Set the background colour used for a particular marker number.</summary>
-	public void MarkerSetBackground(int markerNumber, Color? back) => WxKitNative.StyledTextCtrlMarkerSetBackground(Native, markerNumber, global::WxKit.Color.ToNative(back));
+	public void MarkerSetBackground(int markerNumber, Color? background) => WxKitNative.StyledTextCtrlMarkerSetBackground(Native, markerNumber, global::WxKit.Color.ToNative(background));
 
 	/// <summary>Set the background colour used for a particular marker number when its folding block is selected.</summary>
-	public void MarkerSetBackgroundSelected(int markerNumber, Color? back) => WxKitNative.StyledTextCtrlMarkerSetBackgroundSelected(Native, markerNumber, global::WxKit.Color.ToNative(back));
+	public void MarkerSetBackgroundSelected(int markerNumber, Color? background) => WxKitNative.StyledTextCtrlMarkerSetBackgroundSelected(Native, markerNumber, global::WxKit.Color.ToNative(background));
 
 	/// <summary>Set the foreground colour used for a particular marker number.</summary>
-	public void MarkerSetForeground(int markerNumber, Color? fore) => WxKitNative.StyledTextCtrlMarkerSetForeground(Native, markerNumber, global::WxKit.Color.ToNative(fore));
+	public void MarkerSetForeground(int markerNumber, Color? foreground) => WxKitNative.StyledTextCtrlMarkerSetForeground(Native, markerNumber, global::WxKit.Color.ToNative(foreground));
 
 	/// <summary>Move the caret inside current view if it's not there already.</summary>
 	public void MoveCaretInsideView() => WxKitNative.StyledTextCtrlMoveCaretInsideView(Native);
@@ -2227,10 +2233,10 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void SelectionDuplicate() => WxKitNative.StyledTextCtrlSelectionDuplicate(Native);
 
 	/// <summary>Set the background colour of additional selections.</summary>
-	public void SetAdditionalSelBackground(Color? back) => WxKitNative.StyledTextCtrlSetAdditionalSelBackground(Native, global::WxKit.Color.ToNative(back));
+	public void SetAdditionalSelectionBackground(Color? background) => WxKitNative.StyledTextCtrlSetAdditionalSelBackground(Native, global::WxKit.Color.ToNative(background));
 
 	/// <summary>Set the foreground colour of additional selections.</summary>
-	public void SetAdditionalSelForeground(Color? fore) => WxKitNative.StyledTextCtrlSetAdditionalSelForeground(Native, global::WxKit.Color.ToNative(fore));
+	public void SetAdditionalSelectionForeground(Color? foreground) => WxKitNative.StyledTextCtrlSetAdditionalSelForeground(Native, global::WxKit.Color.ToNative(foreground));
 
 	/// <summary>Reset the set of characters for whitespace and word characters to the defaults.</summary>
 	public void SetCharsDefault() => WxKitNative.StyledTextCtrlSetCharsDefault(Native);
@@ -2251,22 +2257,16 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void SetFoldLevel(int line, int level) => WxKitNative.StyledTextCtrlSetFoldLevel(Native, line, level);
 
 	/// <summary>Set one of the colours used as a chequerboard pattern in the fold margin.</summary>
-	public void SetFoldMarginColor(bool useSetting, Color? back) => WxKitNative.StyledTextCtrlSetFoldMarginColour(Native, useSetting ? (byte)1 : (byte)0, global::WxKit.Color.ToNative(back));
+	public void SetFoldMarginColor(Color? background) => WxKitNative.StyledTextCtrlSetFoldMarginColour(Native, background is not null ? (byte)1 : (byte)0, global::WxKit.Color.ToNative(background.GetValueOrDefault()));
 
 	/// <summary>Set the other colour used as a chequerboard pattern in the fold margin.</summary>
-	public void SetFoldMarginHiColor(bool useSetting, Color? fore) => WxKitNative.StyledTextCtrlSetFoldMarginHiColour(Native, useSetting ? (byte)1 : (byte)0, global::WxKit.Color.ToNative(fore));
+	public void SetFoldMarginHighlightColor(Color? foreground) => WxKitNative.StyledTextCtrlSetFoldMarginHiColour(Native, foreground is not null ? (byte)1 : (byte)0, global::WxKit.Color.ToNative(foreground.GetValueOrDefault()));
 
 	/// <summary>Set the horizontal scrollbar to use instead of the one that's built-in.</summary>
-	public void SetHScrollBar(ScrollBar bar) {
+	public void SetHorizontalScrollBar(ScrollBar bar) {
 		ArgumentNullException.ThrowIfNull(bar);
 		WxKitNative.StyledTextCtrlSetHScrollBar(Native, (WxkWindow*)bar.Native);
 	}
-
-	/// <summary>Set a back colour for active hotspots.</summary>
-	public void SetHotspotActiveBackground(bool useSetting, Color? back) => WxKitNative.StyledTextCtrlSetHotspotActiveBackground(Native, useSetting ? (byte)1 : (byte)0, global::WxKit.Color.ToNative(back));
-
-	/// <summary>Set a fore colour for active hotspots.</summary>
-	public void SetHotspotActiveForeground(bool useSetting, Color? fore) => WxKitNative.StyledTextCtrlSetHotspotActiveForeground(Native, useSetting ? (byte)1 : (byte)0, global::WxKit.Color.ToNative(fore));
 
 	/// <summary>Set the identifiers that are shown in a particular style.</summary>
 	public void SetIdentifiers(int style, string identifiers) {
@@ -2294,10 +2294,10 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void SetLineState(int line, int state) => WxKitNative.StyledTextCtrlSetLineState(Native, line, state);
 
 	/// <summary>Set the background colour of a margin.</summary>
-	public void SetMarginBackground(int margin, Color? back) => WxKitNative.StyledTextCtrlSetMarginBackground(Native, margin, global::WxKit.Color.ToNative(back));
+	public void SetMarginBackground(int margin, Color? background) => WxKitNative.StyledTextCtrlSetMarginBackground(Native, margin, global::WxKit.Color.ToNative(background));
 
 	/// <summary>Set the cursor shown when the mouse is inside a margin.</summary>
-	public void SetMarginCursor(int margin, int cursor) => WxKitNative.StyledTextCtrlSetMarginCursor(Native, margin, cursor);
+	public void SetMarginCursor(int margin, StyledTextCursor cursor) => WxKitNative.StyledTextCtrlSetMarginCursor(Native, margin, (int)cursor);
 
 	/// <summary>Set a mask that determines which markers are displayed in a margin.</summary>
 	public void SetMarginMask(int margin, int mask) => WxKitNative.StyledTextCtrlSetMarginMask(Native, margin, mask);
@@ -2343,14 +2343,14 @@ public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Remember the current position in the undo history as the position at which the document was saved.</summary>
 	public void SetSavePoint() => WxKitNative.StyledTextCtrlSetSavePoint(Native);
 
-	/// <summary>Set the background colour of the main and additional selections and whether to use this setting.</summary>
-	public void SetSelBackground(bool useSetting, Color? back) => WxKitNative.StyledTextCtrlSetSelBackground(Native, useSetting ? (byte)1 : (byte)0, global::WxKit.Color.ToNative(back));
-
-	/// <summary>Set the foreground colour of the main and additional selections and whether to use this setting.</summary>
-	public void SetSelForeground(bool useSetting, Color? fore) => WxKitNative.StyledTextCtrlSetSelForeground(Native, useSetting ? (byte)1 : (byte)0, global::WxKit.Color.ToNative(fore));
-
 	/// <summary>Selects the text starting at the first position up to (but not including) the character at the last position.</summary>
 	public void SetSelection(int from, int to) => WxKitNative.StyledTextCtrlSetSelection(Native, from, to);
+
+	/// <summary>Set the background colour of the main and additional selections and whether to use this setting.</summary>
+	public void SetSelectionBackground(Color? background) => WxKitNative.StyledTextCtrlSetSelBackground(Native, background is not null ? (byte)1 : (byte)0, global::WxKit.Color.ToNative(background.GetValueOrDefault()));
+
+	/// <summary>Set the foreground colour of the main and additional selections and whether to use this setting.</summary>
+	public void SetSelectionForeground(Color? foreground) => WxKitNative.StyledTextCtrlSetSelForeground(Native, foreground is not null ? (byte)1 : (byte)0, global::WxKit.Color.ToNative(foreground.GetValueOrDefault()));
 
 	/// <summary>Set the anchor position of the nth selection.</summary>
 	public void SetSelectionNAnchor(int selection, int anchor) => WxKitNative.StyledTextCtrlSetSelectionNAnchor(Native, selection, anchor);
@@ -2377,7 +2377,7 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void SetTargetRange(int start, int end) => WxKitNative.StyledTextCtrlSetTargetRange(Native, start, end);
 
 	/// <summary>Set the vertical scrollbar to use instead of the one that's built-in.</summary>
-	public void SetVScrollBar(ScrollBar bar) {
+	public void SetVerticalScrollBar(ScrollBar bar) {
 		ArgumentNullException.ThrowIfNull(bar);
 		WxKitNative.StyledTextCtrlSetVScrollBar(Native, (WxkWindow*)bar.Native);
 	}
@@ -2386,10 +2386,10 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void SetVisiblePolicy(StyledTextVisiblePolicy visiblePolicy, int visibleSlop) => WxKitNative.StyledTextCtrlSetVisiblePolicy(Native, (int)visiblePolicy, visibleSlop);
 
 	/// <summary>Set the background colour of all whitespace and whether to use this setting.</summary>
-	public void SetWhitespaceBackground(bool useSetting, Color? back) => WxKitNative.StyledTextCtrlSetWhitespaceBackground(Native, useSetting ? (byte)1 : (byte)0, global::WxKit.Color.ToNative(back));
+	public void SetWhitespaceBackground(Color? background) => WxKitNative.StyledTextCtrlSetWhitespaceBackground(Native, background is not null ? (byte)1 : (byte)0, global::WxKit.Color.ToNative(background.GetValueOrDefault()));
 
 	/// <summary>Set the foreground colour of all whitespace and whether to use this setting.</summary>
-	public void SetWhitespaceForeground(bool useSetting, Color? fore) => WxKitNative.StyledTextCtrlSetWhitespaceForeground(Native, useSetting ? (byte)1 : (byte)0, global::WxKit.Color.ToNative(fore));
+	public void SetWhitespaceForeground(Color? foreground) => WxKitNative.StyledTextCtrlSetWhitespaceForeground(Native, foreground is not null ? (byte)1 : (byte)0, global::WxKit.Color.ToNative(foreground.GetValueOrDefault()));
 
 	/// <summary>Set the way the caret is kept visible when going sideways.</summary>
 	public void SetXCaretPolicy(StyledTextCaretPolicy caretPolicy, int caretSlop) => WxKitNative.StyledTextCtrlSetXCaretPolicy(Native, (int)caretPolicy, caretSlop);
@@ -2463,9 +2463,6 @@ public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Get the size of characters of a style.</summary>
 	public int StyleGetSize(int style) => WxKitNative.StyledTextCtrlStyleGetSize(Native, style);
 
-	/// <summary>Get the size of characters of a style in points multiplied by 100.</summary>
-	public int StyleGetSizeFractional(int style) => WxKitNative.StyledTextCtrlStyleGetSizeFractional(Native, style);
-
 	/// <summary>Get is a style underlined or not.</summary>
 	public bool StyleGetUnderline(int style) => WxKitNative.StyledTextCtrlStyleGetUnderline(Native, style) != 0;
 
@@ -2473,13 +2470,13 @@ public unsafe partial class StyledTextCtrl : Control {
 	public bool StyleGetVisible(int style) => WxKitNative.StyledTextCtrlStyleGetVisible(Native, style) != 0;
 
 	/// <summary>Get the weight of characters of a style.</summary>
-	public int StyleGetWeight(int style) => WxKitNative.StyledTextCtrlStyleGetWeight(Native, style);
+	public FontWeight StyleGetWeight(int style) => (FontWeight)WxKitNative.StyledTextCtrlStyleGetWeight(Native, style);
 
 	/// <summary>Reset the default style to its state at startup.</summary>
 	public void StyleResetDefault() => WxKitNative.StyledTextCtrlStyleResetDefault(Native);
 
 	/// <summary>Set the background colour of a style.</summary>
-	public void StyleSetBackground(int style, Color? back) => WxKitNative.StyledTextCtrlStyleSetBackground(Native, style, global::WxKit.Color.ToNative(back));
+	public void StyleSetBackground(int style, Color? background) => WxKitNative.StyledTextCtrlStyleSetBackground(Native, style, global::WxKit.Color.ToNative(background));
 
 	/// <summary>Set a style to be bold or not.</summary>
 	public void StyleSetBold(int style, bool bold) => WxKitNative.StyledTextCtrlStyleSetBold(Native, style, bold ? (byte)1 : (byte)0);
@@ -2522,7 +2519,7 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void StyleSetFontEncoding(int style, FontEncoding encoding) => WxKitNative.StyledTextCtrlStyleSetFontEncoding(Native, style, (int)encoding);
 
 	/// <summary>Set the foreground colour of a style.</summary>
-	public void StyleSetForeground(int style, Color? fore) => WxKitNative.StyledTextCtrlStyleSetForeground(Native, style, global::WxKit.Color.ToNative(fore));
+	public void StyleSetForeground(int style, Color? foreground) => WxKitNative.StyledTextCtrlStyleSetForeground(Native, style, global::WxKit.Color.ToNative(foreground));
 
 	/// <summary>Set a style to be a hotspot or not.</summary>
 	public void StyleSetHotSpot(int style, bool hotSpot) => WxKitNative.StyledTextCtrlStyleSetHotSpot(Native, style, hotSpot ? (byte)1 : (byte)0);
@@ -2532,9 +2529,6 @@ public unsafe partial class StyledTextCtrl : Control {
 
 	/// <summary>Set the size of characters of a style.</summary>
 	public void StyleSetSize(int style, int sizePoints) => WxKitNative.StyledTextCtrlStyleSetSize(Native, style, sizePoints);
-
-	/// <summary>Set the size of characters of a style.</summary>
-	public void StyleSetSizeFractional(int style, int sizeHundredthPoints) => WxKitNative.StyledTextCtrlStyleSetSizeFractional(Native, style, sizeHundredthPoints);
 
 	/// <summary>Extract style settings from a spec-string which is composed of one or more of the following comma separated elements:</summary>
 	public void StyleSetSpec(int styleNumber, string spec) {
@@ -2551,7 +2545,7 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void StyleSetVisible(int style, bool visible) => WxKitNative.StyledTextCtrlStyleSetVisible(Native, style, visible ? (byte)1 : (byte)0);
 
 	/// <summary>Set the weight of characters of a style.</summary>
-	public void StyleSetWeight(int style, int weight) => WxKitNative.StyledTextCtrlStyleSetWeight(Native, style, weight);
+	public void StyleSetWeight(int style, FontWeight weight) => WxKitNative.StyledTextCtrlStyleSetWeight(Native, style, (int)weight);
 
 	/// <summary>Swap that caret and anchor of the main selection.</summary>
 	public void SwapMainAnchorCaret() => WxKitNative.StyledTextCtrlSwapMainAnchorCaret(Native);
@@ -2645,7 +2639,7 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void VerticalCenterCaret() => WxKitNative.StyledTextCtrlVerticalCentreCaret(Native);
 
 	/// <summary>Find the display line of a document line taking hidden lines into account.</summary>
-	public int VisibleFromDocLine(int docLine) => WxKitNative.StyledTextCtrlVisibleFromDocLine(Native, docLine);
+	public int VisibleFromDocumentLine(int documentLine) => WxKitNative.StyledTextCtrlVisibleFromDocLine(Native, documentLine);
 
 	/// <summary>Get position of end of word.</summary>
 	public int WordEndPosition(int position, bool onlyWordCharacters) => WxKitNative.StyledTextCtrlWordEndPosition(Native, position, onlyWordCharacters ? (byte)1 : (byte)0);
@@ -2690,7 +2684,7 @@ public unsafe partial class StyledTextCtrl : Control {
 	public int WordStartPosition(int position, bool onlyWordCharacters) => WxKitNative.StyledTextCtrlWordStartPosition(Native, position, onlyWordCharacters ? (byte)1 : (byte)0);
 
 	/// <summary>The number of display lines needed to wrap a document line.</summary>
-	public int WrapCount(int docLine) => WxKitNative.StyledTextCtrlWrapCount(Native, docLine);
+	public int WrapCount(int documentLine) => WxKitNative.StyledTextCtrlWrapCount(Native, documentLine);
 
 	/// <summary>Writes the text into the text control at the current insertion position.</summary>
 	public void WriteText(string text) {

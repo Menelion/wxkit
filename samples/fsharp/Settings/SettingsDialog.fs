@@ -42,7 +42,7 @@ type SettingsDialog(parent: Window, settings: AppSettings) as this =
         use chosen = settings.Font |> Option.map (fun description -> new Font(description)) |> Option.toObj
         new FontPickerCtrl(general, chosen)
     let recentLabel = new StaticText(general, tr "&Recent files to remember:")
-    let recentFiles = new SpinCtrl(general, min = 0, max = 50, initial = settings.RecentFiles)
+    let recentFiles = new SpinCtrl(general, settings.RecentFiles, min = 0, max = 50)
     // The user's preferred language comes first, and then each one there is a catalog for, named in
     // itself. None stands for the user's preferred language.
     let languages = (None, tr "The system's language") :: [ for code, name in Languages.available () -> Some code, name ]
@@ -75,7 +75,6 @@ type SettingsDialog(parent: Window, settings: AppSettings) as this =
                     field recentLabel recentFiles
                     field languageLabel language
                 }
-                |> section
                 |> fill
                 startWithSystem
             }
@@ -83,21 +82,21 @@ type SettingsDialog(parent: Window, settings: AppSettings) as this =
         folders.Sizer <-
             column {
                 documentsLabel
-                item documents |> fill
+                documents |> fill
             }
         pages.AddPage(folders, tr "Folders") |> ignore
         notifications.SetScrollRate(0, 10)
         for box in events do
             group.Add(box, SizerFlags.Default.Border(Direction.Top ||| Direction.Bottom)) |> ignore
-        notifications.Sizer <- column { section group |> grow }
+        notifications.Sizer <- column { group |> grow }
         pages.AddPage(notifications, tr "Notifications") |> ignore
         // OK and Cancel, in the order and with the labels the platform uses, which wxWidgets
         // translates itself.
         let buttons = this.CreateStdDialogButtonSizer(DialogButtons.Ok ||| DialogButtons.Cancel)
         this.Sizer <-
             column {
-                item pages |> grow
-                section buttons |> fill |> border (Direction.Left ||| Direction.Right ||| Direction.Bottom)
+                pages |> grow
+                buttons |> fill |> border (Direction.Left ||| Direction.Right ||| Direction.Bottom)
             }
         this.Size <- Size(560, 480)
         name.SetFocus()

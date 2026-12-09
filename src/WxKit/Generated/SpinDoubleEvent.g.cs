@@ -10,5 +10,5 @@ public unsafe partial class SpinDoubleEvent : NotifyEvent {
 	}
 
 	/// <summary>Returns the value associated with this spin control event.</summary>
-	public double Value => WxKitNative.SpinDoubleEventGetValue(Handle);
+	public new double Value => WxKitNative.SpinDoubleEventGetValue(Handle);
 }

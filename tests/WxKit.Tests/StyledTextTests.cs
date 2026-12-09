@@ -1,6 +1,6 @@
 namespace WxKit.Tests;
 
-// The styled text control, Scintilla, with its constants in Stc.
+// The styled text control, Scintilla, with its constants in StyledText.
 public class StyledTextTests {
 	[Fact]
 	public Task EditsText() => Gui.WithFrame(frame => {
@@ -10,7 +10,7 @@ public class StyledTextTests {
 		Assert.Equal(2, editor.LineCount);
 		editor.AppendText("\nthird line");
 		Assert.Equal(3, editor.LineCount);
-		editor.GotoLine(2);
+		editor.GoToLine(2);
 		Assert.Equal(2, editor.CurrentLine);
 		Assert.Equal(editor.Value.Length, editor.LastPosition);
 	});
@@ -21,7 +21,7 @@ public class StyledTextTests {
 		editor.Lexer = StyledTextLexer.Python;
 		Assert.Equal(StyledTextLexer.Python, editor.Lexer);
 		editor.SetKeyWords(0, "def class return");
-		editor.StyleSetForeground(StyledText.PWord, new Color(0, 0, 255));
+		editor.StyleSetForeground(StyledText.PythonWord, new Color(0, 0, 255));
 		editor.SetMarginType(0, StyledTextMarginType.Number);
 		editor.SetMarginWidth(0, 40);
 		editor.Value = "def f():\n    return 1\n";
@@ -54,13 +54,53 @@ public class StyledTextTests {
 		Assert.Equal(8, editor.FindText(1, editor.LastPosition, "one", StyledTextFindFlags.WholeWord));
 		editor.MarkerDefine(1, StyledTextMarkerSymbol.Arrow);
 		Assert.Equal(StyledTextMarkerSymbol.Arrow, editor.GetMarkerSymbolDefined(1));
-		editor.CmdKeyAssign('Q', StyledTextKeyModifiers.Control, StyledTextCommand.LineDelete);
+		editor.CmdKeyAssign((StyledTextKey)'Q', StyledTextKeyModifiers.Control, StyledTextCommand.LineDelete);
+		editor.CmdKeyClear(StyledTextKey.Down, StyledTextKeyModifiers.Shift);
 		editor.CmdKeyExecute(StyledTextCommand.DocumentEnd);
 		Assert.Equal(editor.LastPosition, editor.InsertionPoint);
 		Assert.True(editor.IsSelectionEmpty);
 		Assert.Equal(1, editor.SelectionCount);
 		editor.AnnotationVisible = StyledTextAnnotationVisible.Boxed;
 		Assert.Equal(StyledTextAnnotationVisible.Boxed, editor.AnnotationVisible);
+	});
+
+	// A command is assigned to a key by Scintilla's own codes, which differ from KeyCode's, so
+	// passing a KeyCode assigned none.
+	[Fact]
+	public void NumbersKeysAsScintillaDoes() {
+		Assert.Equal(300, (int)StyledTextKey.Down);
+		Assert.Equal(308, (int)StyledTextKey.Delete);
+		Assert.Equal(7, (int)StyledTextKey.Escape);
+		Assert.Equal(306, (int)StyledTextKey.PageUp);
+		Assert.NotEqual((int)KeyCode.Down, (int)StyledTextKey.Down);
+		Assert.Equal('A', (int)(StyledTextKey)'A');
+	}
+
+	// A color that isn't used is null, and a time that never comes is Timeout.InfiniteTimeSpan.
+	[Fact]
+	public Task TakesColorsTimesAndSizesAsTheirTypes() => Gui.WithFrame(frame => {
+		StyledTextCtrl editor = new(frame) { Value = "text" };
+		editor.SetSelectionBackground(new Color(255, 255, 0));
+		editor.SetSelectionBackground(null);
+		editor.HotSpotActiveForeground = new Color(0, 0, 255);
+		Assert.Equal(new Color(0, 0, 255), editor.HotSpotActiveForeground);
+		editor.HotSpotActiveForeground = null;
+		editor.BraceHighlightIndicator(8);
+		editor.BraceHighlightIndicator(null);
+		editor.MouseDwellTime = TimeSpan.FromMilliseconds(500);
+		Assert.Equal(TimeSpan.FromMilliseconds(500), editor.MouseDwellTime);
+		editor.MouseDwellTime = Timeout.InfiniteTimeSpan;
+		Assert.Equal(Timeout.InfiniteTimeSpan, editor.MouseDwellTime);
+		editor.CaretPeriod = TimeSpan.FromMilliseconds(250);
+		Assert.Equal(TimeSpan.FromMilliseconds(250), editor.CaretPeriod);
+		editor.StyleSetWeight(StyledText.StyleDefault, FontWeight.SemiBold);
+		Assert.Equal(FontWeight.SemiBold, editor.StyleGetWeight(StyledText.StyleDefault));
+		editor.StyleSetSizeFractional(StyledText.StyleDefault, 10.5);
+		Assert.Equal(10.5, editor.StyleGetSizeFractional(StyledText.StyleDefault));
+		editor.PrintWrapMode = StyledTextWrapMode.Word;
+		Assert.Equal(StyledTextWrapMode.Word, editor.PrintWrapMode);
+		editor.SetMarginCursor(0, StyledTextCursor.Arrow);
+		Assert.Equal(StyledTextCursor.Arrow, editor.GetMarginCursor(0));
 	});
 
 	// Scintilla numbers the modifier keys its own way, which an event gives as KeyModifiers.

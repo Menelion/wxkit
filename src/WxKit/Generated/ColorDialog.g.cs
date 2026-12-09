@@ -18,8 +18,8 @@ public unsafe partial class ColorDialog : Dialog {
 
 	/// <summary>Generated whenever the currently selected colour in the dialog changes. This event is currently only implemented in wxMSW.</summary>
 	public event EventHandler<ColorDialogEvent>? ColorChanged {
-		add => AddHandler(EventType.ColorChanged, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ColorChanged, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ColorDialogColorChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ColorDialogColorChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	private static WxkWindow* CreateNative(Window? parent, ColorData? data) {

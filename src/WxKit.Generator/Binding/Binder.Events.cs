@@ -77,6 +77,37 @@ internal sealed partial class Binder {
 		return type;
 	}
 
+	// An event type is named for the event it is bound as, after the class that sends it, so
+	// EventType.ButtonClick is what Button.Click handles, and the name says where the event comes
+	// from when a panel binds it for its children. Window's and TopLevelWindow's events, which
+	// every window or every frame and dialog sends, keep their own names, as MouseMoved and
+	// Closing do, as does an event several unrelated classes send, such as TextChanged, which no
+	// one class's name fits. An event type no event is bound as keeps the name its constant gives,
+	// such as UpdateUI.
+	private static readonly HashSet<string> UnprefixedEventClasses = new(StringComparer.Ordinal) { "wxWindow", "wxTopLevelWindow" };
+
+	private void NameEventTypes() {
+		List<(BoundEventType Type, string CppClass, string Event)> bindings = [];
+		foreach (BoundClass bound in _classes.Values) {
+			foreach (BoundEvent boundEvent in bound.Events) bindings.Add((boundEvent.Type, bound.CppName, boundEvent.Name));
+		}
+		foreach ((string constant, string cppClass, string name) in tweaks.HandwrittenEvents) {
+			if (!_eventTypes.TryGetValue(constant, out BoundEventType? type)) throw new InvalidOperationException($"A tweak says {cppClass} raises {name} for {constant}, which is not bound.");
+			bindings.Add((type, cppClass, name));
+		}
+		foreach (IGrouping<BoundEventType, (BoundEventType Type, string CppClass, string Event)> group in bindings.GroupBy(static binding => binding.Type)) {
+			// A class derived from another that sends the event sends it as its base does.
+			List<(BoundEventType Type, string CppClass, string Event)> senders = [.. group.Where(binding => !group.Any(other => other.CppClass != binding.CppClass && Ancestors(binding.CppClass).Contains(other.CppClass)))];
+			(_, string cppClass, string name) = senders.OrderBy(static binding => binding.CppClass, StringComparer.Ordinal).First();
+			if (senders.Select(static binding => binding.Event).Distinct().Count() > 1) throw new InvalidOperationException($"{group.Key.Constant} is bound as {string.Join(" and ", senders.Select(static binding => binding.Event).Distinct())}, so no one name fits its event type.");
+			bool prefixed = senders.Count == 1 && !UnprefixedEventClasses.Contains(cppClass);
+			group.Key.Name = prefixed ? (_classes.GetValueOrDefault(cppClass)?.Name ?? Naming.Type(cppClass)) + name : name;
+		}
+		foreach (IGrouping<string, BoundEventType> clash in _eventTypes.Values.GroupBy(static type => type.Name).Where(static group => group.Count() > 1)) {
+			throw new InvalidOperationException($"The event types {string.Join(", ", clash.Select(static type => type.Constant))} are all named {clash.Key}.");
+		}
+	}
+
 	[GeneratedRegex(@"^EVT_[A-Z0-9_]+$")]
 	private static partial Regex MacroPattern();
 }

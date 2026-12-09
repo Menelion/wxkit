@@ -58,7 +58,7 @@ public unsafe partial class UpdateUIEvent : CommandEvent {
 	}
 
 	/// <summary>Returns the text that should be set for the UI element.</summary>
-	public string Text {
+	public new string Text {
 		get => NativeString.Take(WxKitNative.UpdateUIEventGetText(Handle));
 		set {
 			ArgumentNullException.ThrowIfNull(value);

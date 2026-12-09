@@ -22,8 +22,8 @@ let main args =
         panel.Sizer <-
             column {
                 start
-                item planLabel |> border (Direction.Left ||| Direction.Right ||| Direction.Top)
-                item plan |> grow
+                planLabel |> border (Direction.Left ||| Direction.Right ||| Direction.Top)
+                plan |> grow
             }
         frame.Center()
         frame.Show() |> ignore

@@ -8,12 +8,24 @@ WXK_FUNCTION(wxk_Window*) wxk_SpinCtrl_new(wxk_Window* parent, int32_t id, const
 	});
 }
 
-WXK_FUNCTION(void) wxk_SpinCtrl_SetRange(wxk_Window* self, int32_t minValue, int32_t maxValue) noexcept {
-	wxk::Guard([&] { static_cast<wxSpinCtrl*>(wxk::Unwrap(self))->SetRange(static_cast<int>(minValue), static_cast<int>(maxValue)); });
+WXK_FUNCTION(int32_t) wxk_SpinCtrl_GetMax(wxk_Window* self) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxSpinCtrl*>(wxk::Unwrap(self))->GetMax()); });
+}
+
+WXK_FUNCTION(int32_t) wxk_SpinCtrl_GetMin(wxk_Window* self) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxSpinCtrl*>(wxk::Unwrap(self))->GetMin()); });
+}
+
+WXK_FUNCTION(void) wxk_SpinCtrl_SetRange(wxk_Window* self, int32_t min, int32_t max) noexcept {
+	wxk::Guard([&] { static_cast<wxSpinCtrl*>(wxk::Unwrap(self))->SetRange(static_cast<int>(min), static_cast<int>(max)); });
 }
 
 WXK_FUNCTION(void) wxk_SpinCtrl_SetSelection(wxk_Window* self, int32_t from, int32_t to) noexcept {
 	wxk::Guard([&] { static_cast<wxSpinCtrl*>(wxk::Unwrap(self))->SetSelection(static_cast<long>(from), static_cast<long>(to)); });
+}
+
+WXK_FUNCTION(wxk_String*) wxk_SpinCtrl_GetTextValue(wxk_Window* self) noexcept {
+	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxSpinCtrl*>(wxk::Unwrap(self))->GetTextValue()); });
 }
 
 WXK_FUNCTION(void) wxk_SpinCtrl_SetValue_String(wxk_Window* self, const char16_t* text, size_t textLength) noexcept {
@@ -26,18 +38,6 @@ WXK_FUNCTION(int32_t) wxk_SpinCtrl_GetBase(wxk_Window* self) noexcept {
 
 WXK_FUNCTION(uint8_t) wxk_SpinCtrl_SetBase(wxk_Window* self, int32_t base) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxSpinCtrl*>(wxk::Unwrap(self))->SetBase(static_cast<int>(base))) ? 1 : 0; });
-}
-
-WXK_FUNCTION(int32_t) wxk_SpinCtrl_GetMax(wxk_Window* self) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxSpinCtrl*>(wxk::Unwrap(self))->GetMax()); });
-}
-
-WXK_FUNCTION(int32_t) wxk_SpinCtrl_GetMin(wxk_Window* self) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxSpinCtrl*>(wxk::Unwrap(self))->GetMin()); });
-}
-
-WXK_FUNCTION(wxk_String*) wxk_SpinCtrl_GetTextValue(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxSpinCtrl*>(wxk::Unwrap(self))->GetTextValue()); });
 }
 
 WXK_FUNCTION(int32_t) wxk_SpinCtrl_GetValue(wxk_Window* self) noexcept {

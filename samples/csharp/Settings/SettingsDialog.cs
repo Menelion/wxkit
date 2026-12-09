@@ -32,7 +32,7 @@ internal sealed class SettingsDialog : Dialog {
 		AddField(form, 2, new StaticText(general, _("&Accent color:")), _accent = new ColorPickerCtrl(general, settings.Accent));
 		using Font? font = settings.Font.Length == 0 ? null : new Font(settings.Font);
 		AddField(form, 3, new StaticText(general, _("&Font:")), _font = new FontPickerCtrl(general, font));
-		AddField(form, 4, new StaticText(general, _("&Recent files to remember:")), _recentFiles = new SpinCtrl(general, min: 0, max: 50, initial: settings.RecentFiles));
+		AddField(form, 4, new StaticText(general, _("&Recent files to remember:")), _recentFiles = new SpinCtrl(general, settings.RecentFiles, min: 0, max: 50));
 		// The user's preferred language comes first, and then each one there is a catalog for,
 		// named in itself.
 		List<(string Code, string Name)> languages = Languages.Available();

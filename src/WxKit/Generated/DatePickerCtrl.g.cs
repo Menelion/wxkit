@@ -27,8 +27,8 @@ public unsafe partial class DatePickerCtrl : Control {
 
 	/// <summary>Process a wxEVT_DATE_CHANGED event, which fires when the user changes the current selection in the control.</summary>
 	public event EventHandler<DateEvent>? DateChanged {
-		add => AddHandler(EventType.DateChanged, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DateChanged, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.DatePickerCtrlDateChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DatePickerCtrlDateChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Set the text to show when there is no valid value.</summary>

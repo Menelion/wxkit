@@ -90,8 +90,8 @@ type ScrapbookFrame() as this =
             | _ -> e.Skip())
         panel.Sizer <-
             column {
-                item label |> border (Direction.Left ||| Direction.Right ||| Direction.Top)
-                item list |> grow
+                label |> border (Direction.Left ||| Direction.Right ||| Direction.Top)
+                list |> grow
                 row {
                     paste
                     copy

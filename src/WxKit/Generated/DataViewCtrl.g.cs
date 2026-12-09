@@ -56,7 +56,7 @@ public unsafe partial class DataViewCtrl : Control {
 	public Window? MainWindow => ObjectRegistry.Wrap<Window>(WxKitNative.DataViewCtrlGetMainWindow(Native));
 
 	/// <summary>Returns the number of currently selected items.</summary>
-	public int SelectedItemsCount => WxKitNative.DataViewCtrlGetSelectedItemsCount(Native);
+	public int SelectedItemCount => WxKitNative.DataViewCtrlGetSelectedItemsCount(Native);
 
 	/// <summary>Returns first selected item or an invalid item if none is selected.</summary>
 	public DataViewItem Selection => new global::WxKit.DataViewItem(WxKitNative.DataViewCtrlGetSelection(Native));
@@ -87,194 +87,194 @@ public unsafe partial class DataViewCtrl : Control {
 
 	/// <summary>Process a wxEVT_DATAVIEW_COLUMN_HEADER_CLICK event.</summary>
 	public event EventHandler<DataViewEvent>? ColumnHeaderClick {
-		add => AddHandler(EventType.DataViewColumnHeaderClick, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DataViewColumnHeaderClick, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.DataViewCtrlColumnHeaderClick, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DataViewCtrlColumnHeaderClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_COLUMN_HEADER_RIGHT_CLICK event.</summary>
 	public event EventHandler<DataViewEvent>? ColumnHeaderRightClick {
-		add => AddHandler(EventType.DataViewColumnHeaderRightClick, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DataViewColumnHeaderRightClick, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.DataViewCtrlColumnHeaderRightClick, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DataViewCtrlColumnHeaderRightClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_COLUMN_REORDERED event.</summary>
 	public event EventHandler<DataViewEvent>? ColumnReordered {
-		add => AddHandler(EventType.DataViewColumnReordered, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DataViewColumnReordered, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.DataViewCtrlColumnReordered, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DataViewCtrlColumnReordered, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_COLUMN_SORTED event.</summary>
 	public event EventHandler<DataViewEvent>? ColumnSorted {
-		add => AddHandler(EventType.DataViewColumnSorted, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DataViewColumnSorted, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.DataViewCtrlColumnSorted, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DataViewCtrlColumnSorted, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_ACTIVATED event. This event is triggered by double clicking an item or pressing some special key (usually "Enter") when it is focused.</summary>
 	public event EventHandler<DataViewEvent>? ItemActivated {
-		add => AddHandler(EventType.DataViewItemActivated, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DataViewItemActivated, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.DataViewCtrlItemActivated, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DataViewCtrlItemActivated, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_BEGIN_DRAG event which is generated when the user starts dragging a valid item. This event must be processed and wxDataViewEvent::SetDataObject() must be called to actually start dragging the item.</summary>
 	public event EventHandler<DataViewEvent>? ItemBeginDrag {
-		add => AddHandler(EventType.DataViewItemBeginDrag, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DataViewItemBeginDrag, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.DataViewCtrlItemBeginDrag, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DataViewCtrlItemBeginDrag, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_COLLAPSED event.</summary>
 	public event EventHandler<DataViewEvent>? ItemCollapsed {
-		add => AddHandler(EventType.DataViewItemCollapsed, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DataViewItemCollapsed, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.DataViewCtrlItemCollapsed, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DataViewCtrlItemCollapsed, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_COLLAPSING event.</summary>
 	public event EventHandler<DataViewEvent>? ItemCollapsing {
-		add => AddHandler(EventType.DataViewItemCollapsing, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DataViewItemCollapsing, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.DataViewCtrlItemCollapsing, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DataViewCtrlItemCollapsing, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_CONTEXT_MENU event generated when the user right clicks inside the control. Notice that this menu is generated even if the click didn't occur on any valid item, in this case wxDataViewEvent::GetItem() simply returns an invalid item.</summary>
 	public event EventHandler<DataViewEvent>? ItemContextMenu {
-		add => AddHandler(EventType.DataViewItemContextMenu, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DataViewItemContextMenu, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.DataViewCtrlItemContextMenu, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DataViewCtrlItemContextMenu, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_DROP event.</summary>
 	public event EventHandler<DataViewEvent>? ItemDrop {
-		add => AddHandler(EventType.DataViewItemDrop, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DataViewItemDrop, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.DataViewCtrlItemDrop, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DataViewCtrlItemDrop, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_DROP_POSSIBLE event.</summary>
 	public event EventHandler<DataViewEvent>? ItemDropPossible {
-		add => AddHandler(EventType.DataViewItemDropPossible, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DataViewItemDropPossible, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.DataViewCtrlItemDropPossible, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DataViewCtrlItemDropPossible, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_EDITING_DONE event.</summary>
 	public event EventHandler<DataViewEvent>? ItemEditingDone {
-		add => AddHandler(EventType.DataViewItemEditingDone, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DataViewItemEditingDone, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.DataViewCtrlItemEditingDone, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DataViewCtrlItemEditingDone, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_EDITING_STARTED event.</summary>
 	public event EventHandler<DataViewEvent>? ItemEditingStarted {
-		add => AddHandler(EventType.DataViewItemEditingStarted, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DataViewItemEditingStarted, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.DataViewCtrlItemEditingStarted, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DataViewCtrlItemEditingStarted, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_START_EDITING event. This event can be vetoed in order to prevent editing on an item by item basis.</summary>
 	public event EventHandler<DataViewEvent>? ItemEditingStarting {
-		add => AddHandler(EventType.DataViewItemEditingStarting, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DataViewItemEditingStarting, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.DataViewCtrlItemEditingStarting, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DataViewCtrlItemEditingStarting, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_EXPANDED event.</summary>
 	public event EventHandler<DataViewEvent>? ItemExpanded {
-		add => AddHandler(EventType.DataViewItemExpanded, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DataViewItemExpanded, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.DataViewCtrlItemExpanded, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DataViewCtrlItemExpanded, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_EXPANDING event.</summary>
 	public event EventHandler<DataViewEvent>? ItemExpanding {
-		add => AddHandler(EventType.DataViewItemExpanding, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DataViewItemExpanding, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.DataViewCtrlItemExpanding, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DataViewCtrlItemExpanding, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_VALUE_CHANGED event.</summary>
 	public event EventHandler<DataViewEvent>? ItemValueChanged {
-		add => AddHandler(EventType.DataViewItemValueChanged, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DataViewItemValueChanged, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.DataViewCtrlItemValueChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DataViewCtrlItemValueChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_SELECTION_CHANGED event.</summary>
 	public event EventHandler<DataViewEvent>? SelectionChanged {
-		add => AddHandler(EventType.DataViewSelectionChanged, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DataViewSelectionChanged, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.DataViewCtrlSelectionChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DataViewCtrlSelectionChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Appends a column for rendering a bitmap.</summary>
-	public DataViewColumn? AppendBitmapColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? AppendBitmapColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = ColumnWidth.Default, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
 		fixed (char* labelText = label) {
-			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendBitmapColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendBitmapColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 		}
 	}
 
 	/// <summary>Appends a column for rendering a bitmap.</summary>
-	public DataViewColumn? AppendBitmapColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? AppendBitmapColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = ColumnWidth.Default, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
-		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendBitmapColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendBitmapColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 	}
 
 	/// <summary>Appends a column for rendering a date.</summary>
-	public DataViewColumn? AppendDateColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? AppendDateColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = ColumnWidth.Default, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
 		fixed (char* labelText = label) {
-			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendDateColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendDateColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 		}
 	}
 
 	/// <summary>Appends a column for rendering a date.</summary>
-	public DataViewColumn? AppendDateColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? AppendDateColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = ColumnWidth.Default, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
-		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendDateColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendDateColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 	}
 
 	/// <summary>Appends a column for rendering text with an icon.</summary>
-	public DataViewColumn? AppendIconTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? AppendIconTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = ColumnWidth.Default, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
 		fixed (char* labelText = label) {
-			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendIconTextColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendIconTextColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 		}
 	}
 
 	/// <summary>Appends a column for rendering text with an icon.</summary>
-	public DataViewColumn? AppendIconTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? AppendIconTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = ColumnWidth.Default, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
-		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendIconTextColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendIconTextColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 	}
 
 	/// <summary>Appends a column for rendering a progress indicator.</summary>
-	public DataViewColumn? AppendProgressColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? AppendProgressColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
 		fixed (char* labelText = label) {
-			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendProgressColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendProgressColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 		}
 	}
 
 	/// <summary>Appends a column for rendering a progress indicator.</summary>
-	public DataViewColumn? AppendProgressColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? AppendProgressColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
-		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendProgressColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendProgressColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 	}
 
 	/// <summary>Appends a column for rendering text.</summary>
-	public DataViewColumn? AppendTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? AppendTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = ColumnWidth.Default, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
 		fixed (char* labelText = label) {
-			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendTextColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendTextColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 		}
 	}
 
 	/// <summary>Appends a column for rendering text.</summary>
-	public DataViewColumn? AppendTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? AppendTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = ColumnWidth.Default, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
-		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendTextColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendTextColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 	}
 
 	/// <summary>Appends a column for rendering a toggle.</summary>
-	public DataViewColumn? AppendToggleColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? AppendToggleColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
 		fixed (char* labelText = label) {
-			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendToggleColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendToggleColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 		}
 	}
 
 	/// <summary>Appends a column for rendering a toggle.</summary>
-	public DataViewColumn? AppendToggleColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? AppendToggleColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
-		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendToggleColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAppendToggleColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 	}
 
 	/// <summary>Collapses the item.</summary>
@@ -317,87 +317,87 @@ public unsafe partial class DataViewCtrl : Control {
 	public bool IsSelected(DataViewItem item) => WxKitNative.DataViewCtrlIsSelected(Native, item.Value) != 0;
 
 	/// <summary>Prepends a column for rendering a bitmap.</summary>
-	public DataViewColumn? PrependBitmapColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? PrependBitmapColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = ColumnWidth.Default, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
 		fixed (char* labelText = label) {
-			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependBitmapColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependBitmapColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 		}
 	}
 
 	/// <summary>Prepends a column for rendering a bitmap.</summary>
-	public DataViewColumn? PrependBitmapColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? PrependBitmapColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = ColumnWidth.Default, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
-		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependBitmapColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependBitmapColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 	}
 
 	/// <summary>Prepends a column for rendering a date.</summary>
-	public DataViewColumn? PrependDateColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? PrependDateColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = ColumnWidth.Default, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
 		fixed (char* labelText = label) {
-			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependDateColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependDateColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 		}
 	}
 
 	/// <summary>Prepends a column for rendering a date.</summary>
-	public DataViewColumn? PrependDateColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? PrependDateColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = ColumnWidth.Default, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
-		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependDateColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependDateColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 	}
 
 	/// <summary>Prepends a column for rendering text with an icon.</summary>
-	public DataViewColumn? PrependIconTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? PrependIconTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = ColumnWidth.Default, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
 		fixed (char* labelText = label) {
-			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependIconTextColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependIconTextColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 		}
 	}
 
 	/// <summary>Prepends a column for rendering text with an icon.</summary>
-	public DataViewColumn? PrependIconTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? PrependIconTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = ColumnWidth.Default, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
-		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependIconTextColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependIconTextColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 	}
 
 	/// <summary>Prepends a column for rendering a progress indicator.</summary>
-	public DataViewColumn? PrependProgressColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? PrependProgressColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
 		fixed (char* labelText = label) {
-			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependProgressColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependProgressColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 		}
 	}
 
 	/// <summary>Prepends a column for rendering a progress indicator.</summary>
-	public DataViewColumn? PrependProgressColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? PrependProgressColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
-		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependProgressColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependProgressColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 	}
 
 	/// <summary>Prepends a column for rendering text.</summary>
-	public DataViewColumn? PrependTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? PrependTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = ColumnWidth.Default, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
 		fixed (char* labelText = label) {
-			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependTextColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependTextColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 		}
 	}
 
 	/// <summary>Prepends a column for rendering text.</summary>
-	public DataViewColumn? PrependTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? PrependTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = ColumnWidth.Default, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
-		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependTextColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependTextColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 	}
 
 	/// <summary>Prepends a column for rendering a toggle.</summary>
-	public DataViewColumn? PrependToggleColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? PrependToggleColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
 		fixed (char* labelText = label) {
-			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependToggleColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+			return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependToggleColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, labelText, NativeString.Length(label), checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 		}
 	}
 
 	/// <summary>Prepends a column for rendering a toggle.</summary>
-	public DataViewColumn? PrependToggleColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn? PrependToggleColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(label);
-		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependToggleColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)align, (int)flags));
+		return DataViewColumn.Wrap(WxKitNative.DataViewCtrlPrependToggleColumnBitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(Native, label.Native, checked((uint)modelColumn), (int)mode, width, (int)alignment, (int)flags));
 	}
 
 	/// <summary>Select the given item.</summary>

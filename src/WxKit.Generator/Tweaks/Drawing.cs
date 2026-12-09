@@ -33,8 +33,9 @@ internal static class Drawing {
 			// The scales are written by hand, as properties that give both numbers as one value.
 			.Internal("GetUserScale", "SetUserScale", "GetLogicalScale", "SetLogicalScale")
 			.InheritUnboundBases()
-			.ParameterEnum("SetBackgroundMode", "mode", "BrushStyle")
-			.ParameterEnum("GetBackgroundMode", "return", "BrushStyle")
+			// The background mode, solid or transparent, is IsBackgroundTransparent, and the contents,
+			// a new bitmap each time, come from ToBitmap, both written by hand in LentDC.cs.
+			.Internal("GetBackgroundMode", "SetBackgroundMode", "GetAsBitmap")
 			.Property("AreAutomaticBoundingBoxUpdatesEnabled", "AreAutomaticBoundingBoxUpdatesEnabled")
 			.Rename("GetClippingBox", "TryGetClippingBox"));
 		// What a drag may do, and what it did, such as DragResult.Copy, without the type's name again.
@@ -47,7 +48,10 @@ internal static class Drawing {
 		tweaks.Class("wxArtProvider", art => art
 			.StaticOnly()
 			.Ignore("Pop")
-			.ParameterEnum("GetMessageBoxIcon", "flags", "MessageDialogStyle")
-			.ParameterEnum("GetMessageBoxIconId", "flags", "MessageDialogStyle"));
+			// The message box's icons are named by the icon, the only one of a message dialog's styles they read.
+			.ParameterEnum("GetMessageBoxIcon", "flags", "MessageIcon")
+			.ParameterEnum("GetMessageBoxIconId", "flags", "MessageIcon")
+			.ParameterName("GetMessageBoxIcon", "flags", "icon")
+			.ParameterName("GetMessageBoxIconId", "flags", "icon"));
 	}
 }

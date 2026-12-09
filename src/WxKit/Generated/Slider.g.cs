@@ -7,7 +7,7 @@ namespace WxKit;
 /// <summary>A slider is a control with a handle which can be pulled back and forth to change the value. Wraps wxSlider.</summary>
 public unsafe partial class Slider : Control {
 	/// <summary>Constructor, creating and showing a slider.</summary>
-	public Slider(Window parent, int value, int minValue, int maxValue, int id = StandardId.Any, Point? position = null, Size? size = null, SliderStyle style = SliderStyle.Horizontal) : this(CreateNative(parent, value, minValue, maxValue, id, position, size, style)) {
+	public Slider(Window parent, int value, int min, int max, int id = StandardId.Any, Point? position = null, Size? size = null, SliderStyle style = SliderStyle.Horizontal) : this(CreateNative(parent, value, min, max, id, position, size, style)) {
 	}
 
 	internal Slider(WxkWindow* native) : base(native) {
@@ -123,8 +123,8 @@ public unsafe partial class Slider : Control {
 
 	/// <summary>Process wxEVT_SLIDER which is generated after any change of wxSlider position in addition to one of the events above. Notice that the handler of this event receives a wxCommandEvent as argument and not wxScrollEvent, as all the other handlers.</summary>
 	public event EventHandler<CommandEvent>? ValueChanged {
-		add => AddHandler(EventType.Slider, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Slider, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.SliderValueChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.SliderValueChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Clears the selection, for a slider with the wxSL_SELRANGE style.</summary>
@@ -134,7 +134,7 @@ public unsafe partial class Slider : Control {
 	public void ClearTicks() => WxKitNative.SliderClearTicks(Native);
 
 	/// <summary>Sets the minimum and maximum slider values.</summary>
-	public void SetRange(int minValue, int maxValue) => WxKitNative.SliderSetRange(Native, minValue, maxValue);
+	public void SetRange(int min, int max) => WxKitNative.SliderSetRange(Native, min, max);
 
 	/// <summary>Sets the selection.</summary>
 	public void SetSelection(int startPosition, int endPosition) => WxKitNative.SliderSetSelection(Native, startPosition, endPosition);
@@ -142,9 +142,9 @@ public unsafe partial class Slider : Control {
 	/// <summary>Sets a tick position.</summary>
 	public void SetTick(int tickPosition) => WxKitNative.SliderSetTick(Native, tickPosition);
 
-	private static WxkWindow* CreateNative(Window parent, int value, int minValue, int maxValue, int id, Point? position, Size? size, SliderStyle style) {
+	private static WxkWindow* CreateNative(Window parent, int value, int min, int max, int id, Point? position, Size? size, SliderStyle style) {
 		Application.VerifyAccess();
 		ArgumentNullException.ThrowIfNull(parent);
-		return WxKitNative.SliderNew((WxkWindow*)parent.Native, id, value, minValue, maxValue, position ?? global::WxKit.Point.Default, size ?? global::WxKit.Size.Default, (long)style);
+		return WxKitNative.SliderNew((WxkWindow*)parent.Native, id, value, min, max, position ?? global::WxKit.Point.Default, size ?? global::WxKit.Size.Default, (long)style);
 	}
 }

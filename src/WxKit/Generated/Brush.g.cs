@@ -33,9 +33,6 @@ public unsafe partial class Brush : NativeObject {
 	/// <summary>Returns true if the style of the brush is any of hatched fills.</summary>
 	public bool IsHatch => WxKitNative.BrushIsHatch(Native) != 0;
 
-	/// <summary>Returns true if the brush is a valid non-transparent brush.</summary>
-	public bool IsNonTransparent => WxKitNative.BrushIsNonTransparent(Native) != 0;
-
 	/// <summary>Returns true if the brush is initialised.</summary>
 	public bool IsOk => WxKitNative.BrushIsOk(Native) != 0;
 

@@ -40,7 +40,7 @@ internal static class ShimEmitter {
 			writer.Line();
 		}
 		writer.Line("// Event types").Line();
-		foreach (BoundEventType type in result.EventTypes) writer.Line($"WXK_FUNCTION(int32_t) wxk_EventType_{type.Name}(void) WXK_NOEXCEPT;");
+		foreach (BoundEventType type in result.EventTypes.OrderBy(static type => type.NativeName, StringComparer.Ordinal)) writer.Line($"WXK_FUNCTION(int32_t) wxk_EventType_{type.NativeName}(void) WXK_NOEXCEPT;");
 		return writer.ToString();
 	}
 
@@ -183,8 +183,8 @@ internal static class ShimEmitter {
 	}
 
 	private static void WriteEventTypes(CodeWriter writer, IEnumerable<BoundEventType> types) {
-		foreach (BoundEventType type in types.OrderBy(static type => type.Name, StringComparer.Ordinal)) {
-			writer.Open($"WXK_FUNCTION(int32_t) wxk_EventType_{type.Name}(void) noexcept");
+		foreach (BoundEventType type in types.OrderBy(static type => type.NativeName, StringComparer.Ordinal)) {
+			writer.Open($"WXK_FUNCTION(int32_t) wxk_EventType_{type.NativeName}(void) noexcept");
 			if (type.Guard is string guard) {
 				writer.Line($"#if {guard}");
 				writer.Line($"return {type.Constant};");

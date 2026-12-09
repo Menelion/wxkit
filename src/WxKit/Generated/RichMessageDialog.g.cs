@@ -134,10 +134,10 @@ public unsafe partial class RichMessageDialog : Dialog {
 	}
 
 	/// <summary>Shows a checkbox with a given label or hides it.</summary>
-	public void ShowCheckBox(string checkBoxText, bool @checked = false) {
+	public void ShowCheckBox(string checkBoxText, bool isChecked = false) {
 		ArgumentNullException.ThrowIfNull(checkBoxText);
 		fixed (char* checkBoxTextText = checkBoxText) {
-			WxKitNative.RichMessageDialogShowCheckBox(Native, checkBoxTextText, NativeString.Length(checkBoxText), @checked ? (byte)1 : (byte)0);
+			WxKitNative.RichMessageDialogShowCheckBox(Native, checkBoxTextText, NativeString.Length(checkBoxText), isChecked ? (byte)1 : (byte)0);
 		}
 	}
 

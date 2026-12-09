@@ -12,6 +12,14 @@ WXK_FUNCTION(void) wxk_InfoBar_SetShowHideEffects(wxk_Window* self, int32_t show
 	wxk::Guard([&] { static_cast<wxInfoBar*>(wxk::Unwrap(self))->SetShowHideEffects(static_cast<wxShowEffect>(showEffect), static_cast<wxShowEffect>(hideEffect)); });
 }
 
+WXK_FUNCTION(int32_t) wxk_InfoBar_GetShowEffect(wxk_Window* self) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxInfoBar*>(wxk::Unwrap(self))->GetShowEffect()); });
+}
+
+WXK_FUNCTION(int32_t) wxk_InfoBar_GetHideEffect(wxk_Window* self) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxInfoBar*>(wxk::Unwrap(self))->GetHideEffect()); });
+}
+
 WXK_FUNCTION(void) wxk_InfoBar_ShowCheckBox(wxk_Window* self, const char16_t* checkBoxText, size_t checkBoxTextLength, uint8_t isChecked) noexcept {
 	wxk::Guard([&] { static_cast<wxInfoBar*>(wxk::Unwrap(self))->ShowCheckBox(wxk::FromUtf16(checkBoxText, checkBoxTextLength), isChecked != 0); });
 }
@@ -38,14 +46,6 @@ WXK_FUNCTION(int32_t) wxk_InfoBar_GetButtonId(wxk_Window* self, size_t index) no
 
 WXK_FUNCTION(uint8_t) wxk_InfoBar_HasButtonId(wxk_Window* self, int32_t buttonId) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxInfoBar*>(wxk::Unwrap(self))->HasButtonId(static_cast<int>(buttonId))) ? 1 : 0; });
-}
-
-WXK_FUNCTION(int32_t) wxk_InfoBar_GetShowEffect(wxk_Window* self) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxInfoBar*>(wxk::Unwrap(self))->GetShowEffect()); });
-}
-
-WXK_FUNCTION(int32_t) wxk_InfoBar_GetHideEffect(wxk_Window* self) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxInfoBar*>(wxk::Unwrap(self))->GetHideEffect()); });
 }
 
 WXK_FUNCTION(int32_t) wxk_InfoBar_GetEffectDuration(wxk_Window* self) noexcept {

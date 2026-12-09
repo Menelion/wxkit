@@ -9,10 +9,6 @@ WXK_FUNCTION(void) wxk_Sound_Stop(void) noexcept {
 	wxk::Guard([&] { wxSound::Stop(); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_Sound_IsOk(wxk_Object* self) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxSound*>(wxk::Unwrap(self))->IsOk()) ? 1 : 0; });
-}
-
 WXK_FUNCTION(uint8_t) wxk_Sound_IsPlaying(void) noexcept {
 	#if defined(__WXGTK__) || defined(__WXOSX__)
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (wxSound::IsPlaying()) ? 1 : 0; });

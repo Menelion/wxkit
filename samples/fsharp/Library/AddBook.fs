@@ -27,7 +27,7 @@ let ask (parent: Window) =
     let authorLabel = new StaticText(dialog, "&Author:")
     let author = new TextCtrl(dialog, Validator = required "an author")
     let yearLabel = new StaticText(dialog, "&Year:")
-    let year = new SpinCtrl(dialog, min = 1450, max = DateTime.Now.Year, initial = DateTime.Now.Year)
+    let year = new SpinCtrl(dialog, DateTime.Now.Year, min = 1450, max = DateTime.Now.Year)
     // OK and Cancel, in the order and with the labels the platform uses.
     let buttons = dialog.CreateStdDialogButtonSizer(DialogButtons.Ok ||| DialogButtons.Cancel)
     dialog.Sizer <-
@@ -37,7 +37,7 @@ let ask (parent: Window) =
                 field authorLabel author
                 field yearLabel year
             }
-            section buttons |> fill
+            buttons |> fill
         }
     dialog.Fit()
     title.SetFocus()

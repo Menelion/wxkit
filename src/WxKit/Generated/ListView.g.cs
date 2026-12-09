@@ -18,13 +18,13 @@ public unsafe partial class ListView : ListCtrl {
 	public int FirstSelected => WxKitNative.ListViewGetFirstSelected(Native);
 
 	/// <summary>Returns the currently focused item or -1 if none.</summary>
-	public int FocusedItem => WxKitNative.ListViewGetFocusedItem(Native);
+	public int FocusedItem {
+		get => WxKitNative.ListViewGetFocusedItem(Native);
+		set => WxKitNative.ListViewFocus(Native, value);
+	}
 
 	/// <summary>Resets the column image after calling this function, no image will be shown.</summary>
 	public void ClearColumnImage(int column) => WxKitNative.ListViewClearColumnImage(Native, column);
-
-	/// <summary>Sets focus to the item with the given index.</summary>
-	public void Focus(int index) => WxKitNative.ListViewFocus(Native, index);
 
 	/// <summary>Used together with GetFirstSelected() to iterate over all selected items in the control.</summary>
 	public int GetNextSelected(int item) => WxKitNative.ListViewGetNextSelected(Native, item);
@@ -33,7 +33,7 @@ public unsafe partial class ListView : ListCtrl {
 	public bool IsSelected(int index) => WxKitNative.ListViewIsSelected(Native, index) != 0;
 
 	/// <summary>Selects or unselects the given item.</summary>
-	public void Select(int index, bool on = true) => WxKitNative.ListViewSelect(Native, index, on ? (byte)1 : (byte)0);
+	public void Select(int index, bool select = true) => WxKitNative.ListViewSelect(Native, index, select ? (byte)1 : (byte)0);
 
 	/// <summary>Sets the column image for the specified column.</summary>
 	public void SetColumnImage(int column, int image) => WxKitNative.ListViewSetColumnImage(Native, column, image);

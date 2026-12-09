@@ -16,10 +16,10 @@ public unsafe partial class GridSizer : Sizer {
 	}
 
 	/// <summary>Returns the number of columns currently used by the sizer.</summary>
-	public int EffectiveColumnsCount => WxKitNative.GridSizerGetEffectiveColsCount(Native);
+	public int EffectiveColumnCount => WxKitNative.GridSizerGetEffectiveColsCount(Native);
 
 	/// <summary>Returns the number of rows currently used by the sizer.</summary>
-	public int EffectiveRowsCount => WxKitNative.GridSizerGetEffectiveRowsCount(Native);
+	public int EffectiveRowCount => WxKitNative.GridSizerGetEffectiveRowsCount(Native);
 
 	/// <summary>Returns the horizontal gap (in pixels) between cells in the sizer.</summary>
 	public int HorizontalGap {

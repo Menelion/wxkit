@@ -5,10 +5,10 @@ using WxKit.Interop;
 namespace WxKit;
 
 /// <summary>Notification about a change in one of the global system metrics. Wraps wxSysMetricChangedEvent.</summary>
-public unsafe partial class SysMetricChangedEvent : Event {
-	internal SysMetricChangedEvent(WxkEvent* native) : base(native) {
+public unsafe partial class SystemMetricChangedEvent : Event {
+	internal SystemMetricChangedEvent(WxkEvent* native) : base(native) {
 	}
 
 	/// <summary>Return the metric which has changed.</summary>
-	public SysMetric Metric => (SysMetric)WxKitNative.SysMetricChangedEventGetMetric(Handle);
+	public ChangedSystemMetric Metric => (ChangedSystemMetric)WxKitNative.SysMetricChangedEventGetMetric(Handle);
 }

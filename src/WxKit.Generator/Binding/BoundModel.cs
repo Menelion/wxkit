@@ -192,8 +192,12 @@ internal sealed record BoundProperty(string Name, BoundFunction Getter, BoundFun
 
 internal sealed record BoundEvent(string Name, BoundEventType Type, string Description);
 
+/// <param name="NativeName">The name the shim's function for it is exported under, which comes from the constant, as wxk_EventType_CloseWindow for wxEVT_CLOSE_WINDOW.</param>
 /// <param name="Header">The header that declares the constant, such as wx/textctrl.h.</param>
-internal sealed record BoundEventType(string Constant, string Name, BoundClass EventClass, string? Header, string? Guard = null);
+internal sealed record BoundEventType(string Constant, string NativeName, BoundClass EventClass, string? Header, string? Guard = null) {
+	/// <summary>Its name on EventType, the name of the event it is bound as, such as Closing, given once every class's events are bound.</summary>
+	public string Name { get; set; } = NativeName;
+}
 
 internal sealed record BoundStyles(string Name, IReadOnlyList<BoundStyle> Members);
 

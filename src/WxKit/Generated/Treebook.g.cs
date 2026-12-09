@@ -38,34 +38,34 @@ public unsafe partial class Treebook : BookCtrlBase {
 	}
 
 	/// <summary>Adds a new child-page to the last top-level page.</summary>
-	public bool AddSubPage(Window page, string text, bool select = false, int imageId = -1) {
+	public bool AddSubPage(Window page, string text, bool select = false, int image = -1) {
 		ArgumentNullException.ThrowIfNull(page);
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			return WxKitNative.TreebookAddSubPage(Native, (WxkWindow*)page.Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0, imageId) != 0;
+			return WxKitNative.TreebookAddSubPage(Native, (WxkWindow*)page.Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0, image) != 0;
 		}
 	}
 
 	/// <summary>Shortcut for ExpandNode( pageId, false ).</summary>
-	public bool CollapseNode(int pageId) => WxKitNative.TreebookCollapseNode(Native, checked((nuint)pageId)) != 0;
+	public bool CollapseNode(int page) => WxKitNative.TreebookCollapseNode(Native, checked((nuint)page)) != 0;
 
 	/// <summary>Expands (collapses) the pageId node.</summary>
-	public bool ExpandNode(int pageId, bool expand = true) => WxKitNative.TreebookExpandNode(Native, checked((nuint)pageId), expand ? (byte)1 : (byte)0) != 0;
+	public bool ExpandNode(int page, bool expand = true) => WxKitNative.TreebookExpandNode(Native, checked((nuint)page), expand ? (byte)1 : (byte)0) != 0;
 
 	/// <summary>Returns the parent page of the given one or wxNOT_FOUND if this is a top-level page.</summary>
 	public int GetPageParent(int page) => WxKitNative.TreebookGetPageParent(Native, checked((nuint)page));
 
 	/// <summary>Inserts a sub page under the specified page.</summary>
-	public bool InsertSubPage(int pagePosition, Window page, string text, bool select = false, int imageId = -1) {
+	public bool InsertSubPage(int index, Window page, string text, bool select = false, int image = -1) {
 		ArgumentNullException.ThrowIfNull(page);
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			return WxKitNative.TreebookInsertSubPage(Native, checked((nuint)pagePosition), (WxkWindow*)page.Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0, imageId) != 0;
+			return WxKitNative.TreebookInsertSubPage(Native, checked((nuint)index), (WxkWindow*)page.Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0, image) != 0;
 		}
 	}
 
 	/// <summary>Returns true if the page represented by pageId is expanded.</summary>
-	public bool IsNodeExpanded(int pageId) => WxKitNative.TreebookIsNodeExpanded(Native, checked((nuint)pageId)) != 0;
+	public bool IsNodeExpanded(int page) => WxKitNative.TreebookIsNodeExpanded(Native, checked((nuint)page)) != 0;
 
 	private static WxkWindow* CreateNative(Window parent, int id, Point? position, Size? size, WindowStyle style) {
 		Application.VerifyAccess();

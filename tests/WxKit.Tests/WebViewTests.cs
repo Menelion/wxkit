@@ -28,7 +28,7 @@ public class WebViewTests {
 		Assert.SkipUnless(WebView.IsAvailable, "This system has no browser engine for a web view.");
 		WebView view = new(frame);
 		TaskCompletionSource<string> message = new(TaskCreationOptions.RunContinuationsAsynchronously);
-		view.ScriptMessageReceived += (_, e) => message.TrySetResult(e.String);
+		view.ScriptMessageReceived += (_, e) => message.TrySetResult(e.Text);
 		TaskCompletionSource loaded = new(TaskCreationOptions.RunContinuationsAsynchronously);
 		view.Loaded += (_, _) => loaded.TrySetResult();
 		frame.Show();

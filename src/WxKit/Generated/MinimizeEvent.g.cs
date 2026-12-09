@@ -5,10 +5,10 @@ using WxKit.Interop;
 namespace WxKit;
 
 /// <summary>An event being sent when the frame is iconized (minimized) or restored. Wraps wxIconizeEvent.</summary>
-public unsafe partial class IconizeEvent : Event {
-	internal IconizeEvent(WxkEvent* native) : base(native) {
+public unsafe partial class MinimizeEvent : Event {
+	internal MinimizeEvent(WxkEvent* native) : base(native) {
 	}
 
 	/// <summary>Returns true if the frame has been iconized, false if it has been restored.</summary>
-	public bool IsIconized => WxKitNative.IconizeEventIsIconized(Handle) != 0;
+	public bool IsMinimized => WxKitNative.IconizeEventIsIconized(Handle) != 0;
 }

@@ -80,7 +80,7 @@ public class DragDropTests {
 		target.TestDrop(new ClipboardContent { Files = [file] }, new Point(1, 1));
 		target.TestDrop(new ClipboardContent { Html = "<b>bold</b>" }, new Point(1, 1));
 		ClipboardContent shape = new();
-		shape.Add(Shape.Name!, [1, 2, 3, 250]);
+		shape.Add(Shape, [1, 2, 3, 250]);
 		target.TestDrop(shape, new Point(1, 1));
 		Assert.Equal(3, drops.Count);
 		Assert.Equal([file], drops[0].Files!);

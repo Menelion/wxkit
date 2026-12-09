@@ -48,5 +48,5 @@ public unsafe partial class DataViewEvent : NotifyEvent {
 	public int ProposedDropIndex => WxKitNative.DataViewEventGetProposedDropIndex(Handle);
 
 	/// <summary>Returns a reference to a value.</summary>
-	public object? Value => NativeVariant.Take(WxKitNative.DataViewEventGetValue(Handle));
+	public new object? Value => NativeVariant.Take(WxKitNative.DataViewEventGetValue(Handle));
 }

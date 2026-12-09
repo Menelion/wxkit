@@ -90,28 +90,8 @@ public unsafe partial class Bitmap : NativeObject {
 	/// <summary>Creates an image from a platform-dependent bitmap.</summary>
 	public Image? ConvertToImage() => global::WxKit.Image.Take(WxKitNative.BitmapConvertToImage(Native));
 
-	/// <summary>Creates the bitmap from an icon.</summary>
-	public bool CopyFromIcon(Icon icon) {
-		ArgumentNullException.ThrowIfNull(icon);
-		return WxKitNative.BitmapCopyFromIcon(Native, icon.Native) != 0;
-	}
-
 	/// <summary>Returns a sub bitmap of the current one as long as the rect belongs entirely to the bitmap.</summary>
 	public Bitmap? GetSubBitmap(Rect rect) => global::WxKit.Bitmap.Take(WxKitNative.BitmapGetSubBitmap(Native, rect));
-
-	/// <summary>Convert the given bitmap to a disabled ("greyed out") appearance in place.</summary>
-	public static void MakeDisabled(Bitmap bitmap) {
-		Application.VerifyAccess();
-		ArgumentNullException.ThrowIfNull(bitmap);
-		WxKitNative.BitmapMakeDisabled(bitmap.Native);
-	}
-
-	/// <summary>Rescale the given bitmap to the requested size.</summary>
-	public static void Rescale(Bitmap bitmap, Size sizeNeeded) {
-		Application.VerifyAccess();
-		ArgumentNullException.ThrowIfNull(bitmap);
-		WxKitNative.BitmapRescale(bitmap.Native, sizeNeeded);
-	}
 
 	/// <summary>Remove alpha channel from the bitmap.</summary>
 	public void ResetAlpha() => WxKitNative.BitmapResetAlpha(Native);

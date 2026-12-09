@@ -57,7 +57,7 @@ public static unsafe class Clipboard {
 	}
 
 	/// <summary>The paths of the files on the clipboard, or null when it holds none.</summary>
-	public static string[]? GetFiles() {
+	public static IReadOnlyList<string>? GetFiles() {
 		Application.VerifyAccess();
 		WxkStringArray* files = WxKitNative.ClipboardGetFiles();
 		return files is null ? null : NativeStringArray.Take(files);
@@ -83,22 +83,27 @@ public static unsafe class Clipboard {
 		return SetContent(new ClipboardContent { Html = html });
 	}
 
-	/// <summary>Whether the clipboard holds data in a format the application names.</summary>
-	/// <param name="format">The format's name, such as "MyApp.Shape".</param>
-	public static bool HasData(string format) {
-		ArgumentNullException.ThrowIfNull(format);
+	/// <summary>Whether the clipboard holds data in a format, such as <see cref="DataFormat.Text"/> or one the application names.</summary>
+	/// <param name="format">The format, such as <c>DataFormat.Named("MyApp.Shape")</c>.</param>
+	public static bool HasData(DataFormat format) {
+		if (format == DataFormat.Text) return HasText;
+		if (format == DataFormat.Bitmap) return HasBitmap;
+		if (format == DataFormat.Files) return HasFiles;
+		if (format == DataFormat.Html) return HasHtml;
+		string name = NameOf(format);
 		Application.VerifyAccess();
-		fixed (char* name = format) return WxKitNative.ClipboardHasData(name, NativeString.Length(format)) != 0;
+		fixed (char* text = name) return WxKitNative.ClipboardHasData(text, NativeString.Length(name)) != 0;
 	}
 
 	/// <summary>The clipboard's data in a format the application names, or null when it holds none.</summary>
-	/// <param name="format">The format's name, such as "MyApp.Shape".</param>
-	public static byte[]? GetData(string format) {
-		ArgumentNullException.ThrowIfNull(format);
+	/// <param name="format">The format, such as <c>DataFormat.Named("MyApp.Shape")</c>.</param>
+	/// <exception cref="ArgumentException">The format is a standard one, which <see cref="GetText"/>, <see cref="GetHtml"/>, <see cref="GetBitmap"/>, and <see cref="GetFiles"/> give.</exception>
+	public static byte[]? GetData(DataFormat format) {
+		string name = NameOf(format);
 		Application.VerifyAccess();
 		nuint size;
 		byte* data;
-		fixed (char* name = format) data = WxKitNative.ClipboardGetData(name, NativeString.Length(format), &size);
+		fixed (char* text = name) data = WxKitNative.ClipboardGetData(text, NativeString.Length(name), &size);
 		if (data is null) return null;
 		try {
 			return new ReadOnlySpan<byte>(data, checked((int)size)).ToArray();
@@ -108,9 +113,10 @@ public static unsafe class Clipboard {
 	}
 
 	/// <summary>Puts data in a format the application names on the clipboard, which only applications that know the format can paste.</summary>
-	/// <param name="format">The format's name, such as "MyApp.Shape". The system registers it the first time it is used.</param>
+	/// <param name="format">The format, such as <c>DataFormat.Named("MyApp.Shape")</c>. The system registers it the first time it is used.</param>
 	/// <param name="data">The data, which the clipboard copies.</param>
-	public static bool SetData(string format, ReadOnlySpan<byte> data) {
+	/// <exception cref="ArgumentException">The format is a standard one, which <see cref="SetText"/>, <see cref="SetHtml"/>, <see cref="SetBitmap"/>, and <see cref="SetFiles"/> set.</exception>
+	public static bool SetData(DataFormat format, ReadOnlySpan<byte> data) {
 		ClipboardContent content = new();
 		content.Add(format, data);
 		return SetContent(content);
@@ -139,6 +145,9 @@ public static unsafe class Clipboard {
 		Application.VerifyAccess();
 		return WxKitNative.ClipboardFlush() != 0;
 	}
+
+	// The name of a format the application names. The standard formats have members of their own.
+	internal static string NameOf(DataFormat format, [System.Runtime.CompilerServices.CallerArgumentExpression(nameof(format))] string? parameter = null) => format.Name ?? throw new ArgumentException($"{format} is a standard format, which has members of its own, such as SetText and ClipboardContent.Text. This takes one made with DataFormat.Named.", parameter);
 
 	private static bool Has(WxkClipboardFormat format) {
 		Application.VerifyAccess();
@@ -170,12 +179,10 @@ public sealed class ClipboardContent {
 	internal bool IsEmpty => Text is null && Html is null && Bitmap is null && Files is null && _data.Count == 0;
 
 	/// <summary>Adds data in a format the application names.</summary>
-	/// <param name="format">The format's name, such as "MyApp.Shape".</param>
+	/// <param name="format">The format, such as <c>DataFormat.Named("MyApp.Shape")</c>.</param>
 	/// <param name="data">The data, which the content copies.</param>
-	public void Add(string format, ReadOnlySpan<byte> data) {
-		ArgumentException.ThrowIfNullOrEmpty(format);
-		_data.Add((format, data.ToArray()));
-	}
+	/// <exception cref="ArgumentException">The format is a standard one, which this content's own properties, such as <see cref="Text"/>, set.</exception>
+	public void Add(DataFormat format, ReadOnlySpan<byte> data) => _data.Add((Clipboard.NameOf(format), data.ToArray()));
 
 	internal unsafe WxkClipboardContent* CreateNative() {
 		WxkClipboardContent* native = WxKitNative.ClipboardContentNew();

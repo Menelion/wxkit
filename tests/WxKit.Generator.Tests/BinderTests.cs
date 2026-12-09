@@ -37,13 +37,17 @@ public class BinderTests {
 					Overridable("OnGetText", "bool", Parameter("long", "index"), Parameter("wxString *", "text"), Parameter("long *", "flags")),
 					Overridable("OnFill", "unsigned int", Parameter("wxVariant &", "value"), Parameter("unsigned int", "column")),
 					Function("Press"),
+					Function("GetNote", "wxString"),
+					Function("SetNote", "void", Parameter("int", "number")),
+					Function("SetNote", "void", Parameter("const wxString &", "text")),
+					Function("SetColumnWidth", "void", Parameter("int", "width", "wxCOL_WIDTH_AUTOSIZE")),
 				],
 				[new DoxygenStyle("wxBU_LEFT", "Left-justifies the label."), new DoxygenStyle("wxBU_TOP", "Aligns the label to the top.")],
 				[new DoxygenEvent("EVT_BUTTON", "wxEVT_BUTTON", "wxCommandEvent", "Clicked.")]),
 			Class("wxEvent", "wxObject"),
 			Class("wxCommandEvent", "wxEvent", [Function("GetString", "wxString"), Function("GetMetric", "wxSysMetric")], events: [new DoxygenEvent("EVT_BUTTON", "wxEVT_BUTTON", "wxCommandEvent", "Process a wxEVT_BUTTON event.")]),
 		];
-		Dictionary<string, string> constants = new() { ["wxBU_LEFT"] = "0x0040", ["wxBU_TOP"] = "0x0080", ["wxBOTH"] = "0x000C", ["wxACC_STATE_SYSTEM_FOCUSED"] = "0x1000", ["wxACC_STATE_SYSTEM_BUSY"] = "0x0010", ["Other"] = "(-1) + 1", ["CursorSize"] = "(Other) + 1" };
+		Dictionary<string, string> constants = new() { ["wxBU_LEFT"] = "0x0040", ["wxBU_TOP"] = "0x0080", ["wxBOTH"] = "0x000C", ["wxACC_STATE_SYSTEM_FOCUSED"] = "0x1000", ["wxACC_STATE_SYSTEM_BUSY"] = "0x0010", ["Other"] = "(-1) + 1", ["CursorSize"] = "(Other) + 1", ["wxSAME_ONE"] = "1", ["wxSAME_UNO"] = "wxSAME_ONE", ["wxSAME_TWO"] = "2" };
 		// An enum class, whose values C++ names as wxSysMetric::Other.
 		Dictionary<string, DoxygenEnum> enums = new() { ["wxSysMetric"] = new DoxygenEnum("wxSysMetric", [new DoxygenEnumValue("Other", "Something else changed."), new DoxygenEnumValue("CursorSize", string.Empty)]) { Scope = "wxSysMetric" } };
 		return new DoxygenApi(classes.ToDictionary(static found => found.Name), constants, new Dictionary<string, string> { ["wxEVT_BUTTON"] = "wx/button.h" }, enums) {
@@ -114,6 +118,22 @@ public class BinderTests {
 		Assert.Equal("Enable", enabled.Setter?.Source.Name);
 	}
 
+	// Of overloaded setters, a tweak's property takes the one that takes what its getter gives.
+	[Fact]
+	public void PairsAGetterWithTheSetterOfItsType() {
+		BoundClass button = Bound(Bind(static tweaks => tweaks.Class("wxButton").Property("NoteText", "GetNote", "SetNote")), "wxButton");
+		BoundProperty note = button.Properties.Single(static property => property.Name == "NoteText");
+		Assert.Equal("text", Assert.Single(note.Setter!.Parameters).CppName);
+		Assert.Contains(button.Methods, static method => method.Name == "SetNote" && method.Function.Parameters.Single().CppName == "number");
+	}
+
+	// A header column's special widths are written as ColumnWidth's constants.
+	[Fact]
+	public void WritesAColumnsWidthAsColumnWidth() {
+		BoundMethod width = Bound(Bind(), "wxButton").Methods.Single(static method => method.Name == "SetColumnWidth");
+		Assert.Equal("ColumnWidth.AutoSize", Assert.Single(width.Function.ManagedParameters).Default);
+	}
+
 	[Fact]
 	public void RespellsMethodsAndGivesNumbersTheirEnum() {
 		BoundMethod center = Bound(Bind(), "wxWindow").Methods.Single(static method => method.Name == "Center");
@@ -151,8 +171,18 @@ public class BinderTests {
 		BindingResult result = Bind();
 		BoundEvent click = Assert.Single(Bound(result, "wxButton").Events);
 		Assert.Equal("Click", click.Name);
-		Assert.Equal("Button", click.Type.Name);
 		Assert.Same(Bound(result, "wxCommandEvent"), click.Type.EventClass);
+	}
+
+	// An event type is named for its event, after the class that sends it, except a Window's, and
+	// its shim function keeps the name its constant gives.
+	[Fact]
+	public void NamesEventTypesForTheirEvents() {
+		BoundEventType click = Assert.Single(Bound(Bind(), "wxButton").Events).Type;
+		Assert.Equal("ButtonClick", click.Name);
+		Assert.Equal("Button", click.NativeName);
+		BoundEventType pressed = Assert.Single(Bound(Bind(static tweaks => tweaks.Class("wxWindow").AddEvent("EVT_BUTTON", "wxEVT_BUTTON", "wxCommandEvent", "Pressed")), "wxWindow").Events).Type;
+		Assert.Equal("Pressed", pressed.Name);
 	}
 
 	// An event a tweak adds keeps the description it's given, and an event type the headers declare
@@ -269,5 +299,16 @@ public class BinderTests {
 		Assert.True(states.IsFlags);
 		Assert.Equal(["None", "Busy", "Focused"], states.Members.Select(static member => member.Name));
 		Assert.Equal(0x1000, states.Members[^1].Value);
+	}
+
+	// A second name for a value fails the generator, unless a tweak leaves one out or allows it.
+	[Fact]
+	public void RefusesAnEnumMemberThatIsASecondName() {
+		Assert.Throws<InvalidOperationException>(() => Bind(static tweaks => tweaks.ConstantEnum("Same", "wxSAME_")));
+		BoundEnum allowed = Bind(static tweaks => {
+			tweaks.ConstantEnum("Same", "wxSAME_");
+			tweaks.AllowEnumAlias("Same", "Uno");
+		}).Enums.Single(static bound => bound.Name == "Same");
+		Assert.Equal(["One", "Uno", "Two"], allowed.Members.Select(static member => member.Name));
 	}
 }

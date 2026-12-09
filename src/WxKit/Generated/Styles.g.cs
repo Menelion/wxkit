@@ -868,8 +868,6 @@ public enum FrameStyle : long {
 	None = 0x0,
 	/// <summary>Defined as wxMINIMIZE_BOX | wxMAXIMIZE_BOX | wxRESIZE_BORDER | wxSYSTEM_MENU | wxCAPTION | wxCLOSE_BOX | wxCLIP_CHILDREN. Wraps wxDEFAULT_FRAME_STYLE.</summary>
 	Default = 0x20401E40,
-	/// <summary>Display the frame iconized (minimized). Windows only. Wraps wxICONIZE.</summary>
-	Iconize = 0x4000,
 	/// <summary>Shows the title bar, containing the window title, for this window. Note that this style is implicitly enabled by wxMINIMIZE_BOX, wxMAXIMIZE_BOX and wxCLOSE_BOX on most systems as the corresponding buttons couldn't be shown if the window had no title bar at all. Wraps wxCAPTION.</summary>
 	Caption = 0x20000000,
 	/// <summary>Identical to wxICONIZE. Windows only. Wraps wxMINIMIZE.</summary>
@@ -891,7 +889,7 @@ public enum FrameStyle : long {
 	/// <summary>Causes a frame with a small title bar to be created; the frame does not appear in the taskbar under Windows or GTK+. Wraps wxFRAME_TOOL_WINDOW.</summary>
 	ToolWindow = 0x4,
 	/// <summary>Creates an otherwise normal frame but it does not appear in the taskbar under Windows or GTK+ (note that it will minimize to the desktop window under Windows which may seem strange to the users and thus it might be better to use this style only without wxMINIMIZE_BOX style). In wxGTK, the flag is respected only if the window manager supports _NET_WM_STATE_SKIP_TASKBAR hint. Wraps wxFRAME_NO_TASKBAR.</summary>
-	NoTaskbar = 0x2,
+	NoTaskBar = 0x2,
 	/// <summary>The frame will always be on top of its parent (unlike wxSTAY_ON_TOP). A frame created with this style must have a non-null parent. Wraps wxFRAME_FLOAT_ON_PARENT.</summary>
 	FloatOnParent = 0x8,
 	/// <summary>Windows with this style are allowed to have their shape changed with the SetShape() method. Wraps wxFRAME_SHAPED.</summary>
@@ -1244,8 +1242,6 @@ public enum MessageDialogStyle : long {
 public enum MiniFrameStyle : long {
 	/// <summary>No styles. Wraps 0.</summary>
 	None = 0x0,
-	/// <summary>Display the frame iconized (minimized) (Windows only). Wraps wxICONIZE.</summary>
-	Iconize = 0x4000,
 	/// <summary>Puts a caption on the frame. Wraps wxCAPTION.</summary>
 	Caption = 0x20000000,
 	/// <summary>Identical to wxICONIZE. Wraps wxMINIMIZE.</summary>
@@ -1852,8 +1848,6 @@ public enum SplitterWindowStyle : long {
 	ThreeD = 0x300,
 	/// <summary>Draws a 3D effect sash (part of default style). Wraps wxSP_3DSASH.</summary>
 	ThreeDSash = 0x100,
-	/// <summary>Synonym for wxSP_BORDER. Wraps wxSP_3DBORDER.</summary>
-	ThreeDBorder = 0x200,
 	/// <summary>Draws a standard border. Wraps wxSP_BORDER.</summary>
 	Border = 0x200,
 	/// <summary>Under Windows, switches off the attempt to draw the splitter using Windows theming, so the borders and sash will take on the pre-XP look. Wraps wxSP_NO_XP_THEME.</summary>
@@ -2042,8 +2036,6 @@ public enum TextCtrlStyle : long {
 	AutoUrl = 0x1000,
 	/// <summary>By default, the Windows text control doesn't show the selection when it doesn't have focus - use this style to force it to always show it. It doesn't do anything under other platforms. Wraps wxTE_NOHIDESEL.</summary>
 	NoHideSelection = 0x2000,
-	/// <summary>A horizontal scrollbar will be created and used, so that text won't be wrapped. Wraps wxHSCROLL.</summary>
-	HorizontalScrollBar = 0x40000000,
 	/// <summary>For multiline controls only: vertical scrollbar will never be created. This limits the amount of text which can be entered into the control to what can be displayed in it under wxMSW but not under wxGTK or wxOSX. Currently not implemented for the other platforms. Wraps wxTE_NO_VSCROLL.</summary>
 	NoVerticalScrollBar = 0x2,
 	/// <summary>The text in the control will be centered (wxMSW, wxGTK, wxOSX). Wraps wxTE_CENTRE.</summary>

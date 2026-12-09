@@ -67,9 +67,10 @@ internal sealed partial class Binder {
 		return bound;
 	}
 
-	private List<BoundStyle> EnumMembers(string owner, DoxygenEnum source, string? memberPrefix, string[]? exclude = null, bool sentinels = false) {
+	private List<BoundStyle> EnumMembers(string owner, DoxygenEnum source, string? memberPrefix, string[]? exclude = null, bool sentinels = false, IReadOnlyDictionary<string, string>? leadingWords = null) {
 		int shared = SharedWords(source);
 		List<BoundStyle> members = [];
+		HashSet<string> renamed = new(StringComparer.Ordinal);
 		foreach (DoxygenEnumValue value in source.Values) {
 			// A tweak leaves out a sentinel, or an alias, such as wxALIGN_MASK.
 			if (exclude?.Contains(value.Name) == true) continue;
@@ -81,8 +82,13 @@ internal sealed partial class Binder {
 				_skipped.Add($"enum {owner}: the value of {value.Name} is unknown or depends on the platform");
 				continue;
 			}
-			string name = tweaks.EnumMemberNames.TryGetValue(value.Name, out string? given) || StyledTextWords.Commands.TryGetValue(value.Name, out given) ? given : memberPrefix is not null && value.Name.StartsWith(memberPrefix, StringComparison.Ordinal) ? Naming.Words(value.Name[memberPrefix.Length..]) : MemberName(value.Name, shared);
+			string name = tweaks.EnumMemberNames.TryGetValue(value.Name, out string? given) || StyledTextWords.Commands.TryGetValue(value.Name, out given) ? given : memberPrefix is not null && value.Name.StartsWith(memberPrefix, StringComparison.Ordinal) ? Naming.Words(value.Name[memberPrefix.Length..]) : MemberName(value.Name, shared, leadingWords);
 			if (char.IsDigit(name[0])) name = "Value" + name;
+			// Names given to words, such as a lexer's code, must not make two constants one, as two
+			// that are the same constant under two spellings, such as wxSTC_INDIC_CONTAINER and
+			// wxSTC_INDICATOR_CONTAINER, are.
+			if (leadingWords is not null && members.FirstOrDefault(existing => existing.Name == name) is BoundStyle same && (renamed.Contains(name) || MemberName(value.Name, shared) != name)) throw new InvalidOperationException($"{value.Name} and {same.Constant} of {owner} are both named {name}.");
+			if (leadingWords is not null && MemberName(value.Name, shared) != name) renamed.Add(name);
 			// A value of an enum class, or of an enum in a class, is named with its scope, as in
 			// wxSysMetric::Other, which says what it wraps, and is what the shim checks its value as.
 			string constant = source.Scope is string scope ? $"{scope}::{value.Name}" : value.Name;
@@ -110,7 +116,10 @@ internal sealed partial class Binder {
 		}
 		if (names.Count == 0) throw new InvalidOperationException($"A tweak binds the constants named {group.Prefix}*, which the interface headers do not have.");
 		DoxygenEnum source = new($"{group.Prefix}*", [.. names.Select(static name => new DoxygenEnumValue(name, string.Empty))]);
-		List<BoundStyle> members = [.. EnumMembers(source.Name, source, memberPrefix: null).OrderBy(static member => member.Value)];
+		List<BoundStyle> members = [.. EnumMembers(source.Name, source, memberPrefix: null)];
+		// Members a group gains are keyed by its managed name, since it has no C++ one.
+		if (tweaks.AddedEnumMembers.TryGetValue(group.Name, out List<(string Name, long Value, string Description, string Wraps)>? added)) members.AddRange(added.Select(static member => new BoundStyle(member.Name, member.Wraps, member.Value, member.Description)));
+		members = [.. members.OrderBy(static member => member.Value)];
 		if (group.IsFlags && members.All(static member => member.Value != 0)) members.Insert(0, new BoundStyle("None", "0", 0, "None of the flags."));
 		_enums[group.Name] = new BoundEnum(group.Name, source.Name, members) { IsFlags = group.IsFlags, Guard = group.Guard };
 	}
@@ -123,7 +132,15 @@ internal sealed partial class Binder {
 		return shared;
 	}
 
-	private static string MemberName(string constant, int shared) => Naming.Words(string.Join('_', Words(constant)[shared..]));
+	// The styled text control's constants spell out Scintilla's abbreviations, such as KW, with
+	// words of their own, which no other constant uses. Leading words, such as a lexer's short code,
+	// name the first word after the shared ones.
+	private static string MemberName(string constant, int shared, IReadOnlyDictionary<string, string>? leadingWords = null) {
+		string[] words = Words(constant)[shared..];
+		IReadOnlyDictionary<string, string>? own = constant.StartsWith("wxSTC_", StringComparison.Ordinal) ? StyledTextWords.Abbreviations : null;
+		if (leadingWords is not null && words.Length > 1 && leadingWords.TryGetValue(words[0], out string? leading)) return leading + Naming.Words(string.Join('_', words[1..]), own);
+		return Naming.Words(string.Join('_', words), own);
+	}
 
 	private static string[] Words(string constant) => (constant.StartsWith("wx", StringComparison.Ordinal) ? constant[2..] : constant).Split('_');
 }

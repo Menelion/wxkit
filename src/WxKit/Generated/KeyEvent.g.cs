@@ -37,7 +37,7 @@ public unsafe partial class KeyEvent : Event {
 	public int RawKeyFlags => checked((int)WxKitNative.KeyEventGetRawKeyFlags(Handle));
 
 	/// <summary>Allow normal key events generation.</summary>
-	public void DoAllowNextEvent() => WxKitNative.KeyEventDoAllowNextEvent(Handle);
+	public void AllowNextEvent() => WxKitNative.KeyEventDoAllowNextEvent(Handle);
 
 	/// <summary>Returns true if the key is in the given key category.</summary>
 	public bool IsKeyInCategory(KeyCategory category) => WxKitNative.KeyEventIsKeyInCategory(Handle, (int)category) != 0;

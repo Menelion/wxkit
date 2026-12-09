@@ -22,14 +22,8 @@ public unsafe partial class InfoBar : Control {
 		set => WxKitNative.InfoBarSetEffectDuration(Native, checked((int)value.TotalMilliseconds));
 	}
 
-	/// <summary>Return the effect currently used for hiding the bar.</summary>
-	public ShowEffect HideEffect => (ShowEffect)WxKitNative.InfoBarGetHideEffect(Native);
-
 	/// <summary>Return whether the checkbox was checked at the time of the window being closed.</summary>
 	public bool IsCheckBoxChecked => WxKitNative.InfoBarIsCheckBoxChecked(Native) != 0;
-
-	/// <summary>Return the effect currently used for showing the bar.</summary>
-	public ShowEffect ShowEffect => (ShowEffect)WxKitNative.InfoBarGetShowEffect(Native);
 
 	/// <summary>Add a button to be shown in the info bar.</summary>
 	public void AddButton(int buttonId, string label = "") {
@@ -50,9 +44,6 @@ public unsafe partial class InfoBar : Control {
 
 	/// <summary>Remove a button previously added by AddButton().</summary>
 	public void RemoveButton(int buttonId) => WxKitNative.InfoBarRemoveButton(Native, buttonId);
-
-	/// <summary>Set the effects to use when showing and hiding the bar.</summary>
-	public void SetShowHideEffects(ShowEffect showEffect, ShowEffect hideEffect) => WxKitNative.InfoBarSetShowHideEffects(Native, (int)showEffect, (int)hideEffect);
 
 	/// <summary>Sets whether the checkbox should be shown, its label, and whether it is checked by default.</summary>
 	public void ShowCheckBox(string checkBoxText, bool isChecked) {

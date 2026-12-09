@@ -148,7 +148,8 @@ internal static class PublicApi {
 			type = type.GetElementType()!;
 		}
 		if (parameter.IsDefined(typeof(ParamArrayAttribute))) modifier = "params ";
-		string value = parameter.HasDefaultValue ? " = " + Literal(parameter.DefaultValue) : string.Empty;
+		// A struct's default, as in TimeSpan timeout = default, has no value to give but null.
+		string value = !parameter.HasDefaultValue ? string.Empty : parameter.DefaultValue is null && type.IsValueType && Nullable.GetUnderlyingType(type) is null ? " = default" : " = " + Literal(parameter.DefaultValue);
 		return $"{modifier}{Name(type, Nullability.Create(parameter))} {parameter.Name}{value}";
 	}));
 

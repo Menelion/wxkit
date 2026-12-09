@@ -43,8 +43,8 @@ let main args =
                     add
                     reset
                 }
-                item historyLabel |> border (Direction.Left ||| Direction.Right ||| Direction.Top)
-                item history |> grow
+                historyLabel |> border (Direction.Left ||| Direction.Right ||| Direction.Top)
+                history |> grow
             }
         frame.Center()
         frame.Show() |> ignore

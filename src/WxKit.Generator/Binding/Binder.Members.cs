@@ -125,13 +125,22 @@ internal sealed partial class Binder {
 	// the override, so a member that a base binds with the same signature is left out. So is a
 	// second member with the same managed signature, such as CenterOnParent beside CentreOnParent.
 	// A static member is not inherited the same way: the derived one does something else, as each
-	// class's GetClassDefaultAttributes does, so it stays and hides the base's.
+	// class's GetClassDefaultAttributes does, so it stays and hides the base's. An override of a
+	// function a base binds as a property, such as wxDialog's Iconize beside wxTopLevelWindow's
+	// IsMinimized, is left out too, rather than bound again under its own name.
 	private static void RemoveRedeclarations(BoundClass bound) {
 		HashSet<string> inherited = [];
+		HashSet<string> accessors = new(StringComparer.Ordinal);
 		for (BoundClass? ancestor = bound.Base; ancestor is not null; ancestor = ancestor.Base) {
 			inherited.UnionWith(ancestor.Properties.Select(static property => property.Name));
 			inherited.UnionWith(ancestor.Methods.Select(Signature));
+			foreach (BoundProperty property in ancestor.Properties.Where(static property => !property.Getter.IsStatic)) {
+				accessors.Add(CppSignature(property.Getter));
+				if (property.Setter is BoundFunction setter) accessors.Add(CppSignature(setter));
+			}
 		}
+		bound.Properties.RemoveAll(property => !property.Getter.IsStatic && !inherited.Contains(property.Name) && accessors.Contains(CppSignature(property.Getter)));
+		bound.Methods.RemoveAll(method => !method.Function.IsStatic && !inherited.Contains(Signature(method)) && accessors.Contains(CppSignature(method.Function)));
 		HashSet<string> seen = [];
 		bound.Properties.RemoveAll(property => !property.Getter.IsStatic && !bound.Tweak.HidingProperties.Contains(property.Name) && inherited.Contains(property.Name) || !seen.Add(property.Name));
 		bound.Methods.RemoveAll(method => !method.Function.IsStatic && inherited.Contains(Signature(method)) || !seen.Add(Signature(method)));
@@ -146,6 +155,8 @@ internal sealed partial class Binder {
 			if (bound.Properties.Any(property => property.Name == method.Name)) throw new InvalidOperationException($"{bound.CppName}::{method.Function.Source.Name} and a property are both called {method.Name}. Rename one with a tweak.");
 		}
 	}
+
+	private static string CppSignature(BoundFunction function) => $"{function.Source.Name}({string.Join(",", function.Source.Parameters.Select(static parameter => parameter.Type))})";
 
 	private static string Signature(BoundMethod method) => $"{method.Name}({string.Join(",", method.Function.ManagedParameters.Select(static parameter => parameter.Conversion.Suffix))})";
 
@@ -181,6 +192,14 @@ internal sealed partial class Binder {
 				conversion = CountedIntsConversion.Instance;
 			} else {
 				conversion = Map(CppType.Parse(parameter.Type), owner, member.Name, parameter.Name, isReturn: false);
+			}
+			// A value after whether to use it, as in Scintilla's SetSelBackground(bool useSetting,
+			// const wxColour& back), is null when it isn't used, and takes the flag with it.
+			if (conversion is ColorConversion || conversion == NumberConversion.Int) {
+				if (parameters.Count > 0 && parameters[^1] is { CppName: "useSetting", Conversion: BoolConversion }) {
+					parameters.RemoveAt(parameters.Count - 1);
+					conversion = new UseSettingConversion(conversion);
+				}
 			}
 			// A number that defaults to wxBOTH, wxHORIZONTAL, or wxVERTICAL is an orientation.
 			if (conversion == NumberConversion.Int && parameter.Default is string orientation && OrientationPattern().IsMatch(orientation)) conversion = new EnumConversion("Orientation", NumberConversion.Int);
@@ -239,7 +258,7 @@ internal sealed partial class Binder {
 				nullable = true;
 			}
 			// wxWidgets abbreviates both a column and a color as col, and only a number is a column.
-			string managedName = owner.Tweak.ParameterNames.GetValueOrDefault((member.Name, parameter.Name)) ?? (parameter.Name == "col" && parameter.Type.Contains("wxColour", StringComparison.Ordinal) ? "color" : Naming.Parameter(parameter.Name));
+			string managedName = owner.Tweak.ParameterNames.GetValueOrDefault((member.Name, parameter.Name)) ?? (parameter.Name == "col" && parameter.Type.Contains("wxColour", StringComparison.Ordinal) ? "color" : Naming.Respell(Naming.Respell(Naming.Parameter(parameter.Name), owner.Tweak.MemberWords), owner.Tweak.ParameterWords));
 			parameters.Add(new BoundParameter(parameter.Name, managedName, conversion, nullable, managedDefault));
 		}
 		// A function that fills one list, as GetSelections(wxArrayInt&) and GetPaths(wxArrayString&)
@@ -337,10 +356,12 @@ internal sealed partial class Binder {
 		BoundFunction? Find(string name) => functions.FirstOrDefault(function => function.Source.Name == name && !used.Contains(function));
 		foreach ((string propertyName, (string getterName, string? setterName)) in tweak.PropertyPairs) {
 			BoundFunction getter = Find(getterName) ?? throw new InvalidOperationException($"The getter {bound.CppName}::{getterName} of property {propertyName} could not be bound.");
-			BoundFunction? setter = setterName is null ? null : Find(setterName) ?? throw new InvalidOperationException($"The setter {bound.CppName}::{setterName} of property {propertyName} could not be bound.");
+			// Of overloaded setters, such as wxSpinCtrl's SetValue of a number and of text, the one
+			// that takes what the getter gives.
+			BoundFunction? setter = setterName is null ? null : functions.FirstOrDefault(function => function.Source.Name == setterName && !used.Contains(function) && function.Parameters.Count == 1 && function.Parameters[0].Conversion.Suffix == getter.Returns.Suffix) ?? Find(setterName) ?? throw new InvalidOperationException($"The setter {bound.CppName}::{setterName} of property {propertyName} could not be bound.");
 			used.Add(getter);
 			if (setter is not null) used.Add(setter);
-			bound.Properties.Add(new BoundProperty(propertyName, getter, setter));
+			bound.Properties.Add(new BoundProperty(Naming.Respell(propertyName, tweak.MemberWords), getter, setter));
 		}
 		foreach (BoundFunction getter in functions.Where(static function => function.Parameters.Count == 0 && function.Returns is not VoidConversion)) {
 			if (used.Contains(getter)) continue;
@@ -352,10 +373,10 @@ internal sealed partial class Binder {
 			BoundFunction? setter = functions.FirstOrDefault(function => !used.Contains(function) && function.IsStatic == getter.IsStatic && function.Source.Name == "Set" + (name.StartsWith("Get", StringComparison.Ordinal) ? propertyName : name[2..]) && function.Parameters.Count == 1 && function.Parameters[0].Conversion.Suffix == getter.Returns.Suffix);
 			used.Add(getter);
 			if (setter is not null) used.Add(setter);
-			bound.Properties.Add(new BoundProperty(tweak.Renames.GetValueOrDefault(name) ?? Naming.Member(propertyName), getter, setter));
+			bound.Properties.Add(new BoundProperty(tweak.Renames.GetValueOrDefault(name) ?? Naming.Respell(Naming.Member(propertyName), tweak.MemberWords), getter, setter));
 		}
 		foreach (BoundFunction function in functions.Where(function => !used.Contains(function))) {
-			bound.Methods.Add(new BoundMethod(tweak.Renames.GetValueOrDefault(function.Source.Name) ?? Naming.Member(function.Source.Name), function));
+			bound.Methods.Add(new BoundMethod(tweak.Renames.GetValueOrDefault(function.Source.Name) ?? Naming.Respell(Naming.Member(function.Source.Name), tweak.MemberWords), function));
 		}
 	}
 

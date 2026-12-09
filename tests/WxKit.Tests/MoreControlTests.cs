@@ -82,6 +82,16 @@ public class MoreControlTests {
 		bar.Dismiss();
 	});
 
+	// The effects are set together in wxWidgets, so setting one keeps the other.
+	[Fact]
+	public Task SetsAnInfoBarsEffectsOneAtATime() => Gui.WithFrame(frame => {
+		InfoBar bar = new(frame);
+		bar.ShowEffect = ShowEffect.SlideToBottom;
+		bar.HideEffect = ShowEffect.SlideToTop;
+		Assert.Equal(ShowEffect.SlideToBottom, bar.ShowEffect);
+		Assert.Equal(ShowEffect.SlideToTop, bar.HideEffect);
+	});
+
 	[Fact]
 	public Task RunsAnActivityIndicator() => Gui.WithFrame(frame => {
 		ActivityIndicator indicator = new(frame);

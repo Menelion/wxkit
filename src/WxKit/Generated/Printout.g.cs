@@ -22,16 +22,16 @@ public unsafe partial class Printout : NativeObject {
 	public Size PageSizeInMillimeters => WxKitNative.PrintoutGetPageSizeMM(Native);
 
 	/// <summary>Returns the size of the printer page in pixels, called the page rectangle.</summary>
-	public Size PageSizePixels => WxKitNative.PrintoutGetPageSizePixels(Native);
+	public Size PageSizeInPixels => WxKitNative.PrintoutGetPageSizePixels(Native);
 
 	/// <summary>Returns the rectangle that corresponds to the entire paper in pixels, called the paper rectangle.</summary>
-	public Rect PaperRectPixels => WxKitNative.PrintoutGetPaperRectPixels(Native);
+	public Rect PaperRectInPixels => WxKitNative.PrintoutGetPaperRectPixels(Native);
 
 	/// <summary>Returns the number of pixels per logical inch of the printer device context.</summary>
-	public Size PpiPrinter => WxKitNative.PrintoutGetPPIPrinter(Native);
+	public Size PrinterPpi => WxKitNative.PrintoutGetPPIPrinter(Native);
 
 	/// <summary>Returns the number of pixels per logical inch of the screen device context.</summary>
-	public Size PpiScreen => WxKitNative.PrintoutGetPPIScreen(Native);
+	public Size ScreenPpi => WxKitNative.PrintoutGetPPIScreen(Native);
 
 	/// <summary>Returns the title of the printout.</summary>
 	public string Title => NativeString.Take(WxKitNative.PrintoutGetTitle(Native));

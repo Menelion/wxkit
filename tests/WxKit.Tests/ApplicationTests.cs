@@ -54,7 +54,7 @@ public class ApplicationTests {
 	[Fact]
 	public Task ReportsAFailedAssertion() => Gui.WithFrame(frame => {
 		// A minimum larger than the maximum, which wxWidgets' common code checks on every port.
-		new Panel(frame).SetSizeHints(200, 200, 100, 100);
+		new Panel(frame).SetSizeHints(new Size(200, 200), new Size(100, 100));
 		AssertFailedEventArgs failure = Assert.Single(Gui.TakeAssertions());
 		Assert.Contains("minW <= maxW", failure.Condition);
 		Assert.Contains("must be less than", failure.Message);

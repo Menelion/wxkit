@@ -163,7 +163,7 @@ The build embeds each catalog, compiled, as the resource `locale/<language>/<dom
 
 ```csharp
 Translations translations = new(new MyLoader()) { Language = "de", Domain = "MyApp" };
-translations.AddStdCatalog();
+translations.AddStandardCatalog();
 translations.AddCatalog("MyApp");
 Translations.Current = translations;
 ```

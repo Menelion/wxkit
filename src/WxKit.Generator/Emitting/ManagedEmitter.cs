@@ -276,7 +276,7 @@ internal static class ManagedEmitter {
 			writer.Line($"public static EventType<{type.EventClass.Name}> {type.Name} => {type.Name}Type.Value;");
 			writer.Line();
 			writer.Open($"private static class {type.Name}Type");
-			writer.Line($"public static readonly EventType<{type.EventClass.Name}> Value = new(WxKitNative.EventType{type.Name}, static native => new {type.EventClass.Name}((WxkEvent*)native));");
+			writer.Line($"public static readonly EventType<{type.EventClass.Name}> Value = new(WxKitNative.EventType{type.NativeName}, static native => new {type.EventClass.Name}((WxkEvent*)native));");
 			writer.Close();
 		}
 		writer.Close();

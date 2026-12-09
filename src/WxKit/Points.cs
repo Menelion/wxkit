@@ -80,6 +80,48 @@ public unsafe partial class StyledTextCtrl {
 	public int PositionFromPointClose(Point point) => WxKitNative.StyledTextCtrlPositionFromPointClose(Native, point.X, point.Y);
 }
 
+public unsafe partial class TextCtrl {
+	/// <summary>
+	/// The margins left of the text, the width, and above it, the height, in pixels, or -1 for one
+	/// that can't be told. Setting one to -1 leaves it as it is.
+	/// </summary>
+	public Size Margins {
+		get {
+			Point margins = WxKitNative.TextCtrlGetMargins(Native);
+			return new Size(margins.X, margins.Y);
+		}
+		set => WxKitNative.TextCtrlSetMarginsPoint(Native, new Point(value.Width, value.Height));
+	}
+}
+
+public unsafe partial class ComboBox {
+	/// <summary>
+	/// The margins left of the text, the width, and above it, the height, in pixels, or -1 for one
+	/// that can't be told. Setting one to -1 leaves it as it is.
+	/// </summary>
+	public Size Margins {
+		get {
+			Point margins = WxKitNative.ComboBoxGetMargins(Native);
+			return new Size(margins.X, margins.Y);
+		}
+		set => WxKitNative.ComboBoxSetMarginsPoint(Native, new Point(value.Width, value.Height));
+	}
+}
+
+public unsafe partial class SearchCtrl {
+	/// <summary>
+	/// The margins left of the text, the width, and above it, the height, in pixels, or -1 for one
+	/// that can't be told. Setting one to -1 leaves it as it is.
+	/// </summary>
+	public Size Margins {
+		get {
+			Point margins = WxKitNative.SearchCtrlGetMargins(Native);
+			return new Size(margins.X, margins.Y);
+		}
+		set => WxKitNative.SearchCtrlSetMarginsPoint(Native, new Point(value.Width, value.Height));
+	}
+}
+
 public unsafe partial class ToolBar {
 	/// <summary>The tool at a point, in the toolbar's client coordinates, or null when none is there.</summary>
 	public ToolBarTool? FindToolForPosition(Point point) => ToolBarTool.Wrap(WxKitNative.ToolBarFindToolForPosition(Native, point.X, point.Y));

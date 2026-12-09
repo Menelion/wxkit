@@ -9,7 +9,10 @@ internal static class Libraries {
 		// on wxStyledTextEvent. Its constants are enums, in StyledText.cs, but for each lexer's
 		// styles and a few numbers, which are StyledText's ints, as Scintilla takes them.
 		StyledText.Apply(tweaks);
-		tweaks.ConstantClassOf("StyledText", "wxSTC_");
+		// Each lexer's styles are named for the lexer, such as PythonWord, rather than Scintilla's
+		// code for it, P. Left out are the numbers WxKit takes as other types, such as times and
+		// weights, and the bounds of the messages for SendMsg, which WxKit doesn't bind.
+		tweaks.ConstantClassOf("StyledText", "wxSTC_", exclude: ["wxSTC_TIME_FOREVER", "wxSTC_WEIGHT_", "wxSTC_FONT_SIZE_MULTIPLIER", "wxSTC_START", "wxSTC_OPTIONAL_START", "wxSTC_LEXER_START", "wxSTC_EFF_QUALITY_MASK"], leadingWords: Binding.StyledTextWords.LexerPrefixes);
 		tweaks.Class("wxStyledTextCtrl", stc => stc
 			.MixinBase("wxTextEntry", "wxTextEntryBase")
 			.AddEvent("EVT_STC_AUTOCOMP_CANCELLED", "wxEVT_STC_AUTOCOMP_CANCELLED", "wxStyledTextEvent", "AutoCompleteCanceled")
@@ -20,28 +23,28 @@ internal static class Libraries {
 			.AddEvent("EVT_STC_CALLTIP_CLICK", "wxEVT_STC_CALLTIP_CLICK", "wxStyledTextEvent", "CallTipClick")
 			.AddEvent("EVT_STC_CHANGE", "wxEVT_STC_CHANGE", "wxStyledTextEvent", "Changed")
 			.AddEvent("EVT_STC_CHARADDED", "wxEVT_STC_CHARADDED", "wxStyledTextEvent", "CharAdded")
-			.AddEvent("EVT_STC_CLIPBOARD_COPY", "wxEVT_STC_CLIPBOARD_COPY", "wxStyledTextEvent", "ClipboardCopy")
-			.AddEvent("EVT_STC_CLIPBOARD_PASTE", "wxEVT_STC_CLIPBOARD_PASTE", "wxStyledTextEvent", "ClipboardPaste")
+			.AddEvent("EVT_STC_CLIPBOARD_COPY", "wxEVT_STC_CLIPBOARD_COPY", "wxStyledTextEvent", "ClipboardCopying")
+			.AddEvent("EVT_STC_CLIPBOARD_PASTE", "wxEVT_STC_CLIPBOARD_PASTE", "wxStyledTextEvent", "ClipboardPasting")
 			.AddEvent("EVT_STC_DOUBLECLICK", "wxEVT_STC_DOUBLECLICK", "wxStyledTextEvent", "DoubleClick")
 			.AddEvent("EVT_STC_DO_DROP", "wxEVT_STC_DO_DROP", "wxStyledTextEvent", "TextDropping")
 			.AddEvent("EVT_STC_DRAG_OVER", "wxEVT_STC_DRAG_OVER", "wxStyledTextEvent", "DragOver")
-			.AddEvent("EVT_STC_DWELLEND", "wxEVT_STC_DWELLEND", "wxStyledTextEvent", "DwellEnd")
-			.AddEvent("EVT_STC_DWELLSTART", "wxEVT_STC_DWELLSTART", "wxStyledTextEvent", "DwellStart")
-			.AddEvent("EVT_STC_HOTSPOT_CLICK", "wxEVT_STC_HOTSPOT_CLICK", "wxStyledTextEvent", "HotspotClick")
-			.AddEvent("EVT_STC_HOTSPOT_DCLICK", "wxEVT_STC_HOTSPOT_DCLICK", "wxStyledTextEvent", "HotspotDoubleClick")
-			.AddEvent("EVT_STC_HOTSPOT_RELEASE_CLICK", "wxEVT_STC_HOTSPOT_RELEASE_CLICK", "wxStyledTextEvent", "HotspotReleaseClick")
+			.AddEvent("EVT_STC_DWELLEND", "wxEVT_STC_DWELLEND", "wxStyledTextEvent", "DwellEnded")
+			.AddEvent("EVT_STC_DWELLSTART", "wxEVT_STC_DWELLSTART", "wxStyledTextEvent", "DwellStarted")
+			.AddEvent("EVT_STC_HOTSPOT_CLICK", "wxEVT_STC_HOTSPOT_CLICK", "wxStyledTextEvent", "HotSpotClick")
+			.AddEvent("EVT_STC_HOTSPOT_DCLICK", "wxEVT_STC_HOTSPOT_DCLICK", "wxStyledTextEvent", "HotSpotDoubleClick")
+			.AddEvent("EVT_STC_HOTSPOT_RELEASE_CLICK", "wxEVT_STC_HOTSPOT_RELEASE_CLICK", "wxStyledTextEvent", "HotSpotReleaseClick")
 			.AddEvent("EVT_STC_INDICATOR_CLICK", "wxEVT_STC_INDICATOR_CLICK", "wxStyledTextEvent", "IndicatorClick")
-			.AddEvent("EVT_STC_INDICATOR_RELEASE", "wxEVT_STC_INDICATOR_RELEASE", "wxStyledTextEvent", "IndicatorRelease")
-			.AddEvent("EVT_STC_MACRORECORD", "wxEVT_STC_MACRORECORD", "wxStyledTextEvent", "MacroRecord")
+			.AddEvent("EVT_STC_INDICATOR_RELEASE", "wxEVT_STC_INDICATOR_RELEASE", "wxStyledTextEvent", "IndicatorReleased")
+			.AddEvent("EVT_STC_MACRORECORD", "wxEVT_STC_MACRORECORD", "wxStyledTextEvent", "MacroRecorded")
 			.AddEvent("EVT_STC_MARGINCLICK", "wxEVT_STC_MARGINCLICK", "wxStyledTextEvent", "MarginClick")
 			.AddEvent("EVT_STC_MARGIN_RIGHT_CLICK", "wxEVT_STC_MARGIN_RIGHT_CLICK", "wxStyledTextEvent", "MarginRightClick")
 			.AddEvent("EVT_STC_MODIFIED", "wxEVT_STC_MODIFIED", "wxStyledTextEvent", "Modified")
-			.AddEvent("EVT_STC_NEEDSHOWN", "wxEVT_STC_NEEDSHOWN", "wxStyledTextEvent", "NeedShown")
+			.AddEvent("EVT_STC_NEEDSHOWN", "wxEVT_STC_NEEDSHOWN", "wxStyledTextEvent", "ShowNeeded")
 			.AddEvent("EVT_STC_PAINTED", "wxEVT_STC_PAINTED", "wxStyledTextEvent", "Painted")
 			.AddEvent("EVT_STC_ROMODIFYATTEMPT", "wxEVT_STC_ROMODIFYATTEMPT", "wxStyledTextEvent", "ReadOnlyModifyAttempt")
 			.AddEvent("EVT_STC_SAVEPOINTLEFT", "wxEVT_STC_SAVEPOINTLEFT", "wxStyledTextEvent", "SavePointLeft")
 			.AddEvent("EVT_STC_SAVEPOINTREACHED", "wxEVT_STC_SAVEPOINTREACHED", "wxStyledTextEvent", "SavePointReached")
-			.AddEvent("EVT_STC_START_DRAG", "wxEVT_STC_START_DRAG", "wxStyledTextEvent", "StartDrag")
+			.AddEvent("EVT_STC_START_DRAG", "wxEVT_STC_START_DRAG", "wxStyledTextEvent", "DragStarting")
 			.AddEvent("EVT_STC_STYLENEEDED", "wxEVT_STC_STYLENEEDED", "wxStyledTextEvent", "StyleNeeded")
 			.AddEvent("EVT_STC_UPDATEUI", "wxEVT_STC_UPDATEUI", "wxStyledTextEvent", "UIUpdated")
 			.AddEvent("EVT_STC_USERLISTSELECTION", "wxEVT_STC_USERLISTSELECTION", "wxStyledTextEvent", "UserListSelected")
@@ -53,12 +56,10 @@ internal static class Libraries {
 			.IgnoreOverload("SetMargins", "top", "wxCoord")
 			// UTF-8 versions of the string members, which .NET has no use for.
 			.Ignore("AddTextRaw", "AppendTextRaw", "InsertTextRaw", "ReplaceSelectionRaw", "ReplaceTargetRaw", "ReplaceTargetRERaw", "SetTextRaw"));
-		// The modifier keys are booleans named as booleans, Control would hide the Control class, and
-		// the drag flags are DragFlags.
+		// The modifier keys are Modifiers, a KeyModifiers, as for a key or mouse event, and the drag
+		// flags are DragFlags.
 		tweaks.Class("wxStyledTextEvent", e => e
-			.Rename("GetAlt", "IsAltDown")
-			.Rename("GetControl", "IsControlDown")
-			.Rename("GetShift", "IsShiftDown")
+			.Ignore("GetAlt", "GetControl", "GetShift")
 			// Scintilla numbers the modifier keys its own way, so Modifiers is written by hand, to convert them.
 			.Internal("GetModifiers")
 			.ParameterEnum("GetDragFlags", "return", "DragFlags")
@@ -77,6 +78,9 @@ internal static class Libraries {
 			.Property("IsAccessToDevToolsEnabled", "IsAccessToDevToolsEnabled", "EnableAccessToDevTools")
 			.Property("AreBrowserAcceleratorKeysEnabled", "AreBrowserAcceleratorKeysEnabled", "EnableBrowserAcceleratorKeys")
 			.Rename("PrintToPDF", "PrintToPdf")
+			.ParameterName("PrintToPDF", "filePath", "fileName")
+			// The zoom is a double, as WPF's is, in WebView.cs.
+			.Internal("GetZoomFactor", "SetZoomFactor")
 			.ParameterEnum("ClearBrowsingData", "types", "WebViewBrowsingDataTypes")
 			.ParameterEnum("Print", "flags", "WebViewPrintFlags")
 			.Event("EVT_WEBVIEW_CREATED", "Created")
@@ -90,7 +94,8 @@ internal static class Libraries {
 			.Event("EVT_WEBVIEW_TITLE_CHANGED", "TitleChanged")
 			.Event("EVT_WEBVIEW_FULLSCREEN_CHANGED", "FullScreenChanged")
 			.Event("EVT_WEBVIEW_SCRIPT_MESSAGE_RECEIVED", "ScriptMessageReceived")
-			.Event("EVT_WEBVIEW_SCRIPT_RESULT", "ScriptResult")
+			// A script's result completes the task ExecuteScriptAsync returned, so it is no event of the view's.
+			.IgnoreEvent("EVT_WEBVIEW_SCRIPT_RESULT")
 			.AddEvent("EVT_WEBVIEW_BROWSING_DATA_CLEARED", "wxEVT_WEBVIEW_BROWSING_DATA_CLEARED", "wxWebViewEvent", "BrowsingDataCleared", "Process a wxEVT_WEBVIEW_BROWSING_DATA_CLEARED event, generated when a ClearBrowsingData() operation completes. Use wxWebViewEvent::IsError() to check whether it succeeded.")
 			.Event("EVT_WEBVIEW_PDF_SAVED", "PdfSaved"));
 		tweaks.Class("wxWebViewEvent", e => e.Ignore("GetTargetWindowFeatures").Rename("GetURL", "Url"));

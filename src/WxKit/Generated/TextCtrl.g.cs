@@ -75,12 +75,6 @@ public unsafe partial class TextCtrl : Control {
 	/// <summary>Returns the number of lines in the text control buffer.</summary>
 	public int LineCount => WxKitNative.TextCtrlGetNumberOfLines(Native);
 
-	/// <summary>Returns the margins used by the control.</summary>
-	public Point Margins {
-		get => WxKitNative.TextCtrlGetMargins(Native);
-		set => WxKitNative.TextCtrlSetMarginsPoint(Native, value);
-	}
-
 	/// <summary>Returns the content of a multiline text control as RTF (Rich Text Formatted) text.</summary>
 	public string RtfValue {
 		get => NativeString.Take(WxKitNative.TextCtrlGetRTFValue(Native));
@@ -114,14 +108,14 @@ public unsafe partial class TextCtrl : Control {
 
 	/// <summary>This event is generated when the user tries to enter more text into the control than the limit set by wxTextCtrl::SetMaxLength(), see its description.</summary>
 	public event EventHandler<CommandEvent>? MaxLengthReached {
-		add => AddHandler(EventType.TextMaxLength, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TextMaxLength, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TextCtrlMaxLengthReached, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TextCtrlMaxLengthReached, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Respond to a wxEVT_TEXT event, generated when the text changes. Notice that this event will be sent when the text controls contents changes whether this is due to user input or comes from the program itself (for example, if wxTextCtrl::SetValue() is called); see wxTextCtrl::ChangeValue() for a function which does not send this event. This event is however not sent during the control creation.</summary>
 	public event EventHandler<CommandEvent>? TextChanged {
-		add => AddHandler(EventType.Text, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Text, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TextChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TextChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Respond to a wxEVT_TEXT_ENTER event, generated when enter is pressed in a text control which must have wxTE_PROCESS_ENTER style for this event to be generated.</summary>
@@ -132,8 +126,8 @@ public unsafe partial class TextCtrl : Control {
 
 	/// <summary>A mouse event occurred over an URL in the text control.</summary>
 	public event EventHandler<CommandEvent>? UrlClicked {
-		add => AddHandler(EventType.TextUrl, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TextUrl, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TextCtrlUrlClicked, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TextCtrlUrlClicked, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Appends the text to the end of the text control.</summary>
@@ -212,10 +206,10 @@ public unsafe partial class TextCtrl : Control {
 	}
 
 	/// <summary>Loads and displays the named file, if it exists.</summary>
-	public bool LoadFile(string fileName, int fileType = 0) {
+	public bool LoadFile(string fileName, TextFileType fileType = TextFileType.Any) {
 		ArgumentNullException.ThrowIfNull(fileName);
 		fixed (char* fileNameText = fileName) {
-			return WxKitNative.TextCtrlLoadFile(Native, fileNameText, NativeString.Length(fileName), fileType) != 0;
+			return WxKitNative.TextCtrlLoadFile(Native, fileNameText, NativeString.Length(fileName), (int)fileType) != 0;
 		}
 	}
 
@@ -258,10 +252,10 @@ public unsafe partial class TextCtrl : Control {
 	}
 
 	/// <summary>Saves the contents of the control in a text file.</summary>
-	public bool SaveFile(string fileName = "", int fileType = 0) {
+	public bool SaveFile(string fileName = "", TextFileType fileType = TextFileType.Any) {
 		ArgumentNullException.ThrowIfNull(fileName);
 		fixed (char* fileNameText = fileName) {
-			return WxKitNative.TextCtrlSaveFile(Native, fileNameText, NativeString.Length(fileName), fileType) != 0;
+			return WxKitNative.TextCtrlSaveFile(Native, fileNameText, NativeString.Length(fileName), (int)fileType) != 0;
 		}
 	}
 

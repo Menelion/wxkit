@@ -5,6 +5,14 @@ WXK_FUNCTION(void) wxk_DC_DrawSpline(wxk_Object* self, int32_t x1, int32_t y1, i
 	wxk::Guard([&] { static_cast<wxDC*>(wxk::Unwrap(self))->DrawSpline(static_cast<int>(x1), static_cast<int>(y1), static_cast<int>(x2), static_cast<int>(y2), static_cast<int>(x3), static_cast<int>(y3)); });
 }
 
+WXK_FUNCTION(int32_t) wxk_DC_GetBackgroundMode(wxk_Object* self) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxDC*>(wxk::Unwrap(self))->GetBackgroundMode()); });
+}
+
+WXK_FUNCTION(void) wxk_DC_SetBackgroundMode(wxk_Object* self, int32_t mode) noexcept {
+	wxk::Guard([&] { static_cast<wxDC*>(wxk::Unwrap(self))->SetBackgroundMode(static_cast<int>(mode)); });
+}
+
 WXK_FUNCTION(void) wxk_DC_CalcBoundingBox(wxk_Object* self, int32_t x, int32_t y) noexcept {
 	wxk::Guard([&] { static_cast<wxDC*>(wxk::Unwrap(self))->CalcBoundingBox(static_cast<int>(x), static_cast<int>(y)); });
 }
@@ -31,6 +39,10 @@ WXK_FUNCTION(uint8_t) wxk_DC_Blit(wxk_Object* self, int32_t xDestination, int32_
 
 WXK_FUNCTION(uint8_t) wxk_DC_StretchBlit(wxk_Object* self, int32_t xDestination, int32_t yDestination, int32_t destinationWidth, int32_t destinationHeight, wxk_Object* source, int32_t xSource, int32_t ySource, int32_t sourceWidth, int32_t sourceHeight, int32_t logicalFunction, uint8_t useMask, int32_t xSourceMask, int32_t ySourceMask) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxDC*>(wxk::Unwrap(self))->StretchBlit(static_cast<int>(xDestination), static_cast<int>(yDestination), static_cast<int>(destinationWidth), static_cast<int>(destinationHeight), static_cast<wxDC*>(wxk::Unwrap(source)), static_cast<int>(xSource), static_cast<int>(ySource), static_cast<int>(sourceWidth), static_cast<int>(sourceHeight), static_cast<wxRasterOperationMode>(logicalFunction), useMask != 0, static_cast<int>(xSourceMask), static_cast<int>(ySourceMask))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(wxk_Object*) wxk_DC_GetAsBitmap(wxk_Object* self) noexcept {
+	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxBitmap>(static_cast<wxDC*>(wxk::Unwrap(self))->GetAsBitmap()); });
 }
 
 WXK_FUNCTION(void) wxk_DC_SetDeviceOrigin(wxk_Object* self, int32_t x, int32_t y) noexcept {
@@ -265,8 +277,8 @@ WXK_FUNCTION(wxk_Point) wxk_DC_FromDIP_Point(wxk_Object* self, wxk_Point point) 
 	return wxk::Guard<wxk_Point>(wxk_Point{-1, -1}, [&]() -> wxk_Point { return wxk::ToPoint(static_cast<wxReadOnlyDC*>(static_cast<wxDC*>(wxk::Unwrap(self)))->FromDIP(wxk::FromPoint(point))); });
 }
 
-WXK_FUNCTION(int32_t) wxk_DC_FromDIP_Int(wxk_Object* self, int32_t d) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxReadOnlyDC*>(static_cast<wxDC*>(wxk::Unwrap(self)))->FromDIP(static_cast<int>(d))); });
+WXK_FUNCTION(int32_t) wxk_DC_FromDIP_Int(wxk_Object* self, int32_t value) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxReadOnlyDC*>(static_cast<wxDC*>(wxk::Unwrap(self)))->FromDIP(static_cast<int>(value))); });
 }
 
 WXK_FUNCTION(wxk_Size) wxk_DC_ToDIP_Size(wxk_Object* self, wxk_Size size) noexcept {
@@ -277,8 +289,8 @@ WXK_FUNCTION(wxk_Point) wxk_DC_ToDIP_Point(wxk_Object* self, wxk_Point point) no
 	return wxk::Guard<wxk_Point>(wxk_Point{-1, -1}, [&]() -> wxk_Point { return wxk::ToPoint(static_cast<wxReadOnlyDC*>(static_cast<wxDC*>(wxk::Unwrap(self)))->ToDIP(wxk::FromPoint(point))); });
 }
 
-WXK_FUNCTION(int32_t) wxk_DC_ToDIP_Int(wxk_Object* self, int32_t d) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxReadOnlyDC*>(static_cast<wxDC*>(wxk::Unwrap(self)))->ToDIP(static_cast<int>(d))); });
+WXK_FUNCTION(int32_t) wxk_DC_ToDIP_Int(wxk_Object* self, int32_t value) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxReadOnlyDC*>(static_cast<wxDC*>(wxk::Unwrap(self)))->ToDIP(static_cast<int>(value))); });
 }
 
 WXK_FUNCTION(int32_t) wxk_DC_GetMapMode(wxk_Object* self) noexcept {
@@ -291,14 +303,6 @@ WXK_FUNCTION(void) wxk_DC_SetMapMode(wxk_Object* self, int32_t mode) noexcept {
 
 WXK_FUNCTION(uint8_t) wxk_DC_AreAutomaticBoundingBoxUpdatesEnabled(wxk_Object* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxDC*>(wxk::Unwrap(self))->AreAutomaticBoundingBoxUpdatesEnabled()) ? 1 : 0; });
-}
-
-WXK_FUNCTION(int32_t) wxk_DC_GetBackgroundMode(wxk_Object* self) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxDC*>(wxk::Unwrap(self))->GetBackgroundMode()); });
-}
-
-WXK_FUNCTION(void) wxk_DC_SetBackgroundMode(wxk_Object* self, int32_t mode) noexcept {
-	wxk::Guard([&] { static_cast<wxDC*>(wxk::Unwrap(self))->SetBackgroundMode(static_cast<int>(mode)); });
 }
 
 WXK_FUNCTION(wxk_Colour) wxk_DC_GetTextBackground(wxk_Object* self) noexcept {
@@ -347,10 +351,6 @@ WXK_FUNCTION(int32_t) wxk_DC_GetLogicalFunction(wxk_Object* self) noexcept {
 
 WXK_FUNCTION(void) wxk_DC_SetLogicalFunction(wxk_Object* self, int32_t function) noexcept {
 	wxk::Guard([&] { static_cast<wxDC*>(wxk::Unwrap(self))->SetLogicalFunction(static_cast<wxRasterOperationMode>(function)); });
-}
-
-WXK_FUNCTION(wxk_Object*) wxk_DC_GetAsBitmap(wxk_Object* self) noexcept {
-	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxBitmap>(static_cast<wxDC*>(wxk::Unwrap(self))->GetAsBitmap()); });
 }
 
 WXK_FUNCTION(uint8_t) wxk_DC_CanDrawBitmap(wxk_Object* self) noexcept {

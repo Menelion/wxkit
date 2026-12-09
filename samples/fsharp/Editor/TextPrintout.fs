@@ -39,9 +39,9 @@ type TextPrintout(title: string, text: string, fontDescription: string option) =
     member _.HasPrinted = hasPrinted
 
     override this.OnPreparePrinting() =
-        let screen = this.PpiScreen
-        let printer = this.PpiPrinter
-        let page = this.PageSizePixels
+        let screen = this.ScreenPpi
+        let printer = this.PrinterPpi
+        let page = this.PageSizeInPixels
         // The page's size in screen pixels, which the page is drawn in.
         let width = int (int64 page.Width * int64 screen.Width / int64 (max printer.Width 1))
         let height = int (int64 page.Height * int64 screen.Height / int64 (max printer.Height 1))

@@ -75,9 +75,14 @@ internal static class Windows {
 			// Only wxUniversal has these, though the documentation does not mark them for one port.
 			.Ignore("UseNativeDecorations", "UseNativeDecorationsByDefault", "IsUsingNativeDecorations")
 			.Guard("defined(__WXMSW__)", "MSWGetSystemMenu")
+			.Property("MswSystemMenu", "MSWGetSystemMenu")
 			.ParameterEnum("ShowFullScreen", "style", "FullScreenStyle")
 			.ParameterEnum("EnableFullScreenView", "style", "FullScreenStyle")
 			.ParameterEnum("RequestUserAttention", "flags", "UserAttention")
+			// Minimized, as .NET and the other systems say, rather than iconized, beside maximized, and
+			// properties, as CollapsiblePane.IsCollapsed is.
+			.Property("IsMinimized", "IsIconized", "Iconize")
+			.Property("IsMaximized", "IsMaximized", "Maximize")
 			.AddEvent("EVT_CLOSE", "wxEVT_CLOSE_WINDOW", "wxCloseEvent", "Closing")
 			// The system tells top-level windows when it suspends and resumes, when a display changes,
 			// and, on Windows, as the user resizes one. wxWidgets documents these events on their event
@@ -114,8 +119,12 @@ internal static class Windows {
 			.ParameterEnum("CreateToolBar", "style", "ToolBarStyle")
 			.ParameterEnum("CreateStatusBar", "style", "StatusBarStyle"));
 		tweaks.Class("wxPanel");
-		// wxMenuBar's Enable and IsEnabled take an item's id, so they would hide Window.IsEnabled.
-		tweaks.Class("wxMenuBar", menuBar => menuBar.Rename("IsEnabled", "IsItemEnabled").Rename("Enable", "EnableItem"));
+		// A menu bar's item is found by its id, as a menu's is, and changed through its MenuItem, so the
+		// members that change it by its id are left out. FindItem is written by hand, in Menus.cs, to
+		// give the item's object, which its menu keeps.
+		tweaks.Class("wxMenuBar", menuBar => menuBar
+			.Internal("FindItem")
+			.Ignore("IsChecked", "Check", "IsEnabled", "Enable", "GetLabel", "SetLabel", "GetHelpString", "SetHelpString"));
 		// A panel that scrolls its contents, such as a long page of settings.
 		tweaks.TemplateInstance("wxScrolled", "wxScrolledWindow", "wxPanel");
 		// OnDraw is for a derived class to override, and DoPrepareReadOnlyDC takes the wxReadOnlyDC
@@ -128,7 +137,7 @@ internal static class Windows {
 			.ParameterName("SetScrollRate", "xstep", "xStep")
 			.ParameterName("SetScrollRate", "ystep", "yStep"));
 		// The standard ids, which give a button or menu item the platform's label and shortcut. The
-		// bounds of the ids wxWidgets assigns itself, and those of its own file controls, are its own.
-		tweaks.ConstantClass("wxStandardID", "StandardId", "wxID_AUTO_LOWEST", "wxID_AUTO_HIGHEST", "wxID_LOWEST", "wxID_HIGHEST", "wxID_FILEDLGG", "wxID_FILECTRL");
+		// bounds of the ids wxWidgets assigns itself, and of its MDI window menu's, and those of its own file controls, are its own.
+		tweaks.ConstantClass("wxStandardID", "StandardId", "wxID_AUTO_LOWEST", "wxID_AUTO_HIGHEST", "wxID_LOWEST", "wxID_HIGHEST", "wxID_FILEDLGG", "wxID_FILECTRL", "wxID_MDI_WINDOW_FIRST", "wxID_MDI_WINDOW_LAST");
 	}
 }

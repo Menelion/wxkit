@@ -36,9 +36,6 @@ public unsafe partial class Pen : NativeObject {
 		set => WxKitNative.PenSetColour(Native, global::WxKit.Color.ToNative(value));
 	}
 
-	/// <summary>Returns true if the pen is a valid non-transparent pen.</summary>
-	public bool IsNonTransparent => WxKitNative.PenIsNonTransparent(Native) != 0;
-
 	/// <summary>Returns true if the pen is initialised.</summary>
 	public bool IsOk => WxKitNative.PenIsOk(Native) != 0;
 

@@ -28,10 +28,16 @@ public unsafe partial class WebView {
 	/// <exception cref="InvalidOperationException">The project does not set <c>WxKitWebView</c>.</exception>
 	/// <exception cref="PlatformNotSupportedException">The system has no browser engine for it, as <see cref="IsAvailable"/> says.</exception>
 	public WebView(Window parent, string url = "about:blank", int id = StandardId.Any, Point? position = null, Size? size = null) : this(CreateNative(parent, url, id, position, size)) {
-		ScriptResult += OnScriptResult;
+		AddHandler<WebViewEvent>(EventType.WebViewScriptResult, StandardId.Any, StandardId.Any, OnScriptResult, this);
 		Created += OnCreated;
 		Loaded += OnFirstPageDone;
 		NavigationFailed += OnFirstPageDone;
+	}
+
+	/// <summary>Creates a web view that shows the page at <paramref name="source"/>.</summary>
+	/// <exception cref="InvalidOperationException">The project does not set <c>WxKitWebView</c>.</exception>
+	/// <exception cref="PlatformNotSupportedException">The system has no browser engine for it, as <see cref="IsAvailable"/> says.</exception>
+	public WebView(Window parent, Uri source, int id = StandardId.Any, Point? position = null, Size? size = null) : this(parent, UrlOf(source), id, position, size) {
 	}
 
 	/// <summary>
@@ -71,9 +77,17 @@ public unsafe partial class WebView {
 	}
 
 	/// <summary>Shows the page at <paramref name="address"/>.</summary>
-	public void Navigate(Uri address) {
-		ArgumentNullException.ThrowIfNull(address);
-		Navigate(address.IsAbsoluteUri ? address.AbsoluteUri : address.OriginalString);
+	public void Navigate(Uri address) => Navigate(UrlOf(address));
+
+	/// <summary>How much the page is zoomed, where 1 is its own size.</summary>
+	public double ZoomFactor {
+		get => WxKitNative.WebViewGetZoomFactor(Native);
+		set => WxKitNative.WebViewSetZoomFactor(Native, (float)value);
+	}
+
+	private static string UrlOf(Uri address, [System.Runtime.CompilerServices.CallerArgumentExpression(nameof(address))] string? parameter = null) {
+		ArgumentNullException.ThrowIfNull(address, parameter);
+		return address.IsAbsoluteUri ? address.AbsoluteUri : address.OriginalString;
 	}
 
 	/// <summary>Shows <paramref name="html"/>, whose relative links are resolved against <paramref name="baseUrl"/>.</summary>
@@ -165,8 +179,8 @@ public unsafe partial class WebView {
 
 	private void OnScriptResult(object? sender, WebViewEvent e) {
 		if (!_scripts.Remove(e.Request, out TaskCompletionSource<string>? completion)) return;
-		if (e.IsError) completion.SetException(new InvalidOperationException(e.String.Length > 0 ? e.String : "The script could not run."));
-		else completion.SetResult(e.String);
+		if (e.IsError) completion.SetException(new InvalidOperationException(e.Text.Length > 0 ? e.Text : "The script could not run."));
+		else completion.SetResult(e.Text);
 	}
 }
 

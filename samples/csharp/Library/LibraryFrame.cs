@@ -27,7 +27,7 @@ internal sealed class LibraryFrame : Frame {
 		// Each label is made just before the control it names, so a screen reader names the
 		// control after it, and the tab order follows.
 		StaticText searchLabel = new(panel, "&Search:");
-		_search = new SearchCtrl(panel) { DescriptiveText = "Title or author" };
+		_search = new SearchCtrl(panel) { Hint = "Title or author" };
 		StaticText orderLabel = new(panel, "&Order by:");
 		_order = new Choice(panel, ["Title", "Author", "Year"]) { Selection = 0 };
 		StaticText listLabel = new(panel, "&Books:");

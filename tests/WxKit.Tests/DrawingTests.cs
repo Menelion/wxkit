@@ -56,6 +56,27 @@ public class DrawingTests {
 	});
 
 	[Fact]
+	public Task ChangesABitmap() => Gui.Run(() => {
+		using Bitmap bitmap = new(8, 6, 24);
+		bitmap.Rescale(new Size(4, 3));
+		Assert.Equal(new Size(4, 3), bitmap.Size);
+		bitmap.MakeDisabled();
+		Assert.Equal(new Size(4, 3), bitmap.Size);
+		using Icon icon = Icon.FromBitmap(bitmap);
+		using Bitmap? back = Bitmap.FromIcon(icon);
+		Assert.Equal(new Size(4, 3), back?.Size);
+	});
+
+	[Fact]
+	public Task SetsWhetherTextFillsItsBackground() => Gui.Run(() => {
+		using Bitmap bitmap = new(20, 20);
+		using MemoryDC dc = new(bitmap);
+		Assert.True(dc.IsBackgroundTransparent);
+		dc.IsBackgroundTransparent = false;
+		Assert.False(dc.IsBackgroundTransparent);
+	});
+
+	[Fact]
 	public Task DrawsIntoABitmap() => Gui.Run(() => {
 		using Bitmap bitmap = new(20, 20);
 		using (MemoryDC dc = new(bitmap)) {

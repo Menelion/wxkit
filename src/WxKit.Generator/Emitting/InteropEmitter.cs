@@ -47,9 +47,9 @@ internal static class InteropEmitter {
 			writer.Line();
 			Import(writer, "wxk_Directors_SetOnFree", "public static partial void DirectorsSetOnFree(delegate* unmanaged[Cdecl]<void*, void> onFree);");
 		}
-		foreach (BoundEventType type in result.EventTypes) {
+		foreach (BoundEventType type in result.EventTypes.OrderBy(static type => type.NativeName, StringComparer.Ordinal)) {
 			writer.Line();
-			Import(writer, $"wxk_EventType_{type.Name}", $"public static partial int EventType{type.Name}();");
+			Import(writer, $"wxk_EventType_{type.NativeName}", $"public static partial int EventType{type.NativeName}();");
 		}
 		writer.Close();
 		return writer.ToString();

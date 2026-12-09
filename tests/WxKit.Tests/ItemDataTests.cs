@@ -75,7 +75,7 @@ public class ItemDataTests {
 		Assert.Equal(2, tree.ImageCount);
 		DataViewItem fiction = tree.AppendContainer(default, "Fiction", icon: 0);
 		DataViewItem novel = tree.AppendItem(fiction, "A novel", icon: 1);
-		using Icon? icon = tree.GetItemIcon(novel);
+		using Bitmap? icon = tree.GetItemIcon(novel);
 		Assert.True(icon is { IsOk: true });
 	});
 

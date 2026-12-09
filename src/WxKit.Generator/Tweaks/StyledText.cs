@@ -10,6 +10,14 @@ internal static class StyledText {
 		control.ParameterEnum("GetLexer", "return", "StyledTextLexer").ParameterEnum("SetLexer", "lexer", "StyledTextLexer");
 		tweaks.ConstantEnum("StyledTextCommand", "wxSTC_CMD_");
 		control.ParameterEnum("CmdKeyAssign", "cmd", "StyledTextCommand").ParameterEnum("CmdKeyExecute", "cmd", "StyledTextCommand");
+		// The keys a command is assigned to are Scintilla's codes, which differ from KeyCode's, as
+		// Down is 300 rather than 317, and a character's key is the character, as (StyledTextKey)'A'.
+		tweaks.ConstantEnum("StyledTextKey", "wxSTC_KEY_");
+		tweaks.NameEnumMember("wxSTC_KEY_PRIOR", "PageUp");
+		tweaks.NameEnumMember("wxSTC_KEY_NEXT", "PageDown");
+		tweaks.NameEnumMember("wxSTC_KEY_WIN", "WindowsLeft");
+		tweaks.NameEnumMember("wxSTC_KEY_RWIN", "WindowsRight");
+		control.ParameterEnum("CmdKeyAssign", "key", "StyledTextKey").ParameterEnum("CmdKeyClear", "key", "StyledTextKey");
 		tweaks.ConstantEnum("StyledTextKeyModifiers", "wxSTC_KEYMOD_", isFlags: true);
 		control.ParameterEnum("CmdKeyAssign", "modifiers", "StyledTextKeyModifiers").ParameterEnum("CmdKeyClear", "modifiers", "StyledTextKeyModifiers");
 		tweaks.ConstantEnum("StyledTextMarkerSymbol", "wxSTC_MARK_");
@@ -21,6 +29,8 @@ internal static class StyledText {
 		tweaks.ConstantEnum("StyledTextCharacterSet", "wxSTC_CHARSET_");
 		control.ParameterEnum("StyleSetCharacterSet", "characterSet", "StyledTextCharacterSet").ParameterEnum("StyleGetCharacterSet", "return", "StyledTextCharacterSet");
 		tweaks.ConstantEnum("StyledTextMarginType", "wxSTC_MARGIN_");
+		tweaks.NameEnumMember("wxSTC_MARGIN_BACK", "Background");
+		tweaks.NameEnumMember("wxSTC_MARGIN_FORE", "Foreground");
 		control.ParameterEnum("SetMarginType", "marginType", "StyledTextMarginType").ParameterEnum("GetMarginType", "return", "StyledTextMarginType");
 		tweaks.ConstantEnum("StyledTextCaretStyle", "wxSTC_CARETSTYLE_", isFlags: true);
 		control.ParameterEnum("SetCaretStyle", "caretStyle", "StyledTextCaretStyle").ParameterEnum("GetCaretStyle", "return", "StyledTextCaretStyle");
@@ -55,6 +65,7 @@ internal static class StyledText {
 		control.ParameterEnum("SetIdleStyling", "idleStyling", "StyledTextIdleStyling").ParameterEnum("GetIdleStyling", "return", "StyledTextIdleStyling");
 		tweaks.ConstantEnum("StyledTextWrapMode", "wxSTC_WRAP_");
 		control.ParameterEnum("SetWrapMode", "wrapMode", "StyledTextWrapMode").ParameterEnum("GetWrapMode", "return", "StyledTextWrapMode");
+		control.ParameterEnum("SetPrintWrapMode", "wrapMode", "StyledTextWrapMode").ParameterEnum("GetPrintWrapMode", "return", "StyledTextWrapMode");
 		tweaks.ConstantEnum("StyledTextWrapVisualFlags", "wxSTC_WRAPVISUALFLAG_", isFlags: true);
 		control.ParameterEnum("SetWrapVisualFlags", "wrapVisualFlags", "StyledTextWrapVisualFlags").ParameterEnum("GetWrapVisualFlags", "return", "StyledTextWrapVisualFlags");
 		tweaks.ConstantEnum("StyledTextWrapVisualLocation", "wxSTC_WRAPVISUALFLAGLOC_", isFlags: true);
@@ -106,6 +117,8 @@ internal static class StyledText {
 		tweaks.ConstantEnum("StyledTextPropertyType", "wxSTC_TYPE_");
 		control.ParameterEnum("PropertyType", "return", "StyledTextPropertyType");
 		tweaks.ConstantEnum("StyledTextUpdateFlags", "wxSTC_UPDATE_", isFlags: true);
+		tweaks.NameEnumMember("wxSTC_UPDATE_H_SCROLL", "HorizontalScroll");
+		tweaks.NameEnumMember("wxSTC_UPDATE_V_SCROLL", "VerticalScroll");
 		tweaks.ConstantEnum("StyledTextCharacterSource", "wxSTC_CHARACTERSOURCE_");
 		tweaks.ConstantEnum("StyledTextCase", "wxSTC_CASE_");
 		control.ParameterEnum("StyleSetCase", "caseVisible", "StyledTextCase").ParameterEnum("StyleGetCase", "return", "StyledTextCase");
@@ -143,6 +156,28 @@ internal static class StyledText {
 		tweaks.NameEnumMember("wxSTC_CURSORWAIT", "Wait");
 		tweaks.NameEnumMember("wxSTC_CURSORREVERSEARROW", "ReverseArrow");
 		control.ParameterEnum("SetSTCCursor", "cursorType", "StyledTextCursor").ParameterEnum("GetSTCCursor", "return", "StyledTextCursor");
+		control.ParameterEnum("SetMarginCursor", "cursor", "StyledTextCursor").ParameterEnum("GetMarginCursor", "return", "StyledTextCursor");
+		// A style's weight is a font's, with the same numbers, and Scintilla's names for them,
+		// wxSTC_WEIGHT_, are left out of StyledText.
+		control.ParameterEnum("StyleSetWeight", "weight", "FontWeight").ParameterEnum("StyleGetWeight", "return", "FontWeight");
+		// Times are TimeSpans, and Scintilla's SC_TIME_FOREVER, for a dwell that never comes, is
+		// Timeout.InfiniteTimeSpan, as for the other times WxKit takes.
+		const int forever = 10000000;
+		control
+			.ParameterMilliseconds("GetCaretPeriod", "return", forever).ParameterMilliseconds("SetCaretPeriod", "periodMilliseconds", forever)
+			.ParameterMilliseconds("GetMouseDwellTime", "return", forever).ParameterMilliseconds("SetMouseDwellTime", "periodMilliseconds", forever);
+		// A size in hundredths of a point is a double of points, in StyledTextSizes.cs.
+		control.Internal("StyleGetSizeFractional", "StyleSetSizeFractional");
+		// Scintilla's abbreviations, spelled out, as the rest of WxKit's names are. Back and Fore are
+		// spelled out in parameters only, since BackTab and DeleteBack mean going back.
+		control
+			.RespellMembers(("Sel", "Selection"), ("Stc", "StyledText"), ("Goto", "GoTo"), ("Pos", "Position"), ("Hotspot", "HotSpot"), ("Hi", "Highlight"), ("Keydown", "KeyDown"), ("Doc", "Document"))
+			.RespellParameters(("Back", "Background"), ("Fore", "Foreground"))
+			.Rename("GetCaretLineBackAlpha", "CaretLineBackgroundAlpha")
+			.Rename("GetBackSpaceUnIndents", "BackspaceUnindents")
+			.Rename("GetCurLine", "CurrentLineText")
+			.Rename("SetHScrollBar", "SetHorizontalScrollBar")
+			.Rename("SetVScrollBar", "SetVerticalScrollBar");
 		tweaks.NameEnumMember("wxSTC_CHARSET_8859_15", "Iso885915");
 		tweaks.NameEnumMember("wxSTC_KEYMOD_NORM", "None");
 		tweaks.NameEnumMember("wxSTC_KEYMOD_CTRL", "Control");

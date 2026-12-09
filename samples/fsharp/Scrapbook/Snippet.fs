@@ -2,6 +2,7 @@
 module Scrapbook.Snippet
 
 open System
+open System.Collections.Generic
 open System.IO
 open WxKit
 
@@ -28,9 +29,9 @@ let toContent snippet =
     | Files files -> ClipboardContent(Files = files, Text = String.Join(Environment.NewLine, files))
 
 /// A snippet from dropped or pasted files or text, preferring files, as a file manager copies them.
-let from (files: string array | null) (text: string | null) =
+let from (files: IReadOnlyList<string> | null) (text: string | null) =
     match files, text with
-    | NonNull files, _ when files.Length > 0 -> Some(Files(List.ofArray files))
+    | NonNull files, _ when files.Count > 0 -> Some(Files(List.ofSeq files))
     | _, NonNull text when text <> "" -> Some(Text text)
     | _ -> None
 

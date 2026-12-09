@@ -11,7 +11,10 @@ internal static class Desktop {
 		tweaks.Class("wxNotificationMessage", notification => notification
 			.Guard("defined(__WXMSW__)", "MSWUseToasts")
 			.ParameterEnum("wxNotificationMessage", "flags", "MessageIcon")
+			// What SetFlags sets is the icon, as the constructor's flags are.
 			.ParameterEnum("SetFlags", "flags", "MessageIcon")
+			.Rename("SetFlags", "SetIcon")
+			.ParameterName("SetFlags", "flags", "icon")
 			.ParameterName("wxNotificationMessage", "flags", "icon")
 			.ParameterName("AddAction", "actionid", "actionId")
 			// Show is written by hand, since its timeout is seconds, or one of two numbers that mean something else.
@@ -40,7 +43,8 @@ internal static class Desktop {
 		tweaks.ConstantEnum("SoundFlags", "wxSOUND_", isFlags: true);
 		tweaks.Class("wxSound", sound => sound
 			.Owned()
-			.Ignore("wxSound", "Create")
+			// A sound is always usable, since FromFile and FromStream give null for one that isn't.
+			.Ignore("wxSound", "Create", "IsOk")
 			.IgnoreOverload("Play", "filename", "const wxString &")
 			.ParameterEnum("Play", "flags", "SoundFlags"));
 		// Keeps the screen on, or the system awake, while the application holds it. Linux and macOS

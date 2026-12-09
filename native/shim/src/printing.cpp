@@ -29,3 +29,7 @@ WXK_FUNCTION(uint8_t) wxk_PrintDialogData_GetEnable(wxk_Object* data, int32_t pa
 		}
 	});
 }
+
+WXK_FUNCTION(wxk_Size) wxk_PrintData_GetPaperSize(wxk_Object* data) noexcept {
+	return wxk::Guard<wxk_Size>(wxk_Size{-1, -1}, [&]() -> wxk_Size { return wxk::ToSize(static_cast<wxPrintData*>(wxk::Unwrap(data))->GetPaperSize()); });
+}

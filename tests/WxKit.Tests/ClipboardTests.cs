@@ -47,28 +47,30 @@ public class ClipboardTests {
 	[Fact]
 	public Task RoundTripsANamedFormat() => Gui.Run(() => {
 		byte[] data = [1, 2, 3, 0, 255];
-		Assert.True(Clipboard.SetData("WxKit.Tests.Shape", data));
-		Assert.True(Clipboard.HasData("WxKit.Tests.Shape"));
-		Assert.False(Clipboard.HasData("WxKit.Tests.Other"));
-		Assert.Equal(data, Clipboard.GetData("WxKit.Tests.Shape"));
-		Assert.Null(Clipboard.GetData("WxKit.Tests.Other"));
+		Assert.True(Clipboard.SetData(DataFormat.Named("WxKit.Tests.Shape"), data));
+		Assert.True(Clipboard.HasData(DataFormat.Named("WxKit.Tests.Shape")));
+		Assert.False(Clipboard.HasData(DataFormat.Named("WxKit.Tests.Other")));
+		Assert.Equal(data, Clipboard.GetData(DataFormat.Named("WxKit.Tests.Shape")));
+		Assert.False(Clipboard.HasData(DataFormat.Text));
+		Assert.Throws<ArgumentException>(() => Clipboard.GetData(DataFormat.Text));
+		Assert.Null(Clipboard.GetData(DataFormat.Named("WxKit.Tests.Other")));
 	});
 
 	[Fact]
 	public Task OffersSeveralFormatsAtOnce() => Gui.Run(() => {
 		ClipboardContent content = new() { Text = "Bold text", Html = "<b>Bold</b> text" };
-		content.Add("WxKit.Tests.Shape", [42]);
+		content.Add(DataFormat.Named("WxKit.Tests.Shape"), [42]);
 		Assert.True(Clipboard.SetContent(content));
 		Assert.Equal("Bold text", Clipboard.GetText());
 		Assert.Contains("<b>Bold</b> text", Clipboard.GetHtml());
-		Assert.Equal([42], Clipboard.GetData("WxKit.Tests.Shape"));
+		Assert.Equal([42], Clipboard.GetData(DataFormat.Named("WxKit.Tests.Shape")));
 		Assert.False(Clipboard.HasBitmap);
 	});
 
 	[Fact]
 	public Task GivesNullForAMissingFormat() => Gui.Run(() => {
 		// Only this format is on the clipboard, unless another application copies something meanwhile.
-		Assert.True(Clipboard.SetData("WxKit.Tests.Only", [1]));
+		Assert.True(Clipboard.SetData(DataFormat.Named("WxKit.Tests.Only"), [1]));
 		Assert.False(Clipboard.HasText);
 		Assert.Null(Clipboard.GetText());
 		Assert.Null(Clipboard.GetBitmap());
@@ -78,9 +80,9 @@ public class ClipboardTests {
 
 	[Fact]
 	public Task Empties() => Gui.Run(() => {
-		Assert.True(Clipboard.SetData("WxKit.Tests.Only", [1]));
+		Assert.True(Clipboard.SetData(DataFormat.Named("WxKit.Tests.Only"), [1]));
 		Clipboard.Clear();
-		Assert.False(Clipboard.HasData("WxKit.Tests.Only"));
+		Assert.False(Clipboard.HasData(DataFormat.Named("WxKit.Tests.Only")));
 	});
 
 	[Fact]

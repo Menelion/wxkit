@@ -1,10 +1,11 @@
 using System.Globalization;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace WxKit.Generator.Binding;
 
 // The rules that turn wxWidgets names into .NET ones.
-internal static class Naming {
+internal static partial class Naming {
 	// British spellings wxWidgets uses, and the .NET ones WxKit uses instead, by whole word.
 	// Each table is filled with Add, which throws on a duplicate key, rather than with the
 	// indexer, which would let a later entry replace an earlier one unnoticed.
@@ -158,7 +159,7 @@ internal static class Naming {
 		{ "COMBOBOX", "ComboBox" },
 		{ "DROPLIST", "DropList" },
 		{ "HELPBALLOON", "HelpBalloon" },
-		{ "HOTKEYFIELD", "HotkeyField" },
+		{ "HOTKEYFIELD", "HotKeyField" },
 		{ "LISTITEM", "ListItem" },
 		{ "MENUBAR", "MenuBar" },
 		{ "MENUITEM", "MenuItem" },
@@ -227,6 +228,9 @@ internal static class Naming {
 		{ "DEFACTIONCHANGE", "DefaultActionChange" },
 		{ "ACCELERATORCHANGE", "AcceleratorChange" },
 		// Words in enum members that the headers run together.
+		{ "TASKBAR", "TaskBar" },
+		// UI stays in upper case, as in UpdateUIEvent.
+		{ "UI", "UI" },
 		{ "DROPHILITED", "DropHighlighted" },
 		{ "FIXEDPITCH", "FixedPitch" },
 		// A list item state of no state, which is what a flags enum calls None.
@@ -412,6 +416,8 @@ internal static class Naming {
 		{ "maxH", "maxHeight" },
 		{ "incW", "widthIncrement" },
 		{ "incH", "heightIncrement" },
+		{ "incSize", "sizeIncrement" },
+		{ "itemId", "item" },
 		{ "len", "length" },
 		{ "lineNo", "lineNumber" },
 		{ "logicalFunc", "logicalFunction" },
@@ -441,7 +447,7 @@ internal static class Naming {
 		{ "endPos", "endPosition" },
 		{ "minPos", "minPosition" },
 		{ "maxPos", "maxPosition" },
-		{ "pagePos", "pagePosition" },
+		{ "pagePos", "index" },
 		{ "tickPos", "tickPosition" },
 		{ "posStart", "startPosition" },
 		{ "keyWords", "keywords" },
@@ -457,6 +463,18 @@ internal static class Naming {
 		{ "col", "column" },
 		{ "bmp", "bitmap" },
 		{ "idx", "index" },
+		// One name for one thing across classes: an alignment, an image's index, a page, a
+		// hot key's id, a file's name, a value to convert, a string, whether to turn something on,
+		// and whether a box is checked, which as checked would be a keyword.
+		{ "align", "alignment" },
+		{ "imageId", "image" },
+		{ "pageId", "page" },
+		{ "hotkeyId", "hotKeyId" },
+		{ "defaultFile", "defaultFileName" },
+		{ "d", "value" },
+		{ "s", "text" },
+		{ "on", "enable" },
+		{ "checked", "isChecked" },
 	};
 
 	// What the common events are called, in the way .NET names events. An event the table leaves
@@ -469,7 +487,7 @@ internal static class Naming {
 		{ "EVT_ENTER_WINDOW", "MouseEnter" },
 		{ "EVT_FULLSCREEN", "FullScreenChanged" },
 		{ "EVT_HELP", "HelpRequested" },
-		{ "EVT_ICONIZE", "Iconized" },
+		{ "EVT_ICONIZE", "Minimized" },
 		{ "EVT_KILL_FOCUS", "LostFocus" },
 		{ "EVT_LEAVE_WINDOW", "MouseLeave" },
 		{ "EVT_MAXIMIZE", "Maximized" },
@@ -621,7 +639,15 @@ internal static class Naming {
 	public static string Type(string name) => Acronyms(Respell(name.StartsWith("wx", StringComparison.Ordinal) ? name[2..] : name));
 
 	/// <summary>A method or property name, respelled. A leading digit is spelled out, as Get3StateValue gives ThreeStateValue.</summary>
-	public static string Member(string name) => Acronyms(Respell(name.Length > 0 && char.IsDigit(name[0]) ? Digits[name[0] - '0'] + name[1..] : name));
+	public static string Member(string name) => Singular(Acronyms(Respell(name.Length > 0 && char.IsDigit(name[0]) ? Digits[name[0] - '0'] + name[1..] : name)));
+
+	// A count or an order of things names them in the singular, as .NET does in Count and
+	// ItemCount, so GetFieldsCount is FieldCount and GetColumnsOrder is ColumnOrder. A word ending
+	// in ss, us, or is, such as Status, isn't a plural.
+	private static string Singular(string name) => PluralBeforeCount().Replace(name, string.Empty);
+
+	[GeneratedRegex("(?<=[a-z])(?<![sui])s(?=(Count|Order)$)")]
+	private static partial Regex PluralBeforeCount();
 
 	private static readonly string[] Digits = ["Zero", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
 
@@ -637,11 +663,15 @@ internal static class Naming {
 	/// <summary>The name of the event a macro such as EVT_SIZE handles, such as SizeChanged.</summary>
 	public static string Event(string macro) => EventNames.TryGetValue(macro, out string? name) ? name : Words(macro["EVT_".Length..]);
 
-	/// <summary>wxEVT_CLOSE_WINDOW to CloseWindow, with abbreviations spelled out, so wxEVT_TREE_SEL_CHANGED is TreeSelectionChanged.</summary>
+	/// <summary>
+	/// wxEVT_CLOSE_WINDOW to CloseWindow, with abbreviations spelled out, so wxEVT_TREE_SEL_CHANGED is
+	/// TreeSelectionChanged: the name the shim exports an event type's function under, and the name on
+	/// EventType of a type no event is bound as. A bound type is named for its event.
+	/// </summary>
 	public static string EventType(string constant) => EventTypeNames.TryGetValue(constant, out string? name) ? name : Words(string.Join('_', constant["wxEVT_".Length..].Split('_').Select(static word => EventTypeWords.GetValueOrDefault(word, word))));
 
 	// Event types named for what wxWidgets does, rather than for what happened, named as their
-	// events are.
+	// events are. The shim's functions keep these names, so they stay as they are.
 	private static readonly Dictionary<string, string> EventTypeNames = new(StringComparer.Ordinal) {
 		{ "wxEVT_SET_FOCUS", "GotFocus" },
 		{ "wxEVT_KILL_FOCUS", "LostFocus" },
@@ -743,11 +773,11 @@ internal static class Naming {
 		return common.Count() >= 2 ? common.Key : null;
 	}
 
-	/// <summary>UPPER_CASE_WORDS to PascalCase, respelled.</summary>
-	public static string Words(string upper) {
+	/// <summary>UPPER_CASE_WORDS to PascalCase, respelled, with words of the caller's own, such as the styled text control's abbreviations, ahead of the rest.</summary>
+	public static string Words(string upper, IReadOnlyDictionary<string, string>? words = null) {
 		StringBuilder result = new();
 		foreach (string word in upper.Split('_', StringSplitOptions.RemoveEmptyEntries)) {
-			if (CompoundWords.TryGetValue(word, out string? compound) || StyledTextWords.Compounds.TryGetValue(word, out compound)) {
+			if (words?.TryGetValue(word, out string? compound) == true || CompoundWords.TryGetValue(word, out compound) || StyledTextWords.Compounds.TryGetValue(word, out compound)) {
 				result.Append(compound);
 				continue;
 			}
@@ -790,6 +820,22 @@ internal static class Naming {
 			index = acronymEnd;
 		}
 		return result.ToString();
+	}
+
+	/// <summary>A PascalCase or camelCase identifier with whole words respelled from the table given, as a class's tweak gives them, so Sel in SetSelAlpha becomes Selection, and sel in selStart.</summary>
+	public static string Respell(string identifier, IReadOnlyDictionary<string, string> words) {
+		if (words.Count == 0 || identifier.Length == 0) return identifier;
+		bool camel = char.IsLower(identifier[0]);
+		string pascal = camel ? char.ToUpperInvariant(identifier[0]) + identifier[1..] : identifier;
+		StringBuilder result = new();
+		int start = 0;
+		for (int index = 1; index <= pascal.Length; index++) {
+			if (index < pascal.Length && !char.IsUpper(pascal[index])) continue;
+			string word = pascal[start..index];
+			result.Append(words.GetValueOrDefault(word, word));
+			start = index;
+		}
+		return camel ? char.ToLowerInvariant(result[0]) + result.ToString(1, result.Length - 1) : result.ToString();
 	}
 
 	private static string Respell(string identifier) {

@@ -39,6 +39,26 @@ public class ControlTests {
 	});
 
 	[Fact]
+	public Task SetsASpinControlsValueAndRange() => Gui.WithFrame(frame => {
+		SpinCtrl spin = new(frame, 7, min: 5, max: 10);
+		Assert.Equal((7, 5, 10), (spin.Value, spin.Min, spin.Max));
+		spin.Max = 20;
+		spin.Min = 1;
+		Assert.Equal((1, 20), (spin.Min, spin.Max));
+		spin.TextValue = "12";
+		Assert.Equal(12, spin.Value);
+		SpinCtrlDouble real = new(frame, 2.5, min: 0, max: 5, increment: 0.5);
+		Assert.Equal((2.5, 0.5), (real.Value, real.Increment));
+		real.Max = 10;
+		Assert.Equal(10, real.Max);
+		SpinButton button = new(frame);
+		button.Max = 30;
+		Assert.Equal(30, button.Max);
+		Slider slider = new(frame, 3, min: 1, max: 9);
+		Assert.Equal((1, 9), (slider.Min, slider.Max));
+	});
+
+	[Fact]
 	public Task AddsNotebookPages() => Gui.WithFrame(frame => {
 		Notebook notebook = new(frame);
 		Assert.True(notebook.AddPage(new Panel(notebook), "&First"));
@@ -92,7 +112,7 @@ public class ControlTests {
 		using Bitmap second = new(16, 16);
 		notebook.SetImages([first, second]);
 		Assert.Equal(2, notebook.ImageCount);
-		Assert.True(notebook.AddPage(new Panel(notebook), "&First", imageId: 1));
+		Assert.True(notebook.AddPage(new Panel(notebook), "&First", image: 1));
 		Assert.Equal(1, notebook.GetPageImage(0));
 	});
 

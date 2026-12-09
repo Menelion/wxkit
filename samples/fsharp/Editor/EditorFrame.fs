@@ -33,7 +33,7 @@ type EditorFrame() as this =
     let dropped = Event<string>()
 
     let createText value =
-        let wrap = if wordWrap then TextCtrlStyle.WordWrap else TextCtrlStyle.DontWrap ||| TextCtrlStyle.HorizontalScrollBar
+        let wrap = if wordWrap then TextCtrlStyle.WordWrap else TextCtrlStyle.DontWrap
         // A rich text control on Windows counts a line break as one character, as the text does,
         // so positions in one are positions in the other. Tab types a tab, as in any editor.
         let style = TextCtrlStyle.MultiLine ||| TextCtrlStyle.Rich2 ||| TextCtrlStyle.ProcessTab ||| wrap
@@ -99,7 +99,7 @@ type EditorFrame() as this =
                 | _ ->
                     let name = path |> Option.map fileName |> Option.defaultValue "Untitled.txt"
                     let style = FileDialogStyle.Save ||| FileDialogStyle.OverwritePrompt
-                    use dialog = new FileDialog(this, "Save As", defaultFile = name, wildcard = Wildcard, style = style)
+                    use dialog = new FileDialog(this, "Save As", defaultFileName = name, wildcard = Wildcard, style = style)
                     if dialog.ShowModal() = StandardId.Ok then Some dialog.Path else None
             match target with
             | None -> return false

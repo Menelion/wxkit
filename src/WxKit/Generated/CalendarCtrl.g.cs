@@ -27,32 +27,32 @@ public unsafe partial class CalendarCtrl : Control {
 
 	/// <summary>A day was double clicked in the calendar, or chosen by pressing Return.</summary>
 	public event EventHandler<CalendarEvent>? DateActivated {
-		add => AddHandler(EventType.CalendarDateActivated, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.CalendarDateActivated, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.CalendarCtrlDateActivated, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.CalendarCtrlDateActivated, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The selected month (and/or year) changed.</summary>
 	public event EventHandler<CalendarEvent>? PageChanged {
-		add => AddHandler(EventType.CalendarPageChanged, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.CalendarPageChanged, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.CalendarCtrlPageChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.CalendarCtrlPageChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The selected date changed.</summary>
 	public event EventHandler<CalendarEvent>? SelectionChanged {
-		add => AddHandler(EventType.CalendarSelectionChanged, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.CalendarSelectionChanged, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.CalendarCtrlSelectionChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.CalendarCtrlSelectionChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>User clicked on the week of the year number (only generic).</summary>
 	public event EventHandler<CalendarEvent>? WeekClicked {
-		add => AddHandler(EventType.CalendarWeekClicked, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.CalendarWeekClicked, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.CalendarCtrlWeekClicked, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.CalendarCtrlWeekClicked, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>User clicked on the week day header (only generic).</summary>
 	public event EventHandler<CalendarEvent>? WeekDayClicked {
-		add => AddHandler(EventType.CalendarWeekDayClicked, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.CalendarWeekDayClicked, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.CalendarCtrlWeekDayClicked, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.CalendarCtrlWeekDayClicked, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>This function should be used instead of changing wxCAL_SHOW_HOLIDAYS style bit directly.</summary>

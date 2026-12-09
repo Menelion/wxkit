@@ -27,8 +27,8 @@ WXK_FUNCTION(uint8_t) wxk_NotificationMessage_Close(wxk_EvtHandler* self) noexce
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxNotificationMessage*>(wxk::Unwrap(self))->Close()) ? 1 : 0; });
 }
 
-WXK_FUNCTION(void) wxk_NotificationMessage_SetFlags(wxk_EvtHandler* self, int32_t flags) noexcept {
-	wxk::Guard([&] { static_cast<wxNotificationMessage*>(wxk::Unwrap(self))->SetFlags(static_cast<int>(flags)); });
+WXK_FUNCTION(void) wxk_NotificationMessage_SetFlags(wxk_EvtHandler* self, int32_t icon) noexcept {
+	wxk::Guard([&] { static_cast<wxNotificationMessage*>(wxk::Unwrap(self))->SetFlags(static_cast<int>(icon)); });
 }
 
 WXK_FUNCTION(void) wxk_NotificationMessage_SetIcon(wxk_EvtHandler* self, const wxk_Object* icon) noexcept {

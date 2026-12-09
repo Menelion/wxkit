@@ -8,7 +8,4 @@ namespace WxKit;
 public unsafe partial class SpinEvent : NotifyEvent {
 	internal SpinEvent(WxkEvent* native) : base(native) {
 	}
-
-	/// <summary>Retrieve the current spin button or control value.</summary>
-	public int Value => WxKitNative.SpinEventGetPosition(Handle);
 }

@@ -12,8 +12,8 @@ WXK_FUNCTION(void) wxk_Frame_SetMenuBar(wxk_Window* self, wxk_Window* menuBar) n
 	wxk::Guard([&] { static_cast<wxFrame*>(wxk::Unwrap(self))->SetMenuBar(static_cast<wxMenuBar*>(wxk::Unwrap(menuBar))); });
 }
 
-WXK_FUNCTION(wxk_Window*) wxk_Frame_CreateStatusBar(wxk_Window* self, int32_t number, int64_t style, int32_t id, const char16_t* name, size_t nameLength) noexcept {
-	return wxk::Guard<wxk_Window*>(nullptr, [&]() -> wxk_Window* { return wxk::Wrap(static_cast<wxWindow*>(static_cast<wxFrame*>(wxk::Unwrap(self))->CreateStatusBar(static_cast<int>(number), static_cast<long>(style), static_cast<int>(id), (name != nullptr ? wxk::FromUtf16(name, nameLength) : wxString(wxStatusBarNameStr))))); });
+WXK_FUNCTION(wxk_Window*) wxk_Frame_CreateStatusBar(wxk_Window* self, int32_t fieldCount, int64_t style, int32_t id, const char16_t* name, size_t nameLength) noexcept {
+	return wxk::Guard<wxk_Window*>(nullptr, [&]() -> wxk_Window* { return wxk::Wrap(static_cast<wxWindow*>(static_cast<wxFrame*>(wxk::Unwrap(self))->CreateStatusBar(static_cast<int>(fieldCount), static_cast<long>(style), static_cast<int>(id), (name != nullptr ? wxk::FromUtf16(name, nameLength) : wxString(wxStatusBarNameStr))))); });
 }
 
 WXK_FUNCTION(wxk_Window*) wxk_Frame_CreateToolBar(wxk_Window* self, int64_t style, int32_t id, const char16_t* name, size_t nameLength) noexcept {
@@ -28,20 +28,20 @@ WXK_FUNCTION(uint8_t) wxk_Frame_ProcessCommand(wxk_Window* self, int32_t id) noe
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxFrame*>(wxk::Unwrap(self))->ProcessCommand(static_cast<int>(id))) ? 1 : 0; });
 }
 
-WXK_FUNCTION(void) wxk_Frame_SetStatusText(wxk_Window* self, const char16_t* text, size_t textLength, int32_t number) noexcept {
-	wxk::Guard([&] { static_cast<wxFrame*>(wxk::Unwrap(self))->SetStatusText(wxk::FromUtf16(text, textLength), static_cast<int>(number)); });
+WXK_FUNCTION(void) wxk_Frame_SetStatusText(wxk_Window* self, const char16_t* text, size_t textLength, int32_t field) noexcept {
+	wxk::Guard([&] { static_cast<wxFrame*>(wxk::Unwrap(self))->SetStatusText(wxk::FromUtf16(text, textLength), static_cast<int>(field)); });
 }
 
 WXK_FUNCTION(void) wxk_Frame_SetStatusWidths(wxk_Window* self, const int32_t* widths, size_t widthsCount) noexcept {
 	wxk::Guard([&] { static_cast<wxFrame*>(wxk::Unwrap(self))->SetStatusWidths(static_cast<int>(widthsCount), widths); });
 }
 
-WXK_FUNCTION(void) wxk_Frame_PushStatusText(wxk_Window* self, const char16_t* text, size_t textLength, int32_t number) noexcept {
-	wxk::Guard([&] { static_cast<wxFrame*>(wxk::Unwrap(self))->PushStatusText(wxk::FromUtf16(text, textLength), static_cast<int>(number)); });
+WXK_FUNCTION(void) wxk_Frame_PushStatusText(wxk_Window* self, const char16_t* text, size_t textLength, int32_t field) noexcept {
+	wxk::Guard([&] { static_cast<wxFrame*>(wxk::Unwrap(self))->PushStatusText(wxk::FromUtf16(text, textLength), static_cast<int>(field)); });
 }
 
-WXK_FUNCTION(void) wxk_Frame_PopStatusText(wxk_Window* self, int32_t number) noexcept {
-	wxk::Guard([&] { static_cast<wxFrame*>(wxk::Unwrap(self))->PopStatusText(static_cast<int>(number)); });
+WXK_FUNCTION(void) wxk_Frame_PopStatusText(wxk_Window* self, int32_t field) noexcept {
+	wxk::Guard([&] { static_cast<wxFrame*>(wxk::Unwrap(self))->PopStatusText(static_cast<int>(field)); });
 }
 
 WXK_FUNCTION(wxk_Window*) wxk_Frame_GetStatusBar(wxk_Window* self) noexcept {

@@ -9,9 +9,6 @@ public unsafe partial class Sound : NativeObject {
 	internal Sound(WxkObject* native) : base(native) {
 	}
 
-	/// <summary>Returns true if the object contains a successfully loaded file or resource, false otherwise.</summary>
-	public bool IsOk => WxKitNative.SoundIsOk(Native) != 0;
-
 	/// <summary>Returns true if a sound is played at the moment.</summary>
 	public static bool IsPlaying {
 		get {

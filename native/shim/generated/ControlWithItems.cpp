@@ -57,10 +57,6 @@ WXK_FUNCTION(int32_t) wxk_ControlWithItems_FindString(wxk_Window* self, const ch
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxItemContainerImmutable*>(static_cast<wxControlWithItems*>(wxk::Unwrap(self)))->FindString(wxk::FromUtf16(text, textLength), caseSensitive != 0)); });
 }
 
-WXK_FUNCTION(void) wxk_ControlWithItems_Select(wxk_Window* self, int32_t index) noexcept {
-	wxk::Guard([&] { static_cast<wxItemContainerImmutable*>(static_cast<wxControlWithItems*>(wxk::Unwrap(self)))->Select(static_cast<int>(index)); });
-}
-
 WXK_FUNCTION(uint8_t) wxk_ControlWithItems_IsSorted(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxItemContainer*>(static_cast<wxControlWithItems*>(wxk::Unwrap(self)))->IsSorted()) ? 1 : 0; });
 }

@@ -27,20 +27,20 @@ public unsafe partial class ColorPickerCtrl : PickerBase {
 
 	/// <summary>The user changed the colour selected in the control either using the button or using text control (see wxCLRP_USE_TEXTCTRL; note that in this case the event is fired only if the user's input is valid, i.e. recognizable). When using a popup dialog for changing the colour, this event is sent only when the changes in the dialog are accepted by the user, unlike EVT_COLOURPICKER_CURRENT_CHANGED.</summary>
 	public event EventHandler<ColorPickerEvent>? ColorChanged {
-		add => AddHandler(EventType.ColorPickerChanged, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ColorPickerChanged, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ColorPickerCtrlColorChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ColorPickerCtrlColorChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The user changed the currently selected colour in the dialog associated with the control. This event is sent immediately when the selection changes and you must also handle EVT_COLOUR_CANCELLED to revert to the previously selected colour if the selection ends up not being accepted. This event is new since wxWidgets 3.1.3 and currently is only implemented in wxMSW.</summary>
 	public event EventHandler<ColorPickerEvent>? CurrentColorChanged {
-		add => AddHandler(EventType.ColorPickerCurrentChanged, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ColorPickerCurrentChanged, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ColorPickerCtrlCurrentColorChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ColorPickerCtrlCurrentColorChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The user cancelled the colour dialog associated with the control, i.e. closed it without accepting the selection. This event is new since wxWidgets 3.1.3 and currently is only implemented in wxMSW.</summary>
 	public event EventHandler<ColorPickerEvent>? DialogCanceled {
-		add => AddHandler(EventType.ColorPickerDialogCanceled, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ColorPickerDialogCanceled, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ColorPickerCtrlDialogCanceled, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ColorPickerCtrlDialogCanceled, StandardId.Any, StandardId.Any, value);
 	}
 
 	private static WxkWindow* CreateNative(Window parent, Color? color, int id, Point? position, Size? size, ColorPickerCtrlStyle style) {

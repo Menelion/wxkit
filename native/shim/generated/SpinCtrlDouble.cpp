@@ -8,8 +8,20 @@ WXK_FUNCTION(wxk_Window*) wxk_SpinCtrlDouble_new(wxk_Window* parent, int32_t id,
 	});
 }
 
-WXK_FUNCTION(void) wxk_SpinCtrlDouble_SetRange(wxk_Window* self, double minValue, double maxValue) noexcept {
-	wxk::Guard([&] { static_cast<wxSpinCtrlDouble*>(wxk::Unwrap(self))->SetRange(static_cast<double>(minValue), static_cast<double>(maxValue)); });
+WXK_FUNCTION(double) wxk_SpinCtrlDouble_GetMax(wxk_Window* self) noexcept {
+	return wxk::Guard<double>(0, [&]() -> double { return static_cast<double>(static_cast<wxSpinCtrlDouble*>(wxk::Unwrap(self))->GetMax()); });
+}
+
+WXK_FUNCTION(double) wxk_SpinCtrlDouble_GetMin(wxk_Window* self) noexcept {
+	return wxk::Guard<double>(0, [&]() -> double { return static_cast<double>(static_cast<wxSpinCtrlDouble*>(wxk::Unwrap(self))->GetMin()); });
+}
+
+WXK_FUNCTION(void) wxk_SpinCtrlDouble_SetRange(wxk_Window* self, double min, double max) noexcept {
+	wxk::Guard([&] { static_cast<wxSpinCtrlDouble*>(wxk::Unwrap(self))->SetRange(static_cast<double>(min), static_cast<double>(max)); });
+}
+
+WXK_FUNCTION(wxk_String*) wxk_SpinCtrlDouble_GetTextValue(wxk_Window* self) noexcept {
+	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxSpinCtrlDouble*>(wxk::Unwrap(self))->GetTextValue()); });
 }
 
 WXK_FUNCTION(void) wxk_SpinCtrlDouble_SetValue_String(wxk_Window* self, const char16_t* text, size_t textLength) noexcept {
@@ -30,18 +42,6 @@ WXK_FUNCTION(double) wxk_SpinCtrlDouble_GetIncrement(wxk_Window* self) noexcept 
 
 WXK_FUNCTION(void) wxk_SpinCtrlDouble_SetIncrement(wxk_Window* self, double increment) noexcept {
 	wxk::Guard([&] { static_cast<wxSpinCtrlDouble*>(wxk::Unwrap(self))->SetIncrement(static_cast<double>(increment)); });
-}
-
-WXK_FUNCTION(double) wxk_SpinCtrlDouble_GetMax(wxk_Window* self) noexcept {
-	return wxk::Guard<double>(0, [&]() -> double { return static_cast<double>(static_cast<wxSpinCtrlDouble*>(wxk::Unwrap(self))->GetMax()); });
-}
-
-WXK_FUNCTION(double) wxk_SpinCtrlDouble_GetMin(wxk_Window* self) noexcept {
-	return wxk::Guard<double>(0, [&]() -> double { return static_cast<double>(static_cast<wxSpinCtrlDouble*>(wxk::Unwrap(self))->GetMin()); });
-}
-
-WXK_FUNCTION(wxk_String*) wxk_SpinCtrlDouble_GetTextValue(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxSpinCtrlDouble*>(wxk::Unwrap(self))->GetTextValue()); });
 }
 
 WXK_FUNCTION(double) wxk_SpinCtrlDouble_GetValue(wxk_Window* self) noexcept {

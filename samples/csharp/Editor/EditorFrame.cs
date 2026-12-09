@@ -54,7 +54,7 @@ internal sealed class EditorFrame : Frame {
 	}
 
 	private TextCtrl CreateText(string value) {
-		TextCtrlStyle wrap = _wordWrap ? TextCtrlStyle.WordWrap : TextCtrlStyle.DontWrap | TextCtrlStyle.HorizontalScrollBar;
+		TextCtrlStyle wrap = _wordWrap ? TextCtrlStyle.WordWrap : TextCtrlStyle.DontWrap;
 		// A rich text control on Windows counts a line break as one character, as the text does,
 		// so positions in one are positions in the other. Tab types a tab, as in any editor.
 		TextCtrl text = new(this, value, style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.ProcessTab | wrap);
@@ -203,7 +203,7 @@ internal sealed class EditorFrame : Frame {
 	private async Task<bool> SaveAsync(bool saveAs) {
 		string? path = _path;
 		if (saveAs || path is null) {
-			using FileDialog dialog = new(this, "Save As", defaultFile: path is null ? "Untitled.txt" : Path.GetFileName(path), wildcard: Wildcard, style: FileDialogStyle.Save | FileDialogStyle.OverwritePrompt);
+			using FileDialog dialog = new(this, "Save As", defaultFileName: path is null ? "Untitled.txt" : Path.GetFileName(path), wildcard: Wildcard, style: FileDialogStyle.Save | FileDialogStyle.OverwritePrompt);
 			if (dialog.ShowModal() != StandardId.Ok) return false;
 			path = dialog.Path;
 		}

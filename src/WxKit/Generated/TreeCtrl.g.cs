@@ -79,128 +79,128 @@ public unsafe partial class TreeCtrl : Control {
 
 	/// <summary>Begin dragging with the left mouse button. If you want to enable left-dragging you need to intercept this event and explicitly call wxTreeEvent::Allow(), as it's vetoed by default. Processes a wxEVT_TREE_BEGIN_DRAG event type.</summary>
 	public event EventHandler<TreeEvent>? BeginDrag {
-		add => AddHandler(EventType.TreeBeginDrag, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeBeginDrag, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TreeCtrlBeginDrag, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlBeginDrag, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Begin editing a label. This can be prevented by calling Veto(). Processes a wxEVT_TREE_BEGIN_LABEL_EDIT event type.</summary>
 	public event EventHandler<TreeEvent>? BeginLabelEdit {
-		add => AddHandler(EventType.TreeBeginLabelEdit, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeBeginLabelEdit, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TreeCtrlBeginLabelEdit, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlBeginLabelEdit, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Begin dragging with the right mouse button. If you want to enable right-dragging you need to intercept this event and explicitly call wxTreeEvent::Allow(), as it's vetoed by default. Processes a wxEVT_TREE_BEGIN_RDRAG event type.</summary>
 	public event EventHandler<TreeEvent>? BeginRightDrag {
-		add => AddHandler(EventType.TreeBeginRightDrag, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeBeginRightDrag, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TreeCtrlBeginRightDrag, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlBeginRightDrag, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>End dragging with the left or right mouse button. Processes a wxEVT_TREE_END_DRAG event type.</summary>
 	public event EventHandler<TreeEvent>? EndDrag {
-		add => AddHandler(EventType.TreeEndDrag, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeEndDrag, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TreeCtrlEndDrag, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlEndDrag, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Finish editing a label. This can be prevented by calling Veto(). Processes a wxEVT_TREE_END_LABEL_EDIT event type.</summary>
 	public event EventHandler<TreeEvent>? EndLabelEdit {
-		add => AddHandler(EventType.TreeEndLabelEdit, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeEndLabelEdit, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TreeCtrlEndLabelEdit, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlEndLabelEdit, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The item has been activated, i.e. chosen by double clicking it with mouse or from keyboard. Processes a wxEVT_TREE_ITEM_ACTIVATED event type.</summary>
 	public event EventHandler<TreeEvent>? ItemActivated {
-		add => AddHandler(EventType.TreeItemActivated, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeItemActivated, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TreeCtrlItemActivated, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlItemActivated, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The item has been collapsed. Processes a wxEVT_TREE_ITEM_COLLAPSED event type.</summary>
 	public event EventHandler<TreeEvent>? ItemCollapsed {
-		add => AddHandler(EventType.TreeItemCollapsed, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeItemCollapsed, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TreeCtrlItemCollapsed, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlItemCollapsed, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The item is being collapsed. This can be prevented by calling Veto(). Processes a wxEVT_TREE_ITEM_COLLAPSING event type.</summary>
 	public event EventHandler<TreeEvent>? ItemCollapsing {
-		add => AddHandler(EventType.TreeItemCollapsing, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeItemCollapsing, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TreeCtrlItemCollapsing, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlItemCollapsing, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The context menu for the selected item has been requested, either by a right click or by using the menu key. Notice that these events always carry a valid tree item and so are not generated when (right) clicking outside of the items area. If you need to handle such events, consider using wxEVT_CONTEXT_MENU instead. Processes a wxEVT_TREE_ITEM_MENU event type.</summary>
 	public event EventHandler<TreeEvent>? ItemContextMenu {
-		add => AddHandler(EventType.TreeItemContextMenu, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeItemContextMenu, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TreeCtrlItemContextMenu, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlItemContextMenu, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>An item was deleted. Processes a wxEVT_TREE_DELETE_ITEM event type.</summary>
 	public event EventHandler<TreeEvent>? ItemDeleted {
-		add => AddHandler(EventType.TreeDeleteItem, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeDeleteItem, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TreeCtrlItemDeleted, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlItemDeleted, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The item has been expanded. Processes a wxEVT_TREE_ITEM_EXPANDED event type.</summary>
 	public event EventHandler<TreeEvent>? ItemExpanded {
-		add => AddHandler(EventType.TreeItemExpanded, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeItemExpanded, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TreeCtrlItemExpanded, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlItemExpanded, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The item is being expanded. This can be prevented by calling Veto(). Processes a wxEVT_TREE_ITEM_EXPANDING event type.</summary>
 	public event EventHandler<TreeEvent>? ItemExpanding {
-		add => AddHandler(EventType.TreeItemExpanding, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeItemExpanding, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TreeCtrlItemExpanding, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlItemExpanding, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Request information from the application. Processes a wxEVT_TREE_GET_INFO event type.</summary>
 	public event EventHandler<TreeEvent>? ItemInfoRequested {
-		add => AddHandler(EventType.TreeGetInfo, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeGetInfo, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TreeCtrlItemInfoRequested, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlItemInfoRequested, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Information is being supplied. Processes a wxEVT_TREE_SET_INFO event type.</summary>
 	public event EventHandler<TreeEvent>? ItemInfoSet {
-		add => AddHandler(EventType.TreeSetInfo, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeSetInfo, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TreeCtrlItemInfoSet, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlItemInfoSet, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>A key has been pressed. Processes a wxEVT_TREE_KEY_DOWN event type.</summary>
 	public event EventHandler<TreeEvent>? ItemKeyDown {
-		add => AddHandler(EventType.TreeKeyDown, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeKeyDown, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TreeCtrlItemKeyDown, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlItemKeyDown, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The user has clicked the item with the middle mouse button. This is only supported by the generic control. Processes a wxEVT_TREE_ITEM_MIDDLE_CLICK event type.</summary>
 	public event EventHandler<TreeEvent>? ItemMiddleClick {
-		add => AddHandler(EventType.TreeItemMiddleClick, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeItemMiddleClick, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TreeCtrlItemMiddleClick, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlItemMiddleClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The user has clicked the item with the right mouse button. Processes a wxEVT_TREE_ITEM_RIGHT_CLICK event type.</summary>
 	public event EventHandler<TreeEvent>? ItemRightClick {
-		add => AddHandler(EventType.TreeItemRightClick, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeItemRightClick, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TreeCtrlItemRightClick, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlItemRightClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The opportunity to set the item tooltip is being given to the application (call wxTreeEvent::SetToolTip). Windows only. Processes a wxEVT_TREE_ITEM_GETTOOLTIP event type.</summary>
 	public event EventHandler<TreeEvent>? ItemToolTipRequested {
-		add => AddHandler(EventType.TreeItemGetToolTip, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeItemGetToolTip, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TreeCtrlItemToolTipRequested, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlItemToolTipRequested, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Selection has changed. Processes a wxEVT_TREE_SEL_CHANGED event type.</summary>
 	public event EventHandler<TreeEvent>? SelectionChanged {
-		add => AddHandler(EventType.TreeSelectionChanged, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeSelectionChanged, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TreeCtrlSelectionChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlSelectionChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Selection is changing. This can be prevented by calling Veto(). Processes a wxEVT_TREE_SEL_CHANGING event type.</summary>
 	public event EventHandler<TreeEvent>? SelectionChanging {
-		add => AddHandler(EventType.TreeSelectionChanging, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeSelectionChanging, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TreeCtrlSelectionChanging, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlSelectionChanging, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The state image has been clicked. Processes a wxEVT_TREE_STATE_IMAGE_CLICK event type.</summary>
 	public event EventHandler<TreeEvent>? StateImageClick {
-		add => AddHandler(EventType.TreeStateImageClick, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeStateImageClick, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TreeCtrlStateImageClick, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlStateImageClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Adds the root node to the tree, returning the new item.</summary>
@@ -247,7 +247,7 @@ public unsafe partial class TreeCtrl : Control {
 	public TextCtrl? EditLabel(TreeItemId item) => ObjectRegistry.Wrap<TextCtrl>(WxKitNative.TreeCtrlEditLabel(Native, item.Value));
 
 	/// <summary>Enable or disable a beep if there is no match for the currently entered text when searching for the item from keyboard.</summary>
-	public void EnableBellOnNoMatch(bool on = true) => WxKitNative.TreeCtrlEnableBellOnNoMatch(Native, on ? (byte)1 : (byte)0);
+	public void EnableBellOnNoMatch(bool enable = true) => WxKitNative.TreeCtrlEnableBellOnNoMatch(Native, enable ? (byte)1 : (byte)0);
 
 	/// <summary>Ends label editing.</summary>
 	public void EndEditLabel(TreeItemId item, bool discardChanges = false) => WxKitNative.TreeCtrlEndEditLabel(Native, item.Value, discardChanges ? (byte)1 : (byte)0);

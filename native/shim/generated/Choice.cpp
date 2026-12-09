@@ -64,10 +64,6 @@ WXK_FUNCTION(void) wxk_Choice_Delete(wxk_Window* self, uint32_t index) noexcept 
 	wxk::Guard([&] { static_cast<wxItemContainer*>(static_cast<wxChoice*>(wxk::Unwrap(self)))->Delete(index); });
 }
 
-WXK_FUNCTION(void) wxk_Choice_Select(wxk_Window* self, int32_t index) noexcept {
-	wxk::Guard([&] { static_cast<wxItemContainerImmutable*>(static_cast<wxChoice*>(wxk::Unwrap(self)))->Select(static_cast<int>(index)); });
-}
-
 WXK_FUNCTION(int32_t) wxk_Choice_GetColumns(wxk_Window* self) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxChoice*>(wxk::Unwrap(self))->GetColumns()); });
 }

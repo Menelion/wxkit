@@ -29,7 +29,7 @@ let ``stacks a column and grows what grows`` () =
                     second
                     third
                 }
-                item list |> grow
+                list |> grow
             }
         panel.Sizer <- sizer
         laidOut frame panel
@@ -72,10 +72,10 @@ let ``aligns, fills, and spaces items`` () =
         let flush = new Button(panel, "&Flush")
         panel.Sizer <-
             column {
-                item text |> fill
+                text |> fill
                 gap 20
-                item ok |> alignRight
-                item flush |> noBorder
+                ok |> alignRight
+                flush |> noBorder
             }
         laidOut frame panel
         Assert.True(text.Size.Width > 270, string text.Size.Width)

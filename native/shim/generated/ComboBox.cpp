@@ -12,6 +12,14 @@ WXK_FUNCTION(void) wxk_ComboBox_GetSelection_OutLongOutLong(wxk_Window* self, in
 	wxk::Guard([&] { static_cast<wxComboBox*>(wxk::Unwrap(self))->GetSelection(wxk::OutLong{from}, wxk::OutLong{to}); });
 }
 
+WXK_FUNCTION(uint8_t) wxk_ComboBox_SetMargins_Point(wxk_Window* self, wxk_Point point) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxTextEntry*>(static_cast<wxComboBox*>(wxk::Unwrap(self)))->SetMargins(wxk::FromPoint(point))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(wxk_Point) wxk_ComboBox_GetMargins(wxk_Window* self) noexcept {
+	return wxk::Guard<wxk_Point>(wxk_Point{-1, -1}, [&]() -> wxk_Point { return wxk::ToPoint(static_cast<wxTextEntry*>(static_cast<wxComboBox*>(wxk::Unwrap(self)))->GetMargins()); });
+}
+
 WXK_FUNCTION(void) wxk_ComboBox_SetSelection_IntInt(wxk_Window* self, int32_t from, int32_t to) noexcept {
 	wxk::Guard([&] { static_cast<wxComboBox*>(wxk::Unwrap(self))->SetSelection(static_cast<long>(from), static_cast<long>(to)); });
 }
@@ -78,10 +86,6 @@ WXK_FUNCTION(void) wxk_ComboBox_Clear(wxk_Window* self) noexcept {
 
 WXK_FUNCTION(void) wxk_ComboBox_Delete(wxk_Window* self, uint32_t index) noexcept {
 	wxk::Guard([&] { static_cast<wxItemContainer*>(static_cast<wxComboBox*>(wxk::Unwrap(self)))->Delete(index); });
-}
-
-WXK_FUNCTION(void) wxk_ComboBox_Select(wxk_Window* self, int32_t index) noexcept {
-	wxk::Guard([&] { static_cast<wxItemContainerImmutable*>(static_cast<wxComboBox*>(wxk::Unwrap(self)))->Select(static_cast<int>(index)); });
 }
 
 WXK_FUNCTION(uint8_t) wxk_ComboBox_SetMargins_IntInt(wxk_Window* self, int32_t left, int32_t top) noexcept {
@@ -258,13 +262,5 @@ WXK_FUNCTION(wxk_String*) wxk_ComboBox_GetHint(wxk_Window* self) noexcept {
 
 WXK_FUNCTION(uint8_t) wxk_ComboBox_SetHint(wxk_Window* self, const char16_t* hint, size_t hintLength) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxTextEntry*>(static_cast<wxComboBox*>(wxk::Unwrap(self)))->SetHint(wxk::FromUtf16(hint, hintLength))) ? 1 : 0; });
-}
-
-WXK_FUNCTION(wxk_Point) wxk_ComboBox_GetMargins(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_Point>(wxk_Point{-1, -1}, [&]() -> wxk_Point { return wxk::ToPoint(static_cast<wxTextEntry*>(static_cast<wxComboBox*>(wxk::Unwrap(self)))->GetMargins()); });
-}
-
-WXK_FUNCTION(uint8_t) wxk_ComboBox_SetMargins_Point(wxk_Window* self, wxk_Point point) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxTextEntry*>(static_cast<wxComboBox*>(wxk::Unwrap(self)))->SetMargins(wxk::FromPoint(point))) ? 1 : 0; });
 }
 

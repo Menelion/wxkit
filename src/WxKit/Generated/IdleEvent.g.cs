@@ -10,7 +10,10 @@ public unsafe partial class IdleEvent : Event {
 	}
 
 	/// <summary>Returns true if the OnIdle function processing this event requested more processing time.</summary>
-	public bool IsMoreRequested => WxKitNative.IdleEventMoreRequested(Handle) != 0;
+	public bool IsMoreRequested {
+		get => WxKitNative.IdleEventMoreRequested(Handle) != 0;
+		set => WxKitNative.IdleEventRequestMore(Handle, value ? (byte)1 : (byte)0);
+	}
 
 	/// <summary>Static function returning a value specifying how wxWidgets will send idle events: to all windows, or only to those which specify that they will process the events.</summary>
 	public static IdleMode Mode {
@@ -23,7 +26,4 @@ public unsafe partial class IdleEvent : Event {
 			WxKitNative.IdleEventSetMode((int)value);
 		}
 	}
-
-	/// <summary>Tells wxWidgets that more processing is required.</summary>
-	public void RequestMore(bool needMore = true) => WxKitNative.IdleEventRequestMore(Handle, needMore ? (byte)1 : (byte)0);
 }

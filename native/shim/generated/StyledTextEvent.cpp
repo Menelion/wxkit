@@ -13,16 +13,8 @@ WXK_FUNCTION(int32_t) wxk_StyledTextEvent_GetY(wxk_Event* self) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextEvent*>(wxk::Unwrap(self))->GetY()); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_StyledTextEvent_GetAlt(wxk_Event* self) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxStyledTextEvent*>(wxk::Unwrap(self))->GetAlt()) ? 1 : 0; });
-}
-
 WXK_FUNCTION(int32_t) wxk_StyledTextEvent_GetAnnotationsLinesAdded(wxk_Event* self) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextEvent*>(wxk::Unwrap(self))->GetAnnotationsLinesAdded()); });
-}
-
-WXK_FUNCTION(uint8_t) wxk_StyledTextEvent_GetControl(wxk_Event* self) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxStyledTextEvent*>(wxk::Unwrap(self))->GetControl()) ? 1 : 0; });
 }
 
 WXK_FUNCTION(int32_t) wxk_StyledTextEvent_GetDragFlags(wxk_Event* self) noexcept {
@@ -83,10 +75,6 @@ WXK_FUNCTION(int32_t) wxk_StyledTextEvent_GetModificationType(wxk_Event* self) n
 
 WXK_FUNCTION(int32_t) wxk_StyledTextEvent_GetPosition(wxk_Event* self) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextEvent*>(wxk::Unwrap(self))->GetPosition()); });
-}
-
-WXK_FUNCTION(uint8_t) wxk_StyledTextEvent_GetShift(wxk_Event* self) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxStyledTextEvent*>(wxk::Unwrap(self))->GetShift()) ? 1 : 0; });
 }
 
 WXK_FUNCTION(int32_t) wxk_StyledTextEvent_GetToken(wxk_Event* self) noexcept {

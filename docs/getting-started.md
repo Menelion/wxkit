@@ -112,7 +112,7 @@ return Application.Run(() => {
 		if (MessageBox.Show("Quit without saving your tasks?", "To do", MessageDialogStyle.YesNo | MessageDialogStyle.IconQuestion, frame) != StandardId.Yes) e.Veto();
 	};
 	save.Click += async (_, _) => {
-		using FileDialog dialog = new(frame, "Save tasks", defaultFile: "tasks.txt", wildcard: "Text files (*.txt)|*.txt", style: FileDialogStyle.Save | FileDialogStyle.OverwritePrompt);
+		using FileDialog dialog = new(frame, "Save tasks", defaultFileName: "tasks.txt", wildcard: "Text files (*.txt)|*.txt", style: FileDialogStyle.Save | FileDialogStyle.OverwritePrompt);
 		if (dialog.ShowModal() != StandardId.Ok) return;
 		string[] lines = tasks.Strings;
 		try {

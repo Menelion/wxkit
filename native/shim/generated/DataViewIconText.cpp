@@ -8,16 +8,12 @@ WXK_FUNCTION(wxk_Object*) wxk_DataViewIconText_new(const char16_t* text, size_t 
 	});
 }
 
-WXK_FUNCTION(void) wxk_DataViewIconText_SetBitmapBundle(wxk_Object* self, const wxk_Object* bitmap) noexcept {
-	wxk::Guard([&] { static_cast<wxDataViewIconText*>(wxk::Unwrap(self))->SetBitmapBundle(wxBitmapBundle(wxk::ValueOf<wxBitmap>(bitmap))); });
-}
-
 WXK_FUNCTION(wxk_Object*) wxk_DataViewIconText_GetIcon(wxk_Object* self) noexcept {
 	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxIcon>(static_cast<wxDataViewIconText*>(wxk::Unwrap(self))->GetIcon()); });
 }
 
-WXK_FUNCTION(void) wxk_DataViewIconText_SetIcon(wxk_Object* self, const wxk_Object* icon) noexcept {
-	wxk::Guard([&] { static_cast<wxDataViewIconText*>(wxk::Unwrap(self))->SetIcon(wxk::ValueOf<wxIcon>(icon)); });
+WXK_FUNCTION(void) wxk_DataViewIconText_SetBitmapBundle(wxk_Object* self, const wxk_Object* bitmap) noexcept {
+	wxk::Guard([&] { static_cast<wxDataViewIconText*>(wxk::Unwrap(self))->SetBitmapBundle(wxBitmapBundle(wxk::ValueOf<wxBitmap>(bitmap))); });
 }
 
 WXK_FUNCTION(wxk_String*) wxk_DataViewIconText_GetText(wxk_Object* self) noexcept {

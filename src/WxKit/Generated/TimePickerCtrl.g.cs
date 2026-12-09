@@ -6,31 +6,12 @@ namespace WxKit;
 
 /// <summary>This control allows the user to enter time. Wraps wxTimePickerCtrl.</summary>
 public unsafe partial class TimePickerCtrl : Control {
-	/// <summary>Initializes the object and calls Create() with all the parameters.</summary>
-	public TimePickerCtrl(Window parent, DateTime? time = null, int id = StandardId.Any, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None) : this(CreateNative(parent, time, id, position, size, style)) {
-	}
-
 	internal TimePickerCtrl(WxkWindow* native) : base(native) {
-	}
-
-	/// <summary>Returns the currently entered time.</summary>
-	public DateTime? Value {
-		get => global::WxKit.NativeDateTime.FromNative(WxKitNative.TimePickerCtrlGetValue(Native));
-		set => WxKitNative.TimePickerCtrlSetValue(Native, global::WxKit.NativeDateTime.ToNative(value));
 	}
 
 	/// <summary>Process a wxEVT_TIME_CHANGED event, which fires when the user changes the current selection in the control.</summary>
 	public event EventHandler<DateEvent>? TimeChanged {
-		add => AddHandler(EventType.TimeChanged, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TimeChanged, StandardId.Any, StandardId.Any, value);
-	}
-
-	/// <summary>Changes the current time of the control.</summary>
-	public bool SetTime(int hour, int minute, int second) => WxKitNative.TimePickerCtrlSetTime(Native, hour, minute, second) != 0;
-
-	private static WxkWindow* CreateNative(Window parent, DateTime? time, int id, Point? position, Size? size, WindowStyle style) {
-		Application.VerifyAccess();
-		ArgumentNullException.ThrowIfNull(parent);
-		return WxKitNative.TimePickerCtrlNew((WxkWindow*)parent.Native, id, global::WxKit.NativeDateTime.ToNative(time), position ?? global::WxKit.Point.Default, size ?? global::WxKit.Size.Default, (long)style);
+		add => AddHandler(EventType.TimePickerCtrlTimeChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TimePickerCtrlTimeChanged, StandardId.Any, StandardId.Any, value);
 	}
 }

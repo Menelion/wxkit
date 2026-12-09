@@ -35,20 +35,36 @@ WXK_FUNCTION(void) wxk_PrintDialogData_EnableCurrentPage(wxk_Object* self, uint8
 	wxk::Guard([&] { static_cast<wxPrintDialogData*>(wxk::Unwrap(self))->EnableCurrentPage(flag != 0); });
 }
 
+WXK_FUNCTION(uint8_t) wxk_PrintDialogData_GetAllPages(wxk_Object* self) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxPrintDialogData*>(wxk::Unwrap(self))->GetAllPages()) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_PrintDialogData_GetSelection(wxk_Object* self) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxPrintDialogData*>(wxk::Unwrap(self))->GetSelection()) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_PrintDialogData_GetCurrentPage(wxk_Object* self) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxPrintDialogData*>(wxk::Unwrap(self))->GetCurrentPage()) ? 1 : 0; });
+}
+
+WXK_FUNCTION(void) wxk_PrintDialogData_SetAllPages(wxk_Object* self, uint8_t flag) noexcept {
+	wxk::Guard([&] { static_cast<wxPrintDialogData*>(wxk::Unwrap(self))->SetAllPages(flag != 0); });
+}
+
+WXK_FUNCTION(void) wxk_PrintDialogData_SetSelection(wxk_Object* self, uint8_t flag) noexcept {
+	wxk::Guard([&] { static_cast<wxPrintDialogData*>(wxk::Unwrap(self))->SetSelection(flag != 0); });
+}
+
+WXK_FUNCTION(void) wxk_PrintDialogData_SetCurrentPage(wxk_Object* self, uint8_t flag) noexcept {
+	wxk::Guard([&] { static_cast<wxPrintDialogData*>(wxk::Unwrap(self))->SetCurrentPage(flag != 0); });
+}
+
 WXK_FUNCTION(int32_t) wxk_PrintDialogData_GetNoCopies(wxk_Object* self) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxPrintDialogData*>(wxk::Unwrap(self))->GetNoCopies()); });
 }
 
 WXK_FUNCTION(void) wxk_PrintDialogData_SetNoCopies(wxk_Object* self, int32_t index) noexcept {
 	wxk::Guard([&] { static_cast<wxPrintDialogData*>(wxk::Unwrap(self))->SetNoCopies(static_cast<int>(index)); });
-}
-
-WXK_FUNCTION(uint8_t) wxk_PrintDialogData_GetAllPages(wxk_Object* self) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxPrintDialogData*>(wxk::Unwrap(self))->GetAllPages()) ? 1 : 0; });
-}
-
-WXK_FUNCTION(void) wxk_PrintDialogData_SetAllPages(wxk_Object* self, uint8_t flag) noexcept {
-	wxk::Guard([&] { static_cast<wxPrintDialogData*>(wxk::Unwrap(self))->SetAllPages(flag != 0); });
 }
 
 WXK_FUNCTION(uint8_t) wxk_PrintDialogData_GetCollate(wxk_Object* self) noexcept {
@@ -97,26 +113,6 @@ WXK_FUNCTION(uint8_t) wxk_PrintDialogData_GetPrintToFile(wxk_Object* self) noexc
 
 WXK_FUNCTION(void) wxk_PrintDialogData_SetPrintToFile(wxk_Object* self, uint8_t flag) noexcept {
 	wxk::Guard([&] { static_cast<wxPrintDialogData*>(wxk::Unwrap(self))->SetPrintToFile(flag != 0); });
-}
-
-WXK_FUNCTION(uint8_t) wxk_PrintDialogData_GetSelection(wxk_Object* self) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxPrintDialogData*>(wxk::Unwrap(self))->GetSelection()) ? 1 : 0; });
-}
-
-WXK_FUNCTION(void) wxk_PrintDialogData_SetSelection(wxk_Object* self, uint8_t flag) noexcept {
-	wxk::Guard([&] { static_cast<wxPrintDialogData*>(wxk::Unwrap(self))->SetSelection(flag != 0); });
-}
-
-WXK_FUNCTION(uint8_t) wxk_PrintDialogData_GetCurrentPage(wxk_Object* self) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxPrintDialogData*>(wxk::Unwrap(self))->GetCurrentPage()) ? 1 : 0; });
-}
-
-WXK_FUNCTION(void) wxk_PrintDialogData_SetCurrentPage(wxk_Object* self, uint8_t flag) noexcept {
-	wxk::Guard([&] { static_cast<wxPrintDialogData*>(wxk::Unwrap(self))->SetCurrentPage(flag != 0); });
-}
-
-WXK_FUNCTION(uint8_t) wxk_PrintDialogData_GetSpecifiedPages(wxk_Object* self) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxPrintDialogData*>(wxk::Unwrap(self))->GetSpecifiedPages()) ? 1 : 0; });
 }
 
 WXK_FUNCTION(int32_t) wxk_PrintDialogData_GetToPage(wxk_Object* self) noexcept {

@@ -84,9 +84,9 @@ let rec show (settings: AppSettings) (position: Point option) =
     change.Click.Add(fun _ -> edit ())
     panel.Sizer <-
         column {
-            item label |> border (Direction.Left ||| Direction.Right ||| Direction.Top)
-            item shown |> grow
-            item change |> border (Direction.Left ||| Direction.Right ||| Direction.Bottom)
+            label |> border (Direction.Left ||| Direction.Right ||| Direction.Top)
+            shown |> grow
+            change |> border (Direction.Left ||| Direction.Right ||| Direction.Bottom)
         }
     showSummary ()
     match position with

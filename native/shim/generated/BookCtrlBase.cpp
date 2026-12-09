@@ -37,8 +37,8 @@ WXK_FUNCTION(int32_t) wxk_BookCtrlBase_FindPage(wxk_Window* self, wxk_Window* pa
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxBookCtrlBase*>(wxk::Unwrap(self))->FindPage(static_cast<wxWindow*>(wxk::Unwrap(page)))); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_BookCtrlBase_AddPage(wxk_Window* self, wxk_Window* page, const char16_t* text, size_t textLength, uint8_t select, int32_t imageId) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxBookCtrlBase*>(wxk::Unwrap(self))->AddPage(static_cast<wxWindow*>(wxk::Unwrap(page)), wxk::FromUtf16(text, textLength), select != 0, static_cast<int>(imageId))) ? 1 : 0; });
+WXK_FUNCTION(uint8_t) wxk_BookCtrlBase_AddPage(wxk_Window* self, wxk_Window* page, const char16_t* text, size_t textLength, uint8_t select, int32_t image) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxBookCtrlBase*>(wxk::Unwrap(self))->AddPage(static_cast<wxWindow*>(wxk::Unwrap(page)), wxk::FromUtf16(text, textLength), select != 0, static_cast<int>(image))) ? 1 : 0; });
 }
 
 WXK_FUNCTION(uint8_t) wxk_BookCtrlBase_DeleteAllPages(wxk_Window* self) noexcept {
@@ -49,8 +49,8 @@ WXK_FUNCTION(uint8_t) wxk_BookCtrlBase_DeletePage(wxk_Window* self, size_t page)
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxBookCtrlBase*>(wxk::Unwrap(self))->DeletePage(page)) ? 1 : 0; });
 }
 
-WXK_FUNCTION(uint8_t) wxk_BookCtrlBase_InsertPage(wxk_Window* self, size_t index, wxk_Window* page, const char16_t* text, size_t textLength, uint8_t select, int32_t imageId) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxBookCtrlBase*>(wxk::Unwrap(self))->InsertPage(index, static_cast<wxWindow*>(wxk::Unwrap(page)), wxk::FromUtf16(text, textLength), select != 0, static_cast<int>(imageId))) ? 1 : 0; });
+WXK_FUNCTION(uint8_t) wxk_BookCtrlBase_InsertPage(wxk_Window* self, size_t index, wxk_Window* page, const char16_t* text, size_t textLength, uint8_t select, int32_t image) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxBookCtrlBase*>(wxk::Unwrap(self))->InsertPage(index, static_cast<wxWindow*>(wxk::Unwrap(page)), wxk::FromUtf16(text, textLength), select != 0, static_cast<int>(image))) ? 1 : 0; });
 }
 
 WXK_FUNCTION(uint8_t) wxk_BookCtrlBase_RemovePage(wxk_Window* self, size_t page) noexcept {

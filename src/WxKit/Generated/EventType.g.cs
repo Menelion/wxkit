@@ -5,18 +5,18 @@ using WxKit.Interop;
 namespace WxKit;
 
 public static unsafe partial class EventType {
-	/// <summary>Wraps wxEVT_ACTIVATE.</summary>
-	public static EventType<ActivateEvent> Activate => ActivateType.Value;
-
-	private static class ActivateType {
-		public static readonly EventType<ActivateEvent> Value = new(WxKitNative.EventTypeActivate, static native => new ActivateEvent((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_ACTIVATE_APP.</summary>
 	public static EventType<ActivateEvent> ActivateApp => ActivateAppType.Value;
 
 	private static class ActivateAppType {
 		public static readonly EventType<ActivateEvent> Value = new(WxKitNative.EventTypeActivateApp, static native => new ActivateEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_ACTIVATE.</summary>
+	public static EventType<ActivateEvent> Activated => ActivatedType.Value;
+
+	private static class ActivatedType {
+		public static readonly EventType<ActivateEvent> Value = new(WxKitNative.EventTypeActivate, static native => new ActivateEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_AUX1_DCLICK.</summary>
@@ -62,52 +62,45 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_BUTTON.</summary>
-	public static EventType<CommandEvent> Button => ButtonType.Value;
+	public static EventType<CommandEvent> ButtonClick => ButtonClickType.Value;
 
-	private static class ButtonType {
+	private static class ButtonClickType {
 		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeButton, static native => new CommandEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_CALENDAR_DOUBLECLICKED.</summary>
-	public static EventType<CalendarEvent> CalendarDateActivated => CalendarDateActivatedType.Value;
+	public static EventType<CalendarEvent> CalendarCtrlDateActivated => CalendarCtrlDateActivatedType.Value;
 
-	private static class CalendarDateActivatedType {
+	private static class CalendarCtrlDateActivatedType {
 		public static readonly EventType<CalendarEvent> Value = new(WxKitNative.EventTypeCalendarDateActivated, static native => new CalendarEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_CALENDAR_PAGE_CHANGED.</summary>
-	public static EventType<CalendarEvent> CalendarPageChanged => CalendarPageChangedType.Value;
+	public static EventType<CalendarEvent> CalendarCtrlPageChanged => CalendarCtrlPageChangedType.Value;
 
-	private static class CalendarPageChangedType {
+	private static class CalendarCtrlPageChangedType {
 		public static readonly EventType<CalendarEvent> Value = new(WxKitNative.EventTypeCalendarPageChanged, static native => new CalendarEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_CALENDAR_SEL_CHANGED.</summary>
-	public static EventType<CalendarEvent> CalendarSelectionChanged => CalendarSelectionChangedType.Value;
+	public static EventType<CalendarEvent> CalendarCtrlSelectionChanged => CalendarCtrlSelectionChangedType.Value;
 
-	private static class CalendarSelectionChangedType {
+	private static class CalendarCtrlSelectionChangedType {
 		public static readonly EventType<CalendarEvent> Value = new(WxKitNative.EventTypeCalendarSelectionChanged, static native => new CalendarEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_CALENDAR_WEEK_CLICKED.</summary>
-	public static EventType<CalendarEvent> CalendarWeekClicked => CalendarWeekClickedType.Value;
+	public static EventType<CalendarEvent> CalendarCtrlWeekClicked => CalendarCtrlWeekClickedType.Value;
 
-	private static class CalendarWeekClickedType {
+	private static class CalendarCtrlWeekClickedType {
 		public static readonly EventType<CalendarEvent> Value = new(WxKitNative.EventTypeCalendarWeekClicked, static native => new CalendarEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_CALENDAR_WEEKDAY_CLICKED.</summary>
-	public static EventType<CalendarEvent> CalendarWeekDayClicked => CalendarWeekDayClickedType.Value;
+	public static EventType<CalendarEvent> CalendarCtrlWeekDayClicked => CalendarCtrlWeekDayClickedType.Value;
 
-	private static class CalendarWeekDayClickedType {
+	private static class CalendarCtrlWeekDayClickedType {
 		public static readonly EventType<CalendarEvent> Value = new(WxKitNative.EventTypeCalendarWeekDayClicked, static native => new CalendarEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_CHAR.</summary>
-	public static EventType<KeyEvent> Char => CharType.Value;
-
-	private static class CharType {
-		public static readonly EventType<KeyEvent> Value = new(WxKitNative.EventTypeChar, static native => new KeyEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_CHAR_HOOK.</summary>
@@ -117,31 +110,38 @@ public static unsafe partial class EventType {
 		public static readonly EventType<KeyEvent> Value = new(WxKitNative.EventTypeCharHook, static native => new KeyEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_CHECKBOX.</summary>
-	public static EventType<CommandEvent> CheckBox => CheckBoxType.Value;
+	/// <summary>Wraps wxEVT_CHAR.</summary>
+	public static EventType<KeyEvent> CharTyped => CharTypedType.Value;
 
-	private static class CheckBoxType {
+	private static class CharTypedType {
+		public static readonly EventType<KeyEvent> Value = new(WxKitNative.EventTypeChar, static native => new KeyEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_CHECKBOX.</summary>
+	public static EventType<CommandEvent> CheckBoxCheckedChanged => CheckBoxCheckedChangedType.Value;
+
+	private static class CheckBoxCheckedChangedType {
 		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeCheckBox, static native => new CommandEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_CHECKLISTBOX.</summary>
-	public static EventType<CommandEvent> CheckListBox => CheckListBoxType.Value;
+	public static EventType<CommandEvent> CheckListBoxItemCheckedChanged => CheckListBoxItemCheckedChangedType.Value;
 
-	private static class CheckListBoxType {
+	private static class CheckListBoxItemCheckedChangedType {
 		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeCheckListBox, static native => new CommandEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_CHILD_FOCUS.</summary>
-	public static EventType<ChildFocusEvent> ChildFocus => ChildFocusType.Value;
+	public static EventType<ChildFocusEvent> ChildFocused => ChildFocusedType.Value;
 
-	private static class ChildFocusType {
+	private static class ChildFocusedType {
 		public static readonly EventType<ChildFocusEvent> Value = new(WxKitNative.EventTypeChildFocus, static native => new ChildFocusEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_CHOICE.</summary>
-	public static EventType<CommandEvent> Choice => ChoiceType.Value;
+	public static EventType<CommandEvent> ChoiceSelectionChanged => ChoiceSelectionChangedType.Value;
 
-	private static class ChoiceType {
+	private static class ChoiceSelectionChangedType {
 		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeChoice, static native => new CommandEvent((WxkEvent*)native));
 	}
 
@@ -160,66 +160,66 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_CLOSE_WINDOW.</summary>
-	public static EventType<CloseEvent> CloseWindow => CloseWindowType.Value;
+	public static EventType<CloseEvent> Closing => ClosingType.Value;
 
-	private static class CloseWindowType {
+	private static class ClosingType {
 		public static readonly EventType<CloseEvent> Value = new(WxKitNative.EventTypeCloseWindow, static native => new CloseEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_COLLAPSIBLEPANE_CHANGED.</summary>
-	public static EventType<CollapsiblePaneEvent> CollapsiblePaneChanged => CollapsiblePaneChangedType.Value;
+	public static EventType<CollapsiblePaneEvent> CollapsiblePaneCollapsedChanged => CollapsiblePaneCollapsedChangedType.Value;
 
-	private static class CollapsiblePaneChangedType {
+	private static class CollapsiblePaneCollapsedChangedType {
 		public static readonly EventType<CollapsiblePaneEvent> Value = new(WxKitNative.EventTypeCollapsiblePaneChanged, static native => new CollapsiblePaneEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_COLOUR_CHANGED.</summary>
-	public static EventType<ColorDialogEvent> ColorChanged => ColorChangedType.Value;
+	public static EventType<ColorDialogEvent> ColorDialogColorChanged => ColorDialogColorChangedType.Value;
 
-	private static class ColorChangedType {
+	private static class ColorDialogColorChangedType {
 		public static readonly EventType<ColorDialogEvent> Value = new(WxKitNative.EventTypeColorChanged, static native => new ColorDialogEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_COLOURPICKER_CHANGED.</summary>
-	public static EventType<ColorPickerEvent> ColorPickerChanged => ColorPickerChangedType.Value;
+	public static EventType<ColorPickerEvent> ColorPickerCtrlColorChanged => ColorPickerCtrlColorChangedType.Value;
 
-	private static class ColorPickerChangedType {
+	private static class ColorPickerCtrlColorChangedType {
 		public static readonly EventType<ColorPickerEvent> Value = new(WxKitNative.EventTypeColorPickerChanged, static native => new ColorPickerEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_COLOURPICKER_CURRENT_CHANGED.</summary>
-	public static EventType<ColorPickerEvent> ColorPickerCurrentChanged => ColorPickerCurrentChangedType.Value;
+	public static EventType<ColorPickerEvent> ColorPickerCtrlCurrentColorChanged => ColorPickerCtrlCurrentColorChangedType.Value;
 
-	private static class ColorPickerCurrentChangedType {
+	private static class ColorPickerCtrlCurrentColorChangedType {
 		public static readonly EventType<ColorPickerEvent> Value = new(WxKitNative.EventTypeColorPickerCurrentChanged, static native => new ColorPickerEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_COLOURPICKER_DIALOG_CANCELLED.</summary>
-	public static EventType<ColorPickerEvent> ColorPickerDialogCanceled => ColorPickerDialogCanceledType.Value;
+	public static EventType<ColorPickerEvent> ColorPickerCtrlDialogCanceled => ColorPickerCtrlDialogCanceledType.Value;
 
-	private static class ColorPickerDialogCanceledType {
+	private static class ColorPickerCtrlDialogCanceledType {
 		public static readonly EventType<ColorPickerEvent> Value = new(WxKitNative.EventTypeColorPickerDialogCanceled, static native => new ColorPickerEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_COMBOBOX.</summary>
-	public static EventType<CommandEvent> ComboBox => ComboBoxType.Value;
-
-	private static class ComboBoxType {
-		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeComboBox, static native => new CommandEvent((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_COMBOBOX_CLOSEUP.</summary>
-	public static EventType<CommandEvent> ComboBoxCloseUp => ComboBoxCloseUpType.Value;
+	public static EventType<CommandEvent> ComboBoxDropDownClosed => ComboBoxDropDownClosedType.Value;
 
-	private static class ComboBoxCloseUpType {
+	private static class ComboBoxDropDownClosedType {
 		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeComboBoxCloseUp, static native => new CommandEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_COMBOBOX_DROPDOWN.</summary>
-	public static EventType<CommandEvent> ComboBoxDropDown => ComboBoxDropDownType.Value;
+	public static EventType<CommandEvent> ComboBoxDropDownOpened => ComboBoxDropDownOpenedType.Value;
 
-	private static class ComboBoxDropDownType {
+	private static class ComboBoxDropDownOpenedType {
 		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeComboBoxDropDown, static native => new CommandEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_COMBOBOX.</summary>
+	public static EventType<CommandEvent> ComboBoxSelectionChanged => ComboBoxSelectionChangedType.Value;
+
+	private static class ComboBoxSelectionChangedType {
+		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeComboBox, static native => new CommandEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_COMMAND_ENTER.</summary>
@@ -271,6 +271,27 @@ public static unsafe partial class EventType {
 		public static readonly EventType<ContextMenuEvent> Value = new(WxKitNative.EventTypeContextMenu, static native => new ContextMenuEvent((WxkEvent*)native));
 	}
 
+	/// <summary>Wraps wxEVT_TEXT_COPY.</summary>
+	public static EventType<CommandEvent> ControlTextCopy => ControlTextCopyType.Value;
+
+	private static class ControlTextCopyType {
+		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeTextCopy, static native => new CommandEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_TEXT_CUT.</summary>
+	public static EventType<CommandEvent> ControlTextCut => ControlTextCutType.Value;
+
+	private static class ControlTextCutType {
+		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeTextCut, static native => new CommandEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_TEXT_PASTE.</summary>
+	public static EventType<CommandEvent> ControlTextPaste => ControlTextPasteType.Value;
+
+	private static class ControlTextPasteType {
+		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeTextPaste, static native => new CommandEvent((WxkEvent*)native));
+	}
+
 	/// <summary>Wraps wxEVT_SET_CURSOR.</summary>
 	public static EventType<SetCursorEvent> CursorRequested => CursorRequestedType.Value;
 
@@ -286,142 +307,156 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_DATAVIEW_COLUMN_HEADER_CLICK.</summary>
-	public static EventType<DataViewEvent> DataViewColumnHeaderClick => DataViewColumnHeaderClickType.Value;
+	public static EventType<DataViewEvent> DataViewCtrlColumnHeaderClick => DataViewCtrlColumnHeaderClickType.Value;
 
-	private static class DataViewColumnHeaderClickType {
+	private static class DataViewCtrlColumnHeaderClickType {
 		public static readonly EventType<DataViewEvent> Value = new(WxKitNative.EventTypeDataViewColumnHeaderClick, static native => new DataViewEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_DATAVIEW_COLUMN_HEADER_RIGHT_CLICK.</summary>
-	public static EventType<DataViewEvent> DataViewColumnHeaderRightClick => DataViewColumnHeaderRightClickType.Value;
+	public static EventType<DataViewEvent> DataViewCtrlColumnHeaderRightClick => DataViewCtrlColumnHeaderRightClickType.Value;
 
-	private static class DataViewColumnHeaderRightClickType {
+	private static class DataViewCtrlColumnHeaderRightClickType {
 		public static readonly EventType<DataViewEvent> Value = new(WxKitNative.EventTypeDataViewColumnHeaderRightClick, static native => new DataViewEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_DATAVIEW_COLUMN_REORDERED.</summary>
-	public static EventType<DataViewEvent> DataViewColumnReordered => DataViewColumnReorderedType.Value;
+	public static EventType<DataViewEvent> DataViewCtrlColumnReordered => DataViewCtrlColumnReorderedType.Value;
 
-	private static class DataViewColumnReorderedType {
+	private static class DataViewCtrlColumnReorderedType {
 		public static readonly EventType<DataViewEvent> Value = new(WxKitNative.EventTypeDataViewColumnReordered, static native => new DataViewEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_DATAVIEW_COLUMN_SORTED.</summary>
-	public static EventType<DataViewEvent> DataViewColumnSorted => DataViewColumnSortedType.Value;
+	public static EventType<DataViewEvent> DataViewCtrlColumnSorted => DataViewCtrlColumnSortedType.Value;
 
-	private static class DataViewColumnSortedType {
+	private static class DataViewCtrlColumnSortedType {
 		public static readonly EventType<DataViewEvent> Value = new(WxKitNative.EventTypeDataViewColumnSorted, static native => new DataViewEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_DATAVIEW_ITEM_ACTIVATED.</summary>
-	public static EventType<DataViewEvent> DataViewItemActivated => DataViewItemActivatedType.Value;
+	public static EventType<DataViewEvent> DataViewCtrlItemActivated => DataViewCtrlItemActivatedType.Value;
 
-	private static class DataViewItemActivatedType {
+	private static class DataViewCtrlItemActivatedType {
 		public static readonly EventType<DataViewEvent> Value = new(WxKitNative.EventTypeDataViewItemActivated, static native => new DataViewEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_DATAVIEW_ITEM_BEGIN_DRAG.</summary>
-	public static EventType<DataViewEvent> DataViewItemBeginDrag => DataViewItemBeginDragType.Value;
+	public static EventType<DataViewEvent> DataViewCtrlItemBeginDrag => DataViewCtrlItemBeginDragType.Value;
 
-	private static class DataViewItemBeginDragType {
+	private static class DataViewCtrlItemBeginDragType {
 		public static readonly EventType<DataViewEvent> Value = new(WxKitNative.EventTypeDataViewItemBeginDrag, static native => new DataViewEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_DATAVIEW_ITEM_COLLAPSED.</summary>
-	public static EventType<DataViewEvent> DataViewItemCollapsed => DataViewItemCollapsedType.Value;
+	public static EventType<DataViewEvent> DataViewCtrlItemCollapsed => DataViewCtrlItemCollapsedType.Value;
 
-	private static class DataViewItemCollapsedType {
+	private static class DataViewCtrlItemCollapsedType {
 		public static readonly EventType<DataViewEvent> Value = new(WxKitNative.EventTypeDataViewItemCollapsed, static native => new DataViewEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_DATAVIEW_ITEM_COLLAPSING.</summary>
-	public static EventType<DataViewEvent> DataViewItemCollapsing => DataViewItemCollapsingType.Value;
+	public static EventType<DataViewEvent> DataViewCtrlItemCollapsing => DataViewCtrlItemCollapsingType.Value;
 
-	private static class DataViewItemCollapsingType {
+	private static class DataViewCtrlItemCollapsingType {
 		public static readonly EventType<DataViewEvent> Value = new(WxKitNative.EventTypeDataViewItemCollapsing, static native => new DataViewEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_DATAVIEW_ITEM_CONTEXT_MENU.</summary>
-	public static EventType<DataViewEvent> DataViewItemContextMenu => DataViewItemContextMenuType.Value;
+	public static EventType<DataViewEvent> DataViewCtrlItemContextMenu => DataViewCtrlItemContextMenuType.Value;
 
-	private static class DataViewItemContextMenuType {
+	private static class DataViewCtrlItemContextMenuType {
 		public static readonly EventType<DataViewEvent> Value = new(WxKitNative.EventTypeDataViewItemContextMenu, static native => new DataViewEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_DATAVIEW_ITEM_DROP.</summary>
-	public static EventType<DataViewEvent> DataViewItemDrop => DataViewItemDropType.Value;
+	public static EventType<DataViewEvent> DataViewCtrlItemDrop => DataViewCtrlItemDropType.Value;
 
-	private static class DataViewItemDropType {
+	private static class DataViewCtrlItemDropType {
 		public static readonly EventType<DataViewEvent> Value = new(WxKitNative.EventTypeDataViewItemDrop, static native => new DataViewEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_DATAVIEW_ITEM_DROP_POSSIBLE.</summary>
-	public static EventType<DataViewEvent> DataViewItemDropPossible => DataViewItemDropPossibleType.Value;
+	public static EventType<DataViewEvent> DataViewCtrlItemDropPossible => DataViewCtrlItemDropPossibleType.Value;
 
-	private static class DataViewItemDropPossibleType {
+	private static class DataViewCtrlItemDropPossibleType {
 		public static readonly EventType<DataViewEvent> Value = new(WxKitNative.EventTypeDataViewItemDropPossible, static native => new DataViewEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_DATAVIEW_ITEM_EDITING_DONE.</summary>
-	public static EventType<DataViewEvent> DataViewItemEditingDone => DataViewItemEditingDoneType.Value;
+	public static EventType<DataViewEvent> DataViewCtrlItemEditingDone => DataViewCtrlItemEditingDoneType.Value;
 
-	private static class DataViewItemEditingDoneType {
+	private static class DataViewCtrlItemEditingDoneType {
 		public static readonly EventType<DataViewEvent> Value = new(WxKitNative.EventTypeDataViewItemEditingDone, static native => new DataViewEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_DATAVIEW_ITEM_EDITING_STARTED.</summary>
-	public static EventType<DataViewEvent> DataViewItemEditingStarted => DataViewItemEditingStartedType.Value;
+	public static EventType<DataViewEvent> DataViewCtrlItemEditingStarted => DataViewCtrlItemEditingStartedType.Value;
 
-	private static class DataViewItemEditingStartedType {
+	private static class DataViewCtrlItemEditingStartedType {
 		public static readonly EventType<DataViewEvent> Value = new(WxKitNative.EventTypeDataViewItemEditingStarted, static native => new DataViewEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_DATAVIEW_ITEM_START_EDITING.</summary>
-	public static EventType<DataViewEvent> DataViewItemEditingStarting => DataViewItemEditingStartingType.Value;
+	public static EventType<DataViewEvent> DataViewCtrlItemEditingStarting => DataViewCtrlItemEditingStartingType.Value;
 
-	private static class DataViewItemEditingStartingType {
+	private static class DataViewCtrlItemEditingStartingType {
 		public static readonly EventType<DataViewEvent> Value = new(WxKitNative.EventTypeDataViewItemEditingStarting, static native => new DataViewEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_DATAVIEW_ITEM_EXPANDED.</summary>
-	public static EventType<DataViewEvent> DataViewItemExpanded => DataViewItemExpandedType.Value;
+	public static EventType<DataViewEvent> DataViewCtrlItemExpanded => DataViewCtrlItemExpandedType.Value;
 
-	private static class DataViewItemExpandedType {
+	private static class DataViewCtrlItemExpandedType {
 		public static readonly EventType<DataViewEvent> Value = new(WxKitNative.EventTypeDataViewItemExpanded, static native => new DataViewEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_DATAVIEW_ITEM_EXPANDING.</summary>
-	public static EventType<DataViewEvent> DataViewItemExpanding => DataViewItemExpandingType.Value;
+	public static EventType<DataViewEvent> DataViewCtrlItemExpanding => DataViewCtrlItemExpandingType.Value;
 
-	private static class DataViewItemExpandingType {
+	private static class DataViewCtrlItemExpandingType {
 		public static readonly EventType<DataViewEvent> Value = new(WxKitNative.EventTypeDataViewItemExpanding, static native => new DataViewEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_DATAVIEW_ITEM_VALUE_CHANGED.</summary>
-	public static EventType<DataViewEvent> DataViewItemValueChanged => DataViewItemValueChangedType.Value;
+	public static EventType<DataViewEvent> DataViewCtrlItemValueChanged => DataViewCtrlItemValueChangedType.Value;
 
-	private static class DataViewItemValueChangedType {
+	private static class DataViewCtrlItemValueChangedType {
 		public static readonly EventType<DataViewEvent> Value = new(WxKitNative.EventTypeDataViewItemValueChanged, static native => new DataViewEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_DATAVIEW_SELECTION_CHANGED.</summary>
-	public static EventType<DataViewEvent> DataViewSelectionChanged => DataViewSelectionChangedType.Value;
+	public static EventType<DataViewEvent> DataViewCtrlSelectionChanged => DataViewCtrlSelectionChangedType.Value;
 
-	private static class DataViewSelectionChangedType {
+	private static class DataViewCtrlSelectionChangedType {
 		public static readonly EventType<DataViewEvent> Value = new(WxKitNative.EventTypeDataViewSelectionChanged, static native => new DataViewEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_DATE_CHANGED.</summary>
-	public static EventType<DateEvent> DateChanged => DateChangedType.Value;
+	public static EventType<DateEvent> DatePickerCtrlDateChanged => DatePickerCtrlDateChangedType.Value;
 
-	private static class DateChangedType {
+	private static class DatePickerCtrlDateChangedType {
 		public static readonly EventType<DateEvent> Value = new(WxKitNative.EventTypeDateChanged, static native => new DateEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_DIRPICKER_CHANGED.</summary>
-	public static EventType<FileDirPickerEvent> DirPickerChanged => DirPickerChangedType.Value;
+	/// <summary>Wraps wxEVT_INIT_DIALOG.</summary>
+	public static EventType<InitDialogEvent> DialogInitializing => DialogInitializingType.Value;
 
-	private static class DirPickerChangedType {
+	private static class DialogInitializingType {
+		public static readonly EventType<InitDialogEvent> Value = new(WxKitNative.EventTypeInitDialog, static native => new InitDialogEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_WINDOW_MODAL_DIALOG_CLOSED.</summary>
+	public static EventType<WindowModalDialogEvent> DialogWindowModalClosed => DialogWindowModalClosedType.Value;
+
+	private static class DialogWindowModalClosedType {
+		public static readonly EventType<WindowModalDialogEvent> Value = new(WxKitNative.EventTypeWindowModalDialogClosed, static native => new WindowModalDialogEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_DIRPICKER_CHANGED.</summary>
+	public static EventType<FileDirPickerEvent> DirPickerCtrlPathChanged => DirPickerCtrlPathChangedType.Value;
+
+	private static class DirPickerCtrlPathChangedType {
 		public static readonly EventType<FileDirPickerEvent> Value = new(WxKitNative.EventTypeDirPickerChanged, static native => new FileDirPickerEvent((WxkEvent*)native));
 	}
 
@@ -451,13 +486,6 @@ public static unsafe partial class EventType {
 
 	private static class EndSessionType {
 		public static readonly EventType<CloseEvent> Value = new(WxKitNative.EventTypeEndSession, static native => new CloseEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_ENTER_WINDOW.</summary>
-	public static EventType<MouseEvent> EnterWindow => EnterWindowType.Value;
-
-	private static class EnterWindowType {
-		public static readonly EventType<MouseEvent> Value = new(WxKitNative.EventTypeEnterWindow, static native => new MouseEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_ERASE_BACKGROUND.</summary>
@@ -496,44 +524,86 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_FILEPICKER_CHANGED.</summary>
-	public static EventType<FileDirPickerEvent> FilePickerChanged => FilePickerChangedType.Value;
+	public static EventType<FileDirPickerEvent> FilePickerCtrlPathChanged => FilePickerCtrlPathChangedType.Value;
 
-	private static class FilePickerChangedType {
+	private static class FilePickerCtrlPathChangedType {
 		public static readonly EventType<FileDirPickerEvent> Value = new(WxKitNative.EventTypeFilePickerChanged, static native => new FileDirPickerEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_FIND_CLOSE.</summary>
-	public static EventType<FindDialogEvent> FindClosed => FindClosedType.Value;
+	public static EventType<FindDialogEvent> FindReplaceDialogFindClosed => FindReplaceDialogFindClosedType.Value;
 
-	private static class FindClosedType {
+	private static class FindReplaceDialogFindClosedType {
 		public static readonly EventType<FindDialogEvent> Value = new(WxKitNative.EventTypeFindClosed, static native => new FindDialogEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_FIND_NEXT.</summary>
-	public static EventType<FindDialogEvent> FindNextRequested => FindNextRequestedType.Value;
+	public static EventType<FindDialogEvent> FindReplaceDialogFindNextRequested => FindReplaceDialogFindNextRequestedType.Value;
 
-	private static class FindNextRequestedType {
+	private static class FindReplaceDialogFindNextRequestedType {
 		public static readonly EventType<FindDialogEvent> Value = new(WxKitNative.EventTypeFindNextRequested, static native => new FindDialogEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_FIND.</summary>
-	public static EventType<FindDialogEvent> FindRequested => FindRequestedType.Value;
+	public static EventType<FindDialogEvent> FindReplaceDialogFindRequested => FindReplaceDialogFindRequestedType.Value;
 
-	private static class FindRequestedType {
+	private static class FindReplaceDialogFindRequestedType {
 		public static readonly EventType<FindDialogEvent> Value = new(WxKitNative.EventTypeFindRequested, static native => new FindDialogEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_FONTPICKER_CHANGED.</summary>
-	public static EventType<FontPickerEvent> FontPickerChanged => FontPickerChangedType.Value;
+	/// <summary>Wraps wxEVT_FIND_REPLACE_ALL.</summary>
+	public static EventType<FindDialogEvent> FindReplaceDialogReplaceAllRequested => FindReplaceDialogReplaceAllRequestedType.Value;
 
-	private static class FontPickerChangedType {
+	private static class FindReplaceDialogReplaceAllRequestedType {
+		public static readonly EventType<FindDialogEvent> Value = new(WxKitNative.EventTypeReplaceAllRequested, static native => new FindDialogEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_FIND_REPLACE.</summary>
+	public static EventType<FindDialogEvent> FindReplaceDialogReplaceRequested => FindReplaceDialogReplaceRequestedType.Value;
+
+	private static class FindReplaceDialogReplaceRequestedType {
+		public static readonly EventType<FindDialogEvent> Value = new(WxKitNative.EventTypeReplaceRequested, static native => new FindDialogEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_FONTPICKER_CHANGED.</summary>
+	public static EventType<FontPickerEvent> FontPickerCtrlFontChanged => FontPickerCtrlFontChangedType.Value;
+
+	private static class FontPickerCtrlFontChangedType {
 		public static readonly EventType<FontPickerEvent> Value = new(WxKitNative.EventTypeFontPickerChanged, static native => new FontPickerEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_FULLSCREEN.</summary>
-	public static EventType<FullScreenEvent> FullScreen => FullScreenType.Value;
+	/// <summary>Wraps wxEVT_MENU_CLOSE.</summary>
+	public static EventType<MenuEvent> FrameMenuClosed => FrameMenuClosedType.Value;
 
-	private static class FullScreenType {
+	private static class FrameMenuClosedType {
+		public static readonly EventType<MenuEvent> Value = new(WxKitNative.EventTypeMenuClose, static native => new MenuEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_MENU_HIGHLIGHT.</summary>
+	public static EventType<MenuEvent> FrameMenuHighlighted => FrameMenuHighlightedType.Value;
+
+	private static class FrameMenuHighlightedType {
+		public static readonly EventType<MenuEvent> Value = new(WxKitNative.EventTypeMenuHighlight, static native => new MenuEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_MENU_OPEN.</summary>
+	public static EventType<MenuEvent> FrameMenuOpened => FrameMenuOpenedType.Value;
+
+	private static class FrameMenuOpenedType {
+		public static readonly EventType<MenuEvent> Value = new(WxKitNative.EventTypeMenuOpen, static native => new MenuEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_ICONIZE.</summary>
+	public static EventType<MinimizeEvent> FrameMinimized => FrameMinimizedType.Value;
+
+	private static class FrameMinimizedType {
+		public static readonly EventType<MinimizeEvent> Value = new(WxKitNative.EventTypeIconize, static native => new MinimizeEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_FULLSCREEN.</summary>
+	public static EventType<FullScreenEvent> FullScreenChanged => FullScreenChangedType.Value;
+
+	private static class FullScreenChangedType {
 		public static readonly EventType<FullScreenEvent> Value = new(WxKitNative.EventTypeFullScreen, static native => new FullScreenEvent((WxkEvent*)native));
 	}
 
@@ -551,27 +621,6 @@ public static unsafe partial class EventType {
 		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeGenericDirCtrlSelectionChanged, static native => new TreeEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_GESTURE_PAN.</summary>
-	public static EventType<PanGestureEvent> GesturePan => GesturePanType.Value;
-
-	private static class GesturePanType {
-		public static readonly EventType<PanGestureEvent> Value = new(WxKitNative.EventTypeGesturePan, static native => new PanGestureEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_GESTURE_ROTATE.</summary>
-	public static EventType<RotateGestureEvent> GestureRotate => GestureRotateType.Value;
-
-	private static class GestureRotateType {
-		public static readonly EventType<RotateGestureEvent> Value = new(WxKitNative.EventTypeGestureRotate, static native => new RotateGestureEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_GESTURE_ZOOM.</summary>
-	public static EventType<ZoomGestureEvent> GestureZoom => GestureZoomType.Value;
-
-	private static class GestureZoomType {
-		public static readonly EventType<ZoomGestureEvent> Value = new(WxKitNative.EventTypeGestureZoom, static native => new ZoomGestureEvent((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_SET_FOCUS.</summary>
 	public static EventType<FocusEvent> GotFocus => GotFocusType.Value;
 
@@ -580,31 +629,24 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_HELP.</summary>
-	public static EventType<HelpEvent> Help => HelpType.Value;
+	public static EventType<HelpEvent> HelpRequested => HelpRequestedType.Value;
 
-	private static class HelpType {
+	private static class HelpRequestedType {
 		public static readonly EventType<HelpEvent> Value = new(WxKitNative.EventTypeHelp, static native => new HelpEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_HOTKEY.</summary>
-	public static EventType<KeyEvent> HotKey => HotKeyType.Value;
+	public static EventType<KeyEvent> HotKeyPressed => HotKeyPressedType.Value;
 
-	private static class HotKeyType {
+	private static class HotKeyPressedType {
 		public static readonly EventType<KeyEvent> Value = new(WxKitNative.EventTypeHotKey, static native => new KeyEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_HYPERLINK.</summary>
-	public static EventType<HyperlinkEvent> Hyperlink => HyperlinkType.Value;
+	public static EventType<HyperlinkEvent> HyperlinkCtrlClick => HyperlinkCtrlClickType.Value;
 
-	private static class HyperlinkType {
+	private static class HyperlinkCtrlClickType {
 		public static readonly EventType<HyperlinkEvent> Value = new(WxKitNative.EventTypeHyperlink, static native => new HyperlinkEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_ICONIZE.</summary>
-	public static EventType<IconizeEvent> Iconize => IconizeType.Value;
-
-	private static class IconizeType {
-		public static readonly EventType<IconizeEvent> Value = new(WxKitNative.EventTypeIconize, static native => new IconizeEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_IDLE.</summary>
@@ -612,13 +654,6 @@ public static unsafe partial class EventType {
 
 	private static class IdleType {
 		public static readonly EventType<IdleEvent> Value = new(WxKitNative.EventTypeIdle, static native => new IdleEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_INIT_DIALOG.</summary>
-	public static EventType<InitDialogEvent> InitDialog => InitDialogType.Value;
-
-	private static class InitDialogType {
-		public static readonly EventType<InitDialogEvent> Value = new(WxKitNative.EventTypeInitDialog, static native => new InitDialogEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_KEY_DOWN.</summary>
@@ -633,13 +668,6 @@ public static unsafe partial class EventType {
 
 	private static class KeyUpType {
 		public static readonly EventType<KeyEvent> Value = new(WxKitNative.EventTypeKeyUp, static native => new KeyEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_LEAVE_WINDOW.</summary>
-	public static EventType<MouseEvent> LeaveWindow => LeaveWindowType.Value;
-
-	private static class LeaveWindowType {
-		public static readonly EventType<MouseEvent> Value = new(WxKitNative.EventTypeLeaveWindow, static native => new MouseEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_LEFT_DCLICK.</summary>
@@ -663,172 +691,172 @@ public static unsafe partial class EventType {
 		public static readonly EventType<MouseEvent> Value = new(WxKitNative.EventTypeLeftUp, static native => new MouseEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_LIST_BEGIN_DRAG.</summary>
-	public static EventType<ListEvent> ListBeginDrag => ListBeginDragType.Value;
+	/// <summary>Wraps wxEVT_LISTBOX_DCLICK.</summary>
+	public static EventType<CommandEvent> ListBoxItemDoubleClicked => ListBoxItemDoubleClickedType.Value;
 
-	private static class ListBeginDragType {
+	private static class ListBoxItemDoubleClickedType {
+		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeListBoxDoubleClick, static native => new CommandEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_LISTBOX.</summary>
+	public static EventType<CommandEvent> ListBoxSelectionChanged => ListBoxSelectionChangedType.Value;
+
+	private static class ListBoxSelectionChangedType {
+		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeListBox, static native => new CommandEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_LIST_DELETE_ALL_ITEMS.</summary>
+	public static EventType<ListEvent> ListCtrlAllItemsDeleted => ListCtrlAllItemsDeletedType.Value;
+
+	private static class ListCtrlAllItemsDeletedType {
+		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListDeleteAllItems, static native => new ListEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_LIST_BEGIN_DRAG.</summary>
+	public static EventType<ListEvent> ListCtrlBeginDrag => ListCtrlBeginDragType.Value;
+
+	private static class ListCtrlBeginDragType {
 		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListBeginDrag, static native => new ListEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_LIST_BEGIN_LABEL_EDIT.</summary>
-	public static EventType<ListEvent> ListBeginLabelEdit => ListBeginLabelEditType.Value;
+	public static EventType<ListEvent> ListCtrlBeginLabelEdit => ListCtrlBeginLabelEditType.Value;
 
-	private static class ListBeginLabelEditType {
+	private static class ListCtrlBeginLabelEditType {
 		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListBeginLabelEdit, static native => new ListEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_LIST_BEGIN_RDRAG.</summary>
-	public static EventType<ListEvent> ListBeginRightDrag => ListBeginRightDragType.Value;
+	public static EventType<ListEvent> ListCtrlBeginRightDrag => ListCtrlBeginRightDragType.Value;
 
-	private static class ListBeginRightDragType {
+	private static class ListCtrlBeginRightDragType {
 		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListBeginRightDrag, static native => new ListEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_LISTBOX.</summary>
-	public static EventType<CommandEvent> ListBox => ListBoxType.Value;
-
-	private static class ListBoxType {
-		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeListBox, static native => new CommandEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_LISTBOX_DCLICK.</summary>
-	public static EventType<CommandEvent> ListBoxDoubleClick => ListBoxDoubleClickType.Value;
-
-	private static class ListBoxDoubleClickType {
-		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeListBoxDoubleClick, static native => new CommandEvent((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_LIST_CACHE_HINT.</summary>
-	public static EventType<ListEvent> ListCacheHint => ListCacheHintType.Value;
+	public static EventType<ListEvent> ListCtrlCacheHint => ListCtrlCacheHintType.Value;
 
-	private static class ListCacheHintType {
+	private static class ListCtrlCacheHintType {
 		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListCacheHint, static native => new ListEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_LIST_COL_BEGIN_DRAG.</summary>
-	public static EventType<ListEvent> ListColumnBeginDrag => ListColumnBeginDragType.Value;
+	public static EventType<ListEvent> ListCtrlColumnBeginDrag => ListCtrlColumnBeginDragType.Value;
 
-	private static class ListColumnBeginDragType {
+	private static class ListCtrlColumnBeginDragType {
 		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListColumnBeginDrag, static native => new ListEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_LIST_COL_CLICK.</summary>
-	public static EventType<ListEvent> ListColumnClick => ListColumnClickType.Value;
+	public static EventType<ListEvent> ListCtrlColumnClick => ListCtrlColumnClickType.Value;
 
-	private static class ListColumnClickType {
+	private static class ListCtrlColumnClickType {
 		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListColumnClick, static native => new ListEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_LIST_COL_DRAGGING.</summary>
-	public static EventType<ListEvent> ListColumnDragging => ListColumnDraggingType.Value;
+	public static EventType<ListEvent> ListCtrlColumnDragging => ListCtrlColumnDraggingType.Value;
 
-	private static class ListColumnDraggingType {
+	private static class ListCtrlColumnDraggingType {
 		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListColumnDragging, static native => new ListEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_LIST_COL_END_DRAG.</summary>
-	public static EventType<ListEvent> ListColumnEndDrag => ListColumnEndDragType.Value;
+	public static EventType<ListEvent> ListCtrlColumnEndDrag => ListCtrlColumnEndDragType.Value;
 
-	private static class ListColumnEndDragType {
+	private static class ListCtrlColumnEndDragType {
 		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListColumnEndDrag, static native => new ListEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_LIST_COL_RIGHT_CLICK.</summary>
-	public static EventType<ListEvent> ListColumnRightClick => ListColumnRightClickType.Value;
+	public static EventType<ListEvent> ListCtrlColumnRightClick => ListCtrlColumnRightClickType.Value;
 
-	private static class ListColumnRightClickType {
+	private static class ListCtrlColumnRightClickType {
 		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListColumnRightClick, static native => new ListEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_LIST_DELETE_ALL_ITEMS.</summary>
-	public static EventType<ListEvent> ListDeleteAllItems => ListDeleteAllItemsType.Value;
-
-	private static class ListDeleteAllItemsType {
-		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListDeleteAllItems, static native => new ListEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_LIST_DELETE_ITEM.</summary>
-	public static EventType<ListEvent> ListDeleteItem => ListDeleteItemType.Value;
-
-	private static class ListDeleteItemType {
-		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListDeleteItem, static native => new ListEvent((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_LIST_END_LABEL_EDIT.</summary>
-	public static EventType<ListEvent> ListEndLabelEdit => ListEndLabelEditType.Value;
+	public static EventType<ListEvent> ListCtrlEndLabelEdit => ListCtrlEndLabelEditType.Value;
 
-	private static class ListEndLabelEditType {
+	private static class ListCtrlEndLabelEditType {
 		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListEndLabelEdit, static native => new ListEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_LIST_INSERT_ITEM.</summary>
-	public static EventType<ListEvent> ListInsertItem => ListInsertItemType.Value;
-
-	private static class ListInsertItemType {
-		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListInsertItem, static native => new ListEvent((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_LIST_ITEM_ACTIVATED.</summary>
-	public static EventType<ListEvent> ListItemActivated => ListItemActivatedType.Value;
+	public static EventType<ListEvent> ListCtrlItemActivated => ListCtrlItemActivatedType.Value;
 
-	private static class ListItemActivatedType {
+	private static class ListCtrlItemActivatedType {
 		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListItemActivated, static native => new ListEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_LIST_ITEM_CHECKED.</summary>
-	public static EventType<ListEvent> ListItemChecked => ListItemCheckedType.Value;
+	public static EventType<ListEvent> ListCtrlItemChecked => ListCtrlItemCheckedType.Value;
 
-	private static class ListItemCheckedType {
+	private static class ListCtrlItemCheckedType {
 		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListItemChecked, static native => new ListEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_LIST_ITEM_DESELECTED.</summary>
-	public static EventType<ListEvent> ListItemDeselected => ListItemDeselectedType.Value;
+	/// <summary>Wraps wxEVT_LIST_DELETE_ITEM.</summary>
+	public static EventType<ListEvent> ListCtrlItemDeleted => ListCtrlItemDeletedType.Value;
 
-	private static class ListItemDeselectedType {
+	private static class ListCtrlItemDeletedType {
+		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListDeleteItem, static native => new ListEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_LIST_ITEM_DESELECTED.</summary>
+	public static EventType<ListEvent> ListCtrlItemDeselected => ListCtrlItemDeselectedType.Value;
+
+	private static class ListCtrlItemDeselectedType {
 		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListItemDeselected, static native => new ListEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_LIST_ITEM_FOCUSED.</summary>
-	public static EventType<ListEvent> ListItemFocused => ListItemFocusedType.Value;
+	public static EventType<ListEvent> ListCtrlItemFocused => ListCtrlItemFocusedType.Value;
 
-	private static class ListItemFocusedType {
+	private static class ListCtrlItemFocusedType {
 		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListItemFocused, static native => new ListEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_LIST_ITEM_MIDDLE_CLICK.</summary>
-	public static EventType<ListEvent> ListItemMiddleClick => ListItemMiddleClickType.Value;
+	/// <summary>Wraps wxEVT_LIST_INSERT_ITEM.</summary>
+	public static EventType<ListEvent> ListCtrlItemInserted => ListCtrlItemInsertedType.Value;
 
-	private static class ListItemMiddleClickType {
+	private static class ListCtrlItemInsertedType {
+		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListInsertItem, static native => new ListEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_LIST_KEY_DOWN.</summary>
+	public static EventType<ListEvent> ListCtrlItemKeyDown => ListCtrlItemKeyDownType.Value;
+
+	private static class ListCtrlItemKeyDownType {
+		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListKeyDown, static native => new ListEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_LIST_ITEM_MIDDLE_CLICK.</summary>
+	public static EventType<ListEvent> ListCtrlItemMiddleClick => ListCtrlItemMiddleClickType.Value;
+
+	private static class ListCtrlItemMiddleClickType {
 		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListItemMiddleClick, static native => new ListEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_LIST_ITEM_RIGHT_CLICK.</summary>
-	public static EventType<ListEvent> ListItemRightClick => ListItemRightClickType.Value;
+	public static EventType<ListEvent> ListCtrlItemRightClick => ListCtrlItemRightClickType.Value;
 
-	private static class ListItemRightClickType {
+	private static class ListCtrlItemRightClickType {
 		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListItemRightClick, static native => new ListEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_LIST_ITEM_SELECTED.</summary>
-	public static EventType<ListEvent> ListItemSelected => ListItemSelectedType.Value;
+	public static EventType<ListEvent> ListCtrlItemSelected => ListCtrlItemSelectedType.Value;
 
-	private static class ListItemSelectedType {
+	private static class ListCtrlItemSelectedType {
 		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListItemSelected, static native => new ListEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_LIST_ITEM_UNCHECKED.</summary>
-	public static EventType<ListEvent> ListItemUnchecked => ListItemUncheckedType.Value;
+	public static EventType<ListEvent> ListCtrlItemUnchecked => ListCtrlItemUncheckedType.Value;
 
-	private static class ListItemUncheckedType {
+	private static class ListCtrlItemUncheckedType {
 		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListItemUnchecked, static native => new ListEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_LIST_KEY_DOWN.</summary>
-	public static EventType<ListEvent> ListKeyDown => ListKeyDownType.Value;
-
-	private static class ListKeyDownType {
-		public static readonly EventType<ListEvent> Value = new(WxKitNative.EventTypeListKeyDown, static native => new ListEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_LISTBOOK_PAGE_CHANGED.</summary>
@@ -846,9 +874,9 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_LONG_PRESS.</summary>
-	public static EventType<LongPressEvent> LongPress => LongPressType.Value;
+	public static EventType<LongPressEvent> LongPressed => LongPressedType.Value;
 
-	private static class LongPressType {
+	private static class LongPressedType {
 		public static readonly EventType<LongPressEvent> Value = new(WxKitNative.EventTypeLongPress, static native => new LongPressEvent((WxkEvent*)native));
 	}
 
@@ -867,38 +895,17 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_MAXIMIZE.</summary>
-	public static EventType<MaximizeEvent> Maximize => MaximizeType.Value;
+	public static EventType<MaximizeEvent> Maximized => MaximizedType.Value;
 
-	private static class MaximizeType {
+	private static class MaximizedType {
 		public static readonly EventType<MaximizeEvent> Value = new(WxKitNative.EventTypeMaximize, static native => new MaximizeEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_MENU.</summary>
-	public static EventType<CommandEvent> Menu => MenuType.Value;
+	public static EventType<CommandEvent> MenuItemClick => MenuItemClickType.Value;
 
-	private static class MenuType {
+	private static class MenuItemClickType {
 		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeMenu, static native => new CommandEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_MENU_CLOSE.</summary>
-	public static EventType<MenuEvent> MenuClose => MenuCloseType.Value;
-
-	private static class MenuCloseType {
-		public static readonly EventType<MenuEvent> Value = new(WxKitNative.EventTypeMenuClose, static native => new MenuEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_MENU_HIGHLIGHT.</summary>
-	public static EventType<MenuEvent> MenuHighlight => MenuHighlightType.Value;
-
-	private static class MenuHighlightType {
-		public static readonly EventType<MenuEvent> Value = new(WxKitNative.EventTypeMenuHighlight, static native => new MenuEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_MENU_OPEN.</summary>
-	public static EventType<MenuEvent> MenuOpen => MenuOpenType.Value;
-
-	private static class MenuOpenType {
-		public static readonly EventType<MenuEvent> Value = new(WxKitNative.EventTypeMenuOpen, static native => new MenuEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_MIDDLE_DCLICK.</summary>
@@ -922,13 +929,6 @@ public static unsafe partial class EventType {
 		public static readonly EventType<MouseEvent> Value = new(WxKitNative.EventTypeMiddleUp, static native => new MouseEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_MOTION.</summary>
-	public static EventType<MouseEvent> Motion => MotionType.Value;
-
-	private static class MotionType {
-		public static readonly EventType<MouseEvent> Value = new(WxKitNative.EventTypeMotion, static native => new MouseEvent((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_MOUSE_CAPTURE_CHANGED.</summary>
 	public static EventType<Event> MouseCaptureChanged => MouseCaptureChangedType.Value;
 
@@ -943,6 +943,27 @@ public static unsafe partial class EventType {
 		public static readonly EventType<Event> Value = new(WxKitNative.EventTypeMouseCaptureLost, static native => new Event((WxkEvent*)native));
 	}
 
+	/// <summary>Wraps wxEVT_ENTER_WINDOW.</summary>
+	public static EventType<MouseEvent> MouseEntered => MouseEnteredType.Value;
+
+	private static class MouseEnteredType {
+		public static readonly EventType<MouseEvent> Value = new(WxKitNative.EventTypeEnterWindow, static native => new MouseEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_LEAVE_WINDOW.</summary>
+	public static EventType<MouseEvent> MouseLeft => MouseLeftType.Value;
+
+	private static class MouseLeftType {
+		public static readonly EventType<MouseEvent> Value = new(WxKitNative.EventTypeLeaveWindow, static native => new MouseEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_MOTION.</summary>
+	public static EventType<MouseEvent> MouseMoved => MouseMovedType.Value;
+
+	private static class MouseMovedType {
+		public static readonly EventType<MouseEvent> Value = new(WxKitNative.EventTypeMotion, static native => new MouseEvent((WxkEvent*)native));
+	}
+
 	/// <summary>Wraps wxEVT_MOUSEWHEEL.</summary>
 	public static EventType<MouseEvent> MouseWheel => MouseWheelType.Value;
 
@@ -950,25 +971,25 @@ public static unsafe partial class EventType {
 		public static readonly EventType<MouseEvent> Value = new(WxKitNative.EventTypeMouseWheel, static native => new MouseEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_MOVE.</summary>
-	public static EventType<MoveEvent> Move => MoveType.Value;
-
-	private static class MoveType {
-		public static readonly EventType<MoveEvent> Value = new(WxKitNative.EventTypeMove, static native => new MoveEvent((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_MOVE_END.</summary>
-	public static EventType<MoveEvent> MoveEnd => MoveEndType.Value;
+	public static EventType<MoveEvent> MoveEnded => MoveEndedType.Value;
 
-	private static class MoveEndType {
+	private static class MoveEndedType {
 		public static readonly EventType<MoveEvent> Value = new(WxKitNative.EventTypeMoveEnd, static native => new MoveEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_MOVE_START.</summary>
-	public static EventType<MoveEvent> MoveStart => MoveStartType.Value;
+	public static EventType<MoveEvent> MoveStarted => MoveStartedType.Value;
 
-	private static class MoveStartType {
+	private static class MoveStartedType {
 		public static readonly EventType<MoveEvent> Value = new(WxKitNative.EventTypeMoveStart, static native => new MoveEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_MOVE.</summary>
+	public static EventType<MoveEvent> Moved => MovedType.Value;
+
+	private static class MovedType {
+		public static readonly EventType<MoveEvent> Value = new(WxKitNative.EventTypeMove, static native => new MoveEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_MOVING.</summary>
@@ -1000,9 +1021,9 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_NOTIFICATION_MESSAGE_ACTION.</summary>
-	public static EventType<CommandEvent> NotificationMessageAction => NotificationMessageActionType.Value;
+	public static EventType<CommandEvent> NotificationMessageActionSelected => NotificationMessageActionSelectedType.Value;
 
-	private static class NotificationMessageActionType {
+	private static class NotificationMessageActionSelectedType {
 		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeNotificationMessageAction, static native => new CommandEvent((WxkEvent*)native));
 	}
 
@@ -1027,10 +1048,24 @@ public static unsafe partial class EventType {
 		public static readonly EventType<PaintEvent> Value = new(WxKitNative.EventTypePaint, static native => new PaintEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_POWER_RESUME.</summary>
-	public static EventType<PowerEvent> PowerResume => PowerResumeType.Value;
+	/// <summary>Wraps wxEVT_GESTURE_PAN.</summary>
+	public static EventType<PanGestureEvent> Panned => PannedType.Value;
 
-	private static class PowerResumeType {
+	private static class PannedType {
+		public static readonly EventType<PanGestureEvent> Value = new(WxKitNative.EventTypeGesturePan, static native => new PanGestureEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_GESTURE_ZOOM.</summary>
+	public static EventType<ZoomGestureEvent> Pinched => PinchedType.Value;
+
+	private static class PinchedType {
+		public static readonly EventType<ZoomGestureEvent> Value = new(WxKitNative.EventTypeGestureZoom, static native => new ZoomGestureEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_POWER_RESUME.</summary>
+	public static EventType<PowerEvent> PowerResumed => PowerResumedType.Value;
+
+	private static class PowerResumedType {
 		public static readonly EventType<PowerEvent> Value = new(WxKitNative.EventTypePowerResume, static native => new PowerEvent((WxkEvent*)native));
 	}
 
@@ -1042,9 +1077,9 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_PRESS_AND_TAP.</summary>
-	public static EventType<PressAndTapEvent> PressAndTap => PressAndTapType.Value;
+	public static EventType<PressAndTapEvent> PressedAndTapped => PressedAndTappedType.Value;
 
-	private static class PressAndTapType {
+	private static class PressedAndTappedType {
 		public static readonly EventType<PressAndTapEvent> Value = new(WxKitNative.EventTypePressAndTap, static native => new PressAndTapEvent((WxkEvent*)native));
 	}
 
@@ -1056,31 +1091,17 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_RADIOBOX.</summary>
-	public static EventType<CommandEvent> RadioBox => RadioBoxType.Value;
+	public static EventType<CommandEvent> RadioBoxSelectionChanged => RadioBoxSelectionChangedType.Value;
 
-	private static class RadioBoxType {
+	private static class RadioBoxSelectionChangedType {
 		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeRadioBox, static native => new CommandEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_RADIOBUTTON.</summary>
-	public static EventType<CommandEvent> RadioButton => RadioButtonType.Value;
+	public static EventType<CommandEvent> RadioButtonSelected => RadioButtonSelectedType.Value;
 
-	private static class RadioButtonType {
+	private static class RadioButtonSelectedType {
 		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeRadioButton, static native => new CommandEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_FIND_REPLACE_ALL.</summary>
-	public static EventType<FindDialogEvent> ReplaceAllRequested => ReplaceAllRequestedType.Value;
-
-	private static class ReplaceAllRequestedType {
-		public static readonly EventType<FindDialogEvent> Value = new(WxKitNative.EventTypeReplaceAllRequested, static native => new FindDialogEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_FIND_REPLACE.</summary>
-	public static EventType<FindDialogEvent> ReplaceRequested => ReplaceRequestedType.Value;
-
-	private static class ReplaceRequestedType {
-		public static readonly EventType<FindDialogEvent> Value = new(WxKitNative.EventTypeReplaceRequested, static native => new FindDialogEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_RIGHT_DCLICK.</summary>
@@ -1102,6 +1123,13 @@ public static unsafe partial class EventType {
 
 	private static class RightUpType {
 		public static readonly EventType<MouseEvent> Value = new(WxKitNative.EventTypeRightUp, static native => new MouseEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_GESTURE_ROTATE.</summary>
+	public static EventType<RotateGestureEvent> Rotated => RotatedType.Value;
+
+	private static class RotatedType {
+		public static readonly EventType<RotateGestureEvent> Value = new(WxKitNative.EventTypeGestureRotate, static native => new RotateGestureEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SCROLLBAR.</summary>
@@ -1175,500 +1203,493 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_SCROLLWIN_BOTTOM.</summary>
-	public static EventType<ScrollWinEvent> ScrollWinBottom => ScrollWinBottomType.Value;
+	public static EventType<ScrollWinEvent> ScrolledWindowScrollWinBottom => ScrolledWindowScrollWinBottomType.Value;
 
-	private static class ScrollWinBottomType {
+	private static class ScrolledWindowScrollWinBottomType {
 		public static readonly EventType<ScrollWinEvent> Value = new(WxKitNative.EventTypeScrollWinBottom, static native => new ScrollWinEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SCROLLWIN_LINEDOWN.</summary>
-	public static EventType<ScrollWinEvent> ScrollWinLineDown => ScrollWinLineDownType.Value;
+	public static EventType<ScrollWinEvent> ScrolledWindowScrollWinLineDown => ScrolledWindowScrollWinLineDownType.Value;
 
-	private static class ScrollWinLineDownType {
+	private static class ScrolledWindowScrollWinLineDownType {
 		public static readonly EventType<ScrollWinEvent> Value = new(WxKitNative.EventTypeScrollWinLineDown, static native => new ScrollWinEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SCROLLWIN_LINEUP.</summary>
-	public static EventType<ScrollWinEvent> ScrollWinLineUp => ScrollWinLineUpType.Value;
+	public static EventType<ScrollWinEvent> ScrolledWindowScrollWinLineUp => ScrolledWindowScrollWinLineUpType.Value;
 
-	private static class ScrollWinLineUpType {
+	private static class ScrolledWindowScrollWinLineUpType {
 		public static readonly EventType<ScrollWinEvent> Value = new(WxKitNative.EventTypeScrollWinLineUp, static native => new ScrollWinEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SCROLLWIN_PAGEDOWN.</summary>
-	public static EventType<ScrollWinEvent> ScrollWinPageDown => ScrollWinPageDownType.Value;
+	public static EventType<ScrollWinEvent> ScrolledWindowScrollWinPageDown => ScrolledWindowScrollWinPageDownType.Value;
 
-	private static class ScrollWinPageDownType {
+	private static class ScrolledWindowScrollWinPageDownType {
 		public static readonly EventType<ScrollWinEvent> Value = new(WxKitNative.EventTypeScrollWinPageDown, static native => new ScrollWinEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SCROLLWIN_PAGEUP.</summary>
-	public static EventType<ScrollWinEvent> ScrollWinPageUp => ScrollWinPageUpType.Value;
+	public static EventType<ScrollWinEvent> ScrolledWindowScrollWinPageUp => ScrolledWindowScrollWinPageUpType.Value;
 
-	private static class ScrollWinPageUpType {
+	private static class ScrolledWindowScrollWinPageUpType {
 		public static readonly EventType<ScrollWinEvent> Value = new(WxKitNative.EventTypeScrollWinPageUp, static native => new ScrollWinEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SCROLLWIN_THUMBRELEASE.</summary>
-	public static EventType<ScrollWinEvent> ScrollWinThumbRelease => ScrollWinThumbReleaseType.Value;
+	public static EventType<ScrollWinEvent> ScrolledWindowScrollWinThumbRelease => ScrolledWindowScrollWinThumbReleaseType.Value;
 
-	private static class ScrollWinThumbReleaseType {
+	private static class ScrolledWindowScrollWinThumbReleaseType {
 		public static readonly EventType<ScrollWinEvent> Value = new(WxKitNative.EventTypeScrollWinThumbRelease, static native => new ScrollWinEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SCROLLWIN_THUMBTRACK.</summary>
-	public static EventType<ScrollWinEvent> ScrollWinThumbTrack => ScrollWinThumbTrackType.Value;
+	public static EventType<ScrollWinEvent> ScrolledWindowScrollWinThumbTrack => ScrolledWindowScrollWinThumbTrackType.Value;
 
-	private static class ScrollWinThumbTrackType {
+	private static class ScrolledWindowScrollWinThumbTrackType {
 		public static readonly EventType<ScrollWinEvent> Value = new(WxKitNative.EventTypeScrollWinThumbTrack, static native => new ScrollWinEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SCROLLWIN_TOP.</summary>
-	public static EventType<ScrollWinEvent> ScrollWinTop => ScrollWinTopType.Value;
+	public static EventType<ScrollWinEvent> ScrolledWindowScrollWinTop => ScrolledWindowScrollWinTopType.Value;
 
-	private static class ScrollWinTopType {
+	private static class ScrolledWindowScrollWinTopType {
 		public static readonly EventType<ScrollWinEvent> Value = new(WxKitNative.EventTypeScrollWinTop, static native => new ScrollWinEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_SEARCH.</summary>
-	public static EventType<CommandEvent> Search => SearchType.Value;
-
-	private static class SearchType {
-		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeSearch, static native => new CommandEvent((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_SEARCH_CANCEL.</summary>
-	public static EventType<CommandEvent> SearchCancel => SearchCancelType.Value;
+	public static EventType<CommandEvent> SearchCtrlSearchCanceled => SearchCtrlSearchCanceledType.Value;
 
-	private static class SearchCancelType {
+	private static class SearchCtrlSearchCanceledType {
 		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeSearchCancel, static native => new CommandEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_SHOW.</summary>
-	public static EventType<ShowEvent> Show => ShowType.Value;
+	/// <summary>Wraps wxEVT_SEARCH.</summary>
+	public static EventType<CommandEvent> SearchCtrlSearchRequested => SearchCtrlSearchRequestedType.Value;
 
-	private static class ShowType {
-		public static readonly EventType<ShowEvent> Value = new(WxKitNative.EventTypeShow, static native => new ShowEvent((WxkEvent*)native));
+	private static class SearchCtrlSearchRequestedType {
+		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeSearch, static native => new CommandEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SIZE.</summary>
-	public static EventType<SizeEvent> Size => SizeType.Value;
+	public static EventType<SizeEvent> SizeChanged => SizeChangedType.Value;
 
-	private static class SizeType {
+	private static class SizeChangedType {
 		public static readonly EventType<SizeEvent> Value = new(WxKitNative.EventTypeSize, static native => new SizeEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SIZING.</summary>
-	public static EventType<SizeEvent> Sizing => SizingType.Value;
+	public static EventType<SizeEvent> SizeChanging => SizeChangingType.Value;
 
-	private static class SizingType {
+	private static class SizeChangingType {
 		public static readonly EventType<SizeEvent> Value = new(WxKitNative.EventTypeSizing, static native => new SizeEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SLIDER.</summary>
-	public static EventType<CommandEvent> Slider => SliderType.Value;
+	public static EventType<CommandEvent> SliderValueChanged => SliderValueChangedType.Value;
 
-	private static class SliderType {
+	private static class SliderValueChangedType {
 		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeSlider, static native => new CommandEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SPIN.</summary>
-	public static EventType<SpinEvent> Spin => SpinType.Value;
+	public static EventType<SpinEvent> SpinButtonSpin => SpinButtonSpinType.Value;
 
-	private static class SpinType {
+	private static class SpinButtonSpinType {
 		public static readonly EventType<SpinEvent> Value = new(WxKitNative.EventTypeSpin, static native => new SpinEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_SPINCTRL.</summary>
-	public static EventType<SpinEvent> SpinCtrl => SpinCtrlType.Value;
-
-	private static class SpinCtrlType {
-		public static readonly EventType<SpinEvent> Value = new(WxKitNative.EventTypeSpinCtrl, static native => new SpinEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_SPINCTRLDOUBLE.</summary>
-	public static EventType<SpinDoubleEvent> SpinCtrlDouble => SpinCtrlDoubleType.Value;
-
-	private static class SpinCtrlDoubleType {
-		public static readonly EventType<SpinDoubleEvent> Value = new(WxKitNative.EventTypeSpinCtrlDouble, static native => new SpinDoubleEvent((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_SPIN_DOWN.</summary>
-	public static EventType<SpinEvent> SpinDown => SpinDownType.Value;
+	public static EventType<SpinEvent> SpinButtonSpinDown => SpinButtonSpinDownType.Value;
 
-	private static class SpinDownType {
+	private static class SpinButtonSpinDownType {
 		public static readonly EventType<SpinEvent> Value = new(WxKitNative.EventTypeSpinDown, static native => new SpinEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SPIN_UP.</summary>
-	public static EventType<SpinEvent> SpinUp => SpinUpType.Value;
+	public static EventType<SpinEvent> SpinButtonSpinUp => SpinButtonSpinUpType.Value;
 
-	private static class SpinUpType {
+	private static class SpinButtonSpinUpType {
 		public static readonly EventType<SpinEvent> Value = new(WxKitNative.EventTypeSpinUp, static native => new SpinEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_SPLITTER_DOUBLECLICKED.</summary>
-	public static EventType<SplitterEvent> SplitterDoubleClicked => SplitterDoubleClickedType.Value;
+	/// <summary>Wraps wxEVT_SPINCTRLDOUBLE.</summary>
+	public static EventType<SpinDoubleEvent> SpinCtrlDoubleValueChanged => SpinCtrlDoubleValueChangedType.Value;
 
-	private static class SplitterDoubleClickedType {
+	private static class SpinCtrlDoubleValueChangedType {
+		public static readonly EventType<SpinDoubleEvent> Value = new(WxKitNative.EventTypeSpinCtrlDouble, static native => new SpinDoubleEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_SPINCTRL.</summary>
+	public static EventType<SpinEvent> SpinCtrlValueChanged => SpinCtrlValueChangedType.Value;
+
+	private static class SpinCtrlValueChangedType {
+		public static readonly EventType<SpinEvent> Value = new(WxKitNative.EventTypeSpinCtrl, static native => new SpinEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_SPLITTER_DOUBLECLICKED.</summary>
+	public static EventType<SplitterEvent> SplitterWindowSashDoubleClicked => SplitterWindowSashDoubleClickedType.Value;
+
+	private static class SplitterWindowSashDoubleClickedType {
 		public static readonly EventType<SplitterEvent> Value = new(WxKitNative.EventTypeSplitterDoubleClicked, static native => new SplitterEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SPLITTER_SASH_POS_CHANGED.</summary>
-	public static EventType<SplitterEvent> SplitterSashPositionChanged => SplitterSashPositionChangedType.Value;
+	public static EventType<SplitterEvent> SplitterWindowSashPositionChanged => SplitterWindowSashPositionChangedType.Value;
 
-	private static class SplitterSashPositionChangedType {
+	private static class SplitterWindowSashPositionChangedType {
 		public static readonly EventType<SplitterEvent> Value = new(WxKitNative.EventTypeSplitterSashPositionChanged, static native => new SplitterEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SPLITTER_SASH_POS_CHANGING.</summary>
-	public static EventType<SplitterEvent> SplitterSashPositionChanging => SplitterSashPositionChangingType.Value;
+	public static EventType<SplitterEvent> SplitterWindowSashPositionChanging => SplitterWindowSashPositionChangingType.Value;
 
-	private static class SplitterSashPositionChangingType {
+	private static class SplitterWindowSashPositionChangingType {
 		public static readonly EventType<SplitterEvent> Value = new(WxKitNative.EventTypeSplitterSashPositionChanging, static native => new SplitterEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SPLITTER_SASH_POS_RESIZE.</summary>
-	public static EventType<SplitterEvent> SplitterSashPositionResize => SplitterSashPositionResizeType.Value;
+	public static EventType<SplitterEvent> SplitterWindowSashPositionResizing => SplitterWindowSashPositionResizingType.Value;
 
-	private static class SplitterSashPositionResizeType {
+	private static class SplitterWindowSashPositionResizingType {
 		public static readonly EventType<SplitterEvent> Value = new(WxKitNative.EventTypeSplitterSashPositionResize, static native => new SplitterEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SPLITTER_UNSPLIT.</summary>
-	public static EventType<SplitterEvent> SplitterWindowRemoved => SplitterWindowRemovedType.Value;
+	public static EventType<SplitterEvent> SplitterWindowWindowRemoved => SplitterWindowWindowRemovedType.Value;
 
-	private static class SplitterWindowRemovedType {
+	private static class SplitterWindowWindowRemovedType {
 		public static readonly EventType<SplitterEvent> Value = new(WxKitNative.EventTypeSplitterWindowRemoved, static native => new SplitterEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_AUTOCOMP_CANCELLED.</summary>
-	public static EventType<StyledTextEvent> StyledTextAutoCompCanceled => StyledTextAutoCompCanceledType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlAutoCompleteCanceled => StyledTextCtrlAutoCompleteCanceledType.Value;
 
-	private static class StyledTextAutoCompCanceledType {
+	private static class StyledTextCtrlAutoCompleteCanceledType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextAutoCompCanceled, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_AUTOCOMP_CHAR_DELETED.</summary>
-	public static EventType<StyledTextEvent> StyledTextAutoCompCharDeleted => StyledTextAutoCompCharDeletedType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlAutoCompleteCharDeleted => StyledTextCtrlAutoCompleteCharDeletedType.Value;
 
-	private static class StyledTextAutoCompCharDeletedType {
+	private static class StyledTextCtrlAutoCompleteCharDeletedType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextAutoCompCharDeleted, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_AUTOCOMP_COMPLETED.</summary>
-	public static EventType<StyledTextEvent> StyledTextAutoCompCompleted => StyledTextAutoCompCompletedType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlAutoCompleteCompleted => StyledTextCtrlAutoCompleteCompletedType.Value;
 
-	private static class StyledTextAutoCompCompletedType {
+	private static class StyledTextCtrlAutoCompleteCompletedType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextAutoCompCompleted, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_AUTOCOMP_SELECTION.</summary>
-	public static EventType<StyledTextEvent> StyledTextAutoCompSelection => StyledTextAutoCompSelectionType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlAutoCompleteSelected => StyledTextCtrlAutoCompleteSelectedType.Value;
 
-	private static class StyledTextAutoCompSelectionType {
+	private static class StyledTextCtrlAutoCompleteSelectedType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextAutoCompSelection, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_AUTOCOMP_SELECTION_CHANGE.</summary>
-	public static EventType<StyledTextEvent> StyledTextAutoCompSelectionChange => StyledTextAutoCompSelectionChangeType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlAutoCompleteSelectionChanged => StyledTextCtrlAutoCompleteSelectionChangedType.Value;
 
-	private static class StyledTextAutoCompSelectionChangeType {
+	private static class StyledTextCtrlAutoCompleteSelectionChangedType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextAutoCompSelectionChange, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_CALLTIP_CLICK.</summary>
-	public static EventType<StyledTextEvent> StyledTextCallTipClick => StyledTextCallTipClickType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlCallTipClick => StyledTextCtrlCallTipClickType.Value;
 
-	private static class StyledTextCallTipClickType {
+	private static class StyledTextCtrlCallTipClickType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextCallTipClick, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_CHANGE.</summary>
-	public static EventType<StyledTextEvent> StyledTextChange => StyledTextChangeType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlChanged => StyledTextCtrlChangedType.Value;
 
-	private static class StyledTextChangeType {
+	private static class StyledTextCtrlChangedType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextChange, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_CHARADDED.</summary>
-	public static EventType<StyledTextEvent> StyledTextCharAdded => StyledTextCharAddedType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlCharAdded => StyledTextCtrlCharAddedType.Value;
 
-	private static class StyledTextCharAddedType {
+	private static class StyledTextCtrlCharAddedType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextCharAdded, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_CLIPBOARD_COPY.</summary>
-	public static EventType<StyledTextEvent> StyledTextClipboardCopy => StyledTextClipboardCopyType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlClipboardCopying => StyledTextCtrlClipboardCopyingType.Value;
 
-	private static class StyledTextClipboardCopyType {
+	private static class StyledTextCtrlClipboardCopyingType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextClipboardCopy, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_CLIPBOARD_PASTE.</summary>
-	public static EventType<StyledTextEvent> StyledTextClipboardPaste => StyledTextClipboardPasteType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlClipboardPasting => StyledTextCtrlClipboardPastingType.Value;
 
-	private static class StyledTextClipboardPasteType {
+	private static class StyledTextCtrlClipboardPastingType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextClipboardPaste, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_DOUBLECLICK.</summary>
-	public static EventType<StyledTextEvent> StyledTextDoubleClick => StyledTextDoubleClickType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlDoubleClick => StyledTextCtrlDoubleClickType.Value;
 
-	private static class StyledTextDoubleClickType {
+	private static class StyledTextCtrlDoubleClickType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextDoubleClick, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_DRAG_OVER.</summary>
-	public static EventType<StyledTextEvent> StyledTextDragOver => StyledTextDragOverType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlDragOver => StyledTextCtrlDragOverType.Value;
 
-	private static class StyledTextDragOverType {
+	private static class StyledTextCtrlDragOverType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextDragOver, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_STC_DWELLEND.</summary>
-	public static EventType<StyledTextEvent> StyledTextDwellEnd => StyledTextDwellEndType.Value;
+	/// <summary>Wraps wxEVT_STC_START_DRAG.</summary>
+	public static EventType<StyledTextEvent> StyledTextCtrlDragStarting => StyledTextCtrlDragStartingType.Value;
 
-	private static class StyledTextDwellEndType {
+	private static class StyledTextCtrlDragStartingType {
+		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextStartDrag, static native => new StyledTextEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_STC_DWELLEND.</summary>
+	public static EventType<StyledTextEvent> StyledTextCtrlDwellEnded => StyledTextCtrlDwellEndedType.Value;
+
+	private static class StyledTextCtrlDwellEndedType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextDwellEnd, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_DWELLSTART.</summary>
-	public static EventType<StyledTextEvent> StyledTextDwellStart => StyledTextDwellStartType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlDwellStarted => StyledTextCtrlDwellStartedType.Value;
 
-	private static class StyledTextDwellStartType {
+	private static class StyledTextCtrlDwellStartedType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextDwellStart, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_HOTSPOT_CLICK.</summary>
-	public static EventType<StyledTextEvent> StyledTextHotspotClick => StyledTextHotspotClickType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlHotSpotClick => StyledTextCtrlHotSpotClickType.Value;
 
-	private static class StyledTextHotspotClickType {
+	private static class StyledTextCtrlHotSpotClickType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextHotspotClick, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_HOTSPOT_DCLICK.</summary>
-	public static EventType<StyledTextEvent> StyledTextHotspotDoubleClick => StyledTextHotspotDoubleClickType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlHotSpotDoubleClick => StyledTextCtrlHotSpotDoubleClickType.Value;
 
-	private static class StyledTextHotspotDoubleClickType {
+	private static class StyledTextCtrlHotSpotDoubleClickType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextHotspotDoubleClick, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_HOTSPOT_RELEASE_CLICK.</summary>
-	public static EventType<StyledTextEvent> StyledTextHotspotReleaseClick => StyledTextHotspotReleaseClickType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlHotSpotReleaseClick => StyledTextCtrlHotSpotReleaseClickType.Value;
 
-	private static class StyledTextHotspotReleaseClickType {
+	private static class StyledTextCtrlHotSpotReleaseClickType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextHotspotReleaseClick, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_INDICATOR_CLICK.</summary>
-	public static EventType<StyledTextEvent> StyledTextIndicatorClick => StyledTextIndicatorClickType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlIndicatorClick => StyledTextCtrlIndicatorClickType.Value;
 
-	private static class StyledTextIndicatorClickType {
+	private static class StyledTextCtrlIndicatorClickType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextIndicatorClick, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_INDICATOR_RELEASE.</summary>
-	public static EventType<StyledTextEvent> StyledTextIndicatorRelease => StyledTextIndicatorReleaseType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlIndicatorReleased => StyledTextCtrlIndicatorReleasedType.Value;
 
-	private static class StyledTextIndicatorReleaseType {
+	private static class StyledTextCtrlIndicatorReleasedType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextIndicatorRelease, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_MACRORECORD.</summary>
-	public static EventType<StyledTextEvent> StyledTextMacroRecord => StyledTextMacroRecordType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlMacroRecorded => StyledTextCtrlMacroRecordedType.Value;
 
-	private static class StyledTextMacroRecordType {
+	private static class StyledTextCtrlMacroRecordedType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextMacroRecord, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_MARGINCLICK.</summary>
-	public static EventType<StyledTextEvent> StyledTextMarginClick => StyledTextMarginClickType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlMarginClick => StyledTextCtrlMarginClickType.Value;
 
-	private static class StyledTextMarginClickType {
+	private static class StyledTextCtrlMarginClickType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextMarginClick, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_MARGIN_RIGHT_CLICK.</summary>
-	public static EventType<StyledTextEvent> StyledTextMarginRightClick => StyledTextMarginRightClickType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlMarginRightClick => StyledTextCtrlMarginRightClickType.Value;
 
-	private static class StyledTextMarginRightClickType {
+	private static class StyledTextCtrlMarginRightClickType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextMarginRightClick, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_MODIFIED.</summary>
-	public static EventType<StyledTextEvent> StyledTextModified => StyledTextModifiedType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlModified => StyledTextCtrlModifiedType.Value;
 
-	private static class StyledTextModifiedType {
+	private static class StyledTextCtrlModifiedType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextModified, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_STC_NEEDSHOWN.</summary>
-	public static EventType<StyledTextEvent> StyledTextNeedShown => StyledTextNeedShownType.Value;
-
-	private static class StyledTextNeedShownType {
-		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextNeedShown, static native => new StyledTextEvent((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_STC_PAINTED.</summary>
-	public static EventType<StyledTextEvent> StyledTextPainted => StyledTextPaintedType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlPainted => StyledTextCtrlPaintedType.Value;
 
-	private static class StyledTextPaintedType {
+	private static class StyledTextCtrlPaintedType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextPainted, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_ROMODIFYATTEMPT.</summary>
-	public static EventType<StyledTextEvent> StyledTextReadOnlyModifyAttempt => StyledTextReadOnlyModifyAttemptType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlReadOnlyModifyAttempt => StyledTextCtrlReadOnlyModifyAttemptType.Value;
 
-	private static class StyledTextReadOnlyModifyAttemptType {
+	private static class StyledTextCtrlReadOnlyModifyAttemptType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextReadOnlyModifyAttempt, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_SAVEPOINTLEFT.</summary>
-	public static EventType<StyledTextEvent> StyledTextSavePointLeft => StyledTextSavePointLeftType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlSavePointLeft => StyledTextCtrlSavePointLeftType.Value;
 
-	private static class StyledTextSavePointLeftType {
+	private static class StyledTextCtrlSavePointLeftType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextSavePointLeft, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_SAVEPOINTREACHED.</summary>
-	public static EventType<StyledTextEvent> StyledTextSavePointReached => StyledTextSavePointReachedType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlSavePointReached => StyledTextCtrlSavePointReachedType.Value;
 
-	private static class StyledTextSavePointReachedType {
+	private static class StyledTextCtrlSavePointReachedType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextSavePointReached, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_STC_START_DRAG.</summary>
-	public static EventType<StyledTextEvent> StyledTextStartDrag => StyledTextStartDragType.Value;
+	/// <summary>Wraps wxEVT_STC_NEEDSHOWN.</summary>
+	public static EventType<StyledTextEvent> StyledTextCtrlShowNeeded => StyledTextCtrlShowNeededType.Value;
 
-	private static class StyledTextStartDragType {
-		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextStartDrag, static native => new StyledTextEvent((WxkEvent*)native));
+	private static class StyledTextCtrlShowNeededType {
+		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextNeedShown, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_STYLENEEDED.</summary>
-	public static EventType<StyledTextEvent> StyledTextStyleNeeded => StyledTextStyleNeededType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlStyleNeeded => StyledTextCtrlStyleNeededType.Value;
 
-	private static class StyledTextStyleNeededType {
+	private static class StyledTextCtrlStyleNeededType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextStyleNeeded, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_DO_DROP.</summary>
-	public static EventType<StyledTextEvent> StyledTextTextDropping => StyledTextTextDroppingType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlTextDropping => StyledTextCtrlTextDroppingType.Value;
 
-	private static class StyledTextTextDroppingType {
+	private static class StyledTextCtrlTextDroppingType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextTextDropping, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_UPDATEUI.</summary>
-	public static EventType<StyledTextEvent> StyledTextUpdateUI => StyledTextUpdateUIType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlUIUpdated => StyledTextCtrlUIUpdatedType.Value;
 
-	private static class StyledTextUpdateUIType {
+	private static class StyledTextCtrlUIUpdatedType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextUpdateUI, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_USERLISTSELECTION.</summary>
-	public static EventType<StyledTextEvent> StyledTextUserListSelection => StyledTextUserListSelectionType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlUserListSelected => StyledTextCtrlUserListSelectedType.Value;
 
-	private static class StyledTextUserListSelectionType {
+	private static class StyledTextCtrlUserListSelectedType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextUserListSelection, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_ZOOM.</summary>
-	public static EventType<StyledTextEvent> StyledTextZoom => StyledTextZoomType.Value;
+	public static EventType<StyledTextEvent> StyledTextCtrlZoomed => StyledTextCtrlZoomedType.Value;
 
-	private static class StyledTextZoomType {
+	private static class StyledTextCtrlZoomedType {
 		public static readonly EventType<StyledTextEvent> Value = new(WxKitNative.EventTypeStyledTextZoom, static native => new StyledTextEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SYS_COLOUR_CHANGED.</summary>
-	public static EventType<SysColorChangedEvent> SysColorChanged => SysColorChangedType.Value;
+	public static EventType<SystemColorsChangedEvent> SystemColorsChanged => SystemColorsChangedType.Value;
 
-	private static class SysColorChangedType {
-		public static readonly EventType<SysColorChangedEvent> Value = new(WxKitNative.EventTypeSysColorChanged, static native => new SysColorChangedEvent((WxkEvent*)native));
+	private static class SystemColorsChangedType {
+		public static readonly EventType<SystemColorsChangedEvent> Value = new(WxKitNative.EventTypeSysColorChanged, static native => new SystemColorsChangedEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SYS_METRIC_CHANGED.</summary>
-	public static EventType<SysMetricChangedEvent> SysMetricChanged => SysMetricChangedType.Value;
+	public static EventType<SystemMetricChangedEvent> SystemMetricChanged => SystemMetricChangedType.Value;
 
-	private static class SysMetricChangedType {
-		public static readonly EventType<SysMetricChangedEvent> Value = new(WxKitNative.EventTypeSysMetricChanged, static native => new SysMetricChangedEvent((WxkEvent*)native));
+	private static class SystemMetricChangedType {
+		public static readonly EventType<SystemMetricChangedEvent> Value = new(WxKitNative.EventTypeSysMetricChanged, static native => new SystemMetricChangedEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TASKBAR_CLICK.</summary>
-	public static EventType<TaskBarIconEvent> TaskBarClick => TaskBarClickType.Value;
+	public static EventType<TaskBarIconEvent> TaskBarIconClick => TaskBarIconClickType.Value;
 
-	private static class TaskBarClickType {
+	private static class TaskBarIconClickType {
 		public static readonly EventType<TaskBarIconEvent> Value = new(WxKitNative.EventTypeTaskBarClick, static native => new TaskBarIconEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TASKBAR_LEFT_DCLICK.</summary>
-	public static EventType<TaskBarIconEvent> TaskBarLeftDoubleClick => TaskBarLeftDoubleClickType.Value;
+	public static EventType<TaskBarIconEvent> TaskBarIconLeftDoubleClick => TaskBarIconLeftDoubleClickType.Value;
 
-	private static class TaskBarLeftDoubleClickType {
+	private static class TaskBarIconLeftDoubleClickType {
 		public static readonly EventType<TaskBarIconEvent> Value = new(WxKitNative.EventTypeTaskBarLeftDoubleClick, static native => new TaskBarIconEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TASKBAR_LEFT_DOWN.</summary>
-	public static EventType<TaskBarIconEvent> TaskBarLeftDown => TaskBarLeftDownType.Value;
+	public static EventType<TaskBarIconEvent> TaskBarIconLeftDown => TaskBarIconLeftDownType.Value;
 
-	private static class TaskBarLeftDownType {
+	private static class TaskBarIconLeftDownType {
 		public static readonly EventType<TaskBarIconEvent> Value = new(WxKitNative.EventTypeTaskBarLeftDown, static native => new TaskBarIconEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TASKBAR_LEFT_UP.</summary>
-	public static EventType<TaskBarIconEvent> TaskBarLeftUp => TaskBarLeftUpType.Value;
+	public static EventType<TaskBarIconEvent> TaskBarIconLeftUp => TaskBarIconLeftUpType.Value;
 
-	private static class TaskBarLeftUpType {
+	private static class TaskBarIconLeftUpType {
 		public static readonly EventType<TaskBarIconEvent> Value = new(WxKitNative.EventTypeTaskBarLeftUp, static native => new TaskBarIconEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TASKBAR_MOVE.</summary>
-	public static EventType<TaskBarIconEvent> TaskBarMove => TaskBarMoveType.Value;
+	public static EventType<TaskBarIconEvent> TaskBarIconMouseMoved => TaskBarIconMouseMovedType.Value;
 
-	private static class TaskBarMoveType {
+	private static class TaskBarIconMouseMovedType {
 		public static readonly EventType<TaskBarIconEvent> Value = new(WxKitNative.EventTypeTaskBarMove, static native => new TaskBarIconEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TASKBAR_RIGHT_DCLICK.</summary>
-	public static EventType<TaskBarIconEvent> TaskBarRightDoubleClick => TaskBarRightDoubleClickType.Value;
+	public static EventType<TaskBarIconEvent> TaskBarIconRightDoubleClick => TaskBarIconRightDoubleClickType.Value;
 
-	private static class TaskBarRightDoubleClickType {
+	private static class TaskBarIconRightDoubleClickType {
 		public static readonly EventType<TaskBarIconEvent> Value = new(WxKitNative.EventTypeTaskBarRightDoubleClick, static native => new TaskBarIconEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TASKBAR_RIGHT_DOWN.</summary>
-	public static EventType<TaskBarIconEvent> TaskBarRightDown => TaskBarRightDownType.Value;
+	public static EventType<TaskBarIconEvent> TaskBarIconRightDown => TaskBarIconRightDownType.Value;
 
-	private static class TaskBarRightDownType {
+	private static class TaskBarIconRightDownType {
 		public static readonly EventType<TaskBarIconEvent> Value = new(WxKitNative.EventTypeTaskBarRightDown, static native => new TaskBarIconEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TASKBAR_RIGHT_UP.</summary>
-	public static EventType<TaskBarIconEvent> TaskBarRightUp => TaskBarRightUpType.Value;
+	public static EventType<TaskBarIconEvent> TaskBarIconRightUp => TaskBarIconRightUpType.Value;
 
-	private static class TaskBarRightUpType {
+	private static class TaskBarIconRightUpType {
 		public static readonly EventType<TaskBarIconEvent> Value = new(WxKitNative.EventTypeTaskBarRightUp, static native => new TaskBarIconEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TEXT.</summary>
-	public static EventType<CommandEvent> Text => TextType.Value;
+	public static EventType<CommandEvent> TextChanged => TextChangedType.Value;
 
-	private static class TextType {
+	private static class TextChangedType {
 		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeText, static native => new CommandEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_TEXT_COPY.</summary>
-	public static EventType<CommandEvent> TextCopy => TextCopyType.Value;
+	/// <summary>Wraps wxEVT_TEXT_MAXLEN.</summary>
+	public static EventType<CommandEvent> TextCtrlMaxLengthReached => TextCtrlMaxLengthReachedType.Value;
 
-	private static class TextCopyType {
-		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeTextCopy, static native => new CommandEvent((WxkEvent*)native));
+	private static class TextCtrlMaxLengthReachedType {
+		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeTextMaxLength, static native => new CommandEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_TEXT_CUT.</summary>
-	public static EventType<CommandEvent> TextCut => TextCutType.Value;
+	/// <summary>Wraps wxEVT_TEXT_URL.</summary>
+	public static EventType<CommandEvent> TextCtrlUrlClicked => TextCtrlUrlClickedType.Value;
 
-	private static class TextCutType {
-		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeTextCut, static native => new CommandEvent((WxkEvent*)native));
+	private static class TextCtrlUrlClickedType {
+		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeTextUrl, static native => new CommandEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TEXT_ENTER.</summary>
@@ -1678,73 +1699,52 @@ public static unsafe partial class EventType {
 		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeTextEnter, static native => new CommandEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_TEXT_MAXLEN.</summary>
-	public static EventType<CommandEvent> TextMaxLength => TextMaxLengthType.Value;
-
-	private static class TextMaxLengthType {
-		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeTextMaxLength, static native => new CommandEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_TEXT_PASTE.</summary>
-	public static EventType<CommandEvent> TextPaste => TextPasteType.Value;
-
-	private static class TextPasteType {
-		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeTextPaste, static native => new CommandEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_TEXT_URL.</summary>
-	public static EventType<CommandEvent> TextUrl => TextUrlType.Value;
-
-	private static class TextUrlType {
-		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeTextUrl, static native => new CommandEvent((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_TIME_CHANGED.</summary>
-	public static EventType<DateEvent> TimeChanged => TimeChangedType.Value;
+	public static EventType<DateEvent> TimePickerCtrlTimeChanged => TimePickerCtrlTimeChangedType.Value;
 
-	private static class TimeChangedType {
+	private static class TimePickerCtrlTimeChangedType {
 		public static readonly EventType<DateEvent> Value = new(WxKitNative.EventTypeTimeChanged, static native => new DateEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TIMER.</summary>
-	public static EventType<TimerEvent> Timer => TimerType.Value;
+	public static EventType<TimerEvent> TimerTick => TimerTickType.Value;
 
-	private static class TimerType {
+	private static class TimerTickType {
 		public static readonly EventType<TimerEvent> Value = new(WxKitNative.EventTypeTimer, static native => new TimerEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TOGGLEBUTTON.</summary>
-	public static EventType<CommandEvent> ToggleButton => ToggleButtonType.Value;
+	public static EventType<CommandEvent> ToggleButtonToggled => ToggleButtonToggledType.Value;
 
-	private static class ToggleButtonType {
+	private static class ToggleButtonToggledType {
 		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeToggleButton, static native => new CommandEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TOOL.</summary>
-	public static EventType<CommandEvent> Tool => ToolType.Value;
+	public static EventType<CommandEvent> ToolBarToolClicked => ToolBarToolClickedType.Value;
 
-	private static class ToolType {
+	private static class ToolBarToolClickedType {
 		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeTool, static native => new CommandEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TOOL_DROPDOWN.</summary>
-	public static EventType<CommandEvent> ToolDropDown => ToolDropDownType.Value;
+	public static EventType<CommandEvent> ToolBarToolDropDown => ToolBarToolDropDownType.Value;
 
-	private static class ToolDropDownType {
+	private static class ToolBarToolDropDownType {
 		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeToolDropDown, static native => new CommandEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TOOL_ENTER.</summary>
-	public static EventType<CommandEvent> ToolEnter => ToolEnterType.Value;
+	public static EventType<CommandEvent> ToolBarToolHovered => ToolBarToolHoveredType.Value;
 
-	private static class ToolEnterType {
+	private static class ToolBarToolHoveredType {
 		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeToolEnter, static native => new CommandEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TOOL_RCLICKED.</summary>
-	public static EventType<CommandEvent> ToolRightClicked => ToolRightClickedType.Value;
+	public static EventType<CommandEvent> ToolBarToolRightClicked => ToolBarToolRightClickedType.Value;
 
-	private static class ToolRightClickedType {
+	private static class ToolBarToolRightClickedType {
 		public static readonly EventType<CommandEvent> Value = new(WxKitNative.EventTypeToolRightClicked, static native => new CommandEvent((WxkEvent*)native));
 	}
 
@@ -1763,199 +1763,199 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_TREE_BEGIN_DRAG.</summary>
-	public static EventType<TreeEvent> TreeBeginDrag => TreeBeginDragType.Value;
+	public static EventType<TreeEvent> TreeCtrlBeginDrag => TreeCtrlBeginDragType.Value;
 
-	private static class TreeBeginDragType {
+	private static class TreeCtrlBeginDragType {
 		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeBeginDrag, static native => new TreeEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TREE_BEGIN_LABEL_EDIT.</summary>
-	public static EventType<TreeEvent> TreeBeginLabelEdit => TreeBeginLabelEditType.Value;
+	public static EventType<TreeEvent> TreeCtrlBeginLabelEdit => TreeCtrlBeginLabelEditType.Value;
 
-	private static class TreeBeginLabelEditType {
+	private static class TreeCtrlBeginLabelEditType {
 		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeBeginLabelEdit, static native => new TreeEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TREE_BEGIN_RDRAG.</summary>
-	public static EventType<TreeEvent> TreeBeginRightDrag => TreeBeginRightDragType.Value;
+	public static EventType<TreeEvent> TreeCtrlBeginRightDrag => TreeCtrlBeginRightDragType.Value;
 
-	private static class TreeBeginRightDragType {
+	private static class TreeCtrlBeginRightDragType {
 		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeBeginRightDrag, static native => new TreeEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_TREE_DELETE_ITEM.</summary>
-	public static EventType<TreeEvent> TreeDeleteItem => TreeDeleteItemType.Value;
-
-	private static class TreeDeleteItemType {
-		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeDeleteItem, static native => new TreeEvent((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_TREE_END_DRAG.</summary>
-	public static EventType<TreeEvent> TreeEndDrag => TreeEndDragType.Value;
+	public static EventType<TreeEvent> TreeCtrlEndDrag => TreeCtrlEndDragType.Value;
 
-	private static class TreeEndDragType {
+	private static class TreeCtrlEndDragType {
 		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeEndDrag, static native => new TreeEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TREE_END_LABEL_EDIT.</summary>
-	public static EventType<TreeEvent> TreeEndLabelEdit => TreeEndLabelEditType.Value;
+	public static EventType<TreeEvent> TreeCtrlEndLabelEdit => TreeCtrlEndLabelEditType.Value;
 
-	private static class TreeEndLabelEditType {
+	private static class TreeCtrlEndLabelEditType {
 		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeEndLabelEdit, static native => new TreeEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_TREE_GET_INFO.</summary>
-	public static EventType<TreeEvent> TreeGetInfo => TreeGetInfoType.Value;
-
-	private static class TreeGetInfoType {
-		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeGetInfo, static native => new TreeEvent((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_TREE_ITEM_ACTIVATED.</summary>
-	public static EventType<TreeEvent> TreeItemActivated => TreeItemActivatedType.Value;
+	public static EventType<TreeEvent> TreeCtrlItemActivated => TreeCtrlItemActivatedType.Value;
 
-	private static class TreeItemActivatedType {
+	private static class TreeCtrlItemActivatedType {
 		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeItemActivated, static native => new TreeEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TREE_ITEM_COLLAPSED.</summary>
-	public static EventType<TreeEvent> TreeItemCollapsed => TreeItemCollapsedType.Value;
+	public static EventType<TreeEvent> TreeCtrlItemCollapsed => TreeCtrlItemCollapsedType.Value;
 
-	private static class TreeItemCollapsedType {
+	private static class TreeCtrlItemCollapsedType {
 		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeItemCollapsed, static native => new TreeEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TREE_ITEM_COLLAPSING.</summary>
-	public static EventType<TreeEvent> TreeItemCollapsing => TreeItemCollapsingType.Value;
+	public static EventType<TreeEvent> TreeCtrlItemCollapsing => TreeCtrlItemCollapsingType.Value;
 
-	private static class TreeItemCollapsingType {
+	private static class TreeCtrlItemCollapsingType {
 		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeItemCollapsing, static native => new TreeEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TREE_ITEM_MENU.</summary>
-	public static EventType<TreeEvent> TreeItemContextMenu => TreeItemContextMenuType.Value;
+	public static EventType<TreeEvent> TreeCtrlItemContextMenu => TreeCtrlItemContextMenuType.Value;
 
-	private static class TreeItemContextMenuType {
+	private static class TreeCtrlItemContextMenuType {
 		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeItemContextMenu, static native => new TreeEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_TREE_ITEM_EXPANDED.</summary>
-	public static EventType<TreeEvent> TreeItemExpanded => TreeItemExpandedType.Value;
+	/// <summary>Wraps wxEVT_TREE_DELETE_ITEM.</summary>
+	public static EventType<TreeEvent> TreeCtrlItemDeleted => TreeCtrlItemDeletedType.Value;
 
-	private static class TreeItemExpandedType {
+	private static class TreeCtrlItemDeletedType {
+		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeDeleteItem, static native => new TreeEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_TREE_ITEM_EXPANDED.</summary>
+	public static EventType<TreeEvent> TreeCtrlItemExpanded => TreeCtrlItemExpandedType.Value;
+
+	private static class TreeCtrlItemExpandedType {
 		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeItemExpanded, static native => new TreeEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TREE_ITEM_EXPANDING.</summary>
-	public static EventType<TreeEvent> TreeItemExpanding => TreeItemExpandingType.Value;
+	public static EventType<TreeEvent> TreeCtrlItemExpanding => TreeCtrlItemExpandingType.Value;
 
-	private static class TreeItemExpandingType {
+	private static class TreeCtrlItemExpandingType {
 		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeItemExpanding, static native => new TreeEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_TREE_ITEM_GETTOOLTIP.</summary>
-	public static EventType<TreeEvent> TreeItemGetToolTip => TreeItemGetToolTipType.Value;
+	/// <summary>Wraps wxEVT_TREE_GET_INFO.</summary>
+	public static EventType<TreeEvent> TreeCtrlItemInfoRequested => TreeCtrlItemInfoRequestedType.Value;
 
-	private static class TreeItemGetToolTipType {
-		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeItemGetToolTip, static native => new TreeEvent((WxkEvent*)native));
+	private static class TreeCtrlItemInfoRequestedType {
+		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeGetInfo, static native => new TreeEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_TREE_SET_INFO.</summary>
+	public static EventType<TreeEvent> TreeCtrlItemInfoSet => TreeCtrlItemInfoSetType.Value;
+
+	private static class TreeCtrlItemInfoSetType {
+		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeSetInfo, static native => new TreeEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_TREE_KEY_DOWN.</summary>
+	public static EventType<TreeEvent> TreeCtrlItemKeyDown => TreeCtrlItemKeyDownType.Value;
+
+	private static class TreeCtrlItemKeyDownType {
+		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeKeyDown, static native => new TreeEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TREE_ITEM_MIDDLE_CLICK.</summary>
-	public static EventType<TreeEvent> TreeItemMiddleClick => TreeItemMiddleClickType.Value;
+	public static EventType<TreeEvent> TreeCtrlItemMiddleClick => TreeCtrlItemMiddleClickType.Value;
 
-	private static class TreeItemMiddleClickType {
+	private static class TreeCtrlItemMiddleClickType {
 		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeItemMiddleClick, static native => new TreeEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TREE_ITEM_RIGHT_CLICK.</summary>
-	public static EventType<TreeEvent> TreeItemRightClick => TreeItemRightClickType.Value;
+	public static EventType<TreeEvent> TreeCtrlItemRightClick => TreeCtrlItemRightClickType.Value;
 
-	private static class TreeItemRightClickType {
+	private static class TreeCtrlItemRightClickType {
 		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeItemRightClick, static native => new TreeEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_TREE_KEY_DOWN.</summary>
-	public static EventType<TreeEvent> TreeKeyDown => TreeKeyDownType.Value;
+	/// <summary>Wraps wxEVT_TREE_ITEM_GETTOOLTIP.</summary>
+	public static EventType<TreeEvent> TreeCtrlItemToolTipRequested => TreeCtrlItemToolTipRequestedType.Value;
 
-	private static class TreeKeyDownType {
-		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeKeyDown, static native => new TreeEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_TREELIST_COLUMN_SORTED.</summary>
-	public static EventType<TreeListEvent> TreeListColumnSorted => TreeListColumnSortedType.Value;
-
-	private static class TreeListColumnSortedType {
-		public static readonly EventType<TreeListEvent> Value = new(WxKitNative.EventTypeTreeListColumnSorted, static native => new TreeListEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_TREELIST_ITEM_ACTIVATED.</summary>
-	public static EventType<TreeListEvent> TreeListItemActivated => TreeListItemActivatedType.Value;
-
-	private static class TreeListItemActivatedType {
-		public static readonly EventType<TreeListEvent> Value = new(WxKitNative.EventTypeTreeListItemActivated, static native => new TreeListEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_TREELIST_ITEM_CHECKED.</summary>
-	public static EventType<TreeListEvent> TreeListItemChecked => TreeListItemCheckedType.Value;
-
-	private static class TreeListItemCheckedType {
-		public static readonly EventType<TreeListEvent> Value = new(WxKitNative.EventTypeTreeListItemChecked, static native => new TreeListEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_TREELIST_ITEM_CONTEXT_MENU.</summary>
-	public static EventType<TreeListEvent> TreeListItemContextMenu => TreeListItemContextMenuType.Value;
-
-	private static class TreeListItemContextMenuType {
-		public static readonly EventType<TreeListEvent> Value = new(WxKitNative.EventTypeTreeListItemContextMenu, static native => new TreeListEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_TREELIST_ITEM_EXPANDED.</summary>
-	public static EventType<TreeListEvent> TreeListItemExpanded => TreeListItemExpandedType.Value;
-
-	private static class TreeListItemExpandedType {
-		public static readonly EventType<TreeListEvent> Value = new(WxKitNative.EventTypeTreeListItemExpanded, static native => new TreeListEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_TREELIST_ITEM_EXPANDING.</summary>
-	public static EventType<TreeListEvent> TreeListItemExpanding => TreeListItemExpandingType.Value;
-
-	private static class TreeListItemExpandingType {
-		public static readonly EventType<TreeListEvent> Value = new(WxKitNative.EventTypeTreeListItemExpanding, static native => new TreeListEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_TREELIST_SELECTION_CHANGED.</summary>
-	public static EventType<TreeListEvent> TreeListSelectionChanged => TreeListSelectionChangedType.Value;
-
-	private static class TreeListSelectionChangedType {
-		public static readonly EventType<TreeListEvent> Value = new(WxKitNative.EventTypeTreeListSelectionChanged, static native => new TreeListEvent((WxkEvent*)native));
+	private static class TreeCtrlItemToolTipRequestedType {
+		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeItemGetToolTip, static native => new TreeEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TREE_SEL_CHANGED.</summary>
-	public static EventType<TreeEvent> TreeSelectionChanged => TreeSelectionChangedType.Value;
+	public static EventType<TreeEvent> TreeCtrlSelectionChanged => TreeCtrlSelectionChangedType.Value;
 
-	private static class TreeSelectionChangedType {
+	private static class TreeCtrlSelectionChangedType {
 		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeSelectionChanged, static native => new TreeEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TREE_SEL_CHANGING.</summary>
-	public static EventType<TreeEvent> TreeSelectionChanging => TreeSelectionChangingType.Value;
+	public static EventType<TreeEvent> TreeCtrlSelectionChanging => TreeCtrlSelectionChangingType.Value;
 
-	private static class TreeSelectionChangingType {
+	private static class TreeCtrlSelectionChangingType {
 		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeSelectionChanging, static native => new TreeEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_TREE_SET_INFO.</summary>
-	public static EventType<TreeEvent> TreeSetInfo => TreeSetInfoType.Value;
+	/// <summary>Wraps wxEVT_TREE_STATE_IMAGE_CLICK.</summary>
+	public static EventType<TreeEvent> TreeCtrlStateImageClick => TreeCtrlStateImageClickType.Value;
 
-	private static class TreeSetInfoType {
-		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeSetInfo, static native => new TreeEvent((WxkEvent*)native));
+	private static class TreeCtrlStateImageClickType {
+		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeStateImageClick, static native => new TreeEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_TREE_STATE_IMAGE_CLICK.</summary>
-	public static EventType<TreeEvent> TreeStateImageClick => TreeStateImageClickType.Value;
+	/// <summary>Wraps wxEVT_TREELIST_COLUMN_SORTED.</summary>
+	public static EventType<TreeListEvent> TreeListCtrlColumnSorted => TreeListCtrlColumnSortedType.Value;
 
-	private static class TreeStateImageClickType {
-		public static readonly EventType<TreeEvent> Value = new(WxKitNative.EventTypeTreeStateImageClick, static native => new TreeEvent((WxkEvent*)native));
+	private static class TreeListCtrlColumnSortedType {
+		public static readonly EventType<TreeListEvent> Value = new(WxKitNative.EventTypeTreeListColumnSorted, static native => new TreeListEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_TREELIST_ITEM_ACTIVATED.</summary>
+	public static EventType<TreeListEvent> TreeListCtrlItemActivated => TreeListCtrlItemActivatedType.Value;
+
+	private static class TreeListCtrlItemActivatedType {
+		public static readonly EventType<TreeListEvent> Value = new(WxKitNative.EventTypeTreeListItemActivated, static native => new TreeListEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_TREELIST_ITEM_CHECKED.</summary>
+	public static EventType<TreeListEvent> TreeListCtrlItemChecked => TreeListCtrlItemCheckedType.Value;
+
+	private static class TreeListCtrlItemCheckedType {
+		public static readonly EventType<TreeListEvent> Value = new(WxKitNative.EventTypeTreeListItemChecked, static native => new TreeListEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_TREELIST_ITEM_CONTEXT_MENU.</summary>
+	public static EventType<TreeListEvent> TreeListCtrlItemContextMenu => TreeListCtrlItemContextMenuType.Value;
+
+	private static class TreeListCtrlItemContextMenuType {
+		public static readonly EventType<TreeListEvent> Value = new(WxKitNative.EventTypeTreeListItemContextMenu, static native => new TreeListEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_TREELIST_ITEM_EXPANDED.</summary>
+	public static EventType<TreeListEvent> TreeListCtrlItemExpanded => TreeListCtrlItemExpandedType.Value;
+
+	private static class TreeListCtrlItemExpandedType {
+		public static readonly EventType<TreeListEvent> Value = new(WxKitNative.EventTypeTreeListItemExpanded, static native => new TreeListEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_TREELIST_ITEM_EXPANDING.</summary>
+	public static EventType<TreeListEvent> TreeListCtrlItemExpanding => TreeListCtrlItemExpandingType.Value;
+
+	private static class TreeListCtrlItemExpandingType {
+		public static readonly EventType<TreeListEvent> Value = new(WxKitNative.EventTypeTreeListItemExpanding, static native => new TreeListEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_TREELIST_SELECTION_CHANGED.</summary>
+	public static EventType<TreeListEvent> TreeListCtrlSelectionChanged => TreeListCtrlSelectionChangedType.Value;
+
+	private static class TreeListCtrlSelectionChangedType {
+		public static readonly EventType<TreeListEvent> Value = new(WxKitNative.EventTypeTreeListSelectionChanged, static native => new TreeListEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TREEBOOK_NODE_COLLAPSED.</summary>
@@ -1987,9 +1987,9 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_TWO_FINGER_TAP.</summary>
-	public static EventType<TwoFingerTapEvent> TwoFingerTap => TwoFingerTapType.Value;
+	public static EventType<TwoFingerTapEvent> TwoFingerTapped => TwoFingerTappedType.Value;
 
-	private static class TwoFingerTapType {
+	private static class TwoFingerTappedType {
 		public static readonly EventType<TwoFingerTapEvent> Value = new(WxKitNative.EventTypeTwoFingerTap, static native => new TwoFingerTapEvent((WxkEvent*)native));
 	}
 
@@ -1998,6 +1998,13 @@ public static unsafe partial class EventType {
 
 	private static class UpdateUIType {
 		public static readonly EventType<UpdateUIEvent> Value = new(WxKitNative.EventTypeUpdateUI, static native => new UpdateUIEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_SHOW.</summary>
+	public static EventType<ShowEvent> VisibilityChanged => VisibilityChangedType.Value;
+
+	private static class VisibilityChangedType {
+		public static readonly EventType<ShowEvent> Value = new(WxKitNative.EventTypeShow, static native => new ShowEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_WEBVIEW_BROWSING_DATA_CLEARED.</summary>
@@ -2012,13 +2019,6 @@ public static unsafe partial class EventType {
 
 	private static class WebViewCreatedType {
 		public static readonly EventType<WebViewEvent> Value = new(WxKitNative.EventTypeWebViewCreated, static native => new WebViewEvent((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_WEBVIEW_ERROR.</summary>
-	public static EventType<WebViewEvent> WebViewError => WebViewErrorType.Value;
-
-	private static class WebViewErrorType {
-		public static readonly EventType<WebViewEvent> Value = new(WxKitNative.EventTypeWebViewError, static native => new WebViewEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_WEBVIEW_FULLSCREEN_CHANGED.</summary>
@@ -2049,11 +2049,11 @@ public static unsafe partial class EventType {
 		public static readonly EventType<WebViewEvent> Value = new(WxKitNative.EventTypeWebViewNavigating, static native => new WebViewEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_WEBVIEW_NEWWINDOW.</summary>
-	public static EventType<WebViewEvent> WebViewNewWindow => WebViewNewWindowType.Value;
+	/// <summary>Wraps wxEVT_WEBVIEW_ERROR.</summary>
+	public static EventType<WebViewEvent> WebViewNavigationFailed => WebViewNavigationFailedType.Value;
 
-	private static class WebViewNewWindowType {
-		public static readonly EventType<WebViewEvent> Value = new(WxKitNative.EventTypeWebViewNewWindow, static native => new WebViewEvent((WxkEvent*)native));
+	private static class WebViewNavigationFailedType {
+		public static readonly EventType<WebViewEvent> Value = new(WxKitNative.EventTypeWebViewError, static native => new WebViewEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_WEBVIEW_NEWWINDOW_FEATURES.</summary>
@@ -2061,6 +2061,13 @@ public static unsafe partial class EventType {
 
 	private static class WebViewNewWindowFeaturesType {
 		public static readonly EventType<WebViewEvent> Value = new(WxKitNative.EventTypeWebViewNewWindowFeatures, static native => new WebViewEvent((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_WEBVIEW_NEWWINDOW.</summary>
+	public static EventType<WebViewEvent> WebViewNewWindowRequested => WebViewNewWindowRequestedType.Value;
+
+	private static class WebViewNewWindowRequestedType {
+		public static readonly EventType<WebViewEvent> Value = new(WxKitNative.EventTypeWebViewNewWindow, static native => new WebViewEvent((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_WEBVIEW_PDF_SAVED.</summary>
@@ -2098,13 +2105,6 @@ public static unsafe partial class EventType {
 		public static readonly EventType<WebViewEvent> Value = new(WxKitNative.EventTypeWebViewWindowCloseRequested, static native => new WebViewEvent((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_WINDOW_MODAL_DIALOG_CLOSED.</summary>
-	public static EventType<WindowModalDialogEvent> WindowModalDialogClosed => WindowModalDialogClosedType.Value;
-
-	private static class WindowModalDialogClosedType {
-		public static readonly EventType<WindowModalDialogEvent> Value = new(WxKitNative.EventTypeWindowModalDialogClosed, static native => new WindowModalDialogEvent((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_WIZARD_BEFORE_PAGE_CHANGED.</summary>
 	public static EventType<WizardEvent> WizardBeforePageChanged => WizardBeforePageChangedType.Value;
 
@@ -2113,9 +2113,9 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_WIZARD_CANCEL.</summary>
-	public static EventType<WizardEvent> WizardCancel => WizardCancelType.Value;
+	public static EventType<WizardEvent> WizardCanceling => WizardCancelingType.Value;
 
-	private static class WizardCancelType {
+	private static class WizardCancelingType {
 		public static readonly EventType<WizardEvent> Value = new(WxKitNative.EventTypeWizardCancel, static native => new WizardEvent((WxkEvent*)native));
 	}
 

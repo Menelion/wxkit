@@ -13,8 +13,8 @@ public sealed unsafe class Timer : EvtHandler, IDisposable {
 	public bool IsRunning => WxKitNative.TimerIsRunning(Handle) != 0;
 
 	public event EventHandler<TimerEvent>? Tick {
-		add => AddHandler(EventType.Timer, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Timer, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TimerTick, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TimerTick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Starts the timer, or restarts it if it is running. Returns false when the system could not start it.</summary>

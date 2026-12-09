@@ -20,7 +20,7 @@ internal sealed class AddBookDialog : Dialog {
 		_author = new TextCtrl(this) { Validator = new Required("an author") };
 		form.Add(_author, SizerFlags.Default.Expand());
 		form.Add(new StaticText(this, "&Year:"), SizerFlags.Default.CenterVertical());
-		_year = new SpinCtrl(this, min: 1450, max: DateTime.Now.Year, initial: DateTime.Now.Year);
+		_year = new SpinCtrl(this, DateTime.Now.Year, min: 1450, max: DateTime.Now.Year);
 		form.Add(_year);
 		BoxSizer sizer = new(Orientation.Vertical);
 		sizer.Add(form, SizerFlags.Default.Expand().Border());

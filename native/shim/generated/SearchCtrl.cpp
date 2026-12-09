@@ -8,8 +8,16 @@ WXK_FUNCTION(wxk_Window*) wxk_SearchCtrl_new(wxk_Window* parent, int32_t id, con
 	});
 }
 
+WXK_FUNCTION(uint8_t) wxk_SearchCtrl_SetMargins_Point(wxk_Window* self, wxk_Point point) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxTextEntry*>(static_cast<wxSearchCtrl*>(wxk::Unwrap(self)))->SetMargins(wxk::FromPoint(point))) ? 1 : 0; });
+}
+
 WXK_FUNCTION(void) wxk_SearchCtrl_GetSelection(wxk_Window* self, int64_t* from, int64_t* to) noexcept {
 	wxk::Guard([&] { static_cast<wxTextEntry*>(static_cast<wxSearchCtrl*>(wxk::Unwrap(self)))->GetSelection(wxk::OutLong{from}, wxk::OutLong{to}); });
+}
+
+WXK_FUNCTION(wxk_Point) wxk_SearchCtrl_GetMargins(wxk_Window* self) noexcept {
+	return wxk::Guard<wxk_Point>(wxk_Point{-1, -1}, [&]() -> wxk_Point { return wxk::ToPoint(static_cast<wxTextEntry*>(static_cast<wxSearchCtrl*>(wxk::Unwrap(self)))->GetMargins()); });
 }
 
 WXK_FUNCTION(uint8_t) wxk_SearchCtrl_SetMargins_IntInt(wxk_Window* self, int32_t left, int32_t top) noexcept {
@@ -128,14 +136,6 @@ WXK_FUNCTION(void) wxk_SearchCtrl_SetMenu(wxk_Window* self, wxk_Menu* menu) noex
 	wxk::Guard([&] { static_cast<wxSearchCtrl*>(wxk::Unwrap(self))->SetMenu(static_cast<wxMenu*>(wxk::Unwrap(menu))); });
 }
 
-WXK_FUNCTION(wxk_String*) wxk_SearchCtrl_GetDescriptiveText(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxSearchCtrl*>(wxk::Unwrap(self))->GetDescriptiveText()); });
-}
-
-WXK_FUNCTION(void) wxk_SearchCtrl_SetDescriptiveText(wxk_Window* self, const char16_t* text, size_t textLength) noexcept {
-	wxk::Guard([&] { static_cast<wxSearchCtrl*>(wxk::Unwrap(self))->SetDescriptiveText(wxk::FromUtf16(text, textLength)); });
-}
-
 WXK_FUNCTION(uint8_t) wxk_SearchCtrl_CanCopy(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxTextEntry*>(static_cast<wxSearchCtrl*>(wxk::Unwrap(self)))->CanCopy()) ? 1 : 0; });
 }
@@ -194,14 +194,6 @@ WXK_FUNCTION(wxk_String*) wxk_SearchCtrl_GetHint(wxk_Window* self) noexcept {
 
 WXK_FUNCTION(uint8_t) wxk_SearchCtrl_SetHint(wxk_Window* self, const char16_t* hint, size_t hintLength) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxTextEntry*>(static_cast<wxSearchCtrl*>(wxk::Unwrap(self)))->SetHint(wxk::FromUtf16(hint, hintLength))) ? 1 : 0; });
-}
-
-WXK_FUNCTION(wxk_Point) wxk_SearchCtrl_GetMargins(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_Point>(wxk_Point{-1, -1}, [&]() -> wxk_Point { return wxk::ToPoint(static_cast<wxTextEntry*>(static_cast<wxSearchCtrl*>(wxk::Unwrap(self)))->GetMargins()); });
-}
-
-WXK_FUNCTION(uint8_t) wxk_SearchCtrl_SetMargins_Point(wxk_Window* self, wxk_Point point) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxTextEntry*>(static_cast<wxSearchCtrl*>(wxk::Unwrap(self)))->SetMargins(wxk::FromPoint(point))) ? 1 : 0; });
 }
 
 WXK_FUNCTION(int32_t) wxk_EventType_Search(void) noexcept {

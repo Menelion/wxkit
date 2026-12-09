@@ -20,6 +20,14 @@ WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_CharPositionFromPointClose(wxk_Window* 
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->CharPositionFromPointClose(static_cast<int>(x), static_cast<int>(y))); });
 }
 
+WXK_FUNCTION(void) wxk_StyledTextCtrl_StyleSetSizeFractional(wxk_Window* self, int32_t style, int32_t sizeHundredthPoints) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->StyleSetSizeFractional(static_cast<int>(style), static_cast<int>(sizeHundredthPoints)); });
+}
+
+WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_StyleGetSizeFractional(wxk_Window* self, int32_t style) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->StyleGetSizeFractional(static_cast<int>(style))); });
+}
+
 WXK_FUNCTION(void) wxk_StyledTextCtrl_GetSelection(wxk_Window* self, int64_t* from, int64_t* to) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->GetSelection(wxk::OutLong{from}, wxk::OutLong{to}); });
 }
@@ -336,12 +344,12 @@ WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetSelectionNEnd(wxk_Window* self, int3
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->GetSelectionNEnd(static_cast<int>(selection))); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_SetAdditionalSelForeground(wxk_Window* self, wxk_Colour fore) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetAdditionalSelForeground(wxk::FromColour(fore)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_SetAdditionalSelForeground(wxk_Window* self, wxk_Colour foreground) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetAdditionalSelForeground(wxk::FromColour(foreground)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_SetAdditionalSelBackground(wxk_Window* self, wxk_Colour back) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetAdditionalSelBackground(wxk::FromColour(back)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_SetAdditionalSelBackground(wxk_Window* self, wxk_Colour background) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetAdditionalSelBackground(wxk::FromColour(background)); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_RotateSelection(wxk_Window* self) noexcept {
@@ -384,12 +392,12 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_SetYCaretPolicy(wxk_Window* self, int32_t 
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetYCaretPolicy(static_cast<int>(caretPolicy), static_cast<int>(caretSlop)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_SetWhitespaceForeground(wxk_Window* self, uint8_t useSetting, wxk_Colour fore) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetWhitespaceForeground(useSetting != 0, wxk::FromColour(fore)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_SetWhitespaceForeground(wxk_Window* self, uint8_t foregroundUsed, wxk_Colour foreground) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetWhitespaceForeground(foregroundUsed != 0, wxk::FromColour(foreground)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_SetWhitespaceBackground(wxk_Window* self, uint8_t useSetting, wxk_Colour back) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetWhitespaceBackground(useSetting != 0, wxk::FromColour(back)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_SetWhitespaceBackground(wxk_Window* self, uint8_t backgroundUsed, wxk_Colour background) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetWhitespaceBackground(backgroundUsed != 0, wxk::FromColour(background)); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_ConvertEOLs(wxk_Window* self, int32_t eolMode) noexcept {
@@ -432,12 +440,12 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_StyleClearAll(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->StyleClearAll(); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_StyleSetForeground(wxk_Window* self, int32_t style, wxk_Colour fore) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->StyleSetForeground(static_cast<int>(style), wxk::FromColour(fore)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_StyleSetForeground(wxk_Window* self, int32_t style, wxk_Colour foreground) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->StyleSetForeground(static_cast<int>(style), wxk::FromColour(foreground)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_StyleSetBackground(wxk_Window* self, int32_t style, wxk_Colour back) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->StyleSetBackground(static_cast<int>(style), wxk::FromColour(back)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_StyleSetBackground(wxk_Window* self, int32_t style, wxk_Colour background) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->StyleSetBackground(static_cast<int>(style), wxk::FromColour(background)); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_StyleSetBold(wxk_Window* self, int32_t style, uint8_t bold) noexcept {
@@ -524,14 +532,6 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_StyleSetCase(wxk_Window* self, int32_t sty
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->StyleSetCase(static_cast<int>(style), static_cast<int>(caseVisible)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_StyleSetSizeFractional(wxk_Window* self, int32_t style, int32_t sizeHundredthPoints) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->StyleSetSizeFractional(static_cast<int>(style), static_cast<int>(sizeHundredthPoints)); });
-}
-
-WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_StyleGetSizeFractional(wxk_Window* self, int32_t style) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->StyleGetSizeFractional(static_cast<int>(style))); });
-}
-
 WXK_FUNCTION(void) wxk_StyledTextCtrl_StyleSetWeight(wxk_Window* self, int32_t style, int32_t weight) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->StyleSetWeight(static_cast<int>(style), static_cast<int>(weight)); });
 }
@@ -556,20 +556,12 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_StyleSetChangeable(wxk_Window* self, int32
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->StyleSetChangeable(static_cast<int>(style), changeable != 0); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_SetSelForeground(wxk_Window* self, uint8_t useSetting, wxk_Colour fore) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetSelForeground(useSetting != 0, wxk::FromColour(fore)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_SetSelForeground(wxk_Window* self, uint8_t foregroundUsed, wxk_Colour foreground) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetSelForeground(foregroundUsed != 0, wxk::FromColour(foreground)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_SetSelBackground(wxk_Window* self, uint8_t useSetting, wxk_Colour back) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetSelBackground(useSetting != 0, wxk::FromColour(back)); });
-}
-
-WXK_FUNCTION(void) wxk_StyledTextCtrl_SetHotspotActiveForeground(wxk_Window* self, uint8_t useSetting, wxk_Colour fore) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetHotspotActiveForeground(useSetting != 0, wxk::FromColour(fore)); });
-}
-
-WXK_FUNCTION(void) wxk_StyledTextCtrl_SetHotspotActiveBackground(wxk_Window* self, uint8_t useSetting, wxk_Colour back) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetHotspotActiveBackground(useSetting != 0, wxk::FromColour(back)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_SetSelBackground(wxk_Window* self, uint8_t backgroundUsed, wxk_Colour background) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetSelBackground(backgroundUsed != 0, wxk::FromColour(background)); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_ToggleCaretSticky(wxk_Window* self) noexcept {
@@ -628,20 +620,20 @@ WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetMarginCursor(wxk_Window* self, int32
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->GetMarginCursor(static_cast<int>(margin))); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_SetMarginBackground(wxk_Window* self, int32_t margin, wxk_Colour back) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetMarginBackground(static_cast<int>(margin), wxk::FromColour(back)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_SetMarginBackground(wxk_Window* self, int32_t margin, wxk_Colour background) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetMarginBackground(static_cast<int>(margin), wxk::FromColour(background)); });
 }
 
 WXK_FUNCTION(wxk_Colour) wxk_StyledTextCtrl_GetMarginBackground(wxk_Window* self, int32_t margin) noexcept {
 	return wxk::Guard<wxk_Colour>(wxk_Colour{0, 0, 0, 0, 0}, [&]() -> wxk_Colour { return wxk::ToColour(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->GetMarginBackground(static_cast<int>(margin))); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_SetFoldMarginColour(wxk_Window* self, uint8_t useSetting, wxk_Colour back) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetFoldMarginColour(useSetting != 0, wxk::FromColour(back)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_SetFoldMarginColour(wxk_Window* self, uint8_t backgroundUsed, wxk_Colour background) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetFoldMarginColour(backgroundUsed != 0, wxk::FromColour(background)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_SetFoldMarginHiColour(wxk_Window* self, uint8_t useSetting, wxk_Colour fore) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetFoldMarginHiColour(useSetting != 0, wxk::FromColour(fore)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_SetFoldMarginHiColour(wxk_Window* self, uint8_t foregroundUsed, wxk_Colour foreground) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetFoldMarginHiColour(foregroundUsed != 0, wxk::FromColour(foreground)); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_MarginSetText(wxk_Window* self, int32_t line, const char16_t* text, size_t textLength) noexcept {
@@ -772,20 +764,20 @@ WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_DescriptionOfStyle(wxk_Window* self
 	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->DescriptionOfStyle(static_cast<int>(style))); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_BraceHighlight(wxk_Window* self, int32_t posA, int32_t posB) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->BraceHighlight(static_cast<int>(posA), static_cast<int>(posB)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_BraceHighlight(wxk_Window* self, int32_t positionA, int32_t positionB) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->BraceHighlight(static_cast<int>(positionA), static_cast<int>(positionB)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_BraceHighlightIndicator(wxk_Window* self, uint8_t useSetting, int32_t indicator) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->BraceHighlightIndicator(useSetting != 0, static_cast<int>(indicator)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_BraceHighlightIndicator(wxk_Window* self, uint8_t indicatorUsed, int32_t indicator) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->BraceHighlightIndicator(indicatorUsed != 0, static_cast<int>(indicator)); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_BraceBadLight(wxk_Window* self, int32_t position) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->BraceBadLight(static_cast<int>(position)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_BraceBadLightIndicator(wxk_Window* self, uint8_t useSetting, int32_t indicator) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->BraceBadLightIndicator(useSetting != 0, static_cast<int>(indicator)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_BraceBadLightIndicator(wxk_Window* self, uint8_t indicatorUsed, int32_t indicator) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->BraceBadLightIndicator(indicatorUsed != 0, static_cast<int>(indicator)); });
 }
 
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_BraceMatch(wxk_Window* self, int32_t position, int32_t maxReStyle) noexcept {
@@ -828,16 +820,16 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_MarkerDefine(wxk_Window* self, int32_t mar
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarkerDefine(static_cast<int>(markerNumber), static_cast<int>(markerSymbol), wxk::FromColour(foreground), wxk::FromColour(background)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_MarkerSetForeground(wxk_Window* self, int32_t markerNumber, wxk_Colour fore) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarkerSetForeground(static_cast<int>(markerNumber), wxk::FromColour(fore)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_MarkerSetForeground(wxk_Window* self, int32_t markerNumber, wxk_Colour foreground) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarkerSetForeground(static_cast<int>(markerNumber), wxk::FromColour(foreground)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_MarkerSetBackground(wxk_Window* self, int32_t markerNumber, wxk_Colour back) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarkerSetBackground(static_cast<int>(markerNumber), wxk::FromColour(back)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_MarkerSetBackground(wxk_Window* self, int32_t markerNumber, wxk_Colour background) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarkerSetBackground(static_cast<int>(markerNumber), wxk::FromColour(background)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_MarkerSetBackgroundSelected(wxk_Window* self, int32_t markerNumber, wxk_Colour back) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarkerSetBackgroundSelected(static_cast<int>(markerNumber), wxk::FromColour(back)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_MarkerSetBackgroundSelected(wxk_Window* self, int32_t markerNumber, wxk_Colour background) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarkerSetBackgroundSelected(static_cast<int>(markerNumber), wxk::FromColour(background)); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_MarkerEnableHighlight(wxk_Window* self, uint8_t enabled) noexcept {
@@ -900,8 +892,8 @@ WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_IndicatorGetStyle(wxk_Window* self, int
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->IndicatorGetStyle(static_cast<int>(indicator))); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_IndicatorSetForeground(wxk_Window* self, int32_t indicator, wxk_Colour fore) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->IndicatorSetForeground(static_cast<int>(indicator), wxk::FromColour(fore)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_IndicatorSetForeground(wxk_Window* self, int32_t indicator, wxk_Colour foreground) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->IndicatorSetForeground(static_cast<int>(indicator), wxk::FromColour(foreground)); });
 }
 
 WXK_FUNCTION(wxk_Colour) wxk_StyledTextCtrl_IndicatorGetForeground(wxk_Window* self, int32_t indicator) noexcept {
@@ -924,8 +916,8 @@ WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_IndicatorGetHoverStyle(wxk_Window* self
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->IndicatorGetHoverStyle(static_cast<int>(indicator))); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_IndicatorSetHoverForeground(wxk_Window* self, int32_t indicator, wxk_Colour fore) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->IndicatorSetHoverForeground(static_cast<int>(indicator), wxk::FromColour(fore)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_IndicatorSetHoverForeground(wxk_Window* self, int32_t indicator, wxk_Colour foreground) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->IndicatorSetHoverForeground(static_cast<int>(indicator), wxk::FromColour(foreground)); });
 }
 
 WXK_FUNCTION(wxk_Colour) wxk_StyledTextCtrl_IndicatorGetHoverForeground(wxk_Window* self, int32_t indicator) noexcept {
@@ -1028,16 +1020,16 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_CallTipSetHighlight(wxk_Window* self, int3
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->CallTipSetHighlight(static_cast<int>(highlightStart), static_cast<int>(highlightEnd)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_CallTipSetBackground(wxk_Window* self, wxk_Colour back) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->CallTipSetBackground(wxk::FromColour(back)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_CallTipSetBackground(wxk_Window* self, wxk_Colour background) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->CallTipSetBackground(wxk::FromColour(background)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_CallTipSetForeground(wxk_Window* self, wxk_Colour fore) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->CallTipSetForeground(wxk::FromColour(fore)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_CallTipSetForeground(wxk_Window* self, wxk_Colour foreground) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->CallTipSetForeground(wxk::FromColour(foreground)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_CallTipSetForegroundHighlight(wxk_Window* self, wxk_Colour fore) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->CallTipSetForegroundHighlight(wxk::FromColour(fore)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_CallTipSetForegroundHighlight(wxk_Window* self, wxk_Colour foreground) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->CallTipSetForegroundHighlight(wxk::FromColour(foreground)); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_CallTipUseStyle(wxk_Window* self, int32_t tabSize) noexcept {
@@ -1416,8 +1408,8 @@ WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_FormatRange(wxk_Window* self, uint8_t d
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->FormatRange(doDraw != 0, static_cast<int>(startPosition), static_cast<int>(endPosition), static_cast<wxDC*>(wxk::Unwrap(draw)), static_cast<wxDC*>(wxk::Unwrap(target)), wxk::FromRect(renderRect), wxk::FromRect(pageRect))); });
 }
 
-WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_VisibleFromDocLine(wxk_Window* self, int32_t docLine) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->VisibleFromDocLine(static_cast<int>(docLine))); });
+WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_VisibleFromDocLine(wxk_Window* self, int32_t documentLine) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->VisibleFromDocLine(static_cast<int>(documentLine))); });
 }
 
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_DocLineFromVisible(wxk_Window* self, int32_t displayLine) noexcept {
@@ -1500,8 +1492,8 @@ WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_ContractedFoldNext(wxk_Window* self, in
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->ContractedFoldNext(static_cast<int>(lineStart))); });
 }
 
-WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_WrapCount(wxk_Window* self, int32_t docLine) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->WrapCount(static_cast<int>(docLine))); });
+WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_WrapCount(wxk_Window* self, int32_t documentLine) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->WrapCount(static_cast<int>(documentLine))); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_LinesJoin(wxk_Window* self) noexcept {
@@ -2160,8 +2152,8 @@ WXK_FUNCTION(wxk_Colour) wxk_StyledTextCtrl_GetAdditionalCaretForeground(wxk_Win
 	return wxk::Guard<wxk_Colour>(wxk_Colour{0, 0, 0, 0, 0}, [&]() -> wxk_Colour { return wxk::ToColour(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->GetAdditionalCaretForeground()); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_SetAdditionalCaretForeground(wxk_Window* self, wxk_Colour fore) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetAdditionalCaretForeground(wxk::FromColour(fore)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_SetAdditionalCaretForeground(wxk_Window* self, wxk_Colour foreground) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetAdditionalCaretForeground(wxk::FromColour(foreground)); });
 }
 
 WXK_FUNCTION(uint8_t) wxk_StyledTextCtrl_GetUseHorizontalScrollBar(wxk_Window* self) noexcept {
@@ -2392,16 +2384,16 @@ WXK_FUNCTION(wxk_Colour) wxk_StyledTextCtrl_GetCaretLineBackground(wxk_Window* s
 	return wxk::Guard<wxk_Colour>(wxk_Colour{0, 0, 0, 0, 0}, [&]() -> wxk_Colour { return wxk::ToColour(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->GetCaretLineBackground()); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_SetCaretLineBackground(wxk_Window* self, wxk_Colour back) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetCaretLineBackground(wxk::FromColour(back)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_SetCaretLineBackground(wxk_Window* self, wxk_Colour background) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetCaretLineBackground(wxk::FromColour(background)); });
 }
 
 WXK_FUNCTION(wxk_Colour) wxk_StyledTextCtrl_GetCaretForeground(wxk_Window* self) noexcept {
 	return wxk::Guard<wxk_Colour>(wxk_Colour{0, 0, 0, 0, 0}, [&]() -> wxk_Colour { return wxk::ToColour(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->GetCaretForeground()); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_SetCaretForeground(wxk_Window* self, wxk_Colour fore) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetCaretForeground(wxk::FromColour(fore)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_SetCaretForeground(wxk_Window* self, wxk_Colour foreground) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetCaretForeground(wxk::FromColour(foreground)); });
 }
 
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetCaretWidth(wxk_Window* self) noexcept {
@@ -2416,8 +2408,16 @@ WXK_FUNCTION(wxk_Colour) wxk_StyledTextCtrl_GetHotspotActiveForeground(wxk_Windo
 	return wxk::Guard<wxk_Colour>(wxk_Colour{0, 0, 0, 0, 0}, [&]() -> wxk_Colour { return wxk::ToColour(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->GetHotspotActiveForeground()); });
 }
 
+WXK_FUNCTION(void) wxk_StyledTextCtrl_SetHotspotActiveForeground(wxk_Window* self, uint8_t foregroundUsed, wxk_Colour foreground) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetHotspotActiveForeground(foregroundUsed != 0, wxk::FromColour(foreground)); });
+}
+
 WXK_FUNCTION(wxk_Colour) wxk_StyledTextCtrl_GetHotspotActiveBackground(wxk_Window* self) noexcept {
 	return wxk::Guard<wxk_Colour>(wxk_Colour{0, 0, 0, 0, 0}, [&]() -> wxk_Colour { return wxk::ToColour(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->GetHotspotActiveBackground()); });
+}
+
+WXK_FUNCTION(void) wxk_StyledTextCtrl_SetHotspotActiveBackground(wxk_Window* self, uint8_t backgroundUsed, wxk_Colour background) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetHotspotActiveBackground(backgroundUsed != 0, wxk::FromColour(background)); });
 }
 
 WXK_FUNCTION(uint8_t) wxk_StyledTextCtrl_GetHotspotActiveUnderline(wxk_Window* self) noexcept {

@@ -51,26 +51,26 @@ public unsafe partial class ToolBar : Control {
 
 	/// <summary>Process a wxEVT_TOOL event (a synonym for wxEVT_MENU). Pass the id of the tool.</summary>
 	public event EventHandler<CommandEvent>? ToolClicked {
-		add => AddHandler(EventType.Tool, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Tool, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ToolBarToolClicked, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ToolBarToolClicked, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_TOOL_DROPDOWN event. If unhandled, displays the default dropdown menu set using wxToolBar::SetDropdownMenu().</summary>
 	public event EventHandler<CommandEvent>? ToolDropDown {
-		add => AddHandler(EventType.ToolDropDown, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ToolDropDown, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ToolBarToolDropDown, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ToolBarToolDropDown, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_TOOL_ENTER event. Pass the id of the toolbar itself. The value of wxCommandEvent::GetSelection() is the tool id, or -1 if the mouse cursor has moved off a tool. (Not available on wxOSX.)</summary>
 	public event EventHandler<CommandEvent>? ToolHovered {
-		add => AddHandler(EventType.ToolEnter, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ToolEnter, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ToolBarToolHovered, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ToolBarToolHovered, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_TOOL_RCLICKED event. Pass the id of the tool. (Not available on wxOSX.)</summary>
 	public event EventHandler<CommandEvent>? ToolRightClicked {
-		add => AddHandler(EventType.ToolRightClicked, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ToolRightClicked, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ToolBarToolRightClicked, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ToolBarToolRightClicked, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Adds a new check (or toggle) tool to the toolbar.</summary>
@@ -139,9 +139,6 @@ public unsafe partial class ToolBar : Control {
 		}
 	}
 
-	/// <summary>Enables or disables the tool.</summary>
-	public void EnableTool(int toolId, bool enable) => WxKitNative.ToolBarEnableTool(Native, toolId, enable ? (byte)1 : (byte)0);
-
 	/// <summary>Returns a pointer to the tool identified by id or nullptr if no corresponding tool is found.</summary>
 	public ToolBarTool? FindById(int id) => ToolBarTool.Wrap(WxKitNative.ToolBarFindById(Native, id));
 
@@ -151,20 +148,8 @@ public unsafe partial class ToolBar : Control {
 	/// <summary>Returns a pointer to the tool at ordinal position pos.</summary>
 	public ToolBarTool? GetToolByPosition(int position) => ToolBarTool.Wrap(WxKitNative.ToolBarGetToolByPos(Native, position));
 
-	/// <summary>Called to determine whether a tool is enabled (responds to user input).</summary>
-	public bool GetToolEnabled(int toolId) => WxKitNative.ToolBarGetToolEnabled(Native, toolId) != 0;
-
-	/// <summary>Returns the long help for the given tool.</summary>
-	public string GetToolLongHelp(int toolId) => NativeString.Take(WxKitNative.ToolBarGetToolLongHelp(Native, toolId));
-
 	/// <summary>Returns the tool position in the toolbar, or wxNOT_FOUND if the tool is not found.</summary>
 	public int GetToolPosition(int toolId) => WxKitNative.ToolBarGetToolPos(Native, toolId);
-
-	/// <summary>Returns the short help for the given tool.</summary>
-	public string GetToolShortHelp(int toolId) => NativeString.Take(WxKitNative.ToolBarGetToolShortHelp(Native, toolId));
-
-	/// <summary>Gets the on/off state of a toggle tool.</summary>
-	public bool GetToolState(int toolId) => WxKitNative.ToolBarGetToolState(Native, toolId) != 0;
 
 	/// <summary>Inserts the control into the toolbar at the given position.</summary>
 	public ToolBarTool? InsertControl(int position, Control control, string label = "") {
@@ -209,30 +194,11 @@ public unsafe partial class ToolBar : Control {
 		WxKitNative.ToolBarSetToolDisabledBitmap(Native, id, bitmap.Native);
 	}
 
-	/// <summary>Sets the long help for the given tool.</summary>
-	public void SetToolLongHelp(int toolId, string helpString) {
-		ArgumentNullException.ThrowIfNull(helpString);
-		fixed (char* helpStringText = helpString) {
-			WxKitNative.ToolBarSetToolLongHelp(Native, toolId, helpStringText, NativeString.Length(helpString));
-		}
-	}
-
 	/// <summary>Sets the bitmap to be used by the tool with the given ID.</summary>
 	public void SetToolNormalBitmap(int id, Bitmap bitmap) {
 		ArgumentNullException.ThrowIfNull(bitmap);
 		WxKitNative.ToolBarSetToolNormalBitmap(Native, id, bitmap.Native);
 	}
-
-	/// <summary>Sets the short help for the given tool.</summary>
-	public void SetToolShortHelp(int toolId, string helpString) {
-		ArgumentNullException.ThrowIfNull(helpString);
-		fixed (char* helpStringText = helpString) {
-			WxKitNative.ToolBarSetToolShortHelp(Native, toolId, helpStringText, NativeString.Length(helpString));
-		}
-	}
-
-	/// <summary>Toggles a tool on or off.</summary>
-	public void ToggleTool(int toolId, bool toggle) => WxKitNative.ToolBarToggleTool(Native, toolId, toggle ? (byte)1 : (byte)0);
 
 	private static WxkWindow* CreateNative(Window parent, int id, Point? position, Size? size, ToolBarStyle style) {
 		Application.VerifyAccess();

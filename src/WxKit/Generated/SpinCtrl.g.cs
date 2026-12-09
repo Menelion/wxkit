@@ -6,10 +6,6 @@ namespace WxKit;
 
 /// <summary>wxSpinCtrl combines wxTextCtrl and wxSpinButton in one control. Wraps wxSpinCtrl.</summary>
 public unsafe partial class SpinCtrl : Control {
-	/// <summary>Constructor, creating and showing a spin control.</summary>
-	public SpinCtrl(Window parent, string value = "", int id = StandardId.Any, Point? position = null, Size? size = null, SpinCtrlStyle style = SpinCtrlStyle.ArrowKeys, int min = 0, int max = 100, int initial = 0) : this(CreateNative(parent, value, id, position, size, style, min, max, initial)) {
-	}
-
 	internal SpinCtrl(WxkWindow* native) : base(native) {
 	}
 
@@ -25,14 +21,16 @@ public unsafe partial class SpinCtrl : Control {
 		set => WxKitNative.SpinCtrlSetIncrement(Native, value);
 	}
 
-	/// <summary>Gets maximal allowable value.</summary>
-	public int Max => WxKitNative.SpinCtrlGetMax(Native);
-
-	/// <summary>Gets minimal allowable value.</summary>
-	public int Min => WxKitNative.SpinCtrlGetMin(Native);
-
 	/// <summary>Returns the text in the text entry part of the control.</summary>
-	public string TextValue => NativeString.Take(WxKitNative.SpinCtrlGetTextValue(Native));
+	public string TextValue {
+		get => NativeString.Take(WxKitNative.SpinCtrlGetTextValue(Native));
+		set {
+			ArgumentNullException.ThrowIfNull(value);
+			fixed (char* valueText = value) {
+				WxKitNative.SpinCtrlSetValueString(Native, valueText, NativeString.Length(value));
+			}
+		}
+	}
 
 	/// <summary>Gets the value of the spin control.</summary>
 	public int Value {
@@ -48,30 +46,13 @@ public unsafe partial class SpinCtrl : Control {
 
 	/// <summary>Process a wxEVT_SPINCTRL event, which is generated whenever the numeric value of the spin control is updated.</summary>
 	public event EventHandler<SpinEvent>? ValueChanged {
-		add => AddHandler(EventType.SpinCtrl, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.SpinCtrl, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.SpinCtrlValueChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.SpinCtrlValueChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Sets range of allowable values.</summary>
-	public void SetRange(int minValue, int maxValue) => WxKitNative.SpinCtrlSetRange(Native, minValue, maxValue);
+	public void SetRange(int min, int max) => WxKitNative.SpinCtrlSetRange(Native, min, max);
 
 	/// <summary>Select the text in the text part of the control between positions from (inclusive) and to (exclusive).</summary>
 	public void SetSelection(int from, int to) => WxKitNative.SpinCtrlSetSelection(Native, from, to);
-
-	/// <summary>Sets the value of the spin control.</summary>
-	public void SetValue(string text) {
-		ArgumentNullException.ThrowIfNull(text);
-		fixed (char* textText = text) {
-			WxKitNative.SpinCtrlSetValueString(Native, textText, NativeString.Length(text));
-		}
-	}
-
-	private static WxkWindow* CreateNative(Window parent, string value, int id, Point? position, Size? size, SpinCtrlStyle style, int min, int max, int initial) {
-		Application.VerifyAccess();
-		ArgumentNullException.ThrowIfNull(parent);
-		ArgumentNullException.ThrowIfNull(value);
-		fixed (char* valueText = value) {
-			return WxKitNative.SpinCtrlNew((WxkWindow*)parent.Native, id, valueText, NativeString.Length(value), position ?? global::WxKit.Point.Default, size ?? global::WxKit.Size.Default, (long)style, min, max, initial);
-		}
-	}
 }

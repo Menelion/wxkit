@@ -47,6 +47,15 @@ public unsafe partial class Window {
 	internal WxkWindow* Native => (WxkWindow*)Handle;
 
 	/// <summary>
+	/// Where the window is and how big, relative to its parent, or to the screen for a top-level
+	/// window. Setting it moves and sizes the window. Wraps GetRect and SetSize.
+	/// </summary>
+	public Rect Rect {
+		get => WxKitNative.WindowGetRect(Native);
+		set => WxKitNative.WindowSetSizeRect(Native, value);
+	}
+
+	/// <summary>
 	/// Names the window for screen readers, in place of the name the platform gives it, such as
 	/// for a button that shows only an icon. Wraps SetAccessibleName, which wxWidgets only
 	/// implements on Windows, so on Linux and macOS WxKit sets the name through ATK and
@@ -104,4 +113,14 @@ public unsafe partial class Frame {
 			if (replaced is not null && !replaced.IsDisposed) replaced.Destroy();
 		}
 	}
+}
+
+// A scrolled window's scroll bars, refreshed unless told not to, which wxWidgets says as noRefresh.
+public unsafe partial class ScrolledWindow {
+	/// <summary>
+	/// Sets up vertical and/or horizontal scrollbars: the pixels a unit scrolls, the units the
+	/// window scrolls through, and the position to scroll to, in units, refreshing the window unless
+	/// <paramref name="refresh"/> is false. Wraps SetScrollbars.
+	/// </summary>
+	public void SetScrollBars(int pixelsPerUnitX, int pixelsPerUnitY, int unitsX, int unitsY, int xPosition = 0, int yPosition = 0, bool refresh = true) => WxKitNative.ScrolledWindowSetScrollbars(Native, pixelsPerUnitX, pixelsPerUnitY, unitsX, unitsY, xPosition, yPosition, refresh ? (byte)0 : (byte)1);
 }

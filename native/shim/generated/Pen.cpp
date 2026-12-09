@@ -84,10 +84,6 @@ WXK_FUNCTION(uint8_t) wxk_Pen_IsOk(wxk_Object* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxPen*>(wxk::Unwrap(self))->IsOk()) ? 1 : 0; });
 }
 
-WXK_FUNCTION(uint8_t) wxk_Pen_IsNonTransparent(wxk_Object* self) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxPen*>(wxk::Unwrap(self))->IsNonTransparent()) ? 1 : 0; });
-}
-
 WXK_FUNCTION(uint8_t) wxk_Pen_IsTransparent(wxk_Object* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxPen*>(wxk::Unwrap(self))->IsTransparent()) ? 1 : 0; });
 }

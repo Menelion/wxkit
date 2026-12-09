@@ -105,7 +105,6 @@ internal static class Internals {
 		tweaks.Enum("wxTextValidatorStyle", "TextValidatorStyle", isFlags: true);
 		// Names that are C# keywords, which a call that names them would have to escape.
 		tweaks.Class("wxFont").ParameterName("SetSymbolicSizeRelativeTo", "base", "baseSize");
-		tweaks.Class("wxInfoBar").ParameterName("ShowCheckBox", "checked", "isChecked");
 		// What only wxWidgets calls, or a class overrides in C++.
 		tweaks.Class("wxWindow").Ignore("SetFocusFromKbd", "GetMinSizeFromKnownDirection", "AdjustForLayoutDirection", "UseBackgroundColour", "UseForegroundColour").IgnoreOverload("GetBorder", "flags", "long");
 		tweaks.Class("wxTopLevelWindow").Ignore("ShouldPreventAppExit", "GetTmpDefaultItem", "SetTmpDefaultItem");
@@ -121,6 +120,18 @@ internal static class Internals {
 		tweaks.Class("wxDropFilesEvent").Ignore("GetNumberOfFiles");
 		tweaks.Class("wxListBox").Ignore("InsertItems");
 		tweaks.Class("wxRadioBox").Ignore("Select");
+		foreach (string items in (string[])["wxChoice", "wxComboBox", "wxControlWithItems", "wxListBox"]) tweaks.Class(items).Ignore("Select");
+		// A search control's descriptive text is its Hint, a list event's label its Text, a pen's or
+		// brush's IsNonTransparent the opposite of IsTransparent, a control's static GetLabelText its
+		// RemoveMnemonics, a top-level window's SetIcons its Icon, and a window's minimum and maximum
+		// width and height its MinSize and MaxSize, and HasExtraStyle its ExtraStyle's HasFlag.
+		tweaks.Class("wxSearchCtrl").Ignore("GetDescriptiveText", "SetDescriptiveText");
+		tweaks.Class("wxListEvent").Ignore("GetLabel");
+		tweaks.Class("wxPen").Ignore("IsNonTransparent");
+		tweaks.Class("wxBrush").Ignore("IsNonTransparent");
+		tweaks.Class("wxControl").IgnoreOverload("GetLabelText", "label", "const wxString &");
+		foreach (string topLevel in (string[])["wxTopLevelWindow", "wxDialog"]) tweaks.Class(topLevel).Ignore("SetIcons");
+		tweaks.Class("wxWindow").Ignore("GetMinWidth", "GetMaxWidth", "GetMinHeight", "GetMaxHeight", "HasExtraStyle");
 		tweaks.Class("wxStaticBox").Ignore("Enable");
 		tweaks.Class("wxStyledTextCtrl").Ignore("GetSelectedText");
 		// Second spellings, masks, and bounds among an enum's members.
@@ -131,10 +142,34 @@ internal static class Internals {
 		tweaks.ExcludeEnumMembers("wxFontEncoding", "wxFONTENCODING_MACMIN", "wxFONTENCODING_MACMAX");
 		tweaks.Class("wxWindow").IgnoreStyle("wxBORDER_DOUBLE");
 		tweaks.Class("wxMessageDialog").IgnoreStyle("wxICON_HAND", "wxICON_EXCLAMATION");
+		// More second names, which the generator fails on unless they are left out or allowed:
+		// wxBORDER_DOUBLE is wxBORDER_THEME, which replaced it; wxBITMAP_TYPE_RESOURCE is
+		// wxBITMAP_TYPE_BMP_RESOURCE; WXK_COMMAND is WXK_CONTROL, which is Command on a Mac;
+		// WXK_LAUNCH_APP1 and APP2 are WXK_LAUNCH_A and B, of the series to F; the cursor's width
+		// and height are its size, since cursors are square; wxICONIZE is wxMINIMIZE; wxSP_3DBORDER
+		// is wxSP_BORDER; and a text control's wxHSCROLL is wxTE_DONTWRAP, which says what it does there.
+		tweaks.ExcludeEnumMembers("wxBorder", "wxBORDER_DOUBLE");
+		tweaks.ExcludeEnumMembers("wxBitmapType", "wxBITMAP_TYPE_RESOURCE");
+		tweaks.ExcludeEnumMembers("wxKeyCode", "WXK_COMMAND", "WXK_LAUNCH_APP1", "WXK_LAUNCH_APP2");
+		tweaks.ExcludeEnumMembers("wxSystemMetric", "wxSYS_CURSOR_X", "wxSYS_CURSOR_Y");
+		foreach (string frame in (string[])["wxFrame", "wxMiniFrame"]) tweaks.Class(frame).IgnoreStyle("wxICONIZE");
+		tweaks.Class("wxSplitterWindow").IgnoreStyle("wxSP_3DBORDER");
+		tweaks.Class("wxTextCtrl").IgnoreStyle("wxHSCROLL");
+		// Second names that mean something of their own: the alignment that is both left and top,
+		// the control keys that are also Backspace, Tab, and Enter, the system colors' names for
+		// where Windows uses one color, the encodings' names beside their code pages, and the
+		// styles a class has by default.
+		tweaks.AllowEnumAlias("Alignment", "Left", "Top");
+		tweaks.AllowEnumAlias("KeyCode", "ControlH", "ControlI", "ControlM");
+		tweaks.AllowEnumAlias("SystemColor", "Background", "ThreeDFace", "FrameBackground", "ThreeDShadow", "ThreeDHighlight");
+		tweaks.AllowEnumAlias("FontEncoding", "ShiftJis", "Gb2312", "EucKr", "Big5", "Vietnamese", "Johab");
+		tweaks.AllowEnumAlias("FileDialogStyle", "Default");
+		tweaks.AllowEnumAlias("FileCtrlStyle", "Default");
+		tweaks.AllowEnumAlias("ToolBarStyle", "Default");
 		// Booleans a method gave, which are properties named as IsChecked is.
 		tweaks.Class("wxCheckBox").Property("IsThreeState", "Is3State").Property("IsThirdStateAllowedForUser", "Is3rdStateAllowedForUser");
 		tweaks.Class("wxListCtrl").Property("IsInReportView", "InReportView");
-		tweaks.Class("wxIdleEvent").Property("IsMoreRequested", "MoreRequested");
+		tweaks.Class("wxIdleEvent").Property("IsMoreRequested", "MoreRequested", "RequestMore");
 		tweaks.Class("wxWindow").Property("InheritsBackgroundColor", "InheritsBackgroundColour").Property("InheritsForegroundColor", "InheritsForegroundColour").Property("IsThemeEnabled", "GetThemeEnabled", "SetThemeEnabled");
 		tweaks.Class("wxCollapsiblePaneEvent").Property("IsCollapsed", "GetCollapsed");
 		tweaks.Class("wxButton").Property("IsAuthenticationNeeded", "GetAuthNeeded", "SetAuthNeeded");
@@ -149,7 +184,7 @@ internal static class Internals {
 		tweaks.Class("wxMenuBar").Property("MacCommonMenuBar", "MacGetCommonMenuBar", "MacSetCommonMenuBar").Property("OsxAppleMenu", "OSXGetAppleMenu");
 		tweaks.Class("wxUpdateUIEvent").Property("IsThreeState", "Is3State").Property("IsChecked", "GetChecked", "Check").Property("IsEnabled", "GetEnabled", "Enable").Property("IsShown", "GetShown", "Show")
 			// Whether the item is to be checked, which a command event's IsChecked, whether it was, says nothing of here.
-			.HidesInherited("IsChecked");
+			.HidesInherited("IsChecked", "Text");
 		// What a DC drew within is one rectangle, in Points.cs.
 		tweaks.Class("wxDC").Internal("MinX", "MaxX", "MinY", "MaxY");
 		// Numbers that are an enum, flags, or a time.
@@ -157,7 +192,7 @@ internal static class Internals {
 		tweaks.Class("wxWindow").ParameterEnum("GetScrollbarSize", "orient", "Orientation").ParameterEnum("EnableTouchEvents", "eventsMask", "TouchEvents");
 		tweaks.ConstantEnum("TouchEvents", "wxTOUCH_", isFlags: true);
 		tweaks.Class("wxInfoBar").ParameterMilliseconds("GetEffectDuration", "return").ParameterMilliseconds("SetEffectDuration", "duration");
-		tweaks.Class("wxTreeListCtrl").ParameterEnum("AppendColumn", "flags", "wxDataViewColumnFlags").ParameterName("AppendColumn", "align", "alignment");
+		tweaks.Class("wxTreeListCtrl").ParameterEnum("AppendColumn", "flags", "wxDataViewColumnFlags");
 		tweaks.Class("wxRichMessageDialog").ParameterEnum("GetFooterIcon", "return", "MessageIcon").ParameterEnum("SetFooterIcon", "icon", "MessageIcon");
 		// A web view's count of matches is an int, as other counts are.
 		tweaks.Class("wxWebView").IntIndexes();
@@ -185,11 +220,10 @@ internal static class Internals {
 		foreach (string text in (string[])["wxTextCtrl", "wxSearchCtrl", "wxStyledTextCtrl"]) tweaks.Class(text).Property("SelectedText", "GetStringSelection");
 		tweaks.Class("wxListEvent").Property("Position", "GetPoint");
 		tweaks.Class("wxTreeEvent").Property("Position", "GetPoint");
-		tweaks.Class("wxSpinEvent").Property("Value", "GetPosition");
+		// A spin event's position is the command's Value, which it inherits.
+		tweaks.Class("wxSpinEvent").Ignore("GetPosition");
 		tweaks.Class("wxListItem").Property("Index", "GetId", "SetId").Property("Alignment", "GetAlign", "SetAlign");
 		tweaks.Class("wxFileCtrlEvent").Property("FileName", "GetFile").Property("FileNames", "GetFiles");
-		tweaks.Class("wxStatusBar").Property("FieldCount", "GetFieldsCount", "SetFieldsCount");
-		tweaks.Class("wxToolBar").Property("ToolCount", "GetToolsCount");
 		tweaks.Class("wxTextCtrl").Property("LineCount", "GetNumberOfLines");
 		tweaks.Class("wxStyledTextCtrl").Property("LineCount", "GetNumberOfLines");
 		tweaks.Class("wxRadioBox").Rename("Enable", "EnableItem").Rename("Show", "ShowItem");
@@ -199,10 +233,22 @@ internal static class Internals {
 		// A status bar's field has one name, and a file's name is fileName.
 		foreach (string member in (string[])["AddFieldControl", "GetFieldRect", "GetStatusText", "SetStatusText"]) tweaks.Class("wxStatusBar").ParameterName(member, "i", "field");
 		foreach (string member in (string[])["GetStatusStyle", "GetStatusWidth"]) tweaks.Class("wxStatusBar").ParameterName(member, "n", "field");
+		// A frame's status text goes in a status bar's field too, and the number it makes is how many.
+		foreach (string member in (string[])["PushStatusText", "PopStatusText", "SetStatusText"]) tweaks.Class("wxFrame").ParameterName(member, "number", "field");
+		tweaks.Class("wxFrame").ParameterName("CreateStatusBar", "number", "fieldCount");
+		// Names said once more plainly than the rules can: what Select selects, the image an
+		// expanded container shows, the radio box's item, which its other members call an index,
+		// and where a file dialog's shortcut goes.
+		tweaks.Class("wxListView").ParameterName("Select", "on", "select");
+		foreach (string member in (string[])["AppendContainer", "InsertContainer", "PrependContainer"]) tweaks.Class("wxDataViewTreeCtrl").ParameterName(member, "expanded", "expandedIcon");
+		foreach (string member in (string[])["Show", "GetItemHelpText", "SetItemHelpText", "SetItemToolTip"]) tweaks.Class("wxRadioBox").ParameterName(member, "item", "index");
+		tweaks.Class("wxFileDialog").ParameterName("AddShortcut", "flags", "placement");
+		tweaks.EnumMember("FileDialogShortcut", "Default", 0, "Where the platform puts it, which is after the others", "0, which wxWidgets takes as wxFD_SHORTCUT_BOTTOM");
+		// The scroll bars are refreshed unless told not to, which is a positive refresh, written by hand in Window.cs.
+		tweaks.Class("wxScrolledWindow").Internal("SetScrollbars");
 		tweaks.Class("wxBitmap").ParameterName("SaveFile", "name", "fileName");
 		tweaks.Class("wxImage").ParameterName("SaveFile", "name", "fileName");
 		tweaks.Class("wxFont").ParameterName("Scaled", "x", "factor");
-		tweaks.Class("wxWindow").ParameterName("FromDIP", "d", "value").ParameterName("ToDIP", "d", "value").ParameterName("FromPhys", "d", "value").ParameterName("ToPhys", "d", "value");
 		// A bitmap combo box has one constructor, as a combo box does, and a number dialog's numbers are ints.
 		tweaks.Class("wxBitmapComboBox").OptionalItems();
 		tweaks.Class("wxNumberEntryDialog").IntIndexes();
@@ -246,6 +292,10 @@ internal static class Internals {
 		// The origins are written by hand, since the setters take x and y.
 		tweaks.Class("wxDC").Internal("GetDeviceOrigin", "SetDeviceOrigin", "GetLogicalOrigin", "SetLogicalOrigin");
 		tweaks.Class("wxMemoryDC").Property("SelectedBitmap", "GetSelectedBitmap", "SelectObject");
+		tweaks.Class("wxListView").Property("FocusedItem", "GetFocusedItem", "Focus");
+		tweaks.Class("wxWindow").Property("IsInputMethodEnabled", "IsInputMethodEnabled", "EnableInputMethod");
+		// An info bar's effects are set together, so each setter is written by hand, in PairedProperties.cs.
+		tweaks.Class("wxInfoBar").Internal("GetShowEffect", "GetHideEffect", "SetShowHideEffects");
 	}
 
 	// Members that only repeat another, which is the one to use.
@@ -265,6 +315,10 @@ internal static class Internals {
 		tweaks.Class("wxAnyButton").IgnoreOverload("SetBitmapMargins", "x", "wxCoord");
 		tweaks.Class("wxToolBar").IgnoreOverload("SetMargins", "x", "int");
 		tweaks.Class("wxControl").IgnoreOverload("GetSizeFromTextSize", "xlen", "int");
+		tweaks.Class("wxTopLevelWindow").IgnoreOverload("SetSizeHints", "minW", "int");
+		tweaks.Class("wxWindow").IgnoreOverload("SetSizeHints", "minW", "int").IgnoreOverload("SetClientSize", "rect", "const wxRect &")
+			// Setting Rect moves and sizes the window, as SetSize with a Rect did, in Window.cs.
+			.Internal("GetRect").InternalOverload("SetSize", "rect", "const wxRect &");
 		tweaks.Class("wxDC")
 			.IgnoreOverload("DeviceToLogicalRel", "x", "int")
 			.IgnoreOverload("LogicalToDeviceRel", "x", "int")
@@ -276,6 +330,10 @@ internal static class Internals {
 		// not be read was an object that was not usable. FromFile and FromStream give null instead.
 		// SaveFile is written by hand, so that a format without a handler leaves the file alone.
 		tweaks.Class("wxBitmap").InternalEmptyConstructor().InternalOverload("wxBitmap", "name", "const wxString &").Internal("LoadFile", "SaveFile");
+		// A bitmap from an icon is made by FromIcon, as an icon from a bitmap is by Icon.FromBitmap,
+		// and MakeDisabled and Rescale, which wxWidgets gives a bitmap to change, are the bitmap's
+		// own, in BitmapFactories.cs.
+		tweaks.Class("wxBitmap").Internal("CopyFromIcon", "MakeDisabled", "Rescale");
 		tweaks.Class("wxImage").InternalEmptyConstructor().InternalOverload("wxImage", "name", "const wxString &").Internal("LoadFile", "SaveFile");
 		tweaks.Class("wxIcon").InternalEmptyConstructor().InternalOverload("wxIcon", "name", "const wxString &").Internal("LoadFile", "CopyFromBitmap");
 		// A cursor from a bitmap takes its hot spot as a Point, so the overload with two numbers goes too.

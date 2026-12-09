@@ -5,7 +5,7 @@ using WxKit.Interop;
 namespace WxKit;
 
 /// <summary>This class is used for system colour change events, which are generated when the user changes the colour settings or when the system theme changes (e.g. automatic dark mode switching on macOS). Wraps wxSysColourChangedEvent.</summary>
-public unsafe partial class SysColorChangedEvent : Event {
-	internal SysColorChangedEvent(WxkEvent* native) : base(native) {
+public unsafe partial class SystemColorsChangedEvent : Event {
+	internal SystemColorsChangedEvent(WxkEvent* native) : base(native) {
 	}
 }

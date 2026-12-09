@@ -6,10 +6,6 @@ namespace WxKit;
 
 /// <summary>wxSpinCtrlDouble combines wxTextCtrl and wxSpinButton in one control and displays a real number. Wraps wxSpinCtrlDouble.</summary>
 public unsafe partial class SpinCtrlDouble : Control {
-	/// <summary>Constructor, creating and showing a spin control.</summary>
-	public SpinCtrlDouble(Window parent, string value = "", int id = StandardId.Any, Point? position = null, Size? size = null, SpinCtrlDoubleStyle style = SpinCtrlDoubleStyle.ArrowKeys, double min = 0, double max = 100, double initial = 0, double increment = 1) : this(CreateNative(parent, value, id, position, size, style, min, max, initial, increment)) {
-	}
-
 	internal SpinCtrlDouble(WxkWindow* native) : base(native) {
 	}
 
@@ -25,14 +21,16 @@ public unsafe partial class SpinCtrlDouble : Control {
 		set => WxKitNative.SpinCtrlDoubleSetIncrement(Native, value);
 	}
 
-	/// <summary>Gets maximal allowable value.</summary>
-	public double Max => WxKitNative.SpinCtrlDoubleGetMax(Native);
-
-	/// <summary>Gets minimal allowable value.</summary>
-	public double Min => WxKitNative.SpinCtrlDoubleGetMin(Native);
-
 	/// <summary>Returns the text in the text entry part of the control.</summary>
-	public string TextValue => NativeString.Take(WxKitNative.SpinCtrlDoubleGetTextValue(Native));
+	public string TextValue {
+		get => NativeString.Take(WxKitNative.SpinCtrlDoubleGetTextValue(Native));
+		set {
+			ArgumentNullException.ThrowIfNull(value);
+			fixed (char* valueText = value) {
+				WxKitNative.SpinCtrlDoubleSetValueString(Native, valueText, NativeString.Length(value));
+			}
+		}
+	}
 
 	/// <summary>Gets the value of the spin control.</summary>
 	public double Value {
@@ -48,27 +46,10 @@ public unsafe partial class SpinCtrlDouble : Control {
 
 	/// <summary>Generated whenever the numeric value of the spin control is changed, that is, when the up/down spin button is clicked, when ENTER is pressed, or the control loses focus and the new value is different from the last. See wxSpinDoubleEvent.</summary>
 	public event EventHandler<SpinDoubleEvent>? ValueChanged {
-		add => AddHandler(EventType.SpinCtrlDouble, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.SpinCtrlDouble, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.SpinCtrlDoubleValueChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.SpinCtrlDoubleValueChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Sets range of allowable values.</summary>
-	public void SetRange(double minValue, double maxValue) => WxKitNative.SpinCtrlDoubleSetRange(Native, minValue, maxValue);
-
-	/// <summary>Sets the value of the spin control.</summary>
-	public void SetValue(string text) {
-		ArgumentNullException.ThrowIfNull(text);
-		fixed (char* textText = text) {
-			WxKitNative.SpinCtrlDoubleSetValueString(Native, textText, NativeString.Length(text));
-		}
-	}
-
-	private static WxkWindow* CreateNative(Window parent, string value, int id, Point? position, Size? size, SpinCtrlDoubleStyle style, double min, double max, double initial, double increment) {
-		Application.VerifyAccess();
-		ArgumentNullException.ThrowIfNull(parent);
-		ArgumentNullException.ThrowIfNull(value);
-		fixed (char* valueText = value) {
-			return WxKitNative.SpinCtrlDoubleNew((WxkWindow*)parent.Native, id, valueText, NativeString.Length(value), position ?? global::WxKit.Point.Default, size ?? global::WxKit.Size.Default, (long)style, min, max, initial, increment);
-		}
-	}
+	public void SetRange(double min, double max) => WxKitNative.SpinCtrlDoubleSetRange(Native, min, max);
 }

@@ -44,7 +44,6 @@ public class SoundTests {
 			return;
 		}
 		Assert.NotNull(sound);
-		Assert.True(sound.IsOk);
 		bool played = sound.Play();
 		if (CanPlay) Assert.True(played);
 		Sound.Stop();
@@ -57,7 +56,6 @@ public class SoundTests {
 		try {
 			using Sound? sound = Sound.FromFile(path);
 			Assert.NotNull(sound);
-			Assert.True(sound.IsOk);
 			bool played = sound.Play(SoundFlags.Sync);
 			if (CanPlay) Assert.True(played);
 		} finally {

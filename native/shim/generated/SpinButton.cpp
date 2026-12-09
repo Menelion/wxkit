@@ -8,6 +8,14 @@ WXK_FUNCTION(wxk_Window*) wxk_SpinButton_new(wxk_Window* parent, int32_t id, wxk
 	});
 }
 
+WXK_FUNCTION(int32_t) wxk_SpinButton_GetMax(wxk_Window* self) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxSpinButton*>(wxk::Unwrap(self))->GetMax()); });
+}
+
+WXK_FUNCTION(int32_t) wxk_SpinButton_GetMin(wxk_Window* self) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxSpinButton*>(wxk::Unwrap(self))->GetMin()); });
+}
+
 WXK_FUNCTION(void) wxk_SpinButton_SetRange(wxk_Window* self, int32_t min, int32_t max) noexcept {
 	wxk::Guard([&] { static_cast<wxSpinButton*>(wxk::Unwrap(self))->SetRange(static_cast<int>(min), static_cast<int>(max)); });
 }
@@ -18,14 +26,6 @@ WXK_FUNCTION(int32_t) wxk_SpinButton_GetIncrement(wxk_Window* self) noexcept {
 
 WXK_FUNCTION(void) wxk_SpinButton_SetIncrement(wxk_Window* self, int32_t value) noexcept {
 	wxk::Guard([&] { static_cast<wxSpinButton*>(wxk::Unwrap(self))->SetIncrement(static_cast<int>(value)); });
-}
-
-WXK_FUNCTION(int32_t) wxk_SpinButton_GetMax(wxk_Window* self) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxSpinButton*>(wxk::Unwrap(self))->GetMax()); });
-}
-
-WXK_FUNCTION(int32_t) wxk_SpinButton_GetMin(wxk_Window* self) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxSpinButton*>(wxk::Unwrap(self))->GetMin()); });
 }
 
 WXK_FUNCTION(int32_t) wxk_SpinButton_GetValue(wxk_Window* self) noexcept {

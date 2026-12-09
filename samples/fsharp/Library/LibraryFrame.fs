@@ -30,7 +30,7 @@ type LibraryFrame() as this =
     // Each label is made just before the control it names, so a screen reader names the control
     // after it, and the tab order follows.
     let searchLabel = new StaticText(panel, "&Search:")
-    let search = new SearchCtrl(panel, DescriptiveText = "Title or author")
+    let search = new SearchCtrl(panel, Hint = "Title or author")
     let orderLabel = new StaticText(panel, "&Order by:")
     let order = new Choice(panel, List.map Order.name Order.all, Selection = 0)
     let listLabel = new StaticText(panel, "&Books:")
@@ -116,14 +116,14 @@ type LibraryFrame() as this =
         panel.Sizer <-
             column {
                 row {
-                    item searchLabel |> center
-                    item search |> grow |> center
-                    item orderLabel |> center
-                    item order |> center
+                    searchLabel |> center
+                    search |> grow |> center
+                    orderLabel |> center
+                    order |> center
                 }
                 |> fill
-                item listLabel |> border (Direction.Left ||| Direction.Right ||| Direction.Top)
-                item list |> grow
+                listLabel |> border (Direction.Left ||| Direction.Right ||| Direction.Top)
+                list |> grow
                 row {
                     add
                     remove

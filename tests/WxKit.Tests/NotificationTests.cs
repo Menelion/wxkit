@@ -8,7 +8,7 @@ public class NotificationTests {
 		NotificationMessage notification = new("Saved", "Your tasks are saved.", frame, MessageIcon.Warning);
 		notification.SetTitle("Backed up");
 		notification.SetMessage("Your tasks are backed up.");
-		notification.SetFlags(MessageIcon.Error);
+		notification.SetIcon(MessageIcon.Error);
 		notification.Click += (_, _) => { };
 		Assert.False(notification.IsDisposed);
 		notification.Dispose();

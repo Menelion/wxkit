@@ -99,8 +99,8 @@ WXK_FUNCTION(wxk_Window*) wxk_TreeCtrl_EditLabel(wxk_Window* self, void* item) n
 	return wxk::Guard<wxk_Window*>(nullptr, [&]() -> wxk_Window* { return wxk::Wrap(static_cast<wxWindow*>(static_cast<wxTreeCtrl*>(wxk::Unwrap(self))->EditLabel(wxTreeItemId(item)))); });
 }
 
-WXK_FUNCTION(void) wxk_TreeCtrl_EnableBellOnNoMatch(wxk_Window* self, uint8_t on) noexcept {
-	wxk::Guard([&] { static_cast<wxTreeCtrl*>(wxk::Unwrap(self))->EnableBellOnNoMatch(on != 0); });
+WXK_FUNCTION(void) wxk_TreeCtrl_EnableBellOnNoMatch(wxk_Window* self, uint8_t enable) noexcept {
+	wxk::Guard([&] { static_cast<wxTreeCtrl*>(wxk::Unwrap(self))->EnableBellOnNoMatch(enable != 0); });
 }
 
 WXK_FUNCTION(void) wxk_TreeCtrl_EndEditLabel(wxk_Window* self, void* item, uint8_t discardChanges) noexcept {

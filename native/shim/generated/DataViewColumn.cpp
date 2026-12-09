@@ -61,8 +61,8 @@ WXK_FUNCTION(int32_t) wxk_DataViewColumn_GetAlignment(wxk_DataViewColumn* self) 
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxHeaderColumn*>(static_cast<wxDataViewColumn*>(wxk::Unwrap(self)))->GetAlignment()); });
 }
 
-WXK_FUNCTION(void) wxk_DataViewColumn_SetAlignment(wxk_DataViewColumn* self, int32_t align) noexcept {
-	wxk::Guard([&] { static_cast<wxSettableHeaderColumn*>(static_cast<wxDataViewColumn*>(wxk::Unwrap(self)))->SetAlignment(static_cast<wxAlignment>(align)); });
+WXK_FUNCTION(void) wxk_DataViewColumn_SetAlignment(wxk_DataViewColumn* self, int32_t alignment) noexcept {
+	wxk::Guard([&] { static_cast<wxSettableHeaderColumn*>(static_cast<wxDataViewColumn*>(wxk::Unwrap(self)))->SetAlignment(static_cast<wxAlignment>(alignment)); });
 }
 
 WXK_FUNCTION(int32_t) wxk_DataViewColumn_GetFlags(wxk_DataViewColumn* self) noexcept {

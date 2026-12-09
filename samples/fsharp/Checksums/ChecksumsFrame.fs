@@ -72,11 +72,11 @@ type ChecksumsFrame() as this =
         compute.Click.Add(fun _ -> computeIn folder.Path |> ignore)
         panel.Sizer <-
             column {
-                item folderLabel |> border (Direction.Left ||| Direction.Right ||| Direction.Top)
-                item folder |> fill
+                folderLabel |> border (Direction.Left ||| Direction.Right ||| Direction.Top)
+                folder |> fill
                 compute
-                item resultsLabel |> border (Direction.Left ||| Direction.Right ||| Direction.Top)
-                item results |> grow
+                resultsLabel |> border (Direction.Left ||| Direction.Right ||| Direction.Top)
+                results |> grow
             }
         this.CreateStatusBar() |> ignore
         this.Center()

@@ -48,14 +48,14 @@ public unsafe partial class Dialog : TopLevelWindow {
 
 	/// <summary>Process a wxEVT_INIT_DIALOG event. See wxInitDialogEvent.</summary>
 	public event EventHandler<InitDialogEvent>? Initializing {
-		add => AddHandler(EventType.InitDialog, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.InitDialog, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.DialogInitializing, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DialogInitializing, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_WINDOW_MODAL_DIALOG_CLOSED event (a dialog ShowWindowModal() showed has been closed). See wxWindowModalDialogEvent.</summary>
 	public event EventHandler<WindowModalDialogEvent>? WindowModalClosed {
-		add => AddHandler(EventType.WindowModalDialogClosed, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.WindowModalDialogClosed, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.DialogWindowModalClosed, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DialogWindowModalClosed, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Adds an identifier to be regarded as a main button for the non-scrolling area of a dialog.</summary>

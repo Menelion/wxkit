@@ -69,12 +69,6 @@ public unsafe partial class ComboBox : Control {
 	/// <summary>Returns the zero based index of the last position in the text control, which is equal to the number of characters in the control.</summary>
 	public int LastPosition => WxKitNative.ComboBoxGetLastPosition(Native);
 
-	/// <summary>Returns the margins used by the control.</summary>
-	public Point Margins {
-		get => WxKitNative.ComboBoxGetMargins(Native);
-		set => WxKitNative.ComboBoxSetMarginsPoint(Native, value);
-	}
-
 	/// <summary>Returns the index of the selected item or wxNOT_FOUND if no item is selected.</summary>
 	public int Selection {
 		get => WxKitNative.ComboBoxGetSelectionDefault(Native);
@@ -114,26 +108,26 @@ public unsafe partial class ComboBox : Control {
 
 	/// <summary>Process a wxEVT_COMBOBOX_CLOSEUP event, which is generated when the list box of the combo box disappears (closes up). This event is only generated for the same platforms as wxEVT_COMBOBOX_DROPDOWN above.</summary>
 	public event EventHandler<CommandEvent>? DropDownClosed {
-		add => AddHandler(EventType.ComboBoxCloseUp, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ComboBoxCloseUp, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ComboBoxDropDownClosed, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ComboBoxDropDownClosed, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_COMBOBOX_DROPDOWN event, which is generated when the list box part of the combo box is shown (drops down). Notice that this event is only supported by wxMSW, wxGTK with GTK+ 2.10 or later, and wxOSX/Cocoa.</summary>
 	public event EventHandler<CommandEvent>? DropDownOpened {
-		add => AddHandler(EventType.ComboBoxDropDown, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ComboBoxDropDown, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ComboBoxDropDownOpened, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ComboBoxDropDownOpened, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_COMBOBOX event, when an item on the list is selected. Note that calling GetValue() returns the new value of selection.</summary>
 	public event EventHandler<CommandEvent>? SelectionChanged {
-		add => AddHandler(EventType.ComboBox, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ComboBox, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ComboBoxSelectionChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ComboBoxSelectionChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_TEXT event, when the combobox text changes.</summary>
 	public event EventHandler<CommandEvent>? TextChanged {
-		add => AddHandler(EventType.Text, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Text, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.TextChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TextChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_TEXT_ENTER event, when RETURN is pressed in the combobox (notice that the combobox must have been created with wxTE_PROCESS_ENTER style to receive this event).</summary>
@@ -271,9 +265,6 @@ public unsafe partial class ComboBox : Control {
 			WxKitNative.ComboBoxReplace(Native, from, to, valueText, NativeString.Length(value));
 		}
 	}
-
-	/// <summary>This is the same as SetSelection() and exists only because it is slightly more natural for controls which support multiple selection.</summary>
-	public void Select(int index) => WxKitNative.ComboBoxSelect(Native, index);
 
 	/// <summary>Selects all text in the control.</summary>
 	public void SelectAll() => WxKitNative.ComboBoxSelectAll(Native);

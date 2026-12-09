@@ -30,15 +30,6 @@ public unsafe partial class StyledTextEvent : CommandEvent {
 	/// <summary>Returns previous fold level for the line.</summary>
 	public int FoldLevelPrevious => WxKitNative.StyledTextEventGetFoldLevelPrev(Handle);
 
-	/// <summary>Returns true if the Alt key is pressed.</summary>
-	public bool IsAltDown => WxKitNative.StyledTextEventGetAlt(Handle) != 0;
-
-	/// <summary>Returns true if the Control key is pressed.</summary>
-	public bool IsControlDown => WxKitNative.StyledTextEventGetControl(Handle) != 0;
-
-	/// <summary>Returns true if the Shift key is pressed.</summary>
-	public bool IsShiftDown => WxKitNative.StyledTextEventGetShift(Handle) != 0;
-
 	/// <summary>Returns the key code of the key that generated this event.</summary>
 	public int Key => WxKitNative.StyledTextEventGetKey(Handle);
 

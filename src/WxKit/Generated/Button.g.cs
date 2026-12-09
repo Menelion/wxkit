@@ -27,8 +27,8 @@ public unsafe partial class Button : AnyButton {
 
 	/// <summary>Process a wxEVT_BUTTON event, when the button is clicked.</summary>
 	public event EventHandler<CommandEvent>? Click {
-		add => AddHandler(EventType.Button, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Button, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ButtonClick, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ButtonClick, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Returns the default size for the buttons.</summary>

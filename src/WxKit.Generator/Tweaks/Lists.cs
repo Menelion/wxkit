@@ -8,6 +8,8 @@ internal static class Lists {
 		tweaks.Class("wxTreeCtrl").NonNullReturn("AddRoot", "AppendItem", "InsertItem", "PrependItem");
 		tweaks.Class("wxTreeListCtrl").NonNullReturn("AppendItem", "InsertItem", "PrependItem", "GetRootItem");
 		tweaks.Class("wxGenericDirCtrl").NonNullReturn("GetRootId");
+		// A list column's format is its alignment, as a list item's Alignment is.
+		tweaks.Enum("wxListColumnFormat", "ListColumnAlignment");
 		// A virtual list asks for each row as it shows it, through members C# overrides. A getter
 		// that can fail returns whether it could, as .NET's Try methods do.
 		// A list's items and columns, and a text control's positions and lines, are ints, as .NET's
@@ -32,6 +34,8 @@ internal static class Lists {
 			.ParameterEnum("GetSubItemRect", "code", "ListRect")
 			.ParameterEnum("FindItem", "direction", "ListFindDirection")
 			.ParameterEnum("InsertColumn", "format", "wxListColumnFormat")
+			.ParameterName("InsertColumn", "format", "alignment")
+			.ParameterName("AppendColumn", "format", "alignment")
 			.ParameterEnum("SetSingleStyle", "style", "ListCtrlStyle")
 			.Director("OnGetItemText", "OnGetItemImage", "OnGetItemColumnImage", "OnGetItemIsChecked")
 			// SetItemData takes the same data.
@@ -102,6 +106,10 @@ internal static class Lists {
 			.ParameterEnum("SetDragFlags", "flags", "DragFlags")
 			.ParameterEnum("GetDragFlags", "return", "DragFlags"));
 		tweaks.Class("wxDataViewIconText").ValueObject();
+		// An icon is a Bitmap, both ways, where wxWidgets takes a bitmap and gives back an icon. The
+		// properties and methods are written by hand in DataViewIcons.cs, from the icon wxWidgets gives.
+		tweaks.Class("wxDataViewIconText").Ignore("SetIcon").Internal("GetIcon", "SetBitmapBundle");
+		tweaks.Class("wxDataViewTreeCtrl").Internal("GetItemIcon", "GetItemExpandedIcon", "SetItemIcon", "SetItemExpandedIcon");
 		// The hand-written DataViewModel and VirtualListModel make directors, whose callbacks they
 		// give. A model is reference counted, so .NET releases its reference with DecRef. The
 		// virtual list model's base, wxDataViewListModel, answers the tree model's questions from
@@ -128,7 +136,9 @@ internal static class Lists {
 		tweaks.Class("wxGenericDirCtrl", tree => tree
 			.Ignore("Init")
 			.StylesPrefixed("DIRCTRL")
-			.ParameterName("wxGenericDirCtrl", "dir", "directory"));
+			.ParameterName("wxGenericDirCtrl", "dir", "directory")
+			.Property("RootItem", "GetRootId")
+			.Rename("ReCreateTree", "RecreateTree"));
 		tweaks.Class("wxFileCtrl").ParameterName("wxFileCtrl", "wildCard", "wildcard");
 		tweaks.Class("wxEditableListBox").Rename("GetDelButton", "DeleteButton");
 	}

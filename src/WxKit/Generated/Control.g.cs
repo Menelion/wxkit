@@ -15,7 +15,7 @@ public unsafe partial class Control : Window {
 
 	/// <summary>Returns the control's label without mnemonics.</summary>
 	public string LabelText {
-		get => NativeString.Take(WxKitNative.ControlGetLabelTextDefault(Native));
+		get => NativeString.Take(WxKitNative.ControlGetLabelText(Native));
 		set {
 			ArgumentNullException.ThrowIfNull(value);
 			fixed (char* valueText = value) {
@@ -26,20 +26,20 @@ public unsafe partial class Control : Window {
 
 	/// <summary>Some or all of the controls content was copied to the clipboard.</summary>
 	public event EventHandler<CommandEvent>? TextCopy {
-		add => AddHandler(EventType.TextCopy, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TextCopy, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ControlTextCopy, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ControlTextCopy, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Some or all of the controls content was cut (i.e. copied and deleted).</summary>
 	public event EventHandler<CommandEvent>? TextCut {
-		add => AddHandler(EventType.TextCut, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TextCut, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ControlTextCut, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ControlTextCut, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Clipboard content was pasted into the control.</summary>
 	public event EventHandler<CommandEvent>? TextPaste {
-		add => AddHandler(EventType.TextPaste, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TextPaste, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ControlTextPaste, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ControlTextPaste, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Escapes the special mnemonics characters ("&amp;") in the given string.</summary>
@@ -48,15 +48,6 @@ public unsafe partial class Control : Window {
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
 			return NativeString.Take(WxKitNative.ControlEscapeMnemonics(textText, NativeString.Length(text)));
-		}
-	}
-
-	/// <summary>Returns the given label string without mnemonics ("&amp;" characters).</summary>
-	public static string GetLabelText(string label) {
-		Application.VerifyAccess();
-		ArgumentNullException.ThrowIfNull(label);
-		fixed (char* labelText = label) {
-			return NativeString.Take(WxKitNative.ControlGetLabelTextString(labelText, NativeString.Length(label)));
 		}
 	}
 

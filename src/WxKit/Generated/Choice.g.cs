@@ -58,8 +58,8 @@ public unsafe partial class Choice : Control {
 
 	/// <summary>Process a wxEVT_CHOICE event, when an item on the list is selected.</summary>
 	public event EventHandler<CommandEvent>? SelectionChanged {
-		add => AddHandler(EventType.Choice, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Choice, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.ChoiceSelectionChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ChoiceSelectionChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Appends item into the control.</summary>
@@ -127,9 +127,6 @@ public unsafe partial class Choice : Control {
 		using NativeStringArray itemsNative = new(items);
 		return WxKitNative.ChoiceInsertStringsUInt(Native, itemsNative.Handle, checked((uint)position));
 	}
-
-	/// <summary>This is the same as SetSelection() and exists only because it is slightly more natural for controls which support multiple selection.</summary>
-	public void Select(int index) => WxKitNative.ChoiceSelect(Native, index);
 
 	/// <summary>Replaces the current control contents with the given items.</summary>
 	public void Set(IEnumerable<string> items) {

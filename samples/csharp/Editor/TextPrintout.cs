@@ -17,9 +17,9 @@ internal sealed class TextPrintout(string title, string text, string? fontDescri
 	public bool HasPrinted { get; private set; }
 
 	protected override void OnPreparePrinting() {
-		Size screen = PpiScreen;
-		Size printer = PpiPrinter;
-		Size page = PageSizePixels;
+		Size screen = ScreenPpi;
+		Size printer = PrinterPpi;
+		Size page = PageSizeInPixels;
 		// The page's size in screen pixels, which the page is drawn in.
 		int width = (int)((long)page.Width * screen.Width / Math.Max(printer.Width, 1));
 		int height = (int)((long)page.Height * screen.Height / Math.Max(printer.Height, 1));

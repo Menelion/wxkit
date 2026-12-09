@@ -8,6 +8,10 @@ WXK_FUNCTION(wxk_Window*) wxk_ScrolledWindow_new(wxk_Window* parent, int32_t id,
 	});
 }
 
+WXK_FUNCTION(void) wxk_ScrolledWindow_SetScrollbars(wxk_Window* self, int32_t pixelsPerUnitX, int32_t pixelsPerUnitY, int32_t unitsX, int32_t unitsY, int32_t xPosition, int32_t yPosition, uint8_t noRefresh) noexcept {
+	wxk::Guard([&] { static_cast<wxScrolledWindow*>(wxk::Unwrap(self))->SetScrollbars(static_cast<int>(pixelsPerUnitX), static_cast<int>(pixelsPerUnitY), static_cast<int>(unitsX), static_cast<int>(unitsY), static_cast<int>(xPosition), static_cast<int>(yPosition), noRefresh != 0); });
+}
+
 WXK_FUNCTION(wxk_Point) wxk_ScrolledWindow_CalcScrolledPosition(wxk_Window* self, wxk_Point point) noexcept {
 	return wxk::Guard<wxk_Point>(wxk_Point{-1, -1}, [&]() -> wxk_Point { return wxk::ToPoint(static_cast<wxScrolledWindow*>(wxk::Unwrap(self))->CalcScrolledPosition(wxk::FromPoint(point))); });
 }
@@ -46,10 +50,6 @@ WXK_FUNCTION(void) wxk_ScrolledWindow_DisableAutoscrollWithoutCapture(wxk_Window
 
 WXK_FUNCTION(void) wxk_ScrolledWindow_SetScrollRate(wxk_Window* self, int32_t xStep, int32_t yStep) noexcept {
 	wxk::Guard([&] { static_cast<wxScrolledWindow*>(wxk::Unwrap(self))->SetScrollRate(static_cast<int>(xStep), static_cast<int>(yStep)); });
-}
-
-WXK_FUNCTION(void) wxk_ScrolledWindow_SetScrollbars(wxk_Window* self, int32_t pixelsPerUnitX, int32_t pixelsPerUnitY, int32_t unitsX, int32_t unitsY, int32_t xPosition, int32_t yPosition, uint8_t noRefresh) noexcept {
-	wxk::Guard([&] { static_cast<wxScrolledWindow*>(wxk::Unwrap(self))->SetScrollbars(static_cast<int>(pixelsPerUnitX), static_cast<int>(pixelsPerUnitY), static_cast<int>(unitsX), static_cast<int>(unitsY), static_cast<int>(xPosition), static_cast<int>(yPosition), noRefresh != 0); });
 }
 
 WXK_FUNCTION(int32_t) wxk_ScrolledWindow_GetScrollPageSize(wxk_Window* self, int32_t orientation) noexcept {

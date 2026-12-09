@@ -20,12 +20,6 @@ public unsafe partial class PrintDialogData : NativeObject {
 	// Takes ownership of a copy the shim hands out, which is null when the value was empty.
 	internal static PrintDialogData? Take(WxkObject* native) => native is null ? null : new PrintDialogData(native);
 
-	/// <summary>Returns true if the user requested that all pages be printed.</summary>
-	public bool AllPages {
-		get => WxKitNative.PrintDialogDataGetAllPages(Native) != 0;
-		set => WxKitNative.PrintDialogDataSetAllPages(Native, value ? (byte)1 : (byte)0);
-	}
-
 	/// <summary>Returns true if the user requested that the document(s) be collated.</summary>
 	public bool Collate {
 		get => WxKitNative.PrintDialogDataGetCollate(Native) != 0;
@@ -36,12 +30,6 @@ public unsafe partial class PrintDialogData : NativeObject {
 	public int Copies {
 		get => WxKitNative.PrintDialogDataGetNoCopies(Native);
 		set => WxKitNative.PrintDialogDataSetNoCopies(Native, value);
-	}
-
-	/// <summary>Returns true if the user requested that the current page be printed.</summary>
-	public bool CurrentPage {
-		get => WxKitNative.PrintDialogDataGetCurrentPage(Native) != 0;
-		set => WxKitNative.PrintDialogDataSetCurrentPage(Native, value ? (byte)1 : (byte)0);
 	}
 
 	/// <summary>Returns the from page number, as entered by the user.</summary>
@@ -82,15 +70,6 @@ public unsafe partial class PrintDialogData : NativeObject {
 		get => WxKitNative.PrintDialogDataGetPrintToFile(Native) != 0;
 		set => WxKitNative.PrintDialogDataSetPrintToFile(Native, value ? (byte)1 : (byte)0);
 	}
-
-	/// <summary>Returns true if the user requested that the selection be printed (where "selection" is a concept specific to the application).</summary>
-	public bool Selection {
-		get => WxKitNative.PrintDialogDataGetSelection(Native) != 0;
-		set => WxKitNative.PrintDialogDataSetSelection(Native, value ? (byte)1 : (byte)0);
-	}
-
-	/// <summary>Returns true if the user requested printing only the specified pages.</summary>
-	public bool SpecifiedPages => WxKitNative.PrintDialogDataGetSpecifiedPages(Native) != 0;
 
 	/// <summary>Returns the "print to" page number, as entered by the user.</summary>
 	public int ToPage {

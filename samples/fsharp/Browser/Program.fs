@@ -63,14 +63,14 @@ let main args =
         panel.Sizer <-
             column {
                 row {
-                    item addressLabel |> center
-                    item address |> grow |> center
+                    addressLabel |> center
+                    address |> grow |> center
                     back
                     forward
                     reload
                 }
                 |> fill
-                item view |> grow |> noBorder
+                view |> grow |> noBorder
             }
         view.NavigateToString startPage
         frame.Center()

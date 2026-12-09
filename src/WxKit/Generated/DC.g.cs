@@ -12,19 +12,10 @@ public unsafe partial class DC : NativeObject {
 	/// <summary>Check if automatic bounding box updates are performed.</summary>
 	public bool AreAutomaticBoundingBoxUpdatesEnabled => WxKitNative.DCAreAutomaticBoundingBoxUpdatesEnabled(Native) != 0;
 
-	/// <summary>If supported by the platform and the type of DC, fetch the contents of the DC, or a subset of it, as a bitmap.</summary>
-	public Bitmap? AsBitmap => global::WxKit.Bitmap.Take(WxKitNative.DCGetAsBitmap(Native));
-
 	/// <summary>Gets the brush used for painting the background.</summary>
 	public Brush? Background {
 		get => global::WxKit.Brush.Take(WxKitNative.DCGetBackground(Native));
 		set => WxKitNative.DCSetBackground(Native, value is null ? null : value.Native);
-	}
-
-	/// <summary>Returns the current background mode: wxBRUSHSTYLE_SOLID or wxBRUSHSTYLE_TRANSPARENT.</summary>
-	public BrushStyle BackgroundMode {
-		get => (BrushStyle)WxKitNative.DCGetBackgroundMode(Native);
-		set => WxKitNative.DCSetBackgroundMode(Native, (int)value);
 	}
 
 	/// <summary>Gets the current brush.</summary>
@@ -235,7 +226,7 @@ public unsafe partial class DC : NativeObject {
 	public Point FromDip(Point point) => WxKitNative.DCFromDIPPoint(Native, point);
 
 	/// <summary>Convert DPI-independent value in pixels to the value in pixels appropriate for the DC.</summary>
-	public int FromDip(int d) => WxKitNative.DCFromDIPInt(Native, d);
+	public int FromDip(int value) => WxKitNative.DCFromDIPInt(Native, value);
 
 	/// <summary>Gets the dimensions of the string using the currently selected font.</summary>
 	public Size GetMultiLineTextExtent(string text) {
@@ -310,7 +301,7 @@ public unsafe partial class DC : NativeObject {
 	public Point ToDip(Point point) => WxKitNative.DCToDIPPoint(Native, point);
 
 	/// <summary>Convert pixel values of the current DC to DPI-independent pixel values.</summary>
-	public int ToDip(int d) => WxKitNative.DCToDIPInt(Native, d);
+	public int ToDip(int value) => WxKitNative.DCToDIPInt(Native, value);
 
 	/// <summary>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.</summary>
 	public bool TryGetClippingBox(out Rect rect) {

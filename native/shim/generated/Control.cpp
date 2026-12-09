@@ -20,10 +20,6 @@ WXK_FUNCTION(uint8_t) wxk_Control_SetLabelMarkup(wxk_Window* self, const char16_
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxControl*>(wxk::Unwrap(self))->SetLabelMarkup(wxk::FromUtf16(markup, markupLength))) ? 1 : 0; });
 }
 
-WXK_FUNCTION(wxk_String*) wxk_Control_GetLabelText_String(const char16_t* label, size_t labelLength) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(wxControl::GetLabelText(wxk::FromUtf16(label, labelLength))); });
-}
-
 WXK_FUNCTION(wxk_String*) wxk_Control_RemoveMnemonics(const char16_t* text, size_t textLength) noexcept {
 	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(wxControl::RemoveMnemonics(wxk::FromUtf16(text, textLength))); });
 }
@@ -32,7 +28,7 @@ WXK_FUNCTION(wxk_String*) wxk_Control_EscapeMnemonics(const char16_t* text, size
 	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(wxControl::EscapeMnemonics(wxk::FromUtf16(text, textLength))); });
 }
 
-WXK_FUNCTION(wxk_String*) wxk_Control_GetLabelText_Default(wxk_Window* self) noexcept {
+WXK_FUNCTION(wxk_String*) wxk_Control_GetLabelText(wxk_Window* self) noexcept {
 	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxControl*>(wxk::Unwrap(self))->GetLabelText()); });
 }
 

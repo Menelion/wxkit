@@ -67,7 +67,7 @@ type NewProjectWizard(parent: Window) as this =
     let stack (windows: Window list) =
         column {
             for window in windows do
-                item window |> fill |> border Direction.Bottom
+                window |> fill |> border Direction.Bottom
         }
 
     do

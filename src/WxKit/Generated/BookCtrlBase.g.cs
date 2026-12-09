@@ -22,11 +22,11 @@ public unsafe partial class BookCtrlBase : Control {
 	public int PageCount => checked((int)WxKitNative.BookCtrlBaseGetPageCount(Native));
 
 	/// <summary>Adds a new page.</summary>
-	public bool AddPage(Window page, string text, bool select = false, int imageId = -1) {
+	public bool AddPage(Window page, string text, bool select = false, int image = -1) {
 		ArgumentNullException.ThrowIfNull(page);
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			return WxKitNative.BookCtrlBaseAddPage(Native, (WxkWindow*)page.Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0, imageId) != 0;
+			return WxKitNative.BookCtrlBaseAddPage(Native, (WxkWindow*)page.Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0, image) != 0;
 		}
 	}
 
@@ -55,11 +55,11 @@ public unsafe partial class BookCtrlBase : Control {
 	public string GetPageText(int page) => NativeString.Take(WxKitNative.BookCtrlBaseGetPageText(Native, checked((nuint)page)));
 
 	/// <summary>Inserts a new page at the specified position.</summary>
-	public bool InsertPage(int index, Window page, string text, bool select = false, int imageId = -1) {
+	public bool InsertPage(int index, Window page, string text, bool select = false, int image = -1) {
 		ArgumentNullException.ThrowIfNull(page);
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			return WxKitNative.BookCtrlBaseInsertPage(Native, checked((nuint)index), (WxkWindow*)page.Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0, imageId) != 0;
+			return WxKitNative.BookCtrlBaseInsertPage(Native, checked((nuint)index), (WxkWindow*)page.Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0, image) != 0;
 		}
 	}
 

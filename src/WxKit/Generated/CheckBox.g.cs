@@ -39,8 +39,8 @@ public unsafe partial class CheckBox : Control {
 
 	/// <summary>Process a wxEVT_CHECKBOX event, when the checkbox is clicked.</summary>
 	public event EventHandler<CommandEvent>? CheckedChanged {
-		add => AddHandler(EventType.CheckBox, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.CheckBox, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.CheckBoxCheckedChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.CheckBoxCheckedChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	private static WxkWindow* CreateNative(Window parent, string label, int id, Point? position, Size? size, CheckBoxStyle style) {

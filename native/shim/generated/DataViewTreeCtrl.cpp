@@ -8,8 +8,24 @@ WXK_FUNCTION(wxk_Window*) wxk_DataViewTreeCtrl_new(wxk_Window* parent, int32_t i
 	});
 }
 
-WXK_FUNCTION(void*) wxk_DataViewTreeCtrl_AppendContainer(wxk_Window* self, void* parent, const char16_t* text, size_t textLength, int32_t icon, int32_t expanded, void* data) noexcept {
-	return wxk::Guard<void*>(nullptr, [&]() -> void* { return static_cast<void*>((static_cast<wxDataViewTreeCtrl*>(wxk::Unwrap(self))->AppendContainer(wxDataViewItem(parent), wxk::FromUtf16(text, textLength), static_cast<int>(icon), static_cast<int>(expanded), wxk::ToClientData(data))).GetID()); });
+WXK_FUNCTION(wxk_Object*) wxk_DataViewTreeCtrl_GetItemExpandedIcon(wxk_Window* self, void* item) noexcept {
+	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxIcon>(static_cast<wxDataViewTreeCtrl*>(wxk::Unwrap(self))->GetItemExpandedIcon(wxDataViewItem(item))); });
+}
+
+WXK_FUNCTION(wxk_Object*) wxk_DataViewTreeCtrl_GetItemIcon(wxk_Window* self, void* item) noexcept {
+	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxIcon>(static_cast<wxDataViewTreeCtrl*>(wxk::Unwrap(self))->GetItemIcon(wxDataViewItem(item))); });
+}
+
+WXK_FUNCTION(void) wxk_DataViewTreeCtrl_SetItemExpandedIcon(wxk_Window* self, void* item, const wxk_Object* icon) noexcept {
+	wxk::Guard([&] { static_cast<wxDataViewTreeCtrl*>(wxk::Unwrap(self))->SetItemExpandedIcon(wxDataViewItem(item), wxBitmapBundle(wxk::ValueOf<wxBitmap>(icon))); });
+}
+
+WXK_FUNCTION(void) wxk_DataViewTreeCtrl_SetItemIcon(wxk_Window* self, void* item, const wxk_Object* icon) noexcept {
+	wxk::Guard([&] { static_cast<wxDataViewTreeCtrl*>(wxk::Unwrap(self))->SetItemIcon(wxDataViewItem(item), wxBitmapBundle(wxk::ValueOf<wxBitmap>(icon))); });
+}
+
+WXK_FUNCTION(void*) wxk_DataViewTreeCtrl_AppendContainer(wxk_Window* self, void* parent, const char16_t* text, size_t textLength, int32_t icon, int32_t expandedIcon, void* data) noexcept {
+	return wxk::Guard<void*>(nullptr, [&]() -> void* { return static_cast<void*>((static_cast<wxDataViewTreeCtrl*>(wxk::Unwrap(self))->AppendContainer(wxDataViewItem(parent), wxk::FromUtf16(text, textLength), static_cast<int>(icon), static_cast<int>(expandedIcon), wxk::ToClientData(data))).GetID()); });
 }
 
 WXK_FUNCTION(void*) wxk_DataViewTreeCtrl_AppendItem(wxk_Window* self, void* parent, const char16_t* text, size_t textLength, int32_t icon, void* data) noexcept {
@@ -36,14 +52,6 @@ WXK_FUNCTION(void*) wxk_DataViewTreeCtrl_GetItemData(wxk_Window* self, void* ite
 	return wxk::Guard<void*>(nullptr, [&]() -> void* { return wxk::FromClientData(static_cast<wxDataViewTreeCtrl*>(wxk::Unwrap(self))->GetItemData(wxDataViewItem(item))); });
 }
 
-WXK_FUNCTION(wxk_Object*) wxk_DataViewTreeCtrl_GetItemExpandedIcon(wxk_Window* self, void* item) noexcept {
-	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxIcon>(static_cast<wxDataViewTreeCtrl*>(wxk::Unwrap(self))->GetItemExpandedIcon(wxDataViewItem(item))); });
-}
-
-WXK_FUNCTION(wxk_Object*) wxk_DataViewTreeCtrl_GetItemIcon(wxk_Window* self, void* item) noexcept {
-	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxIcon>(static_cast<wxDataViewTreeCtrl*>(wxk::Unwrap(self))->GetItemIcon(wxDataViewItem(item))); });
-}
-
 WXK_FUNCTION(void*) wxk_DataViewTreeCtrl_GetItemParent(wxk_Window* self, void* item) noexcept {
 	return wxk::Guard<void*>(nullptr, [&]() -> void* { return static_cast<void*>((static_cast<wxDataViewTreeCtrl*>(wxk::Unwrap(self))->GetItemParent(wxDataViewItem(item))).GetID()); });
 }
@@ -56,8 +64,8 @@ WXK_FUNCTION(void*) wxk_DataViewTreeCtrl_GetNthChild(wxk_Window* self, void* par
 	return wxk::Guard<void*>(nullptr, [&]() -> void* { return static_cast<void*>((static_cast<wxDataViewTreeCtrl*>(wxk::Unwrap(self))->GetNthChild(wxDataViewItem(parent), position)).GetID()); });
 }
 
-WXK_FUNCTION(void*) wxk_DataViewTreeCtrl_InsertContainer(wxk_Window* self, void* parent, void* previous, const char16_t* text, size_t textLength, int32_t icon, int32_t expanded, void* data) noexcept {
-	return wxk::Guard<void*>(nullptr, [&]() -> void* { return static_cast<void*>((static_cast<wxDataViewTreeCtrl*>(wxk::Unwrap(self))->InsertContainer(wxDataViewItem(parent), wxDataViewItem(previous), wxk::FromUtf16(text, textLength), static_cast<int>(icon), static_cast<int>(expanded), wxk::ToClientData(data))).GetID()); });
+WXK_FUNCTION(void*) wxk_DataViewTreeCtrl_InsertContainer(wxk_Window* self, void* parent, void* previous, const char16_t* text, size_t textLength, int32_t icon, int32_t expandedIcon, void* data) noexcept {
+	return wxk::Guard<void*>(nullptr, [&]() -> void* { return static_cast<void*>((static_cast<wxDataViewTreeCtrl*>(wxk::Unwrap(self))->InsertContainer(wxDataViewItem(parent), wxDataViewItem(previous), wxk::FromUtf16(text, textLength), static_cast<int>(icon), static_cast<int>(expandedIcon), wxk::ToClientData(data))).GetID()); });
 }
 
 WXK_FUNCTION(void*) wxk_DataViewTreeCtrl_InsertItem(wxk_Window* self, void* parent, void* previous, const char16_t* text, size_t textLength, int32_t icon, void* data) noexcept {
@@ -68,8 +76,8 @@ WXK_FUNCTION(uint8_t) wxk_DataViewTreeCtrl_IsContainer(wxk_Window* self, void* i
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxDataViewTreeCtrl*>(wxk::Unwrap(self))->IsContainer(wxDataViewItem(item))) ? 1 : 0; });
 }
 
-WXK_FUNCTION(void*) wxk_DataViewTreeCtrl_PrependContainer(wxk_Window* self, void* parent, const char16_t* text, size_t textLength, int32_t icon, int32_t expanded, void* data) noexcept {
-	return wxk::Guard<void*>(nullptr, [&]() -> void* { return static_cast<void*>((static_cast<wxDataViewTreeCtrl*>(wxk::Unwrap(self))->PrependContainer(wxDataViewItem(parent), wxk::FromUtf16(text, textLength), static_cast<int>(icon), static_cast<int>(expanded), wxk::ToClientData(data))).GetID()); });
+WXK_FUNCTION(void*) wxk_DataViewTreeCtrl_PrependContainer(wxk_Window* self, void* parent, const char16_t* text, size_t textLength, int32_t icon, int32_t expandedIcon, void* data) noexcept {
+	return wxk::Guard<void*>(nullptr, [&]() -> void* { return static_cast<void*>((static_cast<wxDataViewTreeCtrl*>(wxk::Unwrap(self))->PrependContainer(wxDataViewItem(parent), wxk::FromUtf16(text, textLength), static_cast<int>(icon), static_cast<int>(expandedIcon), wxk::ToClientData(data))).GetID()); });
 }
 
 WXK_FUNCTION(void*) wxk_DataViewTreeCtrl_PrependItem(wxk_Window* self, void* parent, const char16_t* text, size_t textLength, int32_t icon, void* data) noexcept {
@@ -78,14 +86,6 @@ WXK_FUNCTION(void*) wxk_DataViewTreeCtrl_PrependItem(wxk_Window* self, void* par
 
 WXK_FUNCTION(void) wxk_DataViewTreeCtrl_SetItemData(wxk_Window* self, void* item, void* data) noexcept {
 	wxk::Guard([&] { static_cast<wxDataViewTreeCtrl*>(wxk::Unwrap(self))->SetItemData(wxDataViewItem(item), wxk::ToClientData(data)); });
-}
-
-WXK_FUNCTION(void) wxk_DataViewTreeCtrl_SetItemExpandedIcon(wxk_Window* self, void* item, const wxk_Object* icon) noexcept {
-	wxk::Guard([&] { static_cast<wxDataViewTreeCtrl*>(wxk::Unwrap(self))->SetItemExpandedIcon(wxDataViewItem(item), wxBitmapBundle(wxk::ValueOf<wxBitmap>(icon))); });
-}
-
-WXK_FUNCTION(void) wxk_DataViewTreeCtrl_SetItemIcon(wxk_Window* self, void* item, const wxk_Object* icon) noexcept {
-	wxk::Guard([&] { static_cast<wxDataViewTreeCtrl*>(wxk::Unwrap(self))->SetItemIcon(wxDataViewItem(item), wxBitmapBundle(wxk::ValueOf<wxBitmap>(icon))); });
 }
 
 WXK_FUNCTION(void) wxk_DataViewTreeCtrl_SetItemText(wxk_Window* self, void* item, const char16_t* text, size_t textLength) noexcept {

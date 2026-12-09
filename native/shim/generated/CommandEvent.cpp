@@ -5,10 +5,6 @@ WXK_FUNCTION(void*) wxk_CommandEvent_GetClientObject(wxk_Event* self) noexcept {
 	return wxk::Guard<void*>(nullptr, [&]() -> void* { return wxk::FromClientData(static_cast<wxCommandEvent*>(wxk::Unwrap(self))->GetClientObject()); });
 }
 
-WXK_FUNCTION(int64_t) wxk_CommandEvent_GetExtraLong(wxk_Event* self) noexcept {
-	return wxk::Guard<int64_t>(0, [&]() -> int64_t { return static_cast<int64_t>(static_cast<wxCommandEvent*>(wxk::Unwrap(self))->GetExtraLong()); });
-}
-
 WXK_FUNCTION(int32_t) wxk_CommandEvent_GetInt(wxk_Event* self) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxCommandEvent*>(wxk::Unwrap(self))->GetInt()); });
 }

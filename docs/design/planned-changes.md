@@ -4,15 +4,6 @@ These are changes WxKit wants that need code changes, so they're for 0.2.0, as [
 
 Most of these are patterns, which a change to the generator's rules fixes everywhere at once, rather than a member at a time. A review of the whole API on 2026-11-23 found most of them.
 
-## Found by the second review
-
-A second review of the whole API on 2026-11-26, before the first preview, found these. The earlier review's changes are made, and listed in [the first preview's notes](../releases/0.2.0-preview.1.md).
-
-### F#
-
-- `LayoutSource` is public only for the inline functions, and shows in completion.
-- The modules open themselves, so `row`, `item`, `column`, `field`, and `form` are in every file that opens `WxKit.FSharp`, where a parameter of the same name hides them. That may be what's wanted.
-
 ## Considered and not planned
 
 - Naming the controls as .NET does, such as `TextBox` for `TextCtrl`. WxKit keeps wxWidgets' class names, so its documentation, and code written for wxWidgets in other languages, map to WxKit by dropping the `wx` prefix.

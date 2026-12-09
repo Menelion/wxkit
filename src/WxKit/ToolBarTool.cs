@@ -5,7 +5,8 @@ namespace WxKit;
 // A tool belongs to its toolbar, which deletes it when the tool is deleted, the tools are cleared,
 // or the toolbar is destroyed. wxWidgets says nothing when it does, so the toolbar keeps the one
 // managed object of each of its tools, and marks it destroyed then. A tool's own setters only
-// change what the tool records, so its state changes through the toolbar, which shows it.
+// change what the tool records, so its properties change it through the toolbar, by its id, which
+// shows it.
 public sealed unsafe partial class ToolBarTool {
 	private readonly ToolBar _toolBar;
 	private WxkToolBarTool* _native;
@@ -33,28 +34,42 @@ public sealed unsafe partial class ToolBarTool {
 		}
 	}
 
-	/// <summary>Whether the tool can be used. The toolbar enables or disables the tool with its id.</summary>
+	/// <summary>Whether the tool can be used.</summary>
 	public bool IsEnabled {
-		get => _toolBar.GetToolEnabled(Id);
-		set => _toolBar.EnableTool(Id, value);
+		get => WxKitNative.ToolBarGetToolEnabled(ToolBarNative, Id) != 0;
+		set => WxKitNative.ToolBarEnableTool(ToolBarNative, Id, value ? (byte)1 : (byte)0);
 	}
 
-	/// <summary>Whether a check or radio tool is down. The toolbar toggles the tool with its id.</summary>
+	/// <summary>Whether a check or radio tool is down.</summary>
 	public bool IsToggled {
-		get => _toolBar.GetToolState(Id);
-		set => _toolBar.ToggleTool(Id, value);
+		get => WxKitNative.ToolBarGetToolState(ToolBarNative, Id) != 0;
+		set => WxKitNative.ToolBarToggleTool(ToolBarNative, Id, value ? (byte)1 : (byte)0);
 	}
 
-	/// <summary>The tool's tooltip. The toolbar sets it on the tool with its id.</summary>
+	/// <summary>The tool's tooltip.</summary>
 	public string ShortHelp {
-		get => _toolBar.GetToolShortHelp(Id);
-		set => _toolBar.SetToolShortHelp(Id, value);
+		get => NativeString.Take(WxKitNative.ToolBarGetToolShortHelp(ToolBarNative, Id));
+		set {
+			ArgumentNullException.ThrowIfNull(value);
+			fixed (char* text = value) WxKitNative.ToolBarSetToolShortHelp(ToolBarNative, Id, text, NativeString.Length(value));
+		}
 	}
 
-	/// <summary>The tool's longer help, which a frame shows in its status bar. The toolbar sets it on the tool with its id.</summary>
+	/// <summary>The tool's longer help, which a frame shows in its status bar.</summary>
 	public string LongHelp {
-		get => _toolBar.GetToolLongHelp(Id);
-		set => _toolBar.SetToolLongHelp(Id, value);
+		get => NativeString.Take(WxKitNative.ToolBarGetToolLongHelp(ToolBarNative, Id));
+		set {
+			ArgumentNullException.ThrowIfNull(value);
+			fixed (char* text = value) WxKitNative.ToolBarSetToolLongHelp(ToolBarNative, Id, text, NativeString.Length(value));
+		}
+	}
+
+	// The toolbar's handle, through which the tool's state changes, once the tool is checked not destroyed.
+	private WxkWindow* ToolBarNative {
+		get {
+			_ = Native;
+			return _toolBar.Native;
+		}
 	}
 
 	// The managed object of a tool wxWidgets hands back, which its toolbar keeps.

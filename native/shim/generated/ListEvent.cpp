@@ -37,10 +37,6 @@ WXK_FUNCTION(int32_t) wxk_ListEvent_GetKeyCode(wxk_Event* self) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListEvent*>(wxk::Unwrap(self))->GetKeyCode()); });
 }
 
-WXK_FUNCTION(wxk_String*) wxk_ListEvent_GetLabel(wxk_Event* self) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxListEvent*>(wxk::Unwrap(self))->GetLabel()); });
-}
-
 WXK_FUNCTION(int64_t) wxk_ListEvent_GetMask(wxk_Event* self) noexcept {
 	return wxk::Guard<int64_t>(0, [&]() -> int64_t { return static_cast<int64_t>(static_cast<wxListEvent*>(wxk::Unwrap(self))->GetMask()); });
 }

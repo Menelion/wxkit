@@ -2,6 +2,20 @@ using WxKit.Interop;
 
 namespace WxKit;
 
+/// <summary>
+/// The widths a <see cref="DataViewCtrl"/>'s and a <see cref="TreeListCtrl"/>'s columns take
+/// besides a number of pixels, as when one is appended, and that <see cref="DataViewColumn.Width"/>
+/// can be set to. A <see cref="ListCtrl"/>'s columns take <see cref="ListColumnWidth"/>'s, whose
+/// -1 and -2 mean other things.
+/// </summary>
+public static class ColumnWidth {
+	/// <summary>The control's default width. Wraps wxCOL_WIDTH_DEFAULT.</summary>
+	public const int Default = -1;
+
+	/// <summary>Sizes the column to fit what it shows. Wraps wxCOL_WIDTH_AUTOSIZE.</summary>
+	public const int AutoSize = -2;
+}
+
 // A column belongs to its data view, which deletes it when the column is deleted, the columns are
 // cleared, or the control is destroyed. wxWidgets says nothing when it does, so the control keeps
 // the one managed object of each of its columns, and marks it destroyed then.

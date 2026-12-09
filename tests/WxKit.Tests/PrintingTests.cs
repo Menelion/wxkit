@@ -17,11 +17,23 @@ public class PrintingTests {
 		dialog.EnablePageNumbers = false;
 		Assert.True(dialog.EnableSelection);
 		Assert.False(dialog.EnablePageNumbers);
+		Assert.Equal(PrintRange.AllPages, dialog.PrintRange);
+		dialog.PrintRange = PrintRange.Selection;
+		Assert.Equal(PrintRange.Selection, dialog.PrintRange);
+		dialog.PrintRange = PrintRange.SomePages;
+		Assert.Equal(PrintRange.SomePages, dialog.PrintRange);
 		Assert.Equal(PrintOrientation.Landscape, dialog.PrintData?.Orientation);
 		using PageSetupDialogData setup = new() { EnableHelp = false };
 		Assert.False(setup.EnableHelp);
 		using Printer printer = new(dialog);
 		Assert.Equal(9, printer.PrintDialogData?.MaxPage);
+	});
+
+	// wxPrintData's GetPaperSize, which the interface headers leave out, gives what was set.
+	[Fact]
+	public Task KeepsACustomPaperSize() => Gui.Run(() => {
+		using PrintData print = new() { PaperSize = new Size(100, 150) };
+		Assert.Equal(new Size(100, 150), print.PaperSize);
 	});
 
 	[Fact]

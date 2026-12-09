@@ -20,8 +20,8 @@ WXK_FUNCTION(uint8_t) wxk_GenericDirCtrl_ExpandPath(wxk_Window* self, const char
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxGenericDirCtrl*>(wxk::Unwrap(self))->ExpandPath(wxk::FromUtf16(path, pathLength))) ? 1 : 0; });
 }
 
-WXK_FUNCTION(wxk_String*) wxk_GenericDirCtrl_GetPath_TreeItemId(wxk_Window* self, void* itemId) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxGenericDirCtrl*>(wxk::Unwrap(self))->GetPath(wxTreeItemId(itemId))); });
+WXK_FUNCTION(wxk_String*) wxk_GenericDirCtrl_GetPath_TreeItemId(wxk_Window* self, void* item) noexcept {
+	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxGenericDirCtrl*>(wxk::Unwrap(self))->GetPath(wxTreeItemId(item))); });
 }
 
 WXK_FUNCTION(void) wxk_GenericDirCtrl_ReCreateTree(wxk_Window* self) noexcept {
@@ -42,6 +42,10 @@ WXK_FUNCTION(void) wxk_GenericDirCtrl_SelectPaths(wxk_Window* self, const wxk_St
 
 WXK_FUNCTION(void) wxk_GenericDirCtrl_UnselectAll(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxGenericDirCtrl*>(wxk::Unwrap(self))->UnselectAll(); });
+}
+
+WXK_FUNCTION(void*) wxk_GenericDirCtrl_GetRootId(wxk_Window* self) noexcept {
+	return wxk::Guard<void*>(nullptr, [&]() -> void* { return static_cast<void*>((static_cast<wxGenericDirCtrl*>(wxk::Unwrap(self))->GetRootId()).GetID()); });
 }
 
 WXK_FUNCTION(wxk_String*) wxk_GenericDirCtrl_GetDefaultPath(wxk_Window* self) noexcept {
@@ -86,10 +90,6 @@ WXK_FUNCTION(void) wxk_GenericDirCtrl_SetPath(wxk_Window* self, const char16_t* 
 
 WXK_FUNCTION(wxk_StringArray*) wxk_GenericDirCtrl_GetPaths(wxk_Window* self) noexcept {
 	return wxk::Guard<wxk_StringArray*>(nullptr, [&]() -> wxk_StringArray* { return [&] { wxArrayString filled; (void)(static_cast<wxGenericDirCtrl*>(wxk::Unwrap(self))->GetPaths(filled)); return wxk::CopyStrings(filled); }(); });
-}
-
-WXK_FUNCTION(void*) wxk_GenericDirCtrl_GetRootId(wxk_Window* self) noexcept {
-	return wxk::Guard<void*>(nullptr, [&]() -> void* { return static_cast<void*>((static_cast<wxGenericDirCtrl*>(wxk::Unwrap(self))->GetRootId()).GetID()); });
 }
 
 WXK_FUNCTION(wxk_Window*) wxk_GenericDirCtrl_GetTreeCtrl(wxk_Window* self) noexcept {

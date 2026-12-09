@@ -245,11 +245,9 @@ public static partial class StandardId {
 	/// <summary>System menu maximize item ID (used only by wxUniv). Wraps wxID_MAXIMIZE_FRAME.</summary>
 	public const int MaximizeFrame = 5204;
 	/// <summary>System menu minimize item ID (used only by wxUniv). Wraps wxID_ICONIZE_FRAME.</summary>
-	public const int IconizeFrame = 5205;
+	public const int MinimizeFrame = 5205;
 	/// <summary>System menu restore item ID (used only by wxUniv). Wraps wxID_RESTORE_FRAME.</summary>
 	public const int RestoreFrame = 5206;
-	/// <summary>Start of the range of IDs reserved for MDI menu commands. Wraps wxID_MDI_WINDOW_FIRST.</summary>
-	public const int MdiWindowFirst = 5230;
 	/// <summary>Wraps wxID_MDI_WINDOW_CASCADE.</summary>
 	public const int MdiWindowCascade = 5230;
 	/// <summary>Wraps wxID_MDI_WINDOW_TILE_HORZ.</summary>
@@ -262,6 +260,4 @@ public static partial class StandardId {
 	public const int MdiWindowPrevious = 5234;
 	/// <summary>Wraps wxID_MDI_WINDOW_NEXT.</summary>
 	public const int MdiWindowNext = 5235;
-	/// <summary>End of the range of IDs reserved for MDI menu commands. Wraps wxID_MDI_WINDOW_LAST.</summary>
-	public const int MdiWindowLast = 5235;
 }

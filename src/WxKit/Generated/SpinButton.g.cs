@@ -19,12 +19,6 @@ public unsafe partial class SpinButton : Control {
 		set => WxKitNative.SpinButtonSetIncrement(Native, value);
 	}
 
-	/// <summary>Returns the maximum permissible value.</summary>
-	public int Max => WxKitNative.SpinButtonGetMax(Native);
-
-	/// <summary>Returns the minimum permissible value.</summary>
-	public int Min => WxKitNative.SpinButtonGetMin(Native);
-
 	/// <summary>Returns the current spin button value.</summary>
 	public int Value {
 		get => WxKitNative.SpinButtonGetValue(Native);
@@ -39,20 +33,20 @@ public unsafe partial class SpinButton : Control {
 
 	/// <summary>Generated whenever pressing an arrow changed the spin button value.</summary>
 	public event EventHandler<SpinEvent>? Spin {
-		add => AddHandler(EventType.Spin, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.Spin, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.SpinButtonSpin, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.SpinButtonSpin, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Generated whenever pressing right/down arrow changed the spin button value.</summary>
 	public event EventHandler<SpinEvent>? SpinDown {
-		add => AddHandler(EventType.SpinDown, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.SpinDown, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.SpinButtonSpinDown, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.SpinButtonSpinDown, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Generated whenever pressing left/up arrow changed the spin button value.</summary>
 	public event EventHandler<SpinEvent>? SpinUp {
-		add => AddHandler(EventType.SpinUp, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.SpinUp, StandardId.Any, StandardId.Any, value);
+		add => AddHandler(EventType.SpinButtonSpinUp, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.SpinButtonSpinUp, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Sets the range of the spin button.</summary>

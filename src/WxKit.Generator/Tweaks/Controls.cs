@@ -7,6 +7,12 @@ internal static class Controls {
 		tweaks.Class("wxStaticText");
 		// Spell checking needs gspell on Linux, which WxKit leaves out for now, so there it does nothing.
 		tweaks.Class("wxTextCtrl", text => text.Event("EVT_TEXT", "TextChanged").Guard("wxUSE_SPELLCHECK", "EnableProofCheck"));
+		// A file's type is plain text, RTF, which only macOS reads and writes, or either by its extension.
+		tweaks.Enum("wxTextCtrlFileType", "TextFileType");
+		tweaks.Class("wxTextCtrl").ParameterEnum("LoadFile", "fileType", "wxTextCtrlFileType").ParameterEnum("SaveFile", "fileType", "wxTextCtrlFileType");
+		// The margins left of the text and above it are a Size, as a tool bar's and a button's
+		// bitmap's are, where wxWidgets takes a wxPoint. They are written by hand in Points.cs.
+		foreach (string entry in (string[])["wxTextCtrl", "wxComboBox", "wxSearchCtrl"]) tweaks.Class(entry).Internal("GetMargins").InternalOverload("SetMargins", "pt", "const wxPoint &");
 		foreach (string control in (string[])[
 			"wxControl", "wxAnyButton", "wxControlWithItems", "wxCheckBox", "wxRadioButton", "wxRadioBox",
 			"wxChoice", "wxComboBox", "wxListBox", "wxCheckListBox", "wxSpinCtrl", "wxSpinCtrlDouble",
@@ -36,6 +42,10 @@ internal static class Controls {
 		tweaks.Class("wxBitmapComboBox").ParameterName("Append", "clientData", "data").ParameterName("Insert", "clientData", "data");
 		// Each has one constructor, whose list of items can be left out, and filled later.
 		foreach (string items in (string[])["wxChoice", "wxComboBox", "wxListBox", "wxCheckListBox"]) tweaks.Class(items).OptionalItems();
+		// A radio box's items are given when it is made, since none can be added after, and one
+		// without items fails wxWidgets' check of its rows or columns, so it has only the constructor
+		// that takes them.
+		tweaks.Class("wxRadioBox").IgnoreOverload("wxRadioBox", "n", "int");
 		// Null removes the search control's menu. Its documentation lists only its search events, but
 		// every port sends a text event as it's typed in, as a text control does, which filtering as the
 		// user types needs.
@@ -51,6 +61,20 @@ internal static class Controls {
 		// A combo box with bitmaps has its text event from the combo box it is.
 		tweaks.Class("wxBitmapComboBox").IgnoreEvent("EVT_TEXT");
 		tweaks.Class("wxSlider").Rename("GetSelStart", "SelectionStart").Rename("GetSelEnd", "SelectionEnd").Rename("ClearSel", "ClearSelection");
+		// A range's ends are min and max, as NumberEntryDialog's and SpinButton's are.
+		tweaks.Class("wxSlider").ParameterName("wxSlider", "minValue", "min").ParameterName("wxSlider", "maxValue", "max").ParameterName("SetRange", "minValue", "min").ParameterName("SetRange", "maxValue", "max");
+		foreach (string spin in (string[])["wxSpinCtrl", "wxSpinCtrlDouble"]) {
+			// A spin control's text is TextValue, which can be set, beside its number, Value. Its
+			// constructor, written by hand in SpinControls.cs, takes the number only, since
+			// wxWidgets' text, when given, takes the place of the number, and the range's ends are
+			// min and max. Min and Max can be set, as a slider's can.
+			tweaks.Class(spin)
+				.Internal(spin, "GetMin", "GetMax")
+				.Property("TextValue", "GetTextValue", "SetValue")
+				.ParameterName("SetRange", "minVal", "min")
+				.ParameterName("SetRange", "maxVal", "max");
+		}
+		tweaks.Class("wxSpinButton").Internal("GetMin", "GetMax");
 		tweaks.Class("wxSplitterWindow").ParameterEnum("SetSplitMode", "mode", "SplitMode");
 		tweaks.ConstantEnumOf("StatusBarFieldStyle", isFlags: false, "wxSB_NORMAL", "wxSB_FLAT", "wxSB_RAISED", "wxSB_SUNKEN");
 		// A getter that can fail returns whether it could, and its result through out, as .NET's Try
@@ -109,13 +133,15 @@ internal static class Controls {
 		// Toolbars and their tools. A tool is only made by adding it, so the members that make or remove
 		// a tool nobody owns are left out. Deleting tools is written by hand, since the toolbar marks
 		// their objects destroyed. A tool's setters only change what the tool records, not what the
-		// toolbar shows, so its state is written by hand, through the toolbar.
+		// toolbar shows, so its state is written by hand, through the toolbar's members that take its
+		// id, which are left to it.
 		// EVT_MENU is EVT_TOOL, which ToolClicked is, and a Menu event would hide the Menu class.
 		tweaks.Class("wxToolBar", toolBar => toolBar
 			.IgnoreEvent("EVT_MENU")
 			// The toolbar calls these itself when a tool is clicked or the mouse reaches one.
 			.Ignore("OnLeftClick", "OnMouseEnter")
 			.Internal("DeleteTool", "DeleteToolByPos", "ClearTools")
+			.Internal("GetToolEnabled", "EnableTool", "GetToolState", "ToggleTool", "GetToolShortHelp", "SetToolShortHelp", "GetToolLongHelp", "SetToolLongHelp")
 			.Ignore("CreateTool", "CreateSeparator", "RemoveTool", "GetToolClientData", "SetToolClientData")
 			.Rename("GetToolByPos", "GetToolByPosition")
 			.Rename("DeleteToolByPos", "DeleteToolByPosition")
@@ -130,14 +156,13 @@ internal static class Controls {
 			.ParameterName("wxDatePickerCtrl", "dt", "date")
 			.ParameterName("SetRange", "dt1", "earliest")
 			.ParameterName("SetRange", "dt2", "latest"));
-		// The time is the Value property.
+		// The time is the Value property, a TimeOnly, since the control has no date and is never
+		// empty, written by hand in TimePickerCtrl.cs with the constructor that takes it.
 		tweaks.Class("wxTimePickerCtrl", picker => picker
-			.ParameterName("wxTimePickerCtrl", "dt", "time")
-			.ParameterName("GetTime", "min", "minute")
-			.ParameterName("GetTime", "sec", "second")
 			.ParameterName("SetTime", "min", "minute")
 			.ParameterName("SetTime", "sec", "second")
-			.Ignore("GetTime"));
+			.Ignore("GetTime")
+			.Internal("wxTimePickerCtrl", "GetValue", "SetValue", "SetTime"));
 		// The headers list the double click as EVT_CALENDAR, which sends wxEVT_CALENDAR_DOUBLECLICKED.
 		tweaks.Class("wxCalendarCtrl", calendar => calendar
 			// Its colors are properties written by hand, since wxWidgets sets them a pair at a time.

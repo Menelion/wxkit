@@ -261,7 +261,7 @@ public sealed class DropEventArgs : DragEventArgs {
 	public Bitmap? Bitmap { get; }
 
 	/// <summary>The full paths of the files dropped, when the format is <see cref="DataFormat.Files"/>.</summary>
-	public string[]? Files { get; }
+	public IReadOnlyList<string>? Files { get; }
 
 	/// <summary>The data dropped, when the format is one the application names.</summary>
 	public byte[]? Data { get; }

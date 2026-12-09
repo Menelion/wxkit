@@ -156,7 +156,7 @@ enum WxKit.AccessibleRole : int
     Grip = 26
     Grouping = 27
     HelpBalloon = 28
-    HotkeyField = 29
+    HotKeyField = 29
     Indicator = 30
     Link = 31
     List = 32
@@ -365,13 +365,13 @@ static class WxKit.ArtId
 static class WxKit.ArtProvider
     static Bitmap? GetBitmap(string id, string client = "wxART_OTHER_C", Size? size = null)
     static Icon? GetIcon(string id, string client = "wxART_OTHER_C", Size? size = null)
-    static Icon? GetMessageBoxIcon(MessageDialogStyle flags)
+    static Icon? GetMessageBoxIcon(MessageIcon icon)
     static Size GetDipSizeHint(string client)
     static Size GetNativeDipSizeHint(string client)
     static Size GetNativeSizeHint(string client, Window? window = null)
     static Size GetSizeHint(string client, Window? window = null)
     static bool HasNativeProvider { get; }
-    static string GetMessageBoxIconId(MessageDialogStyle flags)
+    static string GetMessageBoxIconId(MessageIcon icon)
 sealed class WxKit.AssertFailedEventArgs : EventArgs
     AssertFailedEventArgs(string file, int line, string function, string condition, string message)
     bool Handled { get; set; }
@@ -406,7 +406,6 @@ class WxKit.Bitmap : NativeObject
     Size LogicalSize { get; }
     Size ScaledSize { get; }
     Size Size { get; }
-    bool CopyFromIcon(Icon icon)
     bool HasAlpha { get; set; }
     bool IsOk { get; }
     bool SaveFile(string fileName, BitmapType type)
@@ -422,8 +421,9 @@ class WxKit.Bitmap : NativeObject
     static Bitmap FromDipSize(Size size, double scale, int depth = -1)
     static Bitmap FromLogicalSize(Size size, double scale, int depth = -1)
     static Bitmap? FromFile(string fileName, BitmapType? type = null)
-    static void MakeDisabled(Bitmap bitmap)
-    static void Rescale(Bitmap bitmap, Size sizeNeeded)
+    static Bitmap? FromIcon(Icon icon)
+    void MakeDisabled()
+    void Rescale(Size size)
     void ResetAlpha()
 class WxKit.BitmapButton : Button
     BitmapButton(Window parent, Bitmap bitmap, int id = -1, Point? position = null, Size? size = null, BitmapButtonStyle style = BitmapButtonStyle.None)
@@ -504,7 +504,6 @@ enum WxKit.BitmapType : int
     PngResource = 16
     Pnm = 19
     PnmResource = 20
-    Resource = 2
     Tga = 29
     Tiff = 11
     TiffResource = 12
@@ -517,11 +516,11 @@ enum WxKit.BitmapType : int
 class WxKit.BookCtrlBase : Control
     Window? CurrentPage { get; }
     Window? GetPage(int page)
-    bool AddPage(Window page, string text, bool select = false, int imageId = -1)
+    bool AddPage(Window page, string text, bool select = false, int image = -1)
     bool DeleteAllPages()
     bool DeletePage(int page)
     bool HasImages { get; }
-    bool InsertPage(int index, Window page, string text, bool select = false, int imageId = -1)
+    bool InsertPage(int index, Window page, string text, bool select = false, int image = -1)
     bool RemovePage(int page)
     bool SetPageImage(int page, int image)
     bool SetPageText(int page, string text)
@@ -538,7 +537,6 @@ class WxKit.BookCtrlEvent : NotifyEvent
     int OldSelection { get; }
 enum WxKit.Border : int
     Default = 0
-    Double = 268435456
     None = 2097152
     Raised = 67108864
     Simple = 33554432
@@ -555,7 +553,6 @@ class WxKit.Brush : NativeObject
     BrushStyle Style { get; set; }
     Color? Color { get; set; }
     bool IsHatch { get; }
-    bool IsNonTransparent { get; }
     bool IsOk { get; }
     bool IsTransparent { get; }
     void SetStipple(Bitmap bitmap)
@@ -657,6 +654,9 @@ enum WxKit.CalendarHitTestResult : int
     Nowhere = 0
     SurroundingWeek = 5
     Week = 6
+enum WxKit.ChangedSystemMetric : int
+    CursorSize = 1
+    Other = 0
 class WxKit.CheckBox : Control
     CheckBox(Window parent, string label, int id = -1, Point? position = null, Size? size = null, CheckBoxStyle style = CheckBoxStyle.None)
     CheckBoxState ThreeStateValue { get; set; }
@@ -719,7 +719,6 @@ class WxKit.Choice : Control, IItemContainer
     string StringSelection { get; set; }
     void Clear()
     void Delete(int index)
-    void Select(int index)
     void Set(IEnumerable<string> items)
     void SetItemData(int index, object? data)
     void SetString(int index, string text)
@@ -769,22 +768,22 @@ class WxKit.ClientDC : WindowDC
     static bool CanBeUsedForDrawing(Window window)
 static class WxKit.Clipboard
     static Bitmap? GetBitmap()
+    static IReadOnlyList<string>? GetFiles()
     static bool Flush()
     static bool HasBitmap { get; }
-    static bool HasData(string format)
+    static bool HasData(DataFormat format)
     static bool HasFiles { get; }
     static bool HasHtml { get; }
     static bool HasText { get; }
     static bool SetBitmap(Bitmap bitmap)
     static bool SetContent(ClipboardContent content)
-    static bool SetData(string format, ReadOnlySpan<byte> data)
+    static bool SetData(DataFormat format, ReadOnlySpan<byte> data)
     static bool SetFiles(IEnumerable<string> paths)
     static bool SetHtml(string html)
     static bool SetText(string text)
-    static byte[]? GetData(string format)
+    static byte[]? GetData(DataFormat format)
     static string? GetHtml()
     static string? GetText()
-    static string[]? GetFiles()
     static void Clear()
 sealed class WxKit.ClipboardContent
     Bitmap? Bitmap { get; set; }
@@ -792,7 +791,7 @@ sealed class WxKit.ClipboardContent
     IReadOnlyList<string>? Files { get; set; }
     string? Html { get; set; }
     string? Text { get; set; }
-    void Add(string format, ReadOnlySpan<byte> data)
+    void Add(DataFormat format, ReadOnlySpan<byte> data)
 class WxKit.CloseEvent : Event
     bool CanVeto { get; }
     bool IsLoggingOff { get; }
@@ -879,11 +878,14 @@ class WxKit.ColorPickerCtrl : PickerBase
     WantsChars = 262144
 class WxKit.ColorPickerEvent : CommandEvent
     Color? Color { get; }
+static class WxKit.ColumnWidth
+    const int AutoSize = -2
+    const int Default = -1
 class WxKit.ComboBox : Control, IItemContainer
     ComboBox(Window parent, string value = "", IEnumerable<string>? choices = null, int id = -1, Point? position = null, Size? size = null, ComboBoxStyle style = ComboBoxStyle.None)
     ComboBoxStyle Style { get; set; }
     IReadOnlyList<string> Strings { get; }
-    Point Margins { get; set; }
+    Size Margins { get; set; }
     bool AutoComplete(IEnumerable<string> choices)
     bool AutoCompleteDirectories()
     bool AutoCompleteFileNames()
@@ -935,7 +937,6 @@ class WxKit.ComboBox : Control, IItemContainer
     void Redo()
     void Remove(int from, int to)
     void Replace(int from, int to, string value)
-    void Select(int index)
     void SelectAll()
     void SelectNone()
     void Set(IEnumerable<string> items)
@@ -969,11 +970,10 @@ class WxKit.ComboBox : Control, IItemContainer
 class WxKit.CommandEvent : Event
     bool IsChecked { get; }
     bool IsSelection { get; }
-    int Int { get; }
     int Selection { get; }
-    long ExtraLong { get; }
+    int Value { get; }
     object? ItemData { get; }
-    string String { get; }
+    string Text { get; }
 class WxKit.CommandLinkButton : Button
     CommandLinkButton(Window parent, string mainLabel = "", string note = "", int id = -1, Point? position = null, Size? size = null, ButtonStyle style = ButtonStyle.None)
     string MainLabel { get; set; }
@@ -993,7 +993,6 @@ class WxKit.Control : Window
     event EventHandler<CommandEvent>? TextCut
     event EventHandler<CommandEvent>? TextPaste
     static string EscapeMnemonics(string text)
-    static string GetLabelText(string label)
     static string RemoveMnemonics(string text)
     string LabelText { get; set; }
 class WxKit.ControlWithItems : Control, IItemContainer
@@ -1014,7 +1013,6 @@ class WxKit.ControlWithItems : Control, IItemContainer
     string StringSelection { get; set; }
     void Clear()
     void Delete(int index)
-    void Select(int index)
     void Set(IEnumerable<string> items)
     void SetItemData(int index, object? data)
     void SetString(int index, string text)
@@ -1028,17 +1026,16 @@ class WxKit.Cursor : NativeObject
     Cursor(StockCursor cursorId)
     Point HotSpot { get; }
     bool IsOk { get; }
-    static Cursor? FromFile(string fileName, BitmapType? type = null, Point hotSpot = null)
+    static Cursor? FromFile(string fileName, BitmapType? type = null, Point hotSpot = default)
 abstract class WxKit.CustomValidator : Validator
     protected CustomValidator()
     protected virtual bool OnTransferFromWindow(Window window)
     protected virtual bool OnTransferToWindow(Window window)
     protected virtual bool OnValidate(Window window, Window? parent)
 class WxKit.DC : NativeObject
-    Bitmap? AsBitmap { get; }
+    Bitmap? ToBitmap(Rect? area = null)
     Brush? Background { get; set; }
     Brush? Brush { get; set; }
-    BrushStyle BackgroundMode { get; set; }
     Color? TextBackground { get; set; }
     Color? TextForeground { get; set; }
     Font? Font { get; set; }
@@ -1070,6 +1067,7 @@ class WxKit.DC : NativeObject
     bool CanGetTextExtent { get; }
     bool CanUseTransformMatrix { get; }
     bool FloodFill(Point point, Color? color, FloodFillStyle style = FloodFillStyle.Surface)
+    bool IsBackgroundTransparent { get; set; }
     bool IsOk { get; }
     bool StretchBlit(Rect destination, DC source, Rect sourceRect, RasterOperationMode logicalFunction = RasterOperationMode.Copy, bool useMask = false, Point? sourceMask = null)
     bool TryGetClippingBox(out Rect rect)
@@ -1081,12 +1079,12 @@ class WxKit.DC : NativeObject
     int DeviceToLogicalXRel(int x)
     int DeviceToLogicalY(int y)
     int DeviceToLogicalYRel(int y)
-    int FromDip(int d)
+    int FromDip(int value)
     int LogicalToDeviceX(int x)
     int LogicalToDeviceXRel(int x)
     int LogicalToDeviceY(int y)
     int LogicalToDeviceYRel(int y)
-    int ToDip(int d)
+    int ToDip(int value)
     int[] GetPartialTextExtents(string text)
     nint NativeHandle { get; }
     void CalcBoundingBox(Point point)
@@ -1165,33 +1163,33 @@ sealed class WxKit.DataViewColumn
     Resizable = 1
     Sortable = 2
 class WxKit.DataViewCtrl : Control
-    DataViewColumn? AppendBitmapColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendBitmapColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendDateColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendDateColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendIconTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendIconTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendProgressColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendProgressColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendToggleColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendToggleColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? AppendBitmapColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? AppendBitmapColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? AppendDateColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? AppendDateColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? AppendIconTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? AppendIconTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? AppendProgressColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? AppendProgressColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? AppendTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? AppendTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? AppendToggleColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? AppendToggleColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
     DataViewColumn? CurrentColumn { get; }
     DataViewColumn? ExpanderColumn { get; set; }
     DataViewColumn? GetColumn(int position)
-    DataViewColumn? PrependBitmapColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependBitmapColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependDateColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependDateColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependIconTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependIconTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependProgressColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependProgressColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependToggleColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependToggleColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment align = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? PrependBitmapColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? PrependBitmapColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? PrependDateColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? PrependDateColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? PrependIconTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? PrependIconTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? PrependProgressColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? PrependProgressColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? PrependTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? PrependTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? PrependToggleColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? PrependToggleColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
     DataViewColumn? SortingColumn { get; }
     DataViewCtrl(Window parent, int id = -1, Point? position = null, Size? size = null, DataViewCtrlStyle style = DataViewCtrlStyle.None)
     DataViewCtrlStyle Style { get; set; }
@@ -1232,7 +1230,7 @@ class WxKit.DataViewCtrl : Control
     int CountPerPage { get; }
     int GetColumnPosition(DataViewColumn column)
     int Indent { get; set; }
-    int SelectedItemsCount { get; }
+    int SelectedItemCount { get; }
     void Collapse(DataViewItem item)
     void EditItem(DataViewItem item, DataViewColumn column)
     void EnsureVisible(DataViewItem item, DataViewColumn? column = null)
@@ -1279,10 +1277,9 @@ class WxKit.DataViewEvent : NotifyEvent
     int ProposedDropIndex { get; }
     object? Value { get; }
 class WxKit.DataViewIconText : NativeObject
+    Bitmap? Bitmap { get; set; }
     DataViewIconText(string text = "", Bitmap? bitmap = null)
-    Icon? Icon { get; set; }
     string Text { get; set; }
-    void SetBitmapBundle(Bitmap bitmap)
 readonly record struct WxKit.DataViewItem : IEquatable<DataViewItem>
     DataViewItem(nint Value)
     bool Equals(DataViewItem other)
@@ -1296,10 +1293,10 @@ readonly record struct WxKit.DataViewItem : IEquatable<DataViewItem>
     static bool op_Inequality(DataViewItem left, DataViewItem right)
     void Deconstruct(out nint Value)
 class WxKit.DataViewListCtrl : DataViewCtrl
-    DataViewColumn? AppendIconTextColumn(string label, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendProgressColumn(string label, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendTextColumn(string label, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendToggleColumn(string label, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment align = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? AppendIconTextColumn(string label, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? AppendProgressColumn(string label, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? AppendTextColumn(string label, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? AppendToggleColumn(string label, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
     DataViewItem RowToItem(int row)
     DataViewListCtrl(Window parent, int id = -1, Point? position = null, Size? size = null, DataViewCtrlStyle style = DataViewCtrlStyle.RowLines)
     bool GetToggleValue(int row, int column)
@@ -1324,17 +1321,17 @@ abstract class WxKit.DataViewModel
     bool NotifyValueChanged(DataViewItem item, int column)
     void Resort()
 class WxKit.DataViewTreeCtrl : DataViewCtrl
-    DataViewItem AppendContainer(DataViewItem parent, string text, int icon = -1, int expanded = -1, object? data = null)
+    Bitmap? GetItemExpandedIcon(DataViewItem item)
+    Bitmap? GetItemIcon(DataViewItem item)
+    DataViewItem AppendContainer(DataViewItem parent, string text, int icon = -1, int expandedIcon = -1, object? data = null)
     DataViewItem AppendItem(DataViewItem parent, string text, int icon = -1, object? data = null)
     DataViewItem GetItemParent(DataViewItem item)
     DataViewItem GetNthChild(DataViewItem parent, int position)
-    DataViewItem InsertContainer(DataViewItem parent, DataViewItem previous, string text, int icon = -1, int expanded = -1, object? data = null)
+    DataViewItem InsertContainer(DataViewItem parent, DataViewItem previous, string text, int icon = -1, int expandedIcon = -1, object? data = null)
     DataViewItem InsertItem(DataViewItem parent, DataViewItem previous, string text, int icon = -1, object? data = null)
-    DataViewItem PrependContainer(DataViewItem parent, string text, int icon = -1, int expanded = -1, object? data = null)
+    DataViewItem PrependContainer(DataViewItem parent, string text, int icon = -1, int expandedIcon = -1, object? data = null)
     DataViewItem PrependItem(DataViewItem parent, string text, int icon = -1, object? data = null)
     DataViewTreeCtrl(Window parent, int id = -1, Point? position = null, Size? size = null, DataViewCtrlStyle style = DataViewCtrlStyle.NoHeader | DataViewCtrlStyle.RowLines)
-    Icon? GetItemExpandedIcon(DataViewItem item)
-    Icon? GetItemIcon(DataViewItem item)
     bool HasImages { get; }
     bool IsContainer(DataViewItem item)
     int GetChildCount(DataViewItem parent)
@@ -1346,8 +1343,8 @@ class WxKit.DataViewTreeCtrl : DataViewCtrl
     void DeleteItem(DataViewItem item)
     void SetImages(IEnumerable<Bitmap> images)
     void SetItemData(DataViewItem item, object? data)
-    void SetItemExpandedIcon(DataViewItem item, Bitmap icon)
-    void SetItemIcon(DataViewItem item, Bitmap icon)
+    void SetItemExpandedIcon(DataViewItem item, Bitmap? icon)
+    void SetItemIcon(DataViewItem item, Bitmap? icon)
     void SetItemText(DataViewItem item, string text)
 abstract class WxKit.DataViewTreeModel : DataViewModel
     bool NotifyItemAdded(DataViewItem parent, DataViewItem item)
@@ -1587,10 +1584,10 @@ enum WxKit.DragResult : int
     None = 1
 sealed class WxKit.DropEventArgs : DragEventArgs
     Bitmap? Bitmap { get; }
+    IReadOnlyList<string>? Files { get; }
     byte[]? Data { get; }
     string? Html { get; }
     string? Text { get; }
-    string[]? Files { get; }
 class WxKit.DropFilesEvent : Event
     IReadOnlyList<string> Files { get; }
     Point Position { get; }
@@ -1652,8 +1649,8 @@ class WxKit.Event : EventArgs
     void ResumePropagation(int propagationLevel)
     void Skip(bool skip = true)
 static class WxKit.EventType
-    static EventType<ActivateEvent> Activate { get; }
     static EventType<ActivateEvent> ActivateApp { get; }
+    static EventType<ActivateEvent> Activated { get; }
     static EventType<BookCtrlEvent> ChoicebookPageChanged { get; }
     static EventType<BookCtrlEvent> ChoicebookPageChanging { get; }
     static EventType<BookCtrlEvent> ListbookPageChanged { get; }
@@ -1666,78 +1663,78 @@ static class WxKit.EventType
     static EventType<BookCtrlEvent> TreebookNodeExpanded { get; }
     static EventType<BookCtrlEvent> TreebookPageChanged { get; }
     static EventType<BookCtrlEvent> TreebookPageChanging { get; }
-    static EventType<CalendarEvent> CalendarDateActivated { get; }
-    static EventType<CalendarEvent> CalendarPageChanged { get; }
-    static EventType<CalendarEvent> CalendarSelectionChanged { get; }
-    static EventType<CalendarEvent> CalendarWeekClicked { get; }
-    static EventType<CalendarEvent> CalendarWeekDayClicked { get; }
-    static EventType<ChildFocusEvent> ChildFocus { get; }
-    static EventType<CloseEvent> CloseWindow { get; }
+    static EventType<CalendarEvent> CalendarCtrlDateActivated { get; }
+    static EventType<CalendarEvent> CalendarCtrlPageChanged { get; }
+    static EventType<CalendarEvent> CalendarCtrlSelectionChanged { get; }
+    static EventType<CalendarEvent> CalendarCtrlWeekClicked { get; }
+    static EventType<CalendarEvent> CalendarCtrlWeekDayClicked { get; }
+    static EventType<ChildFocusEvent> ChildFocused { get; }
+    static EventType<CloseEvent> Closing { get; }
     static EventType<CloseEvent> EndSession { get; }
     static EventType<CloseEvent> QueryEndSession { get; }
-    static EventType<CollapsiblePaneEvent> CollapsiblePaneChanged { get; }
-    static EventType<ColorDialogEvent> ColorChanged { get; }
-    static EventType<ColorPickerEvent> ColorPickerChanged { get; }
-    static EventType<ColorPickerEvent> ColorPickerCurrentChanged { get; }
-    static EventType<ColorPickerEvent> ColorPickerDialogCanceled { get; }
-    static EventType<CommandEvent> Button { get; }
-    static EventType<CommandEvent> CheckBox { get; }
-    static EventType<CommandEvent> CheckListBox { get; }
-    static EventType<CommandEvent> Choice { get; }
-    static EventType<CommandEvent> ComboBox { get; }
-    static EventType<CommandEvent> ComboBoxCloseUp { get; }
-    static EventType<CommandEvent> ComboBoxDropDown { get; }
+    static EventType<CollapsiblePaneEvent> CollapsiblePaneCollapsedChanged { get; }
+    static EventType<ColorDialogEvent> ColorDialogColorChanged { get; }
+    static EventType<ColorPickerEvent> ColorPickerCtrlColorChanged { get; }
+    static EventType<ColorPickerEvent> ColorPickerCtrlCurrentColorChanged { get; }
+    static EventType<ColorPickerEvent> ColorPickerCtrlDialogCanceled { get; }
+    static EventType<CommandEvent> ButtonClick { get; }
+    static EventType<CommandEvent> CheckBoxCheckedChanged { get; }
+    static EventType<CommandEvent> CheckListBoxItemCheckedChanged { get; }
+    static EventType<CommandEvent> ChoiceSelectionChanged { get; }
+    static EventType<CommandEvent> ComboBoxDropDownClosed { get; }
+    static EventType<CommandEvent> ComboBoxDropDownOpened { get; }
+    static EventType<CommandEvent> ComboBoxSelectionChanged { get; }
     static EventType<CommandEvent> CommandEnter { get; }
     static EventType<CommandEvent> CommandGotFocus { get; }
     static EventType<CommandEvent> CommandLeftClick { get; }
     static EventType<CommandEvent> CommandLeftDoubleClick { get; }
     static EventType<CommandEvent> CommandLostFocus { get; }
     static EventType<CommandEvent> CommandRightClick { get; }
-    static EventType<CommandEvent> ListBox { get; }
-    static EventType<CommandEvent> ListBoxDoubleClick { get; }
-    static EventType<CommandEvent> Menu { get; }
-    static EventType<CommandEvent> NotificationMessageAction { get; }
+    static EventType<CommandEvent> ControlTextCopy { get; }
+    static EventType<CommandEvent> ControlTextCut { get; }
+    static EventType<CommandEvent> ControlTextPaste { get; }
+    static EventType<CommandEvent> ListBoxItemDoubleClicked { get; }
+    static EventType<CommandEvent> ListBoxSelectionChanged { get; }
+    static EventType<CommandEvent> MenuItemClick { get; }
+    static EventType<CommandEvent> NotificationMessageActionSelected { get; }
     static EventType<CommandEvent> NotificationMessageClick { get; }
     static EventType<CommandEvent> NotificationMessageDismissed { get; }
-    static EventType<CommandEvent> RadioBox { get; }
-    static EventType<CommandEvent> RadioButton { get; }
-    static EventType<CommandEvent> Search { get; }
-    static EventType<CommandEvent> SearchCancel { get; }
-    static EventType<CommandEvent> Slider { get; }
-    static EventType<CommandEvent> Text { get; }
-    static EventType<CommandEvent> TextCopy { get; }
-    static EventType<CommandEvent> TextCut { get; }
+    static EventType<CommandEvent> RadioBoxSelectionChanged { get; }
+    static EventType<CommandEvent> RadioButtonSelected { get; }
+    static EventType<CommandEvent> SearchCtrlSearchCanceled { get; }
+    static EventType<CommandEvent> SearchCtrlSearchRequested { get; }
+    static EventType<CommandEvent> SliderValueChanged { get; }
+    static EventType<CommandEvent> TextChanged { get; }
+    static EventType<CommandEvent> TextCtrlMaxLengthReached { get; }
+    static EventType<CommandEvent> TextCtrlUrlClicked { get; }
     static EventType<CommandEvent> TextEnter { get; }
-    static EventType<CommandEvent> TextMaxLength { get; }
-    static EventType<CommandEvent> TextPaste { get; }
-    static EventType<CommandEvent> TextUrl { get; }
-    static EventType<CommandEvent> ToggleButton { get; }
-    static EventType<CommandEvent> Tool { get; }
-    static EventType<CommandEvent> ToolDropDown { get; }
-    static EventType<CommandEvent> ToolEnter { get; }
-    static EventType<CommandEvent> ToolRightClicked { get; }
+    static EventType<CommandEvent> ToggleButtonToggled { get; }
+    static EventType<CommandEvent> ToolBarToolClicked { get; }
+    static EventType<CommandEvent> ToolBarToolDropDown { get; }
+    static EventType<CommandEvent> ToolBarToolHovered { get; }
+    static EventType<CommandEvent> ToolBarToolRightClicked { get; }
     static EventType<ContextMenuEvent> ContextMenu { get; }
     static EventType<DataViewEvent> DataViewCacheHint { get; }
-    static EventType<DataViewEvent> DataViewColumnHeaderClick { get; }
-    static EventType<DataViewEvent> DataViewColumnHeaderRightClick { get; }
-    static EventType<DataViewEvent> DataViewColumnReordered { get; }
-    static EventType<DataViewEvent> DataViewColumnSorted { get; }
-    static EventType<DataViewEvent> DataViewItemActivated { get; }
-    static EventType<DataViewEvent> DataViewItemBeginDrag { get; }
-    static EventType<DataViewEvent> DataViewItemCollapsed { get; }
-    static EventType<DataViewEvent> DataViewItemCollapsing { get; }
-    static EventType<DataViewEvent> DataViewItemContextMenu { get; }
-    static EventType<DataViewEvent> DataViewItemDrop { get; }
-    static EventType<DataViewEvent> DataViewItemDropPossible { get; }
-    static EventType<DataViewEvent> DataViewItemEditingDone { get; }
-    static EventType<DataViewEvent> DataViewItemEditingStarted { get; }
-    static EventType<DataViewEvent> DataViewItemEditingStarting { get; }
-    static EventType<DataViewEvent> DataViewItemExpanded { get; }
-    static EventType<DataViewEvent> DataViewItemExpanding { get; }
-    static EventType<DataViewEvent> DataViewItemValueChanged { get; }
-    static EventType<DataViewEvent> DataViewSelectionChanged { get; }
-    static EventType<DateEvent> DateChanged { get; }
-    static EventType<DateEvent> TimeChanged { get; }
+    static EventType<DataViewEvent> DataViewCtrlColumnHeaderClick { get; }
+    static EventType<DataViewEvent> DataViewCtrlColumnHeaderRightClick { get; }
+    static EventType<DataViewEvent> DataViewCtrlColumnReordered { get; }
+    static EventType<DataViewEvent> DataViewCtrlColumnSorted { get; }
+    static EventType<DataViewEvent> DataViewCtrlItemActivated { get; }
+    static EventType<DataViewEvent> DataViewCtrlItemBeginDrag { get; }
+    static EventType<DataViewEvent> DataViewCtrlItemCollapsed { get; }
+    static EventType<DataViewEvent> DataViewCtrlItemCollapsing { get; }
+    static EventType<DataViewEvent> DataViewCtrlItemContextMenu { get; }
+    static EventType<DataViewEvent> DataViewCtrlItemDrop { get; }
+    static EventType<DataViewEvent> DataViewCtrlItemDropPossible { get; }
+    static EventType<DataViewEvent> DataViewCtrlItemEditingDone { get; }
+    static EventType<DataViewEvent> DataViewCtrlItemEditingStarted { get; }
+    static EventType<DataViewEvent> DataViewCtrlItemEditingStarting { get; }
+    static EventType<DataViewEvent> DataViewCtrlItemExpanded { get; }
+    static EventType<DataViewEvent> DataViewCtrlItemExpanding { get; }
+    static EventType<DataViewEvent> DataViewCtrlItemValueChanged { get; }
+    static EventType<DataViewEvent> DataViewCtrlSelectionChanged { get; }
+    static EventType<DateEvent> DatePickerCtrlDateChanged { get; }
+    static EventType<DateEvent> TimePickerCtrlTimeChanged { get; }
     static EventType<DisplayChangedEvent> DisplayChanged { get; }
     static EventType<DpiChangedEvent> DpiChanged { get; }
     static EventType<DropFilesEvent> DropFiles { get; }
@@ -1748,62 +1745,60 @@ static class WxKit.EventType
     static EventType<FileCtrlEvent> FileCtrlFilterChanged { get; }
     static EventType<FileCtrlEvent> FileCtrlFolderChanged { get; }
     static EventType<FileCtrlEvent> FileCtrlSelectionChanged { get; }
-    static EventType<FileDirPickerEvent> DirPickerChanged { get; }
-    static EventType<FileDirPickerEvent> FilePickerChanged { get; }
-    static EventType<FindDialogEvent> FindClosed { get; }
-    static EventType<FindDialogEvent> FindNextRequested { get; }
-    static EventType<FindDialogEvent> FindRequested { get; }
-    static EventType<FindDialogEvent> ReplaceAllRequested { get; }
-    static EventType<FindDialogEvent> ReplaceRequested { get; }
+    static EventType<FileDirPickerEvent> DirPickerCtrlPathChanged { get; }
+    static EventType<FileDirPickerEvent> FilePickerCtrlPathChanged { get; }
+    static EventType<FindDialogEvent> FindReplaceDialogFindClosed { get; }
+    static EventType<FindDialogEvent> FindReplaceDialogFindNextRequested { get; }
+    static EventType<FindDialogEvent> FindReplaceDialogFindRequested { get; }
+    static EventType<FindDialogEvent> FindReplaceDialogReplaceAllRequested { get; }
+    static EventType<FindDialogEvent> FindReplaceDialogReplaceRequested { get; }
     static EventType<FocusEvent> GotFocus { get; }
     static EventType<FocusEvent> LostFocus { get; }
-    static EventType<FontPickerEvent> FontPickerChanged { get; }
-    static EventType<FullScreenEvent> FullScreen { get; }
-    static EventType<HelpEvent> Help { get; }
-    static EventType<HyperlinkEvent> Hyperlink { get; }
-    static EventType<IconizeEvent> Iconize { get; }
+    static EventType<FontPickerEvent> FontPickerCtrlFontChanged { get; }
+    static EventType<FullScreenEvent> FullScreenChanged { get; }
+    static EventType<HelpEvent> HelpRequested { get; }
+    static EventType<HyperlinkEvent> HyperlinkCtrlClick { get; }
     static EventType<IdleEvent> Idle { get; }
-    static EventType<InitDialogEvent> InitDialog { get; }
-    static EventType<KeyEvent> Char { get; }
+    static EventType<InitDialogEvent> DialogInitializing { get; }
     static EventType<KeyEvent> CharHook { get; }
-    static EventType<KeyEvent> HotKey { get; }
+    static EventType<KeyEvent> CharTyped { get; }
+    static EventType<KeyEvent> HotKeyPressed { get; }
     static EventType<KeyEvent> KeyDown { get; }
     static EventType<KeyEvent> KeyUp { get; }
-    static EventType<ListEvent> ListBeginDrag { get; }
-    static EventType<ListEvent> ListBeginLabelEdit { get; }
-    static EventType<ListEvent> ListBeginRightDrag { get; }
-    static EventType<ListEvent> ListCacheHint { get; }
-    static EventType<ListEvent> ListColumnBeginDrag { get; }
-    static EventType<ListEvent> ListColumnClick { get; }
-    static EventType<ListEvent> ListColumnDragging { get; }
-    static EventType<ListEvent> ListColumnEndDrag { get; }
-    static EventType<ListEvent> ListColumnRightClick { get; }
-    static EventType<ListEvent> ListDeleteAllItems { get; }
-    static EventType<ListEvent> ListDeleteItem { get; }
-    static EventType<ListEvent> ListEndLabelEdit { get; }
-    static EventType<ListEvent> ListInsertItem { get; }
-    static EventType<ListEvent> ListItemActivated { get; }
-    static EventType<ListEvent> ListItemChecked { get; }
-    static EventType<ListEvent> ListItemDeselected { get; }
-    static EventType<ListEvent> ListItemFocused { get; }
-    static EventType<ListEvent> ListItemMiddleClick { get; }
-    static EventType<ListEvent> ListItemRightClick { get; }
-    static EventType<ListEvent> ListItemSelected { get; }
-    static EventType<ListEvent> ListItemUnchecked { get; }
-    static EventType<ListEvent> ListKeyDown { get; }
-    static EventType<LongPressEvent> LongPress { get; }
-    static EventType<MaximizeEvent> Maximize { get; }
-    static EventType<MenuEvent> MenuClose { get; }
-    static EventType<MenuEvent> MenuHighlight { get; }
-    static EventType<MenuEvent> MenuOpen { get; }
+    static EventType<ListEvent> ListCtrlAllItemsDeleted { get; }
+    static EventType<ListEvent> ListCtrlBeginDrag { get; }
+    static EventType<ListEvent> ListCtrlBeginLabelEdit { get; }
+    static EventType<ListEvent> ListCtrlBeginRightDrag { get; }
+    static EventType<ListEvent> ListCtrlCacheHint { get; }
+    static EventType<ListEvent> ListCtrlColumnBeginDrag { get; }
+    static EventType<ListEvent> ListCtrlColumnClick { get; }
+    static EventType<ListEvent> ListCtrlColumnDragging { get; }
+    static EventType<ListEvent> ListCtrlColumnEndDrag { get; }
+    static EventType<ListEvent> ListCtrlColumnRightClick { get; }
+    static EventType<ListEvent> ListCtrlEndLabelEdit { get; }
+    static EventType<ListEvent> ListCtrlItemActivated { get; }
+    static EventType<ListEvent> ListCtrlItemChecked { get; }
+    static EventType<ListEvent> ListCtrlItemDeleted { get; }
+    static EventType<ListEvent> ListCtrlItemDeselected { get; }
+    static EventType<ListEvent> ListCtrlItemFocused { get; }
+    static EventType<ListEvent> ListCtrlItemInserted { get; }
+    static EventType<ListEvent> ListCtrlItemKeyDown { get; }
+    static EventType<ListEvent> ListCtrlItemMiddleClick { get; }
+    static EventType<ListEvent> ListCtrlItemRightClick { get; }
+    static EventType<ListEvent> ListCtrlItemSelected { get; }
+    static EventType<ListEvent> ListCtrlItemUnchecked { get; }
+    static EventType<LongPressEvent> LongPressed { get; }
+    static EventType<MaximizeEvent> Maximized { get; }
+    static EventType<MenuEvent> FrameMenuClosed { get; }
+    static EventType<MenuEvent> FrameMenuHighlighted { get; }
+    static EventType<MenuEvent> FrameMenuOpened { get; }
+    static EventType<MinimizeEvent> FrameMinimized { get; }
     static EventType<MouseEvent> Aux1DoubleClick { get; }
     static EventType<MouseEvent> Aux1Down { get; }
     static EventType<MouseEvent> Aux1Up { get; }
     static EventType<MouseEvent> Aux2DoubleClick { get; }
     static EventType<MouseEvent> Aux2Down { get; }
     static EventType<MouseEvent> Aux2Up { get; }
-    static EventType<MouseEvent> EnterWindow { get; }
-    static EventType<MouseEvent> LeaveWindow { get; }
     static EventType<MouseEvent> LeftDoubleClick { get; }
     static EventType<MouseEvent> LeftDown { get; }
     static EventType<MouseEvent> LeftUp { get; }
@@ -1811,22 +1806,24 @@ static class WxKit.EventType
     static EventType<MouseEvent> MiddleDoubleClick { get; }
     static EventType<MouseEvent> MiddleDown { get; }
     static EventType<MouseEvent> MiddleUp { get; }
-    static EventType<MouseEvent> Motion { get; }
+    static EventType<MouseEvent> MouseEntered { get; }
+    static EventType<MouseEvent> MouseLeft { get; }
+    static EventType<MouseEvent> MouseMoved { get; }
     static EventType<MouseEvent> MouseWheel { get; }
     static EventType<MouseEvent> RightDoubleClick { get; }
     static EventType<MouseEvent> RightDown { get; }
     static EventType<MouseEvent> RightUp { get; }
-    static EventType<MoveEvent> Move { get; }
-    static EventType<MoveEvent> MoveEnd { get; }
-    static EventType<MoveEvent> MoveStart { get; }
+    static EventType<MoveEvent> MoveEnded { get; }
+    static EventType<MoveEvent> MoveStarted { get; }
+    static EventType<MoveEvent> Moved { get; }
     static EventType<MoveEvent> Moving { get; }
     static EventType<NavigationKeyEvent> NavigationKey { get; }
     static EventType<PaintEvent> Paint { get; }
-    static EventType<PanGestureEvent> GesturePan { get; }
-    static EventType<PowerEvent> PowerResume { get; }
+    static EventType<PanGestureEvent> Panned { get; }
+    static EventType<PowerEvent> PowerResumed { get; }
     static EventType<PowerEvent> PowerSuspended { get; }
-    static EventType<PressAndTapEvent> PressAndTap { get; }
-    static EventType<RotateGestureEvent> GestureRotate { get; }
+    static EventType<PressAndTapEvent> PressedAndTapped { get; }
+    static EventType<RotateGestureEvent> Rotated { get; }
     static EventType<ScrollEvent> ScrollBar { get; }
     static EventType<ScrollEvent> ScrollBottom { get; }
     static EventType<ScrollEvent> ScrollChanged { get; }
@@ -1837,128 +1834,128 @@ static class WxKit.EventType
     static EventType<ScrollEvent> ScrollThumbRelease { get; }
     static EventType<ScrollEvent> ScrollThumbTrack { get; }
     static EventType<ScrollEvent> ScrollTop { get; }
-    static EventType<ScrollWinEvent> ScrollWinBottom { get; }
-    static EventType<ScrollWinEvent> ScrollWinLineDown { get; }
-    static EventType<ScrollWinEvent> ScrollWinLineUp { get; }
-    static EventType<ScrollWinEvent> ScrollWinPageDown { get; }
-    static EventType<ScrollWinEvent> ScrollWinPageUp { get; }
-    static EventType<ScrollWinEvent> ScrollWinThumbRelease { get; }
-    static EventType<ScrollWinEvent> ScrollWinThumbTrack { get; }
-    static EventType<ScrollWinEvent> ScrollWinTop { get; }
+    static EventType<ScrollWinEvent> ScrolledWindowScrollWinBottom { get; }
+    static EventType<ScrollWinEvent> ScrolledWindowScrollWinLineDown { get; }
+    static EventType<ScrollWinEvent> ScrolledWindowScrollWinLineUp { get; }
+    static EventType<ScrollWinEvent> ScrolledWindowScrollWinPageDown { get; }
+    static EventType<ScrollWinEvent> ScrolledWindowScrollWinPageUp { get; }
+    static EventType<ScrollWinEvent> ScrolledWindowScrollWinThumbRelease { get; }
+    static EventType<ScrollWinEvent> ScrolledWindowScrollWinThumbTrack { get; }
+    static EventType<ScrollWinEvent> ScrolledWindowScrollWinTop { get; }
     static EventType<SetCursorEvent> CursorRequested { get; }
-    static EventType<ShowEvent> Show { get; }
-    static EventType<SizeEvent> Size { get; }
-    static EventType<SizeEvent> Sizing { get; }
-    static EventType<SpinDoubleEvent> SpinCtrlDouble { get; }
-    static EventType<SpinEvent> Spin { get; }
-    static EventType<SpinEvent> SpinCtrl { get; }
-    static EventType<SpinEvent> SpinDown { get; }
-    static EventType<SpinEvent> SpinUp { get; }
-    static EventType<SplitterEvent> SplitterDoubleClicked { get; }
-    static EventType<SplitterEvent> SplitterSashPositionChanged { get; }
-    static EventType<SplitterEvent> SplitterSashPositionChanging { get; }
-    static EventType<SplitterEvent> SplitterSashPositionResize { get; }
-    static EventType<SplitterEvent> SplitterWindowRemoved { get; }
-    static EventType<StyledTextEvent> StyledTextAutoCompCanceled { get; }
-    static EventType<StyledTextEvent> StyledTextAutoCompCharDeleted { get; }
-    static EventType<StyledTextEvent> StyledTextAutoCompCompleted { get; }
-    static EventType<StyledTextEvent> StyledTextAutoCompSelection { get; }
-    static EventType<StyledTextEvent> StyledTextAutoCompSelectionChange { get; }
-    static EventType<StyledTextEvent> StyledTextCallTipClick { get; }
-    static EventType<StyledTextEvent> StyledTextChange { get; }
-    static EventType<StyledTextEvent> StyledTextCharAdded { get; }
-    static EventType<StyledTextEvent> StyledTextClipboardCopy { get; }
-    static EventType<StyledTextEvent> StyledTextClipboardPaste { get; }
-    static EventType<StyledTextEvent> StyledTextDoubleClick { get; }
-    static EventType<StyledTextEvent> StyledTextDragOver { get; }
-    static EventType<StyledTextEvent> StyledTextDwellEnd { get; }
-    static EventType<StyledTextEvent> StyledTextDwellStart { get; }
-    static EventType<StyledTextEvent> StyledTextHotspotClick { get; }
-    static EventType<StyledTextEvent> StyledTextHotspotDoubleClick { get; }
-    static EventType<StyledTextEvent> StyledTextHotspotReleaseClick { get; }
-    static EventType<StyledTextEvent> StyledTextIndicatorClick { get; }
-    static EventType<StyledTextEvent> StyledTextIndicatorRelease { get; }
-    static EventType<StyledTextEvent> StyledTextMacroRecord { get; }
-    static EventType<StyledTextEvent> StyledTextMarginClick { get; }
-    static EventType<StyledTextEvent> StyledTextMarginRightClick { get; }
-    static EventType<StyledTextEvent> StyledTextModified { get; }
-    static EventType<StyledTextEvent> StyledTextNeedShown { get; }
-    static EventType<StyledTextEvent> StyledTextPainted { get; }
-    static EventType<StyledTextEvent> StyledTextReadOnlyModifyAttempt { get; }
-    static EventType<StyledTextEvent> StyledTextSavePointLeft { get; }
-    static EventType<StyledTextEvent> StyledTextSavePointReached { get; }
-    static EventType<StyledTextEvent> StyledTextStartDrag { get; }
-    static EventType<StyledTextEvent> StyledTextStyleNeeded { get; }
-    static EventType<StyledTextEvent> StyledTextTextDropping { get; }
-    static EventType<StyledTextEvent> StyledTextUpdateUI { get; }
-    static EventType<StyledTextEvent> StyledTextUserListSelection { get; }
-    static EventType<StyledTextEvent> StyledTextZoom { get; }
-    static EventType<SysColorChangedEvent> SysColorChanged { get; }
-    static EventType<SysMetricChangedEvent> SysMetricChanged { get; }
-    static EventType<TaskBarIconEvent> TaskBarClick { get; }
-    static EventType<TaskBarIconEvent> TaskBarLeftDoubleClick { get; }
-    static EventType<TaskBarIconEvent> TaskBarLeftDown { get; }
-    static EventType<TaskBarIconEvent> TaskBarLeftUp { get; }
-    static EventType<TaskBarIconEvent> TaskBarMove { get; }
-    static EventType<TaskBarIconEvent> TaskBarRightDoubleClick { get; }
-    static EventType<TaskBarIconEvent> TaskBarRightDown { get; }
-    static EventType<TaskBarIconEvent> TaskBarRightUp { get; }
-    static EventType<TimerEvent> Timer { get; }
+    static EventType<ShowEvent> VisibilityChanged { get; }
+    static EventType<SizeEvent> SizeChanged { get; }
+    static EventType<SizeEvent> SizeChanging { get; }
+    static EventType<SpinDoubleEvent> SpinCtrlDoubleValueChanged { get; }
+    static EventType<SpinEvent> SpinButtonSpin { get; }
+    static EventType<SpinEvent> SpinButtonSpinDown { get; }
+    static EventType<SpinEvent> SpinButtonSpinUp { get; }
+    static EventType<SpinEvent> SpinCtrlValueChanged { get; }
+    static EventType<SplitterEvent> SplitterWindowSashDoubleClicked { get; }
+    static EventType<SplitterEvent> SplitterWindowSashPositionChanged { get; }
+    static EventType<SplitterEvent> SplitterWindowSashPositionChanging { get; }
+    static EventType<SplitterEvent> SplitterWindowSashPositionResizing { get; }
+    static EventType<SplitterEvent> SplitterWindowWindowRemoved { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlAutoCompleteCanceled { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlAutoCompleteCharDeleted { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlAutoCompleteCompleted { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlAutoCompleteSelected { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlAutoCompleteSelectionChanged { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlCallTipClick { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlChanged { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlCharAdded { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlClipboardCopying { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlClipboardPasting { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlDoubleClick { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlDragOver { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlDragStarting { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlDwellEnded { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlDwellStarted { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlHotSpotClick { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlHotSpotDoubleClick { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlHotSpotReleaseClick { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlIndicatorClick { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlIndicatorReleased { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlMacroRecorded { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlMarginClick { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlMarginRightClick { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlModified { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlPainted { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlReadOnlyModifyAttempt { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlSavePointLeft { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlSavePointReached { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlShowNeeded { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlStyleNeeded { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlTextDropping { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlUIUpdated { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlUserListSelected { get; }
+    static EventType<StyledTextEvent> StyledTextCtrlZoomed { get; }
+    static EventType<SystemColorsChangedEvent> SystemColorsChanged { get; }
+    static EventType<SystemMetricChangedEvent> SystemMetricChanged { get; }
+    static EventType<TaskBarIconEvent> TaskBarIconClick { get; }
+    static EventType<TaskBarIconEvent> TaskBarIconLeftDoubleClick { get; }
+    static EventType<TaskBarIconEvent> TaskBarIconLeftDown { get; }
+    static EventType<TaskBarIconEvent> TaskBarIconLeftUp { get; }
+    static EventType<TaskBarIconEvent> TaskBarIconMouseMoved { get; }
+    static EventType<TaskBarIconEvent> TaskBarIconRightDoubleClick { get; }
+    static EventType<TaskBarIconEvent> TaskBarIconRightDown { get; }
+    static EventType<TaskBarIconEvent> TaskBarIconRightUp { get; }
+    static EventType<TimerEvent> TimerTick { get; }
     static EventType<TreeEvent> GenericDirCtrlFileActivated { get; }
     static EventType<TreeEvent> GenericDirCtrlSelectionChanged { get; }
-    static EventType<TreeEvent> TreeBeginDrag { get; }
-    static EventType<TreeEvent> TreeBeginLabelEdit { get; }
-    static EventType<TreeEvent> TreeBeginRightDrag { get; }
-    static EventType<TreeEvent> TreeDeleteItem { get; }
-    static EventType<TreeEvent> TreeEndDrag { get; }
-    static EventType<TreeEvent> TreeEndLabelEdit { get; }
-    static EventType<TreeEvent> TreeGetInfo { get; }
-    static EventType<TreeEvent> TreeItemActivated { get; }
-    static EventType<TreeEvent> TreeItemCollapsed { get; }
-    static EventType<TreeEvent> TreeItemCollapsing { get; }
-    static EventType<TreeEvent> TreeItemContextMenu { get; }
-    static EventType<TreeEvent> TreeItemExpanded { get; }
-    static EventType<TreeEvent> TreeItemExpanding { get; }
-    static EventType<TreeEvent> TreeItemGetToolTip { get; }
-    static EventType<TreeEvent> TreeItemMiddleClick { get; }
-    static EventType<TreeEvent> TreeItemRightClick { get; }
-    static EventType<TreeEvent> TreeKeyDown { get; }
-    static EventType<TreeEvent> TreeSelectionChanged { get; }
-    static EventType<TreeEvent> TreeSelectionChanging { get; }
-    static EventType<TreeEvent> TreeSetInfo { get; }
-    static EventType<TreeEvent> TreeStateImageClick { get; }
-    static EventType<TreeListEvent> TreeListColumnSorted { get; }
-    static EventType<TreeListEvent> TreeListItemActivated { get; }
-    static EventType<TreeListEvent> TreeListItemChecked { get; }
-    static EventType<TreeListEvent> TreeListItemContextMenu { get; }
-    static EventType<TreeListEvent> TreeListItemExpanded { get; }
-    static EventType<TreeListEvent> TreeListItemExpanding { get; }
-    static EventType<TreeListEvent> TreeListSelectionChanged { get; }
-    static EventType<TwoFingerTapEvent> TwoFingerTap { get; }
+    static EventType<TreeEvent> TreeCtrlBeginDrag { get; }
+    static EventType<TreeEvent> TreeCtrlBeginLabelEdit { get; }
+    static EventType<TreeEvent> TreeCtrlBeginRightDrag { get; }
+    static EventType<TreeEvent> TreeCtrlEndDrag { get; }
+    static EventType<TreeEvent> TreeCtrlEndLabelEdit { get; }
+    static EventType<TreeEvent> TreeCtrlItemActivated { get; }
+    static EventType<TreeEvent> TreeCtrlItemCollapsed { get; }
+    static EventType<TreeEvent> TreeCtrlItemCollapsing { get; }
+    static EventType<TreeEvent> TreeCtrlItemContextMenu { get; }
+    static EventType<TreeEvent> TreeCtrlItemDeleted { get; }
+    static EventType<TreeEvent> TreeCtrlItemExpanded { get; }
+    static EventType<TreeEvent> TreeCtrlItemExpanding { get; }
+    static EventType<TreeEvent> TreeCtrlItemInfoRequested { get; }
+    static EventType<TreeEvent> TreeCtrlItemInfoSet { get; }
+    static EventType<TreeEvent> TreeCtrlItemKeyDown { get; }
+    static EventType<TreeEvent> TreeCtrlItemMiddleClick { get; }
+    static EventType<TreeEvent> TreeCtrlItemRightClick { get; }
+    static EventType<TreeEvent> TreeCtrlItemToolTipRequested { get; }
+    static EventType<TreeEvent> TreeCtrlSelectionChanged { get; }
+    static EventType<TreeEvent> TreeCtrlSelectionChanging { get; }
+    static EventType<TreeEvent> TreeCtrlStateImageClick { get; }
+    static EventType<TreeListEvent> TreeListCtrlColumnSorted { get; }
+    static EventType<TreeListEvent> TreeListCtrlItemActivated { get; }
+    static EventType<TreeListEvent> TreeListCtrlItemChecked { get; }
+    static EventType<TreeListEvent> TreeListCtrlItemContextMenu { get; }
+    static EventType<TreeListEvent> TreeListCtrlItemExpanded { get; }
+    static EventType<TreeListEvent> TreeListCtrlItemExpanding { get; }
+    static EventType<TreeListEvent> TreeListCtrlSelectionChanged { get; }
+    static EventType<TwoFingerTapEvent> TwoFingerTapped { get; }
     static EventType<UpdateUIEvent> UpdateUI { get; }
     static EventType<WebViewEvent> WebViewBrowsingDataCleared { get; }
     static EventType<WebViewEvent> WebViewCreated { get; }
-    static EventType<WebViewEvent> WebViewError { get; }
     static EventType<WebViewEvent> WebViewFullScreenChanged { get; }
     static EventType<WebViewEvent> WebViewLoaded { get; }
     static EventType<WebViewEvent> WebViewNavigated { get; }
     static EventType<WebViewEvent> WebViewNavigating { get; }
-    static EventType<WebViewEvent> WebViewNewWindow { get; }
+    static EventType<WebViewEvent> WebViewNavigationFailed { get; }
     static EventType<WebViewEvent> WebViewNewWindowFeatures { get; }
+    static EventType<WebViewEvent> WebViewNewWindowRequested { get; }
     static EventType<WebViewEvent> WebViewPdfSaved { get; }
     static EventType<WebViewEvent> WebViewScriptMessageReceived { get; }
     static EventType<WebViewEvent> WebViewScriptResult { get; }
     static EventType<WebViewEvent> WebViewTitleChanged { get; }
     static EventType<WebViewEvent> WebViewWindowCloseRequested { get; }
-    static EventType<WindowModalDialogEvent> WindowModalDialogClosed { get; }
+    static EventType<WindowModalDialogEvent> DialogWindowModalClosed { get; }
     static EventType<WizardEvent> WizardBeforePageChanged { get; }
-    static EventType<WizardEvent> WizardCancel { get; }
+    static EventType<WizardEvent> WizardCanceling { get; }
     static EventType<WizardEvent> WizardFinished { get; }
     static EventType<WizardEvent> WizardHelp { get; }
     static EventType<WizardEvent> WizardPageChanged { get; }
     static EventType<WizardEvent> WizardPageChanging { get; }
     static EventType<WizardEvent> WizardPageShown { get; }
-    static EventType<ZoomGestureEvent> GestureZoom { get; }
+    static EventType<ZoomGestureEvent> Pinched { get; }
 sealed class WxKit.EventType`1<TEvent>
     int Value { get; }
 abstract class WxKit.EvtHandler
@@ -2011,12 +2008,12 @@ class WxKit.FileCtrlEvent : CommandEvent
     VerticalScrollBar = -2147483648
     WantsChars = 262144
 class WxKit.FileDialog : Dialog
-    FileDialog(Window? parent, string? message = null, string defaultDirectory = "", string defaultFile = "", string? wildcard = null, FileDialogStyle style = FileDialogStyle.Open, Point? position = null, Size? size = null)
+    FileDialog(Window? parent, string? message = null, string defaultDirectory = "", string defaultFileName = "", string? wildcard = null, FileDialogStyle style = FileDialogStyle.Open, Point? position = null, Size? size = null)
     FileDialogStyle Style { get; set; }
     IReadOnlyList<string> FileNames { get; }
     IReadOnlyList<string> Paths { get; }
     Window? ExtraControl { get; }
-    bool AddShortcut(string directory, FileDialogShortcut flags = FileDialogShortcut.0)
+    bool AddShortcut(string directory, FileDialogShortcut placement = FileDialogShortcut.Default)
     int CurrentlySelectedFilterIndex { get; }
     int FilterIndex { get; set; }
     string CurrentlySelectedFileName { get; }
@@ -2027,6 +2024,7 @@ class WxKit.FileDialog : Dialog
     string Wildcard { get; set; }
 enum WxKit.FileDialogShortcut : int
     Bottom = 2
+    Default = 0
     Top = 1
 [Flags] enum WxKit.FileDialogStyle : long
     AlwaysShowScrollBar = 8388608
@@ -2112,7 +2110,7 @@ class WxKit.FindReplaceDialog : Dialog
     None = 0
     WholeWord = 2
 class WxKit.FlexGridSizer : GridSizer
-    FlexGridSizer(int columns, Size gap = null)
+    FlexGridSizer(int columns, Size gap = default)
     FlexSizerGrowMode NonFlexibleGrowMode { get; set; }
     IReadOnlyList<int> ColumnWidths { get; }
     IReadOnlyList<int> RowHeights { get; }
@@ -2345,19 +2343,19 @@ class WxKit.Frame : TopLevelWindow
     Frame(Window? parent, string title, int id = -1, Point? position = null, Size? size = null, FrameStyle style = FrameStyle.Default)
     FrameStyle Style { get; set; }
     MenuBar? MenuBar { get; set; }
-    StatusBar? CreateStatusBar(int number = 1, StatusBarStyle style = StatusBarStyle.Default, int id = -1, string? name = null)
+    StatusBar? CreateStatusBar(int fieldCount = 1, StatusBarStyle style = StatusBarStyle.Default, int id = -1, string? name = null)
     StatusBar? StatusBar { get; set; }
     ToolBar? CreateToolBar(ToolBarStyle style = ToolBarStyle.Default, int id = -1, string? name = null)
     ToolBar? ToolBar { get; set; }
     bool ProcessCommand(int id)
-    event EventHandler<IconizeEvent>? Iconized
     event EventHandler<MenuEvent>? MenuClosed
     event EventHandler<MenuEvent>? MenuHighlighted
     event EventHandler<MenuEvent>? MenuOpened
+    event EventHandler<MinimizeEvent>? Minimized
     int StatusBarPane { get; set; }
-    void PopStatusText(int number = 0)
-    void PushStatusText(string text, int number = 0)
-    void SetStatusText(string text, int number = 0)
+    void PopStatusText(int field = 0)
+    void PushStatusText(string text, int field = 0)
+    void SetStatusText(string text, int field = 0)
     void SetStatusWidths(IEnumerable<int> widths)
     void SetWindowModality(WindowMode modality)
 [Flags] enum WxKit.FrameStyle : long
@@ -2375,12 +2373,11 @@ class WxKit.Frame : TopLevelWindow
     FloatOnParent = 8
     FullRepaintOnResize = 65536
     HorizontalScrollBar = 1073741824
-    Iconize = 16384
     Maximize = 8192
     MaximizeBox = 512
     Minimize = 16384
     MinimizeBox = 1024
-    NoTaskbar = 2
+    NoTaskBar = 2
     None = 0
     ResizeBorder = 64
     Shaped = 16
@@ -2433,7 +2430,7 @@ class WxKit.GenericDirCtrl : Control
     IReadOnlyList<string> FilePaths { get; }
     IReadOnlyList<string> Paths { get; }
     TreeCtrl? TreeCtrl { get; }
-    TreeItemId RootId { get; }
+    TreeItemId RootItem { get; }
     bool CollapsePath(string path)
     bool ExpandPath(string path)
     event EventHandler<TreeEvent>? FileActivated
@@ -2442,10 +2439,10 @@ class WxKit.GenericDirCtrl : Control
     string DefaultPath { get; set; }
     string FilePath { get; }
     string Filter { get; set; }
-    string GetPath(TreeItemId itemId)
+    string GetPath(TreeItemId item)
     string Path { get; set; }
     void CollapseTree()
-    void ReCreateTree()
+    void RecreateTree()
     void SelectPath(string path, bool select = true)
     void SelectPaths(IEnumerable<string> paths)
     void ShowHidden(bool show)
@@ -2478,12 +2475,12 @@ class WxKit.GestureEvent : Event
 static class WxKit.Gettext
     static string _(string text)
     static string _(string text, params object?[] args)
-    static string _n(string singular, string plural, long n)
-    static string _n(string singular, string plural, long n, params object?[] args)
+    static string _n(string singular, string plural, long count)
+    static string _n(string singular, string plural, long count, params object?[] args)
     static string _p(string context, string text)
     static string _p(string context, string text, params object?[] args)
-    static string _pn(string context, string singular, string plural, long n)
-    static string _pn(string context, string singular, string plural, long n, params object?[] args)
+    static string _pn(string context, string singular, string plural, long count)
+    static string _pn(string context, string singular, string plural, long count, params object?[] args)
 class WxKit.GridBagSizer : FlexGridSizer
     GridBagSizer(Size? gap = null)
     GridPosition GetItemPosition(Sizer sizer)
@@ -2494,9 +2491,9 @@ class WxKit.GridBagSizer : FlexGridSizer
     GridSpan GetItemSpan(int index)
     Size EmptyCellSize { get; set; }
     Size GetCellSize(int row, int column)
-    bool Add(Sizer sizer, GridPosition position, GridSpan? span = null, SizerFlags flags = null)
-    bool Add(Window window, GridPosition position, GridSpan? span = null, SizerFlags flags = null)
-    bool AddSpacer(Size size, GridPosition position, GridSpan? span = null, SizerFlags flags = null)
+    bool Add(Sizer sizer, GridPosition position, GridSpan? span = null, SizerFlags flags = default)
+    bool Add(Window window, GridPosition position, GridSpan? span = null, SizerFlags flags = default)
+    bool AddSpacer(Size size, GridPosition position, GridSpan? span = null, SizerFlags flags = default)
     bool CheckForIntersection(GridPosition position, GridSpan span)
     bool SetItemPosition(Sizer sizer, GridPosition position)
     bool SetItemPosition(Window window, GridPosition position)
@@ -2516,10 +2513,10 @@ readonly record struct WxKit.GridPosition : IEquatable<GridPosition>
     static bool op_Inequality(GridPosition left, GridPosition right)
     void Deconstruct(out int Row, out int Column)
 class WxKit.GridSizer : Sizer
-    GridSizer(int columns, Size gap = null)
+    GridSizer(int columns, Size gap = default)
     int Columns { get; set; }
-    int EffectiveColumnsCount { get; }
-    int EffectiveRowsCount { get; }
+    int EffectiveColumnCount { get; }
+    int EffectiveRowCount { get; }
     int HorizontalGap { get; set; }
     int Rows { get; set; }
     int VerticalGap { get; set; }
@@ -2619,12 +2616,9 @@ class WxKit.Icon : NativeObject
     nint NativeHandle { get; }
     static Icon FromBitmap(Bitmap bitmap)
     static Icon? FromFile(string fileName, BitmapType? type = null, Size? desiredSize = null)
-class WxKit.IconizeEvent : Event
-    bool IsIconized { get; }
 class WxKit.IdleEvent : Event
-    bool IsMoreRequested { get; }
+    bool IsMoreRequested { get; set; }
     static IdleMode Mode { get; set; }
-    void RequestMore(bool needMore = true)
 enum WxKit.IdleMode : int
     All = 0
     Specified = 1
@@ -2632,7 +2626,7 @@ class WxKit.Image : NativeObject
     BitmapType Type { get; set; }
     Color GetRgb(Point pixel)
     Color? MaskColor { get; set; }
-    Image(Size size, ReadOnlySpan<byte> rgb, ReadOnlySpan<byte> alpha = null)
+    Image(Size size, ReadOnlySpan<byte> rgb, ReadOnlySpan<byte> alpha = default)
     Image(Size size, bool clear = true)
     Image(int width, int height, bool clear = true)
     Image? Blur(int blurRadius)
@@ -2725,8 +2719,8 @@ enum WxKit.ImageResizeQuality : int
     Normal = 0
 class WxKit.InfoBar : Control
     InfoBar(Window parent, int id = -1, WindowStyle style = WindowStyle.None)
-    ShowEffect HideEffect { get; }
-    ShowEffect ShowEffect { get; }
+    ShowEffect HideEffect { get; set; }
+    ShowEffect ShowEffect { get; set; }
     TimeSpan EffectDuration { get; set; }
     bool HasButtonId(int buttonId)
     bool IsCheckBoxChecked { get; }
@@ -2735,7 +2729,6 @@ class WxKit.InfoBar : Control
     void AddButton(int buttonId, string label = "")
     void Dismiss()
     void RemoveButton(int buttonId)
-    void SetShowHideEffects(ShowEffect showEffect, ShowEffect hideEffect)
     void ShowCheckBox(string checkBoxText, bool isChecked)
     void ShowMessage(string message, MessageIcon icon = MessageIcon.Information)
 class WxKit.InitDialogEvent : Event
@@ -2761,7 +2754,6 @@ enum WxKit.KeyCode : int
     Cancel = 303
     Capital = 311
     Clear = 305
-    Command = 308
     Control = 308
     ControlA = 1
     ControlB = 2
@@ -2834,8 +2826,6 @@ enum WxKit.KeyCode : int
     Launch8 = 440
     Launch9 = 441
     LaunchA = 442
-    LaunchApp1 = 442
-    LaunchApp2 = 443
     LaunchB = 443
     LaunchC = 444
     LaunchD = 445
@@ -2942,7 +2932,7 @@ class WxKit.KeyEvent : Event
     bool IsNextEventAllowed { get; }
     int RawKeyCode { get; }
     int RawKeyFlags { get; }
-    void DoAllowNextEvent()
+    void AllowNextEvent()
 [Flags] enum WxKit.KeyModifiers : int
     Alt = 1
     AltGr = 3
@@ -2988,7 +2978,7 @@ class WxKit.ListBox : Control, IItemContainer
     bool IsEmpty { get; }
     bool IsSelected(int index)
     bool IsSorted { get; }
-    bool SetStringSelection(string s, bool select)
+    bool SetStringSelection(string text, bool select)
     event EventHandler<CommandEvent>? ItemDoubleClicked
     event EventHandler<CommandEvent>? SelectionChanged
     int Append(IEnumerable<string> items)
@@ -3009,7 +2999,6 @@ class WxKit.ListBox : Control, IItemContainer
     void Delete(int index)
     void Deselect(int index)
     void EnsureVisible(int index)
-    void Select(int index)
     void Set(IEnumerable<string> items)
     void SetFirstItem(int index)
     void SetFirstItem(string text)
@@ -3036,7 +3025,7 @@ class WxKit.ListBox : Control, IItemContainer
     TabTraversal = 524288
     VerticalScrollBar = -2147483648
     WantsChars = 262144
-enum WxKit.ListColumnFormat : int
+enum WxKit.ListColumnAlignment : int
     Center = 2
     Left = 0
     Right = 1
@@ -3049,7 +3038,7 @@ class WxKit.ListCtrl : Control
     Color? GetItemTextColor(int item)
     Color? TextColor { get; set; }
     Font? GetItemFont(int item)
-    IReadOnlyList<int> ColumnsOrder { get; set; }
+    IReadOnlyList<int> ColumnOrder { get; set; }
     ListCtrl(Window parent, int id = -1, Point? position = null, Size? size = null, ListCtrlStyle style = ListCtrlStyle.Icon)
     ListCtrlStyle Style { get; set; }
     ListItem? GetColumn(int column)
@@ -3078,7 +3067,7 @@ class WxKit.ListCtrl : Control
     bool SetColumn(int column, ListItem item)
     bool SetColumnWidth(int column, int width)
     bool SetItem(ListItem info)
-    bool SetItem(int index, int column, string label, int imageId = -1)
+    bool SetItem(int index, int column, string label, int image = -1)
     bool SetItemColumnImage(int item, int column, int image)
     bool SetItemData(int item, long data)
     bool SetItemImage(int item, int image, int selectedImage = -1)
@@ -3108,7 +3097,7 @@ class WxKit.ListCtrl : Control
     event EventHandler<ListEvent>? ItemRightClick
     event EventHandler<ListEvent>? ItemSelected
     event EventHandler<ListEvent>? ItemUnchecked
-    int AppendColumn(string heading, ListColumnFormat format = ListColumnFormat.Left, int width = -1)
+    int AppendColumn(string heading, ListColumnAlignment alignment = ListColumnAlignment.Left, int width = -1)
     int ColumnCount { get; }
     int CountPerPage { get; }
     int FindItem(int start, Point point, ListFindDirection direction)
@@ -3119,7 +3108,7 @@ class WxKit.ListCtrl : Control
     int GetColumnWidth(int column)
     int GetNextItem(int item, ListNextItem geometry = ListNextItem.All, ListItemState state = ListItemState.None)
     int InsertColumn(int column, ListItem info)
-    int InsertColumn(int column, string heading, ListColumnFormat format = ListColumnFormat.Left, int width = -1)
+    int InsertColumn(int column, string heading, ListColumnAlignment alignment = ListColumnAlignment.Left, int width = -1)
     int InsertItem(ListItem info)
     int InsertItem(int index, int imageIndex)
     int InsertItem(int index, string label)
@@ -3137,7 +3126,7 @@ class WxKit.ListCtrl : Control
     void CheckItem(int item, bool check)
     void ClearAll()
     void EnableAlternateRowColors(bool enable = true)
-    void EnableBellOnNoMatch(bool on = true)
+    void EnableBellOnNoMatch(bool enable = true)
     void ExtendRulesAndAlternateColor(bool extend = true)
     void RefreshItem(int item)
     void RefreshItems(int itemFrom, int itemTo)
@@ -3192,7 +3181,6 @@ class WxKit.ListEvent : NotifyEvent
     int Image { get; }
     int Index { get; }
     long Data { get; }
-    string Label { get; }
     string Text { get; }
 enum WxKit.ListFindDirection : int
     Down = 1
@@ -3203,7 +3191,7 @@ class WxKit.ListItem : NativeObject
     Color? BackgroundColor { get; set; }
     Color? TextColor { get; set; }
     Font? Font { get; set; }
-    ListColumnFormat Alignment { get; set; }
+    ListColumnAlignment Alignment { get; set; }
     ListItem()
     ListItemMask Mask { get; set; }
     ListItemState State { get; set; }
@@ -3243,11 +3231,10 @@ class WxKit.ListView : ListCtrl
     ListView(Window parent, int id = -1, Point? position = null, Size? size = null, ListCtrlStyle style = ListCtrlStyle.Report)
     bool IsSelected(int index)
     int FirstSelected { get; }
-    int FocusedItem { get; }
+    int FocusedItem { get; set; }
     int GetNextSelected(int item)
     void ClearColumnImage(int column)
-    void Focus(int index)
-    void Select(int index, bool on = true)
+    void Select(int index, bool select = true)
     void SetColumnImage(int column, int image)
 class WxKit.Listbook : BookCtrlBase
     ListView? ListView { get; }
@@ -3309,25 +3296,18 @@ class WxKit.MenuBar : Window
     Menu? Remove(int position)
     Menu? Replace(int position, Menu menu, string title)
     MenuBar(WindowStyle style = WindowStyle.None)
+    MenuItem? FindItem(int id)
     bool Append(Menu menu, string title)
     bool Insert(int position, Menu menu, string title)
     bool IsAttached { get; }
-    bool IsChecked(int id)
     bool IsEnabledTop(int position)
-    bool IsItemEnabled(int id)
     int FindMenu(string title)
     int FindMenuItem(string menuString, string itemString)
     int MenuCount { get; }
     static MenuBar? MacCommonMenuBar { get; set; }
-    string GetHelpString(int id)
-    string GetLabel(int id)
     string GetMenuLabel(int position)
     string GetMenuLabelText(int position)
-    void Check(int id, bool check)
-    void EnableItem(int id, bool enable)
     void EnableTop(int position, bool enable)
-    void SetHelpString(int id, string helpString)
-    void SetLabel(int id, string label)
     void SetMenuLabel(int position, string label)
 class WxKit.MenuEvent : Event
     Menu? Menu { get; }
@@ -3403,7 +3383,6 @@ class WxKit.MiniFrame : Frame
     CloseBox = 4096
     FullRepaintOnResize = 65536
     HorizontalScrollBar = 1073741824
-    Iconize = 16384
     Maximize = 8192
     MaximizeBox = 512
     Minimize = 16384
@@ -3415,6 +3394,8 @@ class WxKit.MiniFrame : Frame
     TabTraversal = 524288
     VerticalScrollBar = -2147483648
     WantsChars = 262144
+class WxKit.MinimizeEvent : Event
+    bool IsMinimized { get; }
 static class WxKit.Mouse
     static Point Position { get; }
 enum WxKit.MouseButton : int
@@ -3521,7 +3502,7 @@ enum WxKit.NavigationDirection : int
     Backward = 0
     Forward = 1
     FromTab = 4
-    WinChange = 2
+    WindowChange = 2
 class WxKit.NavigationKeyEvent : Event
     Window? CurrentFocus { get; }
     bool IsForward { get; }
@@ -3571,8 +3552,8 @@ sealed class WxKit.NotificationMessage : EvtHandler, IDisposable
     static TaskBarIcon? UseTaskBarIcon(TaskBarIcon icon)
     static bool MswUseToasts(string shortcutPath = "", string appId = "")
     void Dispose()
-    void SetFlags(MessageIcon flags)
     void SetIcon(Icon icon)
+    void SetIcon(MessageIcon icon)
     void SetMessage(string message)
     void SetParent(Window parent)
     void SetTitle(string title)
@@ -3761,7 +3742,6 @@ class WxKit.Pen : NativeObject
     PenJoin Join { get; set; }
     PenQuality Quality { get; set; }
     PenStyle Style { get; set; }
-    bool IsNonTransparent { get; }
     bool IsOk { get; }
     bool IsTransparent { get; }
     int Width { get; set; }
@@ -3868,13 +3848,13 @@ class WxKit.PrintData : NativeObject
     PrintMode PrintMode { get; set; }
     PrintOrientation Orientation { get; set; }
     PrintQuality Quality { get; set; }
+    Size PaperSize { get; set; }
     bool Collate { get; set; }
     bool IsColor { get; set; }
     bool IsOk { get; }
     int Copies { get; set; }
     string FileName { get; set; }
     string PrinterName { get; set; }
-    void SetPaperSize(Size size)
 class WxKit.PrintDialog : NativeObject
     PrintData? PrintData { get; }
     PrintDialog(Window parent, PrintData data)
@@ -3885,9 +3865,8 @@ class WxKit.PrintDialogData : NativeObject
     PrintData? PrintData { get; set; }
     PrintDialogData()
     PrintDialogData(PrintData printData)
-    bool AllPages { get; set; }
+    PrintRange PrintRange { get; set; }
     bool Collate { get; set; }
-    bool CurrentPage { get; set; }
     bool EnableCurrentPage { get; set; }
     bool EnableHelp { get; set; }
     bool EnablePageNumbers { get; set; }
@@ -3895,8 +3874,6 @@ class WxKit.PrintDialogData : NativeObject
     bool EnableSelection { get; set; }
     bool IsOk { get; }
     bool PrintToFile { get; set; }
-    bool Selection { get; set; }
-    bool SpecifiedPages { get; }
     int Copies { get; set; }
     int FromPage { get; set; }
     int MaxPage { get; set; }
@@ -3919,6 +3896,11 @@ enum WxKit.PrintQuality : int
     High = -1
     Low = -3
     Medium = -2
+enum WxKit.PrintRange : int
+    AllPages = 0
+    CurrentPage = 3
+    Selection = 2
+    SomePages = 1
 class WxKit.Printer : NativeObject
     PrintDialogData? PrintDialogData { get; }
     Printer(PrintDialogData? data = null)
@@ -3934,11 +3916,11 @@ abstract class WxKit.Printout : NativeObject
     Rect GetLogicalPageMarginsRect(PageSetupDialogData pageSetupData)
     Rect LogicalPageRect { get; }
     Rect LogicalPaperRect { get; }
-    Rect PaperRectPixels { get; }
+    Rect PaperRectInPixels { get; }
     Size PageSizeInMillimeters { get; }
-    Size PageSizePixels { get; }
-    Size PpiPrinter { get; }
-    Size PpiScreen { get; }
+    Size PageSizeInPixels { get; }
+    Size PrinterPpi { get; }
+    Size ScreenPpi { get; }
     bool IsPreview { get; }
     protected Printout(string title = "Printout")
     protected abstract bool OnPrintPage(int page, DC dc)
@@ -4000,13 +3982,12 @@ class WxKit.PropertySheetDialog : Dialog
 class WxKit.RadioBox : Control
     IReadOnlyList<string> Strings { get; }
     RadioBox(Window parent, string label, IEnumerable<string> choices, int id = -1, Point? position = null, Size? size = null, int majorDimension = 0, RadioBoxStyle style = RadioBoxStyle.SpecifyColumns)
-    RadioBox(Window parent, string label, int id = -1, Point? position = null, Size? size = null)
     RadioBoxStyle Style { get; set; }
     bool EnableItem(int index, bool enable = true)
     bool IsEmpty { get; }
     bool IsItemEnabled(int index)
     bool IsItemShown(int index)
-    bool ShowItem(int item, bool show = true)
+    bool ShowItem(int index, bool show = true)
     event EventHandler<CommandEvent>? SelectionChanged
     int ColumnCount { get; }
     int Count { get; }
@@ -4014,11 +3995,11 @@ class WxKit.RadioBox : Control
     int GetItemFromPoint(Point point)
     int RowCount { get; }
     int Selection { get; set; }
-    string GetItemHelpText(int item)
+    string GetItemHelpText(int index)
     string GetString(int index)
     string StringSelection { get; set; }
-    void SetItemHelpText(int item, string helpText)
-    void SetItemToolTip(int item, string text)
+    void SetItemHelpText(int index, string helpText)
+    void SetItemToolTip(int index, string text)
     void SetString(int index, string text)
 [Flags] enum WxKit.RadioBoxStyle : long
     AlwaysShowScrollBar = 8388608
@@ -4131,7 +4112,7 @@ class WxKit.RichMessageDialog : Dialog
     string NoLabel { get; }
     string OkLabel { get; set; }
     string YesLabel { get; }
-    void ShowCheckBox(string checkBoxText, bool checked = false)
+    void ShowCheckBox(string checkBoxText, bool isChecked = false)
 class WxKit.RotateGestureEvent : GestureEvent
     double RotationAngle { get; }
 enum WxKit.ScaleMode : int
@@ -4223,7 +4204,7 @@ class WxKit.ScrolledWindow : Panel
     void EnableScrolling(bool xScrolling, bool yScrolling)
     void Scroll(Point point)
     void SetScale(double xScale, double yScale)
-    void SetScrollBars(int pixelsPerUnitX, int pixelsPerUnitY, int unitsX, int unitsY, int xPosition = 0, int yPosition = 0, bool noRefresh = false)
+    void SetScrollBars(int pixelsPerUnitX, int pixelsPerUnitY, int unitsX, int unitsY, int xPosition = 0, int yPosition = 0, bool refresh = true)
     void SetScrollPageSize(Orientation orientation, int pageSize)
     void SetScrollRate(int xStep, int yStep)
     void ShowScrollBars(ScrollBarVisibility horizontal, ScrollBarVisibility vertical)
@@ -4245,9 +4226,9 @@ class WxKit.ScrolledWindow : Panel
     WantsChars = 262144
 class WxKit.SearchCtrl : Control
     Menu? Menu { get; set; }
-    Point Margins { get; set; }
     SearchCtrl(Window parent, string value = "", int id = -1, Point? position = null, Size? size = null, SearchCtrlStyle style = SearchCtrlStyle.None)
     SearchCtrlStyle Style { get; set; }
+    Size Margins { get; set; }
     bool AutoComplete(IEnumerable<string> choices)
     bool AutoCompleteDirectories()
     bool AutoCompleteFileNames()
@@ -4268,7 +4249,6 @@ class WxKit.SearchCtrl : Control
     int LastPosition { get; }
     int SelectionLength { get; set; }
     int SelectionStart { get; set; }
-    string DescriptiveText { get; set; }
     string GetRange(int from, int to)
     string Hint { get; set; }
     string SelectedText { get; }
@@ -4403,8 +4383,8 @@ class WxKit.SizeEvent : Event
 abstract class WxKit.Sizer
     bool IsDisposed { get; }
     protected override void Finalize()
-    void Add(Sizer sizer, SizerFlags flags = null)
-    void Add(Window window, SizerFlags flags = null)
+    void Add(Sizer sizer, SizerFlags flags = default)
+    void Add(Window window, SizerFlags flags = default)
     void AddSpacer(int size)
     void AddStretchSpacer(int proportion = 1)
 readonly struct WxKit.SizerFlags
@@ -4423,7 +4403,7 @@ readonly struct WxKit.SizerFlags
     SizerFlags(int proportion)
     static SizerFlags Default { get; }
 class WxKit.Slider : Control
-    Slider(Window parent, int value, int minValue, int maxValue, int id = -1, Point? position = null, Size? size = null, SliderStyle style = SliderStyle.Horizontal)
+    Slider(Window parent, int value, int min, int max, int id = -1, Point? position = null, Size? size = null, SliderStyle style = SliderStyle.Horizontal)
     SliderStyle Style { get; set; }
     event EventHandler<CommandEvent>? ValueChanged
     event EventHandler<ScrollEvent>? ScrollBottom
@@ -4446,7 +4426,7 @@ class WxKit.Slider : Control
     int Value { get; set; }
     void ClearSelection()
     void ClearTicks()
-    void SetRange(int minValue, int maxValue)
+    void SetRange(int min, int max)
     void SetSelection(int startPosition, int endPosition)
     void SetTick(int tickPosition)
 [Flags] enum WxKit.SliderStyle : long
@@ -4478,7 +4458,6 @@ class WxKit.Slider : Control
     VerticalScrollBar = -2147483648
     WantsChars = 262144
 class WxKit.Sound : NativeObject
-    bool IsOk { get; }
     bool Play(SoundFlags flags = SoundFlags.Async)
     static Sound? FromFile(string fileName)
     static Sound? FromStream(Stream stream)
@@ -4495,8 +4474,8 @@ class WxKit.SpinButton : Control
     event EventHandler<SpinEvent>? SpinDown
     event EventHandler<SpinEvent>? SpinUp
     int Increment { get; set; }
-    int Max { get; }
-    int Min { get; }
+    int Max { get; set; }
+    int Min { get; set; }
     int Value { get; set; }
     void SetRange(int min, int max)
 [Flags] enum WxKit.SpinButtonStyle : long
@@ -4519,30 +4498,28 @@ class WxKit.SpinButton : Control
     WantsChars = 262144
     Wrap = 32768
 class WxKit.SpinCtrl : Control
-    SpinCtrl(Window parent, string value = "", int id = -1, Point? position = null, Size? size = null, SpinCtrlStyle style = SpinCtrlStyle.ArrowKeys, int min = 0, int max = 100, int initial = 0)
+    SpinCtrl(Window parent, int value = 0, int min = 0, int max = 100, int id = -1, Point? position = null, Size? size = null, SpinCtrlStyle style = SpinCtrlStyle.ArrowKeys)
     SpinCtrlStyle Style { get; set; }
     event EventHandler<SpinEvent>? ValueChanged
     int Base { get; set; }
     int Increment { get; set; }
-    int Max { get; }
-    int Min { get; }
+    int Max { get; set; }
+    int Min { get; set; }
     int Value { get; set; }
-    string TextValue { get; }
-    void SetRange(int minValue, int maxValue)
+    string TextValue { get; set; }
+    void SetRange(int min, int max)
     void SetSelection(int from, int to)
-    void SetValue(string text)
 class WxKit.SpinCtrlDouble : Control
-    SpinCtrlDouble(Window parent, string value = "", int id = -1, Point? position = null, Size? size = null, SpinCtrlDoubleStyle style = SpinCtrlDoubleStyle.ArrowKeys, double min = 0, double max = 100, double initial = 0, double increment = 1)
+    SpinCtrlDouble(Window parent, double value = 0, double min = 0, double max = 100, double increment = 1, int id = -1, Point? position = null, Size? size = null, SpinCtrlDoubleStyle style = SpinCtrlDoubleStyle.ArrowKeys)
     SpinCtrlDoubleStyle Style { get; set; }
     double Increment { get; set; }
-    double Max { get; }
-    double Min { get; }
+    double Max { get; set; }
+    double Min { get; set; }
     double Value { get; set; }
     event EventHandler<SpinDoubleEvent>? ValueChanged
     int Digits { get; set; }
-    string TextValue { get; }
-    void SetRange(double minValue, double maxValue)
-    void SetValue(string text)
+    string TextValue { get; set; }
+    void SetRange(double min, double max)
 [Flags] enum WxKit.SpinCtrlDoubleStyle : long
     AlignCenterHorizontal = 256
     AlignRight = 512
@@ -4586,7 +4563,6 @@ class WxKit.SpinCtrlDouble : Control
 class WxKit.SpinDoubleEvent : NotifyEvent
     double Value { get; }
 class WxKit.SpinEvent : NotifyEvent
-    int Value { get; }
 enum WxKit.SplitMode : int
     Horizontal = 1
     Vertical = 2
@@ -4639,7 +4615,6 @@ class WxKit.SplitterWindow : Window
     PermitUnsplit = 64
     TabTraversal = 524288
     ThreeD = 768
-    ThreeDBorder = 512
     ThreeDSash = 256
     VerticalScrollBar = -2147483648
     WantsChars = 262144
@@ -4692,7 +4667,6 @@ static class WxKit.StandardId
     const int HelpProcedures = 5019
     const int HelpSearch = 5017
     const int Home = 5122
-    const int IconizeFrame = 5205
     const int Ignore = 5117
     const int Indent = 5133
     const int Index = 5125
@@ -4707,12 +4681,11 @@ static class WxKit.StandardId
     const int MaximizeFrame = 5204
     const int MdiWindowArrangeIcons = 5233
     const int MdiWindowCascade = 5230
-    const int MdiWindowFirst = 5230
-    const int MdiWindowLast = 5235
     const int MdiWindowNext = 5235
     const int MdiWindowPrevious = 5234
     const int MdiWindowTileHorizontal = 5231
     const int MdiWindowTileVertical = 5232
+    const int MinimizeFrame = 5205
     const int More = 5109
     const int MoveFrame = 5202
     const int Network = 5152
@@ -4925,7 +4898,7 @@ static class WxKit.StyledText
     const int A68kExtInstruction = 8
     const int A68kIdentifier = 14
     const int A68kLabel = 12
-    const int A68kMacroArg = 11
+    const int A68kMacroArgument = 11
     const int A68kMacroDeclaration = 15
     const int A68kNumberBin = 3
     const int A68kNumberDec = 2
@@ -4947,21 +4920,6 @@ static class WxKit.StyledText
     const int AbaqusStarCommand = 10
     const int AbaqusString = 4
     const int AbaqusWord = 6
-    const int AblAnnotation = 13
-    const int AblBlock = 8
-    const int AblCharacter = 4
-    const int AblComment = 10
-    const int AblDefault = 0
-    const int AblEnd = 9
-    const int AblIdentifier = 7
-    const int AblLineComment = 12
-    const int AblNumber = 1
-    const int AblOperator = 6
-    const int AblPreprocessor = 5
-    const int AblString = 3
-    const int AblTaskMarker = 11
-    const int AblTypedAnnotation = 14
-    const int AblWord = 2
     const int AdaCharacter = 5
     const int AdaCharacterEol = 6
     const int AdaCommentLine = 10
@@ -4990,12 +4948,12 @@ static class WxKit.StyledText
     const int ApdlStarCommand = 10
     const int ApdlString = 4
     const int ApdlWord = 6
-    const int AsciiDocAttrib = 21
-    const int AsciiDocAttribVal = 22
+    const int AsciiDocAttribute = 21
+    const int AsciiDocAttributeValue = 22
     const int AsciiDocBlockQuote = 13
-    const int AsciiDocCodeBk = 15
+    const int AsciiDocCodeBlock = 15
     const int AsciiDocComment = 17
-    const int AsciiDocCommentBk = 18
+    const int AsciiDocCommentBlock = 18
     const int AsciiDocDefault = 0
     const int AsciiDocEm1 = 3
     const int AsciiDocEm2 = 4
@@ -5007,10 +4965,10 @@ static class WxKit.StyledText
     const int AsciiDocHeader6 = 10
     const int AsciiDocLink = 14
     const int AsciiDocLiteral = 19
-    const int AsciiDocLiteralBk = 20
+    const int AsciiDocLiteralBlock = 20
     const int AsciiDocMacro = 23
     const int AsciiDocOlistItem = 12
-    const int AsciiDocPassBk = 16
+    const int AsciiDocPassBlock = 16
     const int AsciiDocStrong1 = 1
     const int AsciiDocStrong2 = 2
     const int AsciiDocUlistItem = 11
@@ -5042,18 +5000,18 @@ static class WxKit.StyledText
     const int Asn1Scalar = 5
     const int Asn1String = 3
     const int Asn1Type = 9
-    const int AsyCharacter = 6
-    const int AsyComment = 1
-    const int AsyCommentLine = 2
-    const int AsyCommentLineDoc = 10
-    const int AsyDefault = 0
-    const int AsyIdentifier = 8
-    const int AsyNumber = 3
-    const int AsyOperator = 7
-    const int AsyString = 5
-    const int AsyStringEol = 9
-    const int AsyWord = 4
-    const int AsyWord2 = 11
+    const int AsymptoteCharacter = 6
+    const int AsymptoteComment = 1
+    const int AsymptoteCommentLine = 2
+    const int AsymptoteCommentLineDoc = 10
+    const int AsymptoteDefault = 0
+    const int AsymptoteIdentifier = 8
+    const int AsymptoteNumber = 3
+    const int AsymptoteOperator = 7
+    const int AsymptoteString = 5
+    const int AsymptoteStringEol = 9
+    const int AsymptoteWord = 4
+    const int AsymptoteWord2 = 11
     const int Au3ComObj = 14
     const int Au3Comment = 1
     const int Au3CommentBlock = 2
@@ -5099,35 +5057,12 @@ static class WxKit.StyledText
     const int AvsPlugin = 11
     const int AvsString = 7
     const int AvsTripleString = 8
-    const int AvsUserDfn = 14
-    const int BAsm = 14
-    const int BBinNumber = 18
-    const int BComment = 1
-    const int BCommentBlock = 19
-    const int BConstant = 13
-    const int BDate = 8
-    const int BDefault = 0
-    const int BDocBlock = 21
-    const int BDocKeyword = 22
-    const int BDocLine = 20
-    const int BError = 16
-    const int BHexNumber = 17
-    const int BIdentifier = 7
-    const int BKeyword = 3
-    const int BKeyword2 = 10
-    const int BKeyword3 = 11
-    const int BKeyword4 = 12
-    const int BLabel = 15
-    const int BNumber = 2
-    const int BOperator = 6
-    const int BPreprocessor = 5
-    const int BString = 4
-    const int BStringEol = 9
+    const int AvsUserDefinedFunction = 14
     const int BaanComment = 1
     const int BaanCommentDoc = 2
     const int BaanDefault = 0
-    const int BaanDefinedef = 24
-    const int BaanDomdef = 21
+    const int BaanDefineDefinition = 24
+    const int BaanDomainDefinition = 21
     const int BaanFuncDef = 22
     const int BaanFunction = 20
     const int BaanIdentifier = 8
@@ -5148,15 +5083,52 @@ static class WxKit.StyledText
     const int BaanWord7 = 15
     const int BaanWord8 = 16
     const int BaanWord9 = 17
-    const int BatAfterLabel = 8
-    const int BatCommand = 5
-    const int BatComment = 1
-    const int BatDefault = 0
-    const int BatHide = 4
-    const int BatIdentifier = 6
-    const int BatLabel = 3
-    const int BatOperator = 7
-    const int BatWord = 2
+    const int BashBackticks = 11
+    const int BashCharacter = 6
+    const int BashCommentLine = 2
+    const int BashDefault = 0
+    const int BashError = 1
+    const int BashHereDelimiter = 12
+    const int BashHereQ = 13
+    const int BashIdentifier = 8
+    const int BashNumber = 3
+    const int BashOperator = 7
+    const int BashParameter = 10
+    const int BashScalar = 9
+    const int BashString = 5
+    const int BashWord = 4
+    const int BasicAsm = 14
+    const int BasicBinNumber = 18
+    const int BasicComment = 1
+    const int BasicCommentBlock = 19
+    const int BasicConstant = 13
+    const int BasicDate = 8
+    const int BasicDefault = 0
+    const int BasicDocBlock = 21
+    const int BasicDocKeyword = 22
+    const int BasicDocLine = 20
+    const int BasicError = 16
+    const int BasicHexNumber = 17
+    const int BasicIdentifier = 7
+    const int BasicKeyword = 3
+    const int BasicKeyword2 = 10
+    const int BasicKeyword3 = 11
+    const int BasicKeyword4 = 12
+    const int BasicLabel = 15
+    const int BasicNumber = 2
+    const int BasicOperator = 6
+    const int BasicPreprocessor = 5
+    const int BasicString = 4
+    const int BasicStringEol = 9
+    const int BatchAfterLabel = 8
+    const int BatchCommand = 5
+    const int BatchComment = 1
+    const int BatchDefault = 0
+    const int BatchHide = 4
+    const int BatchIdentifier = 6
+    const int BatchLabel = 3
+    const int BatchOperator = 7
+    const int BatchWord = 2
     const int BibTexComment = 6
     const int BibTexDefault = 0
     const int BibTexEntry = 1
@@ -5164,18 +5136,6 @@ static class WxKit.StyledText
     const int BibTexParameter = 4
     const int BibTexUnknownEntry = 2
     const int BibTexValue = 5
-    const int CCharacter = 7
-    const int CComment = 1
-    const int CCommentDoc = 3
-    const int CCommentDocKeyword = 17
-    const int CCommentDocKeywordError = 18
-    const int CCommentLine = 2
-    const int CCommentLineDoc = 15
-    const int CDefault = 0
-    const int CEscapeSequence = 27
-    const int CGlobalClass = 19
-    const int CHashQuotedString = 22
-    const int CIdentifier = 11
     const int CMakeCommands = 5
     const int CMakeComment = 1
     const int CMakeDefault = 0
@@ -5184,29 +5144,13 @@ static class WxKit.StyledText
     const int CMakeMacroDef = 12
     const int CMakeNumber = 14
     const int CMakeParameters = 6
-    const int CMakeStringDq = 2
-    const int CMakeStringLq = 3
-    const int CMakeStringRq = 4
-    const int CMakeStringVar = 13
+    const int CMakeStringDoubleQuoted = 2
+    const int CMakeStringLeftQuoted = 3
+    const int CMakeStringRightQuoted = 4
+    const int CMakeStringVariable = 13
     const int CMakeUserDefined = 8
     const int CMakeVariable = 7
     const int CMakeWhileDef = 9
-    const int CNumber = 4
-    const int COperator = 10
-    const int CPreprocessor = 9
-    const int CPreprocessorComment = 23
-    const int CPreprocessorCommentDoc = 24
-    const int CRegex = 14
-    const int CString = 6
-    const int CStringEol = 12
-    const int CStringRaw = 20
-    const int CTaskMarker = 26
-    const int CTripleVerbatim = 21
-    const int CUserLiteral = 25
-    const int CUuid = 8
-    const int CVerbatim = 13
-    const int CWord = 5
-    const int CWord2 = 16
     const int CamlChar = 9
     const int CamlComment = 12
     const int CamlComment1 = 13
@@ -5217,7 +5161,7 @@ static class WxKit.StyledText
     const int CamlKeyword = 3
     const int CamlKeyword2 = 4
     const int CamlKeyword3 = 5
-    const int CamlLineNum = 6
+    const int CamlLineNumber = 6
     const int CamlNumber = 8
     const int CamlOperator = 7
     const int CamlString = 11
@@ -5301,12 +5245,40 @@ static class WxKit.StyledText
     const int ConfParameter = 5
     const int ConfString = 6
     const int CpUtf8 = 65001
+    const int CppCharacter = 7
+    const int CppComment = 1
+    const int CppCommentDoc = 3
+    const int CppCommentDocKeyword = 17
+    const int CppCommentDocKeywordError = 18
+    const int CppCommentLine = 2
+    const int CppCommentLineDoc = 15
+    const int CppDefault = 0
+    const int CppEscapeSequence = 27
+    const int CppGlobalClass = 19
+    const int CppHashQuotedString = 22
+    const int CppIdentifier = 11
+    const int CppNumber = 4
+    const int CppOperator = 10
+    const int CppPreprocessor = 9
+    const int CppPreprocessorComment = 23
+    const int CppPreprocessorCommentDoc = 24
+    const int CppRegex = 14
+    const int CppString = 6
+    const int CppStringEol = 12
+    const int CppStringRaw = 20
+    const int CppTaskMarker = 26
+    const int CppTripleVerbatim = 21
+    const int CppUserLiteral = 25
+    const int CppUuid = 8
+    const int CppVerbatim = 13
+    const int CppWord = 5
+    const int CppWord2 = 16
     const int CsoundArateVariable = 11
     const int CsoundComment = 1
     const int CsoundCommentBlock = 9
     const int CsoundDefault = 0
     const int CsoundGlobalVariable = 14
-    const int CsoundHeaderStmt = 7
+    const int CsoundHeaderStatement = 7
     const int CsoundIdentifier = 5
     const int CsoundInstr = 4
     const int CsoundIrateVariable = 13
@@ -5314,7 +5286,7 @@ static class WxKit.StyledText
     const int CsoundNumber = 2
     const int CsoundOpcode = 6
     const int CsoundOperator = 3
-    const int CsoundParam = 10
+    const int CsoundParameter = 10
     const int CsoundStringEol = 15
     const int CsoundUserKeyword = 8
     const int CssAttribute = 16
@@ -5373,40 +5345,40 @@ static class WxKit.StyledText
     const int DartIdentifier = 14
     const int DartIdentifierString = 15
     const int DartKey = 21
-    const int DartKwPrimary = 23
-    const int DartKwSecondary = 24
-    const int DartKwTertiary = 25
-    const int DartKwType = 26
+    const int DartKeywordPrimary = 23
+    const int DartKeywordSecondary = 24
+    const int DartKeywordTertiary = 25
+    const int DartKeywordType = 26
     const int DartMetadata = 22
     const int DartNumber = 20
     const int DartOperator = 16
     const int DartOperatorString = 17
-    const int DartRawStringDq = 10
-    const int DartRawStringSq = 9
-    const int DartStringDq = 6
+    const int DartRawStringDoubleQuoted = 10
+    const int DartRawStringSingleQuoted = 9
+    const int DartStringDoubleQuoted = 6
     const int DartStringEol = 27
-    const int DartStringSq = 5
+    const int DartStringSingleQuoted = 5
     const int DartSymbolIdentifier = 18
     const int DartSymbolOperator = 19
-    const int DartTripleRawStringDq = 12
-    const int DartTripleRawStringSq = 11
-    const int DartTripleStringDq = 8
-    const int DartTripleStringSq = 7
-    const int DfCommentLine = 4
-    const int DfDefault = 0
-    const int DfHexNumber = 8
-    const int DfIcode = 14
-    const int DfIdentifier = 1
-    const int DfImage = 3
-    const int DfMetaTag = 2
-    const int DfNumber = 7
-    const int DfOperator = 13
-    const int DfPreprocessor = 5
-    const int DfPreprocessor2 = 6
-    const int DfScopeWord = 12
-    const int DfString = 10
-    const int DfStringEol = 11
-    const int DfWord = 9
+    const int DartTripleRawStringDoubleQuoted = 12
+    const int DartTripleRawStringSingleQuoted = 11
+    const int DartTripleStringDoubleQuoted = 8
+    const int DartTripleStringSingleQuoted = 7
+    const int DataFlexCommentLine = 4
+    const int DataFlexDefault = 0
+    const int DataFlexHexNumber = 8
+    const int DataFlexIcode = 14
+    const int DataFlexIdentifier = 1
+    const int DataFlexImage = 3
+    const int DataFlexMetaTag = 2
+    const int DataFlexNumber = 7
+    const int DataFlexOperator = 13
+    const int DataFlexPreprocessor = 5
+    const int DataFlexPreprocessor2 = 6
+    const int DataFlexScopeWord = 12
+    const int DataFlexString = 10
+    const int DataFlexStringEol = 11
+    const int DataFlexWord = 9
     const int DiffAdded = 6
     const int DiffChanged = 7
     const int DiffCommand = 2
@@ -5468,16 +5440,15 @@ static class WxKit.StyledText
     const int EclWord3 = 20
     const int EclWord4 = 21
     const int EclWord5 = 22
-    const int EdiBadSegment = 8
-    const int EdiDefault = 0
-    const int EdiSegmentEnd = 2
-    const int EdiSegmentStart = 1
-    const int EdiSepComposite = 4
-    const int EdiSepElement = 3
-    const int EdiSepRelease = 5
-    const int EdiUna = 6
-    const int EdiUnh = 7
-    const int EffQualityMask = 15
+    const int EdifactBadSegment = 8
+    const int EdifactDefault = 0
+    const int EdifactSegmentEnd = 2
+    const int EdifactSegmentStart = 1
+    const int EdifactSepComposite = 4
+    const int EdifactSepElement = 3
+    const int EdifactSepRelease = 5
+    const int EdifactUna = 6
+    const int EdifactUnh = 7
     const int EiffelCharacter = 5
     const int EiffelCommentLine = 1
     const int EiffelDefault = 0
@@ -5507,55 +5478,55 @@ static class WxKit.StyledText
     const int ErlangNodeNameQuoted = 21
     const int ErlangNumber = 3
     const int ErlangOperator = 6
-    const int ErlangPreproc = 12
+    const int ErlangPreprocessor = 12
     const int ErlangRecord = 11
     const int ErlangRecordQuoted = 20
     const int ErlangString = 5
     const int ErlangUnknown = 31
     const int ErlangVariable = 2
-    const int ErrAbsf = 18
-    const int ErrBash = 26
-    const int ErrBorland = 5
-    const int ErrCmd = 4
-    const int ErrCtag = 9
-    const int ErrDefault = 0
-    const int ErrDiffAddition = 11
-    const int ErrDiffChanged = 10
-    const int ErrDiffDeletion = 12
-    const int ErrDiffMessage = 13
-    const int ErrElf = 15
-    const int ErrEsBlack = 40
-    const int ErrEsBlue = 44
-    const int ErrEsBrightBlue = 52
-    const int ErrEsBrightCyan = 54
-    const int ErrEsBrightGreen = 50
-    const int ErrEsBrightMagenta = 53
-    const int ErrEsBrightRed = 49
-    const int ErrEsBrown = 43
-    const int ErrEsCyan = 46
-    const int ErrEsDarkGray = 48
-    const int ErrEsGray = 47
-    const int ErrEsGreen = 42
-    const int ErrEsMagenta = 45
-    const int ErrEsRed = 41
-    const int ErrEsWhite = 55
-    const int ErrEsYellow = 51
-    const int ErrEscapeSequence = 23
-    const int ErrEscapeSequenceUnknown = 24
-    const int ErrGcc = 2
-    const int ErrGccExcerpt = 25
-    const int ErrGccIncludedFrom = 22
-    const int ErrIfc = 16
-    const int ErrIfort = 17
-    const int ErrJavaStack = 20
-    const int ErrLua = 8
-    const int ErrMs = 3
-    const int ErrNet = 7
-    const int ErrPerl = 6
-    const int ErrPhp = 14
-    const int ErrPython = 1
-    const int ErrTidy = 19
-    const int ErrValue = 21
+    const int ErrorListAbsf = 18
+    const int ErrorListBash = 26
+    const int ErrorListBorland = 5
+    const int ErrorListCommand = 4
+    const int ErrorListCtag = 9
+    const int ErrorListDefault = 0
+    const int ErrorListDiffAddition = 11
+    const int ErrorListDiffChanged = 10
+    const int ErrorListDiffDeletion = 12
+    const int ErrorListDiffMessage = 13
+    const int ErrorListElf = 15
+    const int ErrorListEscapeSequence = 23
+    const int ErrorListEscapeSequenceBlack = 40
+    const int ErrorListEscapeSequenceBlue = 44
+    const int ErrorListEscapeSequenceBrightBlue = 52
+    const int ErrorListEscapeSequenceBrightCyan = 54
+    const int ErrorListEscapeSequenceBrightGreen = 50
+    const int ErrorListEscapeSequenceBrightMagenta = 53
+    const int ErrorListEscapeSequenceBrightRed = 49
+    const int ErrorListEscapeSequenceBrown = 43
+    const int ErrorListEscapeSequenceCyan = 46
+    const int ErrorListEscapeSequenceDarkGray = 48
+    const int ErrorListEscapeSequenceGray = 47
+    const int ErrorListEscapeSequenceGreen = 42
+    const int ErrorListEscapeSequenceMagenta = 45
+    const int ErrorListEscapeSequenceRed = 41
+    const int ErrorListEscapeSequenceUnknown = 24
+    const int ErrorListEscapeSequenceWhite = 55
+    const int ErrorListEscapeSequenceYellow = 51
+    const int ErrorListGcc = 2
+    const int ErrorListGccExcerpt = 25
+    const int ErrorListGccIncludedFrom = 22
+    const int ErrorListIfc = 16
+    const int ErrorListIfort = 17
+    const int ErrorListJavaStack = 20
+    const int ErrorListLua = 8
+    const int ErrorListMs = 3
+    const int ErrorListNet = 7
+    const int ErrorListPerl = 6
+    const int ErrorListPhp = 14
+    const int ErrorListPython = 1
+    const int ErrorListTidy = 19
+    const int ErrorListValue = 21
     const int EscapeSequenceBlackBlack = 10
     const int EscapeSequenceBlackBlue = 55
     const int EscapeSequenceBlackCyan = 73
@@ -5732,15 +5703,6 @@ static class WxKit.StyledText
     const int EscriptWord = 5
     const int EscriptWord2 = 10
     const int EscriptWord3 = 11
-    const int FComment = 1
-    const int FContinuation = 14
-    const int FDefault = 0
-    const int FIdentifier = 7
-    const int FLabel = 13
-    const int FNumber = 2
-    const int FOperator = 6
-    const int FOperator2 = 12
-    const int FPreprocessor = 11
     const int FSharpAttribute = 18
     const int FSharpCharacter = 14
     const int FSharpComment = 8
@@ -5753,7 +5715,7 @@ static class WxKit.StyledText
     const int FSharpKeyword3 = 3
     const int FSharpKeyword4 = 4
     const int FSharpKeyword5 = 5
-    const int FSharpLineNum = 11
+    const int FSharpLineNumber = 11
     const int FSharpNumber = 13
     const int FSharpOperator = 12
     const int FSharpPreprocessor = 10
@@ -5761,17 +5723,42 @@ static class WxKit.StyledText
     const int FSharpQuotation = 17
     const int FSharpString = 15
     const int FSharpVerbatim = 16
-    const int FString1 = 3
-    const int FString2 = 4
-    const int FStringEol = 5
-    const int FWord = 8
-    const int FWord2 = 9
-    const int FWord3 = 10
+    const int FlagshipComment = 1
+    const int FlagshipCommentDoc = 3
+    const int FlagshipCommentDocC = 22
+    const int FlagshipCommentDocKeyword = 5
+    const int FlagshipCommentDocKeywordError = 6
+    const int FlagshipCommentLine = 2
+    const int FlagshipCommentLineDoc = 4
+    const int FlagshipCommentLineDocC = 23
+    const int FlagshipConstant = 18
+    const int FlagshipDate = 16
+    const int FlagshipDefault = 0
+    const int FlagshipDefaultC = 21
+    const int FlagshipDisabledCode = 20
+    const int FlagshipIdentifier = 15
+    const int FlagshipIdentifierC = 30
+    const int FlagshipKeyword = 7
+    const int FlagshipKeyword2 = 8
+    const int FlagshipKeyword2C = 25
+    const int FlagshipKeyword3 = 9
+    const int FlagshipKeyword4 = 10
+    const int FlagshipKeywordC = 24
+    const int FlagshipNumber = 11
+    const int FlagshipNumberC = 26
+    const int FlagshipOperator = 14
+    const int FlagshipOperatorC = 29
+    const int FlagshipPreprocessor = 13
+    const int FlagshipPreprocessorC = 28
+    const int FlagshipString = 12
+    const int FlagshipStringC = 27
+    const int FlagshipStringEol = 17
+    const int FlagshipStringEolC = 31
+    const int FlagshipWordOperator = 19
     const int FoldLevelBase = 1024
     const int FoldLevelHeaderFlag = 8192
     const int FoldLevelNumberMask = 4095
     const int FoldLevelWhiteFlag = 4096
-    const int FontSizeMultiplier = 100
     const int ForthComment = 1
     const int ForthCommentMl = 2
     const int ForthControl = 4
@@ -5784,38 +5771,38 @@ static class WxKit.StyledText
     const int ForthPreWord1 = 7
     const int ForthPreWord2 = 8
     const int ForthString = 10
-    const int FsComment = 1
-    const int FsCommentDoc = 3
-    const int FsCommentDocC = 22
-    const int FsCommentDocKeyword = 5
-    const int FsCommentDocKeywordError = 6
-    const int FsCommentLine = 2
-    const int FsCommentLineDoc = 4
-    const int FsCommentLineDocC = 23
-    const int FsConstant = 18
-    const int FsDate = 16
-    const int FsDefault = 0
-    const int FsDefaultC = 21
-    const int FsDisabledCode = 20
-    const int FsIdentifier = 15
-    const int FsIdentifierC = 30
-    const int FsKeyword = 7
-    const int FsKeyword2 = 8
-    const int FsKeyword2C = 25
-    const int FsKeyword3 = 9
-    const int FsKeyword4 = 10
-    const int FsKeywordC = 24
-    const int FsNumber = 11
-    const int FsNumberC = 26
-    const int FsOperator = 14
-    const int FsOperatorC = 29
-    const int FsPreprocessor = 13
-    const int FsPreprocessorC = 28
-    const int FsString = 12
-    const int FsStringC = 27
-    const int FsStringEol = 17
-    const int FsStringEolC = 31
-    const int FsWordOperator = 19
+    const int FortranComment = 1
+    const int FortranContinuation = 14
+    const int FortranDefault = 0
+    const int FortranIdentifier = 7
+    const int FortranLabel = 13
+    const int FortranNumber = 2
+    const int FortranOperator = 6
+    const int FortranOperator2 = 12
+    const int FortranPreprocessor = 11
+    const int FortranString1 = 3
+    const int FortranString2 = 4
+    const int FortranStringEol = 5
+    const int FortranWord = 8
+    const int FortranWord2 = 9
+    const int FortranWord3 = 10
+    const int GDScriptAnnotation = 15
+    const int GDScriptCharacter = 4
+    const int GDScriptClassName = 8
+    const int GDScriptCommentBlock = 12
+    const int GDScriptCommentLine = 1
+    const int GDScriptDefault = 0
+    const int GDScriptFunctionName = 9
+    const int GDScriptIdentifier = 11
+    const int GDScriptNodePath = 16
+    const int GDScriptNumber = 2
+    const int GDScriptOperator = 10
+    const int GDScriptString = 3
+    const int GDScriptStringEol = 13
+    const int GDScriptTriple = 6
+    const int GDScriptTripleDouble = 7
+    const int GDScriptWord = 5
+    const int GDScriptWord2 = 14
     const int GapChar = 7
     const int GapComment = 9
     const int GapDefault = 0
@@ -5828,104 +5815,39 @@ static class WxKit.StyledText
     const int GapOperator = 8
     const int GapString = 6
     const int GapStringEol = 11
-    const int GcAttribute = 5
-    const int GcCommand = 7
-    const int GcCommentBlock = 2
-    const int GcCommentLine = 1
-    const int GcControl = 6
-    const int GcDefault = 0
-    const int GcEvent = 4
-    const int GcGlobal = 3
-    const int GcOperator = 9
-    const int GcString = 8
-    const int GdAnnotation = 15
-    const int GdCharacter = 4
-    const int GdClassName = 8
-    const int GdCommentBlock = 12
-    const int GdCommentLine = 1
-    const int GdDefault = 0
-    const int GdFuncName = 9
-    const int GdIdentifier = 11
-    const int GdNodePath = 16
-    const int GdNumber = 2
-    const int GdOperator = 10
-    const int GdString = 3
-    const int GdStringEol = 13
-    const int GdTriple = 6
-    const int GdTripleDouble = 7
-    const int GdWord = 5
-    const int GdWord2 = 14
-    const int HAsp = 15
-    const int HAspat = 16
-    const int HAttribute = 3
-    const int HAttributeUnknown = 4
-    const int HCdata = 17
-    const int HComment = 9
-    const int HDefault = 0
-    const int HDoubleString = 6
-    const int HEntity = 10
-    const int HNumber = 5
-    const int HOther = 8
-    const int HQuestion = 18
-    const int HScript = 14
-    const int HSgml1stParam = 23
-    const int HSgml1stParamComment = 30
-    const int HSgmlBlockDefault = 31
-    const int HSgmlCommand = 22
-    const int HSgmlComment = 29
-    const int HSgmlDefault = 21
-    const int HSgmlDoubleString = 24
-    const int HSgmlEntity = 28
-    const int HSgmlError = 26
-    const int HSgmlSimpleString = 25
-    const int HSgmlSpecial = 27
-    const int HSingleString = 7
-    const int HTag = 1
-    const int HTagEnd = 11
-    const int HTagUnknown = 2
-    const int HValue = 19
-    const int HXccomment = 20
-    const int HXmlEnd = 13
-    const int HXmlStart = 12
-    const int HaCapital = 8
-    const int HaCharacter = 5
-    const int HaClass = 6
-    const int HaCommentBlock = 14
-    const int HaCommentBlock2 = 15
-    const int HaCommentBlock3 = 16
-    const int HaCommentLine = 13
-    const int HaData = 9
-    const int HaDefault = 0
-    const int HaIdentifier = 1
-    const int HaImport = 10
-    const int HaInstance = 12
-    const int HaKeyword = 2
-    const int HaLiterateCodeDelim = 22
-    const int HaLiterateComment = 21
-    const int HaModule = 7
-    const int HaNumber = 3
-    const int HaOperator = 11
-    const int HaPragma = 17
-    const int HaPreprocessor = 18
-    const int HaReservedOperator = 20
-    const int HaString = 4
-    const int HaStringEol = 19
-    const int HbCommentLine = 72
-    const int HbDefault = 71
-    const int HbIdentifier = 76
-    const int HbNumber = 73
-    const int HbStart = 70
-    const int HbString = 75
-    const int HbStringEol = 77
-    const int HbWord = 74
-    const int HbaCommentLine = 82
-    const int HbaDefault = 81
-    const int HbaIdentifier = 86
-    const int HbaNumber = 83
-    const int HbaStart = 80
-    const int HbaString = 85
-    const int HbaStringEol = 87
-    const int HbaWord = 84
+    const int Gui4CliAttribute = 5
+    const int Gui4CliCommand = 7
+    const int Gui4CliCommentBlock = 2
+    const int Gui4CliCommentLine = 1
+    const int Gui4CliControl = 6
+    const int Gui4CliDefault = 0
+    const int Gui4CliEvent = 4
+    const int Gui4CliGlobal = 3
+    const int Gui4CliOperator = 9
+    const int Gui4CliString = 8
+    const int HaskellCapital = 8
+    const int HaskellCharacter = 5
+    const int HaskellClass = 6
+    const int HaskellCommentBlock = 14
+    const int HaskellCommentBlock2 = 15
+    const int HaskellCommentBlock3 = 16
+    const int HaskellCommentLine = 13
+    const int HaskellData = 9
+    const int HaskellDefault = 0
+    const int HaskellIdentifier = 1
+    const int HaskellImport = 10
+    const int HaskellInstance = 12
+    const int HaskellKeyword = 2
+    const int HaskellLiterateCodeDelimiter = 22
+    const int HaskellLiterateComment = 21
+    const int HaskellModule = 7
+    const int HaskellNumber = 3
+    const int HaskellOperator = 11
+    const int HaskellPragma = 17
+    const int HaskellPreprocessor = 18
+    const int HaskellReservedOperator = 20
+    const int HaskellString = 4
+    const int HaskellStringEol = 19
     const int HexAddressFieldUnknown = 10
     const int HexByteCount = 4
     const int HexByteCountWrong = 5
@@ -5945,34 +5867,6 @@ static class WxKit.StyledText
     const int HexRecType = 2
     const int HexRecTypeUnknown = 3
     const int HexStartAddress = 9
-    const int HjComment = 42
-    const int HjCommentDoc = 44
-    const int HjCommentLine = 43
-    const int HjDefault = 41
-    const int HjDoubleString = 48
-    const int HjKeyword = 47
-    const int HjNumber = 45
-    const int HjRegex = 52
-    const int HjSingleString = 49
-    const int HjStart = 40
-    const int HjStringEol = 51
-    const int HjSymbols = 50
-    const int HjTemplateLiteral = 53
-    const int HjWord = 46
-    const int HjaComment = 57
-    const int HjaCommentDoc = 59
-    const int HjaCommentLine = 58
-    const int HjaDefault = 56
-    const int HjaDoubleString = 63
-    const int HjaKeyword = 62
-    const int HjaNumber = 60
-    const int HjaRegex = 67
-    const int HjaSingleString = 64
-    const int HjaStart = 55
-    const int HjaStringEol = 66
-    const int HjaSymbols = 65
-    const int HjaTemplateLiteral = 68
-    const int HjaWord = 61
     const int HollywoodComment = 1
     const int HollywoodCommentBlock = 2
     const int HollywoodConstant = 13
@@ -5988,62 +5882,138 @@ static class WxKit.StyledText
     const int HollywoodStdApi = 5
     const int HollywoodString = 8
     const int HollywoodStringBlock = 9
-    const int HpCharacter = 95
-    const int HpClassName = 99
-    const int HpCommentLine = 92
-    const int HpDefName = 100
-    const int HpDefault = 91
-    const int HpIdentifier = 102
-    const int HpNumber = 93
-    const int HpOperator = 101
-    const int HpStart = 90
-    const int HpString = 94
-    const int HpTriple = 97
-    const int HpTripleDouble = 98
-    const int HpWord = 96
-    const int HpaCharacter = 110
-    const int HpaClassName = 114
-    const int HpaCommentLine = 107
-    const int HpaDefName = 115
-    const int HpaDefault = 106
-    const int HpaIdentifier = 117
-    const int HpaNumber = 108
-    const int HpaOperator = 116
-    const int HpaStart = 105
-    const int HpaString = 109
-    const int HpaTriple = 112
-    const int HpaTripleDouble = 113
-    const int HpaWord = 111
-    const int HphpComment = 124
-    const int HphpCommentLine = 125
-    const int HphpComplexVariable = 104
-    const int HphpDefault = 118
-    const int HphpHString = 119
-    const int HphpHStringVariable = 126
-    const int HphpNumber = 122
-    const int HphpOperator = 127
-    const int HphpSimpleString = 120
-    const int HphpVariable = 123
-    const int HphpWord = 121
+    const int HtmlAsp = 15
+    const int HtmlAspJavaScriptComment = 57
+    const int HtmlAspJavaScriptCommentDoc = 59
+    const int HtmlAspJavaScriptCommentLine = 58
+    const int HtmlAspJavaScriptDefault = 56
+    const int HtmlAspJavaScriptDoubleString = 63
+    const int HtmlAspJavaScriptKeyword = 62
+    const int HtmlAspJavaScriptNumber = 60
+    const int HtmlAspJavaScriptRegex = 67
+    const int HtmlAspJavaScriptSingleString = 64
+    const int HtmlAspJavaScriptStart = 55
+    const int HtmlAspJavaScriptStringEol = 66
+    const int HtmlAspJavaScriptSymbols = 65
+    const int HtmlAspJavaScriptTemplateLiteral = 68
+    const int HtmlAspJavaScriptWord = 61
+    const int HtmlAspPythonCharacter = 110
+    const int HtmlAspPythonClassName = 114
+    const int HtmlAspPythonCommentLine = 107
+    const int HtmlAspPythonDefName = 115
+    const int HtmlAspPythonDefault = 106
+    const int HtmlAspPythonIdentifier = 117
+    const int HtmlAspPythonNumber = 108
+    const int HtmlAspPythonOperator = 116
+    const int HtmlAspPythonStart = 105
+    const int HtmlAspPythonString = 109
+    const int HtmlAspPythonTriple = 112
+    const int HtmlAspPythonTripleDouble = 113
+    const int HtmlAspPythonWord = 111
+    const int HtmlAspVBScriptCommentLine = 82
+    const int HtmlAspVBScriptDefault = 81
+    const int HtmlAspVBScriptIdentifier = 86
+    const int HtmlAspVBScriptNumber = 83
+    const int HtmlAspVBScriptStart = 80
+    const int HtmlAspVBScriptString = 85
+    const int HtmlAspVBScriptStringEol = 87
+    const int HtmlAspVBScriptWord = 84
+    const int HtmlAspat = 16
+    const int HtmlAttribute = 3
+    const int HtmlAttributeUnknown = 4
+    const int HtmlCdata = 17
+    const int HtmlComment = 9
+    const int HtmlDefault = 0
+    const int HtmlDoubleString = 6
+    const int HtmlEntity = 10
+    const int HtmlJavaScriptComment = 42
+    const int HtmlJavaScriptCommentDoc = 44
+    const int HtmlJavaScriptCommentLine = 43
+    const int HtmlJavaScriptDefault = 41
+    const int HtmlJavaScriptDoubleString = 48
+    const int HtmlJavaScriptKeyword = 47
+    const int HtmlJavaScriptNumber = 45
+    const int HtmlJavaScriptRegex = 52
+    const int HtmlJavaScriptSingleString = 49
+    const int HtmlJavaScriptStart = 40
+    const int HtmlJavaScriptStringEol = 51
+    const int HtmlJavaScriptSymbols = 50
+    const int HtmlJavaScriptTemplateLiteral = 53
+    const int HtmlJavaScriptWord = 46
+    const int HtmlNumber = 5
+    const int HtmlOther = 8
+    const int HtmlPhpComment = 124
+    const int HtmlPhpCommentLine = 125
+    const int HtmlPhpComplexVariable = 104
+    const int HtmlPhpDefault = 118
+    const int HtmlPhpHString = 119
+    const int HtmlPhpHStringVariable = 126
+    const int HtmlPhpNumber = 122
+    const int HtmlPhpOperator = 127
+    const int HtmlPhpSimpleString = 120
+    const int HtmlPhpVariable = 123
+    const int HtmlPhpWord = 121
+    const int HtmlPythonCharacter = 95
+    const int HtmlPythonClassName = 99
+    const int HtmlPythonCommentLine = 92
+    const int HtmlPythonDefName = 100
+    const int HtmlPythonDefault = 91
+    const int HtmlPythonIdentifier = 102
+    const int HtmlPythonNumber = 93
+    const int HtmlPythonOperator = 101
+    const int HtmlPythonStart = 90
+    const int HtmlPythonString = 94
+    const int HtmlPythonTriple = 97
+    const int HtmlPythonTripleDouble = 98
+    const int HtmlPythonWord = 96
+    const int HtmlQuestion = 18
+    const int HtmlScript = 14
+    const int HtmlSgmlBlockDefault = 31
+    const int HtmlSgmlCommand = 22
+    const int HtmlSgmlComment = 29
+    const int HtmlSgmlDefault = 21
+    const int HtmlSgmlDoubleString = 24
+    const int HtmlSgmlEntity = 28
+    const int HtmlSgmlError = 26
+    const int HtmlSgmlFirstParameter = 23
+    const int HtmlSgmlFirstParameterComment = 30
+    const int HtmlSgmlSimpleString = 25
+    const int HtmlSgmlSpecial = 27
+    const int HtmlSingleString = 7
+    const int HtmlTag = 1
+    const int HtmlTagEnd = 11
+    const int HtmlTagUnknown = 2
+    const int HtmlVBScriptCommentLine = 72
+    const int HtmlVBScriptDefault = 71
+    const int HtmlVBScriptIdentifier = 76
+    const int HtmlVBScriptNumber = 73
+    const int HtmlVBScriptStart = 70
+    const int HtmlVBScriptString = 75
+    const int HtmlVBScriptStringEol = 77
+    const int HtmlVBScriptWord = 74
+    const int HtmlValue = 19
+    const int HtmlXccomment = 20
+    const int HtmlXmlEnd = 13
+    const int HtmlXmlStart = 12
     const int IndicatorContainer = 8
     const int IndicatorIme = 32
     const int IndicatorImeMax = 35
     const int IndicatorMax = 35
     const int IndicatorValueBit = 16777216
     const int IndicatorValueMask = 16777215
-    const int InnoComment = 1
-    const int InnoCommentPascal = 7
-    const int InnoDefault = 0
-    const int InnoIdentifier = 12
-    const int InnoInlineExpansion = 6
-    const int InnoKeyword = 2
-    const int InnoKeywordPascal = 8
-    const int InnoKeywordUser = 9
-    const int InnoParameter = 3
-    const int InnoPreproc = 5
-    const int InnoSection = 4
-    const int InnoStringDouble = 10
-    const int InnoStringSingle = 11
+    const int InnoSetupComment = 1
+    const int InnoSetupCommentPascal = 7
+    const int InnoSetupDefault = 0
+    const int InnoSetupIdentifier = 12
+    const int InnoSetupInlineExpansion = 6
+    const int InnoSetupKeyword = 2
+    const int InnoSetupKeywordPascal = 8
+    const int InnoSetupKeywordUser = 9
+    const int InnoSetupParameter = 3
+    const int InnoSetupPreprocessor = 5
+    const int InnoSetupSection = 4
+    const int InnoSetupStringDouble = 10
+    const int InnoSetupStringSingle = 11
     const int InvalidPosition = -1
     const int JsonBlockComment = 7
     const int JsonCompactIri = 10
@@ -6081,26 +6051,6 @@ static class WxKit.StyledText
     const int JuliaSymbol = 11
     const int JuliaTypeAnnot = 18
     const int JuliaTypeOperator = 21
-    const int KeyAdd = 310
-    const int KeyBack = 8
-    const int KeyDelete = 308
-    const int KeyDivide = 312
-    const int KeyDown = 300
-    const int KeyEnd = 305
-    const int KeyEscape = 7
-    const int KeyHome = 304
-    const int KeyInsert = 309
-    const int KeyLeft = 302
-    const int KeyMenu = 315
-    const int KeyNext = 307
-    const int KeyPrior = 306
-    const int KeyReturn = 13
-    const int KeyRight = 303
-    const int KeyRightWin = 314
-    const int KeySubtract = 311
-    const int KeyTab = 9
-    const int KeyUp = 301
-    const int KeyWin = 313
     const int KeywordSetMax = 8
     const int KixComment = 1
     const int KixCommentStream = 10
@@ -6127,25 +6077,24 @@ static class WxKit.StyledText
     const int KvircStringVariable = 12
     const int KvircVariable = 8
     const int KvircWord = 4
-    const int LCmdOpt = 11
-    const int LCommand = 1
-    const int LComment = 4
-    const int LComment2 = 7
-    const int LDefault = 0
-    const int LError = 12
-    const int LMath = 3
-    const int LMath2 = 6
-    const int LShortCmd = 9
-    const int LSpecial = 10
-    const int LTag = 2
-    const int LTag2 = 5
-    const int LVerbatim = 8
-    const int LexerStart = 4000
+    const int LatexCommand = 1
+    const int LatexCommandOption = 11
+    const int LatexComment = 4
+    const int LatexComment2 = 7
+    const int LatexDefault = 0
+    const int LatexError = 12
+    const int LatexMath = 3
+    const int LatexMath2 = 6
+    const int LatexShortCommand = 9
+    const int LatexSpecial = 10
+    const int LatexTag = 2
+    const int LatexTag2 = 5
+    const int LatexVerbatim = 8
     const int LispComment = 1
     const int LispDefault = 0
     const int LispIdentifier = 9
     const int LispKeyword = 3
-    const int LispKeywordKw = 4
+    const int LispKeywordKeyword = 4
     const int LispMultiComment = 12
     const int LispNumber = 2
     const int LispOperator = 10
@@ -6205,21 +6154,21 @@ static class WxKit.StyledText
     const int MagikNumber = 4
     const int MagikOperator = 6
     const int MagikPragma = 14
-    const int MagikSqBracketBlock = 11
+    const int MagikSquareBracketBlock = 11
     const int MagikString = 2
     const int MagikSymbol = 15
     const int MagikUnknownKeyword = 12
-    const int MakeComment = 1
-    const int MakeDefault = 0
-    const int MakeIdEol = 9
-    const int MakeIdentifier = 3
-    const int MakeOperator = 4
-    const int MakePreprocessor = 2
-    const int MakeTarget = 5
+    const int MakefileComment = 1
+    const int MakefileDefault = 0
+    const int MakefileIdEol = 9
+    const int MakefileIdentifier = 3
+    const int MakefileOperator = 4
+    const int MakefilePreprocessor = 2
+    const int MakefileTarget = 5
     const int MarkdownBlockQuote = 15
     const int MarkdownCode = 19
     const int MarkdownCode2 = 20
-    const int MarkdownCodeBk = 21
+    const int MarkdownCodeBlock = 21
     const int MarkdownDefault = 0
     const int MarkdownEm1 = 4
     const int MarkdownEm2 = 5
@@ -6290,8 +6239,8 @@ static class WxKit.StyledText
     const int MmixalRegister = 13
     const int MmixalString = 12
     const int MmixalSymbol = 16
-    const int ModulaBadStr = 17
-    const int ModulaBaseNum = 7
+    const int ModulaBadString = 17
+    const int ModulaBaseNumber = 7
     const int ModulaChar = 11
     const int ModulaCharSpec = 12
     const int ModulaComment = 1
@@ -6306,8 +6255,8 @@ static class WxKit.StyledText
     const int ModulaPrgKey = 15
     const int ModulaProc = 13
     const int ModulaReserved = 5
-    const int ModulaStrSpec = 10
     const int ModulaString = 9
+    const int ModulaStringSpecial = 10
     const int MsSqlColumnName = 8
     const int MsSqlColumnName2 = 16
     const int MsSqlComment = 1
@@ -6329,7 +6278,7 @@ static class WxKit.StyledText
     const int MySqlCommentLine = 2
     const int MySqlDatabaseObject = 9
     const int MySqlDefault = 0
-    const int MySqlDqString = 13
+    const int MySqlDoubleQuotedString = 13
     const int MySqlFunction = 15
     const int MySqlHiddenCommand = 21
     const int MySqlIdentifier = 16
@@ -6341,7 +6290,7 @@ static class WxKit.StyledText
     const int MySqlPlaceholder = 22
     const int MySqlProcedureKeyword = 10
     const int MySqlQuotedIdentifier = 17
-    const int MySqlSqString = 12
+    const int MySqlSingleQuotedString = 12
     const int MySqlString = 11
     const int MySqlSystemVariable = 4
     const int MySqlUser1 = 18
@@ -6355,10 +6304,10 @@ static class WxKit.StyledText
     const int NimCommentLine = 3
     const int NimCommentLineDoc = 4
     const int NimDefault = 0
-    const int NimFuncName = 12
+    const int NimFunctionName = 12
     const int NimIdentifier = 16
     const int NimNumber = 5
-    const int NimNumerror = 14
+    const int NimNumberError = 14
     const int NimOperator = 15
     const int NimString = 6
     const int NimStringEol = 13
@@ -6405,10 +6354,10 @@ static class WxKit.StyledText
     const int NsisPageEx = 16
     const int NsisSectionDef = 9
     const int NsisSectionGroup = 15
-    const int NsisStringDq = 2
-    const int NsisStringLq = 3
-    const int NsisStringRq = 4
-    const int NsisStringVar = 13
+    const int NsisStringDoubleQuoted = 2
+    const int NsisStringLeftQuoted = 3
+    const int NsisStringRightQuoted = 4
+    const int NsisStringVariable = 13
     const int NsisSubSectionDef = 10
     const int NsisUserDefined = 8
     const int NsisVariable = 6
@@ -6422,7 +6371,6 @@ static class WxKit.StyledText
     const int OpalSort = 5
     const int OpalSpace = 0
     const int OpalString = 6
-    const int OptionalStart = 3000
     const int OscriptBlockComment = 2
     const int OscriptConstant = 8
     const int OscriptDefault = 0
@@ -6442,88 +6390,67 @@ static class WxKit.StyledText
     const int OscriptProperty = 17
     const int OscriptSingleQuoteString = 6
     const int OscriptType = 14
-    const int PAttribute = 20
-    const int PCharacter = 4
-    const int PClassName = 8
-    const int PCommentBlock = 12
-    const int PCommentLine = 1
-    const int PDecorator = 15
-    const int PDefName = 9
-    const int PDefault = 0
-    const int PFCharacter = 17
-    const int PFString = 16
-    const int PFTriple = 18
-    const int PFTripleDouble = 19
-    const int PIdentifier = 11
-    const int PNumber = 2
-    const int POperator = 10
-    const int PString = 3
-    const int PStringEol = 13
-    const int PTriple = 6
-    const int PTripleDouble = 7
-    const int PWord = 5
-    const int PWord2 = 14
-    const int PasAsm = 14
-    const int PasCharacter = 12
-    const int PasComment = 2
-    const int PasComment2 = 3
-    const int PasCommentLine = 4
-    const int PasDefault = 0
-    const int PasHexNumber = 8
-    const int PasIdentifier = 1
-    const int PasMultiLineString = 15
-    const int PasNumber = 7
-    const int PasOperator = 13
-    const int PasPreprocessor = 5
-    const int PasPreprocessor2 = 6
-    const int PasString = 10
-    const int PasStringEol = 11
-    const int PasWord = 9
-    const int PlArray = 13
-    const int PlBackticks = 20
-    const int PlBackticksVariable = 57
-    const int PlCharacter = 7
-    const int PlCommentLine = 2
-    const int PlDataSection = 21
-    const int PlDefault = 0
-    const int PlError = 1
-    const int PlFormat = 42
-    const int PlFormatIdent = 41
-    const int PlHash = 14
-    const int PlHereDelim = 22
-    const int PlHereQ = 23
-    const int PlHereQq = 24
-    const int PlHereQqVariable = 61
-    const int PlHereQx = 25
-    const int PlHereQxVariable = 62
-    const int PlIdentifier = 11
-    const int PlLongQuote = 19
-    const int PlNumber = 4
-    const int PlOperator = 10
-    const int PlPod = 3
-    const int PlPodVerb = 31
-    const int PlPreprocessor = 9
-    const int PlPunctuation = 8
-    const int PlRegSubst = 18
-    const int PlRegSubstVariable = 55
-    const int PlRegex = 17
-    const int PlRegexVariable = 54
-    const int PlScalar = 12
-    const int PlString = 6
-    const int PlStringQ = 26
-    const int PlStringQq = 27
-    const int PlStringQqVariable = 64
-    const int PlStringQr = 29
-    const int PlStringQrVariable = 66
-    const int PlStringQw = 30
-    const int PlStringQx = 28
-    const int PlStringQxVariable = 65
-    const int PlStringVariable = 43
-    const int PlSubPrototype = 40
-    const int PlSymbolTable = 15
-    const int PlVariableIndexer = 16
-    const int PlWord = 5
-    const int PlXlat = 44
+    const int PascalAsm = 14
+    const int PascalCharacter = 12
+    const int PascalComment = 2
+    const int PascalComment2 = 3
+    const int PascalCommentLine = 4
+    const int PascalDefault = 0
+    const int PascalHexNumber = 8
+    const int PascalIdentifier = 1
+    const int PascalMultiLineString = 15
+    const int PascalNumber = 7
+    const int PascalOperator = 13
+    const int PascalPreprocessor = 5
+    const int PascalPreprocessor2 = 6
+    const int PascalString = 10
+    const int PascalStringEol = 11
+    const int PascalWord = 9
+    const int PerlArray = 13
+    const int PerlBackticks = 20
+    const int PerlBackticksVariable = 57
+    const int PerlCharacter = 7
+    const int PerlCommentLine = 2
+    const int PerlDataSection = 21
+    const int PerlDefault = 0
+    const int PerlError = 1
+    const int PerlFormat = 42
+    const int PerlFormatIdentifier = 41
+    const int PerlHash = 14
+    const int PerlHereDelimiter = 22
+    const int PerlHereQ = 23
+    const int PerlHereQq = 24
+    const int PerlHereQqVariable = 61
+    const int PerlHereQx = 25
+    const int PerlHereQxVariable = 62
+    const int PerlIdentifier = 11
+    const int PerlLongQuote = 19
+    const int PerlNumber = 4
+    const int PerlOperator = 10
+    const int PerlPod = 3
+    const int PerlPodVerb = 31
+    const int PerlPreprocessor = 9
+    const int PerlPunctuation = 8
+    const int PerlRegSubst = 18
+    const int PerlRegSubstVariable = 55
+    const int PerlRegex = 17
+    const int PerlRegexVariable = 54
+    const int PerlScalar = 12
+    const int PerlString = 6
+    const int PerlStringQ = 26
+    const int PerlStringQq = 27
+    const int PerlStringQqVariable = 64
+    const int PerlStringQr = 29
+    const int PerlStringQrVariable = 66
+    const int PerlStringQw = 30
+    const int PerlStringQx = 28
+    const int PerlStringQxVariable = 65
+    const int PerlStringVariable = 43
+    const int PerlSubPrototype = 40
+    const int PerlSymbolTable = 15
+    const int PerlVariableIndexer = 16
+    const int PerlWord = 5
+    const int PerlXlat = 44
     const int PlmComment = 1
     const int PlmControl = 6
     const int PlmDefault = 0
@@ -6599,12 +6526,27 @@ static class WxKit.StyledText
     const int PowerShellString = 2
     const int PowerShellUser1 = 12
     const int PowerShellVariable = 5
-    const int PropsAssignment = 3
-    const int PropsComment = 1
-    const int PropsDefVal = 4
-    const int PropsDefault = 0
-    const int PropsKey = 5
-    const int PropsSection = 2
+    const int ProgressAnnotation = 13
+    const int ProgressBlock = 8
+    const int ProgressCharacter = 4
+    const int ProgressComment = 10
+    const int ProgressDefault = 0
+    const int ProgressEnd = 9
+    const int ProgressIdentifier = 7
+    const int ProgressLineComment = 12
+    const int ProgressNumber = 1
+    const int ProgressOperator = 6
+    const int ProgressPreprocessor = 5
+    const int ProgressString = 3
+    const int ProgressTaskMarker = 11
+    const int ProgressTypedAnnotation = 14
+    const int ProgressWord = 2
+    const int PropertiesAssignment = 3
+    const int PropertiesComment = 1
+    const int PropertiesDefVal = 4
+    const int PropertiesDefault = 0
+    const int PropertiesKey = 5
+    const int PropertiesSection = 2
     const int PsBadStringChar = 15
     const int PsBase85String = 14
     const int PsComment = 1
@@ -6621,18 +6563,39 @@ static class WxKit.StyledText
     const int PsParenDict = 10
     const int PsParenProc = 11
     const int PsText = 12
+    const int PythonAttribute = 20
+    const int PythonCharacter = 4
+    const int PythonClassName = 8
+    const int PythonCommentBlock = 12
+    const int PythonCommentLine = 1
+    const int PythonDecorator = 15
+    const int PythonDefName = 9
+    const int PythonDefault = 0
+    const int PythonFCharacter = 17
+    const int PythonFString = 16
+    const int PythonFTriple = 18
+    const int PythonFTripleDouble = 19
+    const int PythonIdentifier = 11
+    const int PythonNumber = 2
+    const int PythonOperator = 10
+    const int PythonString = 3
+    const int PythonStringEol = 13
+    const int PythonTriple = 6
+    const int PythonTripleDouble = 7
+    const int PythonWord = 5
+    const int PythonWord2 = 14
     const int RBackticks = 12
-    const int RBaseKword = 3
+    const int RBaseKeyword = 3
     const int RComment = 1
     const int RDefault = 0
     const int REscapeSequence = 15
     const int RIdentifier = 9
     const int RInfix = 10
     const int RInfixEol = 11
-    const int RKword = 2
+    const int RKeyword = 2
     const int RNumber = 5
     const int ROperator = 8
-    const int ROtherKword = 4
+    const int ROtherKeyword = 4
     const int RRawString = 13
     const int RRawString2 = 14
     const int RString = 6
@@ -6666,44 +6629,6 @@ static class WxKit.StyledText
     const int RakuStringVariable = 12
     const int RakuTypeDef = 22
     const int RakuWord = 19
-    const int RbBackticks = 18
-    const int RbCharacter = 7
-    const int RbClassName = 8
-    const int RbClassVariable = 17
-    const int RbCommentLine = 2
-    const int RbDataSection = 19
-    const int RbDefName = 9
-    const int RbDefault = 0
-    const int RbError = 1
-    const int RbGlobal = 13
-    const int RbHereDelim = 20
-    const int RbHereQ = 21
-    const int RbHereQq = 22
-    const int RbHereQx = 23
-    const int RbIdentifier = 11
-    const int RbInstanceVariable = 16
-    const int RbModuleName = 15
-    const int RbNumber = 4
-    const int RbOperator = 10
-    const int RbPod = 3
-    const int RbRegex = 12
-    const int RbStderr = 40
-    const int RbStdin = 30
-    const int RbStdout = 31
-    const int RbString = 6
-    const int RbStringI = 42
-    const int RbStringQ = 24
-    const int RbStringQi = 43
-    const int RbStringQq = 25
-    const int RbStringQr = 27
-    const int RbStringQs = 44
-    const int RbStringQw = 28
-    const int RbStringQx = 26
-    const int RbStringW = 41
-    const int RbSymbol = 14
-    const int RbUpperBound = 45
-    const int RbWord = 5
-    const int RbWordDemoted = 29
     const int RebolBinary = 11
     const int RebolBracedString = 7
     const int RebolCharacter = 5
@@ -6733,19 +6658,57 @@ static class WxKit.StyledText
     const int RebolWord6 = 26
     const int RebolWord7 = 27
     const int RebolWord8 = 28
-    const int RegAddedKey = 6
-    const int RegComment = 1
-    const int RegDefault = 0
-    const int RegDeletedKey = 7
-    const int RegEscaped = 8
-    const int RegHexDigit = 4
-    const int RegKeyPathGuid = 9
-    const int RegOperator = 12
-    const int RegParameter = 11
-    const int RegString = 3
-    const int RegStringGuid = 10
-    const int RegValueName = 2
-    const int RegValueType = 5
+    const int RegistryAddedKey = 6
+    const int RegistryComment = 1
+    const int RegistryDefault = 0
+    const int RegistryDeletedKey = 7
+    const int RegistryEscaped = 8
+    const int RegistryHexDigit = 4
+    const int RegistryKeyPathGuid = 9
+    const int RegistryOperator = 12
+    const int RegistryParameter = 11
+    const int RegistryString = 3
+    const int RegistryStringGuid = 10
+    const int RegistryValueName = 2
+    const int RegistryValueType = 5
+    const int RubyBackticks = 18
+    const int RubyCharacter = 7
+    const int RubyClassName = 8
+    const int RubyClassVariable = 17
+    const int RubyCommentLine = 2
+    const int RubyDataSection = 19
+    const int RubyDefName = 9
+    const int RubyDefault = 0
+    const int RubyError = 1
+    const int RubyGlobal = 13
+    const int RubyHereDelimiter = 20
+    const int RubyHereQ = 21
+    const int RubyHereQq = 22
+    const int RubyHereQx = 23
+    const int RubyIdentifier = 11
+    const int RubyInstanceVariable = 16
+    const int RubyModuleName = 15
+    const int RubyNumber = 4
+    const int RubyOperator = 10
+    const int RubyPod = 3
+    const int RubyRegex = 12
+    const int RubyStderr = 40
+    const int RubyStdin = 30
+    const int RubyStdout = 31
+    const int RubyString = 6
+    const int RubyStringI = 42
+    const int RubyStringQ = 24
+    const int RubyStringQi = 43
+    const int RubyStringQq = 25
+    const int RubyStringQr = 27
+    const int RubyStringQs = 44
+    const int RubyStringQw = 28
+    const int RubyStringQx = 26
+    const int RubyStringW = 41
+    const int RubySymbol = 14
+    const int RubyUpperBound = 45
+    const int RubyWord = 5
+    const int RubyWordDemoted = 29
     const int RustByteCharacter = 23
     const int RustByteString = 21
     const int RustByteStringR = 22
@@ -6804,26 +6767,29 @@ static class WxKit.StyledText
     const int ScriptolStringEol = 9
     const int ScriptolTriple = 13
     const int ScriptolWhite = 1
-    const int ShBackticks = 11
-    const int ShCharacter = 6
-    const int ShCommentLine = 2
-    const int ShDefault = 0
-    const int ShError = 1
-    const int ShHereDelim = 12
-    const int ShHereQ = 13
-    const int ShIdentifier = 8
-    const int ShNumber = 3
-    const int ShOperator = 7
-    const int ShParam = 10
-    const int ShScalar = 9
-    const int ShString = 5
-    const int ShWord = 4
     const int SinexBlockEnd = 3
     const int SinexBlockStart = 2
     const int SinexCommentLine = 1
     const int SinexDate = 4
     const int SinexDefault = 0
     const int SinexNumber = 5
+    const int SmalltalkAssign = 14
+    const int SmalltalkBinary = 5
+    const int SmalltalkBool = 6
+    const int SmalltalkCharacter = 15
+    const int SmalltalkComment = 3
+    const int SmalltalkDefault = 0
+    const int SmalltalkGlobal = 10
+    const int SmalltalkKeywordSend = 13
+    const int SmalltalkNil = 9
+    const int SmalltalkNumber = 2
+    const int SmalltalkReturn = 11
+    const int SmalltalkSelf = 7
+    const int SmalltalkSpecSelection = 16
+    const int SmalltalkSpecial = 12
+    const int SmalltalkString = 1
+    const int SmalltalkSuper = 8
+    const int SmalltalkSymbol = 4
     const int SmlChar = 9
     const int SmlComment = 12
     const int SmlComment1 = 13
@@ -6834,27 +6800,11 @@ static class WxKit.StyledText
     const int SmlKeyword = 3
     const int SmlKeyword2 = 4
     const int SmlKeyword3 = 5
-    const int SmlLineNum = 6
+    const int SmlLineNumber = 6
     const int SmlNumber = 8
     const int SmlOperator = 7
     const int SmlString = 11
     const int SmlTagName = 2
-    const int SnCode = 1
-    const int SnCommentLine = 2
-    const int SnCommentLineBang = 3
-    const int SnDefault = 0
-    const int SnIdentifier = 11
-    const int SnNumber = 4
-    const int SnOperator = 10
-    const int SnPreprocessor = 9
-    const int SnRegexTag = 13
-    const int SnSignal = 14
-    const int SnString = 6
-    const int SnStringEol = 12
-    const int SnUser = 19
-    const int SnWord = 5
-    const int SnWord2 = 7
-    const int SnWord3 = 8
     const int SorcusCommand = 1
     const int SorcusCommentLine = 3
     const int SorcusConstant = 9
@@ -6865,6 +6815,22 @@ static class WxKit.StyledText
     const int SorcusParameter = 2
     const int SorcusString = 4
     const int SorcusStringEol = 5
+    const int SpecmanCode = 1
+    const int SpecmanCommentLine = 2
+    const int SpecmanCommentLineBang = 3
+    const int SpecmanDefault = 0
+    const int SpecmanIdentifier = 11
+    const int SpecmanNumber = 4
+    const int SpecmanOperator = 10
+    const int SpecmanPreprocessor = 9
+    const int SpecmanRegexTag = 13
+    const int SpecmanSignal = 14
+    const int SpecmanString = 6
+    const int SpecmanStringEol = 12
+    const int SpecmanUser = 19
+    const int SpecmanWord = 5
+    const int SpecmanWord2 = 7
+    const int SpecmanWord3 = 8
     const int SpiceCommentLine = 8
     const int SpiceDefault = 0
     const int SpiceDelimiter = 6
@@ -6897,24 +6863,6 @@ static class WxKit.StyledText
     const int SqlUser4 = 22
     const int SqlWord = 5
     const int SqlWord2 = 16
-    const int StAssign = 14
-    const int StBinary = 5
-    const int StBool = 6
-    const int StCharacter = 15
-    const int StComment = 3
-    const int StDefault = 0
-    const int StGlobal = 10
-    const int StKwsEnd = 13
-    const int StNil = 9
-    const int StNumber = 2
-    const int StReturn = 11
-    const int StSelf = 7
-    const int StSpecSelection = 16
-    const int StSpecial = 12
-    const int StString = 1
-    const int StSuper = 8
-    const int StSymbol = 4
-    const int Start = 2000
     const int StataComment = 1
     const int StataCommentBlock = 3
     const int StataCommentLine = 2
@@ -6945,7 +6893,7 @@ static class WxKit.StyledText
     const int SttxtString2 = 13
     const int SttxtStringEol = 14
     const int SttxtType = 4
-    const int SttxtVars = 17
+    const int SttxtVariables = 17
     const int StyleBraceBad = 35
     const int StyleBraceLight = 34
     const int StyleCallTip = 38
@@ -6956,27 +6904,27 @@ static class WxKit.StyledText
     const int StyleLastPredefined = 39
     const int StyleLineNumber = 33
     const int StyleMax = 255
-    const int T3BlockComment = 3
-    const int T3Brace = 20
-    const int T3DString = 10
-    const int T3Default = 0
-    const int T3HtmlDefault = 15
-    const int T3HtmlString = 16
-    const int T3HtmlTag = 14
-    const int T3Identifier = 8
-    const int T3Keyword = 6
-    const int T3LibDirective = 12
-    const int T3LineComment = 4
-    const int T3MsgParam = 13
-    const int T3Number = 7
-    const int T3Operator = 5
-    const int T3Preprocessor = 2
-    const int T3SString = 9
-    const int T3User1 = 17
-    const int T3User2 = 18
-    const int T3User3 = 19
-    const int T3XDefault = 1
-    const int T3XString = 11
+    const int Tads3BlockComment = 3
+    const int Tads3Brace = 20
+    const int Tads3DString = 10
+    const int Tads3Default = 0
+    const int Tads3HtmlDefault = 15
+    const int Tads3HtmlString = 16
+    const int Tads3HtmlTag = 14
+    const int Tads3Identifier = 8
+    const int Tads3Keyword = 6
+    const int Tads3LibDirective = 12
+    const int Tads3LineComment = 4
+    const int Tads3MessageParameter = 13
+    const int Tads3Number = 7
+    const int Tads3Operator = 5
+    const int Tads3Preprocessor = 2
+    const int Tads3SString = 9
+    const int Tads3User1 = 17
+    const int Tads3User2 = 18
+    const int Tads3User3 = 19
+    const int Tads3XDefault = 1
+    const int Tads3XString = 11
     const int TclBlockComment = 21
     const int TclComment = 1
     const int TclCommentBox = 20
@@ -7016,7 +6964,6 @@ static class WxKit.StyledText
     const int TexSpecial = 1
     const int TexSymbol = 3
     const int TexText = 5
-    const int TimeForever = 10000000
     const int TomlComment = 1
     const int TomlDateTime = 14
     const int TomlDefault = 0
@@ -7027,12 +6974,12 @@ static class WxKit.StyledText
     const int TomlKeyword = 3
     const int TomlNumber = 4
     const int TomlOperator = 8
-    const int TomlStringDq = 10
+    const int TomlStringDoubleQuoted = 10
     const int TomlStringEol = 15
-    const int TomlStringSq = 9
+    const int TomlStringSingleQuoted = 9
     const int TomlTable = 5
-    const int TomlTripleStringDq = 12
-    const int TomlTripleStringSq = 11
+    const int TomlTripleStringDoubleQuoted = 12
+    const int TomlTripleStringSingleQuoted = 11
     const int TroffCommand = 2
     const int TroffComment = 6
     const int TroffDefault = 0
@@ -7064,7 +7011,7 @@ static class WxKit.StyledText
     const int Txt2TagsBlockQuote = 15
     const int Txt2TagsCode = 19
     const int Txt2TagsCode2 = 20
-    const int Txt2TagsCodeBk = 21
+    const int Txt2TagsCodeBlock = 21
     const int Txt2TagsComment = 22
     const int Txt2TagsDefault = 0
     const int Txt2TagsEm1 = 4
@@ -7080,32 +7027,32 @@ static class WxKit.StyledText
     const int Txt2TagsLink = 18
     const int Txt2TagsOlistItem = 14
     const int Txt2TagsOption = 23
-    const int Txt2TagsPostProc = 25
+    const int Txt2TagsPostProcessor = 25
     const int Txt2TagsPreChar = 12
-    const int Txt2TagsPreproc = 24
+    const int Txt2TagsPreprocessor = 24
     const int Txt2TagsStrikeout = 16
     const int Txt2TagsStrong1 = 2
     const int Txt2TagsStrong2 = 3
     const int Txt2TagsUlistItem = 13
-    const int VComment = 1
-    const int VCommentLine = 2
-    const int VCommentLineBang = 3
-    const int VCommentWord = 20
-    const int VDefault = 0
-    const int VIdentifier = 11
-    const int VInOut = 23
-    const int VInput = 21
-    const int VNumber = 4
-    const int VOperator = 10
-    const int VOutput = 22
-    const int VPortConnect = 24
-    const int VPreprocessor = 9
-    const int VString = 6
-    const int VStringEol = 12
-    const int VUser = 19
-    const int VWord = 5
-    const int VWord2 = 7
-    const int VWord3 = 8
+    const int VerilogComment = 1
+    const int VerilogCommentLine = 2
+    const int VerilogCommentLineBang = 3
+    const int VerilogCommentWord = 20
+    const int VerilogDefault = 0
+    const int VerilogIdentifier = 11
+    const int VerilogInOut = 23
+    const int VerilogInput = 21
+    const int VerilogNumber = 4
+    const int VerilogOperator = 10
+    const int VerilogOutput = 22
+    const int VerilogPortConnect = 24
+    const int VerilogPreprocessor = 9
+    const int VerilogString = 6
+    const int VerilogStringEol = 12
+    const int VerilogUser = 19
+    const int VerilogWord = 5
+    const int VerilogWord2 = 7
+    const int VerilogWord3 = 8
     const int VhdlAttribute = 10
     const int VhdlBlockComment = 15
     const int VhdlComment = 1
@@ -7147,9 +7094,6 @@ static class WxKit.StyledText
     const int VisualPrologUnused4 = 19
     const int VisualPrologUnused5 = 21
     const int VisualPrologVariable = 9
-    const int WeightBold = 700
-    const int WeightNormal = 400
-    const int WeightSemiBold = 600
     const int X12Bad = 1
     const int X12Default = 0
     const int X12Envelope = 2
@@ -7179,10 +7123,10 @@ static class WxKit.StyledText
     const int ZigFunction = 11
     const int ZigIdentifier = 10
     const int ZigIdentifierString = 17
-    const int ZigKwPrimary = 13
-    const int ZigKwSecondary = 14
-    const int ZigKwTertiary = 15
-    const int ZigKwType = 16
+    const int ZigKeywordPrimary = 13
+    const int ZigKeywordSecondary = 14
+    const int ZigKeywordTertiary = 15
+    const int ZigKeywordType = 16
     const int ZigMultiString = 8
     const int ZigNumber = 4
     const int ZigOperator = 5
@@ -7370,13 +7314,14 @@ class WxKit.StyledTextCtrl : Control
     Color? CaretLineBackground { get; set; }
     Color? EdgeColor { get; set; }
     Color? GetMarginBackground(int margin)
-    Color? HotspotActiveBackground { get; }
-    Color? HotspotActiveForeground { get; }
+    Color? HotSpotActiveBackground { get; set; }
+    Color? HotSpotActiveForeground { get; set; }
     Color? IndicatorGetForeground(int indicator)
     Color? IndicatorGetHoverForeground(int indicator)
     Color? StyleGetBackground(int style)
     Color? StyleGetForeground(int style)
     Font? StyleGetFont(int style)
+    FontWeight StyleGetWeight(int style)
     Point PointFromPosition(int position)
     StyledTextAccessibility Accessibility { get; set; }
     StyledTextAnnotationVisible AnnotationVisible { get; set; }
@@ -7388,7 +7333,8 @@ class WxKit.StyledTextCtrl : Control
     StyledTextCaseInsensitiveBehavior AutoCompCaseInsensitiveBehavior { get; set; }
     StyledTextCharacterSet StyleGetCharacterSet(int style)
     StyledTextCtrl(Window parent, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
-    StyledTextCursor StcCursor { get; set; }
+    StyledTextCursor GetMarginCursor(int margin)
+    StyledTextCursor StyledTextCursor { get; set; }
     StyledTextDocumentOptions DocumentOptions { get; }
     StyledTextEdgeMode EdgeMode { get; set; }
     StyledTextEolAnnotationVisible EolAnnotationVisible { get; set; }
@@ -7424,10 +7370,13 @@ class WxKit.StyledTextCtrl : Control
     StyledTextVirtualSpace VirtualSpaceOptions { get; set; }
     StyledTextWhiteSpace ViewWhiteSpace { get; set; }
     StyledTextWrapIndentMode WrapIndentMode { get; set; }
+    StyledTextWrapMode PrintWrapMode { get; set; }
     StyledTextWrapMode WrapMode { get; set; }
     StyledTextWrapVisualFlags WrapVisualFlags { get; set; }
     StyledTextWrapVisualLocation WrapVisualFlagsLocation { get; set; }
     TextCtrlHitTestResult HitTest(Point point, out int position)
+    TimeSpan CaretPeriod { get; set; }
+    TimeSpan MouseDwellTime { get; set; }
     bool AdditionalCaretsBlink { get; set; }
     bool AdditionalCaretsVisible { get; set; }
     bool AdditionalSelectionTyping { get; set; }
@@ -7437,7 +7386,7 @@ class WxKit.StyledTextCtrl : Control
     bool AutoCompChooseSingle { get; set; }
     bool AutoCompDropRestOfWord { get; set; }
     bool AutoCompIgnoreCase { get; set; }
-    bool BackSpaceUnIndents { get; set; }
+    bool BackspaceUnindents { get; set; }
     bool BufferedDraw { get; set; }
     bool CanCopy { get; }
     bool CanCut { get; }
@@ -7451,8 +7400,8 @@ class WxKit.StyledTextCtrl : Control
     bool GetFoldExpanded(int line)
     bool GetLineVisible(int line)
     bool GetMarginSensitive(int margin)
-    bool HotspotActiveUnderline { get; set; }
-    bool HotspotSingleLine { get; set; }
+    bool HotSpotActiveUnderline { get; set; }
+    bool HotSpotSingleLine { get; set; }
     bool IndicatorGetUnder(int indicator)
     bool IsAutoCompActive { get; }
     bool IsCallTipActive { get; }
@@ -7463,7 +7412,7 @@ class WxKit.StyledTextCtrl : Control
     bool IsRangeWord(int start, int end)
     bool IsSelectionEmpty { get; }
     bool IsSelectionRectangle { get; }
-    bool LastKeydownProcessed { get; set; }
+    bool LastKeyDownProcessed { get; set; }
     bool LoadFile(string fileName)
     bool MouseDownCaptures { get; set; }
     bool MouseSelectionRectangularSwitch { get; set; }
@@ -7473,8 +7422,7 @@ class WxKit.StyledTextCtrl : Control
     bool PasteConvertEndings { get; set; }
     bool SaveFile(string fileName)
     bool ScrollWidthTracking { get; set; }
-    bool SelEolFilled { get; set; }
-    bool StcFocus { get; set; }
+    bool SelectionEolFilled { get; set; }
     bool StyleGetBold(int style)
     bool StyleGetChangeable(int style)
     bool StyleGetEolFilled(int style)
@@ -7482,6 +7430,7 @@ class WxKit.StyledTextCtrl : Control
     bool StyleGetItalic(int style)
     bool StyleGetUnderline(int style)
     bool StyleGetVisible(int style)
+    bool StyledTextFocus { get; set; }
     bool TabIndents { get; set; }
     bool TryGetColumnAndLine(int position, out int column, out int line)
     bool UndoCollection { get; set; }
@@ -7490,6 +7439,7 @@ class WxKit.StyledTextCtrl : Control
     bool UseTabs { get; set; }
     bool UseVerticalScrollBar { get; set; }
     bool ViewEol { get; set; }
+    double StyleGetSizeFractional(int style)
     event EventHandler<StyledTextEvent>? AutoCompleteCanceled
     event EventHandler<StyledTextEvent>? AutoCompleteCharDeleted
     event EventHandler<StyledTextEvent>? AutoCompleteCompleted
@@ -7498,33 +7448,33 @@ class WxKit.StyledTextCtrl : Control
     event EventHandler<StyledTextEvent>? CallTipClick
     event EventHandler<StyledTextEvent>? Changed
     event EventHandler<StyledTextEvent>? CharAdded
-    event EventHandler<StyledTextEvent>? ClipboardCopy
-    event EventHandler<StyledTextEvent>? ClipboardPaste
+    event EventHandler<StyledTextEvent>? ClipboardCopying
+    event EventHandler<StyledTextEvent>? ClipboardPasting
     event EventHandler<StyledTextEvent>? DoubleClick
     event EventHandler<StyledTextEvent>? DragOver
-    event EventHandler<StyledTextEvent>? DwellEnd
-    event EventHandler<StyledTextEvent>? DwellStart
-    event EventHandler<StyledTextEvent>? HotspotClick
-    event EventHandler<StyledTextEvent>? HotspotDoubleClick
-    event EventHandler<StyledTextEvent>? HotspotReleaseClick
+    event EventHandler<StyledTextEvent>? DragStarting
+    event EventHandler<StyledTextEvent>? DwellEnded
+    event EventHandler<StyledTextEvent>? DwellStarted
+    event EventHandler<StyledTextEvent>? HotSpotClick
+    event EventHandler<StyledTextEvent>? HotSpotDoubleClick
+    event EventHandler<StyledTextEvent>? HotSpotReleaseClick
     event EventHandler<StyledTextEvent>? IndicatorClick
-    event EventHandler<StyledTextEvent>? IndicatorRelease
-    event EventHandler<StyledTextEvent>? MacroRecord
+    event EventHandler<StyledTextEvent>? IndicatorReleased
+    event EventHandler<StyledTextEvent>? MacroRecorded
     event EventHandler<StyledTextEvent>? MarginClick
     event EventHandler<StyledTextEvent>? MarginRightClick
     event EventHandler<StyledTextEvent>? Modified
-    event EventHandler<StyledTextEvent>? NeedShown
     event EventHandler<StyledTextEvent>? Painted
     event EventHandler<StyledTextEvent>? ReadOnlyModifyAttempt
     event EventHandler<StyledTextEvent>? SavePointLeft
     event EventHandler<StyledTextEvent>? SavePointReached
-    event EventHandler<StyledTextEvent>? StartDrag
+    event EventHandler<StyledTextEvent>? ShowNeeded
     event EventHandler<StyledTextEvent>? StyleNeeded
     event EventHandler<StyledTextEvent>? TextDropping
     event EventHandler<StyledTextEvent>? UIUpdated
     event EventHandler<StyledTextEvent>? UserListSelected
     event EventHandler<StyledTextEvent>? Zoomed
-    int AdditionalSelAlpha { get; set; }
+    int AdditionalSelectionAlpha { get; set; }
     int AllocateExtendedStyles(int numberStyles)
     int AllocateSubStyles(int styleBase, int numberStyles)
     int Anchor { get; set; }
@@ -7534,15 +7484,14 @@ class WxKit.StyledTextCtrl : Control
     int AutoCompCurrent { get; }
     int AutoCompMaxHeight { get; set; }
     int AutoCompMaxWidth { get; set; }
-    int AutoCompPosStart()
+    int AutoCompPositionStart()
     int AutoCompSeparator { get; set; }
     int AutoCompTypeSeparator { get; set; }
     int BraceMatch(int position, int maxReStyle = 0)
     int BraceMatchNext(int position, int startPosition)
-    int CallTipPosAtStart { get; set; }
-    int CaretLineBackAlpha { get; set; }
+    int CallTipPositionAtStart { get; set; }
+    int CaretLineBackgroundAlpha { get; set; }
     int CaretLineFrame { get; set; }
-    int CaretPeriod { get; set; }
     int CaretWidth { get; set; }
     int ChangeLexerState(int start, int end)
     int CharPositionFromPoint(Point point)
@@ -7556,7 +7505,7 @@ class WxKit.StyledTextCtrl : Control
     int CurrentLine { get; }
     int DisplayLineCount { get; }
     int DistanceToSecondaryStyles()
-    int DocLineFromVisible(int displayLine)
+    int DocumentLineFromVisible(int displayLine)
     int EdgeColumn { get; set; }
     int EndStyled { get; }
     int EolAnnotationGetStyle(int line)
@@ -7577,10 +7526,9 @@ class WxKit.StyledTextCtrl : Control
     int GetLineIndentPosition(int line)
     int GetLineIndentation(int line)
     int GetLineLength(int lineNumber)
-    int GetLineSelEndPosition(int line)
-    int GetLineSelStartPosition(int line)
+    int GetLineSelectionEndPosition(int line)
+    int GetLineSelectionStartPosition(int line)
     int GetLineState(int line)
-    int GetMarginCursor(int margin)
     int GetMarginMask(int margin)
     int GetMarginWidth(int margin)
     int GetMultiEdgeColumn(int which)
@@ -7630,7 +7578,6 @@ class WxKit.StyledTextCtrl : Control
     int MarkerNumberFromLine(int line, int which)
     int MarkerPrevious(int lineStart, int markerMask)
     int MaxLineState { get; }
-    int MouseDwellTime { get; set; }
     int NamedStyles { get; }
     int PositionAfter(int position)
     int PositionBefore(int position)
@@ -7642,7 +7589,6 @@ class WxKit.StyledTextCtrl : Control
     int PositionRelative(int position, int relative)
     int PositionRelativeCodeUnits(int position, int relative)
     int PrintMagnification { get; set; }
-    int PrintWrapMode { get; set; }
     int RectangularSelectionAnchor { get; set; }
     int RectangularSelectionAnchorVirtualSpace { get; set; }
     int RectangularSelectionCaret { get; set; }
@@ -7653,13 +7599,11 @@ class WxKit.StyledTextCtrl : Control
     int SearchInTarget(string text)
     int SearchNext(StyledTextFindFlags searchFlags, string text)
     int SearchPrevious(StyledTextFindFlags searchFlags, string text)
-    int SelAlpha { get; set; }
+    int SelectionAlpha { get; set; }
     int SelectionCount { get; }
     int SelectionEnd { get; set; }
     int SelectionStart { get; set; }
     int StyleGetSize(int style)
-    int StyleGetSizeFractional(int style)
-    int StyleGetWeight(int style)
     int TabMinimumWidth { get; set; }
     int TabWidth { get; set; }
     int TargetEnd { get; set; }
@@ -7668,18 +7612,18 @@ class WxKit.StyledTextCtrl : Control
     int TargetStartVirtualSpace { get; set; }
     int TextHeight(int line)
     int TextWidth(int style, string text)
-    int VisibleFromDocLine(int docLine)
+    int VisibleFromDocumentLine(int documentLine)
     int WhitespaceSize { get; set; }
     int WordEndPosition(int position, bool onlyWordCharacters)
     int WordStartPosition(int position, bool onlyWordCharacters)
-    int WrapCount(int docLine)
+    int WrapCount(int documentLine)
     int WrapStartIndent { get; set; }
     int XOffset { get; set; }
     int Zoom { get; set; }
     string AnnotationGetStyles(int line)
     string AnnotationGetText(int line)
     string AutoCompCurrentText { get; }
-    string CurLine { get; }
+    string CurrentLineText { get; }
     string DefaultFoldDisplayText { get; set; }
     string DescribeKeyWordSets()
     string DescribeProperty(string name)
@@ -7725,13 +7669,13 @@ class WxKit.StyledTextCtrl : Control
     void BackTab()
     void BeginUndoAction()
     void BraceBadLight(int position)
-    void BraceBadLightIndicator(bool useSetting, int indicator)
-    void BraceHighlight(int posA, int posB)
-    void BraceHighlightIndicator(bool useSetting, int indicator)
+    void BraceBadLightIndicator(int? indicator)
+    void BraceHighlight(int positionA, int positionB)
+    void BraceHighlightIndicator(int? indicator)
     void CallTipCancel()
-    void CallTipSetBackground(Color? back)
-    void CallTipSetForeground(Color? fore)
-    void CallTipSetForegroundHighlight(Color? fore)
+    void CallTipSetBackground(Color? background)
+    void CallTipSetForeground(Color? foreground)
+    void CallTipSetForegroundHighlight(Color? foreground)
     void CallTipSetHighlight(int highlightStart, int highlightEnd)
     void CallTipSetPosition(bool above)
     void CallTipShow(int position, string definition)
@@ -7752,8 +7696,8 @@ class WxKit.StyledTextCtrl : Control
     void ClearRepresentation(string encodedCharacter)
     void ClearSelections()
     void ClearTabStops(int line)
-    void CmdKeyAssign(int key, StyledTextKeyModifiers modifiers, StyledTextCommand command)
-    void CmdKeyClear(int key, StyledTextKeyModifiers modifiers)
+    void CmdKeyAssign(StyledTextKey key, StyledTextKeyModifiers modifiers, StyledTextCommand command)
+    void CmdKeyClear(StyledTextKey key, StyledTextKeyModifiers modifiers)
     void CmdKeyClearAll()
     void CmdKeyExecute(StyledTextCommand command)
     void Colorize(int start, int end)
@@ -7793,8 +7737,8 @@ class WxKit.StyledTextCtrl : Control
     void FoldLine(int line, StyledTextFoldAction action)
     void FormFeed()
     void FreeSubStyles()
-    void GotoLine(int line)
-    void GotoPos(int caret)
+    void GoToLine(int line)
+    void GoToPosition(int caret)
     void HideLines(int lineStart, int lineEnd)
     void HideSelection(bool hide)
     void Home()
@@ -7808,8 +7752,8 @@ class WxKit.StyledTextCtrl : Control
     void IndicatorFillRange(int start, int lengthFill)
     void IndicatorSetAlpha(int indicator, int alpha)
     void IndicatorSetFlags(int indicator, StyledTextIndicatorFlags flags)
-    void IndicatorSetForeground(int indicator, Color? fore)
-    void IndicatorSetHoverForeground(int indicator, Color? fore)
+    void IndicatorSetForeground(int indicator, Color? foreground)
+    void IndicatorSetHoverForeground(int indicator, Color? foreground)
     void IndicatorSetHoverStyle(int indicator, StyledTextIndicatorStyle indicatorStyle)
     void IndicatorSetOutlineAlpha(int indicator, int alpha)
     void IndicatorSetStyle(int indicator, StyledTextIndicatorStyle indicatorStyle)
@@ -7852,9 +7796,9 @@ class WxKit.StyledTextCtrl : Control
     void MarkerDeleteHandle(int markerHandle)
     void MarkerEnableHighlight(bool enabled)
     void MarkerSetAlpha(int markerNumber, int alpha)
-    void MarkerSetBackground(int markerNumber, Color? back)
-    void MarkerSetBackgroundSelected(int markerNumber, Color? back)
-    void MarkerSetForeground(int markerNumber, Color? fore)
+    void MarkerSetBackground(int markerNumber, Color? background)
+    void MarkerSetBackgroundSelected(int markerNumber, Color? background)
+    void MarkerSetForeground(int markerNumber, Color? foreground)
     void MoveCaretInsideView()
     void MoveSelectedLinesDown()
     void MoveSelectedLinesUp()
@@ -7891,26 +7835,24 @@ class WxKit.StyledTextCtrl : Control
     void SelectAll()
     void SelectNone()
     void SelectionDuplicate()
-    void SetAdditionalSelBackground(Color? back)
-    void SetAdditionalSelForeground(Color? fore)
+    void SetAdditionalSelectionBackground(Color? background)
+    void SetAdditionalSelectionForeground(Color? foreground)
     void SetCharsDefault()
     void SetCustomDrawn(bool customDrawn)
     void SetEmptySelection(int caret)
     void SetFoldExpanded(int line, bool expanded)
     void SetFoldFlags(StyledTextFoldFlags flags)
     void SetFoldLevel(int line, int level)
-    void SetFoldMarginColor(bool useSetting, Color? back)
-    void SetFoldMarginHiColor(bool useSetting, Color? fore)
-    void SetHScrollBar(ScrollBar bar)
-    void SetHotspotActiveBackground(bool useSetting, Color? back)
-    void SetHotspotActiveForeground(bool useSetting, Color? fore)
+    void SetFoldMarginColor(Color? background)
+    void SetFoldMarginHighlightColor(Color? foreground)
+    void SetHorizontalScrollBar(ScrollBar bar)
     void SetIdentifiers(int style, string identifiers)
     void SetInsertionPointEnd()
     void SetKeyWords(int keywordSet, string keywords)
     void SetLineIndentation(int line, int indentation)
     void SetLineState(int line, int state)
-    void SetMarginBackground(int margin, Color? back)
-    void SetMarginCursor(int margin, int cursor)
+    void SetMarginBackground(int margin, Color? background)
+    void SetMarginCursor(int margin, StyledTextCursor cursor)
     void SetMarginMask(int margin, int mask)
     void SetMarginSensitive(int margin, bool sensitive)
     void SetMarginType(int margin, StyledTextMarginType marginType)
@@ -7920,9 +7862,9 @@ class WxKit.StyledTextCtrl : Control
     void SetProperty(string key, string value)
     void SetRepresentation(string encodedCharacter, string representation)
     void SetSavePoint()
-    void SetSelBackground(bool useSetting, Color? back)
-    void SetSelForeground(bool useSetting, Color? fore)
     void SetSelection(int from, int to)
+    void SetSelectionBackground(Color? background)
+    void SetSelectionForeground(Color? foreground)
     void SetSelectionNAnchor(int selection, int anchor)
     void SetSelectionNAnchorVirtualSpace(int selection, int space)
     void SetSelectionNCaret(int selection, int caret)
@@ -7931,10 +7873,10 @@ class WxKit.StyledTextCtrl : Control
     void SetSelectionNStart(int selection, int anchor)
     void SetStyling(int length, int style)
     void SetTargetRange(int start, int end)
-    void SetVScrollBar(ScrollBar bar)
+    void SetVerticalScrollBar(ScrollBar bar)
     void SetVisiblePolicy(StyledTextVisiblePolicy visiblePolicy, int visibleSlop)
-    void SetWhitespaceBackground(bool useSetting, Color? back)
-    void SetWhitespaceForeground(bool useSetting, Color? fore)
+    void SetWhitespaceBackground(Color? background)
+    void SetWhitespaceForeground(Color? foreground)
     void SetXCaretPolicy(StyledTextCaretPolicy caretPolicy, int caretSlop)
     void SetYCaretPolicy(StyledTextCaretPolicy caretPolicy, int caretSlop)
     void ShowLines(int lineStart, int lineEnd)
@@ -7948,7 +7890,7 @@ class WxKit.StyledTextCtrl : Control
     void StutteredPageUpExtend()
     void StyleClearAll()
     void StyleResetDefault()
-    void StyleSetBackground(int style, Color? back)
+    void StyleSetBackground(int style, Color? background)
     void StyleSetBold(int style, bool bold)
     void StyleSetCase(int style, StyledTextCase caseVisible)
     void StyleSetChangeable(int style, bool changeable)
@@ -7958,15 +7900,15 @@ class WxKit.StyledTextCtrl : Control
     void StyleSetFont(int styleNumber, Font font)
     void StyleSetFontAttr(int styleNumber, int size, string faceName, bool bold, bool italic, bool underline, FontEncoding encoding = FontEncoding.Default)
     void StyleSetFontEncoding(int style, FontEncoding encoding)
-    void StyleSetForeground(int style, Color? fore)
+    void StyleSetForeground(int style, Color? foreground)
     void StyleSetHotSpot(int style, bool hotSpot)
     void StyleSetItalic(int style, bool italic)
     void StyleSetSize(int style, int sizePoints)
-    void StyleSetSizeFractional(int style, int sizeHundredthPoints)
+    void StyleSetSizeFractional(int style, double size)
     void StyleSetSpec(int styleNumber, string spec)
     void StyleSetUnderline(int style, bool underline)
     void StyleSetVisible(int style, bool visible)
-    void StyleSetWeight(int style, int weight)
+    void StyleSetWeight(int style, FontWeight weight)
     void SwapMainAnchorCaret()
     void Tab()
     void TargetFromSelection()
@@ -8031,9 +7973,6 @@ class WxKit.StyledTextEvent : CommandEvent
     StyledTextCompletionMethod ListCompletionMethod { get; }
     StyledTextModificationFlags ModificationType { get; }
     StyledTextUpdateFlags Updated { get; }
-    bool IsAltDown { get; }
-    bool IsControlDown { get; }
-    bool IsShiftDown { get; }
     int AnnotationsLinesAdded { get; }
     int FoldLevelNow { get; }
     int FoldLevelPrevious { get; }
@@ -8088,7 +8027,7 @@ enum WxKit.StyledTextIndentGuides : int
     Real = 1
 [Flags] enum WxKit.StyledTextIndicatorFlags : int
     None = 0
-    ValueFore = 1
+    ValueForeground = 1
 enum WxKit.StyledTextIndicatorStyle : int
     Box = 6
     CompositionThick = 14
@@ -8110,8 +8049,29 @@ enum WxKit.StyledTextIndicatorStyle : int
     SquigglePixmap = 13
     StraightBox = 8
     Strike = 4
-    TextFore = 17
+    TextForeground = 17
     Tt = 2
+enum WxKit.StyledTextKey : int
+    Add = 310
+    Back = 8
+    Delete = 308
+    Divide = 312
+    Down = 300
+    End = 305
+    Escape = 7
+    Home = 304
+    Insert = 309
+    Left = 302
+    Menu = 315
+    PageDown = 307
+    PageUp = 306
+    Return = 13
+    Right = 303
+    Subtract = 311
+    Tab = 9
+    Up = 301
+    WindowsLeft = 313
+    WindowsRight = 314
 [Flags] enum WxKit.StyledTextKeyModifiers : int
     Alt = 4
     Control = 2
@@ -8179,7 +8139,7 @@ enum WxKit.StyledTextLexer : int
     FreeBasic = 75
     GDScript = 135
     Gap = 81
-    Gui4cli = 58
+    Gui4Cli = 58
     Haskell = 68
     Hollywood = 130
     Html = 4
@@ -8274,9 +8234,9 @@ enum WxKit.StyledTextLexer : int
     None = 0
     SublineSelect = 1
 enum WxKit.StyledTextMarginType : int
-    Back = 2
+    Background = 2
     Color = 6
-    Fore = 3
+    Foreground = 3
     Number = 1
     RightText = 5
     Symbol = 0
@@ -8389,10 +8349,10 @@ enum WxKit.StyledTextTechnology : int
     None = 0
 [Flags] enum WxKit.StyledTextUpdateFlags : int
     Content = 1
-    HScroll = 8
+    HorizontalScroll = 8
     None = 0
     Selection = 2
-    VScroll = 4
+    VerticalScroll = 4
 [Flags] enum WxKit.StyledTextVirtualSpace : int
     NoWrapLineStart = 4
     None = 0
@@ -8426,12 +8386,6 @@ enum WxKit.StyledTextWrapMode : int
     Default = 0
     EndByText = 1
     StartByText = 2
-class WxKit.SysColorChangedEvent : Event
-enum WxKit.SysMetric : int
-    CursorSize = 1
-    Other = 0
-class WxKit.SysMetricChangedEvent : Event
-    SysMetric Metric { get; }
 sealed record WxKit.SystemAppearance : IEquatable<SystemAppearance>
     SystemAppearance(string Name, bool IsDark, bool IsUsingDarkBackground, bool AreAppsDark)
     bool AreAppsDark { get; init; }
@@ -8486,9 +8440,10 @@ enum WxKit.SystemColor : int
     Window = 5
     WindowFrame = 6
     WindowText = 8
+class WxKit.SystemColorsChangedEvent : Event
 enum WxKit.SystemFeature : int
     CanDrawFrameDecorations = 1
-    CanIconizeFrame = 2
+    CanMinimizeFrame = 2
     TabletPresent = 3
 enum WxKit.SystemFont : int
     AnsiFixed = 11
@@ -8505,8 +8460,6 @@ enum WxKit.SystemMetric : int
     CaretOnMsec = 39
     CaretTimeoutMsec = 41
     CursorSize = 5
-    CursorX = 4
-    CursorY = 5
     DoubleClickMsec = 38
     DoubleClickX = 6
     DoubleClickY = 7
@@ -8540,6 +8493,8 @@ enum WxKit.SystemMetric : int
     VerticalThumbY = 31
     WindowMinX = 19
     WindowMinY = 20
+class WxKit.SystemMetricChangedEvent : Event
+    ChangedSystemMetric Metric { get; }
 enum WxKit.SystemScreenType : int
     Desktop = 4
     None = 0
@@ -8578,8 +8533,8 @@ enum WxKit.TaskBarIconType : int
     CustomStatusItem = 1
     Dock = 0
 class WxKit.TextCtrl : Control
-    Point Margins { get; set; }
     Point PositionToCoords(int position)
+    Size Margins { get; set; }
     TextCtrl(Window parent, string value = "", int id = -1, Point? position = null, Size? size = null, TextCtrlStyle style = TextCtrlStyle.None)
     TextCtrlHitTestResult HitTest(Point point, out int position)
     TextCtrlStyle Style { get; set; }
@@ -8599,8 +8554,8 @@ class WxKit.TextCtrl : Control
     bool IsMultiLine { get; }
     bool IsRtfSupported { get; }
     bool IsSingleLine { get; }
-    bool LoadFile(string fileName, int fileType = 0)
-    bool SaveFile(string fileName = "", int fileType = 0)
+    bool LoadFile(string fileName, TextFileType fileType = TextFileType.Any)
+    bool SaveFile(string fileName = "", TextFileType fileType = TextFileType.Any)
     bool SetMargins(int left, int top = -1)
     bool TryGetColumnAndLine(int position, out int column, out int line)
     event EventHandler<CommandEvent>? MaxLengthReached
@@ -8665,7 +8620,6 @@ enum WxKit.TextCtrlHitTestResult : int
     ClipChildren = 4194304
     DontWrap = 1073741824
     FullRepaintOnResize = 65536
-    HorizontalScrollBar = 1073741824
     MultiLine = 32
     NoHideSelection = 8192
     NoVerticalScrollBar = 2
@@ -8697,6 +8651,10 @@ class WxKit.TextEntryDialog : Dialog
     None = 0
     Ok = 4
     Password = 2048
+enum WxKit.TextFileType : int
+    Any = 0
+    Plain = 1
+    Rtf = 2
 class WxKit.TextValidator : Validator
     IReadOnlyList<string> Excludes { get; set; }
     IReadOnlyList<string> Includes { get; set; }
@@ -8724,9 +8682,8 @@ class WxKit.TextValidator : Validator
     Numeric = 32
     Space = 2048
 class WxKit.TimePickerCtrl : Control
-    DateTime? Value { get; set; }
-    TimePickerCtrl(Window parent, DateTime? time = null, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
-    bool SetTime(int hour, int minute, int second)
+    TimeOnly Value { get; set; }
+    TimePickerCtrl(Window parent, TimeOnly? time = null, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
     event EventHandler<DateEvent>? TimeChanged
 sealed class WxKit.Timer : EvtHandler, IDisposable
     Timer()
@@ -8764,8 +8721,6 @@ class WxKit.ToolBar : Control
     ToolBarTool? InsertTool(int position, int toolId, string label, Bitmap bitmap, Bitmap? disabledBitmap = null, MenuItemKind kind = MenuItemKind.Normal, string shortHelp = "", string longHelp = "")
     bool DeleteTool(int toolId)
     bool DeleteToolByPosition(int position)
-    bool GetToolEnabled(int toolId)
-    bool GetToolState(int toolId)
     bool Realize()
     bool SetDropdownMenu(int id, Menu menu)
     event EventHandler<CommandEvent>? ToolClicked
@@ -8776,15 +8731,9 @@ class WxKit.ToolBar : Control
     int ToolCount { get; }
     int ToolPacking { get; set; }
     int ToolSeparation { get; set; }
-    string GetToolLongHelp(int toolId)
-    string GetToolShortHelp(int toolId)
     void ClearTools()
-    void EnableTool(int toolId, bool enable)
     void SetToolDisabledBitmap(int id, Bitmap bitmap)
-    void SetToolLongHelp(int toolId, string helpString)
     void SetToolNormalBitmap(int id, Bitmap bitmap)
-    void SetToolShortHelp(int toolId, string helpString)
-    void ToggleTool(int toolId, bool toggle)
 [Flags] enum WxKit.ToolBarStyle : long
     AlwaysShowScrollBar = 8388608
     BorderNone = 2097152
@@ -8859,7 +8808,7 @@ class WxKit.Toolbook : BookCtrlBase
 class WxKit.TopLevelWindow : Window
     ContentProtection ContentProtection { get; set; }
     Icon? Icon { get; set; }
-    Menu? MswGetSystemMenu()
+    Menu? MswSystemMenu { get; }
     Window? DefaultItem { get; set; }
     bool EnableCloseButton(bool enable = true)
     bool EnableFullScreenView(bool enable = true, FullScreenStyle style = FullScreenStyle.All)
@@ -8868,8 +8817,8 @@ class WxKit.TopLevelWindow : Window
     bool IsActive { get; }
     bool IsAlwaysMaximized { get; }
     bool IsFullScreen { get; }
-    bool IsIconized { get; }
-    bool IsMaximized { get; }
+    bool IsMaximized { get; set; }
+    bool IsMinimized { get; set; }
     bool OsxIsModified { get; set; }
     bool ShowFullScreen(bool show, FullScreenStyle style = FullScreenStyle.All)
     event EventHandler<CloseEvent>? Closing
@@ -8886,11 +8835,8 @@ class WxKit.TopLevelWindow : Window
     static Size DefaultSize { get; }
     string Title { get; set; }
     void CenterOnScreen(Orientation direction = Orientation.Both)
-    void Iconize(bool iconize = true)
-    void Maximize(bool maximize = true)
     void RequestUserAttention(UserAttention flags = UserAttention.Info)
     void Restore()
-    void SetIcons(Icon icons)
     void SetRepresentedFileName(string fileName)
     void ShowWithoutActivating()
 [Flags] enum WxKit.TouchEvents : int
@@ -8908,15 +8854,15 @@ sealed class WxKit.Translations : IDisposable
     Translations()
     Translations(TranslationsLoader loader)
     bool AddCatalog(string domain)
-    bool AddStdCatalog()
+    bool AddStandardCatalog()
     bool IsLoaded(string domain)
     static Translations Use(Assembly assembly, string domain, string? language = null)
     static Translations Use(string domain, string? language = null)
     static Translations? Current { get; set; }
     static string Translate(string text)
     static string TranslateInContext(string context, string text)
-    static string TranslatePlural(string singular, string plural, long n)
-    static string TranslatePluralInContext(string context, string singular, string plural, long n)
+    static string TranslatePlural(string singular, string plural, long count)
+    static string TranslatePluralInContext(string context, string singular, string plural, long count)
     static void AddCatalogLookupPathPrefix(string folder)
     string? Domain { get; set; }
     string? GetBestTranslation(string domain)
@@ -9001,7 +8947,7 @@ class WxKit.TreeCtrl : Control
     void DeleteAllItems()
     void DeleteChildren(TreeItemId item)
     void DeleteItem(TreeItemId item)
-    void EnableBellOnNoMatch(bool on = true)
+    void EnableBellOnNoMatch(bool enable = true)
     void EndEditLabel(TreeItemId item, bool discardChanges = false)
     void EnsureVisible(TreeItemId item)
     void Expand(TreeItemId item)
@@ -9160,11 +9106,11 @@ readonly record struct WxKit.TreeListItem : IEquatable<TreeListItem>
     static bool op_Inequality(TreeListItem left, TreeListItem right)
 class WxKit.Treebook : BookCtrlBase
     Treebook(Window parent, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
-    bool AddSubPage(Window page, string text, bool select = false, int imageId = -1)
-    bool CollapseNode(int pageId)
-    bool ExpandNode(int pageId, bool expand = true)
-    bool InsertSubPage(int pagePosition, Window page, string text, bool select = false, int imageId = -1)
-    bool IsNodeExpanded(int pageId)
+    bool AddSubPage(Window page, string text, bool select = false, int image = -1)
+    bool CollapseNode(int page)
+    bool ExpandNode(int page, bool expand = true)
+    bool InsertSubPage(int index, Window page, string text, bool select = false, int image = -1)
+    bool IsNodeExpanded(int page)
     event EventHandler<BookCtrlEvent>? NodeCollapsed
     event EventHandler<BookCtrlEvent>? NodeExpanded
     event EventHandler<BookCtrlEvent>? PageChanged
@@ -9221,6 +9167,7 @@ class WxKit.Validator : NativeObject
 class WxKit.WebView : Control
     Task<string> ExecuteScriptAsync(string script)
     Uri? Source { get; set; }
+    WebView(Window parent, Uri source, int id = -1, Point? position = null, Size? size = null)
     WebView(Window parent, string url = "about:blank", int id = -1, Point? position = null, Size? size = null)
     WebViewZoom Zoom { get; set; }
     WebViewZoomType ZoomType { get; set; }
@@ -9241,11 +9188,12 @@ class WxKit.WebView : Control
     bool IsBusy { get; }
     bool IsContextMenuEnabled { get; set; }
     bool IsEditable { get; set; }
-    bool PrintToPdf(string filePath)
-    bool PrintToPdf(string filePath, PrintData printData)
+    bool PrintToPdf(string fileName)
+    bool PrintToPdf(string fileName, PrintData printData)
     bool RemoveScriptMessageHandler(string name)
     bool SetProxy(string proxy)
     bool ShowDevTools()
+    double ZoomFactor { get; set; }
     event EventHandler<WebViewEvent>? BrowsingDataCleared
     event EventHandler<WebViewEvent>? Created
     event EventHandler<WebViewEvent>? FullScreenChanged
@@ -9257,10 +9205,8 @@ class WxKit.WebView : Control
     event EventHandler<WebViewEvent>? NewWindowRequested
     event EventHandler<WebViewEvent>? PdfSaved
     event EventHandler<WebViewEvent>? ScriptMessageReceived
-    event EventHandler<WebViewEvent>? ScriptResult
     event EventHandler<WebViewEvent>? TitleChanged
     event EventHandler<WebViewEvent>? WindowCloseRequested
-    float ZoomFactor { get; set; }
     int Find(string text, WebViewFindFlags flags = WebViewFindFlags.Default)
     static bool IsAvailable { get; }
     static string? DataFolder { get; set; }
@@ -9358,7 +9304,7 @@ class WxKit.Window : EvtHandler
     Point ToPhysical(Point point)
     Rect ClientRect { get; }
     Rect InputMethodCursorRect { get; }
-    Rect Rect { get; }
+    Rect Rect { get; set; }
     Rect ScreenRect { get; }
     Rect UpdateClientRect { get; }
     Size BestSize { get; }
@@ -9405,13 +9351,12 @@ class WxKit.Window : EvtHandler
     bool Disable()
     bool EnableTouchEvents(TouchEvents eventsMask)
     bool HasCapture { get; }
-    bool HasExtraStyle(WindowExtraStyle extraFlag)
     bool HasFocus { get; }
     bool HasMultiplePages { get; }
     bool HasScrollBar(Orientation orientation)
     bool HasTransparentBackground { get; }
     bool Hide()
-    bool HideWithEffect(ShowEffect effect, TimeSpan timeout = null)
+    bool HideWithEffect(ShowEffect effect, TimeSpan timeout = default)
     bool InheritsBackgroundColor { get; }
     bool InheritsForegroundColor { get; }
     bool IsBeingDeleted { get; }
@@ -9420,7 +9365,7 @@ class WxKit.Window : EvtHandler
     bool IsEnabled { get; set; }
     bool IsFocusable { get; }
     bool IsFrozen { get; }
-    bool IsInputMethodEnabled { get; }
+    bool IsInputMethodEnabled { get; set; }
     bool IsRetained { get; }
     bool IsScrollBarAlwaysShown(Orientation orientation)
     bool IsShown { get; }
@@ -9437,17 +9382,17 @@ class WxKit.Window : EvtHandler
     bool PageDown()
     bool PageUp()
     bool PopupMenu(Menu menu, Point? position = null)
-    bool RegisterHotKey(int hotkeyId, KeyModifiers modifiers, KeyCode key)
+    bool RegisterHotKey(int hotKeyId, KeyModifiers modifiers, KeyCode key)
     bool Reparent(Window newParent)
     bool ScrollLines(int lines)
     bool ScrollPages(int pages)
     bool SetInitialSize(Size? size = null)
     bool SetTransparent(byte alpha)
     bool Show(bool show = true)
-    bool ShowWithEffect(ShowEffect effect, TimeSpan timeout = null)
+    bool ShowWithEffect(ShowEffect effect, TimeSpan timeout = default)
     bool TransferDataFromWindow()
     bool TransferDataToWindow()
-    bool UnregisterHotKey(int hotkeyId)
+    bool UnregisterHotKey(int hotKeyId)
     bool UsesBackgroundColor { get; }
     bool Validate()
     double ContentScaleFactor { get; }
@@ -9487,8 +9432,8 @@ class WxKit.Window : EvtHandler
     event EventHandler<RotateGestureEvent>? Rotated
     event EventHandler<SetCursorEvent>? CursorRequested
     event EventHandler<SizeEvent>? SizeChanged
-    event EventHandler<SysColorChangedEvent>? SystemColorsChanged
-    event EventHandler<SysMetricChangedEvent>? SystemMetricChanged
+    event EventHandler<SystemColorsChangedEvent>? SystemColorsChanged
+    event EventHandler<SystemMetricChangedEvent>? SystemMetricChanged
     event EventHandler<TwoFingerTapEvent>? TwoFingerTapped
     event EventHandler<ZoomGestureEvent>? Pinched
     int CharHeight { get; }
@@ -9503,10 +9448,6 @@ class WxKit.Window : EvtHandler
     int GetScrollRange(Orientation orientation)
     int GetScrollThumb(Orientation orientation)
     int Id { get; set; }
-    int MaxHeight { get; }
-    int MaxWidth { get; }
-    int MinHeight { get; }
-    int MinWidth { get; }
     int ToDip(int value)
     int ToPhysical(int value)
     nint NativeHandle { get; }
@@ -9530,7 +9471,6 @@ class WxKit.Window : EvtHandler
     void DisableFocusFromKeyboard()
     void DragAcceptFiles(bool accept)
     void EnableFocusFromKeyboard()
-    void EnableInputMethod(bool enable = true)
     void EnableVisibleFocus(bool enable)
     void EndRepositioningChildren()
     void Fit()
@@ -9556,16 +9496,13 @@ class WxKit.Window : EvtHandler
     void SetAccessibleParts(IEnumerable<AccessiblePart> parts)
     void SetAccessibleRows(IEnumerable<AccessibleRow> rows, int rowCount)
     void SetCanFocus(bool canFocus)
-    void SetClientSize(Rect rect)
     void SetFocus()
     void SetOwnBackgroundColor(Color? color)
     void SetOwnFont(Font font)
     void SetOwnForegroundColor(Color? color)
     void SetScrollBar(Orientation orientation, int position, int thumbSize, int range, bool refresh = true)
     void SetScrollPosition(Orientation orientation, int position, bool refresh = true)
-    void SetSize(Rect rect)
-    void SetSizeHints(Size minSize, Size? maxSize = null, Size? incSize = null)
-    void SetSizeHints(int minWidth, int minHeight, int maxWidth = -1, int maxHeight = -1, int widthIncrement = -1, int heightIncrement = -1)
+    void SetSizeHints(Size minSize, Size? maxSize = null, Size? sizeIncrement = null)
     void Thaw()
     void Update()
     void UpdateInputMethodCursorRect(Rect rect)
@@ -9581,7 +9518,7 @@ sealed class WxKit.WindowDisabler : IDisposable
     ContextHelp = 128
     None = 0
     ProcessIdle = 16
-    ProcessUiUpdates = 32
+    ProcessUIUpdates = 32
     ThemedBackground = 8
     Transient = 4
 class WxKit.WindowModalDialogEvent : CommandEvent
