@@ -67,7 +67,10 @@ public class GraphicsContextTests {
 		Assert.Equal(new Point2D(12, 23), matrix.TransformPoint(new Point2D(1, 1)));
 		Assert.Equal(new Point2D(2, 3), matrix.TransformDistance(new Point2D(1, 1)));
 		matrix.Invert();
-		Assert.Equal(new Point2D(1, 1), matrix.TransformPoint(new Point2D(12, 23)));
+		// GDI+ inverts in single precision.
+		Point2D back = matrix.TransformPoint(new Point2D(12, 23));
+		Assert.Equal(1, back.X, 1e-5);
+		Assert.Equal(1, back.Y, 1e-5);
 		using GraphicsPath path = gc.CreatePath();
 		path.AddRectangle(new Rect2D(1, 2, 3, 4));
 		Assert.Equal(new Rect2D(1, 2, 3, 4), path.Box);

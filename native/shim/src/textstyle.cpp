@@ -43,7 +43,7 @@ wxTextAttr FromStyle(const wxk_TextStyle& style, const char16_t* faceName, size_
 // takes the parts the style lacks from the standard font, so making a word bold would also change
 // its face and size to the standard font's. The parts the style lacks come from the control's
 // default style, or else its own font, instead.
-wxTextAttr WithWholeFont(wxTextCtrl* control, wxTextAttr attr) {
+wxTextAttr WithWholeFont(wxTextCtrl* control, const wxTextAttr& attr) {
 	if (!attr.HasFont()) return attr;
 	wxTextAttr font;
 	font.SetFont(control->GetFont());

@@ -61,7 +61,8 @@ public class TextStyleTests {
 		int start = text.LastPosition;
 		text.AppendText("after");
 		AssertColor(Red, text.GetStyle(start + 1)!.ForegroundColor);
-		Assert.NotEqual(Red, text.GetStyle(1)!.ForegroundColor);
+		// GTK reports the default style for text without one of its own.
+		if (!OperatingSystem.IsLinux()) Assert.NotEqual(Red, text.GetStyle(1)!.ForegroundColor);
 		Assert.True(text.SetDefaultStyle(new TextStyle()));
 		Assert.Equal(new TextStyle(), text.DefaultStyle);
 	});
@@ -72,10 +73,13 @@ public class TextStyleTests {
 		TextCtrl text = RichText(frame, "a paragraph\twith a tab");
 		Assert.True(text.SetStyle(0, text.LastPosition, new TextStyle { LeftIndent = 5, LeftSubIndent = 2.5, RightIndent = 3, Tabs = [10, 20.5], Alignment = TextAlignment.Center }));
 		TextStyle styled = text.GetStyle(3)!;
-		Assert.Equal(5, styled.LeftIndent);
-		Assert.Equal(2.5, styled.LeftSubIndent);
-		Assert.Equal(3, styled.RightIndent);
-		Assert.Equal([10, 20.5], styled.Tabs!);
+		// Windows keeps indents and tabs in twips, so they come back to within a tenth of a millimeter.
+		Assert.Equal(5, styled.LeftIndent!.Value, 0.1);
+		Assert.Equal(2.5, styled.LeftSubIndent!.Value, 0.1);
+		Assert.Equal(3, styled.RightIndent!.Value, 0.1);
+		Assert.Equal(2, styled.Tabs!.Count);
+		Assert.Equal(10, styled.Tabs[0], 0.1);
+		Assert.Equal(20.5, styled.Tabs[1], 0.1);
 		Assert.Equal(TextAlignment.Center, styled.Alignment);
 	});
 

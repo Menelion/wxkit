@@ -54,8 +54,8 @@ public abstract class PreferencesPage {
 	/// <summary>
 	/// Makes the page's window, a child of <paramref name="parent"/>, such as a <see cref="Panel"/>
 	/// with the page's controls, whenever the editor shows the page for the first time. Read the
-	/// settings into the controls here. On macOS, where <see cref="PreferencesEditor.ShouldApplyChangesImmediately"/>
-	/// is true, apply each change as the user makes it; elsewhere apply them all when the dialog
+	/// settings into the controls here. On macOS and Linux, where <see cref="PreferencesEditor.ShouldApplyChangesImmediately"/>
+	/// is true, apply each change as the user makes it; on Windows apply them all when the dialog
 	/// closes with OK, as its <see cref="Window.Validate"/> and <see cref="Window.TransferDataFromWindow"/>,
 	/// and the page's validators, do.
 	/// </summary>
@@ -64,8 +64,8 @@ public abstract class PreferencesPage {
 
 /// <summary>
 /// An application's preferences window, of the pages added to it: on macOS, the platform's own,
-/// with a toolbar of pages that apply each change at once, and elsewhere a dialog of tabs whose
-/// changes OK applies. Keep it, and show it again when the user asks, rather than making another.
+/// with a toolbar of pages, and on Linux a window of tabs, both of which apply each change at once,
+/// and on Windows a dialog of tabs whose changes OK applies. Keep it, and show it again when the user asks, rather than making another.
 /// Wraps wxPreferencesEditor.
 /// </summary>
 /// <example>
@@ -88,7 +88,7 @@ public sealed unsafe class PreferencesEditor : IDisposable {
 		if (_native is null) throw new InvalidOperationException("wxWidgets could not make the preferences editor.");
 	}
 
-	/// <summary>Whether a change applies at once, as on macOS, rather than when the dialog closes with OK, as elsewhere. Wraps ShouldApplyChangesImmediately.</summary>
+	/// <summary>Whether a change applies at once, as on macOS and Linux, rather than when the dialog closes with OK, as on Windows. Wraps ShouldApplyChangesImmediately.</summary>
 	public static bool ShouldApplyChangesImmediately {
 		get {
 			Application.VerifyAccess();
@@ -96,7 +96,7 @@ public sealed unsafe class PreferencesEditor : IDisposable {
 		}
 	}
 
-	/// <summary>Whether <see cref="Show"/> shows a modal dialog, which returns when it closes, as on Windows and Linux, rather than a window that stays as the application goes on, as on macOS. Wraps ShownModally.</summary>
+	/// <summary>Whether <see cref="Show"/> shows a modal dialog, which returns when it closes, as on Windows, rather than a window that stays as the application goes on, as on macOS and Linux. Wraps ShownModally.</summary>
 	public static bool ShownModally {
 		get {
 			Application.VerifyAccess();

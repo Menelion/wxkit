@@ -18,8 +18,8 @@ public class PreferencesTests {
 
 	[Fact]
 	public Task ShowsThePagesOfAPreferencesWindow() => Gui.WithFrame(frame => {
-		Assert.Equal(OperatingSystem.IsMacOS(), PreferencesEditor.ShouldApplyChangesImmediately);
-		Assert.Equal(!OperatingSystem.IsMacOS(), PreferencesEditor.ShownModally);
+		Assert.Equal(!OperatingSystem.IsWindows(), PreferencesEditor.ShouldApplyChangesImmediately);
+		Assert.Equal(OperatingSystem.IsWindows(), PreferencesEditor.ShownModally);
 		frame.Show();
 		Page general = new("General") { SymbolName = "gearshape" };
 		Page unknown = new("Unknown") { SymbolName = "no such symbol" };
@@ -29,7 +29,7 @@ public class PreferencesTests {
 		editor.AddPage(general);
 		editor.AddPage(advanced);
 		editor.AddPage(unknown);
-		// Elsewhere than macOS, Show returns once the dialog closes, which this closes from inside it.
+		// On Windows, Show returns once the dialog closes, which this closes from inside it.
 		if (PreferencesEditor.ShownModally) Application.Post(editor.Dismiss);
 		editor.Show(frame);
 		Assert.Equal(1, general.Created);

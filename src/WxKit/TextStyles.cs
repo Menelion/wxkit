@@ -241,7 +241,8 @@ public unsafe partial class TextCtrl {
 
 	/// <summary>
 	/// The style of the character at a position, with each property the platform reports set, or
-	/// null when the control can't style its text, as <see cref="SetStyle"/> says. Wraps GetStyle.
+	/// null when the control can't style its text, as <see cref="SetStyle"/> says. On Linux, text
+	/// without a style of its own reports <see cref="DefaultStyle"/>. Wraps GetStyle.
 	/// </summary>
 	/// <exception cref="ArgumentOutOfRangeException">The position isn't within the text, from 0 to <see cref="LastPosition"/>.</exception>
 	public TextStyle? GetStyle(int position) {
