@@ -36,7 +36,7 @@ public enum TextAlignment {
 /// Every platform shows the colors, the font, and the underline. Windows and Linux show the
 /// strikethrough, the alignment, the left indent, and the tabs too, and Windows the right indent,
 /// but macOS shows only the alignment of those. Indents and tabs are in millimeters, to a tenth of
-/// one. On macOS, <see cref="TextCtrl.GetStyle"/> gives colors back a little off, converted from the
+/// one, and Windows, which keeps them in twips, gives them back up to a tenth less. On macOS, <see cref="TextCtrl.GetStyle"/> gives colors back a little off, converted from the
 /// color space they were set in.
 /// </remarks>
 public sealed record TextStyle {
