@@ -4071,6 +4071,21 @@ static class WxKit.PowerResource
 enum WxKit.PowerResourceKind : int
     Screen = 0
     System = 1
+sealed class WxKit.PreferencesEditor : IDisposable
+    PreferencesEditor(string title = "")
+    static bool ShouldApplyChangesImmediately { get; }
+    static bool ShownModally { get; }
+    void AddPage(PreferencesPage page)
+    void Dismiss()
+    void Dispose()
+    void Show(Window parent)
+abstract class WxKit.PreferencesPage
+    Bitmap? Icon { get; }
+    StockPreferencesPage? Stock { get; }
+    abstract Window CreateWindow(Window parent)
+    protected PreferencesPage(StockPreferencesPage stock)
+    protected PreferencesPage(string name, Bitmap? icon = null)
+    string? Name { get; }
 class WxKit.PressAndTapEventArgs : GestureEventArgs
 enum WxKit.PrintBin : int
     Auto = 7
@@ -5180,6 +5195,9 @@ enum WxKit.StockCursor : int
     SprayCan = 23
     Wait = 24
     Watch = 25
+enum WxKit.StockPreferencesPage : int
+    Advanced = 1
+    General = 0
 static class WxKit.StyledText
     const int A68kComment = 1
     const int A68kCommentDoxygen = 18

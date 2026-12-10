@@ -113,6 +113,7 @@ set(WXK_SOURCES
 	src/textstyle.cpp
 	src/graphics.cpp
 	src/notices.cpp
+	src/preferences.cpp
 	src/numbers.cpp
 	src/printing.cpp
 	src/imagedata.cpp

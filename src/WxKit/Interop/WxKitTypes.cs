@@ -43,6 +43,15 @@ internal unsafe struct WxkTranslationsLoaderCallbacks {
 	public delegate* unmanaged[Cdecl]<void*, void> OnFree;
 }
 
+/// <summary>The callbacks every managed preferences page calls, as the shim's wxk_PreferencesPageCallbacks lays them out.</summary>
+internal unsafe struct WxkPreferencesPageCallbacks {
+	public delegate* unmanaged[Cdecl]<void*, WxkWindow*, WxkWindow*> CreateWindow;
+	public delegate* unmanaged[Cdecl]<void*, void> OnFree;
+}
+
+/// <summary>A wxPreferencesEditor.</summary>
+internal struct WxkPreferencesEditor;
+
 /// <summary>A language, as the shim's wxk_LanguageInfo lays it out.</summary>
 internal unsafe struct WxkLanguageInfo {
 	public int Language;

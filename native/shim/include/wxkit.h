@@ -311,6 +311,30 @@ WXK_FUNCTION(void) wxk_RichToolTip_ShowForRect(wxk_RichToolTip* tip, wxk_Window*
 // 0 for see-through to 255 for opaque, when negative.
 WXK_FUNCTION(wxk_BusyInfo*) wxk_BusyInfo_NewWithFlags(wxk_Window* parent, const char16_t* title, size_t titleLength, const char16_t* label, size_t labelLength, const wxk_Object* icon, wxk_Colour foreground, wxk_Colour background, int32_t alpha) WXK_NOEXCEPT;
 
+// An application's preferences window: the platform's own on macOS, a toolbar of pages that apply
+// each change at once, and elsewhere a dialog of tabs, applied with its OK button.
+typedef struct wxk_PreferencesEditor wxk_PreferencesEditor;
+
+// What every page .NET adds calls, with the userdata it was added with: createWindow makes the
+// page's window, a child of parent, and onFree is called once the editor deletes the page.
+typedef struct wxk_PreferencesPageCallbacks {
+	wxk_Window* (*createWindow)(void* userdata, wxk_Window* parent);
+	void (*onFree)(void* userdata);
+} wxk_PreferencesPageCallbacks;
+
+WXK_FUNCTION(void) wxk_PreferencesPage_SetCallbacks(const wxk_PreferencesPageCallbacks* callbacks) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_PreferencesEditor*) wxk_PreferencesEditor_New(const char16_t* title, size_t titleLength) WXK_NOEXCEPT;
+// Adds a page with a name and an icon, which can be null, and on macOS, which needs one, is then the
+// General page's, and adds one of the platform's own,
+// wxStockPreferencesPage's Kind_General or Kind_Advanced, with the platform's name and icon.
+WXK_FUNCTION(void) wxk_PreferencesEditor_AddPage(wxk_PreferencesEditor* editor, void* userdata, const char16_t* name, size_t nameLength, const wxk_Object* icon) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_PreferencesEditor_AddStockPage(wxk_PreferencesEditor* editor, void* userdata, int32_t kind) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_PreferencesEditor_Show(wxk_PreferencesEditor* editor, wxk_Window* parent) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_PreferencesEditor_Dismiss(wxk_PreferencesEditor* editor) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_PreferencesEditor_Delete(wxk_PreferencesEditor* editor) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_PreferencesEditor_ShouldApplyChangesImmediately(void) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_PreferencesEditor_ShownModally(void) WXK_NOEXCEPT;
+
 // A graphics context, made for a window, for any DC, as a paint handler's, for an image, which it
 // draws into once deleted, or for measuring text only. Each is null when wxWidgets can't make one.
 WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreateForWindow(wxk_Window* window) WXK_NOEXCEPT;

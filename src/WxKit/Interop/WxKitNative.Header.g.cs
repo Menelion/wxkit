@@ -260,6 +260,42 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkBusyInfo* BusyInfoNewWithFlags(WxkWindow* parent, char* title, nuint titleLength, char* label, nuint labelLength, WxkObject* icon, WxkColor foreground, WxkColor background, int alpha);
 
+	[LibraryImport(Library, EntryPoint = "wxk_PreferencesPage_SetCallbacks")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void PreferencesPageSetCallbacks(WxkPreferencesPageCallbacks* callbacks);
+
+	[LibraryImport(Library, EntryPoint = "wxk_PreferencesEditor_New")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkPreferencesEditor* PreferencesEditorNew(char* title, nuint titleLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_PreferencesEditor_AddPage")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void PreferencesEditorAddPage(WxkPreferencesEditor* editor, void* userdata, char* name, nuint nameLength, WxkObject* icon);
+
+	[LibraryImport(Library, EntryPoint = "wxk_PreferencesEditor_AddStockPage")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void PreferencesEditorAddStockPage(WxkPreferencesEditor* editor, void* userdata, int kind);
+
+	[LibraryImport(Library, EntryPoint = "wxk_PreferencesEditor_Show")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void PreferencesEditorShow(WxkPreferencesEditor* editor, WxkWindow* parent);
+
+	[LibraryImport(Library, EntryPoint = "wxk_PreferencesEditor_Dismiss")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void PreferencesEditorDismiss(WxkPreferencesEditor* editor);
+
+	[LibraryImport(Library, EntryPoint = "wxk_PreferencesEditor_Delete")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void PreferencesEditorDelete(WxkPreferencesEditor* editor);
+
+	[LibraryImport(Library, EntryPoint = "wxk_PreferencesEditor_ShouldApplyChangesImmediately")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte PreferencesEditorShouldApplyChangesImmediately();
+
+	[LibraryImport(Library, EntryPoint = "wxk_PreferencesEditor_ShownModally")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte PreferencesEditorShownModally();
+
 	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_CreateForWindow")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkObject* GraphicsContextCreateForWindow(WxkWindow* window);

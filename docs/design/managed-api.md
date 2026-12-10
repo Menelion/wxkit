@@ -229,6 +229,10 @@ It builds on `SingleInstanceChecker`, which wraps `wxSingleInstanceChecker` and 
 
 `RichToolTip`, `BusyInfo`, and `AppProgressIndicator` wrap classes that aren't wxObjects, which the generator gives native functions only. A `RichToolTip` keeps its settings in managed code, and `ShowFor` makes the native tooltip, shows it, and deletes it, since what wxWidgets shows outlives it. `BusyInfo` and `AppProgressIndicator` are `IDisposable`, shown from when they are made until they are disposed. `BusyInfo` takes its title, icon, colors, and opacity through the shim's `wxk_BusyInfo_NewWithFlags`, which makes the `wxBusyInfoFlags`. wxWidgets' `wxAppProgressIndicator::Pulse` returns nothing, where its documentation says a bool, so the shim's own is called.
 
+## Preferences
+
+`PreferencesEditor` is the application's preferences window: on macOS the platform's own, with a toolbar of pages that apply each change at once, and elsewhere a dialog of tabs, applied with OK, as `ShouldApplyChangesImmediately` and `ShownModally` say. A page derives from `PreferencesPage`, with a name and an icon, or as one of the platform's own, `StockPreferencesPage.General` or `Advanced`, and overrides `CreateWindow`. wxWidgets' pages are abstract C++ classes, so the shim has two of its own, for a page and a stock page, which call .NET through `wxk_PreferencesPageCallbacks` to make the window, with a `GCHandle` to the managed page that the native page frees when the editor deletes it. A page that throws gets an empty panel. macOS needs an icon for every page, so the shim gives one without the General page's.
+
 ## The desktop
 
 A few of wxWidgets' utilities, where .NET has no way to ask the system:
