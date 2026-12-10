@@ -3546,6 +3546,454 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte GestureEventIsGestureEnd(WxkEvent* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsBitmap_new")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* GraphicsBitmapNew();
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsBitmap_ConvertToImage")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* GraphicsBitmapConvertToImage(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_ResetClip")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextResetClip(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_Clip_DoubleDoubleDoubleDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextClipDoubleDoubleDoubleDouble(WxkObject* self, double x, double y, double width, double height);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_Clip_Rect2D")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextClipRect2D(WxkObject* self, Rect2D rect);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_CreateMatrix")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* GraphicsContextCreateMatrix(WxkObject* self, double a, double b, double c, double d, double tx, double ty);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_ConcatTransform")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextConcatTransform(WxkObject* self, WxkObject* matrix);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_Rotate")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextRotate(WxkObject* self, double angle);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_Scale")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextScale(WxkObject* self, double xScale, double yScale);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_Translate_DoubleDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextTranslateDoubleDouble(WxkObject* self, double dx, double dy);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_Translate_Point2D")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextTranslatePoint2D(WxkObject* self, Point2D point);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_CreateBrush")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* GraphicsContextCreateBrush(WxkObject* self, WxkObject* brush);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_CreateLinearGradientBrush")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* GraphicsContextCreateLinearGradientBrush(WxkObject* self, double x1, double y1, double x2, double y2, WxkColor startColor, WxkColor endColor, WxkObject* matrix);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_CreateRadialGradientBrush")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* GraphicsContextCreateRadialGradientBrush(WxkObject* self, double startX, double startY, double endX, double endY, double radius, WxkColor startColor, WxkColor endColor, WxkObject* matrix);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_SetBrush_Brush")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextSetBrushBrush(WxkObject* self, WxkObject* brush);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_SetBrush_GraphicsBrush")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextSetBrushGraphicsBrush(WxkObject* self, WxkObject* brush);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_CreatePen")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* GraphicsContextCreatePen(WxkObject* self, WxkObject* pen);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_SetPen_Pen")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextSetPenPen(WxkObject* self, WxkObject* pen);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_SetPen_GraphicsPen")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextSetPenGraphicsPen(WxkObject* self, WxkObject* pen);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_DrawBitmap_GraphicsBitmapDoubleDoubleDoubleDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextDrawBitmapGraphicsBitmapDoubleDoubleDoubleDouble(WxkObject* self, WxkObject* bitmap, double x, double y, double width, double height);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_DrawBitmap_BitmapDoubleDoubleDoubleDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextDrawBitmapBitmapDoubleDoubleDoubleDouble(WxkObject* self, WxkObject* bitmap, double x, double y, double width, double height);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_DrawBitmap_GraphicsBitmapRect2D")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextDrawBitmapGraphicsBitmapRect2D(WxkObject* self, WxkObject* bitmap, Rect2D rect);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_DrawEllipse_DoubleDoubleDoubleDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextDrawEllipseDoubleDoubleDoubleDouble(WxkObject* self, double x, double y, double width, double height);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_DrawEllipse_Rect2D")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextDrawEllipseRect2D(WxkObject* self, Rect2D rect);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_DrawIcon_IconDoubleDoubleDoubleDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextDrawIconIconDoubleDoubleDoubleDouble(WxkObject* self, WxkObject* icon, double x, double y, double width, double height);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_DrawIcon_IconRect2D")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextDrawIconIconRect2D(WxkObject* self, WxkObject* icon, Rect2D rect);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_DrawPath")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextDrawPath(WxkObject* self, WxkObject* path, int fillStyle);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_DrawRectangle_DoubleDoubleDoubleDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextDrawRectangleDoubleDoubleDoubleDouble(WxkObject* self, double x, double y, double width, double height);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_DrawRectangle_Rect2D")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextDrawRectangleRect2D(WxkObject* self, Rect2D rect);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_DrawRoundedRectangle_DoubleDoubleDoubleDoubleDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextDrawRoundedRectangleDoubleDoubleDoubleDoubleDouble(WxkObject* self, double x, double y, double width, double height, double radius);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_DrawRoundedRectangle_Rect2DDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextDrawRoundedRectangleRect2DDouble(WxkObject* self, Rect2D rect, double radius);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_DrawText_StringDoubleDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextDrawTextStringDoubleDouble(WxkObject* self, char* text, nuint textLength, double x, double y);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_DrawText_StringPoint2D")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextDrawTextStringPoint2D(WxkObject* self, char* text, nuint textLength, Point2D point);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_DrawText_StringDoubleDoubleDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextDrawTextStringDoubleDoubleDouble(WxkObject* self, char* text, nuint textLength, double x, double y, double angle);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_DrawText_StringDoubleDoubleGraphicsBrush")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextDrawTextStringDoubleDoubleGraphicsBrush(WxkObject* self, char* text, nuint textLength, double x, double y, WxkObject* backgroundBrush);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_DrawText_StringDoubleDoubleDoubleGraphicsBrush")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextDrawTextStringDoubleDoubleDoubleGraphicsBrush(WxkObject* self, char* text, nuint textLength, double x, double y, double angle, WxkObject* backgroundBrush);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_ClearRectangle_DoubleDoubleDoubleDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextClearRectangleDoubleDoubleDoubleDouble(WxkObject* self, double x, double y, double width, double height);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_ClearRectangle_Rect2D")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextClearRectangleRect2D(WxkObject* self, Rect2D rect);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_CreatePath")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* GraphicsContextCreatePath(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_FillPath")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextFillPath(WxkObject* self, WxkObject* path, int fillStyle);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_StrokeLine_DoubleDoubleDoubleDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextStrokeLineDoubleDoubleDoubleDouble(WxkObject* self, double x1, double y1, double x2, double y2);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_StrokeLine_Point2DPoint2D")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextStrokeLinePoint2DPoint2D(WxkObject* self, Point2D point1, Point2D point2);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_StrokePath")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextStrokePath(WxkObject* self, WxkObject* path);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_CreateFont_FontColor")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* GraphicsContextCreateFontFontColor(WxkObject* self, WxkObject* font, WxkColor color);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_CreateFont_DoubleStringFontFlagsColor")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* GraphicsContextCreateFontDoubleStringFontFlagsColor(WxkObject* self, double sizeInPixels, char* faceName, nuint faceNameLength, int flags, WxkColor color);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_SetFont_FontColor")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextSetFontFontColor(WxkObject* self, WxkObject* font, WxkColor color);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_SetFont_GraphicsFont")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextSetFontGraphicsFont(WxkObject* self, WxkObject* font);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_StartDoc")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte GraphicsContextStartDoc(WxkObject* self, char* message, nuint messageLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_EndDoc")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextEndDoc(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_StartPage")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextStartPage(WxkObject* self, double width, double height);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_EndPage")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextEndPage(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_CreateBitmap")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* GraphicsContextCreateBitmap(WxkObject* self, WxkObject* bitmap);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_CreateBitmapFromImage")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* GraphicsContextCreateBitmapFromImage(WxkObject* self, WxkObject* image);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_CreateSubBitmap")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* GraphicsContextCreateSubBitmap(WxkObject* self, WxkObject* bitmap, double x, double y, double width, double height);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_BeginLayer")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextBeginLayer(WxkObject* self, double opacity);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_EndLayer")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextEndLayer(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_PushState")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextPushState(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_PopState")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextPopState(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_Flush")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextFlush(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_ShouldOffset")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte GraphicsContextShouldOffset(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_EnableOffset")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextEnableOffset(WxkObject* self, byte enable);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_FromDIP_Size")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial Size GraphicsContextFromDIPSize(WxkObject* self, Size size);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_FromDIP_Point")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial Point GraphicsContextFromDIPPoint(WxkObject* self, Point point);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_FromDIP_Int")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int GraphicsContextFromDIPInt(WxkObject* self, int value);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_ToDIP_Size")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial Size GraphicsContextToDIPSize(WxkObject* self, Size size);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_ToDIP_Point")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial Point GraphicsContextToDIPPoint(WxkObject* self, Point point);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_ToDIP_Int")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int GraphicsContextToDIPInt(WxkObject* self, int value);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_OffsetEnabled")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte GraphicsContextOffsetEnabled(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_GetClipBox")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial Rect2D GraphicsContextGetClipBox(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_GetTransform")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* GraphicsContextGetTransform(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_SetTransform")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextSetTransform(WxkObject* self, WxkObject* matrix);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_GetAntialiasMode")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int GraphicsContextGetAntialiasMode(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_SetAntialiasMode")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte GraphicsContextSetAntialiasMode(WxkObject* self, int antialias);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_GetInterpolationQuality")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int GraphicsContextGetInterpolationQuality(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_SetInterpolationQuality")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte GraphicsContextSetInterpolationQuality(WxkObject* self, int interpolation);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_GetCompositionMode")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int GraphicsContextGetCompositionMode(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_SetCompositionMode")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte GraphicsContextSetCompositionMode(WxkObject* self, int op);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_GetWindow")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkWindow* GraphicsContextGetWindow(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsMatrix_Concat_GraphicsMatrix")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsMatrixConcatGraphicsMatrix(WxkObject* self, WxkObject* matrix);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsMatrix_Invert")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsMatrixInvert(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsMatrix_IsEqual_GraphicsMatrix")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte GraphicsMatrixIsEqualGraphicsMatrix(WxkObject* self, WxkObject* matrix);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsMatrix_Rotate")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsMatrixRotate(WxkObject* self, double angle);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsMatrix_Scale")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsMatrixScale(WxkObject* self, double xScale, double yScale);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsMatrix_Set")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsMatrixSet(WxkObject* self, double a, double b, double c, double d, double tx, double ty);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsMatrix_Translate_DoubleDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsMatrixTranslateDoubleDouble(WxkObject* self, double dx, double dy);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsMatrix_Translate_Point2D")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsMatrixTranslatePoint2D(WxkObject* self, Point2D point);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsObject_IsNull")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte GraphicsObjectIsNull(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_AddArc_DoubleDoubleDoubleDoubleDoubleBool")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsPathAddArcDoubleDoubleDoubleDoubleDoubleBool(WxkObject* self, double x, double y, double radius, double startAngle, double endAngle, byte clockwise);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_AddArc_Point2DDoubleDoubleDoubleBool")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsPathAddArcPoint2DDoubleDoubleDoubleBool(WxkObject* self, Point2D center, double radius, double startAngle, double endAngle, byte clockwise);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_AddArcToPoint")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsPathAddArcToPoint(WxkObject* self, double x1, double y1, double x2, double y2, double radius);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_AddCircle")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsPathAddCircle(WxkObject* self, double x, double y, double radius);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_AddCurveToPoint_DoubleDoubleDoubleDoubleDoubleDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsPathAddCurveToPointDoubleDoubleDoubleDoubleDoubleDouble(WxkObject* self, double cx1, double cy1, double cx2, double cy2, double x, double y);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_AddCurveToPoint_Point2DPoint2DPoint2D")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsPathAddCurveToPointPoint2DPoint2DPoint2D(WxkObject* self, Point2D control1, Point2D control2, Point2D end);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_AddEllipse_DoubleDoubleDoubleDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsPathAddEllipseDoubleDoubleDoubleDouble(WxkObject* self, double x, double y, double width, double height);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_AddEllipse_Rect2D")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsPathAddEllipseRect2D(WxkObject* self, Rect2D rect);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_AddLineToPoint_DoubleDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsPathAddLineToPointDoubleDouble(WxkObject* self, double x, double y);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_AddLineToPoint_Point2D")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsPathAddLineToPointPoint2D(WxkObject* self, Point2D point);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_AddPath")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsPathAddPath(WxkObject* self, WxkObject* path);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_AddQuadCurveToPoint_DoubleDoubleDoubleDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsPathAddQuadCurveToPointDoubleDoubleDoubleDouble(WxkObject* self, double cx, double cy, double x, double y);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_AddQuadCurveToPoint_Point2DPoint2D")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsPathAddQuadCurveToPointPoint2DPoint2D(WxkObject* self, Point2D control, Point2D end);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_AddRectangle_DoubleDoubleDoubleDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsPathAddRectangleDoubleDoubleDoubleDouble(WxkObject* self, double x, double y, double width, double height);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_AddRectangle_Rect2D")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsPathAddRectangleRect2D(WxkObject* self, Rect2D rect);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_AddRoundedRectangle_DoubleDoubleDoubleDoubleDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsPathAddRoundedRectangleDoubleDoubleDoubleDoubleDouble(WxkObject* self, double x, double y, double width, double height, double radius);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_AddRoundedRectangle_Rect2DDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsPathAddRoundedRectangleRect2DDouble(WxkObject* self, Rect2D rect, double radius);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_CloseSubpath")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsPathCloseSubpath(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_Contains_Point2DPolygonFillMode")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte GraphicsPathContainsPoint2DPolygonFillMode(WxkObject* self, Point2D point, int fillStyle);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_Contains_DoubleDoublePolygonFillMode")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte GraphicsPathContainsDoubleDoublePolygonFillMode(WxkObject* self, double x, double y, int fillStyle);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_MoveToPoint_DoubleDouble")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsPathMoveToPointDoubleDouble(WxkObject* self, double x, double y);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_MoveToPoint_Point2D")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsPathMoveToPointPoint2D(WxkObject* self, Point2D point);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_Transform")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsPathTransform(WxkObject* self, WxkObject* matrix);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_GetBox")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial Rect2D GraphicsPathGetBox(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsPath_GetCurrentPoint")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial Point2D GraphicsPathGetCurrentPoint(WxkObject* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_GridBagSizer_Add_WindowGridPositionGridSpanIntInt")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void GridBagSizerAddWindowGridPositionGridSpanIntInt(WxkSizer* self, WxkWindow* window, GridPosition position, GridSpan span, int flag, int border);

@@ -463,6 +463,8 @@ internal static partial class Naming {
 		{ "col", "column" },
 		{ "bmp", "bitmap" },
 		{ "idx", "index" },
+		{ "w", "width" },
+		{ "h", "height" },
 		// One name for one thing across classes: an alignment, an image's index, a page, a
 		// hot key's id, a file's name, a value to convert, a string, whether to turn something on,
 		// and whether a box is checked, which as checked would be a keyword.

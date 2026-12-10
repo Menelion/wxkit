@@ -127,7 +127,7 @@ internal sealed partial class Binder {
 			// built against WxKit 0.1.0 doesn't pass.
 			"wxUIntPtr" when owner.CppName is "wxListCtrl" or "wxListView" or "wxListItem" or "wxListEvent" => NumberConversion.ItemData,
 			"long" or "wxTextPos" => NumberConversion.Long,
-			"double" => NumberConversion.Double,
+			"double" or "wxDouble" => NumberConversion.Double,
 			"float" => NumberConversion.Float,
 			"unsigned char" or "wxByte" => NumberConversion.Byte,
 			// A wxMessageDialog button label converts from a string, which is how WxKit gives it.
@@ -148,6 +148,8 @@ internal sealed partial class Binder {
 			"wxSize" => GeometryConversion.Size,
 			"wxGBPosition" => GeometryConversion.GridPosition,
 			"wxGBSpan" => GeometryConversion.GridSpan,
+			"wxPoint2DDouble" => GeometryConversion.Point2D,
+			"wxRect2DDouble" => GeometryConversion.Rect2D,
 			_ => null,
 		};
 	}

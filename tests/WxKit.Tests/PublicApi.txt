@@ -275,6 +275,9 @@ enum WxKit.AnnouncementPriority : int
     High = 2
     Low = 0
     Medium = 1
+enum WxKit.AntialiasMode : int
+    Default = 1
+    None = 0
 class WxKit.AnyButton : Control
     Bitmap? Bitmap { get; }
     Bitmap? BitmapCurrent { get; set; }
@@ -993,6 +996,21 @@ class WxKit.CommandLinkButton : Button
     string MainLabel { get; set; }
     string Note { get; set; }
     void SetMainLabelAndNote(string mainLabel, string note)
+enum WxKit.CompositionMode : int
+    Add = 12
+    Atop = 5
+    Clear = 0
+    Dest = 6
+    DestAtop = 10
+    DestIn = 8
+    DestOut = 9
+    DestOver = 7
+    Diff = 13
+    In = 3
+    Out = 4
+    Over = 2
+    Source = 1
+    Xor = 11
 enum WxKit.ContentProtection : int
     Enabled = 1
     None = 0
@@ -2288,6 +2306,16 @@ enum WxKit.FontFamily : int
     Swiss = 74
     Teletype = 76
     Unknown = 77
+[Flags] enum WxKit.FontFlags : int
+    AntiAliased = 16
+    Bold = 8
+    Default = 0
+    Italic = 1
+    Light = 4
+    NotAntiAliased = 32
+    Slant = 2
+    Strikethrough = 128
+    Underlined = 64
 class WxKit.FontPickerCtrl : PickerBase
     Color? SelectedColor { get; set; }
     Font? SelectedFont { get; set; }
@@ -2486,6 +2514,138 @@ static class WxKit.Gettext
     static string _p(string context, string text, params object?[] args)
     static string _pn(string context, string singular, string plural, long count)
     static string _pn(string context, string singular, string plural, long count, params object?[] args)
+class WxKit.GraphicsBitmap : GraphicsObject
+    GraphicsBitmap()
+    Image? ConvertToImage()
+class WxKit.GraphicsBrush : GraphicsObject
+class WxKit.GraphicsContext : GraphicsObject
+    AntialiasMode AntialiasMode { get; set; }
+    CompositionMode CompositionMode { get; set; }
+    GraphicsBitmap CreateBitmap(Bitmap bitmap)
+    GraphicsBitmap CreateBitmapFromImage(Image image)
+    GraphicsBitmap CreateSubBitmap(GraphicsBitmap bitmap, double x, double y, double width, double height)
+    GraphicsBrush CreateBrush(Brush brush)
+    GraphicsBrush CreateLinearGradientBrush(double x1, double y1, double x2, double y2, Color? startColor, Color? endColor, GraphicsMatrix? matrix = null)
+    GraphicsBrush CreateRadialGradientBrush(double startX, double startY, double endX, double endY, double radius, Color? startColor, Color? endColor, GraphicsMatrix? matrix = null)
+    GraphicsFont CreateFont(Font font, Color? color = null)
+    GraphicsFont CreateFont(double sizeInPixels, string faceName, FontFlags flags = FontFlags.Default, Color? color = null)
+    GraphicsMatrix CreateMatrix(double a = 1, double b = 0, double c = 0, double d = 1, double tx = 0, double ty = 0)
+    GraphicsMatrix? Transform { get; set; }
+    GraphicsPath CreatePath()
+    GraphicsPen CreatePen(Pen pen)
+    InterpolationQuality InterpolationQuality { get; set; }
+    Point FromDip(Point point)
+    Point ToDip(Point point)
+    Rect2D ClipBox { get; }
+    Size FromDip(Size size)
+    Size ToDip(Size size)
+    Size2D Dpi { get; }
+    Size2D GetTextExtent(string text)
+    Size2D GetTextExtent(string text, out double descent, out double externalLeading)
+    Size2D Size { get; }
+    Window? Window { get; }
+    bool IsOffsetEnabled { get; }
+    bool ShouldOffset()
+    bool StartDoc(string message)
+    double[] GetPartialTextExtents(string text)
+    int FromDip(int value)
+    int ToDip(int value)
+    nint NativeHandle { get; }
+    static GraphicsContext Create(DC dc)
+    static GraphicsContext Create(Image image)
+    static GraphicsContext Create(Window window)
+    static GraphicsContext CreateForMeasuring()
+    void BeginLayer(double opacity)
+    void ClearRectangle(Rect2D rect)
+    void ClearRectangle(double x, double y, double width, double height)
+    void Clip(Rect2D rect)
+    void Clip(double x, double y, double width, double height)
+    void ConcatTransform(GraphicsMatrix matrix)
+    void DrawBitmap(Bitmap bitmap, double x, double y, double width, double height)
+    void DrawBitmap(GraphicsBitmap bitmap, Rect2D rect)
+    void DrawBitmap(GraphicsBitmap bitmap, double x, double y, double width, double height)
+    void DrawEllipse(Rect2D rect)
+    void DrawEllipse(double x, double y, double width, double height)
+    void DrawIcon(Icon icon, Rect2D rect)
+    void DrawIcon(Icon icon, double x, double y, double width, double height)
+    void DrawLines(ReadOnlySpan<Point2D> points, PolygonFillMode fillStyle = PolygonFillMode.OddEven)
+    void DrawPath(GraphicsPath path, PolygonFillMode fillStyle = PolygonFillMode.OddEven)
+    void DrawRectangle(Rect2D rect)
+    void DrawRectangle(double x, double y, double width, double height)
+    void DrawRoundedRectangle(Rect2D rect, double radius)
+    void DrawRoundedRectangle(double x, double y, double width, double height, double radius)
+    void DrawText(string text, Point2D point)
+    void DrawText(string text, double x, double y)
+    void DrawText(string text, double x, double y, GraphicsBrush backgroundBrush)
+    void DrawText(string text, double x, double y, double angle)
+    void DrawText(string text, double x, double y, double angle, GraphicsBrush backgroundBrush)
+    void EnableOffset(bool enable = true)
+    void EndDoc()
+    void EndLayer()
+    void EndPage()
+    void FillPath(GraphicsPath path, PolygonFillMode fillStyle = PolygonFillMode.OddEven)
+    void Flush()
+    void PopState()
+    void PushState()
+    void ResetClip()
+    void Rotate(double angle)
+    void Scale(double xScale, double yScale)
+    void SetBrush(Brush brush)
+    void SetBrush(GraphicsBrush brush)
+    void SetFont(Font font, Color? color)
+    void SetFont(GraphicsFont font)
+    void SetPen(GraphicsPen pen)
+    void SetPen(Pen pen)
+    void StartPage(double width = 0, double height = 0)
+    void StrokeLine(Point2D point1, Point2D point2)
+    void StrokeLine(double x1, double y1, double x2, double y2)
+    void StrokeLines(ReadOnlySpan<Point2D> beginPoints, ReadOnlySpan<Point2D> endPoints)
+    void StrokeLines(ReadOnlySpan<Point2D> points)
+    void StrokePath(GraphicsPath path)
+    void Translate(Point2D point)
+    void Translate(double dx, double dy)
+class WxKit.GraphicsFont : GraphicsObject
+class WxKit.GraphicsMatrix : GraphicsObject
+    Point2D TransformDistance(Point2D distance)
+    Point2D TransformPoint(Point2D point)
+    bool IsEqual(GraphicsMatrix matrix)
+    bool IsIdentity { get; }
+    void Concat(GraphicsMatrix matrix)
+    void Invert()
+    void Rotate(double angle)
+    void Scale(double xScale, double yScale)
+    void Set(double a = 1, double b = 0, double c = 0, double d = 1, double tx = 0, double ty = 0)
+    void Translate(Point2D point)
+    void Translate(double dx, double dy)
+class WxKit.GraphicsObject : NativeObject
+    bool IsNull { get; }
+class WxKit.GraphicsPath : GraphicsObject
+    Point2D CurrentPoint { get; }
+    Rect2D Box { get; }
+    bool Contains(Point2D point, PolygonFillMode fillStyle = PolygonFillMode.OddEven)
+    bool Contains(double x, double y, PolygonFillMode fillStyle = PolygonFillMode.OddEven)
+    void AddArc(Point2D center, double radius, double startAngle, double endAngle, bool clockwise)
+    void AddArc(double x, double y, double radius, double startAngle, double endAngle, bool clockwise)
+    void AddArcToPoint(double x1, double y1, double x2, double y2, double radius)
+    void AddCircle(double x, double y, double radius)
+    void AddCurveToPoint(Point2D control1, Point2D control2, Point2D end)
+    void AddCurveToPoint(double cx1, double cy1, double cx2, double cy2, double x, double y)
+    void AddEllipse(Rect2D rect)
+    void AddEllipse(double x, double y, double width, double height)
+    void AddLineToPoint(Point2D point)
+    void AddLineToPoint(double x, double y)
+    void AddPath(GraphicsPath path)
+    void AddQuadCurveToPoint(Point2D control, Point2D end)
+    void AddQuadCurveToPoint(double cx, double cy, double x, double y)
+    void AddRectangle(Rect2D rect)
+    void AddRectangle(double x, double y, double width, double height)
+    void AddRoundedRectangle(Rect2D rect, double radius)
+    void AddRoundedRectangle(double x, double y, double width, double height, double radius)
+    void CloseSubpath()
+    void MoveToPoint(Point2D point)
+    void MoveToPoint(double x, double y)
+    void Transform(GraphicsMatrix matrix)
+class WxKit.GraphicsPen : GraphicsObject
 class WxKit.GridBagSizer : FlexGridSizer
     GridBagSizer(Size? gap = null)
     GridPosition GetItemPosition(Sizer sizer)
@@ -2738,6 +2898,12 @@ class WxKit.InfoBar : Control
     void ShowCheckBox(string checkBoxText, bool isChecked)
     void ShowMessage(string message, MessageIcon icon = MessageIcon.Information)
 class WxKit.InitDialogEventArgs : NativeEventArgs
+enum WxKit.InterpolationQuality : int
+    Best = 4
+    Default = 0
+    Fast = 2
+    Good = 3
+    None = 1
 [Flags] enum WxKit.KeyCategory : int
     Arrow = 1
     Cut = 16
@@ -3828,6 +3994,20 @@ readonly record struct WxKit.Point : IEquatable<Point>
     static bool op_Equality(Point left, Point right)
     static bool op_Inequality(Point left, Point right)
     void Deconstruct(out int X, out int Y)
+readonly record struct WxKit.Point2D : IEquatable<Point2D>
+    Point2D(double X, double Y)
+    bool Equals(Point2D other)
+    double X { get; init; }
+    double Y { get; init; }
+    override bool Equals(object obj)
+    override int GetHashCode()
+    override string ToString()
+    static bool op_Equality(Point2D left, Point2D right)
+    static bool op_Inequality(Point2D left, Point2D right)
+    void Deconstruct(out double X, out double Y)
+enum WxKit.PolygonFillMode : int
+    OddEven = 1
+    Winding = 2
 enum WxKit.PowerBlockKind : int
     Delay = 1
     Prevent = 0
@@ -4106,6 +4286,19 @@ readonly record struct WxKit.Rect : IEquatable<Rect>
     static bool op_Equality(Rect left, Rect right)
     static bool op_Inequality(Rect left, Rect right)
     void Deconstruct(out int X, out int Y, out int Width, out int Height)
+readonly record struct WxKit.Rect2D : IEquatable<Rect2D>
+    Rect2D(double X, double Y, double Width, double Height)
+    bool Equals(Rect2D other)
+    double Height { get; init; }
+    double Width { get; init; }
+    double X { get; init; }
+    double Y { get; init; }
+    override bool Equals(object obj)
+    override int GetHashCode()
+    override string ToString()
+    static bool op_Equality(Rect2D left, Rect2D right)
+    static bool op_Inequality(Rect2D left, Rect2D right)
+    void Deconstruct(out double X, out double Y, out double Width, out double Height)
 class WxKit.RichMessageDialog : Dialog
     MessageDialogStyle Style { get; }
     MessageIcon EffectiveIcon { get; }
@@ -4383,6 +4576,17 @@ readonly record struct WxKit.Size : IEquatable<Size>
     static bool op_Equality(Size left, Size right)
     static bool op_Inequality(Size left, Size right)
     void Deconstruct(out int Width, out int Height)
+readonly record struct WxKit.Size2D : IEquatable<Size2D>
+    Size2D(double Width, double Height)
+    bool Equals(Size2D other)
+    double Height { get; init; }
+    double Width { get; init; }
+    override bool Equals(object obj)
+    override int GetHashCode()
+    override string ToString()
+    static bool op_Equality(Size2D left, Size2D right)
+    static bool op_Inequality(Size2D left, Size2D right)
+    void Deconstruct(out double Width, out double Height)
 class WxKit.SizeEventArgs : NativeEventArgs
     Rect Rect { get; set; }
     Size Size { get; }

@@ -113,6 +113,19 @@ typedef struct wxk_GridSpan {
 	int32_t columns;
 } wxk_GridSpan;
 
+// wxPoint2DDouble and wxRect2DDouble, the positions and rectangles a graphics context draws at.
+typedef struct wxk_Point2D {
+	double x;
+	double y;
+} wxk_Point2D;
+
+typedef struct wxk_Rect2D {
+	double x;
+	double y;
+	double width;
+	double height;
+} wxk_Rect2D;
+
 typedef struct wxk_Rect {
 	int32_t x;
 	int32_t y;
@@ -285,6 +298,32 @@ WXK_FUNCTION(uint8_t) wxk_PrintDialogData_GetEnable(wxk_Object* data, int32_t pa
 
 // Creates a link that shows label and goes to url, or to the label when url is empty, on every
 // port, as wxWidgets' Windows link doesn't. Takes the place of the generated constructor.
+// A graphics context, made for a window, for any DC, as a paint handler's, for an image, which it
+// draws into once deleted, or for measuring text only. Each is null when wxWidgets can't make one.
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreateForWindow(wxk_Window* window) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreateForDC(wxk_Object* dc) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreateForImage(wxk_Object* image) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreateForMeasuring(void) WXK_NOEXCEPT;
+// The platform's own context: an ID2D1RenderTarget* or a GDI+ Graphics* on Windows, a CGContextRef
+// on macOS, and a cairo_t* on Linux.
+WXK_FUNCTION(void*) wxk_GraphicsContext_GetNativeContext(wxk_Object* context) WXK_NOEXCEPT;
+// Draws and fills a polygon through the points, strokes lines from each point to the next, and
+// strokes a line from each begin to the end of the same index.
+WXK_FUNCTION(void) wxk_GraphicsContext_DrawLines(wxk_Object* context, const wxk_Point2D* points, size_t count, int32_t fillStyle) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_StrokeLines(wxk_Object* context, const wxk_Point2D* points, size_t count) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_StrokeLineSegments(wxk_Object* context, const wxk_Point2D* begins, const wxk_Point2D* ends, size_t count) WXK_NOEXCEPT;
+// Measures text in the context's font.
+WXK_FUNCTION(void) wxk_GraphicsContext_GetTextExtent(wxk_Object* context, const char16_t* text, size_t textLength, double* width, double* height, double* descent, double* externalLeading) WXK_NOEXCEPT;
+// The width of the text up to the end of each of its characters, filling as much of widths as
+// there is room for, and returning how many there are.
+WXK_FUNCTION(size_t) wxk_GraphicsContext_GetPartialTextExtents(wxk_Object* context, const char16_t* text, size_t textLength, double* widths, size_t capacity) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_GetSize(wxk_Object* context, double* width, double* height) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_GetDPI(wxk_Object* context, double* x, double* y) WXK_NOEXCEPT;
+// The matrix's six numbers, a, b, c, d, tx, and ty, in that order.
+WXK_FUNCTION(void) wxk_GraphicsMatrix_Get(const wxk_Object* matrix, double* elements) WXK_NOEXCEPT;
+// A point the matrix transforms, or for a distance, a vector, which it transforms without moving.
+WXK_FUNCTION(wxk_Point2D) wxk_GraphicsMatrix_TransformPoint(const wxk_Object* matrix, wxk_Point2D point, uint8_t distance) WXK_NOEXCEPT;
+
 // A text control's style for a range of its text, as wxTextAttr has it. set says which of the
 // fields are, and whether the face name and tabs passed beside it are; the colors say so themselves.
 // The underline color goes with the underline. Indents and tabs are in tenths of a millimeter.

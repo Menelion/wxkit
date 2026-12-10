@@ -5,6 +5,7 @@
 #include <wx/variant.h>
 #include <wx/dataview.h>
 #include <wx/gbsizer.h>
+#include <wx/geometry.h>
 #include <wx/datetime.h>
 #include <wx/treebase.h>
 #include <wx/vector.h>
@@ -131,6 +132,22 @@ inline wxk_GridSpan ToGridSpan(const wxGBSpan& span) {
 
 inline wxk_Size ToSize(const wxSize& size) {
 	return wxk_Size{size.x, size.y};
+}
+
+inline wxPoint2DDouble FromPoint2D(wxk_Point2D point) {
+	return wxPoint2DDouble(point.x, point.y);
+}
+
+inline wxk_Point2D ToPoint2D(const wxPoint2DDouble& point) {
+	return wxk_Point2D{point.m_x, point.m_y};
+}
+
+inline wxRect2DDouble FromRect2D(wxk_Rect2D rect) {
+	return wxRect2DDouble(rect.x, rect.y, rect.width, rect.height);
+}
+
+inline wxk_Rect2D ToRect2D(const wxRect2DDouble& rect) {
+	return wxk_Rect2D{rect.m_x, rect.m_y, rect.m_width, rect.m_height};
 }
 
 inline wxRect FromRect(wxk_Rect rect) {

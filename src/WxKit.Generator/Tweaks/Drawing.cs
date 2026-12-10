@@ -37,7 +37,57 @@ internal static class Drawing {
 			// a new bitmap each time, come from ToBitmap, both written by hand in LentDC.cs.
 			.Internal("GetBackgroundMode", "SetBackgroundMode", "GetAsBitmap")
 			.Property("AreAutomaticBoundingBoxUpdatesEnabled", "AreAutomaticBoundingBoxUpdatesEnabled")
-			.Rename("GetClippingBox", "TryGetClippingBox"));
+			.Rename("GetClippingBox", "TryGetClippingBox")
+			// The DC would own the context, which is for wxGCDC, which isn't bound.
+			.Ignore("SetGraphicsContext"));
+		// Anti-aliased drawing. A graphics context is made, used, and deleted, as a DC is, and draws
+		// with pens, brushes, fonts, paths, and matrices it makes, which are shared like GDI objects.
+		foreach (string graphics in (string[])["wxGraphicsObject", "wxGraphicsPen", "wxGraphicsBrush", "wxGraphicsFont", "wxGraphicsBitmap", "wxGraphicsPath", "wxGraphicsMatrix"]) {
+			tweaks.Class(graphics);
+		}
+		// How a path that crosses itself is filled, by the rule each is named for.
+		tweaks.NameEnumMember("wxODDEVEN_RULE", "OddEven");
+		tweaks.NameEnumMember("wxWINDING_RULE", "Winding");
+		// The parts of a graphics font CreateFont makes from a size in pixels and a face, as
+		// FontFlags.Bold, without the mask of them all.
+		tweaks.Enum("wxFontFlag", "FontFlags", isFlags: true, memberPrefix: "wxFONTFLAG_", exclude: ["wxFONTFLAG_MASK"]);
+		// Each Create returns an object, never an empty one. A context is made by hand, in
+		// GraphicsContext.cs, from a window, a DC, or an image, as is what is passed as arrays or
+		// filled through pointers, and the native context.
+		tweaks.Class("wxGraphicsContext", context => context
+			.Owned()
+			.NonNullReturn("CreateBitmap", "CreateBitmapFromImage", "CreateBrush", "CreateFont", "CreateLinearGradientBrush", "CreateMatrix", "CreatePath", "CreatePen", "CreateRadialGradientBrush", "CreateSubBitmap")
+			.Property("IsOffsetEnabled", "OffsetEnabled")
+			.Ignore("DisableOffset")
+			.ParameterEnum("CreateFont", "flags", "FontFlags")
+			.ParameterName("CreateFont", "facename", "faceName")
+			.ParameterName("CreateLinearGradientBrush", "c1", "startColor")
+			.ParameterName("CreateLinearGradientBrush", "c2", "endColor")
+			.ParameterName("CreateRadialGradientBrush", "oColor", "startColor")
+			.ParameterName("CreateRadialGradientBrush", "cColor", "endColor")
+			.ParameterName("CreateMatrix", "d", "d"));
+		// Get fills six pointers, which TransformPoint and TransformDistance take the place of, and
+		// the matrix's numbers are what CreateMatrix and Set take.
+		tweaks.Class("wxGraphicsMatrix", matrix => matrix
+			// wxWidgets' Core Graphics matrix compares d with 0 where it means c, so it is never the
+			// identity on macOS. IsIdentity is written by hand, from the matrix's numbers.
+			.Ignore("Get", "IsIdentity")
+			.ParameterName("Set", "d", "d")
+			.ParameterName("Concat", "t", "matrix")
+			.ParameterName("IsEqual", "t", "matrix"));
+		tweaks.Class("wxGraphicsPath", path => path
+			.ParameterName("AddArc", "c", "center")
+			.ParameterName("AddArc", "r", "radius")
+			.ParameterName("AddArcToPoint", "r", "radius")
+			.ParameterName("AddCircle", "r", "radius")
+			.ParameterName("AddLineToPoint", "p", "point")
+			.ParameterName("MoveToPoint", "p", "point")
+			.ParameterName("Contains", "c", "point")
+			.ParameterName("AddCurveToPoint", "c1", "control1")
+			.ParameterName("AddCurveToPoint", "c2", "control2")
+			.ParameterName("AddCurveToPoint", "e", "end")
+			.ParameterName("AddQuadCurveToPoint", "cp", "control")
+			.ParameterName("AddQuadCurveToPoint", "e", "end"));
 		// What a drag may do, and what it did, such as DragResult.Copy, without the type's name again.
 		tweaks.ConstantEnumOf("DragFlags", isFlags: true, "wxDrag_CopyOnly", "wxDrag_AllowMove", "wxDrag_DefaultMove");
 		tweaks.Enum("wxDragResult", "DragResult", memberPrefix: "wxDrag");

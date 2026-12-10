@@ -111,6 +111,7 @@ set(WXK_SOURCES
 	src/hyperlink.cpp
 	src/accelerators.cpp
 	src/textstyle.cpp
+	src/graphics.cpp
 	src/numbers.cpp
 	src/printing.cpp
 	src/imagedata.cpp

@@ -350,6 +350,14 @@ public enum Alignment {
 	Center = 2304,
 }
 
+/// <summary>Wraps wxAntialiasMode.</summary>
+public enum AntialiasMode {
+	/// <summary>No anti-aliasing. Wraps wxANTIALIAS_NONE.</summary>
+	None = 0,
+	/// <summary>The default anti-aliasing. Wraps wxANTIALIAS_DEFAULT.</summary>
+	Default = 1,
+}
+
 /// <summary>Wraps wxBackgroundStyle.</summary>
 public enum BackgroundStyle {
 	/// <summary>Default background style value indicating that the background may be erased in the user-defined EVT_ERASE_BACKGROUND handler. Wraps wxBG_STYLE_ERASE.</summary>
@@ -514,6 +522,38 @@ public enum CheckBoxState {
 	Checked = 1,
 	/// <summary>3-state checkbox only. Wraps wxCHK_UNDETERMINED.</summary>
 	Undetermined = 2,
+}
+
+/// <summary>Wraps wxCompositionMode.</summary>
+public enum CompositionMode {
+	/// <summary>R = 0. Wraps wxCOMPOSITION_CLEAR.</summary>
+	Clear = 0,
+	/// <summary>R = S. Wraps wxCOMPOSITION_SOURCE.</summary>
+	Source = 1,
+	/// <summary>R = S + D*(1 - Sa). Wraps wxCOMPOSITION_OVER.</summary>
+	Over = 2,
+	/// <summary>R = S*Da. Wraps wxCOMPOSITION_IN.</summary>
+	In = 3,
+	/// <summary>R = S*(1 - Da). Wraps wxCOMPOSITION_OUT.</summary>
+	Out = 4,
+	/// <summary>R = S*Da +D*(1 - Sa). Wraps wxCOMPOSITION_ATOP.</summary>
+	Atop = 5,
+	/// <summary>R = D, essentially a noop. Wraps wxCOMPOSITION_DEST.</summary>
+	Dest = 6,
+	/// <summary>R = S*(1 - Da) + D. Wraps wxCOMPOSITION_DEST_OVER.</summary>
+	DestOver = 7,
+	/// <summary>R = D*Sa. Wraps wxCOMPOSITION_DEST_IN.</summary>
+	DestIn = 8,
+	/// <summary>R = D*(1 - Sa). Wraps wxCOMPOSITION_DEST_OUT.</summary>
+	DestOut = 9,
+	/// <summary>R = S*(1 - Da) + D*Sa. Wraps wxCOMPOSITION_DEST_ATOP.</summary>
+	DestAtop = 10,
+	/// <summary>R = S*(1 - Da) + D*(1 - Sa). Wraps wxCOMPOSITION_XOR.</summary>
+	Xor = 11,
+	/// <summary>R = S + D. Wraps wxCOMPOSITION_ADD.</summary>
+	Add = 12,
+	/// <summary>Result is the absolute value of the difference between the source and the destination. Wraps wxCOMPOSITION_DIFF.</summary>
+	Diff = 13,
 }
 
 /// <summary>Wraps wxContentProtection.</summary>
@@ -879,6 +919,29 @@ public enum FontFamily {
 	Unknown = 77,
 }
 
+/// <summary>Wraps wxFontFlag.</summary>
+[Flags]
+public enum FontFlags {
+	/// <summary>no special flags: font with default weight/slant/anti-aliasing. Wraps wxFONTFLAG_DEFAULT.</summary>
+	Default = 0,
+	/// <summary>slant flags (default: no slant). Wraps wxFONTFLAG_ITALIC.</summary>
+	Italic = 1,
+	/// <summary>Wraps wxFONTFLAG_SLANT.</summary>
+	Slant = 2,
+	/// <summary>weight flags (default: medium). Wraps wxFONTFLAG_LIGHT.</summary>
+	Light = 4,
+	/// <summary>Wraps wxFONTFLAG_BOLD.</summary>
+	Bold = 8,
+	/// <summary>anti-aliasing flag: force on or off (default: the current system default). Wraps wxFONTFLAG_ANTIALIASED.</summary>
+	AntiAliased = 16,
+	/// <summary>Wraps wxFONTFLAG_NOT_ANTIALIASED.</summary>
+	NotAntiAliased = 32,
+	/// <summary>Underlined style (not underlined by default). Wraps wxFONTFLAG_UNDERLINED.</summary>
+	Underlined = 64,
+	/// <summary>Strike-through style (implemented in MSW, GTK, and wxOSX). Wraps wxFONTFLAG_STRIKETHROUGH.</summary>
+	Strikethrough = 128,
+}
+
 /// <summary>Wraps wxFONTRESTRICT_*.</summary>
 [Flags]
 public enum FontRestriction {
@@ -1033,6 +1096,20 @@ public enum ImageResizeQuality {
 	Fast = 6,
 	/// <summary>Best image resizing algorithm. Wraps wxIMAGE_QUALITY_HIGH.</summary>
 	High = 4,
+}
+
+/// <summary>Wraps wxInterpolationQuality.</summary>
+public enum InterpolationQuality {
+	/// <summary>default interpolation, based on type of context, in general medium quality. Wraps wxINTERPOLATION_DEFAULT.</summary>
+	Default = 0,
+	/// <summary>no interpolation. Wraps wxINTERPOLATION_NONE.</summary>
+	None = 1,
+	/// <summary>fast interpolation, suited for interactivity. Wraps wxINTERPOLATION_FAST.</summary>
+	Fast = 2,
+	/// <summary>better quality. Wraps wxINTERPOLATION_GOOD.</summary>
+	Good = 3,
+	/// <summary>best quality, not suited for interactivity. Wraps wxINTERPOLATION_BEST.</summary>
+	Best = 4,
 }
 
 /// <summary>Wraps wxKeyCategoryFlags.</summary>
@@ -1924,6 +2001,14 @@ public enum PenStyle {
 	HorizontalHatch = 115,
 	/// <summary>Vertical hatch. Wraps wxPENSTYLE_VERTICAL_HATCH.</summary>
 	VerticalHatch = 116,
+}
+
+/// <summary>Wraps wxPolygonFillMode.</summary>
+public enum PolygonFillMode {
+	/// <summary>Wraps wxODDEVEN_RULE.</summary>
+	OddEven = 1,
+	/// <summary>Wraps wxWINDING_RULE.</summary>
+	Winding = 2,
 }
 
 /// <summary>Wraps wxPowerBlockKind.</summary>

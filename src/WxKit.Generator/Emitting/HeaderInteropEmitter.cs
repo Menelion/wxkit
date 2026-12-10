@@ -31,6 +31,8 @@ internal static partial class HeaderInteropEmitter {
 		{ "wxk_Point", "Point" },
 		{ "wxk_Size", "Size" },
 		{ "wxk_Rect", "Rect" },
+		{ "wxk_Point2D", "Point2D" },
+		{ "wxk_Rect2D", "Rect2D" },
 		{ "wxk_GridPosition", "GridPosition" },
 		{ "wxk_GridSpan", "GridSpan" },
 	};

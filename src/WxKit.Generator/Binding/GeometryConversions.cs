@@ -12,6 +12,11 @@ internal sealed class GeometryConversion(string suffix, string cType, string cpp
 
 	public static GeometryConversion GridSpan { get; } = new("GridSpan", "wxk_GridSpan", "wxGBSpan", "GridSpan", "wxDefaultSpan");
 
+	// A graphics context's positions and rectangles, in fractions of a pixel, which have no default.
+	public static GeometryConversion Point2D { get; } = new("Point2D", "wxk_Point2D", "wxPoint2DDouble", "Point2D", cppDefault: null);
+
+	public static GeometryConversion Rect2D { get; } = new("Rect2D", "wxk_Rect2D", "wxRect2DDouble", "Rect2D", cppDefault: null);
+
 	public override string Suffix => suffix;
 
 	public override string CReturnType => cType;

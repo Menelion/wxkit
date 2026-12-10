@@ -143,6 +143,8 @@ internal sealed partial class Binder(DoxygenApi api, Tweaks tweaks) {
 		if (ancestors.Contains("wxToolBarToolBase")) return HandleKind.Tool;
 		// Fonts, pens, brushes, bitmaps, icons, and cursors are wxGDIObjects; images are copied the same way.
 		if (ancestors.Contains("wxGDIObject") || ancestors.Contains("wxImage")) return HandleKind.Value;
+		// A graphics context's pens, brushes, fonts, paths, matrices, and bitmaps share their data as GDI objects do.
+		if (ancestors.Contains("wxGraphicsObject") && name != "wxGraphicsContext") return HandleKind.Value;
 		// Drawing contexts are made, used, and deleted, as a wxPaintDC is in a paint handler.
 		if (ancestors.Contains("wxDC")) return HandleKind.Owned;
 		if (ancestors.Contains(EventObjectClass)) return HandleKind.EvtHandler;

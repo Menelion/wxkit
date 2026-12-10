@@ -248,6 +248,62 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte PrintDialogDataGetEnable(WxkObject* data, int part);
 
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_CreateForWindow")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* GraphicsContextCreateForWindow(WxkWindow* window);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_CreateForDC")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* GraphicsContextCreateForDC(WxkObject* dc);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_CreateForImage")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* GraphicsContextCreateForImage(WxkObject* image);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_CreateForMeasuring")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* GraphicsContextCreateForMeasuring();
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_GetNativeContext")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void* GraphicsContextGetNativeContext(WxkObject* context);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_DrawLines")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextDrawLines(WxkObject* context, Point2D* points, nuint count, int fillStyle);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_StrokeLines")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextStrokeLines(WxkObject* context, Point2D* points, nuint count);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_StrokeLineSegments")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextStrokeLineSegments(WxkObject* context, Point2D* begins, Point2D* ends, nuint count);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_GetTextExtent")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextGetTextExtent(WxkObject* context, char* text, nuint textLength, double* width, double* height, double* descent, double* externalLeading);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_GetPartialTextExtents")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial nuint GraphicsContextGetPartialTextExtents(WxkObject* context, char* text, nuint textLength, double* widths, nuint capacity);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_GetSize")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextGetSize(WxkObject* context, double* width, double* height);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_GetDPI")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextGetDPI(WxkObject* context, double* x, double* y);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsMatrix_Get")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsMatrixGet(WxkObject* matrix, double* elements);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsMatrix_TransformPoint")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial Point2D GraphicsMatrixTransformPoint(WxkObject* matrix, Point2D point, byte distance);
+
 	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_SetStyle")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte TextCtrlSetStyle(WxkWindow* control, long start, long end, WxkTextStyle* style, char* faceName, nuint faceNameLength, int* tabs, nuint tabCount);

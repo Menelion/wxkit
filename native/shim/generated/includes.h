@@ -55,6 +55,7 @@
 #include <wx/frame.h>
 #include <wx/gauge.h>
 #include <wx/gbsizer.h>
+#include <wx/graphics.h>
 #include <wx/hyperlink.h>
 #include <wx/icon.h>
 #include <wx/image.h>

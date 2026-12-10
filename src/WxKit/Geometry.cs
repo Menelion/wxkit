@@ -26,6 +26,12 @@ public readonly record struct Rect(int X, int Y, int Width, int Height) {
 	public Size Size => new(Width, Height);
 }
 
+/// <summary>A position in fractions of a pixel, where a <see cref="GraphicsContext"/> draws. Wraps wxPoint2DDouble.</summary>
+public readonly record struct Point2D(double X, double Y);
+
+/// <summary>A rectangle in fractions of a pixel, where a <see cref="GraphicsContext"/> draws. Wraps wxRect2DDouble.</summary>
+public readonly record struct Rect2D(double X, double Y, double Width, double Height);
+
 /// <summary>
 /// A color, with red, green, blue, and alpha channels from 0 to 255. Wraps wxColour. Where WxKit
 /// takes or gives a color, null means none is set, so setting a window's color to null restores

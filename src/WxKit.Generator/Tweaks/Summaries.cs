@@ -6,6 +6,8 @@ namespace WxKit.Generator.Tweaks;
 // getter, and a constructor by its class.
 internal static class Summaries {
 	public static void Apply(Binding.Tweaks tweaks) {
+		tweaks.Class("wxGraphicsObject").Summary("IsNull", "Whether the object is empty, with nothing to draw with, as a pen or brush of a null one is.");
+		tweaks.Class("wxGraphicsPath").Summary("Contains", "Whether the point is inside the path, as the fill mode says, when the path is filled.");
 		tweaks.Class("wxChoice").Summary("IsSorted", "Whether the control sorts its items alphabetically, as ChoiceStyle.Sort makes it.");
 		tweaks.Class("wxListBox").Summary("SetStringSelection", "Selects the item with the text, or with select false deselects it, and returns false when no item has the text.");
 		tweaks.Class("wxGenericDirCtrl").Summary("ShowHidden", "Shows the hidden files and folders, or hides them.");

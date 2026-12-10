@@ -1134,6 +1134,133 @@ WXK_FUNCTION(wxk_Point) wxk_GestureEvent_GetPosition(wxk_Event* self) WXK_NOEXCE
 WXK_FUNCTION(uint8_t) wxk_GestureEvent_IsGestureStart(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_GestureEvent_IsGestureEnd(wxk_Event* self) WXK_NOEXCEPT;
 
+// wxGraphicsBitmap
+
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsBitmap_new(void) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsBitmap_ConvertToImage(wxk_Object* self) WXK_NOEXCEPT;
+
+// wxGraphicsContext
+
+WXK_FUNCTION(void) wxk_GraphicsContext_ResetClip(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_Clip_DoubleDoubleDoubleDouble(wxk_Object* self, double x, double y, double width, double height) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_Clip_Rect2D(wxk_Object* self, wxk_Rect2D rect) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreateMatrix(wxk_Object* self, double a, double b, double c, double d, double tx, double ty) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_ConcatTransform(wxk_Object* self, const wxk_Object* matrix) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_Rotate(wxk_Object* self, double angle) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_Scale(wxk_Object* self, double xScale, double yScale) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_Translate_DoubleDouble(wxk_Object* self, double dx, double dy) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_Translate_Point2D(wxk_Object* self, wxk_Point2D point) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreateBrush(wxk_Object* self, const wxk_Object* brush) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreateLinearGradientBrush(wxk_Object* self, double x1, double y1, double x2, double y2, wxk_Colour startColor, wxk_Colour endColor, const wxk_Object* matrix) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreateRadialGradientBrush(wxk_Object* self, double startX, double startY, double endX, double endY, double radius, wxk_Colour startColor, wxk_Colour endColor, const wxk_Object* matrix) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_SetBrush_Brush(wxk_Object* self, const wxk_Object* brush) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_SetBrush_GraphicsBrush(wxk_Object* self, const wxk_Object* brush) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreatePen(wxk_Object* self, const wxk_Object* pen) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_SetPen_Pen(wxk_Object* self, const wxk_Object* pen) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_SetPen_GraphicsPen(wxk_Object* self, const wxk_Object* pen) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_DrawBitmap_GraphicsBitmapDoubleDoubleDoubleDouble(wxk_Object* self, const wxk_Object* bitmap, double x, double y, double width, double height) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_DrawBitmap_BitmapDoubleDoubleDoubleDouble(wxk_Object* self, const wxk_Object* bitmap, double x, double y, double width, double height) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_DrawBitmap_GraphicsBitmapRect2D(wxk_Object* self, const wxk_Object* bitmap, wxk_Rect2D rect) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_DrawEllipse_DoubleDoubleDoubleDouble(wxk_Object* self, double x, double y, double width, double height) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_DrawEllipse_Rect2D(wxk_Object* self, wxk_Rect2D rect) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_DrawIcon_IconDoubleDoubleDoubleDouble(wxk_Object* self, const wxk_Object* icon, double x, double y, double width, double height) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_DrawIcon_IconRect2D(wxk_Object* self, const wxk_Object* icon, wxk_Rect2D rect) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_DrawPath(wxk_Object* self, const wxk_Object* path, int32_t fillStyle) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_DrawRectangle_DoubleDoubleDoubleDouble(wxk_Object* self, double x, double y, double width, double height) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_DrawRectangle_Rect2D(wxk_Object* self, wxk_Rect2D rect) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_DrawRoundedRectangle_DoubleDoubleDoubleDoubleDouble(wxk_Object* self, double x, double y, double width, double height, double radius) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_DrawRoundedRectangle_Rect2DDouble(wxk_Object* self, wxk_Rect2D rect, double radius) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_DrawText_StringDoubleDouble(wxk_Object* self, const char16_t* text, size_t textLength, double x, double y) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_DrawText_StringPoint2D(wxk_Object* self, const char16_t* text, size_t textLength, wxk_Point2D point) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_DrawText_StringDoubleDoubleDouble(wxk_Object* self, const char16_t* text, size_t textLength, double x, double y, double angle) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_DrawText_StringDoubleDoubleGraphicsBrush(wxk_Object* self, const char16_t* text, size_t textLength, double x, double y, const wxk_Object* backgroundBrush) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_DrawText_StringDoubleDoubleDoubleGraphicsBrush(wxk_Object* self, const char16_t* text, size_t textLength, double x, double y, double angle, const wxk_Object* backgroundBrush) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_ClearRectangle_DoubleDoubleDoubleDouble(wxk_Object* self, double x, double y, double width, double height) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_ClearRectangle_Rect2D(wxk_Object* self, wxk_Rect2D rect) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreatePath(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_FillPath(wxk_Object* self, const wxk_Object* path, int32_t fillStyle) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_StrokeLine_DoubleDoubleDoubleDouble(wxk_Object* self, double x1, double y1, double x2, double y2) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_StrokeLine_Point2DPoint2D(wxk_Object* self, wxk_Point2D point1, wxk_Point2D point2) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_StrokePath(wxk_Object* self, const wxk_Object* path) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreateFont_FontColor(wxk_Object* self, const wxk_Object* font, wxk_Colour color) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreateFont_DoubleStringFontFlagsColor(wxk_Object* self, double sizeInPixels, const char16_t* faceName, size_t faceNameLength, int32_t flags, wxk_Colour color) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_SetFont_FontColor(wxk_Object* self, const wxk_Object* font, wxk_Colour color) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_SetFont_GraphicsFont(wxk_Object* self, const wxk_Object* font) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_GraphicsContext_StartDoc(wxk_Object* self, const char16_t* message, size_t messageLength) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_EndDoc(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_StartPage(wxk_Object* self, double width, double height) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_EndPage(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreateBitmap(wxk_Object* self, const wxk_Object* bitmap) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreateBitmapFromImage(wxk_Object* self, const wxk_Object* image) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreateSubBitmap(wxk_Object* self, const wxk_Object* bitmap, double x, double y, double width, double height) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_BeginLayer(wxk_Object* self, double opacity) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_EndLayer(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_PushState(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_PopState(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_Flush(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_GraphicsContext_ShouldOffset(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_EnableOffset(wxk_Object* self, uint8_t enable) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Size) wxk_GraphicsContext_FromDIP_Size(wxk_Object* self, wxk_Size size) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Point) wxk_GraphicsContext_FromDIP_Point(wxk_Object* self, wxk_Point point) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_GraphicsContext_FromDIP_Int(wxk_Object* self, int32_t value) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Size) wxk_GraphicsContext_ToDIP_Size(wxk_Object* self, wxk_Size size) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Point) wxk_GraphicsContext_ToDIP_Point(wxk_Object* self, wxk_Point point) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_GraphicsContext_ToDIP_Int(wxk_Object* self, int32_t value) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_GraphicsContext_OffsetEnabled(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Rect2D) wxk_GraphicsContext_GetClipBox(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_GetTransform(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_SetTransform(wxk_Object* self, const wxk_Object* matrix) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_GraphicsContext_GetAntialiasMode(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_GraphicsContext_SetAntialiasMode(wxk_Object* self, int32_t antialias) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_GraphicsContext_GetInterpolationQuality(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_GraphicsContext_SetInterpolationQuality(wxk_Object* self, int32_t interpolation) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_GraphicsContext_GetCompositionMode(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_GraphicsContext_SetCompositionMode(wxk_Object* self, int32_t op) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Window*) wxk_GraphicsContext_GetWindow(wxk_Object* self) WXK_NOEXCEPT;
+
+// wxGraphicsMatrix
+
+WXK_FUNCTION(void) wxk_GraphicsMatrix_Concat_GraphicsMatrix(wxk_Object* self, wxk_Object* matrix) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsMatrix_Invert(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_GraphicsMatrix_IsEqual_GraphicsMatrix(wxk_Object* self, wxk_Object* matrix) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsMatrix_Rotate(wxk_Object* self, double angle) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsMatrix_Scale(wxk_Object* self, double xScale, double yScale) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsMatrix_Set(wxk_Object* self, double a, double b, double c, double d, double tx, double ty) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsMatrix_Translate_DoubleDouble(wxk_Object* self, double dx, double dy) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsMatrix_Translate_Point2D(wxk_Object* self, wxk_Point2D point) WXK_NOEXCEPT;
+
+// wxGraphicsObject
+
+WXK_FUNCTION(uint8_t) wxk_GraphicsObject_IsNull(wxk_Object* self) WXK_NOEXCEPT;
+
+// wxGraphicsPath
+
+WXK_FUNCTION(void) wxk_GraphicsPath_AddArc_DoubleDoubleDoubleDoubleDoubleBool(wxk_Object* self, double x, double y, double radius, double startAngle, double endAngle, uint8_t clockwise) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsPath_AddArc_Point2DDoubleDoubleDoubleBool(wxk_Object* self, wxk_Point2D center, double radius, double startAngle, double endAngle, uint8_t clockwise) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsPath_AddArcToPoint(wxk_Object* self, double x1, double y1, double x2, double y2, double radius) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsPath_AddCircle(wxk_Object* self, double x, double y, double radius) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsPath_AddCurveToPoint_DoubleDoubleDoubleDoubleDoubleDouble(wxk_Object* self, double cx1, double cy1, double cx2, double cy2, double x, double y) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsPath_AddCurveToPoint_Point2DPoint2DPoint2D(wxk_Object* self, wxk_Point2D control1, wxk_Point2D control2, wxk_Point2D end) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsPath_AddEllipse_DoubleDoubleDoubleDouble(wxk_Object* self, double x, double y, double width, double height) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsPath_AddEllipse_Rect2D(wxk_Object* self, wxk_Rect2D rect) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsPath_AddLineToPoint_DoubleDouble(wxk_Object* self, double x, double y) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsPath_AddLineToPoint_Point2D(wxk_Object* self, wxk_Point2D point) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsPath_AddPath(wxk_Object* self, const wxk_Object* path) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsPath_AddQuadCurveToPoint_DoubleDoubleDoubleDouble(wxk_Object* self, double cx, double cy, double x, double y) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsPath_AddQuadCurveToPoint_Point2DPoint2D(wxk_Object* self, wxk_Point2D control, wxk_Point2D end) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsPath_AddRectangle_DoubleDoubleDoubleDouble(wxk_Object* self, double x, double y, double width, double height) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsPath_AddRectangle_Rect2D(wxk_Object* self, wxk_Rect2D rect) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsPath_AddRoundedRectangle_DoubleDoubleDoubleDoubleDouble(wxk_Object* self, double x, double y, double width, double height, double radius) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsPath_AddRoundedRectangle_Rect2DDouble(wxk_Object* self, wxk_Rect2D rect, double radius) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsPath_CloseSubpath(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_GraphicsPath_Contains_Point2DPolygonFillMode(wxk_Object* self, wxk_Point2D point, int32_t fillStyle) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_GraphicsPath_Contains_DoubleDoublePolygonFillMode(wxk_Object* self, double x, double y, int32_t fillStyle) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsPath_MoveToPoint_DoubleDouble(wxk_Object* self, double x, double y) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsPath_MoveToPoint_Point2D(wxk_Object* self, wxk_Point2D point) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsPath_Transform(wxk_Object* self, const wxk_Object* matrix) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Rect2D) wxk_GraphicsPath_GetBox(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Point2D) wxk_GraphicsPath_GetCurrentPoint(wxk_Object* self) WXK_NOEXCEPT;
+
 // wxGridBagSizer
 
 WXK_FUNCTION(void) wxk_GridBagSizer_Add_WindowGridPositionGridSpanIntInt(wxk_Sizer* self, wxk_Window* window, wxk_GridPosition position, wxk_GridSpan span, int32_t flag, int32_t border) WXK_NOEXCEPT;
