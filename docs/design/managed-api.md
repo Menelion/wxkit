@@ -223,6 +223,12 @@ return Application.Run(() => {
 
 It builds on `SingleInstanceChecker`, which wraps `wxSingleInstanceChecker` and needs no running application: a named mutex on Windows, and a lock file with its process's ID on Linux and macOS, so a copy that crashed never blocks the next one. On Linux and macOS, two checkers in one process don't see each other. The copies talk over a named pipe on Windows, and a Unix socket elsewhere, in `$XDG_RUNTIME_DIR` or else a folder of WxKit's own in the temporary folder. Only the same user can open either.
 
+## Recent files, splash screens, popups, and notices
+
+`FileHistory` keeps the files the application opened last on the menus given to `UseMenu`, each item sending a menu event with its id, from `BaseId`, which is `StandardId.File1` unless given, on. The application frees it, as it does a `Sound`. Loading and saving the list takes a `wxConfig`, which WxKit doesn't bind, so keep the files' names, from `GetHistoryFile`, where the application keeps its settings. `SplashScreen` shows a picture while the application starts, until it is clicked or its `Timeout` is up, when it destroys itself. `PopupWindow` and `PopupTransientWindow` pop up over other windows. `PlaceNear` places one beside a rectangle, as below a button, renamed from wxWidgets' `Position`, which `Window`'s would hide, and a transient one closes when the user clicks outside it, which calls its `OnDismiss`, as a director, and `Dismiss` doesn't.
+
+`RichToolTip`, `BusyInfo`, and `AppProgressIndicator` wrap classes that aren't wxObjects, which the generator gives native functions only. A `RichToolTip` keeps its settings in managed code, and `ShowFor` makes the native tooltip, shows it, and deletes it, since what wxWidgets shows outlives it. `BusyInfo` and `AppProgressIndicator` are `IDisposable`, shown from when they are made until they are disposed. `BusyInfo` takes its title, icon, colors, and opacity through the shim's `wxk_BusyInfo_NewWithFlags`, which makes the `wxBusyInfoFlags`. wxWidgets' `wxAppProgressIndicator::Pulse` returns nothing, where its documentation says a bool, so the shim's own is called.
+
 ## The desktop
 
 A few of wxWidgets' utilities, where .NET has no way to ask the system:

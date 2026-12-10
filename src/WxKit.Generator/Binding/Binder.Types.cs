@@ -183,6 +183,10 @@ internal sealed partial class Binder {
 			case NumberConversion number when number == NumberConversion.Int && value == "wxID_ANY":
 				managed = "StandardId.Any";
 				return true;
+			// Another standard id, such as a file history's first, wxID_FILE1, is StandardId's too.
+			case NumberConversion number when number == NumberConversion.Int && value.StartsWith("wxID_", StringComparison.Ordinal) && _enums.GetValueOrDefault("wxStandardID constants") is BoundEnum ids && ids.Members.FirstOrDefault(id => id.Constant == value) is BoundStyle id:
+				managed = $"{ids.Name}.{id.Name}";
+				return true;
 			// A header column's special widths are written as the hand-written ColumnWidth's.
 			case NumberConversion number when number == NumberConversion.Int && value is "wxCOL_WIDTH_DEFAULT" or "wxCOL_WIDTH_AUTOSIZE":
 				managed = value == "wxCOL_WIDTH_DEFAULT" ? "ColumnWidth.Default" : "ColumnWidth.AutoSize";

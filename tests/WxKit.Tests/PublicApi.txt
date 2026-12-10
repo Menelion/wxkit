@@ -288,6 +288,13 @@ class WxKit.AnyButton : Control
     Size BitmapMargins { get; set; }
     void SetBitmap(Bitmap bitmap, Direction direction = Direction.Left)
     void SetBitmapPosition(Direction direction)
+sealed class WxKit.AppProgressIndicator : IDisposable
+    AppProgressIndicator(Window? parent = null, int maxValue = 100)
+    bool IsAvailable { get; }
+    void Dispose()
+    void Pulse()
+    void SetRange(int maxValue)
+    void SetValue(int value)
 enum WxKit.Appearance : int
     Dark = 2
     Light = 1
@@ -589,6 +596,10 @@ sealed class WxKit.BusyCursor : IDisposable
     BusyCursor()
     static bool IsBusy { get; }
     void Dispose()
+sealed class WxKit.BusyInfo : IDisposable
+    BusyInfo(string text, Window? parent = null, string title = "", Icon? icon = null, Color? foregroundColor = null, Color? backgroundColor = null, byte? opacity = null)
+    void Dispose()
+    void Update(string text)
 class WxKit.Button : AnyButton
     Button(Window parent, string label = "", int id = -1, Point? position = null, Size? size = null, ButtonStyle style = ButtonStyle.None)
     ButtonStyle Style { get; set; }
@@ -2076,6 +2087,23 @@ enum WxKit.FileDialogShortcut : int
     WantsChars = 262144
 class WxKit.FileDirPickerEventArgs : CommandEventArgs
     string Path { get; }
+class WxKit.FileHistory : NativeObject
+    FileHistory(int maxFiles = 9, int idBase = 5051)
+    FileHistoryMenuPathStyle MenuPathStyle { get; set; }
+    int BaseId { get; set; }
+    int Count { get; }
+    int MaxFiles { get; }
+    string GetHistoryFile(int index)
+    void AddFileToHistory(string fileName)
+    void AddFilesToMenu()
+    void AddFilesToMenu(Menu menu)
+    void RemoveFileFromHistory(int index)
+    void RemoveMenu(Menu menu)
+    void UseMenu(Menu menu)
+enum WxKit.FileHistoryMenuPathStyle : int
+    Always = 2
+    IfDifferent = 0
+    Never = 1
 class WxKit.FilePickerCtrl : PickerBase
     FilePickerCtrl(Window parent, string path = "", string? message = null, string? wildcard = null, int id = -1, Point? position = null, Size? size = null, FilePickerCtrlStyle? style = null)
     FilePickerCtrlStyle Style { get; set; }
@@ -4008,6 +4036,31 @@ readonly record struct WxKit.Point2D : IEquatable<Point2D>
 enum WxKit.PolygonFillMode : int
     OddEven = 1
     Winding = 2
+class WxKit.PopupTransientWindow : PopupWindow
+    PopupTransientWindow(Window parent, PopupWindowStyle style = PopupWindowStyle.BorderNone)
+    protected virtual void OnDismiss()
+    void Dismiss()
+    void Popup(Window? focus = null)
+class WxKit.PopupWindow : Window
+    PopupWindow(Window parent, PopupWindowStyle style = PopupWindowStyle.BorderNone)
+    PopupWindowStyle Style { get; set; }
+    void PlaceNear(Point origin, Size size)
+[Flags] enum WxKit.PopupWindowStyle : long
+    AlwaysShowScrollBar = 8388608
+    BorderNone = 2097152
+    BorderRaised = 67108864
+    BorderSimple = 33554432
+    BorderStatic = 16777216
+    BorderSunken = 134217728
+    BorderTheme = 268435456
+    ClipChildren = 4194304
+    ContainsControls = 1
+    FullRepaintOnResize = 65536
+    HorizontalScrollBar = 1073741824
+    None = 0
+    TabTraversal = 524288
+    VerticalScrollBar = -2147483648
+    WantsChars = 262144
 enum WxKit.PowerBlockKind : int
     Delay = 1
     Prevent = 0
@@ -4321,6 +4374,18 @@ class WxKit.RichMessageDialog : Dialog
     string OkLabel { get; set; }
     string YesLabel { get; }
     void ShowCheckBox(string checkBoxText, bool isChecked = false)
+sealed class WxKit.RichToolTip
+    Bitmap? Bitmap { get; set; }
+    Color? BackgroundColor { get; set; }
+    Font? TitleFont { get; set; }
+    MessageIcon Icon { get; set; }
+    RichToolTip(string title, string message)
+    TimeSpan Delay { get; set; }
+    TimeSpan Timeout { get; set; }
+    TipKind TipKind { get; set; }
+    string Message { get; set; }
+    string Title { get; set; }
+    void ShowFor(Window window, Rect? area = null)
 class WxKit.RotateGestureEventArgs : GestureEventArgs
     double RotationAngle { get; }
 enum WxKit.ScaleMode : int
@@ -4782,6 +4847,15 @@ class WxKit.SpinCtrlDouble : Control
 class WxKit.SpinDoubleEventArgs : NotifyEventArgs
     double Value { get; }
 class WxKit.SpinEventArgs : NotifyEventArgs
+class WxKit.SplashScreen : Frame
+    SplashScreen(Bitmap bitmap, SplashScreenFlags flags, TimeSpan timeout, Window? parent, int id = -1, Point? position = null, Size? size = null, FrameStyle style = FrameStyle.NoTaskBar | FrameStyle.StayOnTop | FrameStyle.BorderSimple)
+    SplashScreenFlags Flags { get; }
+    TimeSpan Timeout { get; }
+[Flags] enum WxKit.SplashScreenFlags : int
+    CenterOnParent = 1
+    CenterOnScreen = 2
+    None = 0
+    Timeout = 4
 enum WxKit.SplitMode : int
     Horizontal = 1
     Vertical = 2
@@ -8949,6 +9023,15 @@ sealed class WxKit.Timer : EvtHandler, IDisposable
     void Stop()
 class WxKit.TimerEventArgs : NativeEventArgs
     TimeSpan Interval { get; }
+enum WxKit.TipKind : int
+    Auto = 7
+    Bottom = 5
+    BottomLeft = 4
+    BottomRight = 6
+    None = 0
+    Top = 2
+    TopLeft = 1
+    TopRight = 3
 class WxKit.ToggleButton : AnyButton
     ToggleButton(Window parent, string label, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
     bool IsChecked { get; set; }

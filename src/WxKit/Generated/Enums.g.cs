@@ -659,6 +659,16 @@ public enum FileDialogShortcut {
 	Bottom = 2,
 }
 
+/// <summary>Wraps wxFileHistoryMenuPathStyle.</summary>
+public enum FileHistoryMenuPathStyle {
+	/// <summary>Show the full path if it's different from the path of the first file. Wraps wxFH_PATH_SHOW_IF_DIFFERENT.</summary>
+	IfDifferent = 0,
+	/// <summary>Never show full path, always show just the base file name. Wraps wxFH_PATH_SHOW_NEVER.</summary>
+	Never = 1,
+	/// <summary>Always show the full path for all files. Wraps wxFH_PATH_SHOW_ALWAYS.</summary>
+	Always = 2,
+}
+
 /// <summary>Wraps wxFindReplaceDialogStyles.</summary>
 [Flags]
 public enum FindReplaceDialogStyle {
@@ -2274,6 +2284,19 @@ public enum SoundFlags {
 	Async = 1,
 	/// <summary>Wraps wxSOUND_LOOP.</summary>
 	Loop = 2,
+}
+
+/// <summary>Wraps wxSPLASH_*.</summary>
+[Flags]
+public enum SplashScreenFlags {
+	/// <summary>None of the flags. Wraps 0.</summary>
+	None = 0,
+	/// <summary>Wraps wxSPLASH_CENTRE_ON_PARENT.</summary>
+	CenterOnParent = 1,
+	/// <summary>Wraps wxSPLASH_CENTRE_ON_SCREEN.</summary>
+	CenterOnScreen = 2,
+	/// <summary>Wraps wxSPLASH_TIMEOUT.</summary>
+	Timeout = 4,
 }
 
 /// <summary>Wraps wxSplitMode.</summary>
@@ -3952,6 +3975,26 @@ public enum TextValidatorStyle {
 	HexDigits = 1024,
 	/// <summary>A convenience flag for use with the other flags. Wraps wxFILTER_SPACE.</summary>
 	Space = 2048,
+}
+
+/// <summary>Wraps wxTipKind.</summary>
+public enum TipKind {
+	/// <summary>Don't show any tip, the tooltip will be (roughly) rectangular. Wraps wxTipKind_None.</summary>
+	None = 0,
+	/// <summary>Show a right triangle tip in the top left corner of the tooltip. Wraps wxTipKind_TopLeft.</summary>
+	TopLeft = 1,
+	/// <summary>Show an equilateral triangle tip in the middle of the tooltip top side. Wraps wxTipKind_Top.</summary>
+	Top = 2,
+	/// <summary>Show a right triangle tip in the top right corner of the tooltip. Wraps wxTipKind_TopRight.</summary>
+	TopRight = 3,
+	/// <summary>Show a right triangle tip in the bottom left corner of the tooltip. Wraps wxTipKind_BottomLeft.</summary>
+	BottomLeft = 4,
+	/// <summary>Show an equilateral triangle tip in the middle of the tooltip bottom side. Wraps wxTipKind_Bottom.</summary>
+	Bottom = 5,
+	/// <summary>Show a right triangle tip in the bottom right corner of the tooltip. Wraps wxTipKind_BottomRight.</summary>
+	BottomRight = 6,
+	/// <summary>Choose the appropriate tip shape and position automatically. Wraps wxTipKind_Auto.</summary>
+	Auto = 7,
 }
 
 /// <summary>Wraps wxTOUCH_*.</summary>

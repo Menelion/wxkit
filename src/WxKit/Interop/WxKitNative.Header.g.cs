@@ -248,6 +248,18 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte PrintDialogDataGetEnable(WxkObject* data, int part);
 
+	[LibraryImport(Library, EntryPoint = "wxk_AppProgressIndicator_Pulse")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void AppProgressIndicatorPulse(WxkAppProgressIndicator* indicator);
+
+	[LibraryImport(Library, EntryPoint = "wxk_RichToolTip_ShowForRect")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void RichToolTipShowForRect(WxkRichToolTip* tip, WxkWindow* window, Rect rect);
+
+	[LibraryImport(Library, EntryPoint = "wxk_BusyInfo_NewWithFlags")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkBusyInfo* BusyInfoNewWithFlags(WxkWindow* parent, char* title, nuint titleLength, char* label, nuint labelLength, WxkObject* icon, WxkColor foreground, WxkColor background, int alpha);
+
 	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_CreateForWindow")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkObject* GraphicsContextCreateForWindow(WxkWindow* window);

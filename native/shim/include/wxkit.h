@@ -298,6 +298,19 @@ WXK_FUNCTION(uint8_t) wxk_PrintDialogData_GetEnable(wxk_Object* data, int32_t pa
 
 // Creates a link that shows label and goes to url, or to the label when url is empty, on every
 // port, as wxWidgets' Windows link doesn't. Takes the place of the generated constructor.
+// A rich tooltip shown pointing at a rectangle of a window, in its client coordinates, rather than
+// at the whole window, and a busy information window with a title, an icon, and colors. Their
+// other members are generated.
+typedef struct wxk_RichToolTip wxk_RichToolTip;
+typedef struct wxk_BusyInfo wxk_BusyInfo;
+typedef struct wxk_AppProgressIndicator wxk_AppProgressIndicator;
+// Shows that the work goes on without saying how far it has got.
+WXK_FUNCTION(void) wxk_AppProgressIndicator_Pulse(wxk_AppProgressIndicator* indicator) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_RichToolTip_ShowForRect(wxk_RichToolTip* tip, wxk_Window* window, wxk_Rect rect) WXK_NOEXCEPT;
+// The title is left out when empty, the icon when null, a color when unset, and the transparency,
+// 0 for see-through to 255 for opaque, when negative.
+WXK_FUNCTION(wxk_BusyInfo*) wxk_BusyInfo_NewWithFlags(wxk_Window* parent, const char16_t* title, size_t titleLength, const char16_t* label, size_t labelLength, const wxk_Object* icon, wxk_Colour foreground, wxk_Colour background, int32_t alpha) WXK_NOEXCEPT;
+
 // A graphics context, made for a window, for any DC, as a paint handler's, for an image, which it
 // draws into once deleted, or for measuring text only. Each is null when wxWidgets can't make one.
 WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreateForWindow(wxk_Window* window) WXK_NOEXCEPT;

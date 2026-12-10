@@ -1419,6 +1419,41 @@ public enum PickerBaseStyle : long {
 	FullRepaintOnResize = 0x10000,
 }
 
+/// <summary>Styles for <see cref="PopupWindow"/>.</summary>
+[Flags]
+public enum PopupWindowStyle : long {
+	/// <summary>No styles. Wraps 0.</summary>
+	None = 0x0,
+	/// <summary>By default in wxMSW, a popup window will not take focus from its parent window. However many standard controls, including common ones such as wxTextCtrl, need focus to function correctly and will not work when placed on a default popup. This flag can be used to make the popup take focus and let all controls work but at the price of not allowing the parent window to keep focus while the popup is shown, which can also be sometimes desirable. This style is currently only implemented in MSW and simply does nothing under the other platforms (it's new since wxWidgets 3.1.3). Wraps wxPU_CONTAINS_CONTROLS.</summary>
+	ContainsControls = 0x1,
+	/// <summary>Displays a thin border around the window. wxSIMPLE_BORDER is the old name for this style. Wraps wxBORDER_SIMPLE.</summary>
+	BorderSimple = 0x2000000,
+	/// <summary>Displays a sunken border. wxSUNKEN_BORDER is the old name for this style. Wraps wxBORDER_SUNKEN.</summary>
+	BorderSunken = 0x8000000,
+	/// <summary>Displays a raised border. wxRAISED_BORDER is the old name for this style. Wraps wxBORDER_RAISED.</summary>
+	BorderRaised = 0x4000000,
+	/// <summary>Displays a border suitable for a static control. wxSTATIC_BORDER is the old name for this style. Windows only. Wraps wxBORDER_STATIC.</summary>
+	BorderStatic = 0x1000000,
+	/// <summary>Displays a native border suitable for a control, on the current platform. On Windows, this will be a themed border; on most other platforms a sunken border will be used. For more information for themed borders on Windows, please see Themed borders on Windows. Wraps wxBORDER_THEME.</summary>
+	BorderTheme = 0x10000000,
+	/// <summary>Displays no border, overriding the default border style for the window. wxNO_BORDER is the old name for this style. Wraps wxBORDER_NONE.</summary>
+	BorderNone = 0x200000,
+	/// <summary>This style is used by wxWidgets for the windows supporting TAB navigation among their children, such as wxDialog and wxPanel. It should almost never be used in the application code. Wraps wxTAB_TRAVERSAL.</summary>
+	TabTraversal = 0x80000,
+	/// <summary>Use this to indicate that the window wants to get all char/key events for all keys - even for keys like TAB or ENTER which are usually used for dialog navigation and which wouldn't be generated without this style. If you need to use this style in order to get the arrows or etc., but would still like to have normal keyboard navigation take place, you should call Navigate in response to the key events for Tab and Shift-Tab. Wraps wxWANTS_CHARS.</summary>
+	WantsChars = 0x40000,
+	/// <summary>Use this style to enable a vertical scrollbar. Notice that this style cannot be used with native controls which don't support scrollbars nor with top-level windows in most ports. Wraps wxVSCROLL.</summary>
+	VerticalScrollBar = -2147483648,
+	/// <summary>Use this style to enable a horizontal scrollbar. The same limitations as for wxVSCROLL apply to this style. Wraps wxHSCROLL.</summary>
+	HorizontalScrollBar = 0x40000000,
+	/// <summary>If a window has scrollbars, disable them instead of hiding them when they are not needed (i.e. when the size of the window is big enough to not require the scrollbars to navigate it). This style is currently implemented for wxMSW, wxGTK and wxUniversal and does nothing on the other platforms. Wraps wxALWAYS_SHOW_SB.</summary>
+	AlwaysShowScrollBar = 0x800000,
+	/// <summary>Use this style to eliminate flicker caused by the background being repainted, then children being painted over them. Windows only. Wraps wxCLIP_CHILDREN.</summary>
+	ClipChildren = 0x400000,
+	/// <summary>Use this style to force a complete redraw of the window whenever it is resized instead of redrawing just the part of the window affected by resizing. Note that this was the behaviour by default before 2.5.1 release and that if you experience redraw problems with code which previously used to work you may want to try this. Currently this style applies on GTK+ 2 and Windows only, and full repainting is always done on other platforms. Wraps wxFULL_REPAINT_ON_RESIZE.</summary>
+	FullRepaintOnResize = 0x10000,
+}
+
 /// <summary>Styles for <see cref="RadioBox"/>.</summary>
 [Flags]
 public enum RadioBoxStyle : long {

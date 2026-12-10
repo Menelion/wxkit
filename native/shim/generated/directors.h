@@ -59,6 +59,17 @@ struct ListCtrlBase {
 	~ListCtrlBase() = default;
 };
 
+// wxPopupTransientWindow's overridable members call into .NET through these, once it sets them.
+extern void (*PopupTransientWindow_OnDismiss)(wxk_Window* self, void* userdata);
+
+// What wxPopupTransientWindow's own members do, which each director made from it gives.
+struct PopupTransientWindowBase {
+	virtual void BaseOnDismiss() = 0;
+
+	protected:
+	~PopupTransientWindowBase() = default;
+};
+
 // wxPrintout's overridable members call into .NET through these, once it sets them.
 extern uint8_t (*Printout_OnPrintPage)(wxk_Object* self, void* userdata, int32_t pageNum);
 extern uint8_t (*Printout_HasPage)(wxk_Object* self, void* userdata, int32_t pageNum);

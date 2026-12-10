@@ -5,8 +5,17 @@ using System.Runtime.InteropServices;
 
 namespace WxKit.Interop;
 
+/// <summary>A wxAppProgressIndicator, which wxk_AppProgressIndicator's functions take.</summary>
+internal struct WxkAppProgressIndicator;
+
+/// <summary>A wxBusyInfo, which wxk_BusyInfo's functions take.</summary>
+internal struct WxkBusyInfo;
+
 /// <summary>A wxDisplay, which wxk_Display's functions take.</summary>
 internal struct WxkDisplay;
+
+/// <summary>A wxRichToolTip, which wxk_RichToolTip's functions take.</summary>
+internal struct WxkRichToolTip;
 
 /// <summary>A wxSingleInstanceChecker, which wxk_SingleInstanceChecker's functions take.</summary>
 internal struct WxkSingleInstanceChecker;
@@ -145,6 +154,26 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_AnyButton_SetBitmapMargins")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void AnyButtonSetBitmapMargins(WxkWindow* self, Size size);
+
+	[LibraryImport(Library, EntryPoint = "wxk_AppProgressIndicator_new")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkAppProgressIndicator* AppProgressIndicatorNew(WxkWindow* parent, int maxValue);
+
+	[LibraryImport(Library, EntryPoint = "wxk_AppProgressIndicator_SetValue")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void AppProgressIndicatorSetValue(WxkAppProgressIndicator* self, int value);
+
+	[LibraryImport(Library, EntryPoint = "wxk_AppProgressIndicator_SetRange")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void AppProgressIndicatorSetRange(WxkAppProgressIndicator* self, int range);
+
+	[LibraryImport(Library, EntryPoint = "wxk_AppProgressIndicator_IsAvailable")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte AppProgressIndicatorIsAvailable(WxkAppProgressIndicator* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_AppProgressIndicator_delete")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void AppProgressIndicatorDelete(WxkAppProgressIndicator* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ArtProvider_GetBitmap")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -525,6 +554,22 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_Brush_IsTransparent")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte BrushIsTransparent(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_BusyInfo_new")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkBusyInfo* BusyInfoNew(char* msg, nuint msgLength, WxkWindow* parent);
+
+	[LibraryImport(Library, EntryPoint = "wxk_BusyInfo_UpdateText")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void BusyInfoUpdateText(WxkBusyInfo* self, char* text, nuint textLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_BusyInfo_UpdateLabel")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void BusyInfoUpdateLabel(WxkBusyInfo* self, char* text, nuint textLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_BusyInfo_delete")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void BusyInfoDelete(WxkBusyInfo* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Button_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -2921,6 +2966,62 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_FileDirPickerEvent_GetPath")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* FileDirPickerEventGetPath(WxkEvent* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_FileHistory_new")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* FileHistoryNew(nuint maxFiles, int idBase);
+
+	[LibraryImport(Library, EntryPoint = "wxk_FileHistory_AddFileToHistory")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void FileHistoryAddFileToHistory(WxkObject* self, char* fileName, nuint fileNameLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_FileHistory_AddFilesToMenu_Default")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void FileHistoryAddFilesToMenuDefault(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_FileHistory_AddFilesToMenu_Menu")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void FileHistoryAddFilesToMenuMenu(WxkObject* self, WxkMenu* menu);
+
+	[LibraryImport(Library, EntryPoint = "wxk_FileHistory_GetHistoryFile")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkString* FileHistoryGetHistoryFile(WxkObject* self, nuint index);
+
+	[LibraryImport(Library, EntryPoint = "wxk_FileHistory_RemoveFileFromHistory")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void FileHistoryRemoveFileFromHistory(WxkObject* self, nuint index);
+
+	[LibraryImport(Library, EntryPoint = "wxk_FileHistory_RemoveMenu")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void FileHistoryRemoveMenu(WxkObject* self, WxkMenu* menu);
+
+	[LibraryImport(Library, EntryPoint = "wxk_FileHistory_UseMenu")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void FileHistoryUseMenu(WxkObject* self, WxkMenu* menu);
+
+	[LibraryImport(Library, EntryPoint = "wxk_FileHistory_GetBaseId")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int FileHistoryGetBaseId(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_FileHistory_SetBaseId")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void FileHistorySetBaseId(WxkObject* self, int baseId);
+
+	[LibraryImport(Library, EntryPoint = "wxk_FileHistory_GetCount")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial nuint FileHistoryGetCount(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_FileHistory_GetMaxFiles")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int FileHistoryGetMaxFiles(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_FileHistory_GetMenuPathStyle")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int FileHistoryGetMenuPathStyle(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_FileHistory_SetMenuPathStyle")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void FileHistorySetMenuPathStyle(WxkObject* self, int style);
 
 	[LibraryImport(Library, EntryPoint = "wxk_FilePickerCtrl_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -6222,6 +6323,34 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void PickerBaseSetTextCtrlGrowable(WxkWindow* self, byte grow);
 
+	[LibraryImport(Library, EntryPoint = "wxk_PopupTransientWindow_new")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkWindow* PopupTransientWindowNew(void* userdata, WxkWindow* parent, int style);
+
+	[LibraryImport(Library, EntryPoint = "wxk_PopupTransientWindow_base_OnDismiss")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void PopupTransientWindowBaseOnDismiss(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_PopupTransientWindow_Popup")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void PopupTransientWindowPopup(WxkWindow* self, WxkWindow* focus);
+
+	[LibraryImport(Library, EntryPoint = "wxk_PopupTransientWindow_Dismiss")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void PopupTransientWindowDismiss(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_PopupTransientWindow_SetDirectors")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void PopupTransientWindowSetDirectors(delegate* unmanaged[Cdecl]<WxkWindow*, void*, void> onDismiss);
+
+	[LibraryImport(Library, EntryPoint = "wxk_PopupWindow_new")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkWindow* PopupWindowNew(WxkWindow* parent, int style);
+
+	[LibraryImport(Library, EntryPoint = "wxk_PopupWindow_Position")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void PopupWindowPosition(WxkWindow* self, Point origin, Size size);
+
 	[LibraryImport(Library, EntryPoint = "wxk_PowerResource_Acquire")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte PowerResourceAcquire(int kind, char* reason, nuint reasonLength, int blockKind);
@@ -6945,6 +7074,42 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_RichMessageDialog_GetEffectiveIcon")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial long RichMessageDialogGetEffectiveIcon(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_RichToolTip_new")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkRichToolTip* RichToolTipNew(char* title, nuint titleLength, char* message, nuint messageLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_RichToolTip_SetIcon_Int")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void RichToolTipSetIconInt(WxkRichToolTip* self, int icon);
+
+	[LibraryImport(Library, EntryPoint = "wxk_RichToolTip_SetIcon_Bitmap")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void RichToolTipSetIconBitmap(WxkRichToolTip* self, WxkObject* icon);
+
+	[LibraryImport(Library, EntryPoint = "wxk_RichToolTip_SetBackgroundColour")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void RichToolTipSetBackgroundColour(WxkRichToolTip* self, WxkColor color);
+
+	[LibraryImport(Library, EntryPoint = "wxk_RichToolTip_SetTimeout")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void RichToolTipSetTimeout(WxkRichToolTip* self, uint millisecondsTimeout, uint millisecondsDelay);
+
+	[LibraryImport(Library, EntryPoint = "wxk_RichToolTip_SetTipKind")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void RichToolTipSetTipKind(WxkRichToolTip* self, int tipKind);
+
+	[LibraryImport(Library, EntryPoint = "wxk_RichToolTip_SetTitleFont")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void RichToolTipSetTitleFont(WxkRichToolTip* self, WxkObject* font);
+
+	[LibraryImport(Library, EntryPoint = "wxk_RichToolTip_ShowFor")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void RichToolTipShowFor(WxkRichToolTip* self, WxkWindow* window);
+
+	[LibraryImport(Library, EntryPoint = "wxk_RichToolTip_delete")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void RichToolTipDelete(WxkRichToolTip* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_RotateGestureEvent_GetRotationAngle")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -7681,6 +7846,18 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_SpinDoubleEvent_GetValue")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial double SpinDoubleEventGetValue(WxkEvent* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_SplashScreen_new")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkWindow* SplashScreenNew(WxkObject* bitmap, long flags, int timeout, WxkWindow* parent, int id, Point position, Size size, long style);
+
+	[LibraryImport(Library, EntryPoint = "wxk_SplashScreen_GetSplashStyle")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial long SplashScreenGetSplashStyle(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_SplashScreen_GetTimeout")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int SplashScreenGetTimeout(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_SplitterEvent_GetX")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

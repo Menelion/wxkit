@@ -6,6 +6,7 @@
 #include <wx/access.h>
 #include <wx/activityindicator.h>
 #include <wx/anybutton.h>
+#include <wx/appprogress.h>
 #include <wx/artprov.h>
 #include <wx/bannerwindow.h>
 #include <wx/bitmap.h>
@@ -13,6 +14,7 @@
 #include <wx/bmpcbox.h>
 #include <wx/bookctrl.h>
 #include <wx/brush.h>
+#include <wx/busyinfo.h>
 #include <wx/button.h>
 #include <wx/calctrl.h>
 #include <wx/checkbox.h>
@@ -47,6 +49,7 @@
 #include <wx/fdrepdlg.h>
 #include <wx/filectrl.h>
 #include <wx/filedlg.h>
+#include <wx/filehistory.h>
 #include <wx/filepicker.h>
 #include <wx/font.h>
 #include <wx/fontdata.h>
@@ -73,6 +76,7 @@
 #include <wx/panel.h>
 #include <wx/pen.h>
 #include <wx/pickerbase.h>
+#include <wx/popupwin.h>
 #include <wx/power.h>
 #include <wx/print.h>
 #include <wx/printdlg.h>
@@ -82,6 +86,7 @@
 #include <wx/radiobut.h>
 #include <wx/rearrangectrl.h>
 #include <wx/richmsgdlg.h>
+#include <wx/richtooltip.h>
 #include <wx/scrolbar.h>
 #include <wx/scrolwin.h>
 #include <wx/settings.h>
@@ -92,6 +97,7 @@
 #include <wx/sound.h>
 #include <wx/spinbutt.h>
 #include <wx/spinctrl.h>
+#include <wx/splash.h>
 #include <wx/splitter.h>
 #include <wx/srchctrl.h>
 #include <wx/statbmp.h>
@@ -129,6 +135,16 @@ inline wxk_Accessible* Wrap(wxAccessible* value) { return reinterpret_cast<wxk_A
 #endif
 
 namespace wxk {
+inline wxAppProgressIndicator* Unwrap(wxk_AppProgressIndicator* value) { return reinterpret_cast<wxAppProgressIndicator*>(value); }
+inline wxk_AppProgressIndicator* Wrap(wxAppProgressIndicator* value) { return reinterpret_cast<wxk_AppProgressIndicator*>(value); }
+} // namespace wxk
+
+namespace wxk {
+inline wxBusyInfo* Unwrap(wxk_BusyInfo* value) { return reinterpret_cast<wxBusyInfo*>(value); }
+inline wxk_BusyInfo* Wrap(wxBusyInfo* value) { return reinterpret_cast<wxk_BusyInfo*>(value); }
+} // namespace wxk
+
+namespace wxk {
 inline wxDataViewModel* Unwrap(wxk_DataViewModel* value) { return reinterpret_cast<wxDataViewModel*>(value); }
 inline wxk_DataViewModel* Wrap(wxDataViewModel* value) { return reinterpret_cast<wxk_DataViewModel*>(value); }
 } // namespace wxk
@@ -136,6 +152,11 @@ inline wxk_DataViewModel* Wrap(wxDataViewModel* value) { return reinterpret_cast
 namespace wxk {
 inline wxDisplay* Unwrap(wxk_Display* value) { return reinterpret_cast<wxDisplay*>(value); }
 inline wxk_Display* Wrap(wxDisplay* value) { return reinterpret_cast<wxk_Display*>(value); }
+} // namespace wxk
+
+namespace wxk {
+inline wxRichToolTip* Unwrap(wxk_RichToolTip* value) { return reinterpret_cast<wxRichToolTip*>(value); }
+inline wxk_RichToolTip* Wrap(wxRichToolTip* value) { return reinterpret_cast<wxk_RichToolTip*>(value); }
 } // namespace wxk
 
 namespace wxk {

@@ -112,6 +112,7 @@ set(WXK_SOURCES
 	src/accelerators.cpp
 	src/textstyle.cpp
 	src/graphics.cpp
+	src/notices.cpp
 	src/numbers.cpp
 	src/printing.cpp
 	src/imagedata.cpp

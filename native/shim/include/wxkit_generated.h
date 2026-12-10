@@ -3,7 +3,10 @@
 
 // Classes that aren't wxObjects, each a handle of its own type
 
+typedef struct wxk_AppProgressIndicator wxk_AppProgressIndicator;
+typedef struct wxk_BusyInfo wxk_BusyInfo;
 typedef struct wxk_Display wxk_Display;
+typedef struct wxk_RichToolTip wxk_RichToolTip;
 typedef struct wxk_SingleInstanceChecker wxk_SingleInstanceChecker;
 typedef struct wxk_UIActionSimulator wxk_UIActionSimulator;
 typedef struct wxk_WindowDisabler wxk_WindowDisabler;
@@ -61,6 +64,14 @@ WXK_FUNCTION(wxk_Object*) wxk_AnyButton_GetBitmapPressed(wxk_Window* self) WXK_N
 WXK_FUNCTION(void) wxk_AnyButton_SetBitmapPressed(wxk_Window* self, const wxk_Object* bitmap) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_AnyButton_GetBitmapMargins(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_AnyButton_SetBitmapMargins(wxk_Window* self, wxk_Size size) WXK_NOEXCEPT;
+
+// wxAppProgressIndicator
+
+WXK_FUNCTION(wxk_AppProgressIndicator*) wxk_AppProgressIndicator_new(wxk_Window* parent, int32_t maxValue) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_AppProgressIndicator_SetValue(wxk_AppProgressIndicator* self, int32_t value) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_AppProgressIndicator_SetRange(wxk_AppProgressIndicator* self, int32_t range) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_AppProgressIndicator_IsAvailable(wxk_AppProgressIndicator* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_AppProgressIndicator_delete(wxk_AppProgressIndicator* self) WXK_NOEXCEPT;
 
 // wxArtProvider
 
@@ -186,6 +197,13 @@ WXK_FUNCTION(void) wxk_Brush_SetStyle(wxk_Object* self, int32_t style) WXK_NOEXC
 WXK_FUNCTION(uint8_t) wxk_Brush_IsHatch(wxk_Object* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Brush_IsOk(wxk_Object* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Brush_IsTransparent(wxk_Object* self) WXK_NOEXCEPT;
+
+// wxBusyInfo
+
+WXK_FUNCTION(wxk_BusyInfo*) wxk_BusyInfo_new(const char16_t* msg, size_t msgLength, wxk_Window* parent) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_BusyInfo_UpdateText(wxk_BusyInfo* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_BusyInfo_UpdateLabel(wxk_BusyInfo* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_BusyInfo_delete(wxk_BusyInfo* self) WXK_NOEXCEPT;
 
 // wxButton
 
@@ -929,6 +947,23 @@ WXK_FUNCTION(void) wxk_FileDialog_SetWildcard(wxk_Window* self, const char16_t* 
 // wxFileDirPickerEvent
 
 WXK_FUNCTION(wxk_String*) wxk_FileDirPickerEvent_GetPath(wxk_Event* self) WXK_NOEXCEPT;
+
+// wxFileHistory
+
+WXK_FUNCTION(wxk_Object*) wxk_FileHistory_new(size_t maxFiles, int32_t idBase) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_FileHistory_AddFileToHistory(wxk_Object* self, const char16_t* fileName, size_t fileNameLength) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_FileHistory_AddFilesToMenu_Default(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_FileHistory_AddFilesToMenu_Menu(wxk_Object* self, wxk_Menu* menu) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_String*) wxk_FileHistory_GetHistoryFile(wxk_Object* self, size_t index) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_FileHistory_RemoveFileFromHistory(wxk_Object* self, size_t index) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_FileHistory_RemoveMenu(wxk_Object* self, wxk_Menu* menu) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_FileHistory_UseMenu(wxk_Object* self, wxk_Menu* menu) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_FileHistory_GetBaseId(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_FileHistory_SetBaseId(wxk_Object* self, int32_t baseId) WXK_NOEXCEPT;
+WXK_FUNCTION(size_t) wxk_FileHistory_GetCount(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_FileHistory_GetMaxFiles(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_FileHistory_GetMenuPathStyle(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_FileHistory_SetMenuPathStyle(wxk_Object* self, int32_t style) WXK_NOEXCEPT;
 
 // wxFilePickerCtrl
 
@@ -1938,6 +1973,19 @@ WXK_FUNCTION(void) wxk_PickerBase_SetPickerCtrlGrowable(wxk_Window* self, uint8_
 WXK_FUNCTION(uint8_t) wxk_PickerBase_IsTextCtrlGrowable(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_PickerBase_SetTextCtrlGrowable(wxk_Window* self, uint8_t grow) WXK_NOEXCEPT;
 
+// wxPopupTransientWindow
+
+WXK_FUNCTION(wxk_Window*) wxk_PopupTransientWindow_new(void* userdata, wxk_Window* parent, int32_t style) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_PopupTransientWindow_base_OnDismiss(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_PopupTransientWindow_Popup(wxk_Window* self, wxk_Window* focus) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_PopupTransientWindow_Dismiss(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_PopupTransientWindow_SetDirectors(void (*onDismiss)(wxk_Window* self, void* userdata)) WXK_NOEXCEPT;
+
+// wxPopupWindow
+
+WXK_FUNCTION(wxk_Window*) wxk_PopupWindow_new(wxk_Window* parent, int32_t style) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_PopupWindow_Position(wxk_Window* self, wxk_Point origin, wxk_Size size) WXK_NOEXCEPT;
+
 // wxPowerResource
 
 WXK_FUNCTION(uint8_t) wxk_PowerResource_Acquire(int32_t kind, const char16_t* reason, size_t reasonLength, int32_t blockKind) WXK_NOEXCEPT;
@@ -2160,6 +2208,18 @@ WXK_FUNCTION(wxk_String*) wxk_RichMessageDialog_GetCancelLabel(wxk_Window* self)
 WXK_FUNCTION(wxk_String*) wxk_RichMessageDialog_GetHelpLabel(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_RichMessageDialog_SetHelpLabel(wxk_Window* self, const char16_t* help, size_t helpLength) WXK_NOEXCEPT;
 WXK_FUNCTION(int64_t) wxk_RichMessageDialog_GetEffectiveIcon(wxk_Window* self) WXK_NOEXCEPT;
+
+// wxRichToolTip
+
+WXK_FUNCTION(wxk_RichToolTip*) wxk_RichToolTip_new(const char16_t* title, size_t titleLength, const char16_t* message, size_t messageLength) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_RichToolTip_SetIcon_Int(wxk_RichToolTip* self, int32_t icon) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_RichToolTip_SetIcon_Bitmap(wxk_RichToolTip* self, const wxk_Object* icon) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_RichToolTip_SetBackgroundColour(wxk_RichToolTip* self, wxk_Colour color) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_RichToolTip_SetTimeout(wxk_RichToolTip* self, uint32_t millisecondsTimeout, uint32_t millisecondsDelay) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_RichToolTip_SetTipKind(wxk_RichToolTip* self, int32_t tipKind) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_RichToolTip_SetTitleFont(wxk_RichToolTip* self, const wxk_Object* font) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_RichToolTip_ShowFor(wxk_RichToolTip* self, wxk_Window* window) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_RichToolTip_delete(wxk_RichToolTip* self) WXK_NOEXCEPT;
 
 // wxRotateGestureEvent
 
@@ -2407,6 +2467,12 @@ WXK_FUNCTION(void) wxk_SpinCtrlDouble_SetValue_Double(wxk_Window* self, double v
 // wxSpinDoubleEvent
 
 WXK_FUNCTION(double) wxk_SpinDoubleEvent_GetValue(wxk_Event* self) WXK_NOEXCEPT;
+
+// wxSplashScreen
+
+WXK_FUNCTION(wxk_Window*) wxk_SplashScreen_new(const wxk_Object* bitmap, int64_t flags, int32_t timeout, wxk_Window* parent, int32_t id, wxk_Point position, wxk_Size size, int64_t style) WXK_NOEXCEPT;
+WXK_FUNCTION(int64_t) wxk_SplashScreen_GetSplashStyle(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_SplashScreen_GetTimeout(wxk_Window* self) WXK_NOEXCEPT;
 
 // wxSplitterEvent
 

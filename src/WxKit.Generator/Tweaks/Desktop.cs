@@ -59,6 +59,42 @@ internal static class Desktop {
 		tweaks.Class("wxUIActionSimulator", simulator => simulator.Plain().Only("wxUIActionSimulator", "MouseMove", "MouseDown", "MouseUp", "MouseClick", "MouseDblClick", "KeyDown", "KeyUp", "Char", "Text", "Select"));
 		tweaks.Class("wxSingleInstanceChecker", checker => checker.Plain().Only("wxSingleInstanceChecker", "Create", "IsAnotherRunning"));
 		tweaks.Class("wxWindowDisabler").Plain();
+		// The files the application opened last, on a menu, each item of which sends a menu event with
+		// its id, from BaseId on. Loading and saving them takes a wxConfig, which WxKit doesn't bind.
+		tweaks.Class("wxFileHistory", history => history.Owned().ParameterName("RemoveFileFromHistory", "i", "index"));
+		// A window that shows a picture while the application starts, until it is clicked or, with
+		// SplashScreenFlags.Timeout, the time is up.
+		tweaks.ConstantEnum("SplashScreenFlags", "wxSPLASH_", isFlags: true, excludePrefixes: ["wxSPLASH_NO_"]);
+		tweaks.Class("wxSplashScreen", splash => splash
+			.ParameterEnum("wxSplashScreen", "splashStyle", "SplashScreenFlags")
+			.ParameterEnum("GetSplashStyle", "return", "SplashScreenFlags")
+			.ParameterName("wxSplashScreen", "splashStyle", "flags")
+			.Rename("GetSplashStyle", "Flags")
+			.ParameterMilliseconds("wxSplashScreen", "milliseconds")
+			.ParameterName("wxSplashScreen", "milliseconds", "timeout")
+			.ParameterMilliseconds("GetTimeout", "return"));
+		// Windows that pop up over others, as a drop-down's list does. A transient one closes when it
+		// loses the focus or the user clicks outside it, and then calls OnDismiss.
+		tweaks.Class("wxPopupWindow", popup => popup
+			.StylesPrefixed("PU")
+			.ParameterEnum("wxPopupWindow", "flags", "PopupWindowStyle")
+			.ParameterName("wxPopupWindow", "flags", "style")
+			// Places the popup beside the rectangle at origin of size, as below a button, so it isn't
+			// taken for Window's Position.
+			.Rename("Position", "PlaceNear")
+			.ParameterName("Position", "ptOrigin", "origin")
+			.ParameterName("Position", "sizePopup", "size"));
+		tweaks.Class("wxPopupTransientWindow", popup => popup
+			.ParameterEnum("wxPopupTransientWindow", "flags", "PopupWindowStyle")
+			.ParameterName("wxPopupTransientWindow", "flags", "style")
+			.Director("OnDismiss"));
+		// More classes that aren't wxObjects, which the hand-written RichToolTip, BusyInfo, and
+		// AppProgressIndicator call.
+		tweaks.Class("wxRichToolTip").Plain();
+		tweaks.Class("wxBusyInfo").Plain();
+		// wxWidgets' Pulse returns nothing, though its documentation says it returns a bool, so the
+		// shim's own is called instead.
+		tweaks.Class("wxAppProgressIndicator", indicator => indicator.Plain().Ignore("Pulse"));
 		// The hand-written Timer, which makes a timer its own owner, so it sends its events to itself.
 		tweaks.Class("wxTimer", timer => timer.InteropOnly().Only("wxTimer", "SetOwner", "Start", "StartOnce", "Stop", "IsRunning"));
 	}
