@@ -1,0 +1,36 @@
+From 90eb2098b0eff89579b975f4d6aa01764dbcc68b Mon Sep 17 00:00:00 2001
+From: Quin Gillespie
+Date: Thu, 10 Dec 2026 02:26:45 -0700
+Subject: [PATCH] Return tab stops and round indents in wxMSW
+ wxTextCtrl::GetStyle()
+
+---
+ src/msw/textctrl.cpp | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/src/msw/textctrl.cpp b/src/msw/textctrl.cpp
+index 29f58b0..9000934 100644
+--- a/src/msw/textctrl.cpp
++++ b/src/msw/textctrl.cpp
+@@ -3848,8 +3848,8 @@ bool wxTextCtrl::GetStyle(long position, wxTextAttr& style)
+     // do format the selection
+     (void) ::SendMessage(GetHwnd(), EM_GETPARAFORMAT, 0, (LPARAM) &pf) ;
+ 
+-    style.SetLeftIndent( (int) ((double) pf.dxStartIndent * twips2mm * 10.0), (int) ((double) pf.dxOffset * twips2mm * 10.0) );
+-    style.SetRightIndent( (int) ((double) pf.dxRightIndent * twips2mm * 10.0) );
++    style.SetLeftIndent( wxRound((double) pf.dxStartIndent * twips2mm * 10.0), wxRound((double) pf.dxOffset * twips2mm * 10.0) );
++    style.SetRightIndent( wxRound((double) pf.dxRightIndent * twips2mm * 10.0) );
+ 
+     if (pf.wAlignment == PFA_CENTER)
+         style.SetAlignment(wxTEXT_ALIGNMENT_CENTRE);
+@@ -3864,8 +3864,9 @@ bool wxTextCtrl::GetStyle(long position, wxTextAttr& style)
+     size_t i;
+     for (i = 0; i < (size_t) pf.cTabCount; i++)
+     {
+-        tabStops.Add( (int) ((double) (pf.rgxTabs[i] & 0xFFFF) * twips2mm * 10.0) );
++        tabStops.Add( wxRound((double) (pf.rgxTabs[i] & 0xFFFF) * twips2mm * 10.0) );
+     }
++    style.SetTabs(tabStops);
+ 
+     if ( changeSel )
+     {
