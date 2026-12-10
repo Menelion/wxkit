@@ -248,6 +248,18 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte PrintDialogDataGetEnable(WxkObject* data, int part);
 
+	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_SetStyle")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte TextCtrlSetStyle(WxkWindow* control, long start, long end, WxkTextStyle* style, char* faceName, nuint faceNameLength, int* tabs, nuint tabCount);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_SetDefaultStyle")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte TextCtrlSetDefaultStyle(WxkWindow* control, WxkTextStyle* style, char* faceName, nuint faceNameLength, int* tabs, nuint tabCount);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_GetStyle")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte TextCtrlGetStyle(WxkWindow* control, long position, WxkTextStyle* style, WxkString** faceName, int* tabs, nuint tabCapacity, nuint* tabCount);
+
 	[LibraryImport(Library, EntryPoint = "wxk_HyperlinkCtrl_Create")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* HyperlinkCtrlCreate(WxkWindow* parent, int id, char* label, nuint labelLength, char* url, nuint urlLength, Point position, Size size, long style);

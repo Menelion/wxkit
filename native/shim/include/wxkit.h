@@ -285,6 +285,35 @@ WXK_FUNCTION(uint8_t) wxk_PrintDialogData_GetEnable(wxk_Object* data, int32_t pa
 
 // Creates a link that shows label and goes to url, or to the label when url is empty, on every
 // port, as wxWidgets' Windows link doesn't. Takes the place of the generated constructor.
+// A text control's style for a range of its text, as wxTextAttr has it. set says which of the
+// fields are, and whether the face name and tabs passed beside it are; the colors say so themselves.
+// The underline color goes with the underline. Indents and tabs are in tenths of a millimeter.
+typedef struct wxk_TextStyle {
+	uint32_t set;
+	wxk_Colour foreground;
+	wxk_Colour background;
+	wxk_Colour underlineColor;
+	int32_t fontSize;
+	int32_t fontWeight;
+	int32_t fontStyle;
+	int32_t underline;
+	uint8_t strikethrough;
+	int32_t alignment;
+	int32_t leftIndent;
+	int32_t leftSubIndent;
+	int32_t rightIndent;
+} wxk_TextStyle;
+
+// Sets the style of a range of the text. A style with any part of a font takes the parts it lacks
+// from the control's default style, or else its font, as every port otherwise takes them from the
+// standard font.
+WXK_FUNCTION(uint8_t) wxk_TextCtrl_SetStyle(wxk_Window* control, int64_t start, int64_t end, const wxk_TextStyle* style, const char16_t* faceName, size_t faceNameLength, const int32_t* tabs, size_t tabCount) WXK_NOEXCEPT;
+// Merges a style into the one text added from now on takes, or resets that to none for an empty one.
+WXK_FUNCTION(uint8_t) wxk_TextCtrl_SetDefaultStyle(wxk_Window* control, const wxk_TextStyle* style, const char16_t* faceName, size_t faceNameLength, const int32_t* tabs, size_t tabCount) WXK_NOEXCEPT;
+// Gives the style at a position, or the default style for -1. The tabs fill as much of the array as
+// there is room for, and tabCount says how many there are.
+WXK_FUNCTION(uint8_t) wxk_TextCtrl_GetStyle(wxk_Window* control, int64_t position, wxk_TextStyle* style, wxk_String** faceName, int32_t* tabs, size_t tabCapacity, size_t* tabCount) WXK_NOEXCEPT;
+
 WXK_FUNCTION(wxk_Window*) wxk_HyperlinkCtrl_Create(wxk_Window* parent, int32_t id, const char16_t* label, size_t labelLength, const char16_t* url, size_t urlLength, wxk_Point position, wxk_Size size, int64_t style) WXK_NOEXCEPT;
 
 // The paper size print data has, in millimeters, which wxPrintData::GetPaperSize gives, though

@@ -8547,12 +8547,19 @@ class WxKit.TaskBarIconEventArgs : NativeEventArgs
 enum WxKit.TaskBarIconType : int
     CustomStatusItem = 1
     Dock = 0
+enum WxKit.TextAlignment : int
+    Center = 2
+    Justified = 4
+    Left = 1
+    Right = 3
 class WxKit.TextCtrl : Control
     Point PositionToCoords(int position)
     Size Margins { get; set; }
     TextCtrl(Window parent, string value = "", int id = -1, Point? position = null, Size? size = null, TextCtrlStyle style = TextCtrlStyle.None)
     TextCtrlHitTestResult HitTest(Point point, out int position)
     TextCtrlStyle Style { get; set; }
+    TextStyle DefaultStyle { get; }
+    TextStyle? GetStyle(int position)
     bool AutoComplete(IEnumerable<string> choices)
     bool AutoCompleteDirectories()
     bool AutoCompleteFileNames()
@@ -8571,7 +8578,9 @@ class WxKit.TextCtrl : Control
     bool IsSingleLine { get; }
     bool LoadFile(string fileName, TextFileType fileType = TextFileType.Any)
     bool SaveFile(string fileName = "", TextFileType fileType = TextFileType.Any)
+    bool SetDefaultStyle(TextStyle style)
     bool SetMargins(int left, int top = -1)
+    bool SetStyle(int start, int end, TextStyle style)
     bool TryGetColumnAndLine(int position, out int column, out int line)
     event EventHandler<CommandEventArgs>? MaxLengthReached
     event EventHandler<CommandEventArgs>? TextChanged
@@ -8670,6 +8679,33 @@ enum WxKit.TextFileType : int
     Any = 0
     Plain = 1
     Rtf = 2
+sealed record WxKit.TextStyle : IEquatable<TextStyle>
+    Color? BackgroundColor { get; init; }
+    Color? ForegroundColor { get; init; }
+    Color? UnderlineColor { get; init; }
+    FontStyle? FontStyle { get; init; }
+    FontWeight? FontWeight { get; init; }
+    IReadOnlyList<double>? Tabs { get; init; }
+    TextAlignment? Alignment { get; init; }
+    TextStyle()
+    TextUnderline? Underline { get; init; }
+    bool Equals(TextStyle? other)
+    bool? IsStrikethrough { get; init; }
+    double? LeftIndent { get; init; }
+    double? LeftSubIndent { get; init; }
+    double? RightIndent { get; init; }
+    int? FontSize { get; init; }
+    override bool Equals(object? obj)
+    override int GetHashCode()
+    override string ToString()
+    static bool op_Equality(TextStyle? left, TextStyle? right)
+    static bool op_Inequality(TextStyle? left, TextStyle? right)
+    string? FaceName { get; init; }
+enum WxKit.TextUnderline : int
+    Double = 2
+    None = 0
+    Solid = 1
+    Special = 3
 class WxKit.TextValidator : Validator
     IReadOnlyList<string> Excludes { get; set; }
     IReadOnlyList<string> Includes { get; set; }

@@ -70,6 +70,10 @@ A list box, choice, combo box, tree, or data view tree can keep any object with 
 
 A menu item's `Click` is bound on its menu, with its id. wxWidgets sends a menu event to the menu first, so the handler runs whether or not the menu is on a menu bar, and the sender is the `MenuItem`.
 
+## Styled text
+
+`TextCtrl.SetStyle`, `GetStyle`, `DefaultStyle`, and `SetDefaultStyle` take a `TextStyle`, a record whose properties are each null for "leave it as it is", where wxWidgets' `wxTextAttr` keeps a flag for each attribute. It crosses to the shim as `wxk_TextStyle`, a struct with a bit for each field that is set, with the face name and the tab stops passed beside it. Indents and tabs are millimeters, which the shim gets in wxWidgets' tenths of one. Every port, and `wxTextAttr::Combine` and `Merge`, make a whole font of a style that has any part of one, taking the parts it lacks from a 10-point standard font, so making a word bold would change its face and size too. The shim fills in those parts first, from the control's default style or else its font, with `wxTextAttr::Apply`, which copies attribute by attribute. Only a multi-line control styles its text, and on Windows only a rich one, made with `TextCtrlStyle.Rich2`. macOS leaves out strikethrough, indents, and tabs, and gives colors back a few values off, converted between color spaces.
+
 ## Data views and other overrides
 
 A `DataViewListCtrl` has a list of its own to fill with `AppendItem`, and a `DataViewTreeCtrl` a tree. A `DataViewCtrl` shows a model instead, for data the application already has. `DataViewTreeModel<T>` makes a tree of the application's own objects:

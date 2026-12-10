@@ -1,0 +1,297 @@
+using WxKit.Interop;
+
+namespace WxKit;
+
+/// <summary>How a text style underlines its text. Wraps wxTextAttrUnderlineType.</summary>
+public enum TextUnderline {
+	/// <summary>No underline, which takes one away. Wraps wxTEXT_ATTR_UNDERLINE_NONE.</summary>
+	None = 0,
+	/// <summary>A single line. Wraps wxTEXT_ATTR_UNDERLINE_SOLID.</summary>
+	Solid = 1,
+	/// <summary>Two lines. Wraps wxTEXT_ATTR_UNDERLINE_DOUBLE.</summary>
+	Double = 2,
+	/// <summary>A wavy line on Windows and Linux, as under a misspelled word, and a dotted one on macOS. Wraps wxTEXT_ATTR_UNDERLINE_SPECIAL.</summary>
+	Special = 3,
+}
+
+/// <summary>How a paragraph's lines line up. Wraps wxTextAttrAlignment.</summary>
+public enum TextAlignment {
+	/// <summary>Against the left edge. Wraps wxTEXT_ALIGNMENT_LEFT.</summary>
+	Left = 1,
+	/// <summary>In the middle. Wraps wxTEXT_ALIGNMENT_CENTRE.</summary>
+	Center = 2,
+	/// <summary>Against the right edge. Wraps wxTEXT_ALIGNMENT_RIGHT.</summary>
+	Right = 3,
+	/// <summary>Against both edges, the space between words stretched to fit. Wraps wxTEXT_ALIGNMENT_JUSTIFIED.</summary>
+	Justified = 4,
+}
+
+/// <summary>
+/// The look of a range of a <see cref="TextCtrl"/>'s text: its colors, its font, and its paragraphs'
+/// alignment, indents, and tabs. A property that is null is left as the text has it, so
+/// <c>new TextStyle { FontWeight = FontWeight.Bold }</c> makes text bold and changes nothing else.
+/// Wraps wxTextAttr.
+/// </summary>
+/// <remarks>
+/// Every platform shows the colors, the font, and the underline. Windows and Linux show the
+/// strikethrough, the alignment, the left indent, and the tabs too, and Windows the right indent,
+/// but macOS shows only the alignment of those. Indents and tabs are in millimeters, to a tenth of
+/// one. On macOS, <see cref="TextCtrl.GetStyle"/> gives colors back a little off, converted from the
+/// color space they were set in.
+/// </remarks>
+public sealed record TextStyle {
+	/// <summary>The text's color.</summary>
+	public Color? ForegroundColor { get; init; }
+
+	/// <summary>The color behind the text.</summary>
+	public Color? BackgroundColor { get; init; }
+
+	/// <summary>The name of the font's face, such as "Consolas".</summary>
+	public string? FaceName { get; init; }
+
+	/// <summary>The font's size, in points.</summary>
+	public int? FontSize { get; init; }
+
+	/// <summary>The font's weight, such as <see cref="WxKit.FontWeight.Bold"/>.</summary>
+	public FontWeight? FontWeight { get; init; }
+
+	/// <summary>Whether the font is italic, as <see cref="WxKit.FontStyle.Italic"/>, or upright.</summary>
+	public FontStyle? FontStyle { get; init; }
+
+	/// <summary>How the text is underlined, where <see cref="TextUnderline.None"/> takes an underline away.</summary>
+	public TextUnderline? Underline { get; init; }
+
+	/// <summary>The underline's color, which goes with <see cref="Underline"/> and is left out without it. Null is the text's color.</summary>
+	public Color? UnderlineColor { get; init; }
+
+	/// <summary>Whether a line is drawn through the text, which macOS doesn't draw.</summary>
+	public bool? IsStrikethrough { get; init; }
+
+	/// <summary>How the paragraph's lines line up.</summary>
+	public TextAlignment? Alignment { get; init; }
+
+	/// <summary>How far the paragraph's first line is from the left edge, in millimeters.</summary>
+	public double? LeftIndent { get; init; }
+
+	/// <summary>
+	/// How much further from the left edge the paragraph's other lines are than its first, in
+	/// millimeters, negative for a hanging indent. It goes with <see cref="LeftIndent"/>, which is 0
+	/// when only this is set.
+	/// </summary>
+	public double? LeftSubIndent { get; init; }
+
+	/// <summary>How far the paragraph's lines end from the right edge, in millimeters.</summary>
+	public double? RightIndent { get; init; }
+
+	/// <summary>Where the tab stops are, each in millimeters from the left edge, in order.</summary>
+	public IReadOnlyList<double>? Tabs { get; init; }
+
+	/// <summary>Whether the other style is the same, with the same tab stops.</summary>
+	public bool Equals(TextStyle? other) =>
+		other is not null && ForegroundColor == other.ForegroundColor && BackgroundColor == other.BackgroundColor
+		&& FaceName == other.FaceName && FontSize == other.FontSize && FontWeight == other.FontWeight && FontStyle == other.FontStyle
+		&& Underline == other.Underline && UnderlineColor == other.UnderlineColor && IsStrikethrough == other.IsStrikethrough
+		&& Alignment == other.Alignment && LeftIndent == other.LeftIndent && LeftSubIndent == other.LeftSubIndent && RightIndent == other.RightIndent
+		&& (Tabs is null ? other.Tabs is null : other.Tabs is not null && Tabs.SequenceEqual(other.Tabs));
+
+	/// <inheritdoc/>
+	public override int GetHashCode() {
+		HashCode hash = new();
+		hash.Add(ForegroundColor);
+		hash.Add(BackgroundColor);
+		hash.Add(FaceName);
+		hash.Add(FontSize);
+		hash.Add(FontWeight);
+		hash.Add(FontStyle);
+		hash.Add(Underline);
+		hash.Add(UnderlineColor);
+		hash.Add(IsStrikethrough);
+		hash.Add(Alignment);
+		hash.Add(LeftIndent);
+		hash.Add(LeftSubIndent);
+		hash.Add(RightIndent);
+		if (Tabs is not null) {
+			foreach (double tab in Tabs) hash.Add(tab);
+		}
+		return hash.ToHashCode();
+	}
+
+	// The bits of wxk_TextStyle.set, as the shim reads them.
+	private const uint FaceNameSet = 0x1;
+	private const uint FontSizeSet = 0x2;
+	private const uint FontWeightSet = 0x4;
+	private const uint FontStyleSet = 0x8;
+	private const uint UnderlineSet = 0x10;
+	private const uint StrikethroughSet = 0x20;
+	private const uint AlignmentSet = 0x40;
+	private const uint LeftIndentSet = 0x80;
+	private const uint RightIndentSet = 0x100;
+	private const uint TabsSet = 0x200;
+
+	internal WxkTextStyle ToNative(out int[] tabs) {
+		WxkTextStyle native = new() {
+			Foreground = Color.ToNative(ForegroundColor),
+			Background = Color.ToNative(BackgroundColor),
+		};
+		if (FaceName is not null) native.Set |= FaceNameSet;
+		if (FontSize is int size) {
+			if (size <= 0) throw new ArgumentOutOfRangeException(nameof(FontSize), size, "A font's size must be more than 0 points.");
+			native.Set |= FontSizeSet;
+			native.FontSize = size;
+		}
+		if (FontWeight is FontWeight weight) {
+			native.Set |= FontWeightSet;
+			native.FontWeight = (int)weight;
+		}
+		if (FontStyle is FontStyle style) {
+			native.Set |= FontStyleSet;
+			native.FontStyle = (int)style;
+		}
+		if (Underline is TextUnderline underline) {
+			native.Set |= UnderlineSet;
+			native.Underline = (int)underline;
+			native.UnderlineColor = Color.ToNative(UnderlineColor);
+		}
+		if (IsStrikethrough is bool strikethrough) {
+			native.Set |= StrikethroughSet;
+			native.Strikethrough = strikethrough ? (byte)1 : (byte)0;
+		}
+		if (Alignment is TextAlignment alignment) {
+			native.Set |= AlignmentSet;
+			native.Alignment = (int)alignment;
+		}
+		if (LeftIndent is not null || LeftSubIndent is not null) {
+			native.Set |= LeftIndentSet;
+			native.LeftIndent = Tenths(LeftIndent ?? 0, nameof(LeftIndent));
+			native.LeftSubIndent = Tenths(LeftSubIndent ?? 0, nameof(LeftSubIndent));
+		}
+		if (RightIndent is double right) {
+			native.Set |= RightIndentSet;
+			native.RightIndent = Tenths(right, nameof(RightIndent));
+		}
+		tabs = [];
+		if (Tabs is not null) {
+			native.Set |= TabsSet;
+			tabs = new int[Tabs.Count];
+			for (int index = 0; index < tabs.Length; index++) tabs[index] = Tenths(Tabs[index], nameof(Tabs));
+		}
+		return native;
+	}
+
+	internal static TextStyle FromNative(in WxkTextStyle native, string? faceName, ReadOnlySpan<int> tabs) {
+		double[]? stops = null;
+		if ((native.Set & TabsSet) != 0) {
+			stops = new double[tabs.Length];
+			for (int index = 0; index < tabs.Length; index++) stops[index] = tabs[index] / 10.0;
+		}
+		bool underlined = (native.Set & UnderlineSet) != 0;
+		bool indented = (native.Set & LeftIndentSet) != 0;
+		return new TextStyle {
+			ForegroundColor = Color.FromNative(native.Foreground),
+			BackgroundColor = Color.FromNative(native.Background),
+			FaceName = (native.Set & FaceNameSet) != 0 ? faceName : null,
+			FontSize = (native.Set & FontSizeSet) != 0 ? native.FontSize : null,
+			FontWeight = (native.Set & FontWeightSet) != 0 ? (FontWeight)native.FontWeight : null,
+			FontStyle = (native.Set & FontStyleSet) != 0 ? (FontStyle)native.FontStyle : null,
+			Underline = underlined ? (TextUnderline)native.Underline : null,
+			UnderlineColor = underlined ? Color.FromNative(native.UnderlineColor) : null,
+			IsStrikethrough = (native.Set & StrikethroughSet) != 0 ? native.Strikethrough != 0 : null,
+			Alignment = (native.Set & AlignmentSet) != 0 ? (TextAlignment)native.Alignment : null,
+			LeftIndent = indented ? native.LeftIndent / 10.0 : null,
+			LeftSubIndent = indented ? native.LeftSubIndent / 10.0 : null,
+			RightIndent = (native.Set & RightIndentSet) != 0 ? native.RightIndent / 10.0 : null,
+			Tabs = stops,
+		};
+	}
+
+	// wxWidgets measures indents and tabs in tenths of a millimeter.
+	private static int Tenths(double millimeters, string name) {
+		double tenths = Math.Round(millimeters * 10, MidpointRounding.AwayFromZero);
+		if (!double.IsFinite(tenths) || tenths is < int.MinValue or > int.MaxValue) throw new ArgumentOutOfRangeException(name, millimeters, "An indent or a tab stop must be a finite number of millimeters.");
+		return (int)tenths;
+	}
+}
+
+public unsafe partial class TextCtrl {
+	/// <summary>
+	/// Gives the text from <paramref name="start"/> up to <paramref name="end"/> a style, changing
+	/// only what the style sets. A style that sets any part of the font, such as its weight, takes
+	/// the parts it doesn't set from <see cref="DefaultStyle"/>, or else from the control's font,
+	/// for the whole range, so making a range bold also gives it the control's face and size.
+	/// Returns false when the control can't style its text. Wraps SetStyle.
+	/// </summary>
+	/// <remarks>
+	/// Only a multi-line control styles its text, and on Windows only one made with
+	/// <see cref="TextCtrlStyle.Rich2"/>, as in <c>new TextCtrl(frame, style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2)</c>.
+	/// </remarks>
+	/// <exception cref="ArgumentOutOfRangeException">The range isn't within the text, from 0 to <see cref="LastPosition"/>, or ends before it starts.</exception>
+	public bool SetStyle(int start, int end, TextStyle style) {
+		ArgumentNullException.ThrowIfNull(style);
+		WxkWindow* native = Native;
+		ArgumentOutOfRangeException.ThrowIfNegative(start);
+		ArgumentOutOfRangeException.ThrowIfGreaterThan(end, LastPosition);
+		ArgumentOutOfRangeException.ThrowIfLessThan(end, start);
+		WxkTextStyle attributes = style.ToNative(out int[] tabs);
+		string face = style.FaceName ?? "";
+		fixed (char* faceName = face)
+		fixed (int* stops = tabs) {
+			return WxKitNative.TextCtrlSetStyle(native, start, end, &attributes, faceName, NativeString.Length(face), stops, (nuint)tabs.Length) != 0;
+		}
+	}
+
+	/// <summary>
+	/// The style of the character at a position, with each property the platform reports set, or
+	/// null when the control can't style its text, as <see cref="SetStyle"/> says. Wraps GetStyle.
+	/// </summary>
+	/// <exception cref="ArgumentOutOfRangeException">The position isn't within the text, from 0 to <see cref="LastPosition"/>.</exception>
+	public TextStyle? GetStyle(int position) {
+		WxkWindow* native = Native;
+		ArgumentOutOfRangeException.ThrowIfNegative(position);
+		ArgumentOutOfRangeException.ThrowIfGreaterThan(position, LastPosition);
+		return ReadStyle(native, position);
+	}
+
+	/// <summary>
+	/// The style text added from now on takes, by <see cref="AppendText"/> or by the user
+	/// typing. It is empty until <see cref="SetDefaultStyle"/> sets one, and from then on has the
+	/// control's own colors and font for what wasn't set. Wraps GetDefaultStyle.
+	/// </summary>
+	public TextStyle DefaultStyle => ReadStyle(Native, -1) ?? new TextStyle();
+
+	/// <summary>
+	/// Adds what a style sets to <see cref="DefaultStyle"/>, the style text added from now on takes,
+	/// keeping what it doesn't set, or, given an empty <c>new TextStyle()</c>, makes the default
+	/// style empty again. A style that sets any part of the font takes the other parts as
+	/// <see cref="SetStyle"/> does. Returns false when the control can't style its text. Wraps
+	/// SetDefaultStyle.
+	/// </summary>
+	public bool SetDefaultStyle(TextStyle style) {
+		ArgumentNullException.ThrowIfNull(style);
+		WxkWindow* native = Native;
+		WxkTextStyle attributes = style.ToNative(out int[] tabs);
+		string face = style.FaceName ?? "";
+		fixed (char* faceName = face)
+		fixed (int* stops = tabs) {
+			return WxKitNative.TextCtrlSetDefaultStyle(native, &attributes, faceName, NativeString.Length(face), stops, (nuint)tabs.Length) != 0;
+		}
+	}
+
+	private static TextStyle? ReadStyle(WxkWindow* native, int position) {
+		WxkTextStyle style;
+		WxkString* face;
+		nuint count;
+		Span<int> tabs = stackalloc int[32];
+		byte read;
+		fixed (int* stops = tabs) read = WxKitNative.TextCtrlGetStyle(native, position, &style, &face, stops, (nuint)tabs.Length, &count);
+		if (read == 0) return null;
+		string? faceName = face is null ? null : NativeString.Take(face);
+		if (count > (nuint)tabs.Length) {
+			// More tab stops than there was room for, which the second read has room for.
+			tabs = new int[checked((int)count)];
+			fixed (int* stops = tabs) read = WxKitNative.TextCtrlGetStyle(native, position, &style, &face, stops, (nuint)tabs.Length, &count);
+			if (face is not null) NativeString.Take(face);
+			if (read == 0) return null;
+		}
+		return TextStyle.FromNative(style, faceName, tabs[..(int)count]);
+	}
+}

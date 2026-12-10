@@ -93,6 +93,23 @@ internal struct WxkString {
 /// <summary>A wxColour's channels, and whether it is set, as the shim passes them.</summary>
 internal readonly record struct WxkColor(byte Red, byte Green, byte Blue, byte Alpha, byte Valid);
 
+/// <summary>A text control's style, as the shim's wxk_TextStyle lays it out.</summary>
+internal struct WxkTextStyle {
+	public uint Set;
+	public WxkColor Foreground;
+	public WxkColor Background;
+	public WxkColor UnderlineColor;
+	public int FontSize;
+	public int FontWeight;
+	public int FontStyle;
+	public int Underline;
+	public byte Strikethrough;
+	public int Alignment;
+	public int LeftIndent;
+	public int LeftSubIndent;
+	public int RightIndent;
+}
+
 /// <summary>A wxDateTime's parts, in local time, and whether it is set, as the shim passes them.</summary>
 internal readonly record struct WxkDateTime(int Year, int Month, int Day, int Hour, int Minute, int Second, int Millisecond, byte Valid);
 
