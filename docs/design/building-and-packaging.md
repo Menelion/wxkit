@@ -68,6 +68,15 @@ WxKit's targets make an app bundle, such as `Hello.app`, beside the published fi
 
 `Contents/MacOS` holds everything published except symbols and documentation files. `Info.plist` takes the properties .NET MAUI uses: `ApplicationTitle`, which defaults to `Product` and then the assembly name, `ApplicationId`, the bundle identifier, which the publish warns about when it is not set, and `ApplicationDisplayVersion` and `ApplicationVersion`, which default to `Version` without its prerelease label. `WxKitMacIcon` names an `.icns` icon, and `WxKitInfoPlist` an `Info.plist` to use instead of WxKit's.
 
+Finder offers an application for the kinds of files its `Info.plist` lists, and opens URLs of the schemes it lists with it. `WxKitDocumentType` items list the files, named for their kind, with their extensions and the application's role, `Editor`, the default, `Viewer`, or `None`, and `WxKitUrlScheme` items the schemes. The application gets them as `Application.OpenFilesRequested` and `OpenUrlRequested`:
+
+```xml
+<ItemGroup>
+	<WxKitDocumentType Include="Markdown document" Extensions="md;markdown" />
+	<WxKitUrlScheme Include="myapp" />
+</ItemGroup>
+```
+
 On a Mac, the publish signs the bundle innermost first: each other file in `Contents/MacOS`, then the executable, then the bundle. Without `WxKitCodesignIdentity` it signs ad hoc, which runs only on the Mac that built it. With one, such as `-p:WxKitCodesignIdentity="Developer ID Application: Jane Doe (TEAMID)"`, it signs with the hardened runtime and a secure timestamp, which notarization needs, and adds the JIT entitlement when the application is not Native AOT, and the library validation entitlement when it is framework dependent. `codesign` cannot unlock the keychain over SSH and fails there with `errSecInternalComponent`, so sign from the Mac's own session, or in CI from a temporary keychain. To notarize a signed bundle and staple the ticket:
 
 ```sh

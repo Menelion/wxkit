@@ -233,6 +233,21 @@ It builds on `SingleInstanceChecker`, which wraps `wxSingleInstanceChecker` and 
 
 `PreferencesEditor` is the application's preferences window: on macOS the platform's own, with a toolbar of pages that apply each change at once, and elsewhere a dialog of tabs, applied with OK, as `ShouldApplyChangesImmediately` and `ShownModally` say. A page derives from `PreferencesPage`, with a name and an icon, or as one of the platform's own, `StockPreferencesPage.General` or `Advanced`, and overrides `CreateWindow`. wxWidgets' pages are abstract C++ classes, so the shim has two of its own, for a page and a stock page, which call .NET through `wxk_PreferencesPageCallbacks` to make the window, with a `GCHandle` to the managed page that the native page frees when the editor deletes it. A page that throws gets an empty panel. A page's `SymbolName` names an SF Symbol, which the shim, compiling `preferences.cpp` as Objective-C++ on macOS, makes with `NSImage`'s `imageWithSystemSymbolName:`, described for VoiceOver by the page's name, in place of its `Icon`. The other platforms show the `Icon`. macOS needs an icon for every page, so the shim gives one without either the General page's.
 
+## Feeling at home on macOS
+
+A Mac application is asked to do things that come from outside its windows. Finder, the Dock, and other applications send it Apple events, which wxWidgets turns into calls of `wxApp`'s `MacOpenFiles`, `MacPrintFiles`, `MacOpenURL`, `MacNewFile`, and `MacReopenApp`. The shim's application class overrides each, and calls .NET through one `wxk_AppRequestCallback`, which raises `Application.OpenFilesRequested`, `PrintFilesRequested`, `OpenUrlRequested`, `NewDocumentRequested`, and `Reopened`. What the application is launched with comes once `OnInit` has returned, so it subscribes there. A `Reopened` handler that does not set `Handled` leaves the reopen to wxWidgets, which restores a minimized window, or with none open, asks for a new document. None of these is raised elsewhere, where files come on the command line. Finder only offers the application for the kinds of files its bundle lists, and only opens URLs of its schemes, which the `WxKitDocumentType` and `WxKitUrlScheme` items add to the Info.plist it is published with.
+
+`Application.AutomaticWindowTabbing` lets macOS put the application's windows in tabs, as Finder's. wxWidgets turns that off as it launches, so the shim turns it back on then, when it is set before the application runs.
+
+Most of what else a Mac application does is there already, under names of its own:
+
+- The About, Preferences, and Quit items move to the application menu when their IDs are `StandardId.About`, `StandardId.Preferences`, and `StandardId.Exit`.
+- A document window is titled with the document's name alone, and `TopLevelWindow.OsxIsModified` puts a dot in its close button while it has unsaved changes. `SetRepresentedFileName` gives the title the file's icon, which the user drags, or Command-clicks for the folders it is in. The Editor sample does all three.
+- `Dialog.ShowWindowModalAsync` shows a dialog as a sheet, attached to its window.
+- `TopLevelWindow.EnableFullScreenView` gives a window the green button's full screen.
+- A `TaskBarIcon` of `TaskBarIconType.Dock` gives the Dock icon a menu, and `RequestUserAttention` bounces it.
+- `PreferencesEditor` is the platform's Settings window, with SF Symbols for its pages' icons.
+
 ## The desktop
 
 A few of wxWidgets' utilities, where .NET has no way to ask the system:

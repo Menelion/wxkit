@@ -6,6 +6,12 @@
 		<ApplicationId>io.github.trypsynth.wxkit.editor</ApplicationId>
 	</PropertyGroup>
 
+	<!-- On macOS, Finder offers the editor for these, and it opens them with Application.OpenFilesRequested. -->
+	<ItemGroup>
+		<WxKitDocumentType Include="Plain text" Extensions="txt;text;log" />
+		<WxKitDocumentType Include="Markdown document" Extensions="md;markdown" />
+	</ItemGroup>
+
 	<!-- WxKit comes from its source or from its package, as samples/Directory.Build.targets says, and what a sample is from samples/Directory.Build.props. -->
 
 </Project>

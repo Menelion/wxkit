@@ -64,7 +64,7 @@ internal sealed class EditorFrame : Frame {
 		text.DragAcceptFiles(true);
 		text.DropFiles += async (_, e) => {
 			IReadOnlyList<string> files = e.Files;
-			if (files.Count > 0) await DropAndOpenAsync(files[0]);
+			if (files.Count > 0) await ConfirmAndOpenAsync(files[0]);
 		};
 		return text;
 	}
@@ -150,7 +150,16 @@ internal sealed class EditorFrame : Frame {
 		UpdateTitle();
 	}
 
+	// On macOS, a document window's title is the document's name, its close button has a dot while
+	// it has unsaved changes, and its title has the file's icon, which the user can drag or
+	// Command-click for the folders it is in. Elsewhere the title says all of that.
 	private void UpdateTitle() {
+		if (OperatingSystem.IsMacOS()) {
+			if (Title != DocumentName) Title = DocumentName;
+			if (OsxIsModified != _text.IsModified) OsxIsModified = _text.IsModified;
+			SetRepresentedFileName(_path ?? string.Empty);
+			return;
+		}
 		string title = $"{(_text.IsModified ? "*" : string.Empty)}{DocumentName} - {AppName}";
 		if (Title != title) Title = title;
 	}
@@ -194,7 +203,8 @@ internal sealed class EditorFrame : Frame {
 		await OpenAsync(dialog.Path);
 	}
 
-	private async Task DropAndOpenAsync(string path) {
+	// Opens a file dropped on the window, or opened from Finder, after asking about unsaved changes.
+	public async Task ConfirmAndOpenAsync(string path) {
 		if (!await ConfirmDiscardAsync()) return;
 		await OpenAsync(path);
 	}

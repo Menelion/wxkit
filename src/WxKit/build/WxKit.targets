@@ -257,7 +257,11 @@
 		after it, such as Hello.app. Its Info.plist takes the properties .NET MAUI uses for the same:
 		ApplicationTitle, ApplicationId, ApplicationDisplayVersion, and ApplicationVersion. Set
 		WxKitMacIcon to an .icns file to give it an icon, WxKitInfoPlist to an Info.plist to use instead
-		of WxKit's, and WxKitAppBundle to false to make none.
+		of WxKit's, and WxKitAppBundle to false to make none. A WxKitDocumentType item, named for the
+		kind of file, with its Extensions, such as txt;text, and a Role of Editor, the default, Viewer,
+		or None, is a kind of file Finder offers the application for, which it opens with
+		Application.OpenFilesRequested. A WxKitUrlScheme item, such as myapp, is a URL scheme it opens
+		with Application.OpenUrlRequested.
 	-->
 	<PropertyGroup Condition="'$(WxKitAppBundle)' == '' and $(RuntimeIdentifier.StartsWith('osx')) and ('$(OutputType)' == 'Exe' or '$(OutputType)' == 'WinExe')">
 		<WxKitAppBundle>true</WxKitAppBundle>
@@ -289,6 +293,8 @@
 		<Warning Condition="'$(ApplicationId)' == '' and '$(WxKitInfoPlist)' == ''" Text="Set ApplicationId to the application's bundle identifier, such as com.example.$(AssemblyName). Without one, macOS knows the bundle as $(AssemblyName), which another application can share." />
 		<Error Condition="'$(WxKitMacIcon)' != '' and !Exists('$(WxKitMacIcon)')" Text="WxKitMacIcon names $(WxKitMacIcon), which does not exist." />
 		<Error Condition="'$(WxKitInfoPlist)' != '' and !Exists('$(WxKitInfoPlist)')" Text="WxKitInfoPlist names $(WxKitInfoPlist), which does not exist." />
+		<Error Condition="'%(WxKitDocumentType.Extensions)' == '' and '@(WxKitDocumentType)' != ''" Text="The WxKitDocumentType %(WxKitDocumentType.Identity) has no Extensions, such as txt;text." />
+		<Error Condition="'%(WxKitDocumentType.Role)' != '' and '%(WxKitDocumentType.Role)' != 'Editor' and '%(WxKitDocumentType.Role)' != 'Viewer' and '%(WxKitDocumentType.Role)' != 'None'" Text="The WxKitDocumentType %(WxKitDocumentType.Identity) has the Role %(WxKitDocumentType.Role), which is not Editor, Viewer, or None." />
 		<ItemGroup>
 			<!-- Everything published goes in Contents/MacOS, where the executable finds what it loads, but not symbols, or an earlier bundle. -->
 			<_WxKitBundleFile Include="$(PublishDir)**/*" Exclude="$(PublishDir)*.app/**;$(PublishDir)**/*.pdb;$(PublishDir)**/*.dSYM/**;$(PublishDir)**/*.dbg" />
@@ -312,6 +318,12 @@
 			<!-- wxWidgets's own bundles name its application class, which handles the events Cocoa sends it. -->
 			<_WxKitPlistLine Include="%09&lt;key&gt;NSPrincipalClass&lt;/key&gt;%0A%09&lt;string&gt;wxNSApplication&lt;/string&gt;" />
 			<_WxKitPlistLine Include="%09&lt;key&gt;NSHighResolutionCapable&lt;/key&gt;%0A%09&lt;true/&gt;" />
+			<_WxKitPlistLine Include="%09&lt;key&gt;CFBundleDocumentTypes&lt;/key&gt;%0A%09&lt;array&gt;" Condition="'@(WxKitDocumentType)' != ''" />
+			<_WxKitPlistLine Include="%09%09&lt;dict&gt;%0A%09%09%09&lt;key&gt;CFBundleTypeName&lt;/key&gt;%0A%09%09%09&lt;string&gt;$([System.String]::Copy('%(WxKitDocumentType.Identity)').Replace('&amp;', '&amp;amp;').Replace('&lt;', '&amp;lt;'))&lt;/string&gt;%0A%09%09%09&lt;key&gt;CFBundleTypeRole&lt;/key&gt;%0A%09%09%09&lt;string&gt;$([MSBuild]::ValueOrDefault('%(WxKitDocumentType.Role)', 'Editor'))&lt;/string&gt;%0A%09%09%09&lt;key&gt;CFBundleTypeExtensions&lt;/key&gt;%0A%09%09%09&lt;array&gt;%0A%09%09%09%09&lt;string&gt;$([System.String]::Copy('%(WxKitDocumentType.Extensions)').Replace(' ', '').Replace(';', '&lt;/string&gt;%0A%09%09%09%09&lt;string&gt;'))&lt;/string&gt;%0A%09%09%09&lt;/array&gt;%0A%09%09&lt;/dict&gt;" Condition="'@(WxKitDocumentType)' != ''" />
+			<_WxKitPlistLine Include="%09&lt;/array&gt;" Condition="'@(WxKitDocumentType)' != ''" />
+			<_WxKitPlistLine Include="%09&lt;key&gt;CFBundleURLTypes&lt;/key&gt;%0A%09&lt;array&gt;%0A%09%09&lt;dict&gt;%0A%09%09%09&lt;key&gt;CFBundleURLName&lt;/key&gt;%0A%09%09%09&lt;string&gt;$(_WxKitBundleIdentifier)&lt;/string&gt;%0A%09%09%09&lt;key&gt;CFBundleURLSchemes&lt;/key&gt;%0A%09%09%09&lt;array&gt;" Condition="'@(WxKitUrlScheme)' != ''" />
+			<_WxKitPlistLine Include="@(WxKitUrlScheme->'%09%09%09%09&lt;string&gt;%(Identity)&lt;/string&gt;')" />
+			<_WxKitPlistLine Include="%09%09%09&lt;/array&gt;%0A%09%09&lt;/dict&gt;%0A%09&lt;/array&gt;" Condition="'@(WxKitUrlScheme)' != ''" />
 			<_WxKitPlistLine Include="&lt;/dict&gt;" />
 			<_WxKitPlistLine Include="&lt;/plist&gt;" />
 		</ItemGroup>

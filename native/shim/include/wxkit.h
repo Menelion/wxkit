@@ -184,6 +184,21 @@ WXK_FUNCTION(void) wxk_App_SetAssertCallback(wxk_AssertCallback callback) WXK_NO
 // out in, such as new frames and message boxes with no parent. wxLayout_Default follows the UI locale.
 WXK_FUNCTION(void) wxk_App_SetLayoutDirection(int32_t direction) WXK_NOEXCEPT;
 
+// What macOS asks of the application: to open files, print them, open a URL, make a new document
+// when it launches with nothing to open, or reopen, when its Dock icon is clicked.
+#define WXK_APP_REQUEST_OPEN_FILES 0
+#define WXK_APP_REQUEST_PRINT_FILES 1
+#define WXK_APP_REQUEST_OPEN_URL 2
+#define WXK_APP_REQUEST_NEW_FILE 3
+#define WXK_APP_REQUEST_REOPEN 4
+// Receives a request, with its files or URL, each a string the callback takes and frees. Returns
+// whether it handled a reopen, which wxWidgets otherwise does itself.
+typedef uint8_t (*wxk_AppRequestCallback)(int32_t kind, wxk_String** items, int32_t count);
+// Sends macOS's requests to callback. Only macOS makes any.
+WXK_FUNCTION(void) wxk_App_SetRequestCallback(wxk_AppRequestCallback callback) WXK_NOEXCEPT;
+// Whether macOS puts the application's windows in tabs, now and once it launches. Does nothing elsewhere.
+WXK_FUNCTION(void) wxk_App_SetAutomaticTabbing(uint8_t enable) WXK_NOEXCEPT;
+
 // The wxWidgets version, such as "wxWidgets 3.3.4".
 WXK_FUNCTION(wxk_String*) wxk_Version_GetString(void) WXK_NOEXCEPT;
 

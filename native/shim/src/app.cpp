@@ -2,6 +2,7 @@
 #include <atomic>
 #include <cstdio>
 #include <mutex>
+#include <vector>
 
 #ifdef __WXMSW__
 	#include <wx/msw/private.h>
@@ -67,6 +68,21 @@ const struct AssertHandlerInstaller {
 	}
 } assertHandlerInstaller;
 
+// Where macOS's requests of the application go: .NET's Application, once it registers.
+wxk_AppRequestCallback requestCallback = nullptr;
+// Whether macOS puts windows in tabs, which wxWidgets turns off as the application launches.
+bool automaticTabbing = false;
+
+#ifdef __WXOSX__
+bool Request(int32_t kind, const wxArrayString& items) {
+	if (requestCallback == nullptr) return false;
+	std::vector<wxk_String*> strings;
+	strings.reserve(items.size());
+	for (const wxString& item : items) strings.push_back(wxk::ToUtf16(item));
+	return requestCallback(kind, strings.data(), static_cast<int32_t>(strings.size())) != 0;
+}
+#endif
+
 // The direction the application gives what has no window to take it from, such as a new frame or
 // a message box with no parent, or wxLayout_Default to follow the UI locale.
 wxLayoutDirection layoutDirection = wxLayout_Default;
@@ -105,6 +121,33 @@ public:
 	wxLayoutDirection GetLayoutDirection() const override {
 		return layoutDirection != wxLayout_Default ? layoutDirection : wxApp::GetLayoutDirection();
 	}
+
+#ifdef __WXOSX__
+	void OSXOnWillFinishLaunching() override {
+		wxApp::OSXOnWillFinishLaunching();
+		OSXEnableAutomaticTabbing(automaticTabbing);
+	}
+
+	void MacOpenFiles(const wxArrayString& fileNames) override {
+		Request(WXK_APP_REQUEST_OPEN_FILES, fileNames);
+	}
+
+	void MacPrintFiles(const wxArrayString& fileNames) override {
+		Request(WXK_APP_REQUEST_PRINT_FILES, fileNames);
+	}
+
+	void MacOpenURL(const wxString& url) override {
+		Request(WXK_APP_REQUEST_OPEN_URL, wxArrayString(1, &url));
+	}
+
+	void MacNewFile() override {
+		Request(WXK_APP_REQUEST_NEW_FILE, wxArrayString());
+	}
+
+	void MacReopenApp() override {
+		if (!Request(WXK_APP_REQUEST_REOPEN, wxArrayString())) wxApp::MacReopenApp();
+	}
+#endif
 
 private:
 	wxk_AppInitCallback _onInit;
@@ -203,4 +246,17 @@ WXK_FUNCTION(void) wxk_App_SetLayoutDirection(int32_t direction) noexcept {
 
 WXK_FUNCTION(wxk_String*) wxk_Version_GetString(void) noexcept {
 	return wxk::Guard<wxk_String*>(nullptr, [] { return wxk::ToUtf16(wxVERSION_STRING); });
+}
+
+WXK_FUNCTION(void) wxk_App_SetRequestCallback(wxk_AppRequestCallback callback) noexcept {
+	requestCallback = callback;
+}
+
+WXK_FUNCTION(void) wxk_App_SetAutomaticTabbing(uint8_t enable) noexcept {
+	wxk::Guard([&] {
+		automaticTabbing = enable != 0;
+#ifdef __WXOSX__
+		if (wxTheApp != nullptr) wxTheApp->OSXEnableAutomaticTabbing(automaticTabbing);
+#endif
+	});
 }

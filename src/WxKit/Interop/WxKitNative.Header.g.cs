@@ -32,6 +32,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void AppSetLayoutDirection(int direction);
 
+	[LibraryImport(Library, EntryPoint = "wxk_App_SetRequestCallback")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void AppSetRequestCallback(delegate* unmanaged[Cdecl]<int, WxkString**, int, byte> callback);
+
+	[LibraryImport(Library, EntryPoint = "wxk_App_SetAutomaticTabbing")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void AppSetAutomaticTabbing(byte enable);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Version_GetString")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* VersionGetString();

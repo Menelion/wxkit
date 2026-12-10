@@ -305,10 +305,16 @@ class WxKit.Application
     protected virtual bool OnInit()
     static Application? Current { get; }
     static LayoutDirection LayoutDirection { get; set; }
+    static bool AutomaticWindowTabbing { get; set; }
     static bool IsGuiThread { get; }
     static bool SetAppearance(Appearance appearance)
     static event EventHandler<ApplicationExceptionEventArgs>? UnhandledException
     static event EventHandler<AssertFailedEventArgs>? AssertFailed
+    static event EventHandler<FilesRequestedEventArgs>? OpenFilesRequested
+    static event EventHandler<FilesRequestedEventArgs>? PrintFilesRequested
+    static event EventHandler<HandledEventArgs>? Reopened
+    static event EventHandler<UrlRequestedEventArgs>? OpenUrlRequested
+    static event EventHandler? NewDocumentRequested
     static int Run(Action onInit)
     static string WxWidgetsVersion { get; }
     static void Exit()
@@ -2132,6 +2138,9 @@ class WxKit.FilePickerCtrl : PickerBase
     UseTextCtrl = 2
     VerticalScrollBar = -2147483648
     WantsChars = 262144
+sealed class WxKit.FilesRequestedEventArgs : EventArgs
+    FilesRequestedEventArgs(IReadOnlyList<string> paths)
+    IReadOnlyList<string> Paths { get; }
 class WxKit.FindDialogEventArgs : CommandEventArgs
     FindReplaceDialog? Dialog { get; }
     FindReplaceFlags Flags { get; }
@@ -9512,6 +9521,9 @@ class WxKit.UpdateUIEventArgs : CommandEventArgs
 enum WxKit.UpdateUIMode : int
     All = 0
     Specified = 1
+sealed class WxKit.UrlRequestedEventArgs : EventArgs
+    UrlRequestedEventArgs(string url)
+    string Url { get; }
 enum WxKit.UserAttention : int
     Error = 2
     Info = 1

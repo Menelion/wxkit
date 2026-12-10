@@ -19,7 +19,10 @@ public unsafe partial class Application {
 	private ExceptionDispatchInfo? _failure;
 
 	// wxWidgets reports its failed assertions here from the first use of the application on.
-	static Application() => WxKitNative.AppSetAssertCallback(&OnAssertFailed);
+	static Application() {
+		WxKitNative.AppSetAssertCallback(&OnAssertFailed);
+		WxKitNative.AppSetRequestCallback(&OnRequest);
+	}
 
 	/// <summary>
 	/// Raised when one of wxWidgets' assertions fails, which means it was called in a way it does
