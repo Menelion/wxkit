@@ -3991,6 +3991,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void GraphicsMatrixTranslatePoint2D(WxkObject* self, Point2D point);
 
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsMatrix_IsIdentity")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte GraphicsMatrixIsIdentity(WxkObject* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_GraphicsObject_IsNull")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte GraphicsObjectIsNull(WxkObject* self);

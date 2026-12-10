@@ -270,7 +270,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_PreferencesEditor_AddPage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void PreferencesEditorAddPage(WxkPreferencesEditor* editor, void* userdata, char* name, nuint nameLength, WxkObject* icon);
+	public static partial void PreferencesEditorAddPage(WxkPreferencesEditor* editor, void* userdata, char* name, nuint nameLength, WxkObject* icon, char* symbol, nuint symbolLength);
 
 	[LibraryImport(Library, EntryPoint = "wxk_PreferencesEditor_AddStockPage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -343,10 +343,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_GetDPI")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void GraphicsContextGetDPI(WxkObject* context, double* x, double* y);
-
-	[LibraryImport(Library, EntryPoint = "wxk_GraphicsMatrix_Get")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void GraphicsMatrixGet(WxkObject* matrix, double* elements);
 
 	[LibraryImport(Library, EntryPoint = "wxk_GraphicsMatrix_TransformPoint")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

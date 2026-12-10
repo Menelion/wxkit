@@ -143,15 +143,6 @@ public unsafe partial class GraphicsContext {
 }
 
 public unsafe partial class GraphicsMatrix {
-	/// <summary>Whether the matrix leaves every point where it is.</summary>
-	public bool IsIdentity {
-		get {
-			double* elements = stackalloc double[6];
-			WxKitNative.GraphicsMatrixGet(Native, elements);
-			return elements[0] == 1 && elements[1] == 0 && elements[2] == 0 && elements[3] == 1 && elements[4] == 0 && elements[5] == 0;
-		}
-	}
-
 	/// <summary>Where the matrix moves a point.</summary>
 	public Point2D TransformPoint(Point2D point) => WxKitNative.GraphicsMatrixTransformPoint(Native, point, 0);
 

@@ -33,3 +33,7 @@ WXK_FUNCTION(void) wxk_GraphicsMatrix_Translate_Point2D(wxk_Object* self, wxk_Po
 	wxk::Guard([&] { static_cast<wxGraphicsMatrix*>(wxk::Unwrap(self))->Translate(wxk::FromPoint2D(point)); });
 }
 
+WXK_FUNCTION(uint8_t) wxk_GraphicsMatrix_IsIdentity(wxk_Object* self) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxGraphicsMatrix*>(wxk::Unwrap(self))->IsIdentity()) ? 1 : 0; });
+}
+

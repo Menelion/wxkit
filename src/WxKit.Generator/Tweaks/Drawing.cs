@@ -69,9 +69,7 @@ internal static class Drawing {
 		// Get fills six pointers, which TransformPoint and TransformDistance take the place of, and
 		// the matrix's numbers are what CreateMatrix and Set take.
 		tweaks.Class("wxGraphicsMatrix", matrix => matrix
-			// wxWidgets' Core Graphics matrix compares d with 0 where it means c, so it is never the
-			// identity on macOS. IsIdentity is written by hand, from the matrix's numbers.
-			.Ignore("Get", "IsIdentity")
+			.Ignore("Get")
 			.ParameterName("Set", "d", "d")
 			.ParameterName("Concat", "t", "matrix")
 			.ParameterName("IsEqual", "t", "matrix"));

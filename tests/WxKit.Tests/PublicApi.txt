@@ -4086,6 +4086,7 @@ abstract class WxKit.PreferencesPage
     protected PreferencesPage(StockPreferencesPage stock)
     protected PreferencesPage(string name, Bitmap? icon = null)
     string? Name { get; }
+    string? SymbolName { get; init; }
 class WxKit.PressAndTapEventArgs : GestureEventArgs
 enum WxKit.PrintBin : int
     Auto = 7

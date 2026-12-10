@@ -327,7 +327,8 @@ WXK_FUNCTION(wxk_PreferencesEditor*) wxk_PreferencesEditor_New(const char16_t* t
 // Adds a page with a name and an icon, which can be null, and on macOS, which needs one, is then the
 // General page's, and adds one of the platform's own,
 // wxStockPreferencesPage's Kind_General or Kind_Advanced, with the platform's name and icon.
-WXK_FUNCTION(void) wxk_PreferencesEditor_AddPage(wxk_PreferencesEditor* editor, void* userdata, const char16_t* name, size_t nameLength, const wxk_Object* icon) WXK_NOEXCEPT;
+// On macOS, the SF Symbol of the name symbol, when given and there is one, takes the icon's place.
+WXK_FUNCTION(void) wxk_PreferencesEditor_AddPage(wxk_PreferencesEditor* editor, void* userdata, const char16_t* name, size_t nameLength, const wxk_Object* icon, const char16_t* symbol, size_t symbolLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_PreferencesEditor_AddStockPage(wxk_PreferencesEditor* editor, void* userdata, int32_t kind) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_PreferencesEditor_Show(wxk_PreferencesEditor* editor, wxk_Window* parent) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_PreferencesEditor_Dismiss(wxk_PreferencesEditor* editor) WXK_NOEXCEPT;
@@ -356,8 +357,6 @@ WXK_FUNCTION(void) wxk_GraphicsContext_GetTextExtent(wxk_Object* context, const 
 WXK_FUNCTION(size_t) wxk_GraphicsContext_GetPartialTextExtents(wxk_Object* context, const char16_t* text, size_t textLength, double* widths, size_t capacity) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_GraphicsContext_GetSize(wxk_Object* context, double* width, double* height) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_GraphicsContext_GetDPI(wxk_Object* context, double* x, double* y) WXK_NOEXCEPT;
-// The matrix's six numbers, a, b, c, d, tx, and ty, in that order.
-WXK_FUNCTION(void) wxk_GraphicsMatrix_Get(const wxk_Object* matrix, double* elements) WXK_NOEXCEPT;
 // A point the matrix transforms, or for a distance, a vector, which it transforms without moving.
 WXK_FUNCTION(wxk_Point2D) wxk_GraphicsMatrix_TransformPoint(const wxk_Object* matrix, wxk_Point2D point, uint8_t distance) WXK_NOEXCEPT;
 

@@ -19,7 +19,8 @@ public enum StockPreferencesPage {
 public abstract class PreferencesPage {
 	/// <summary>
 	/// A page with a name and an icon. macOS shows the icon above the name in the window's toolbar,
-	/// and gives a page without one the General page's, a gear, so give each page its own.
+	/// and gives a page without one the General page's, a gear, so give each page its own, or an SF
+	/// Symbol with <see cref="SymbolName"/>.
 	/// </summary>
 	protected PreferencesPage(string name, Bitmap? icon = null) {
 		ArgumentNullException.ThrowIfNull(name);
@@ -38,6 +39,14 @@ public abstract class PreferencesPage {
 
 	/// <summary>The page's icon, or null for none, or for a stock page's, which is the platform's.</summary>
 	public Bitmap? Icon { get; }
+
+	/// <summary>
+	/// The name of an SF Symbol, such as "gearshape" or "paintbrush", for the page's icon on macOS,
+	/// in place of <see cref="Icon"/>, which the other platforms show. It takes the size and color
+	/// of the toolbar's icons, and VoiceOver reads the page's name for it. A name macOS has no symbol
+	/// of leaves <see cref="Icon"/>. A stock page has the platform's icon, whatever this says.
+	/// </summary>
+	public string? SymbolName { get; init; }
 
 	/// <summary>The platform's page this is, or null for one of the application's own.</summary>
 	public StockPreferencesPage? Stock { get; }
@@ -114,7 +123,11 @@ public sealed unsafe class PreferencesEditor : IDisposable {
 			return;
 		}
 		string name = page.Name!;
-		fixed (char* text = name) WxKitNative.PreferencesEditorAddPage(native, userdata, text, NativeString.Length(name), page.Icon is null ? null : page.Icon.Native);
+		string symbol = page.SymbolName ?? "";
+		fixed (char* text = name)
+		fixed (char* symbolText = symbol) {
+			WxKitNative.PreferencesEditorAddPage(native, userdata, text, NativeString.Length(name), page.Icon is null ? null : page.Icon.Native, symbolText, NativeString.Length(symbol));
+		}
 	}
 
 	/// <summary>

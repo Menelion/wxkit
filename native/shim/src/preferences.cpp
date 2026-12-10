@@ -2,6 +2,11 @@
 
 #include <wx/preferences.h>
 
+#ifdef __WXOSX__
+#import <AppKit/AppKit.h>
+#include <wx/private/bmpbndl.h>
+#endif
+
 namespace {
 
 wxk_PreferencesPageCallbacks callbacks{};
@@ -77,14 +82,23 @@ WXK_FUNCTION(wxk_PreferencesEditor*) wxk_PreferencesEditor_New(const char16_t* t
 	return wxk::Guard<wxk_PreferencesEditor*>(nullptr, [&] { return reinterpret_cast<wxk_PreferencesEditor*>(new wxPreferencesEditor(wxk::FromUtf16(title, titleLength))); });
 }
 
-WXK_FUNCTION(void) wxk_PreferencesEditor_AddPage(wxk_PreferencesEditor* editor, void* userdata, const char16_t* name, size_t nameLength, const wxk_Object* icon) noexcept {
+WXK_FUNCTION(void) wxk_PreferencesEditor_AddPage(wxk_PreferencesEditor* editor, void* userdata, const char16_t* name, size_t nameLength, const wxk_Object* icon, const char16_t* symbol, size_t symbolLength) noexcept {
 	wxk::Guard([&] {
+		const wxString title = wxk::FromUtf16(name, nameLength);
 		wxBitmapBundle bundle = icon != nullptr ? wxBitmapBundle(wxk::ValueOf<wxBitmap>(icon)) : wxBitmapBundle();
 #ifdef __WXOSX__
+		// An SF Symbol, which VoiceOver names by the page, takes the icon's place.
+		if (symbolLength > 0) {
+			NSImage* image = [NSImage imageWithSystemSymbolName:wxCFStringRef(wxk::FromUtf16(symbol, symbolLength)).AsNSString() accessibilityDescription:wxCFStringRef(title).AsNSString()];
+			if (image != nil) bundle = wxOSXMakeBundleFromImage(image);
+		}
 		// macOS's toolbar needs an icon for every page, so one without has the General page's.
 		if (!bundle.IsOk()) bundle = ManagedStockPage(nullptr, wxStockPreferencesPage::Kind_General).GetIcon();
+#else
+		(void)symbol;
+		(void)symbolLength;
 #endif
-		Unwrap(editor)->AddPage(new ManagedPage(userdata, wxk::FromUtf16(name, nameLength), bundle));
+		Unwrap(editor)->AddPage(new ManagedPage(userdata, title, bundle));
 	});
 }
 

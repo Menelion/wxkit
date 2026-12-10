@@ -142,6 +142,11 @@ set(WXK_SOURCES
 	src/window.cpp
 )
 
+# The preferences window makes an SF Symbol's icon with AppKit on macOS.
+if(APPLE)
+	set_source_files_properties(src/preferences.cpp PROPERTIES COMPILE_OPTIONS "-xobjective-c++" SKIP_PRECOMPILE_HEADERS ON)
+endif()
+
 # The static library and the shared one are built from the same sources, and end up as
 # wxkitnative.lib and wxkitnative.dll in directories of their own. The name is not wxkit because
 # Windows file names ignore case, and wxkit.dll would collide with the managed WxKit.dll.

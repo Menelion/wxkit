@@ -86,10 +86,6 @@ WXK_FUNCTION(void) wxk_GraphicsContext_GetDPI(wxk_Object* context, double* x, do
 	wxk::Guard([&] { ContextOf(context)->GetDPI(x, y); });
 }
 
-WXK_FUNCTION(void) wxk_GraphicsMatrix_Get(const wxk_Object* matrix, double* elements) noexcept {
-	wxk::Guard([&] { wxk::ValueOf<wxGraphicsMatrix>(matrix).Get(&elements[0], &elements[1], &elements[2], &elements[3], &elements[4], &elements[5]); });
-}
-
 WXK_FUNCTION(wxk_Point2D) wxk_GraphicsMatrix_TransformPoint(const wxk_Object* matrix, wxk_Point2D point, uint8_t distance) noexcept {
 	return wxk::Guard<wxk_Point2D>(wxk_Point2D{0, 0}, [&] {
 		const wxGraphicsMatrix& value = wxk::ValueOf<wxGraphicsMatrix>(matrix);

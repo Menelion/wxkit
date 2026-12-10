@@ -21,12 +21,14 @@ public class PreferencesTests {
 		Assert.Equal(OperatingSystem.IsMacOS(), PreferencesEditor.ShouldApplyChangesImmediately);
 		Assert.Equal(!OperatingSystem.IsMacOS(), PreferencesEditor.ShownModally);
 		frame.Show();
-		Page general = new("General");
+		Page general = new("General") { SymbolName = "gearshape" };
+		Page unknown = new("Unknown") { SymbolName = "no such symbol" };
 		Advanced advanced = new();
 		Assert.Null(advanced.Name);
 		using PreferencesEditor editor = new("Settings");
 		editor.AddPage(general);
 		editor.AddPage(advanced);
+		editor.AddPage(unknown);
 		// Elsewhere than macOS, Show returns once the dialog closes, which this closes from inside it.
 		if (PreferencesEditor.ShownModally) Application.Post(editor.Dismiss);
 		editor.Show(frame);

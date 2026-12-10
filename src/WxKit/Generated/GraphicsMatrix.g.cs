@@ -12,6 +12,9 @@ public unsafe partial class GraphicsMatrix : GraphicsObject {
 	// Takes ownership of a copy the shim hands out, which is null when the value was empty.
 	internal static new GraphicsMatrix? Take(WxkObject* native) => native is null ? null : new GraphicsMatrix(native);
 
+	/// <summary>Return true if this is the identity matrix.</summary>
+	public bool IsIdentity => WxKitNative.GraphicsMatrixIsIdentity(Native) != 0;
+
 	/// <summary>Concatenates the matrix passed with the current matrix.</summary>
 	public void Concat(GraphicsMatrix matrix) {
 		ArgumentNullException.ThrowIfNull(matrix);

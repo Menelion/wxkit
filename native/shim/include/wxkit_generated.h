@@ -1263,6 +1263,7 @@ WXK_FUNCTION(void) wxk_GraphicsMatrix_Scale(wxk_Object* self, double xScale, dou
 WXK_FUNCTION(void) wxk_GraphicsMatrix_Set(wxk_Object* self, double a, double b, double c, double d, double tx, double ty) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_GraphicsMatrix_Translate_DoubleDouble(wxk_Object* self, double dx, double dy) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_GraphicsMatrix_Translate_Point2D(wxk_Object* self, wxk_Point2D point) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_GraphicsMatrix_IsIdentity(wxk_Object* self) WXK_NOEXCEPT;
 
 // wxGraphicsObject
 
