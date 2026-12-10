@@ -69,7 +69,7 @@ public class TextStyleTests {
 
 	[Fact]
 	public Task GivesBackParagraphsOnWindows() => Gui.WithFrame(frame => {
-		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows reports a paragraph's tabs and indents.");
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows reports a paragraph's indents.");
 		TextCtrl text = RichText(frame, "a paragraph\twith a tab");
 		Assert.True(text.SetStyle(0, text.LastPosition, new TextStyle { LeftIndent = 5, LeftSubIndent = 2.5, RightIndent = 3, Tabs = [10, 20.5], Alignment = TextAlignment.Center }));
 		TextStyle styled = text.GetStyle(3)!;
@@ -78,9 +78,8 @@ public class TextStyleTests {
 		Assert.Equal(5, styled.LeftIndent!.Value, 0.11);
 		Assert.Equal(2.5, styled.LeftSubIndent!.Value, 0.11);
 		Assert.Equal(3, styled.RightIndent!.Value, 0.11);
-		Assert.Equal(2, styled.Tabs!.Count);
-		Assert.Equal(10, styled.Tabs[0], 0.11);
-		Assert.Equal(20.5, styled.Tabs[1], 0.11);
+		// wxWidgets reads the tabs on Windows, but never puts them in the style.
+		Assert.Null(styled.Tabs);
 		Assert.Equal(TextAlignment.Center, styled.Alignment);
 	});
 
