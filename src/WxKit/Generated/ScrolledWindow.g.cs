@@ -52,54 +52,6 @@ public unsafe partial class ScrolledWindow : Panel {
 		set => WxKitNative.WindowSetWindowStyleFlag((WxkWindow*)Native, (long)value);
 	}
 
-	/// <summary>Process wxEVT_SCROLLWIN_BOTTOM scroll-to-bottom events.</summary>
-	public event EventHandler<ScrollWinEventArgs>? ScrollWinBottom {
-		add => AddHandler(EventType.ScrolledWindowScrollWinBottom, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ScrolledWindowScrollWinBottom, StandardId.Any, StandardId.Any, value);
-	}
-
-	/// <summary>Process wxEVT_SCROLLWIN_LINEDOWN line down events.</summary>
-	public event EventHandler<ScrollWinEventArgs>? ScrollWinLineDown {
-		add => AddHandler(EventType.ScrolledWindowScrollWinLineDown, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ScrolledWindowScrollWinLineDown, StandardId.Any, StandardId.Any, value);
-	}
-
-	/// <summary>Process wxEVT_SCROLLWIN_LINEUP line up events.</summary>
-	public event EventHandler<ScrollWinEventArgs>? ScrollWinLineUp {
-		add => AddHandler(EventType.ScrolledWindowScrollWinLineUp, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ScrolledWindowScrollWinLineUp, StandardId.Any, StandardId.Any, value);
-	}
-
-	/// <summary>Process wxEVT_SCROLLWIN_PAGEDOWN page down events.</summary>
-	public event EventHandler<ScrollWinEventArgs>? ScrollWinPageDown {
-		add => AddHandler(EventType.ScrolledWindowScrollWinPageDown, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ScrolledWindowScrollWinPageDown, StandardId.Any, StandardId.Any, value);
-	}
-
-	/// <summary>Process wxEVT_SCROLLWIN_PAGEUP page up events.</summary>
-	public event EventHandler<ScrollWinEventArgs>? ScrollWinPageUp {
-		add => AddHandler(EventType.ScrolledWindowScrollWinPageUp, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ScrolledWindowScrollWinPageUp, StandardId.Any, StandardId.Any, value);
-	}
-
-	/// <summary>Process wxEVT_SCROLLWIN_THUMBRELEASE thumb release events.</summary>
-	public event EventHandler<ScrollWinEventArgs>? ScrollWinThumbRelease {
-		add => AddHandler(EventType.ScrolledWindowScrollWinThumbRelease, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ScrolledWindowScrollWinThumbRelease, StandardId.Any, StandardId.Any, value);
-	}
-
-	/// <summary>Process wxEVT_SCROLLWIN_THUMBTRACK thumbtrack events (frequent events sent as the user drags the thumbtrack).</summary>
-	public event EventHandler<ScrollWinEventArgs>? ScrollWinThumbTrack {
-		add => AddHandler(EventType.ScrolledWindowScrollWinThumbTrack, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ScrolledWindowScrollWinThumbTrack, StandardId.Any, StandardId.Any, value);
-	}
-
-	/// <summary>Process wxEVT_SCROLLWIN_TOP scroll-to-top events.</summary>
-	public event EventHandler<ScrollWinEventArgs>? ScrollWinTop {
-		add => AddHandler(EventType.ScrolledWindowScrollWinTop, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ScrolledWindowScrollWinTop, StandardId.Any, StandardId.Any, value);
-	}
-
 	/// <summary>Fits the scroll bars to the window's size and its virtual size again, as it does when either changes.</summary>
 	public void AdjustScrollBars() => WxKitNative.ScrolledWindowAdjustScrollbars(Native);
 

@@ -518,6 +518,54 @@ public unsafe partial class Window : EvtHandler {
 		remove => RemoveHandler(EventType.Rotated, StandardId.Any, StandardId.Any, value);
 	}
 
+	/// <summary>Process a wxEVT_SCROLLWIN_BOTTOM event (the window is scrolled to its end). The event's Orientation says which scroll bar. On Windows, a native control that scrolls itself, such as a multi-line TextCtrl, sends it only when its scroll bar is used, by the user or by ScrollLines and ScrollPages, not when the keyboard, the mouse wheel, ShowPosition, or the control's own messages scroll it, and a handler must call Skip for the control to scroll. AppendText sends it too, as it scrolls a multi-line TextCtrl made with TextCtrlStyle.Rich2 to its end. See wxScrollWinEvent.</summary>
+	public event EventHandler<ScrollWinEventArgs>? ScrollWinBottom {
+		add => AddHandler(EventType.ScrollWinBottom, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ScrollWinBottom, StandardId.Any, StandardId.Any, value);
+	}
+
+	/// <summary>Process a wxEVT_SCROLLWIN_LINEDOWN event (the window is scrolled a line down, or right on the horizontal scroll bar, as the scroll bar's arrow scrolls it). The event's Orientation says which scroll bar. On Windows, a native control that scrolls itself, such as a multi-line TextCtrl, sends it only when its scroll bar is used, by the user or by ScrollLines and ScrollPages, not when the keyboard, the mouse wheel, ShowPosition, or the control's own messages scroll it, and a handler must call Skip for the control to scroll. See wxScrollWinEvent.</summary>
+	public event EventHandler<ScrollWinEventArgs>? ScrollWinLineDown {
+		add => AddHandler(EventType.ScrollWinLineDown, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ScrollWinLineDown, StandardId.Any, StandardId.Any, value);
+	}
+
+	/// <summary>Process a wxEVT_SCROLLWIN_LINEUP event (the window is scrolled a line up, or left on the horizontal scroll bar, as the scroll bar's arrow scrolls it). The event's Orientation says which scroll bar. On Windows, a native control that scrolls itself, such as a multi-line TextCtrl, sends it only when its scroll bar is used, by the user or by ScrollLines and ScrollPages, not when the keyboard, the mouse wheel, ShowPosition, or the control's own messages scroll it, and a handler must call Skip for the control to scroll. See wxScrollWinEvent.</summary>
+	public event EventHandler<ScrollWinEventArgs>? ScrollWinLineUp {
+		add => AddHandler(EventType.ScrollWinLineUp, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ScrollWinLineUp, StandardId.Any, StandardId.Any, value);
+	}
+
+	/// <summary>Process a wxEVT_SCROLLWIN_PAGEDOWN event (the window is scrolled a page down, or right, as clicking the scroll bar beside its thumb scrolls it). The event's Orientation says which scroll bar. On Windows, a native control that scrolls itself, such as a multi-line TextCtrl, sends it only when its scroll bar is used, by the user or by ScrollLines and ScrollPages, not when the keyboard, the mouse wheel, ShowPosition, or the control's own messages scroll it, and a handler must call Skip for the control to scroll. See wxScrollWinEvent.</summary>
+	public event EventHandler<ScrollWinEventArgs>? ScrollWinPageDown {
+		add => AddHandler(EventType.ScrollWinPageDown, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ScrollWinPageDown, StandardId.Any, StandardId.Any, value);
+	}
+
+	/// <summary>Process a wxEVT_SCROLLWIN_PAGEUP event (the window is scrolled a page up, or left, as clicking the scroll bar beside its thumb scrolls it). The event's Orientation says which scroll bar. On Windows, a native control that scrolls itself, such as a multi-line TextCtrl, sends it only when its scroll bar is used, by the user or by ScrollLines and ScrollPages, not when the keyboard, the mouse wheel, ShowPosition, or the control's own messages scroll it, and a handler must call Skip for the control to scroll. See wxScrollWinEvent.</summary>
+	public event EventHandler<ScrollWinEventArgs>? ScrollWinPageUp {
+		add => AddHandler(EventType.ScrollWinPageUp, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ScrollWinPageUp, StandardId.Any, StandardId.Any, value);
+	}
+
+	/// <summary>Process a wxEVT_SCROLLWIN_THUMBRELEASE event (the user let go of the scroll bar's thumb). The event's Position is the thumb's. The event's Orientation says which scroll bar. On Windows, a native control that scrolls itself, such as a multi-line TextCtrl, sends it only when its scroll bar is used, by the user or by ScrollLines and ScrollPages, not when the keyboard, the mouse wheel, ShowPosition, or the control's own messages scroll it, and a handler must call Skip for the control to scroll. See wxScrollWinEvent.</summary>
+	public event EventHandler<ScrollWinEventArgs>? ScrollWinThumbRelease {
+		add => AddHandler(EventType.ScrollWinThumbRelease, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ScrollWinThumbRelease, StandardId.Any, StandardId.Any, value);
+	}
+
+	/// <summary>Process a wxEVT_SCROLLWIN_THUMBTRACK event (frequent events sent as the user drags the scroll bar's thumb). The event's Position is the thumb's. The event's Orientation says which scroll bar. On Windows, a native control that scrolls itself, such as a multi-line TextCtrl, sends it only when its scroll bar is used, by the user or by ScrollLines and ScrollPages, not when the keyboard, the mouse wheel, ShowPosition, or the control's own messages scroll it, and a handler must call Skip for the control to scroll. See wxScrollWinEvent.</summary>
+	public event EventHandler<ScrollWinEventArgs>? ScrollWinThumbTrack {
+		add => AddHandler(EventType.ScrollWinThumbTrack, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ScrollWinThumbTrack, StandardId.Any, StandardId.Any, value);
+	}
+
+	/// <summary>Process a wxEVT_SCROLLWIN_TOP event (the window is scrolled to its start). The event's Orientation says which scroll bar. On Windows, a native control that scrolls itself, such as a multi-line TextCtrl, sends it only when its scroll bar is used, by the user or by ScrollLines and ScrollPages, not when the keyboard, the mouse wheel, ShowPosition, or the control's own messages scroll it, and a handler must call Skip for the control to scroll. See wxScrollWinEvent.</summary>
+	public event EventHandler<ScrollWinEventArgs>? ScrollWinTop {
+		add => AddHandler(EventType.ScrollWinTop, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ScrollWinTop, StandardId.Any, StandardId.Any, value);
+	}
+
 	/// <summary>Process a wxEVT_SIZE event. See wxSizeEvent.</summary>
 	public event EventHandler<SizeEventArgs>? SizeChanged {
 		add => AddHandler(EventType.SizeChanged, StandardId.Any, StandardId.Any, value, this);

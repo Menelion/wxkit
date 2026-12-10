@@ -20,6 +20,34 @@ internal static partial class Win32 {
 	// the hot key's id, and its modifiers, as MOD_ALT, MOD_CONTROL, and MOD_SHIFT, below its virtual key code.
 	public static void PressHotKey(Window window, int id, uint modifiers, int virtualKey) => SendMessage(window.NativeHandle, 0x0312, id, (nint)(((uint)virtualKey << 16) | modifiers));
 
+	// WM_VSCROLL, which a window's vertical scroll bar sends it as the user uses it, with what the
+	// user did, such as SB_LINEDOWN for a click on its down arrow, and for the thumb, where it is.
+	public static void UseScrollBar(Window window, ScrollRequest request, int thumb = 0) => SendMessage(window.NativeHandle, 0x0115, (thumb << 16) | (int)request, 0);
+
+	// What a scroll bar asks for: SB_LINEDOWN, SB_PAGEDOWN, SB_THUMBPOSITION, SB_THUMBTRACK, SB_TOP, and SB_BOTTOM.
+	public enum ScrollRequest { LineDown = 1, PageDown = 3, ThumbPosition = 4, ThumbTrack = 5, Top = 6, Bottom = 7 }
+
+	// EM_GETFIRSTVISIBLELINE: the line at the top of a multi-line text control's view.
+	public static int FirstVisibleLine(TextCtrl text) => (int)SendMessage(text.NativeHandle, 0x00CE, 0, 0);
+
+	// EM_LINESCROLL, which scrolls a multi-line text control by lines, as the control scrolls itself.
+	public static void ScrollLinesOf(TextCtrl text, int lines) => SendMessage(text.NativeHandle, 0x00B6, 0, lines);
+
+	// WM_MOUSEWHEEL, which Windows sends the focused window as the wheel turns, here a notch down
+	// with the pointer over the window's middle: the distance, -WHEEL_DELTA, is in wParam's high
+	// word, and the pointer's position on the screen in lParam.
+	public static void TurnWheelDown(Window window) {
+		Size size = window.ClientSize;
+		Point point = window.ClientToScreen(new Point(size.Width / 2, size.Height / 2));
+		SendMessage(window.NativeHandle, 0x020A, unchecked((nint)(uint)(-120 << 16)), (point.Y << 16) | (point.X & 0xFFFF));
+	}
+
+	// WM_KEYDOWN and WM_KEYUP for VK_NEXT, the Page Down key.
+	public static void PressPageDown(Window window) {
+		SendMessage(window.NativeHandle, 0x0100, 0x22, 0);
+		SendMessage(window.NativeHandle, 0x0101, 0x22, unchecked((nint)0xC0000001));
+	}
+
 	// Whether Windows has a device to play sounds on, which a machine without speakers or a sound
 	// card, such as a CI runner, may not.
 	public static bool HasAudioOutput => WaveOutGetNumDevs() > 0;

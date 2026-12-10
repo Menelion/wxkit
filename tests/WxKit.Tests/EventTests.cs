@@ -206,6 +206,127 @@ public class EventTests {
 		Assert.Equal(new Win32.NativeRect(10, 20, 410, 320), given);
 	});
 
+	// A multi-line text control on Windows is RichEdit, which scrolls itself. Its scroll bars send it
+	// WM_VSCROLL, which wxWidgets raises the scroll events for before the control scrolls.
+	[Fact]
+	public Task RaisesScrollEventsWhenATextControlsScrollBarIsUsed() => Gui.WithFrame(frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Scroll bars are used through Windows messages.");
+		TextCtrl text = LongText(frame);
+		List<(object? Sender, string Event, Orientation Orientation, int Position, int FirstLine)> scrolls = [];
+		void Record(object? sender, string name, ScrollWinEventArgs e) {
+			scrolls.Add((sender, name, e.Orientation, e.Position, Win32.FirstVisibleLine(text)));
+			e.Skip();
+		}
+		text.ScrollWinLineDown += (sender, e) => Record(sender, "LineDown", e);
+		text.ScrollWinPageDown += (sender, e) => Record(sender, "PageDown", e);
+		text.ScrollWinThumbTrack += (sender, e) => Record(sender, "ThumbTrack", e);
+		text.ScrollWinThumbRelease += (sender, e) => Record(sender, "ThumbRelease", e);
+		text.ScrollWinBottom += (sender, e) => Record(sender, "Bottom", e);
+		text.ScrollWinTop += (sender, e) => Record(sender, "Top", e);
+		Win32.UseScrollBar(text, Win32.ScrollRequest.LineDown);
+		Assert.Equal(1, Win32.FirstVisibleLine(text));
+		Win32.UseScrollBar(text, Win32.ScrollRequest.PageDown);
+		Assert.True(Win32.FirstVisibleLine(text) > 1);
+		Win32.UseScrollBar(text, Win32.ScrollRequest.ThumbTrack, 50);
+		Win32.UseScrollBar(text, Win32.ScrollRequest.ThumbPosition, 50);
+		Win32.UseScrollBar(text, Win32.ScrollRequest.Bottom);
+		Assert.True(Win32.FirstVisibleLine(text) > 200);
+		Win32.UseScrollBar(text, Win32.ScrollRequest.Top);
+		Assert.Equal(0, Win32.FirstVisibleLine(text));
+		Assert.Equal(["LineDown", "PageDown", "ThumbTrack", "ThumbRelease", "Bottom", "Top"], scrolls.Select(static scroll => scroll.Event));
+		Assert.All(scrolls, scroll => {
+			Assert.Same(text, scroll.Sender);
+			Assert.Equal(Orientation.Vertical, scroll.Orientation);
+		});
+		// The thumb's position is the scroll bar's, which wxWidgets reads from it, and the event
+		// comes before the control scrolls: the line down's first line is still the top.
+		Assert.True(scrolls[2].Position > 0);
+		Assert.Equal(0, scrolls[0].FirstLine);
+	});
+
+	// ScrollLines and ScrollPages send the control the scroll bar's messages, and AppendText scrolls
+	// a Rich2 control to its end with one.
+	[Fact]
+	public Task RaisesScrollEventsWhenATextControlIsScrolledAsItsScrollBarWould() => Gui.WithFrame(frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Scrolling a text control is a Windows message.");
+		TextCtrl text = LongText(frame);
+		List<string> scrolls = [];
+		text.ScrollWinLineDown += (_, e) => {
+			scrolls.Add("LineDown");
+			e.Skip();
+		};
+		text.ScrollWinPageDown += (_, e) => {
+			scrolls.Add("PageDown");
+			e.Skip();
+		};
+		text.ScrollWinBottom += (_, e) => {
+			scrolls.Add("Bottom");
+			e.Skip();
+		};
+		Assert.True(text.ScrollLines(2));
+		Assert.True(text.ScrollPages(1));
+		text.AppendText("\nThe end");
+		Assert.Equal(["LineDown", "LineDown", "PageDown", "Bottom"], scrolls);
+	});
+
+	// RichEdit scrolls itself for the keyboard, the mouse wheel, and its own messages, without a
+	// WM_VSCROLL, so a native text control raises no scroll event for them.
+	[Fact]
+	public Task RaisesNoScrollEventWhenATextControlScrollsItself() => Gui.WithFrame(async frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Scrolling a text control is a Windows message.");
+		TextCtrl text = LongText(frame);
+		int scrolls = 0;
+		void Count(object? sender, ScrollWinEventArgs e) {
+			scrolls++;
+			e.Skip();
+		}
+		text.ScrollWinTop += Count;
+		text.ScrollWinBottom += Count;
+		text.ScrollWinLineUp += Count;
+		text.ScrollWinLineDown += Count;
+		text.ScrollWinPageUp += Count;
+		text.ScrollWinPageDown += Count;
+		text.ScrollWinThumbTrack += Count;
+		text.ScrollWinThumbRelease += Count;
+		Win32.ScrollLinesOf(text, 10);
+		Assert.Equal(10, Win32.FirstVisibleLine(text));
+		// RichEdit scrolls for the wheel smoothly, over the next moments.
+		Win32.TurnWheelDown(text);
+		await Gui.WaitUntil(() => Win32.FirstVisibleLine(text) > 10);
+		int beforeKey = Win32.FirstVisibleLine(text);
+		Win32.PressPageDown(text);
+		Assert.True(Win32.FirstVisibleLine(text) > beforeKey);
+		text.ShowPosition(0);
+		Assert.Equal(0, Win32.FirstVisibleLine(text));
+		Assert.Equal(0, scrolls);
+	});
+
+	// A handler consumes the event, as any does, so the control doesn't scroll unless it skips it.
+	[Fact]
+	public Task KeepsATextControlFromScrollingUnlessTheScrollEventIsSkipped() => Gui.WithFrame(frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Scroll bars are used through Windows messages.");
+		TextCtrl text = LongText(frame);
+		int scrolls = 0;
+		text.ScrollWinLineDown += (_, _) => scrolls++;
+		Win32.UseScrollBar(text, Win32.ScrollRequest.LineDown);
+		Assert.Equal(1, scrolls);
+		Assert.Equal(0, Win32.FirstVisibleLine(text));
+	});
+
+	// A Rich2 control of 300 lines, more than its frame shows, as an editor's text is.
+	private static TextCtrl LongText(Frame frame) {
+		frame.ClientSize = new Size(400, 300);
+		TextCtrl text = new(frame, string.Join("\n", Enumerable.Range(1, 300).Select(static line => $"Line {line}")), style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.DontWrap);
+		// A frame's only child fills it as the frame lays it out.
+		frame.Layout();
+		frame.Show();
+		// RichEdit lays out its lines as it gets time to, and scrolls only as far as it has, so this
+		// has it lay out every line at once.
+		text.ShowPosition(text.LastPosition);
+		text.ShowPosition(0);
+		return text;
+	}
+
 	// No test can send a gesture: Windows sends WM_GESTURE with a handle only the system makes, which
 	// wxWidgets reads it through. This checks that a window asks for every gesture, which Windows
 	// always lets it, and takes and lets go of a handler for each, which raise nothing by themselves.

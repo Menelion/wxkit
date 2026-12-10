@@ -9,6 +9,8 @@ internal static class Windows {
 			// FindItem by label gives an id, which items can share, so the shim has its own, which gives the item.
 			.IgnoreOverload("FindItem", "itemString", "const wxString &");
 		tweaks.Class("wxMenuItem").Handwritten().Internal("GetId", "Enable", "IsEnabled", "Check", "IsChecked", "GetItemLabel", "SetItemLabel", "GetHelp", "SetHelp", "IsSeparator", "GetSubMenu", "GetMenu");
+		// What sends a scroll event to a native control on Windows, such as a multi-line text control.
+		const string nativeScrolling = " The event's Orientation says which scroll bar. On Windows, a native control that scrolls itself, such as a multi-line TextCtrl, sends it only when its scroll bar is used, by the user or by ScrollLines and ScrollPages, not when the keyboard, the mouse wheel, ShowPosition, or the control's own messages scroll it, and a handler must call Skip for the control to scroll.";
 		tweaks.Class("wxWindow", window => window
 			.NoConstructors()
 			// wxWidgets calls these itself as it makes a window, and a class overrides the first.
@@ -40,6 +42,17 @@ internal static class Windows {
 			.AddEvent("EVT_MOUSEWHEEL", "wxEVT_MOUSEWHEEL", "wxMouseEvent", "MouseWheel")
 			.AddEvent("EVT_ENTER_WINDOW", "wxEVT_ENTER_WINDOW", "wxMouseEvent", "MouseEntered")
 			.AddEvent("EVT_LEAVE_WINDOW", "wxEVT_LEAVE_WINDOW", "wxMouseEvent", "MouseLeft")
+			// The events a window's own scroll bars send, which wxWidgets documents only on wxScrolled
+			// and on their event class. On Windows, a native control that scrolls itself sends them
+			// only for WM_VSCROLL and WM_HSCROLL, which its scroll bars send it.
+			.AddEvent("EVT_SCROLLWIN_TOP", "wxEVT_SCROLLWIN_TOP", "wxScrollWinEvent", "ScrollWinTop", "Process a wxEVT_SCROLLWIN_TOP event (the window is scrolled to its start)." + nativeScrolling + " See wxScrollWinEvent.")
+			.AddEvent("EVT_SCROLLWIN_BOTTOM", "wxEVT_SCROLLWIN_BOTTOM", "wxScrollWinEvent", "ScrollWinBottom", "Process a wxEVT_SCROLLWIN_BOTTOM event (the window is scrolled to its end)." + nativeScrolling + " AppendText sends it too, as it scrolls a multi-line TextCtrl made with TextCtrlStyle.Rich2 to its end. See wxScrollWinEvent.")
+			.AddEvent("EVT_SCROLLWIN_LINEUP", "wxEVT_SCROLLWIN_LINEUP", "wxScrollWinEvent", "ScrollWinLineUp", "Process a wxEVT_SCROLLWIN_LINEUP event (the window is scrolled a line up, or left on the horizontal scroll bar, as the scroll bar's arrow scrolls it)." + nativeScrolling + " See wxScrollWinEvent.")
+			.AddEvent("EVT_SCROLLWIN_LINEDOWN", "wxEVT_SCROLLWIN_LINEDOWN", "wxScrollWinEvent", "ScrollWinLineDown", "Process a wxEVT_SCROLLWIN_LINEDOWN event (the window is scrolled a line down, or right on the horizontal scroll bar, as the scroll bar's arrow scrolls it)." + nativeScrolling + " See wxScrollWinEvent.")
+			.AddEvent("EVT_SCROLLWIN_PAGEUP", "wxEVT_SCROLLWIN_PAGEUP", "wxScrollWinEvent", "ScrollWinPageUp", "Process a wxEVT_SCROLLWIN_PAGEUP event (the window is scrolled a page up, or left, as clicking the scroll bar beside its thumb scrolls it)." + nativeScrolling + " See wxScrollWinEvent.")
+			.AddEvent("EVT_SCROLLWIN_PAGEDOWN", "wxEVT_SCROLLWIN_PAGEDOWN", "wxScrollWinEvent", "ScrollWinPageDown", "Process a wxEVT_SCROLLWIN_PAGEDOWN event (the window is scrolled a page down, or right, as clicking the scroll bar beside its thumb scrolls it)." + nativeScrolling + " See wxScrollWinEvent.")
+			.AddEvent("EVT_SCROLLWIN_THUMBTRACK", "wxEVT_SCROLLWIN_THUMBTRACK", "wxScrollWinEvent", "ScrollWinThumbTrack", "Process a wxEVT_SCROLLWIN_THUMBTRACK event (frequent events sent as the user drags the scroll bar's thumb). The event's Position is the thumb's." + nativeScrolling + " See wxScrollWinEvent.")
+			.AddEvent("EVT_SCROLLWIN_THUMBRELEASE", "wxEVT_SCROLLWIN_THUMBRELEASE", "wxScrollWinEvent", "ScrollWinThumbRelease", "Process a wxEVT_SCROLLWIN_THUMBRELEASE event (the user let go of the scroll bar's thumb). The event's Position is the thumb's." + nativeScrolling + " See wxScrollWinEvent.")
 			.ParameterEnum("Navigate", "flags", "NavigationFlags")
 			.ParameterEnum("NavigateIn", "flags", "NavigationFlags")
 			.ParameterEnum("GetExtraStyle", "return", "WindowExtraStyle")
