@@ -1,1 +1,4 @@
 * text=auto eol=lf
+# The generator writes these, as it does the .g.cs files, which GitHub already counts as generated.
+native/shim/generated/** linguist-generated
+native/shim/include/wxkit_generated.h linguist-generated
