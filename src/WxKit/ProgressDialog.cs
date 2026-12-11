@@ -33,8 +33,9 @@ public partial class ProgressDialog {
 		ArgumentNullException.ThrowIfNull(work);
 		ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maximum);
 		using ProgressDialog dialog = new(title, message, maximum, parent, style);
-		// Destroying the parent destroys the dialog with it.
-		using CancellationTokenSource canceled = CancellationTokenSource.CreateLinkedTokenSource(dialog.DisposedToken, cancellation);
+		// The parent's token is its own, as wxMSW's native task dialog isn't among the parent's
+		// children, which destroying the parent destroys with it.
+		using CancellationTokenSource canceled = CancellationTokenSource.CreateLinkedTokenSource(dialog.DisposedToken, parent?.DisposedToken ?? CancellationToken.None, cancellation);
 		// wxWidgets notes the Cancel button but only says so when asked, as Update does.
 		using Timer poll = new();
 		poll.Tick += (_, _) => {
