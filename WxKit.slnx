@@ -4,6 +4,7 @@
 		<Project Path="src/WxKit.FSharp/WxKit.FSharp.fsproj" />
 		<Project Path="src/WxKit.Generator/WxKit.Generator.csproj" />
 		<Project Path="src/WxKit.Native/WxKit.Native.csproj" />
+		<Project Path="src/WxKit.SourceGenerator/WxKit.SourceGenerator.csproj" />
 	</Folder>
 	<Folder Name="/tests/">
 		<Project Path="tests/WxKit.Build.Tests/WxKit.Build.Tests.csproj" />
@@ -15,6 +16,7 @@
 		<Project Path="samples/csharp/Browser/Browser.csproj" />
 		<Project Path="samples/csharp/Checklist/Checklist.csproj" />
 		<Project Path="samples/csharp/Checksums/Checksums.csproj" />
+		<Project Path="samples/csharp/Contact/Contact.csproj" />
 		<Project Path="samples/csharp/Editor/Editor.csproj" />
 		<Project Path="samples/csharp/Hello/Hello.csproj" />
 		<Project Path="samples/csharp/Library/Library.csproj" />
@@ -26,6 +28,7 @@
 		<Project Path="samples/fsharp/Browser/Browser.fsproj" />
 		<Project Path="samples/fsharp/Checklist/Checklist.fsproj" />
 		<Project Path="samples/fsharp/Checksums/Checksums.fsproj" />
+		<Project Path="samples/fsharp/Contact/Contact.fsproj" />
 		<Project Path="samples/fsharp/Editor/Editor.fsproj" />
 		<Project Path="samples/fsharp/Hello/Hello.fsproj" />
 		<Project Path="samples/fsharp/Library/Library.fsproj" />

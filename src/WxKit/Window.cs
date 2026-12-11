@@ -99,13 +99,15 @@ public unsafe partial class Frame {
 	/// <summary>The frame's menu bar. Setting it gives the menu bar to the frame, which destroys it along with itself, or when another replaces it.</summary>
 	public MenuBar? MenuBar {
 		get {
-			_ = Native;
+			WxkWindow* native = Native;
+			// A frame WxKit didn't make, such as one from XRC, may have a menu bar already.
+			if (_menuBar is null || _menuBar.IsDisposed) _menuBar = ObjectRegistry.Wrap<MenuBar>(WxKitNative.FrameGetMenuBar(native));
 			return _menuBar;
 		}
 		set {
 			WxkWindow* native = Native;
-			if (ReferenceEquals(value, _menuBar)) return;
-			MenuBar? replaced = _menuBar;
+			MenuBar? replaced = MenuBar;
+			if (ReferenceEquals(value, replaced)) return;
 			WxKitNative.FrameSetMenuBar(native, NativeOf(value));
 			_menuBar = value;
 			// wxWidgets only detaches the menu bar it replaces, so the frame destroys it, as it would have

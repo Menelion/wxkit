@@ -25,6 +25,12 @@
 		<RuntimeHostConfigurationOption Include="WxKit.WebView" Value="true" Trim="true" />
 	</ItemGroup>
 
+	<!-- XRC files are additional files, which WxKit's source generator reads for the classes XrcAttribute asks for, with the project's folder, which an attribute's path is relative to. Set WxKitXrcFiles to false to leave them out. -->
+	<ItemGroup Condition="'$(WxKitXrcFiles)' != 'false' and '$(MSBuildProjectExtension)' == '.csproj'">
+		<AdditionalFiles Include="**/*.xrc" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
+		<CompilerVisibleProperty Include="ProjectDir" />
+	</ItemGroup>
+
 	<!-- Implicit usings import System.Threading, whose Timer makes WxKit's ambiguous. An alias wins over an imported namespace, so this makes a bare Timer mean WxKit's. Set WxKitTimerAlias to false to leave it out. The project's extension stands in for its language, which the SDK has not set yet when a project imports this file itself. -->
 	<ItemGroup Condition="'$(WxKitTimerAlias)' != 'false' and '$(MSBuildProjectExtension)' == '.csproj' and ('$(ImplicitUsings)' == 'true' or '$(ImplicitUsings)' == 'enable')">
 		<Using Include="WxKit.Timer" Alias="Timer" />

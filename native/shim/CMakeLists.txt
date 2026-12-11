@@ -123,6 +123,7 @@ set(WXK_SOURCES
 	src/liveregion.cpp
 	src/menu.cpp
 	src/translations.cpp
+	src/xrc.cpp
 	src/handlers/png.cpp
 	src/handlers/jpeg.cpp
 	src/handlers/tiff.cpp
@@ -154,7 +155,7 @@ endif()
 # Windows file names ignore case, and wxkit.dll would collide with the managed WxKit.dll.
 add_library(wxkitnative_static STATIC ${WXK_SOURCES} ${WXK_WEBVIEW})
 target_include_directories(wxkitnative_static PUBLIC include)
-target_link_libraries(wxkitnative_static PUBLIC wx::webview wx::stc wx::core wx::base)
+target_link_libraries(wxkitnative_static PUBLIC wx::webview wx::xrc wx::stc wx::core wx::base)
 target_precompile_headers(wxkitnative_static PRIVATE generated/includes.h)
 set_target_properties(wxkitnative_static PROPERTIES
 	OUTPUT_NAME wxkitnative
@@ -167,7 +168,7 @@ function(wxk_add_shared target directory)
 	add_library(${target} SHARED ${ARGN})
 	target_include_directories(${target} PUBLIC include)
 	target_compile_definitions(${target} PRIVATE WXK_BUILDING_SHARED)
-	target_link_libraries(${target} PRIVATE wx::stc wx::core wx::base)
+	target_link_libraries(${target} PRIVATE wx::xrc wx::stc wx::core wx::base)
 	target_precompile_headers(${target} PRIVATE generated/includes.h)
 	set_target_properties(${target} PROPERTIES
 		OUTPUT_NAME wxkitnative

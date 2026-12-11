@@ -10059,5 +10059,17 @@ class WxKit.WrapSizer : BoxSizer
     ExtendLastOnEachLine = 1
     None = 0
     RemoveLeadingSpaces = 2
+static class WxKit.XmlResource
+    static T Create<T>(string name, Window? parent = null)
+    static bool Unload(string name)
+    static int Id(string name)
+    static void EnsureLoaded(string name, string xml)
+    static void Load(string name, ReadOnlySpan<byte> xml)
+    static void Load(string name, string xml)
+    static void LoadFile(string path)
+sealed class WxKit.XrcAttribute : Attribute
+    XrcAttribute(string path, string objectName)
+    string ObjectName { get; }
+    string Path { get; }
 class WxKit.ZoomGestureEventArgs : GestureEventArgs
     double ZoomFactor { get; }

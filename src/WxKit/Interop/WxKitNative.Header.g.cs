@@ -66,6 +66,22 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte TopLevelWindowRestoreGeometry(WxkWindow* window, char* text, nuint textLength);
 
+	[LibraryImport(Library, EntryPoint = "wxk_XmlResource_Load")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte XmlResourceLoad(char* name, nuint nameLength, byte* xml, nuint xmlLength, WxkString** error);
+
+	[LibraryImport(Library, EntryPoint = "wxk_XmlResource_Unload")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte XmlResourceUnload(char* name, nuint nameLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_XmlResource_LoadObject")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* XmlResourceLoadObject(WxkWindow* parent, char* name, nuint nameLength, char* className, nuint classNameLength, WxkString** error);
+
+	[LibraryImport(Library, EntryPoint = "wxk_XmlResource_GetId")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int XmlResourceGetId(char* name, nuint nameLength);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Version_GetString")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* VersionGetString();

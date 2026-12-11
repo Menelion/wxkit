@@ -115,8 +115,10 @@ internal static class Windows {
 			.NullableParameter("SetStatusBar", "statusBar")
 			.NullableParameter("SetToolBar", "toolBar")
 			.ParameterName("SetStatusWidths", "widths_field", "widths")
-			.Internal("SetMenuBar")
-			.Ignore("GetMenuBar", "OnCreateStatusBar", "OnCreateToolBar")
+			// MenuBar is written by hand, which gets the menu bar from wxWidgets when WxKit didn't set
+			// it, as for a frame made from XRC.
+			.Internal("SetMenuBar", "GetMenuBar")
+			.Ignore("OnCreateStatusBar", "OnCreateToolBar")
 			.ParameterEnum("CreateToolBar", "style", "ToolBarStyle")
 			.ParameterEnum("CreateStatusBar", "style", "StatusBarStyle"));
 		tweaks.Class("wxPanel");

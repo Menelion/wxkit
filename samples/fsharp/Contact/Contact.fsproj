@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- On macOS, the app bundle is named after the title and known by the identifier. -->
+		<ApplicationTitle>Contact</ApplicationTitle>
+		<ApplicationId>io.github.trypsynth.wxkit.contact.fsharp</ApplicationId>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Compile Include="Program.fs" />
+		<!-- F# has no source generators, so the sample embeds the file and loads it itself. -->
+		<EmbeddedResource Include="Contact.xrc" LogicalName="Contact.xrc" />
+	</ItemGroup>
+
+	<!-- WxKit comes from its source or from its package, as samples/Directory.Build.targets says, and what a sample is from samples/Directory.Build.props. -->
+
+</Project>

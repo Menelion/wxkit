@@ -247,6 +247,14 @@ WXK_FUNCTION(void) wxk_JumpList_AddToRecent(const char16_t* path, size_t pathLen
 WXK_FUNCTION(wxk_String*) wxk_TopLevelWindow_SaveGeometry(wxk_Window* window) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_TopLevelWindow_RestoreGeometry(wxk_Window* window, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 
+// XRC: wxXmlResource's resources, loaded from a document's bytes under a name, which unloads them,
+// the object a resource names, made with its children, and the id XRCID gives a name. What
+// wxWidgets logged as loading or making failed is given as the error, rather than shown.
+WXK_FUNCTION(uint8_t) wxk_XmlResource_Load(const char16_t* name, size_t nameLength, const uint8_t* xml, size_t xmlLength, wxk_String** error) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_XmlResource_Unload(const char16_t* name, size_t nameLength) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_XmlResource_LoadObject(wxk_Window* parent, const char16_t* name, size_t nameLength, const char16_t* className, size_t classNameLength, wxk_String** error) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_XmlResource_GetId(const char16_t* name, size_t nameLength) WXK_NOEXCEPT;
+
 // The wxWidgets version, such as "wxWidgets 3.3.4".
 WXK_FUNCTION(wxk_String*) wxk_Version_GetString(void) WXK_NOEXCEPT;
 

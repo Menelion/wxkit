@@ -17,6 +17,7 @@
 
 	<ItemGroup Condition="'$(WxKitSamplesFromSource)' == 'true'">
 		<ProjectReference Include="$(MSBuildThisFileDirectory)../src/WxKit/WxKit.csproj" />
+		<ProjectReference Include="$(MSBuildThisFileDirectory)../src/WxKit.SourceGenerator/WxKit.SourceGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" Condition="'$(MSBuildProjectExtension)' == '.csproj'" />
 		<ProjectReference Include="$(MSBuildThisFileDirectory)../src/WxKit.FSharp/WxKit.FSharp.fsproj" Condition="'$(MSBuildProjectExtension)' == '.fsproj'" />
 		<None Include="$(WxKitNativeRoot)/$(RuntimeIdentifier)/shared/*.dll;$(WxKitNativeRoot)/$(RuntimeIdentifier)/shared/*.dylib" Link="%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
 		<!-- On Linux, a sample with a web view takes the shared library built with one. -->
