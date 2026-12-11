@@ -12,6 +12,7 @@ namespace WxKit;
 public abstract unsafe class EvtHandler {
 	private WxkEvtHandler* _native;
 	private Dictionary<(int Type, int Id, int LastId), EventSlot>? _slots;
+	private CancellationTokenSource? _disposedSource;
 
 	// Every constructor that creates a native object checks the thread before it does, not here,
 	// since by the time this runs the object would already exist on the wrong thread.
@@ -43,6 +44,31 @@ public abstract unsafe class EvtHandler {
 	/// don't raise it.
 	/// </remarks>
 	public event EventHandler? Disposed;
+
+	/// <summary>
+	/// A token that is canceled as wxWidgets destroys the object, just before
+	/// <see cref="Disposed"/> is raised, or that is canceled already if it has. Give it to the work
+	/// an event handler awaits, so that the work stops when its window goes away, rather than
+	/// finishing and then using the window. An <see cref="OperationCanceledException"/> for this
+	/// token that gets back to the event loop, such as from an <c>async</c> event handler, is not
+	/// reported to <see cref="Application.UnhandledException"/>: the work was only for the object.
+	/// </summary>
+	/// <example>
+	/// <code>
+	/// button.Click += async (_, _) => {
+	/// 	string text = await http.GetStringAsync(address, frame.DisposedToken);
+	/// 	status.Label = text;
+	/// };
+	/// </code>
+	/// </example>
+	public CancellationToken DisposedToken {
+		get {
+			Application.VerifyAccess();
+			if (_native is null) return QuietCancellation.Canceled;
+			_disposedSource ??= QuietCancellation.CreateSource();
+			return _disposedSource.Token;
+		}
+	}
 
 	// The same handle, for code that passes another object's to the shim, which Handle cannot give.
 	internal WxkEvtHandler* NativeHandler => Handle;
@@ -119,9 +145,13 @@ public abstract unsafe class EvtHandler {
 		_native = null;
 		_slots = null;
 		OnDestroyed();
+		CancellationTokenSource? disposedSource = _disposedSource;
+		_disposedSource = null;
 		EventHandler? disposed = Disposed;
 		Disposed = null;
-		if (raise) disposed?.Invoke(this, EventArgs.Empty);
+		if (!raise) return;
+		if (disposedSource is not null) QuietCancellation.Cancel(disposedSource);
+		disposed?.Invoke(this, EventArgs.Empty);
 	}
 
 	/// <summary>Runs once wxWidgets has destroyed the object, so derived classes can mark what it owned as gone too.</summary>

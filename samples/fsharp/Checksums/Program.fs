@@ -1,7 +1,7 @@
 // The Checksums sample in F#: work on another thread, with a progress dialog. The sample hashes a
-// folder's files on a thread pool thread, so the window keeps responding, and the dialog, updated
-// through Progress on the GUI thread, shows how far it is and can cancel it. Each file's hash is a
-// Result, which holds why it couldn't be read when it couldn't.
+// folder's files on a thread pool thread, so the window keeps responding, and
+// ProgressDialog.RunAsync, which the hashing reports to from there, shows how far it is and can
+// cancel it. Each file's hash is a Result, which holds why it couldn't be read when it couldn't.
 open System
 open WxKit
 open Checksums

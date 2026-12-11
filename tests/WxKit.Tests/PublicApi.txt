@@ -2004,6 +2004,7 @@ static class WxKit.EventType
 sealed class WxKit.EventType`1<TEventArgs>
     int Value { get; }
 abstract class WxKit.EvtHandler
+    CancellationToken DisposedToken { get; }
     bool IsDisposed { get; }
     event EventHandler? Disposed
     void Bind<TEventArgs>(EventType<TEventArgs> type, EventHandler<TEventArgs> handler)
@@ -4291,6 +4292,7 @@ class WxKit.ProgressDialog : Dialog
     bool Update(int value, string message = "")
     int Range { get; set; }
     int Value { get; }
+    static Task<bool> RunAsync(string title, string message, Func<IProgress<ProgressUpdate>, CancellationToken, Task> work, Window? parent = null, int maximum = 100, ProgressDialogStyle style = ProgressDialogStyle.CanAbort | ProgressDialogStyle.AppModal | ProgressDialogStyle.AutoHide, CancellationToken cancellation = default)
     string Message { get; }
     void Resume()
 [Flags] enum WxKit.ProgressDialogStyle : int
@@ -4303,6 +4305,18 @@ class WxKit.ProgressDialog : Dialog
     None = 0
     RemainingTime = 64
     Smooth = 32
+readonly record struct WxKit.ProgressUpdate : IEquatable<ProgressUpdate>
+    ProgressUpdate(int? Value, string? Message = null)
+    bool Equals(ProgressUpdate other)
+    int? Value { get; init; }
+    override bool Equals(object obj)
+    override int GetHashCode()
+    override string ToString()
+    static ProgressUpdate op_Implicit(int value)
+    static bool op_Equality(ProgressUpdate left, ProgressUpdate right)
+    static bool op_Inequality(ProgressUpdate left, ProgressUpdate right)
+    string? Message { get; init; }
+    void Deconstruct(out int? Value, out string? Message)
 class WxKit.PropertySheetDialog : Dialog
     BookCtrlBase? BookCtrl { get; set; }
     PropertySheetDialog(Window? parent, string title, int id = -1, Point? position = null, Size? size = null, DialogStyle style = DialogStyle.Default)
