@@ -88,19 +88,21 @@ bool Request(int32_t kind, const wxArrayString& items) {
 // The application's names, as .NET sets them, which may be before it runs: its name, the name it
 // shows, its vendor's, and the name its vendor shows. An empty one is wxWidgets' default, which
 // setting it to empty goes back to.
-wxString names[4];
+wxString names[5];
 
 void ApplyName(int32_t kind) {
 	if (wxTheApp == nullptr) return;
 	const wxString& name = names[kind];
 	switch (kind) {
 	case WXK_APP_NAME:
-		wxTheApp->SetAppName(name);
+	case WXK_APP_ID:
+		if (kind == WXK_APP_NAME) wxTheApp->SetAppName(name);
+		else wxTheApp->SetClassName(name);
 #ifdef __WXGTK__
-		// GTK names the application's windows after its program name, which is what a desktop
-		// matches to the application's .desktop file, such as its Wayland app_id. The shim gives
-		// GTK no command line to take it from.
-		g_set_prgname(wxTheApp->GetAppName().utf8_str());
+		// X11 names a window's class after GTK's program name, which the shim gives GTK no command
+		// line to take, so it is the application's ID, or else its name. wxWidgets gives Wayland
+		// the ID itself.
+		g_set_prgname((names[WXK_APP_ID].empty() ? wxTheApp->GetAppName() : names[WXK_APP_ID]).utf8_str());
 #endif
 		break;
 	case WXK_APP_DISPLAY_NAME:
@@ -236,7 +238,10 @@ WXK_FUNCTION(int32_t) wxk_App_Run(wxk_AppInitCallback onInit, void* userdata) no
 #ifdef __WXGTK__
 		KeepGLibFromResettingSigChld();
 #endif
-		wxApp::SetInstance(new App(onInit, userdata));
+		App* app = new App(onInit, userdata);
+		// wxMSW gives Windows the ID as it initializes, before OnInit, which is too late for it.
+		app->SetClassName(names[WXK_APP_ID]);
+		wxApp::SetInstance(app);
 		int argc = 0;
 		char* argv[] = {nullptr};
 		return static_cast<int32_t>(wxEntry(argc, argv));
@@ -301,7 +306,7 @@ WXK_FUNCTION(void) wxk_App_SetAutomaticTabbing(uint8_t enable) noexcept {
 
 WXK_FUNCTION(void) wxk_App_SetName(int32_t kind, const char16_t* name, size_t nameLength) noexcept {
 	wxk::Guard([&] {
-		if (kind < 0 || kind > 3) return;
+		if (kind < 0 || kind > 4) return;
 		names[kind] = wxk::FromUtf16(name, nameLength);
 		ApplyName(kind);
 	});
@@ -309,9 +314,11 @@ WXK_FUNCTION(void) wxk_App_SetName(int32_t kind, const char16_t* name, size_t na
 
 WXK_FUNCTION(wxk_String*) wxk_App_GetName(int32_t kind) noexcept {
 	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* {
-		if (kind < 0 || kind > 3) return nullptr;
+		if (kind < 0 || kind > 4) return nullptr;
 		if (wxTheApp == nullptr) return wxk::ToUtf16(names[kind]);
 		switch (kind) {
+		case WXK_APP_ID:
+			return wxk::ToUtf16(wxTheApp->GetClassName());
 		case WXK_APP_NAME:
 			return wxk::ToUtf16(wxTheApp->GetAppName());
 		case WXK_APP_DISPLAY_NAME:

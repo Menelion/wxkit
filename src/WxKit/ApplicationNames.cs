@@ -9,15 +9,30 @@ public unsafe partial class Application {
 		DisplayName = 1,
 		VendorName = 2,
 		VendorDisplayName = 3,
+		Id = 4,
 	}
 
 	/// <summary>
-	/// The application's name, without spaces, such as "TextEditor", or on Linux its desktop
-	/// ID, such as "com.example.TextEditor", which is its <c>.desktop</c> file's name without
-	/// <c>.desktop</c>. On Linux, it is GTK's program name, which the desktop matches to that file,
-	/// as Wayland's app_id and X11's WM_CLASS, to give the windows the application's icon and group
-	/// them. Set it before the application makes its first window, such as before it runs.
-	/// Defaults to the executable's name. macOS names the application from its bundle, whatever this says.
+	/// The application's ID, such as "com.example.TextEditor", which the system groups its windows
+	/// by, or empty, the default, for its executable's. On Windows it is the AppUserModelID, which
+	/// the taskbar groups windows by, and toasts and the <see cref="JumpList"/> belong to, so set
+	/// it before the application runs. Windows then no longer keeps the shell's recent files of the
+	/// application itself, though <see cref="JumpList.AddToRecent"/> still adds to them. On Linux it
+	/// is Wayland's app_id and X11's window class, which the desktop matches to the application's
+	/// <c>.desktop</c> file, named the same with <c>.desktop</c> after it, for its icon and to group
+	/// its windows. Set it before the application makes its first window. macOS goes by its
+	/// bundle's identifier, whatever this says. Wraps SetClassName.
+	/// </summary>
+	public static string Id {
+		get => GetName(NameKind.Id);
+		set => SetName(NameKind.Id, value);
+	}
+
+	/// <summary>
+	/// The application's name, without spaces, such as "TextEditor", which wxWidgets goes by, and
+	/// on Linux X11 names the application's windows after, unless <see cref="Id"/> is set. Set it
+	/// before the application makes its first window. Defaults to the executable's name. macOS
+	/// names the application from its bundle, whatever this says.
 	/// </summary>
 	public static string Name {
 		get => GetName(NameKind.Name) is { Length: > 0 } name ? name : Path.GetFileNameWithoutExtension(Environment.ProcessPath) ?? "";

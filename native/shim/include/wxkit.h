@@ -204,6 +204,8 @@ WXK_FUNCTION(void) wxk_App_SetAutomaticTabbing(uint8_t enable) WXK_NOEXCEPT;
 #define WXK_APP_DISPLAY_NAME 1
 #define WXK_APP_VENDOR_NAME 2
 #define WXK_APP_VENDOR_DISPLAY_NAME 3
+// Its ID, such as "com.example.TextEditor", which only applies before it runs on Windows.
+#define WXK_APP_ID 4
 // Sets one of the application's names, before it runs or while it does. Empty is wxWidgets' default.
 WXK_FUNCTION(void) wxk_App_SetName(int32_t kind, const char16_t* name, size_t nameLength) WXK_NOEXCEPT;
 // One of the application's names, as wxWidgets has it while it runs, or as it was set before.

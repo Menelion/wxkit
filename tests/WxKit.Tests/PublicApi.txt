@@ -317,6 +317,7 @@ class WxKit.Application
     static event EventHandler? NewDocumentRequested
     static int Run(Action onInit)
     static string DisplayName { get; set; }
+    static string Id { get; set; }
     static string Name { get; set; }
     static string VendorDisplayName { get; set; }
     static string VendorName { get; set; }
