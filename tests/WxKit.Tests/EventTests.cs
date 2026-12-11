@@ -313,8 +313,91 @@ public class EventTests {
 		Assert.Equal(0, Win32.FirstVisibleLine(text));
 	});
 
+	// wxGTK keeps a text control's scroll bar only for ScrollLines and ScrollPages, and raises no
+	// scroll event as it moves, and macOS raises none for a text control either.
+	[Fact]
+	public Task RaisesNoScrollEventForATextControlOnLinuxOrMacOS() => Gui.WithFrame(async frame => {
+		Assert.SkipWhen(OperatingSystem.IsWindows(), "On Windows, a text control's scroll bar raises the scroll events.");
+		TextCtrl text = LongText(frame);
+		List<string> scrolls = RecordScrolls(text);
+		if (OperatingSystem.IsLinux()) {
+			// GTK lays out the text's lines over the next moments, and its scroll bar has a range once it has.
+			await Gui.WaitUntil(() => text.GetScrollRange(Orientation.Vertical) > text.GetScrollThumb(Orientation.Vertical));
+			Assert.True(text.ScrollLines(3));
+			Assert.True(text.ScrollPages(1));
+		} else {
+			text.ScrollLines(3);
+			text.ScrollPages(1);
+		}
+		text.AppendText("\nThe end");
+		text.ShowPosition(0);
+		await Task.Delay(100);
+		Assert.Empty(scrolls);
+	});
+
+	// A ScrolledWindow's scroll bar is its own. Windows sends it a WM_VSCROLL for each line
+	// ScrollLines scrolls, and wxGTK raises one event for each move of the scroll bar: a line or a
+	// page if it moved by exactly one, and a thumb track otherwise.
+	[Fact]
+	public Task RaisesScrollEventsAsAScrolledWindowScrolls() => Gui.WithFrame(frame => {
+		ScrolledWindow window = LongPanel(frame);
+		List<string> scrolls = RecordScrolls(window);
+		window.ScrollLines(1);
+		Assert.SkipWhen(OperatingSystem.IsMacOS(), "macOS raises no scroll event for ScrollLines.");
+		Assert.Equal(["LineDown"], scrolls);
+		Assert.Equal(1, window.ViewStart.Y);
+		Assert.True(window.ScrollPages(1));
+		Assert.Equal(["LineDown", "PageDown"], scrolls);
+		Assert.True(window.ViewStart.Y > 1);
+		scrolls.Clear();
+		Assert.True(window.ScrollLines(3));
+		Assert.Equal(OperatingSystem.IsWindows() ? ["LineDown", "LineDown", "LineDown"] : ["ThumbTrack"], scrolls);
+	});
+
+	// A handler that doesn't skip the event keeps the window from scrolling. GTK has moved the
+	// scroll bar before wxWidgets raises the event, so on Linux the scroll bar moves anyway.
+	[Fact]
+	public Task KeepsAScrolledWindowFromScrollingUnlessTheScrollEventIsSkipped() => Gui.WithFrame(frame => {
+		Assert.SkipWhen(OperatingSystem.IsMacOS(), "macOS raises no scroll event for ScrollLines.");
+		ScrolledWindow window = LongPanel(frame);
+		List<string> scrolls = RecordScrolls(window, skip: false);
+		window.ScrollLines(1);
+		Assert.Equal(["LineDown"], scrolls);
+		Assert.Equal(0, window.ViewStart.Y);
+		Assert.Equal(OperatingSystem.IsLinux() ? 1 : 0, window.GetScrollPosition(Orientation.Vertical));
+	});
+
+	// A panel 300 rows of 10 pixels high, which its frame shows 30 of.
+	internal static ScrolledWindow LongPanel(Frame frame) {
+		frame.ClientSize = new Size(400, 300);
+		ScrolledWindow window = new(frame);
+		window.SetScrollRate(10, 10);
+		window.VirtualSize = new Size(400, 3000);
+		frame.Layout();
+		frame.Show();
+		return window;
+	}
+
+	// The scroll events a window raises, by name, each skipped unless skip is false.
+	internal static List<string> RecordScrolls(Window window, bool skip = true) {
+		List<string> scrolls = [];
+		void Record(string name, ScrollWinEventArgs e) {
+			scrolls.Add(name);
+			if (skip) e.Skip();
+		}
+		window.ScrollWinTop += (_, e) => Record("Top", e);
+		window.ScrollWinBottom += (_, e) => Record("Bottom", e);
+		window.ScrollWinLineUp += (_, e) => Record("LineUp", e);
+		window.ScrollWinLineDown += (_, e) => Record("LineDown", e);
+		window.ScrollWinPageUp += (_, e) => Record("PageUp", e);
+		window.ScrollWinPageDown += (_, e) => Record("PageDown", e);
+		window.ScrollWinThumbTrack += (_, e) => Record("ThumbTrack", e);
+		window.ScrollWinThumbRelease += (_, e) => Record("ThumbRelease", e);
+		return scrolls;
+	}
+
 	// A Rich2 control of 300 lines, more than its frame shows, as an editor's text is.
-	private static TextCtrl LongText(Frame frame) {
+	internal static TextCtrl LongText(Frame frame) {
 		frame.ClientSize = new Size(400, 300);
 		TextCtrl text = new(frame, string.Join("\n", Enumerable.Range(1, 300).Select(static line => $"Line {line}")), style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.DontWrap);
 		// A frame's only child fills it as the frame lays it out.

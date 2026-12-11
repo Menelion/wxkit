@@ -144,6 +144,44 @@ public partial class InputTests {
 		await Gui.WaitUntil(() => lineDowns == 1, Wait);
 	});
 
+	// Page Down scrolls a multi-line text control, which scrolls itself for the keyboard without
+	// a scroll event: RichEdit on Windows, and GtkTextView on Linux, whose scroll bar wxGTK raises
+	// none for.
+	[Fact]
+	public Task ScrollsATextControlFromTheKeyboardWithoutAScrollEvent() => Gui.WithFrame(async frame => {
+		TextCtrl text = EventTests.LongText(frame);
+		List<string> scrolls = EventTests.RecordScrolls(text);
+		bool pressed = false;
+		text.KeyDown += (_, e) => {
+			pressed = true;
+			e.Skip();
+		};
+		await Activate(frame, text);
+		// GTK lays out the text's lines over the next moments, and its scroll bar has a range once it has.
+		await Gui.WaitUntil(() => text.GetScrollRange(Orientation.Vertical) > text.GetScrollThumb(Orientation.Vertical), Wait);
+		Assert.True(UIActionSimulator.Char(KeyCode.PageDown));
+		await Probe(() => pressed);
+		await Gui.WaitUntil(() => text.GetScrollPosition(Orientation.Vertical) > 0, Wait);
+		Assert.Empty(scrolls);
+	});
+
+	// A ScrolledWindow scrolls for the keyboard itself, and raises the scroll event for the key first.
+	[Fact]
+	public Task ScrollsAScrolledWindowFromTheKeyboard() => Gui.WithFrame(async frame => {
+		ScrolledWindow window = EventTests.LongPanel(frame);
+		List<string> scrolls = EventTests.RecordScrolls(window);
+		bool pressed = false;
+		window.KeyDown += (_, e) => {
+			pressed = true;
+			e.Skip();
+		};
+		await Activate(frame, window);
+		Assert.True(UIActionSimulator.Char(KeyCode.PageDown));
+		await Probe(() => pressed);
+		await Gui.WaitUntil(() => window.ViewStart.Y > 0, Wait);
+		Assert.Equal(["PageDown"], scrolls);
+	});
+
 	// Shows the frame and focuses the window the input is for, or skips the test when the system
 	// will not make the frame active, as it only lets the foreground application take it.
 	private static async Task Activate(Frame frame, Window focus) {
