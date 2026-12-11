@@ -93,8 +93,9 @@ internal static class Windows {
 			.NullableParameter("SetTmpDefaultItem", "win")
 			// Only wxUniversal has these, though the documentation does not mark them for one port.
 			.Ignore("UseNativeDecorations", "UseNativeDecorationsByDefault", "IsUsingNativeDecorations")
+			// SystemMenu is written by hand, to say which ids Windows reports.
 			.Guard("defined(__WXMSW__)", "MSWGetSystemMenu")
-			.Property("MswSystemMenu", "MSWGetSystemMenu")
+			.Internal("MSWGetSystemMenu")
 			.ParameterEnum("ShowFullScreen", "style", "FullScreenStyle")
 			.ParameterEnum("EnableFullScreenView", "style", "FullScreenStyle")
 			.ParameterEnum("RequestUserAttention", "flags", "UserAttention")
@@ -133,8 +134,10 @@ internal static class Windows {
 			.NullableParameter("SetStatusBar", "statusBar")
 			.NullableParameter("SetToolBar", "toolBar")
 			.ParameterName("SetStatusWidths", "widths_field", "widths")
-			.Internal("SetMenuBar")
-			.Ignore("GetMenuBar", "OnCreateStatusBar", "OnCreateToolBar")
+			// MenuBar is written by hand, which gets the menu bar from wxWidgets when WxKit didn't set
+			// it, as for a frame made from XRC.
+			.Internal("SetMenuBar", "GetMenuBar")
+			.Ignore("OnCreateStatusBar", "OnCreateToolBar")
 			.ParameterEnum("CreateToolBar", "style", "ToolBarStyle")
 			.ParameterEnum("CreateStatusBar", "style", "StatusBarStyle"));
 		tweaks.Class("wxPanel");

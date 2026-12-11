@@ -199,6 +199,62 @@ WXK_FUNCTION(void) wxk_App_SetRequestCallback(wxk_AppRequestCallback callback) W
 // Whether macOS puts the application's windows in tabs, now and once it launches. Does nothing elsewhere.
 WXK_FUNCTION(void) wxk_App_SetAutomaticTabbing(uint8_t enable) WXK_NOEXCEPT;
 
+// The application's names: its name, the name it shows, its vendor's, and the name its vendor shows.
+#define WXK_APP_NAME 0
+#define WXK_APP_DISPLAY_NAME 1
+#define WXK_APP_VENDOR_NAME 2
+#define WXK_APP_VENDOR_DISPLAY_NAME 3
+// Its ID, such as "com.example.TextEditor", which only applies before it runs on Windows.
+#define WXK_APP_ID 4
+// Sets one of the application's names, before it runs or while it does. Empty is wxWidgets' default.
+WXK_FUNCTION(void) wxk_App_SetName(int32_t kind, const char16_t* name, size_t nameLength) WXK_NOEXCEPT;
+// One of the application's names, as wxWidgets has it while it runs, or as it was set before.
+WXK_FUNCTION(wxk_String*) wxk_App_GetName(int32_t kind) WXK_NOEXCEPT;
+
+// Windows' jump list, of the application's taskbar button
+
+#define WXK_JUMP_LIST_TASK 0
+#define WXK_JUMP_LIST_SEPARATOR 1
+#define WXK_JUMP_LIST_FILE 2
+#define WXK_JUMP_LIST_SHOW_RECENT 1
+#define WXK_JUMP_LIST_SHOW_FREQUENT 2
+// An item of a jump list, in the tasks, when category is -1, or in the custom category of that
+// index. Its strings are offsets and lengths into one text, empty when the length is 0.
+typedef struct wxk_JumpListItem {
+	int32_t category;
+	int32_t type;
+	int32_t iconIndex;
+	int32_t title;
+	int32_t titleLength;
+	int32_t path;
+	int32_t pathLength;
+	int32_t arguments;
+	int32_t argumentsLength;
+	int32_t tooltip;
+	int32_t tooltipLength;
+	int32_t iconPath;
+	int32_t iconPathLength;
+} wxk_JumpListItem;
+// Replaces the application's jump list with its tasks, its custom categories, whose titles are
+// offset and length pairs into text, and the system's recent and frequent categories that flags
+// names. Returns 0 elsewhere than Windows.
+WXK_FUNCTION(uint8_t) wxk_JumpList_Set(const char16_t* text, const wxk_JumpListItem* items, size_t itemCount, const int32_t* categoryTitles, size_t categoryCount, uint32_t flags) WXK_NOEXCEPT;
+// Tells Windows that the application opened a file, for its recent and frequent categories. Does nothing elsewhere.
+WXK_FUNCTION(void) wxk_JumpList_AddToRecent(const char16_t* path, size_t pathLength) WXK_NOEXCEPT;
+
+// A top-level window's geometry, as wxWidgets' SaveGeometry gives it: "name=value" lines, or null
+// when it can't. Restoring takes the same, and is 0 when nothing in it could be applied.
+WXK_FUNCTION(wxk_String*) wxk_TopLevelWindow_SaveGeometry(wxk_Window* window) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_TopLevelWindow_RestoreGeometry(wxk_Window* window, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
+
+// XRC: wxXmlResource's resources, loaded from a document's bytes under a name, which unloads them,
+// the object a resource names, made with its children, and the id XRCID gives a name. What
+// wxWidgets logged as loading or making failed is given as the error, rather than shown.
+WXK_FUNCTION(uint8_t) wxk_XmlResource_Load(const char16_t* name, size_t nameLength, const uint8_t* xml, size_t xmlLength, wxk_String** error) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_XmlResource_Unload(const char16_t* name, size_t nameLength) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_XmlResource_LoadObject(wxk_Window* parent, const char16_t* name, size_t nameLength, const char16_t* className, size_t classNameLength, wxk_String** error) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_XmlResource_GetId(const char16_t* name, size_t nameLength) WXK_NOEXCEPT;
+
 // The wxWidgets version, such as "wxWidgets 3.3.4".
 WXK_FUNCTION(wxk_String*) wxk_Version_GetString(void) WXK_NOEXCEPT;
 

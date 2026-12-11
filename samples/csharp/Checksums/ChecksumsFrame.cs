@@ -45,25 +45,21 @@ internal sealed class ChecksumsFrame : Frame {
 		Array.Sort(files, StringComparer.CurrentCulture);
 		_compute.IsEnabled = false;
 		_results.Clear();
-		using CancellationTokenSource cancel = new();
-		using ProgressDialog progress = new("Checksums", "Starting...", Math.Max(files.Length, 1), this, ProgressDialogStyle.AppModal | ProgressDialogStyle.CanAbort | ProgressDialogStyle.ElapsedTime | ProgressDialogStyle.RemainingTime);
-		bool done = false;
-		// Progress<T> runs its handler on the thread that made it, this one, through WxKit's
-		// synchronization context, so the handler can update the dialog. One that comes after the
-		// work is done is ignored, since the dialog is gone by then.
-		Progress<(int Done, string Name)> reporter = new(report => {
-			if (!done && !progress.Update(report.Done, $"Hashing {report.Name}")) cancel.Cancel();
-		});
-		try {
-			List<Checksum> sums = await Task.Run(() => Checksum.Compute(files, reporter, cancel.Token), cancel.Token);
-			foreach (Checksum sum in sums) _results.Append(sum.ToString());
-			int failed = sums.Count(static sum => sum.Error is not null);
-			SetStatusText(failed == 0 ? $"{sums.Count} files hashed" : $"{sums.Count} files, {failed} of which could not be read");
-		} catch (OperationCanceledException) {
+		List<Checksum> sums = [];
+		// The dialog shows the progress the hashing reports from the thread pool, and its Cancel
+		// button, or closing this window, cancels the token the hashing stops for.
+		bool finished = await ProgressDialog.RunAsync("Checksums", "Starting...", async (progress, cancellation) => {
+			sums = await Task.Run(() => Checksum.Compute(files, progress, cancellation), cancellation);
+		}, this, Math.Max(files.Length, 1), ProgressDialogStyle.AppModal | ProgressDialogStyle.CanAbort | ProgressDialogStyle.ElapsedTime | ProgressDialogStyle.RemainingTime);
+		// The dialog was canceled as this window closed, which leaves nothing to show the result in.
+		if (IsDisposed) return;
+		_compute.IsEnabled = true;
+		if (!finished) {
 			SetStatusText("Canceled");
-		} finally {
-			done = true;
-			_compute.IsEnabled = true;
+			return;
 		}
+		foreach (Checksum sum in sums) _results.Append(sum.ToString());
+		int failed = sums.Count(static sum => sum.Error is not null);
+		SetStatusText(failed == 0 ? $"{sums.Count} files hashed" : $"{sums.Count} files, {failed} of which could not be read");
 	}
 }

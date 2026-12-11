@@ -3451,6 +3451,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* FrameNew(WxkWindow* parent, int id, char* title, nuint titleLength, Point position, Size size, long style);
 
+	[LibraryImport(Library, EntryPoint = "wxk_Frame_GetMenuBar")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkWindow* FrameGetMenuBar(WxkWindow* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Frame_SetMenuBar")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void FrameSetMenuBar(WxkWindow* self, WxkWindow* menuBar);
@@ -11903,6 +11907,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ToolbookEnablePageWindowBool(WxkWindow* self, WxkWindow* page, byte enable);
 
+	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_MSWGetSystemMenu")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkMenu* TopLevelWindowMSWGetSystemMenu(WxkWindow* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_CenterOnScreen")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void TopLevelWindowCenterOnScreen(WxkWindow* self, int direction);
@@ -11942,10 +11950,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_ShowFullScreen")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte TopLevelWindowShowFullScreen(WxkWindow* self, byte show, long style);
-
-	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_MSWGetSystemMenu")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkMenu* TopLevelWindowMSWGetSystemMenu(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_IsIconized")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

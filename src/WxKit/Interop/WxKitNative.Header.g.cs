@@ -40,6 +40,48 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void AppSetAutomaticTabbing(byte enable);
 
+	[LibraryImport(Library, EntryPoint = "wxk_App_SetName")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void AppSetName(int kind, char* name, nuint nameLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_App_GetName")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkString* AppGetName(int kind);
+
+	// Windows' jump list, of the application's taskbar button
+
+	[LibraryImport(Library, EntryPoint = "wxk_JumpList_Set")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte JumpListSet(char* text, WxkJumpListItem* items, nuint itemCount, int* categoryTitles, nuint categoryCount, uint flags);
+
+	[LibraryImport(Library, EntryPoint = "wxk_JumpList_AddToRecent")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void JumpListAddToRecent(char* path, nuint pathLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_SaveGeometry")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkString* TopLevelWindowSaveGeometry(WxkWindow* window);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_RestoreGeometry")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte TopLevelWindowRestoreGeometry(WxkWindow* window, char* text, nuint textLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_XmlResource_Load")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte XmlResourceLoad(char* name, nuint nameLength, byte* xml, nuint xmlLength, WxkString** error);
+
+	[LibraryImport(Library, EntryPoint = "wxk_XmlResource_Unload")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte XmlResourceUnload(char* name, nuint nameLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_XmlResource_LoadObject")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* XmlResourceLoadObject(WxkWindow* parent, char* name, nuint nameLength, char* className, nuint classNameLength, WxkString** error);
+
+	[LibraryImport(Library, EntryPoint = "wxk_XmlResource_GetId")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int XmlResourceGetId(char* name, nuint nameLength);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Version_GetString")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* VersionGetString();

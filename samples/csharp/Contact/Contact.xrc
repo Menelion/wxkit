@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A contact form, as a designer such as wxFormBuilder writes one. Each label comes just before the
+     control it names, so a screen reader names the control after it, and the tab order follows. -->
+<resource xmlns="http://www.wxwidgets.org/wxxrc" version="2.5.3.0">
+	<object class="wxFrame" name="contact_frame">
+		<title>Contact Us</title>
+		<size>460,380</size>
+		<centered>1</centered>
+		<object class="wxMenuBar">
+			<object class="wxMenu">
+				<label>&amp;File</label>
+				<object class="wxMenuItem" name="wxID_EXIT" />
+			</object>
+			<object class="wxMenu">
+				<label>&amp;Help</label>
+				<object class="wxMenuItem" name="about_item">
+					<label>&amp;About Contact\tF1</label>
+				</object>
+			</object>
+		</object>
+		<object class="wxPanel" name="m_panel">
+			<object class="wxBoxSizer">
+				<orient>wxVERTICAL</orient>
+				<object class="sizeritem">
+					<flag>wxLEFT|wxRIGHT|wxTOP</flag>
+					<border>5</border>
+					<object class="wxStaticText">
+						<label>&amp;Name:</label>
+					</object>
+				</object>
+				<object class="sizeritem">
+					<flag>wxEXPAND|wxALL</flag>
+					<border>5</border>
+					<object class="wxTextCtrl" name="m_name" />
+				</object>
+				<object class="sizeritem">
+					<flag>wxLEFT|wxRIGHT|wxTOP</flag>
+					<border>5</border>
+					<object class="wxStaticText">
+						<label>&amp;Topic:</label>
+					</object>
+				</object>
+				<object class="sizeritem">
+					<flag>wxEXPAND|wxALL</flag>
+					<border>5</border>
+					<object class="wxChoice" name="m_topic">
+						<content>
+							<item>A question</item>
+							<item>A bug</item>
+							<item>An idea</item>
+						</content>
+						<selection>0</selection>
+					</object>
+				</object>
+				<object class="sizeritem">
+					<flag>wxLEFT|wxRIGHT|wxTOP</flag>
+					<border>5</border>
+					<object class="wxStaticText">
+						<label>&amp;Message:</label>
+					</object>
+				</object>
+				<object class="sizeritem">
+					<option>1</option>
+					<flag>wxEXPAND|wxALL</flag>
+					<border>5</border>
+					<object class="wxTextCtrl" name="m_message">
+						<style>wxTE_MULTILINE</style>
+					</object>
+				</object>
+				<object class="sizeritem">
+					<flag>wxALL</flag>
+					<border>5</border>
+					<object class="wxCheckBox" name="m_reply">
+						<label>&amp;Reply to me</label>
+						<checked>1</checked>
+					</object>
+				</object>
+				<object class="sizeritem">
+					<flag>wxALL</flag>
+					<border>5</border>
+					<object class="wxButton" name="m_send">
+						<label>&amp;Send</label>
+						<default>1</default>
+						<enabled>0</enabled>
+					</object>
+				</object>
+			</object>
+		</object>
+	</object>
+</resource>

@@ -70,6 +70,6 @@ A call goes down the layers: `button.Label = "Save"` pins the string and calls `
 
 ## What is left
 
-- Optional libraries beyond the styled text control and the web view, in the order [Open questions](open-questions.md) suggests, and XRC last.
+- Optional libraries beyond the styled text control, the web view, and XRC, in the order [Open questions](open-questions.md) suggests.
 - Dragging data other than files.
 - Disk images and notarization as part of a macOS publish, which the docs give the commands for today.

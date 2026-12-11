@@ -210,6 +210,7 @@ On Windows, if publishing fails with "'vswhere.exe' is not recognized", add `%Pr
 - The [text editor sample](../samples/csharp/Editor/EditorFrame.cs) is a frame of its own class, with files opened and saved without blocking, find and replace, fonts, word wrap, and printing.
 - The [settings sample](../samples/csharp/Settings/SettingsDialog.cs) is a settings dialog with a notebook of pages, a grid bag layout, pickers, a scrolled page, and a validator. It's translated into German.
 - The [checklist sample](../samples/csharp/Checklist/ChecklistControl.cs) is a control that draws itself, and describes itself to screen readers on Windows, macOS, and Linux.
+- The [contact sample](../samples/csharp/Contact/ContactWindow.cs) is a form described in XRC, as a designer such as wxFormBuilder writes one. `[Xrc("Contact.xrc", "contact_frame")]` on a partial class has WxKit's source generator write the rest of it: a `Create` method, and each named control as a property of its type.
 - [Translating an application](translating.md) shows how to translate your text, and have wxWidgets' own text follow the same language.
 - The [managed API](design/managed-api.md) explains how WxKit maps wxWidgets to .NET: naming, object lifetimes, events, threading, and accessibility.
 - [Building and packaging](design/building-and-packaging.md) covers Native AOT, static linking, and macOS app bundles in depth.

@@ -41,31 +41,29 @@ type ChecksumsFrame() as this =
             | Ok files ->
                 compute.IsEnabled <- false
                 results.Clear()
-                use cancel = new CancellationTokenSource()
                 let style =
                     ProgressDialogStyle.AppModal ||| ProgressDialogStyle.CanAbort ||| ProgressDialogStyle.ElapsedTime ||| ProgressDialogStyle.RemainingTime
-                use progress = new ProgressDialog("Checksums", "Starting...", max files.Length 1, this, style)
-                let finished = ref false
-                // Progress runs its handler on the thread that made it, this one, through WxKit's
-                // synchronization context, so the handler can update the dialog. One that comes
-                // after the work is done is ignored, since the dialog is gone by then.
-                let reporter =
-                    Progress<int * string>(fun (count, name) ->
-                        if not finished.Value && not (progress.Update(count, $"Hashing {name}")) then
-                            cancel.Cancel())
-                try
-                    try
-                        let! sums = Task.Run((fun () -> Checksum.compute files reporter cancel.Token), cancel.Token)
+                let mutable sums = []
+                // The dialog shows the progress the hashing reports from the thread pool, and its
+                // Cancel button, or closing this window, cancels the token the hashing stops for.
+                let! finished =
+                    ProgressDialog.RunAsync("Checksums", "Starting...", (fun progress cancellation ->
+                        task {
+                            let! computed = Task.Run((fun () -> Checksum.compute files progress cancellation), cancellation)
+                            sums <- computed
+                        } :> Task), this, max files.Length 1, style)
+                // The dialog was canceled as this window closed, which leaves nothing to show the
+                // result in.
+                if not this.IsDisposed then
+                    compute.IsEnabled <- true
+                    if not finished then
+                        this.SetStatusText "Canceled"
+                    else
                         for sum in sums do
                             results.Append(Checksum.describe sum) |> ignore
                         match sums |> List.filter (fun sum -> Result.isError sum.Hash) |> List.length with
                         | 0 -> this.SetStatusText $"{sums.Length} files hashed"
                         | failed -> this.SetStatusText $"{sums.Length} files, {failed} of which could not be read"
-                    with :? OperationCanceledException ->
-                        this.SetStatusText "Canceled"
-                finally
-                    finished.Value <- true
-                    compute.IsEnabled <- true
         }
 
     do

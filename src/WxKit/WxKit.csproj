@@ -54,6 +54,12 @@
 		<InternalsVisibleTo Include="WxKit.Tests" />
 	</ItemGroup>
 
+	<!-- The source generator goes in the package as an analyzer, which only C# projects load. WxKit itself doesn't use it. -->
+	<ItemGroup>
+		<ProjectReference Include="../WxKit.SourceGenerator/WxKit.SourceGenerator.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
+		<None Include="../WxKit.SourceGenerator/bin/$(Configuration)/netstandard2.0/WxKit.SourceGenerator.dll" Pack="true" PackagePath="analyzers/dotnet/cs/" Visible="false" />
+	</ItemGroup>
+
 	<!-- The merge task is compiled by MSBuild in the consuming build, not as part of WxKit. -->
 	<ItemGroup>
 		<Compile Remove="build/**" />

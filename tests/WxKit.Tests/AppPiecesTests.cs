@@ -22,6 +22,26 @@ public class AppPiecesTests {
 	});
 
 	[Fact]
+	public Task SavesAndRestoresTheFileHistory() => Gui.Run(() => {
+		using FileHistory history = new(maxFiles: 3);
+		Menu recent = new();
+		history.UseMenu(recent);
+		Assert.Empty(history.Files);
+		history.AddFileToHistory("/a/one.txt");
+		history.AddFileToHistory("/a/two.txt");
+		Assert.Equal(["/a/two.txt", "/a/one.txt"], history.Files);
+		// Restoring keeps the order, leaves out a repeat and an empty name, and stops at the maximum.
+		history.Files = ["/b/new.txt", "/b/old.txt", "/b/new.txt", "", "/b/older.txt", "/b/oldest.txt"];
+		Assert.Equal(["/b/new.txt", "/b/old.txt", "/b/older.txt"], history.Files);
+		Assert.Equal(3, recent.ItemCount);
+		history.Files = [];
+		Assert.Empty(history.Files);
+		Assert.Equal(0, recent.ItemCount);
+		history.RemoveMenu(recent);
+		recent.Dispose();
+	});
+
+	[Fact]
 	public Task ShowsASplashScreenUntilItsTimeIsUp() => Gui.Run(async () => {
 		using Bitmap picture = new(60, 40);
 		SplashScreen splash = new(picture, SplashScreenFlags.CenterOnScreen | SplashScreenFlags.Timeout, TimeSpan.FromMilliseconds(200), null);

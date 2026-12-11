@@ -38,6 +38,7 @@ public unsafe partial class Application {
 	/// Raised on the GUI thread when an event handler, a posted action, or an <c>await</c>
 	/// continuation throws. Set <see cref="ApplicationExceptionEventArgs.Handled"/> to keep the
 	/// application running; otherwise the event loop ends and <see cref="Run()"/> rethrows the exception.
+	/// It is not raised for the cancellation of an <see cref="EvtHandler.DisposedToken"/>.
 	/// </summary>
 	public static event EventHandler<ApplicationExceptionEventArgs>? UnhandledException;
 
@@ -142,6 +143,7 @@ public unsafe partial class Application {
 	// An exception cannot unwind back through wxWidgets, so every callback from it catches what it
 	// can and reports it here.
 	internal static void ReportException(Exception error) {
+		if (QuietCancellation.Covers(error)) return;
 		Application? application = Current;
 		try {
 			ApplicationExceptionEventArgs args = new(error);
@@ -192,6 +194,7 @@ public unsafe partial class Application {
 			return exitCode;
 		} finally {
 			ObjectRegistry.Clear();
+			XmlResource.Forget();
 			self.Free();
 			SynchronizationContext.SetSynchronizationContext(previousContext);
 			_guiThreadId = 0;

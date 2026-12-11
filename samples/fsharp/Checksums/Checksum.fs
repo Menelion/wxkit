@@ -5,6 +5,7 @@ open System
 open System.IO
 open System.Security.Cryptography
 open System.Threading
+open WxKit
 
 /// A file's SHA-256, or why it couldn't be read.
 type Checksum = { Name: string; Hash: Result<string, string> }
@@ -24,10 +25,10 @@ let private hash (file: string) =
 
 /// Hashes the files in order, telling progress about each before it starts, and stopping between
 /// files once the token is canceled.
-let compute (files: string list) (progress: IProgress<int * string>) (token: CancellationToken) =
+let compute (files: string list) (progress: IProgress<ProgressUpdate>) (token: CancellationToken) =
     files
     |> List.mapi (fun index file ->
         token.ThrowIfCancellationRequested()
         let name = Path.GetFileName file
-        progress.Report((index, name))
+        progress.Report(ProgressUpdate(index, $"Hashing {name}"))
         { Name = name; Hash = hash file })

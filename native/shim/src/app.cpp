@@ -22,6 +22,8 @@ int gtk_widget_get_default_direction(void);
 void gtk_widget_set_default_direction(int direction);
 const char* glib_check_version(unsigned int major, unsigned int minor, unsigned int micro);
 void* g_child_watch_source_new(pid_t pid);
+void g_set_prgname(const char* name);
+void g_set_application_name(const char* name);
 }
 #endif
 
@@ -83,6 +85,43 @@ bool Request(int32_t kind, const wxArrayString& items) {
 }
 #endif
 
+// The application's names, as .NET sets them, which may be before it runs: its name, the name it
+// shows, its vendor's, and the name its vendor shows. An empty one is wxWidgets' default, which
+// setting it to empty goes back to.
+wxString names[5];
+
+void ApplyName(int32_t kind) {
+	if (wxTheApp == nullptr) return;
+	const wxString& name = names[kind];
+	switch (kind) {
+	case WXK_APP_NAME:
+	case WXK_APP_ID:
+		if (kind == WXK_APP_NAME) wxTheApp->SetAppName(name);
+		else wxTheApp->SetClassName(name);
+#ifdef __WXGTK__
+		// X11 names a window's class after GTK's program name, which the shim gives GTK no command
+		// line to take, so it is the application's ID, or else its name. wxWidgets gives Wayland
+		// the ID itself.
+		g_set_prgname((names[WXK_APP_ID].empty() ? wxTheApp->GetAppName() : names[WXK_APP_ID]).utf8_str());
+#endif
+		break;
+	case WXK_APP_DISPLAY_NAME:
+		wxTheApp->SetAppDisplayName(name);
+#ifdef __WXGTK__
+		g_set_application_name(wxTheApp->GetAppDisplayName().utf8_str());
+#endif
+		break;
+	case WXK_APP_VENDOR_NAME:
+		wxTheApp->SetVendorName(name);
+		break;
+	case WXK_APP_VENDOR_DISPLAY_NAME:
+		wxTheApp->SetVendorDisplayName(name);
+		break;
+	default:
+		break;
+	}
+}
+
 // The direction the application gives what has no window to take it from, such as a new frame or
 // a message box with no parent, or wxLayout_Default to follow the UI locale.
 wxLayoutDirection layoutDirection = wxLayout_Default;
@@ -104,6 +143,7 @@ public:
 
 	// wxApp::OnInit parses the command line, which belongs to .NET, so it is not called.
 	bool OnInit() override {
+		for (int32_t kind = 0; kind < 4; kind++) ApplyName(kind);
 #ifdef __WXGTK__
 		if (layoutDirection != wxLayout_Default) ApplyGtkDirection();
 #endif
@@ -198,7 +238,10 @@ WXK_FUNCTION(int32_t) wxk_App_Run(wxk_AppInitCallback onInit, void* userdata) no
 #ifdef __WXGTK__
 		KeepGLibFromResettingSigChld();
 #endif
-		wxApp::SetInstance(new App(onInit, userdata));
+		App* app = new App(onInit, userdata);
+		// wxMSW gives Windows the ID as it initializes, before OnInit, which is too late for it.
+		app->SetClassName(names[WXK_APP_ID]);
+		wxApp::SetInstance(app);
 		int argc = 0;
 		char* argv[] = {nullptr};
 		return static_cast<int32_t>(wxEntry(argc, argv));
@@ -258,5 +301,32 @@ WXK_FUNCTION(void) wxk_App_SetAutomaticTabbing(uint8_t enable) noexcept {
 #ifdef __WXOSX__
 		if (wxTheApp != nullptr) wxTheApp->OSXEnableAutomaticTabbing(automaticTabbing);
 #endif
+	});
+}
+
+WXK_FUNCTION(void) wxk_App_SetName(int32_t kind, const char16_t* name, size_t nameLength) noexcept {
+	wxk::Guard([&] {
+		if (kind < 0 || kind > 4) return;
+		names[kind] = wxk::FromUtf16(name, nameLength);
+		ApplyName(kind);
+	});
+}
+
+WXK_FUNCTION(wxk_String*) wxk_App_GetName(int32_t kind) noexcept {
+	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* {
+		if (kind < 0 || kind > 4) return nullptr;
+		if (wxTheApp == nullptr) return wxk::ToUtf16(names[kind]);
+		switch (kind) {
+		case WXK_APP_ID:
+			return wxk::ToUtf16(wxTheApp->GetClassName());
+		case WXK_APP_NAME:
+			return wxk::ToUtf16(wxTheApp->GetAppName());
+		case WXK_APP_DISPLAY_NAME:
+			return wxk::ToUtf16(wxTheApp->GetAppDisplayName());
+		case WXK_APP_VENDOR_NAME:
+			return wxk::ToUtf16(wxTheApp->GetVendorName());
+		default:
+			return wxk::ToUtf16(wxTheApp->GetVendorDisplayName());
+		}
 	});
 }

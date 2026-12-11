@@ -316,6 +316,11 @@ class WxKit.Application
     static event EventHandler<UrlRequestedEventArgs>? OpenUrlRequested
     static event EventHandler? NewDocumentRequested
     static int Run(Action onInit)
+    static string DisplayName { get; set; }
+    static string Id { get; set; }
+    static string Name { get; set; }
+    static string VendorDisplayName { get; set; }
+    static string VendorName { get; set; }
     static string WxWidgetsVersion { get; }
     static void Exit()
     static void Post(Action action)
@@ -1999,6 +2004,7 @@ static class WxKit.EventType
 sealed class WxKit.EventType`1<TEventArgs>
     int Value { get; }
 abstract class WxKit.EvtHandler
+    CancellationToken DisposedToken { get; }
     bool IsDisposed { get; }
     event EventHandler? Disposed
     void Bind<TEventArgs>(EventType<TEventArgs> type, EventHandler<TEventArgs> handler)
@@ -2096,6 +2102,7 @@ class WxKit.FileDirPickerEventArgs : CommandEventArgs
 class WxKit.FileHistory : NativeObject
     FileHistory(int maxFiles = 9, int idBase = 5051)
     FileHistoryMenuPathStyle MenuPathStyle { get; set; }
+    IReadOnlyList<string> Files { get; set; }
     int BaseId { get; set; }
     int Count { get; }
     int MaxFiles { get; }
@@ -2941,6 +2948,69 @@ enum WxKit.InterpolationQuality : int
     Fast = 2
     Good = 3
     None = 1
+sealed class WxKit.JumpList
+    IList<JumpListCategory> Categories { get; }
+    IList<JumpListItem> Tasks { get; }
+    JumpList()
+    bool Apply()
+    bool ShowFrequent { get; set; }
+    bool ShowRecent { get; set; }
+    static bool Clear()
+    static bool IsSupported { get; }
+    static void AddToRecent(string path)
+sealed record WxKit.JumpListCategory : IEquatable<JumpListCategory>
+    IReadOnlyList<JumpListItem> Items { get; init; }
+    JumpListCategory(string Title, IReadOnlyList<JumpListItem> Items)
+    bool Equals(JumpListCategory? other)
+    override bool Equals(object? obj)
+    override int GetHashCode()
+    override string ToString()
+    static bool op_Equality(JumpListCategory? left, JumpListCategory? right)
+    static bool op_Inequality(JumpListCategory? left, JumpListCategory? right)
+    string Title { get; init; }
+    void Deconstruct(out string Title, out IReadOnlyList<JumpListItem> Items)
+sealed record WxKit.JumpListFile : JumpListItem, IEquatable<JumpListFile>
+    JumpListFile(string Path)
+    bool Equals(JumpListFile? other)
+    override bool Equals(object? obj)
+    override int GetHashCode()
+    override string ToString()
+    protected override Type EqualityContract { get; }
+    protected override bool PrintMembers(StringBuilder builder)
+    sealed override bool Equals(JumpListItem? other)
+    static bool op_Equality(JumpListFile? left, JumpListFile? right)
+    static bool op_Inequality(JumpListFile? left, JumpListFile? right)
+    string Path { get; init; }
+    void Deconstruct(out string Path)
+abstract record WxKit.JumpListItem : IEquatable<JumpListItem>
+    override bool Equals(object? obj)
+    override int GetHashCode()
+    override string ToString()
+    protected JumpListItem(JumpListItem original)
+    protected virtual Type EqualityContract { get; }
+    protected virtual bool PrintMembers(StringBuilder builder)
+    static JumpListItem Separator { get; }
+    static bool op_Equality(JumpListItem? left, JumpListItem? right)
+    static bool op_Inequality(JumpListItem? left, JumpListItem? right)
+    virtual bool Equals(JumpListItem? other)
+sealed record WxKit.JumpListTask : JumpListItem, IEquatable<JumpListTask>
+    JumpListTask(string Title, string Arguments = "")
+    bool Equals(JumpListTask? other)
+    int IconIndex { get; init; }
+    override bool Equals(object? obj)
+    override int GetHashCode()
+    override string ToString()
+    protected override Type EqualityContract { get; }
+    protected override bool PrintMembers(StringBuilder builder)
+    sealed override bool Equals(JumpListItem? other)
+    static bool op_Equality(JumpListTask? left, JumpListTask? right)
+    static bool op_Inequality(JumpListTask? left, JumpListTask? right)
+    string Arguments { get; init; }
+    string Title { get; init; }
+    string? Description { get; init; }
+    string? IconPath { get; init; }
+    string? ProgramPath { get; init; }
+    void Deconstruct(out string Title, out string Arguments)
 [Flags] enum WxKit.KeyCategory : int
     Arrow = 1
     Cut = 16
@@ -4222,6 +4292,7 @@ class WxKit.ProgressDialog : Dialog
     bool Update(int value, string message = "")
     int Range { get; set; }
     int Value { get; }
+    static Task<bool> RunAsync(string title, string message, Func<IProgress<ProgressUpdate>, CancellationToken, Task> work, Window? parent = null, int maximum = 100, ProgressDialogStyle style = ProgressDialogStyle.CanAbort | ProgressDialogStyle.AppModal | ProgressDialogStyle.AutoHide, CancellationToken cancellation = default)
     string Message { get; }
     void Resume()
 [Flags] enum WxKit.ProgressDialogStyle : int
@@ -4234,6 +4305,18 @@ class WxKit.ProgressDialog : Dialog
     None = 0
     RemainingTime = 64
     Smooth = 32
+readonly record struct WxKit.ProgressUpdate : IEquatable<ProgressUpdate>
+    ProgressUpdate(int? Value, string? Message = null)
+    bool Equals(ProgressUpdate other)
+    int? Value { get; init; }
+    override bool Equals(object obj)
+    override int GetHashCode()
+    override string ToString()
+    static ProgressUpdate op_Implicit(int value)
+    static bool op_Equality(ProgressUpdate left, ProgressUpdate right)
+    static bool op_Inequality(ProgressUpdate left, ProgressUpdate right)
+    string? Message { get; init; }
+    void Deconstruct(out int? Value, out string? Message)
 class WxKit.PropertySheetDialog : Dialog
     BookCtrlBase? BookCtrl { get; set; }
     PropertySheetDialog(Window? parent, string title, int id = -1, Point? position = null, Size? size = null, DialogStyle style = DialogStyle.Default)
@@ -9166,8 +9249,9 @@ class WxKit.Toolbook : BookCtrlBase
 class WxKit.TopLevelWindow : Window
     ContentProtection ContentProtection { get; set; }
     Icon? Icon { get; set; }
-    Menu? MswSystemMenu { get; }
+    Menu? SystemMenu { get; }
     Window? DefaultItem { get; set; }
+    WindowGeometry? SaveGeometry()
     bool EnableCloseButton(bool enable = true)
     bool EnableFullScreenView(bool enable = true, FullScreenStyle style = FullScreenStyle.All)
     bool EnableMaximizeButton(bool enable = true)
@@ -9178,6 +9262,7 @@ class WxKit.TopLevelWindow : Window
     bool IsMaximized { get; set; }
     bool IsMinimized { get; set; }
     bool OsxIsModified { get; set; }
+    bool RestoreGeometry(WindowGeometry geometry)
     bool ShowFullScreen(bool show, FullScreenStyle style = FullScreenStyle.All)
     event EventHandler<CloseEventArgs>? Closing
     event EventHandler<DisplayChangedEventArgs>? DisplayChanged
@@ -9191,6 +9276,7 @@ class WxKit.TopLevelWindow : Window
     event EventHandler<ShowEventArgs>? VisibilityChanged
     event EventHandler<SizeEventArgs>? SizeChanging
     static Size DefaultSize { get; }
+    static int SystemMenuId(int number)
     string Title { get; set; }
     void CenterOnScreen(Orientation direction = Orientation.Both)
     void RequestUserAttention(UserAttention flags = UserAttention.Info)
@@ -9891,6 +9977,14 @@ sealed class WxKit.WindowDisabler : IDisposable
     ProcessUIUpdates = 32
     ThemedBackground = 8
     Transient = 4
+sealed class WxKit.WindowGeometry : IEquatable<WindowGeometry>, IParsable<WindowGeometry>
+    IReadOnlyDictionary<string, string> Values { get; }
+    bool Equals(WindowGeometry? other)
+    override bool Equals(object? obj)
+    override int GetHashCode()
+    override string ToString()
+    static WindowGeometry Parse(string text)
+    static bool TryParse(string? text, out WindowGeometry? geometry)
 class WxKit.WindowModalDialogEventArgs : CommandEventArgs
     Dialog? Dialog { get; }
     int ReturnCode { get; }
@@ -9965,5 +10059,17 @@ class WxKit.WrapSizer : BoxSizer
     ExtendLastOnEachLine = 1
     None = 0
     RemoveLeadingSpaces = 2
+static class WxKit.XmlResource
+    static T Create<T>(string name, Window? parent = null)
+    static bool Unload(string name)
+    static int Id(string name)
+    static void EnsureLoaded(string name, string xml)
+    static void Load(string name, ReadOnlySpan<byte> xml)
+    static void Load(string name, string xml)
+    static void LoadFile(string path)
+sealed class WxKit.XrcAttribute : Attribute
+    XrcAttribute(string path, string objectName)
+    string ObjectName { get; }
+    string Path { get; }
 class WxKit.ZoomGestureEventArgs : GestureEventArgs
     double ZoomFactor { get; }

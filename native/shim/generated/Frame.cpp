@@ -8,6 +8,10 @@ WXK_FUNCTION(wxk_Window*) wxk_Frame_new(wxk_Window* parent, int32_t id, const ch
 	});
 }
 
+WXK_FUNCTION(wxk_Window*) wxk_Frame_GetMenuBar(wxk_Window* self) noexcept {
+	return wxk::Guard<wxk_Window*>(nullptr, [&]() -> wxk_Window* { return wxk::Wrap(static_cast<wxWindow*>(static_cast<wxFrame*>(wxk::Unwrap(self))->GetMenuBar())); });
+}
+
 WXK_FUNCTION(void) wxk_Frame_SetMenuBar(wxk_Window* self, wxk_Window* menuBar) noexcept {
 	wxk::Guard([&] { static_cast<wxFrame*>(wxk::Unwrap(self))->SetMenuBar(static_cast<wxMenuBar*>(wxk::Unwrap(menuBar))); });
 }
