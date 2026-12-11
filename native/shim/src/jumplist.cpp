@@ -24,7 +24,11 @@ WXK_FUNCTION(uint8_t) wxk_JumpList_Set(const char16_t* text, const wxk_JumpListI
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t {
 #ifdef __WXMSW__
 		// The list is the system's, which replacing it commits, so the object is only for the call.
+		// wxWidgets commits the whole list when a task or its title changes, but not when the known
+		// categories are shown, so they come first, and setting the tasks' title commits it last.
 		wxTaskBarJumpList list;
+		list.ShowRecentCategory((flags & WXK_JUMP_LIST_SHOW_RECENT) != 0);
+		list.ShowFrequentCategory((flags & WXK_JUMP_LIST_SHOW_FREQUENT) != 0);
 		std::vector<wxTaskBarJumpListCategory*> categories;
 		for (size_t index = 0; index < categoryCount; index++) categories.push_back(new wxTaskBarJumpListCategory(nullptr, Text(text, categoryTitles[index * 2], categoryTitles[index * 2 + 1])));
 		for (size_t index = 0; index < itemCount; index++) {
@@ -33,9 +37,7 @@ WXK_FUNCTION(uint8_t) wxk_JumpList_Set(const char16_t* text, const wxk_JumpListI
 			else if (static_cast<size_t>(item.category) < categories.size()) categories[static_cast<size_t>(item.category)]->Append(MakeItem(item, text));
 		}
 		for (wxTaskBarJumpListCategory* category : categories) list.AddCustomCategory(category);
-		list.ShowRecentCategory((flags & WXK_JUMP_LIST_SHOW_RECENT) != 0);
-		list.ShowFrequentCategory((flags & WXK_JUMP_LIST_SHOW_FREQUENT) != 0);
-		list.Update();
+		list.GetTasks().SetTitle(list.GetTasks().GetTitle());
 		return 1;
 #else
 		(void)text;
