@@ -2096,6 +2096,7 @@ class WxKit.FileDirPickerEventArgs : CommandEventArgs
 class WxKit.FileHistory : NativeObject
     FileHistory(int maxFiles = 9, int idBase = 5051)
     FileHistoryMenuPathStyle MenuPathStyle { get; set; }
+    IReadOnlyList<string> Files { get; set; }
     int BaseId { get; set; }
     int Count { get; }
     int MaxFiles { get; }
