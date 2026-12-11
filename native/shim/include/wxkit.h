@@ -199,6 +199,16 @@ WXK_FUNCTION(void) wxk_App_SetRequestCallback(wxk_AppRequestCallback callback) W
 // Whether macOS puts the application's windows in tabs, now and once it launches. Does nothing elsewhere.
 WXK_FUNCTION(void) wxk_App_SetAutomaticTabbing(uint8_t enable) WXK_NOEXCEPT;
 
+// The application's names: its name, the name it shows, its vendor's, and the name its vendor shows.
+#define WXK_APP_NAME 0
+#define WXK_APP_DISPLAY_NAME 1
+#define WXK_APP_VENDOR_NAME 2
+#define WXK_APP_VENDOR_DISPLAY_NAME 3
+// Sets one of the application's names, before it runs or while it does. Empty is wxWidgets' default.
+WXK_FUNCTION(void) wxk_App_SetName(int32_t kind, const char16_t* name, size_t nameLength) WXK_NOEXCEPT;
+// One of the application's names, as wxWidgets has it while it runs, or as it was set before.
+WXK_FUNCTION(wxk_String*) wxk_App_GetName(int32_t kind) WXK_NOEXCEPT;
+
 // The wxWidgets version, such as "wxWidgets 3.3.4".
 WXK_FUNCTION(wxk_String*) wxk_Version_GetString(void) WXK_NOEXCEPT;
 

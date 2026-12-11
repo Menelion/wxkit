@@ -248,6 +248,10 @@ Most of what else a Mac application does is there already, under names of its ow
 - A `TaskBarIcon` of `TaskBarIconType.Dock` gives the Dock icon a menu, and `RequestUserAttention` bounces it.
 - `PreferencesEditor` is the platform's Settings window, with SF Symbols for its pages' icons.
 
+## The application's names
+
+`Application.Name`, `DisplayName`, `VendorName`, and `VendorDisplayName` set wxWidgets' `SetAppName` and the others, before the application runs or while it does. The shim keeps what was set and applies it as the application starts, so an application can set them before `Run`, which on Linux it has to: GTK names a window after its program name as the window is made, and a desktop matches that name, Wayland's app_id or X11's WM_CLASS, to the application's `.desktop` file for its icon and to group its windows. The shim gives wxWidgets no command line, so GTK has no program name of its own to take, and the shim sets it from `Name`, the executable's name unless set, with GLib's `g_set_prgname`, and GTK's application name from `DisplayName`. Setting a name to empty goes back to wxWidgets' default.
+
 ## The desktop
 
 A few of wxWidgets' utilities, where .NET has no way to ask the system:

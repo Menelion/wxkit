@@ -316,6 +316,10 @@ class WxKit.Application
     static event EventHandler<UrlRequestedEventArgs>? OpenUrlRequested
     static event EventHandler? NewDocumentRequested
     static int Run(Action onInit)
+    static string DisplayName { get; set; }
+    static string Name { get; set; }
+    static string VendorDisplayName { get; set; }
+    static string VendorName { get; set; }
     static string WxWidgetsVersion { get; }
     static void Exit()
     static void Post(Action action)
