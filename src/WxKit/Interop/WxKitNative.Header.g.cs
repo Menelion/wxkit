@@ -58,6 +58,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void JumpListAddToRecent(char* path, nuint pathLength);
 
+	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_SaveGeometry")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkString* TopLevelWindowSaveGeometry(WxkWindow* window);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_RestoreGeometry")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte TopLevelWindowRestoreGeometry(WxkWindow* window, char* text, nuint textLength);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Version_GetString")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* VersionGetString();

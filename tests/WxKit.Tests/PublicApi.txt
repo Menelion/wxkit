@@ -9259,6 +9259,7 @@ class WxKit.TopLevelWindow : Window
     Icon? Icon { get; set; }
     Menu? SystemMenu { get; }
     Window? DefaultItem { get; set; }
+    WindowGeometry? SaveGeometry()
     bool EnableCloseButton(bool enable = true)
     bool EnableFullScreenView(bool enable = true, FullScreenStyle style = FullScreenStyle.All)
     bool EnableMaximizeButton(bool enable = true)
@@ -9269,6 +9270,7 @@ class WxKit.TopLevelWindow : Window
     bool IsMaximized { get; set; }
     bool IsMinimized { get; set; }
     bool OsxIsModified { get; set; }
+    bool RestoreGeometry(WindowGeometry geometry)
     bool ShowFullScreen(bool show, FullScreenStyle style = FullScreenStyle.All)
     event EventHandler<CloseEventArgs>? Closing
     event EventHandler<DisplayChangedEventArgs>? DisplayChanged
@@ -9975,6 +9977,14 @@ sealed class WxKit.WindowDisabler : IDisposable
     ProcessUIUpdates = 32
     ThemedBackground = 8
     Transient = 4
+sealed class WxKit.WindowGeometry : IEquatable<WindowGeometry>, IParsable<WindowGeometry>
+    IReadOnlyDictionary<string, string> Values { get; }
+    bool Equals(WindowGeometry? other)
+    override bool Equals(object? obj)
+    override int GetHashCode()
+    override string ToString()
+    static WindowGeometry Parse(string text)
+    static bool TryParse(string? text, out WindowGeometry? geometry)
 class WxKit.WindowModalDialogEventArgs : CommandEventArgs
     Dialog? Dialog { get; }
     int ReturnCode { get; }

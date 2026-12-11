@@ -78,7 +78,7 @@ public class AsyncTests {
 		parent.Destroy();
 		Assert.False(await running);
 
-		InvalidOperationException error = await Assert.ThrowsAsync<InvalidOperationException>(() => ProgressDialog.RunAsync("Copying", "Starting", (_, _) => throw new InvalidOperationException("failed"), frame));
+		InvalidOperationException error = await Assert.ThrowsAsync<InvalidOperationException>(() => ProgressDialog.RunAsync("Copying", "Starting", (_, _) => throw new InvalidOperationException("failed"), frame, cancellation: TestContext.Current.CancellationToken));
 		Assert.Equal("failed", error.Message);
 		Assert.Empty(Gui.TakeUnhandled());
 	});

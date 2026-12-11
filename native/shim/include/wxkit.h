@@ -242,6 +242,11 @@ WXK_FUNCTION(uint8_t) wxk_JumpList_Set(const char16_t* text, const wxk_JumpListI
 // Tells Windows that the application opened a file, for its recent and frequent categories. Does nothing elsewhere.
 WXK_FUNCTION(void) wxk_JumpList_AddToRecent(const char16_t* path, size_t pathLength) WXK_NOEXCEPT;
 
+// A top-level window's geometry, as wxWidgets' SaveGeometry gives it: "name=value" lines, or null
+// when it can't. Restoring takes the same, and is 0 when nothing in it could be applied.
+WXK_FUNCTION(wxk_String*) wxk_TopLevelWindow_SaveGeometry(wxk_Window* window) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_TopLevelWindow_RestoreGeometry(wxk_Window* window, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
+
 // The wxWidgets version, such as "wxWidgets 3.3.4".
 WXK_FUNCTION(wxk_String*) wxk_Version_GetString(void) WXK_NOEXCEPT;
 
