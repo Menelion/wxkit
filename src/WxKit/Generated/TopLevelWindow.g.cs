@@ -56,9 +56,6 @@ public unsafe partial class TopLevelWindow : Window {
 		set => WxKitNative.TopLevelWindowIconize(Native, value ? (byte)1 : (byte)0);
 	}
 
-	/// <summary>MSW-specific function for accessing the system menu.</summary>
-	public Menu? MswSystemMenu => ObjectRegistry.Wrap<Menu>(WxKitNative.TopLevelWindowMSWGetSystemMenu(Native));
-
 	/// <summary>Returns the current modified state of the wxTopLevelWindow on macOS.</summary>
 	public bool OsxIsModified {
 		get => WxKitNative.TopLevelWindowOSXIsModified(Native) != 0;

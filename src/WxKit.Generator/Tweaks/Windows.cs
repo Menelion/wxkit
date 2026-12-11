@@ -74,8 +74,9 @@ internal static class Windows {
 			.NullableParameter("SetTmpDefaultItem", "win")
 			// Only wxUniversal has these, though the documentation does not mark them for one port.
 			.Ignore("UseNativeDecorations", "UseNativeDecorationsByDefault", "IsUsingNativeDecorations")
+			// SystemMenu is written by hand, to say which ids Windows reports.
 			.Guard("defined(__WXMSW__)", "MSWGetSystemMenu")
-			.Property("MswSystemMenu", "MSWGetSystemMenu")
+			.Internal("MSWGetSystemMenu")
 			.ParameterEnum("ShowFullScreen", "style", "FullScreenStyle")
 			.ParameterEnum("EnableFullScreenView", "style", "FullScreenStyle")
 			.ParameterEnum("RequestUserAttention", "flags", "UserAttention")

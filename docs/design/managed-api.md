@@ -256,6 +256,8 @@ Most of what else a Mac application does is there already, under names of its ow
 
 `JumpList` is the menu a right-click on the application's taskbar button shows on Windows: `Tasks`, which start the application, or another program, with arguments, `Categories` of the application's own, and Windows' Recent and Frequent categories. `Apply` replaces the jump list with it, in one call to the shim, `wxk_JumpList_Set`, which makes a `wxTaskBarJumpList` for the call: Windows keeps the list after the application closes, so there is nothing to hold on to. The items cross as one struct each, whose strings are offsets into one text. A task with no `ProgramPath` starts the application's own executable, since wxWidgets would leave its link with no target. `AddToRecent` calls the shell's `SHAddToRecentDocs`, which is what the Recent and Frequent categories list, and Windows only shows a file there, or in a category, when the application is registered to open its type. Elsewhere `Apply` returns false and `AddToRecent` does nothing.
 
+`TopLevelWindow.SystemMenu` is the window's system menu on Windows, from wxWidgets' `MSWGetSystemMenu`, and null elsewhere. Windows only reports an item whose id is a multiple of 16, and its own commands are from 0xF000 up, so `SystemMenuId` gives the multiples between. The generated getter is internal, and the property is written by hand to say so.
+
 ## The desktop
 
 A few of wxWidgets' utilities, where .NET has no way to ask the system:

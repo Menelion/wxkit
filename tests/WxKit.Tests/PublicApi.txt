@@ -9242,7 +9242,7 @@ class WxKit.Toolbook : BookCtrlBase
 class WxKit.TopLevelWindow : Window
     ContentProtection ContentProtection { get; set; }
     Icon? Icon { get; set; }
-    Menu? MswSystemMenu { get; }
+    Menu? SystemMenu { get; }
     Window? DefaultItem { get; set; }
     bool EnableCloseButton(bool enable = true)
     bool EnableFullScreenView(bool enable = true, FullScreenStyle style = FullScreenStyle.All)
@@ -9267,6 +9267,7 @@ class WxKit.TopLevelWindow : Window
     event EventHandler<ShowEventArgs>? VisibilityChanged
     event EventHandler<SizeEventArgs>? SizeChanging
     static Size DefaultSize { get; }
+    static int SystemMenuId(int number)
     string Title { get; set; }
     void CenterOnScreen(Orientation direction = Orientation.Both)
     void RequestUserAttention(UserAttention flags = UserAttention.Info)
