@@ -209,6 +209,37 @@ WXK_FUNCTION(void) wxk_App_SetName(int32_t kind, const char16_t* name, size_t na
 // One of the application's names, as wxWidgets has it while it runs, or as it was set before.
 WXK_FUNCTION(wxk_String*) wxk_App_GetName(int32_t kind) WXK_NOEXCEPT;
 
+// Windows' jump list, of the application's taskbar button
+
+#define WXK_JUMP_LIST_TASK 0
+#define WXK_JUMP_LIST_SEPARATOR 1
+#define WXK_JUMP_LIST_FILE 2
+#define WXK_JUMP_LIST_SHOW_RECENT 1
+#define WXK_JUMP_LIST_SHOW_FREQUENT 2
+// An item of a jump list, in the tasks, when category is -1, or in the custom category of that
+// index. Its strings are offsets and lengths into one text, empty when the length is 0.
+typedef struct wxk_JumpListItem {
+	int32_t category;
+	int32_t type;
+	int32_t iconIndex;
+	int32_t title;
+	int32_t titleLength;
+	int32_t path;
+	int32_t pathLength;
+	int32_t arguments;
+	int32_t argumentsLength;
+	int32_t tooltip;
+	int32_t tooltipLength;
+	int32_t iconPath;
+	int32_t iconPathLength;
+} wxk_JumpListItem;
+// Replaces the application's jump list with its tasks, its custom categories, whose titles are
+// offset and length pairs into text, and the system's recent and frequent categories that flags
+// names. Returns 0 elsewhere than Windows.
+WXK_FUNCTION(uint8_t) wxk_JumpList_Set(const char16_t* text, const wxk_JumpListItem* items, size_t itemCount, const int32_t* categoryTitles, size_t categoryCount, uint32_t flags) WXK_NOEXCEPT;
+// Tells Windows that the application opened a file, for its recent and frequent categories. Does nothing elsewhere.
+WXK_FUNCTION(void) wxk_JumpList_AddToRecent(const char16_t* path, size_t pathLength) WXK_NOEXCEPT;
+
 // The wxWidgets version, such as "wxWidgets 3.3.4".
 WXK_FUNCTION(wxk_String*) wxk_Version_GetString(void) WXK_NOEXCEPT;
 

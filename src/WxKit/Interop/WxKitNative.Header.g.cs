@@ -48,6 +48,16 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* AppGetName(int kind);
 
+	// Windows' jump list, of the application's taskbar button
+
+	[LibraryImport(Library, EntryPoint = "wxk_JumpList_Set")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte JumpListSet(char* text, WxkJumpListItem* items, nuint itemCount, int* categoryTitles, nuint categoryCount, uint flags);
+
+	[LibraryImport(Library, EntryPoint = "wxk_JumpList_AddToRecent")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void JumpListAddToRecent(char* path, nuint pathLength);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Version_GetString")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* VersionGetString();

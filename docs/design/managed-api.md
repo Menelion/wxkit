@@ -252,6 +252,10 @@ Most of what else a Mac application does is there already, under names of its ow
 
 `Application.Name`, `DisplayName`, `VendorName`, and `VendorDisplayName` set wxWidgets' `SetAppName` and the others, before the application runs or while it does. The shim keeps what was set and applies it as the application starts, so an application can set them before `Run`, which on Linux it has to: GTK names a window after its program name as the window is made, and a desktop matches that name, Wayland's app_id or X11's WM_CLASS, to the application's `.desktop` file for its icon and to group its windows. The shim gives wxWidgets no command line, so GTK has no program name of its own to take, and the shim sets it from `Name`, the executable's name unless set, with GLib's `g_set_prgname`, and GTK's application name from `DisplayName`. Setting a name to empty goes back to wxWidgets' default.
 
+## Jump lists
+
+`JumpList` is the menu a right-click on the application's taskbar button shows on Windows: `Tasks`, which start the application, or another program, with arguments, `Categories` of the application's own, and Windows' Recent and Frequent categories. `Apply` replaces the jump list with it, in one call to the shim, `wxk_JumpList_Set`, which makes a `wxTaskBarJumpList` for the call: Windows keeps the list after the application closes, so there is nothing to hold on to. The items cross as one struct each, whose strings are offsets into one text. A task with no `ProgramPath` starts the application's own executable, since wxWidgets would leave its link with no target. `AddToRecent` calls the shell's `SHAddToRecentDocs`, which is what the Recent and Frequent categories list, and Windows only shows a file there, or in a category, when the application is registered to open its type. Elsewhere `Apply` returns false and `AddToRecent` does nothing.
+
 ## The desktop
 
 A few of wxWidgets' utilities, where .NET has no way to ask the system:

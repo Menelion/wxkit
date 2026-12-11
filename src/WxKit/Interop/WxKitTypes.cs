@@ -119,6 +119,23 @@ internal struct WxkTextStyle {
 	public int RightIndent;
 }
 
+/// <summary>An item of a jump list, as the shim's wxk_JumpListItem lays it out, its strings as offsets and lengths into one text.</summary>
+internal struct WxkJumpListItem {
+	public int Category;
+	public int Type;
+	public int IconIndex;
+	public int Title;
+	public int TitleLength;
+	public int Path;
+	public int PathLength;
+	public int Arguments;
+	public int ArgumentsLength;
+	public int Tooltip;
+	public int TooltipLength;
+	public int IconPath;
+	public int IconPathLength;
+}
+
 /// <summary>A wxDateTime's parts, in local time, and whether it is set, as the shim passes them.</summary>
 internal readonly record struct WxkDateTime(int Year, int Month, int Day, int Hour, int Minute, int Second, int Millisecond, byte Valid);
 

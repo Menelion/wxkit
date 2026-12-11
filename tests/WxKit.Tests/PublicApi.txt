@@ -2946,6 +2946,69 @@ enum WxKit.InterpolationQuality : int
     Fast = 2
     Good = 3
     None = 1
+sealed class WxKit.JumpList
+    IList<JumpListCategory> Categories { get; }
+    IList<JumpListItem> Tasks { get; }
+    JumpList()
+    bool Apply()
+    bool ShowFrequent { get; set; }
+    bool ShowRecent { get; set; }
+    static bool Clear()
+    static bool IsSupported { get; }
+    static void AddToRecent(string path)
+sealed record WxKit.JumpListCategory : IEquatable<JumpListCategory>
+    IReadOnlyList<JumpListItem> Items { get; init; }
+    JumpListCategory(string Title, IReadOnlyList<JumpListItem> Items)
+    bool Equals(JumpListCategory? other)
+    override bool Equals(object? obj)
+    override int GetHashCode()
+    override string ToString()
+    static bool op_Equality(JumpListCategory? left, JumpListCategory? right)
+    static bool op_Inequality(JumpListCategory? left, JumpListCategory? right)
+    string Title { get; init; }
+    void Deconstruct(out string Title, out IReadOnlyList<JumpListItem> Items)
+sealed record WxKit.JumpListFile : JumpListItem, IEquatable<JumpListFile>
+    JumpListFile(string Path)
+    bool Equals(JumpListFile? other)
+    override bool Equals(object? obj)
+    override int GetHashCode()
+    override string ToString()
+    protected override Type EqualityContract { get; }
+    protected override bool PrintMembers(StringBuilder builder)
+    sealed override bool Equals(JumpListItem? other)
+    static bool op_Equality(JumpListFile? left, JumpListFile? right)
+    static bool op_Inequality(JumpListFile? left, JumpListFile? right)
+    string Path { get; init; }
+    void Deconstruct(out string Path)
+abstract record WxKit.JumpListItem : IEquatable<JumpListItem>
+    override bool Equals(object? obj)
+    override int GetHashCode()
+    override string ToString()
+    protected JumpListItem(JumpListItem original)
+    protected virtual Type EqualityContract { get; }
+    protected virtual bool PrintMembers(StringBuilder builder)
+    static JumpListItem Separator { get; }
+    static bool op_Equality(JumpListItem? left, JumpListItem? right)
+    static bool op_Inequality(JumpListItem? left, JumpListItem? right)
+    virtual bool Equals(JumpListItem? other)
+sealed record WxKit.JumpListTask : JumpListItem, IEquatable<JumpListTask>
+    JumpListTask(string Title, string Arguments = "")
+    bool Equals(JumpListTask? other)
+    int IconIndex { get; init; }
+    override bool Equals(object? obj)
+    override int GetHashCode()
+    override string ToString()
+    protected override Type EqualityContract { get; }
+    protected override bool PrintMembers(StringBuilder builder)
+    sealed override bool Equals(JumpListItem? other)
+    static bool op_Equality(JumpListTask? left, JumpListTask? right)
+    static bool op_Inequality(JumpListTask? left, JumpListTask? right)
+    string Arguments { get; init; }
+    string Title { get; init; }
+    string? Description { get; init; }
+    string? IconPath { get; init; }
+    string? ProgramPath { get; init; }
+    void Deconstruct(out string Title, out string Arguments)
 [Flags] enum WxKit.KeyCategory : int
     Arrow = 1
     Cut = 16
