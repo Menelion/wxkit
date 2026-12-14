@@ -10,13 +10,12 @@
 
 	#include <ole2.h>
 #elif defined(__WXGTK__)
+// The shim is built without GTK's headers, so the calls it makes are declared here.
 extern "C" {
-typedef struct _GdkDisplay GdkDisplay;
-typedef struct _GtkClipboard GtkClipboard;
-GdkDisplay* gdk_display_get_default(void);
-GtkClipboard* gtk_clipboard_get_default(GdkDisplay* display);
-void gtk_clipboard_set_text(GtkClipboard* clipboard, const char* text, int length);
-void gtk_clipboard_clear(GtkClipboard* clipboard);
+void* gdk_display_get_default(void);
+void* gtk_clipboard_get_default(void* display);
+void gtk_clipboard_set_text(void* clipboard, const char* text, int length);
+void gtk_clipboard_clear(void* clipboard);
 }
 #endif
 
@@ -77,7 +76,7 @@ WXK_FUNCTION(void) wxk_Clipboard_Clear(void) noexcept {
 		if (FAILED(result)) wxLogApiError("OleSetClipboard", result);
 #elif defined(__WXGTK__)
 		// GTK only clears a clipboard it owns, so it takes the clipboard first.
-		GtkClipboard* const native = gtk_clipboard_get_default(gdk_display_get_default());
+		void* const native = gtk_clipboard_get_default(gdk_display_get_default());
 		gtk_clipboard_set_text(native, "", 0);
 		gtk_clipboard_clear(native);
 #endif
