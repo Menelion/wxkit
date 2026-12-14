@@ -5,6 +5,21 @@
 
 #include <cstring>
 
+#ifdef __WXMSW__
+	#include <wx/msw/wrapwin.h>
+
+	#include <ole2.h>
+#elif defined(__WXGTK__)
+extern "C" {
+typedef struct _GdkDisplay GdkDisplay;
+typedef struct _GtkClipboard GtkClipboard;
+GdkDisplay* gdk_display_get_default(void);
+GtkClipboard* gtk_clipboard_get_default(GdkDisplay* display);
+void gtk_clipboard_set_text(GtkClipboard* clipboard, const char* text, int length);
+void gtk_clipboard_clear(GtkClipboard* clipboard);
+}
+#endif
+
 namespace {
 
 // wxTheClipboard has to be opened around every use, and closed again whatever happens, so that
@@ -53,7 +68,19 @@ WXK_FUNCTION(uint8_t) wxk_Clipboard_HasText(void) noexcept {
 WXK_FUNCTION(void) wxk_Clipboard_Clear(void) noexcept {
 	wxk::Guard([] {
 		ClipboardSession clipboard;
-		if (clipboard) wxTheClipboard->Clear();
+		if (!clipboard) return;
+		wxTheClipboard->Clear();
+		// On Windows and Linux, wxWidgets leaves what another application put there, and on Windows
+		// what this one flushed.
+#ifdef __WXMSW__
+		const HRESULT result = ::OleSetClipboard(nullptr);
+		if (FAILED(result)) wxLogApiError("OleSetClipboard", result);
+#elif defined(__WXGTK__)
+		// GTK only clears a clipboard it owns, so it takes the clipboard first.
+		GtkClipboard* const native = gtk_clipboard_get_default(gdk_display_get_default());
+		gtk_clipboard_set_text(native, "", 0);
+		gtk_clipboard_clear(native);
+#endif
 	});
 }
 
@@ -212,5 +239,8 @@ WXK_FUNCTION(void) wxk_Bytes_Free(uint8_t* bytes) noexcept {
 
 // Keeps the clipboard's content after the application exits, which it otherwise takes with it.
 WXK_FUNCTION(uint8_t) wxk_Clipboard_Flush(void) noexcept {
-	return wxk::Guard<uint8_t>(0, []() -> uint8_t { return wxTheClipboard->Flush() ? 1 : 0; });
+	return wxk::Guard<uint8_t>(0, []() -> uint8_t {
+		ClipboardSession clipboard;
+		return clipboard && wxTheClipboard->Flush() ? 1 : 0;
+	});
 }

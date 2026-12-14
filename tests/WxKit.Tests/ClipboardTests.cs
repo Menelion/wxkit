@@ -85,6 +85,25 @@ public class ClipboardTests {
 		Assert.False(Clipboard.HasData(DataFormat.Named("WxKit.Tests.Only")));
 	});
 
+	// What was flushed is no longer the application's, so this empties what another one put there too.
+	[Fact]
+	public Task EmptiesWhatWasFlushed() => Gui.Run(() => {
+		Assert.True(Clipboard.SetText("Flushed"));
+		Clipboard.Flush();
+		Clipboard.Clear();
+		Assert.False(Clipboard.HasText);
+	});
+
+	// GTK's own clipboard is not wxWidgets', so to wxWidgets its content is another application's.
+	[Fact]
+	public Task EmptiesWhatAnotherApplicationPutThere() => Gui.Run(() => {
+		Assert.SkipUnless(OperatingSystem.IsLinux(), "Only on Linux can the test put content there past wxWidgets.");
+		Gtk.SetClipboardText("Another application's");
+		Assert.True(Clipboard.HasText);
+		Clipboard.Clear();
+		Assert.False(Clipboard.HasText);
+	});
+
 	[Fact]
 	public Task RefusesEmptyContent() => Gui.Run(() => Assert.Throws<ArgumentException>(() => Clipboard.SetContent(new ClipboardContent())));
 
