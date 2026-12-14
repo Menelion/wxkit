@@ -78,6 +78,13 @@ public class AsyncTests {
 		parent.Destroy();
 		Assert.False(await running);
 
+		// So does a dialog that only disables its parent, which is gone by the time the dialog goes.
+		Frame other = new(frame, "Other parent");
+		running = ProgressDialog.RunAsync("Copying", "Starting", (_, cancellation) => Task.Delay(Timeout.Infinite, cancellation), other, style: ProgressDialogStyle.CanAbort);
+		await Task.Delay(20);
+		other.Destroy();
+		Assert.False(await running);
+
 		InvalidOperationException error = await Assert.ThrowsAsync<InvalidOperationException>(() => ProgressDialog.RunAsync("Copying", "Starting", (_, _) => throw new InvalidOperationException("failed"), frame, cancellation: TestContext.Current.CancellationToken));
 		Assert.Equal("failed", error.Message);
 		Assert.Empty(Gui.TakeUnhandled());

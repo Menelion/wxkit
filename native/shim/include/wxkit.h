@@ -264,6 +264,9 @@ WXK_FUNCTION(wxk_String*) wxk_Version_GetString(void) WXK_NOEXCEPT;
 // run and every event handler bound to it has been released.
 WXK_FUNCTION(uint8_t) wxk_EvtHandler_Track(wxk_EvtHandler* handler, wxk_Callback onDestroy, void* userdata) WXK_NOEXCEPT;
 
+// Lets a new progress dialog outlive its parent, which Windows' native one otherwise can't.
+WXK_FUNCTION(void) wxk_ProgressDialog_WatchParent(wxk_Window* dialog) WXK_NOEXCEPT;
+
 WXK_FUNCTION(const wxk_ClassInfo*) wxk_Object_GetClassInfo(wxk_Object* object) WXK_NOEXCEPT;
 
 // Deletes an object the shim copied out, such as a font or a bitmap, which releases its reference.
