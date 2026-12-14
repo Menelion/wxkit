@@ -113,6 +113,75 @@ public partial class InputTests {
 		await Gui.WaitUntil(() => editor.InsertionPoint == editor.LastPosition, Wait);
 	});
 
+	// A click on the down arrow of a multi-line text control's scroll bar, which on Windows is
+	// RichEdit's own, scrolls the control a line, and raises ScrollWinLineDown first.
+	[Fact]
+	public Task ScrollsATextControlFromItsScrollBar() => Gui.WithFrame(async frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "The scroll bar's arrow is placed as Windows places it.");
+		frame.ClientSize = new Size(400, 300);
+		TextCtrl text = new(frame, string.Join("\n", Enumerable.Range(1, 300).Select(static line => $"Line {line}")), style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.DontWrap);
+		frame.Layout();
+		bool moved = false;
+		text.MouseMoved += (_, e) => {
+			moved = true;
+			e.Skip();
+		};
+		int lineDowns = 0;
+		text.ScrollWinLineDown += (_, e) => {
+			lineDowns++;
+			e.Skip();
+		};
+		await Activate(frame, text);
+		Size size = text.ClientSize;
+		Assert.True(UIActionSimulator.MouseMove(text.ClientToScreen(new Point(size.Width / 2, size.Height / 2))));
+		await Probe(() => moved);
+		// The vertical scroll bar is just right of the client area, and its down arrow at the bottom,
+		// above the horizontal one.
+		int barWidth = SystemSettings.GetMetric(SystemMetric.VerticalScrollBarX, text);
+		int arrowHeight = SystemSettings.GetMetric(SystemMetric.VerticalScrollBarArrowY, text);
+		Assert.True(UIActionSimulator.MouseMove(text.ClientToScreen(new Point(size.Width + barWidth / 2, size.Height - arrowHeight / 2))));
+		Assert.True(UIActionSimulator.MouseClick());
+		await Gui.WaitUntil(() => lineDowns == 1, Wait);
+	});
+
+	// Page Down scrolls a multi-line text control, which scrolls itself for the keyboard without
+	// a scroll event: RichEdit on Windows, and GtkTextView on Linux, whose scroll bar wxGTK raises
+	// none for.
+	[Fact]
+	public Task ScrollsATextControlFromTheKeyboardWithoutAScrollEvent() => Gui.WithFrame(async frame => {
+		TextCtrl text = EventTests.LongText(frame);
+		List<string> scrolls = EventTests.RecordScrolls(text);
+		bool pressed = false;
+		text.KeyDown += (_, e) => {
+			pressed = true;
+			e.Skip();
+		};
+		await Activate(frame, text);
+		// GTK lays out the text's lines over the next moments, and its scroll bar has a range once it has.
+		await Gui.WaitUntil(() => text.GetScrollRange(Orientation.Vertical) > text.GetScrollThumb(Orientation.Vertical), Wait);
+		Assert.True(UIActionSimulator.Char(KeyCode.PageDown));
+		await Probe(() => pressed);
+		await Gui.WaitUntil(() => text.GetScrollPosition(Orientation.Vertical) > 0, Wait);
+		Assert.Empty(scrolls);
+	});
+
+	// A ScrolledWindow scrolls for the keyboard itself, and raises the scroll event for the key first.
+	[Fact]
+	public Task ScrollsAScrolledWindowFromTheKeyboard() => Gui.WithFrame(async frame => {
+		ScrolledWindow window = EventTests.LongPanel(frame);
+		List<string> scrolls = EventTests.RecordScrolls(window);
+		bool pressed = false;
+		window.KeyDown += (_, e) => {
+			pressed = true;
+			e.Skip();
+		};
+		await Activate(frame, window);
+		Assert.True(UIActionSimulator.Char(KeyCode.PageDown));
+		await Probe(() => pressed);
+		await Gui.WaitUntil(() => window.ViewStart.Y > 0, Wait);
+		Assert.Equal(["PageDown"], scrolls);
+	});
+
 	// Shows the frame and focuses the window the input is for, or skips the test when the system
 	// will not make the frame active, as it only lets the foreground application take it.
 	private static async Task Activate(Frame frame, Window focus) {

@@ -9,6 +9,15 @@ internal static class Windows {
 			// FindItem by label gives an id, which items can share, so the shim has its own, which gives the item.
 			.IgnoreOverload("FindItem", "itemString", "const wxString &");
 		tweaks.Class("wxMenuItem").Handwritten().Internal("GetId", "Enable", "IsEnabled", "Check", "IsChecked", "GetItemLabel", "SetItemLabel", "GetHelp", "SetHelp", "IsSeparator", "GetSubMenu", "GetMenu");
+		// Which scrolling sends a scroll event differs between platforms and windows. The tests show
+		// Windows' and Linux's, and macOS's was tried by hand. On Windows, wxWidgets raises them for
+		// WM_VSCROLL and WM_HSCROLL, which a native control that scrolls itself only gets from its
+		// scroll bars. wxGTK raises them as a window's own scroll bar moves, which a text control's
+		// isn't connected for, and tells a line or a page from any other move by its size. wxScrolled
+		// raises them itself for the keyboard, on every platform.
+		const string scrolling = " The event's Orientation says which scroll bar. Which scrolling sends it depends on the platform. On Windows, a native control that scrolls itself, such as a multi-line TextCtrl, sends it only when its scroll bar is used, by the user or by ScrollLines and ScrollPages, not when the keyboard, the mouse wheel, ShowPosition, or the control's own messages scroll it, and a handler must call Skip for the control to scroll. On Linux, a multi-line TextCtrl never sends it, however it scrolls, and a ScrolledWindow's scroll bar sends the line, page, and thumb events as it moves, as the user uses it, the mouse wheel turns, or ScrollLines or ScrollPages scroll it, but not for Scroll. A handler that doesn't call Skip keeps a ScrolledWindow from scrolling, though on Linux its scroll bar moves anyway. On macOS, a multi-line TextCtrl doesn't send it for ScrollLines, ScrollPages, or AppendText, and a ScrolledWindow doesn't for ScrollLines.";
+		// The keys a ScrolledWindow scrolls for, which it sends the events for itself.
+		static string Keyboard(string keys) => $" A ScrolledWindow sends it itself, on every platform, as {keys} scrolls it, with a Position of 0.";
 		tweaks.Class("wxWindow", window => window
 			.NoConstructors()
 			// wxWidgets calls these itself as it makes a window, and a class overrides the first.
@@ -40,6 +49,16 @@ internal static class Windows {
 			.AddEvent("EVT_MOUSEWHEEL", "wxEVT_MOUSEWHEEL", "wxMouseEvent", "MouseWheel")
 			.AddEvent("EVT_ENTER_WINDOW", "wxEVT_ENTER_WINDOW", "wxMouseEvent", "MouseEntered")
 			.AddEvent("EVT_LEAVE_WINDOW", "wxEVT_LEAVE_WINDOW", "wxMouseEvent", "MouseLeft")
+			// The events a window's own scroll bars send, which wxWidgets documents only on wxScrolled
+			// and on their event class.
+			.AddEvent("EVT_SCROLLWIN_TOP", "wxEVT_SCROLLWIN_TOP", "wxScrollWinEvent", "ScrollWinTop", "Process a wxEVT_SCROLLWIN_TOP event (the window is scrolled to its start)." + scrolling + Keyboard("Home") + " See wxScrollWinEvent.")
+			.AddEvent("EVT_SCROLLWIN_BOTTOM", "wxEVT_SCROLLWIN_BOTTOM", "wxScrollWinEvent", "ScrollWinBottom", "Process a wxEVT_SCROLLWIN_BOTTOM event (the window is scrolled to its end)." + scrolling + Keyboard("End") + " On Windows, AppendText sends it too, as it scrolls a multi-line TextCtrl made with TextCtrlStyle.Rich2 to its end. See wxScrollWinEvent.")
+			.AddEvent("EVT_SCROLLWIN_LINEUP", "wxEVT_SCROLLWIN_LINEUP", "wxScrollWinEvent", "ScrollWinLineUp", "Process a wxEVT_SCROLLWIN_LINEUP event (the window is scrolled a line up, or left on the horizontal scroll bar, as the scroll bar's arrow scrolls it)." + scrolling + Keyboard("the Up or Left arrow key") + " On Linux, its scroll bar sends it only when it moves by exactly one line, as ScrollLines(-1) moves it. See wxScrollWinEvent.")
+			.AddEvent("EVT_SCROLLWIN_LINEDOWN", "wxEVT_SCROLLWIN_LINEDOWN", "wxScrollWinEvent", "ScrollWinLineDown", "Process a wxEVT_SCROLLWIN_LINEDOWN event (the window is scrolled a line down, or right on the horizontal scroll bar, as the scroll bar's arrow scrolls it)." + scrolling + Keyboard("the Down or Right arrow key") + " On Linux, its scroll bar sends it only when it moves by exactly one line, as ScrollLines(1) moves it. See wxScrollWinEvent.")
+			.AddEvent("EVT_SCROLLWIN_PAGEUP", "wxEVT_SCROLLWIN_PAGEUP", "wxScrollWinEvent", "ScrollWinPageUp", "Process a wxEVT_SCROLLWIN_PAGEUP event (the window is scrolled a page up, or left, as clicking the scroll bar beside its thumb scrolls it)." + scrolling + Keyboard("Page Up") + " On Linux, its scroll bar sends it only when it moves by exactly one page, as ScrollPages(-1) moves it. See wxScrollWinEvent.")
+			.AddEvent("EVT_SCROLLWIN_PAGEDOWN", "wxEVT_SCROLLWIN_PAGEDOWN", "wxScrollWinEvent", "ScrollWinPageDown", "Process a wxEVT_SCROLLWIN_PAGEDOWN event (the window is scrolled a page down, or right, as clicking the scroll bar beside its thumb scrolls it)." + scrolling + Keyboard("Page Down") + " On Linux, its scroll bar sends it only when it moves by exactly one page, as ScrollPages(1) moves it. See wxScrollWinEvent.")
+			.AddEvent("EVT_SCROLLWIN_THUMBTRACK", "wxEVT_SCROLLWIN_THUMBTRACK", "wxScrollWinEvent", "ScrollWinThumbTrack", "Process a wxEVT_SCROLLWIN_THUMBTRACK event (frequent events sent as the user drags the scroll bar's thumb). The event's Position is the thumb's." + scrolling + " On Linux, a ScrolledWindow's scroll bar sends it for every move that isn't exactly a line or a page, such as when the mouse wheel turns, the user clicks beside the thumb, or ScrollLines scrolls more than one line. See wxScrollWinEvent.")
+			.AddEvent("EVT_SCROLLWIN_THUMBRELEASE", "wxEVT_SCROLLWIN_THUMBRELEASE", "wxScrollWinEvent", "ScrollWinThumbRelease", "Process a wxEVT_SCROLLWIN_THUMBRELEASE event (the user let go of the scroll bar's thumb). The event's Position is the thumb's." + scrolling + " See wxScrollWinEvent.")
 			.ParameterEnum("Navigate", "flags", "NavigationFlags")
 			.ParameterEnum("NavigateIn", "flags", "NavigationFlags")
 			.ParameterEnum("GetExtraStyle", "return", "WindowExtraStyle")

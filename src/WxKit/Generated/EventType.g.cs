@@ -1203,58 +1203,58 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_SCROLLWIN_BOTTOM.</summary>
-	public static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinBottom => ScrolledWindowScrollWinBottomType.Value;
+	public static EventType<ScrollWinEventArgs> ScrollWinBottom => ScrollWinBottomType.Value;
 
-	private static class ScrolledWindowScrollWinBottomType {
+	private static class ScrollWinBottomType {
 		public static readonly EventType<ScrollWinEventArgs> Value = new(WxKitNative.EventTypeScrollWinBottom, static native => new ScrollWinEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SCROLLWIN_LINEDOWN.</summary>
-	public static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinLineDown => ScrolledWindowScrollWinLineDownType.Value;
+	public static EventType<ScrollWinEventArgs> ScrollWinLineDown => ScrollWinLineDownType.Value;
 
-	private static class ScrolledWindowScrollWinLineDownType {
+	private static class ScrollWinLineDownType {
 		public static readonly EventType<ScrollWinEventArgs> Value = new(WxKitNative.EventTypeScrollWinLineDown, static native => new ScrollWinEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SCROLLWIN_LINEUP.</summary>
-	public static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinLineUp => ScrolledWindowScrollWinLineUpType.Value;
+	public static EventType<ScrollWinEventArgs> ScrollWinLineUp => ScrollWinLineUpType.Value;
 
-	private static class ScrolledWindowScrollWinLineUpType {
+	private static class ScrollWinLineUpType {
 		public static readonly EventType<ScrollWinEventArgs> Value = new(WxKitNative.EventTypeScrollWinLineUp, static native => new ScrollWinEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SCROLLWIN_PAGEDOWN.</summary>
-	public static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinPageDown => ScrolledWindowScrollWinPageDownType.Value;
+	public static EventType<ScrollWinEventArgs> ScrollWinPageDown => ScrollWinPageDownType.Value;
 
-	private static class ScrolledWindowScrollWinPageDownType {
+	private static class ScrollWinPageDownType {
 		public static readonly EventType<ScrollWinEventArgs> Value = new(WxKitNative.EventTypeScrollWinPageDown, static native => new ScrollWinEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SCROLLWIN_PAGEUP.</summary>
-	public static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinPageUp => ScrolledWindowScrollWinPageUpType.Value;
+	public static EventType<ScrollWinEventArgs> ScrollWinPageUp => ScrollWinPageUpType.Value;
 
-	private static class ScrolledWindowScrollWinPageUpType {
+	private static class ScrollWinPageUpType {
 		public static readonly EventType<ScrollWinEventArgs> Value = new(WxKitNative.EventTypeScrollWinPageUp, static native => new ScrollWinEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SCROLLWIN_THUMBRELEASE.</summary>
-	public static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinThumbRelease => ScrolledWindowScrollWinThumbReleaseType.Value;
+	public static EventType<ScrollWinEventArgs> ScrollWinThumbRelease => ScrollWinThumbReleaseType.Value;
 
-	private static class ScrolledWindowScrollWinThumbReleaseType {
+	private static class ScrollWinThumbReleaseType {
 		public static readonly EventType<ScrollWinEventArgs> Value = new(WxKitNative.EventTypeScrollWinThumbRelease, static native => new ScrollWinEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SCROLLWIN_THUMBTRACK.</summary>
-	public static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinThumbTrack => ScrolledWindowScrollWinThumbTrackType.Value;
+	public static EventType<ScrollWinEventArgs> ScrollWinThumbTrack => ScrollWinThumbTrackType.Value;
 
-	private static class ScrolledWindowScrollWinThumbTrackType {
+	private static class ScrollWinThumbTrackType {
 		public static readonly EventType<ScrollWinEventArgs> Value = new(WxKitNative.EventTypeScrollWinThumbTrack, static native => new ScrollWinEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_SCROLLWIN_TOP.</summary>
-	public static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinTop => ScrolledWindowScrollWinTopType.Value;
+	public static EventType<ScrollWinEventArgs> ScrollWinTop => ScrollWinTopType.Value;
 
-	private static class ScrolledWindowScrollWinTopType {
+	private static class ScrollWinTopType {
 		public static readonly EventType<ScrollWinEventArgs> Value = new(WxKitNative.EventTypeScrollWinTop, static native => new ScrollWinEventArgs((WxkEvent*)native));
 	}
 

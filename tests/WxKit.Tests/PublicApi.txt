@@ -1879,14 +1879,14 @@ static class WxKit.EventType
     static EventType<ScrollEventArgs> ScrollThumbRelease { get; }
     static EventType<ScrollEventArgs> ScrollThumbTrack { get; }
     static EventType<ScrollEventArgs> ScrollTop { get; }
-    static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinBottom { get; }
-    static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinLineDown { get; }
-    static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinLineUp { get; }
-    static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinPageDown { get; }
-    static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinPageUp { get; }
-    static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinThumbRelease { get; }
-    static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinThumbTrack { get; }
-    static EventType<ScrollWinEventArgs> ScrolledWindowScrollWinTop { get; }
+    static EventType<ScrollWinEventArgs> ScrollWinBottom { get; }
+    static EventType<ScrollWinEventArgs> ScrollWinLineDown { get; }
+    static EventType<ScrollWinEventArgs> ScrollWinLineUp { get; }
+    static EventType<ScrollWinEventArgs> ScrollWinPageDown { get; }
+    static EventType<ScrollWinEventArgs> ScrollWinPageUp { get; }
+    static EventType<ScrollWinEventArgs> ScrollWinThumbRelease { get; }
+    static EventType<ScrollWinEventArgs> ScrollWinThumbTrack { get; }
+    static EventType<ScrollWinEventArgs> ScrollWinTop { get; }
     static EventType<SetCursorEventArgs> CursorRequested { get; }
     static EventType<ShowEventArgs> VisibilityChanged { get; }
     static EventType<SizeEventArgs> SizeChanged { get; }
@@ -4565,14 +4565,6 @@ class WxKit.ScrolledWindow : Panel
     bool IsAutoScrolling { get; }
     double ScaleX { get; }
     double ScaleY { get; }
-    event EventHandler<ScrollWinEventArgs>? ScrollWinBottom
-    event EventHandler<ScrollWinEventArgs>? ScrollWinLineDown
-    event EventHandler<ScrollWinEventArgs>? ScrollWinLineUp
-    event EventHandler<ScrollWinEventArgs>? ScrollWinPageDown
-    event EventHandler<ScrollWinEventArgs>? ScrollWinPageUp
-    event EventHandler<ScrollWinEventArgs>? ScrollWinThumbRelease
-    event EventHandler<ScrollWinEventArgs>? ScrollWinThumbTrack
-    event EventHandler<ScrollWinEventArgs>? ScrollWinTop
     int GetScrollLines(Orientation orientation)
     int GetScrollPageSize(Orientation orientation)
     void AdjustScrollBars()
@@ -9886,6 +9878,14 @@ class WxKit.Window : EvtHandler
     event EventHandler<PanGestureEventArgs>? Panned
     event EventHandler<PressAndTapEventArgs>? PressedAndTapped
     event EventHandler<RotateGestureEventArgs>? Rotated
+    event EventHandler<ScrollWinEventArgs>? ScrollWinBottom
+    event EventHandler<ScrollWinEventArgs>? ScrollWinLineDown
+    event EventHandler<ScrollWinEventArgs>? ScrollWinLineUp
+    event EventHandler<ScrollWinEventArgs>? ScrollWinPageDown
+    event EventHandler<ScrollWinEventArgs>? ScrollWinPageUp
+    event EventHandler<ScrollWinEventArgs>? ScrollWinThumbRelease
+    event EventHandler<ScrollWinEventArgs>? ScrollWinThumbTrack
+    event EventHandler<ScrollWinEventArgs>? ScrollWinTop
     event EventHandler<SetCursorEventArgs>? CursorRequested
     event EventHandler<SizeEventArgs>? SizeChanged
     event EventHandler<SystemColorsChangedEventArgs>? SystemColorsChanged
