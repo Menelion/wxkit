@@ -65,9 +65,13 @@ jobs:
           # GTK is told at once that there is none.
           sudo rm -f /usr/share/dbus-1/services/org.freedesktop.portal.Desktop.service
 
-      # Xcode, its clang, and a window server come with the runner.
+      # Xcode, its clang, and a window server come with the runner, and so do these, usually. One
+      # that is there is left as it is, since Homebrew may have no build of a newer one for Intel,
+      # and takes half an hour to compile CMake.
       - name: Install CMake, Ninja, and gettext
         if: runner.os == 'macOS'
+        env:
+          HOMEBREW_NO_INSTALL_UPGRADE: 1
         run: brew install cmake ninja gettext
 
       # mlocati's static build of gettext, pinned by its hash, which runs on Arm64 Windows too.
