@@ -92,6 +92,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte EvtHandlerTrack(WxkEvtHandler* handler, delegate* unmanaged[Cdecl]<void*, void> onDestroy, void* userdata);
 
+	[LibraryImport(Library, EntryPoint = "wxk_ProgressDialog_WatchParent")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void ProgressDialogWatchParent(WxkWindow* dialog);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Object_GetClassInfo")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkClassInfo* ObjectGetClassInfo(WxkObject* @object);

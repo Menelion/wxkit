@@ -195,9 +195,10 @@ private:
 };
 
 #ifdef __WXMSW__
-// wxWidgets finds its resources in the module it is told it runs in, and otherwise assumes the
-// executable. That is right when it is linked into the application, but not when it is inside
-// wxkitnative.dll, so the module is looked up from an address in this file either way.
+// wxWidgets registers its window classes as the executable's, whose name screen readers know an
+// application by, and keep its settings under. Its own resources, such as its cursors, are in the
+// executable when it is linked into the application, but otherwise in wxkitnative.dll, so their
+// module is looked up from an address in this file either way.
 HINSTANCE ThisModule() {
 	HMODULE module = nullptr;
 	::GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, reinterpret_cast<LPCWSTR>(&ThisModule), &module);
@@ -233,7 +234,8 @@ void KeepGLibFromResettingSigChld() {
 WXK_FUNCTION(int32_t) wxk_App_Run(wxk_AppInitCallback onInit, void* userdata) noexcept {
 	return wxk::Guard(-1, [&] {
 #ifdef __WXMSW__
-		wxSetInstance(ThisModule());
+		wxSetInstance(::GetModuleHandleW(nullptr));
+		wxSetResourceInstance(ThisModule());
 #endif
 #ifdef __WXGTK__
 		KeepGLibFromResettingSigChld();

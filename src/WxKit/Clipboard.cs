@@ -131,7 +131,7 @@ public static unsafe class Clipboard {
 		return WxKitNative.ClipboardSetContent(native) != 0;
 	}
 
-	/// <summary>Empties the clipboard.</summary>
+	/// <summary>Empties the clipboard, whichever application put its content there, and whether or not it was flushed.</summary>
 	public static void Clear() {
 		Application.VerifyAccess();
 		WxKitNative.ClipboardClear();

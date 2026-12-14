@@ -3,6 +3,20 @@ using WxKit.Interop;
 namespace WxKit.Tests;
 
 public class WindowTests {
+	// Screen readers know an application by the module its windows belong to, and wxWidgets' own
+	// resources, such as this cursor, are in wxkitnative.dll.
+	[Fact]
+	public Task BelongsToTheExecutable() => Gui.Run(() => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows' windows belong to a module.");
+		Frame frame = new(null, "Module");
+		Button button = new(frame, "Button");
+		Assert.Equal(Win32.ExecutableModule, Win32.ModuleOf(frame));
+		Assert.Equal(Win32.ExecutableModule, Win32.ModuleOf(button));
+		using Cursor cursor = new(StockCursor.Pencil);
+		Assert.True(cursor.IsOk);
+		frame.Destroy();
+	});
+
 	[Fact]
 	public Task KeepsUnicodeTextIntact() => Gui.WithFrame(frame => {
 		const string Title = "Ünïcödé ✓ 日本語 🎉";

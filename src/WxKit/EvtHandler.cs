@@ -25,6 +25,7 @@ public abstract unsafe class EvtHandler {
 		// an icon button inside a window, such as an editable list box's, by its tooltip.
 		if (this is Control control and not StaticText && !OperatingSystem.IsWindows() && control.LabelBefore() is StaticText label) WxKitNative.WindowLinkLabel((WxkWindow*)native, label.Native);
 		if (this is Window) WxKitNative.WindowNameIconButtons((WxkWindow*)native);
+		if (this is ProgressDialog) WxKitNative.ProgressDialogWatchParent((WxkWindow*)native);
 	}
 
 	/// <summary>Whether wxWidgets has destroyed the object, after which nothing else on it can be used.</summary>

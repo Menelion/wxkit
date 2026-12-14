@@ -16,6 +16,11 @@ internal static partial class Win32 {
 	// WM_SYSCOMMAND, which choosing an item of a window's system menu sends it.
 	public static void ChooseSystemMenuItem(TopLevelWindow window, MenuItem item) => SendMessage(window.NativeHandle, 0x0112, item.Id & 0xFFFF, 0);
 
+	// The module a window belongs to, its GWLP_HINSTANCE, whose name screen readers know the application by.
+	public static nint ModuleOf(Window window) => GetWindowLongPtr(window.NativeHandle, -6);
+
+	public static nint ExecutableModule => GetModuleHandle(null);
+
 	// WM_KEYDOWN, with the virtual key code, which for letters is the upper-case letter.
 	public static void PressKey(Window window, char key) => SendMessage(window.NativeHandle, 0x0100, key, 0);
 
@@ -82,6 +87,12 @@ internal static partial class Win32 {
 
 	[LibraryImport("user32.dll", EntryPoint = "SendMessageW")]
 	private static partial nint SendMessage(nint window, uint message, nint wParam, nint lParam);
+
+	[LibraryImport("user32.dll", EntryPoint = "GetWindowLongPtrW")]
+	private static partial nint GetWindowLongPtr(nint window, int index);
+
+	[LibraryImport("kernel32.dll", EntryPoint = "GetModuleHandleW", StringMarshalling = StringMarshalling.Utf16)]
+	private static partial nint GetModuleHandle(string? name);
 
 	// A pixel's color in a device context, as 0x00BBGGRR.
 	public static uint PixelOf(nint dc, int x, int y) => GetPixel(dc, x, y);

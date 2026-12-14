@@ -48,6 +48,10 @@ For the virtual members a binding tweak lists, such as a virtual list control's 
 
 GLib before 2.74 watches child processes with a `SIGCHLD` handler of its own, installed over whatever handler there was, and sets `SIGCHLD` back to its default once it watches no child. .NET installs its handler once, when it starts its first process, and learns from it that its children exit, so after a web view's helper processes are watched and let go, `Process.WaitForExit` never returns. `wxk_App_Run` keeps one GLib child watch for the whole process, of a child that has already exited, so GLib never sets the default back. .NET's handler, installed later, calls GLib's. A process started before `Application.Run` installs .NET's handler first, and GLib's first watch replaces it, so the fix needs an application to start processes once it runs. GLib 2.74 and later watch children with a pidfd and leave `SIGCHLD` alone, so there `wxk_App_Run` does nothing.
 
+## The module windows belong to
+
+wxMSW uses one module both to create windows for and to load its own resources from, such as its cursors. In an application that isn't published with Native AOT, those resources are in `wxkitnative.dll`, but the windows have to belong to the executable: JAWS keeps settings and scripts under the name of the module the focused window belongs to, so every application would share `wxkitnative`'s. WxKit patches wxWidgets to look for a resource in the executable first, which also lets an application load its own by name, and then in the module `wxSetResourceInstance` gives, which the shim sets to the one it is in.
+
 ## Linking only what an application uses
 
 A linker loads a static library's object file whole, along with every wxWidgets object file it refers to, even from functions nothing calls. So the generator writes a file for each class, and the hand-written shim keeps features apart the same way, such as a file for each image format in `native/shim/src/handlers`. An application that never creates a data view links no data view code.
