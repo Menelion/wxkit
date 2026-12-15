@@ -1,7 +1,6 @@
 param(
 	[string]$Runtime = "win-x64",
-	[string[]]$Samples = @(),
-	[int]$TimeoutSeconds = 30
+	[string[]]$Samples = @()
 )
 $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot -Parent
@@ -40,9 +39,9 @@ foreach ($sample in $Samples) {
 	$extras = Get-ChildItem $output -File | Where-Object { $_.Name -like "*wxkitnative*" }
 	if ($extras) { throw "The published $sample sample still ships $($extras.Name -join ', ') beside it." }
 	$process = Start-Process $executable -ArgumentList "--smoke" -PassThru
-	if (-not $process.WaitForExit($TimeoutSeconds * 1000)) {
+	if (-not $process.WaitForExit(30000)) {
 		Stop-Process -Id $process.Id
-		throw "The published $sample sample did not exit within $TimeoutSeconds seconds."
+		throw "The published $sample sample did not exit within 30 seconds."
 	}
 	if ($process.ExitCode -ne 0) { throw "The published $sample sample exited with $($process.ExitCode)." }
 	$size = [math]::Round((Get-Item $executable).Length / 1MB, 1)

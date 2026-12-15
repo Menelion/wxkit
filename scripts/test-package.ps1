@@ -1,6 +1,5 @@
 param(
-	[string]$Runtime = "win-x64",
-	[int]$TimeoutSeconds = 30
+	[string]$Runtime = "win-x64"
 )
 $ErrorActionPreference = "Stop"
 # Nodes left running would keep the packaged tasks loaded, and the next run couldn't replace them.
@@ -56,9 +55,9 @@ Copy-Item (Join-Path $root "samples/csharp/Hello/Program.cs") $project -Force
 
 function Test-Executable([string]$Path, [string]$What) {
 	$process = Start-Process $Path -ArgumentList "--smoke" -PassThru
-	if (-not $process.WaitForExit($TimeoutSeconds * 1000)) {
+	if (-not $process.WaitForExit(30000)) {
 		Stop-Process -Id $process.Id
-		throw "$What did not exit within $TimeoutSeconds seconds."
+		throw "$What did not exit within 30 seconds."
 	}
 	if ($process.ExitCode -ne 0) { throw "$What exited with $($process.ExitCode)." }
 }

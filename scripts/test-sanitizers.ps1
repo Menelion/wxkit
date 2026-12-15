@@ -37,9 +37,9 @@ if ($LASTEXITCODE -ne 0) { throw "Building the tests failed." }
 
 # .NET isn't built with the sanitizers, so their runtime is preloaded. CoreCLR handles SIGSEGV
 # itself, and mixes malloc with delete, which these options allow for.
-$runtime = ldd (Join-Path $shared "libwxkitnative.so") | Select-String "libasan\S*\s+=>\s+(\S+)" | ForEach-Object { $_.Matches[0].Groups[1].Value } | Select-Object -First 1
-if (-not $runtime) { throw "The sanitized library doesn't link AddressSanitizer's runtime." }
-$env:LD_PRELOAD = $runtime
+$asan = ldd (Join-Path $shared "libwxkitnative.so") | Select-String "libasan\S*\s+=>\s+(\S+)" | ForEach-Object { $_.Matches[0].Groups[1].Value } | Select-Object -First 1
+if (-not $asan) { throw "The sanitized library doesn't link AddressSanitizer's runtime." }
+$env:LD_PRELOAD = $asan
 $env:ASAN_OPTIONS = "detect_leaks=0:alloc_dealloc_mismatch=0:handle_segv=0:handle_sigbus=0:handle_sigfpe=0:allow_user_segv_handler=1:verify_asan_link_order=0"
 $env:UBSAN_OPTIONS = "print_stacktrace=1"
 try {
