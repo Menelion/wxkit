@@ -125,7 +125,7 @@ public sealed class XrcGenerator : IIncrementalGenerator {
 		code.Append("\tpublic static ").Append(request.ClassName).AppendLine(" Create(global::WxKit.Window? parent = null) {");
 		code.AppendLine("\t\tglobal::WxKit.XmlResource.EnsureLoaded(XrcResourceName, XrcDocument);");
 		code.Append("\t\t").Append(resource.TypeName).Append(" root = global::WxKit.XmlResource.Create<").Append(resource.TypeName).Append(">(").Append(Literal(request.ObjectName)).AppendLine(", parent);");
-		if (resource.Windows.Count == 0 || !resource.IsWindow) {
+		if (resource.Windows.Count == 0) {
 			code.Append("\t\treturn new ").Append(request.ClassName).AppendLine("(root);");
 		} else {
 			code.AppendLine("\t\ttry {");
@@ -164,7 +164,7 @@ public sealed class XrcGenerator : IIncrementalGenerator {
 			return new Request(
 				type.Name,
 				type.ContainingNamespace.IsGlobalNamespace ? "" : type.ContainingNamespace.ToDisplayString(),
-				type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat).Replace("global::", "").Replace('<', '_').Replace('>', '_'),
+				type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat).Replace("global::", ""),
 				arguments.Length > 0 ? arguments[0].Value as string ?? "" : "",
 				arguments.Length > 1 ? arguments[1].Value as string ?? "" : "",
 				isPartial && !type.IsStatic && type.TypeParameters.Length == 0 && type.ContainingType is null,
