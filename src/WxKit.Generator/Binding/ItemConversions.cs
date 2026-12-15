@@ -116,17 +116,11 @@ internal sealed class VariantListConversion : Conversion {
 
 	public override string Suffix => "Variants";
 
-	public override string CReturnType => throw new InvalidOperationException("Lists of variants are only parameters.");
-
 	public override string Fallback => "nullptr";
-
-	public override string InteropReturnType => throw new InvalidOperationException("Lists of variants are only parameters.");
 
 	public override IEnumerable<string> CParameters(string name) => [$"const wxk_VariantList* {name}"];
 
 	public override string ToCpp(string name) => $"*wxk::Unwrap(const_cast<wxk_VariantList*>({name}))";
-
-	public override string FromCpp(string expression) => throw new InvalidOperationException("Lists of variants are only parameters.");
 
 	public override IEnumerable<string> InteropParameters(string name) => [$"WxkVariantList* {name}"];
 
@@ -137,8 +131,6 @@ internal sealed class VariantListConversion : Conversion {
 	public override string? Prepare(string name) => $"using NativeVariantList {Native(name)} = new({name});";
 
 	public override IEnumerable<string> InteropArguments(string name, bool nullable) => [$"{Native(name)}.Handle"];
-
-	public override string ManagedReturn(string expression) => throw new InvalidOperationException("Lists of variants are only parameters.");
 
 	private static string Native(string name) => name.TrimStart('@') + "Native";
 }

@@ -6,20 +6,20 @@ internal abstract class Conversion {
 	/// <summary>A short name used to tell overloads apart, such as String or Int.</summary>
 	public abstract string Suffix { get; }
 
-	public abstract IEnumerable<string> CParameters(string name);
+	public virtual IEnumerable<string> CParameters(string name) => throw OnlyReturned();
 
-	public abstract string ToCpp(string name);
+	public virtual string ToCpp(string name) => throw OnlyReturned();
 
-	public abstract string CReturnType { get; }
+	public virtual string CReturnType => throw OnlyPassed();
 
-	public abstract string FromCpp(string expression);
+	public virtual string FromCpp(string expression) => throw OnlyPassed();
 
 	/// <summary>What the shim returns when wxWidgets throws.</summary>
 	public abstract string Fallback { get; }
 
-	public abstract IEnumerable<string> InteropParameters(string name);
+	public virtual IEnumerable<string> InteropParameters(string name) => throw OnlyReturned();
 
-	public abstract string InteropReturnType { get; }
+	public virtual string InteropReturnType => throw OnlyPassed();
 
 	public abstract string ManagedType(bool nullable);
 
@@ -55,10 +55,14 @@ internal abstract class Conversion {
 	/// <summary>A statement after the call, such as reading a list the call filled into an out parameter.</summary>
 	public virtual string? Finish(string name) => null;
 
-	public abstract IEnumerable<string> InteropArguments(string name, bool nullable);
+	public virtual IEnumerable<string> InteropArguments(string name, bool nullable) => throw OnlyReturned();
 
-	public abstract string ManagedReturn(string expression);
+	public virtual string ManagedReturn(string expression) => throw OnlyPassed();
 
 	/// <summary>Whether an object of this type can be null, so a default of nullptr can be written as null.</summary>
 	public virtual bool AcceptsNull => false;
+
+	private InvalidOperationException OnlyPassed() => new($"A {GetType().Name} is only a parameter.");
+
+	private InvalidOperationException OnlyReturned() => new($"A {GetType().Name} is only a return.");
 }

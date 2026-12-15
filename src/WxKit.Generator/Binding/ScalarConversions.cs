@@ -13,17 +13,9 @@ internal sealed class VoidConversion : Conversion {
 
 	public override string InteropReturnType => "void";
 
-	public override IEnumerable<string> CParameters(string name) => throw new InvalidOperationException("void is not a parameter type.");
-
-	public override string ToCpp(string name) => throw new InvalidOperationException("void is not a parameter type.");
-
 	public override string FromCpp(string expression) => expression;
 
-	public override IEnumerable<string> InteropParameters(string name) => throw new InvalidOperationException("void is not a parameter type.");
-
 	public override string ManagedType(bool nullable) => "void";
-
-	public override IEnumerable<string> InteropArguments(string name, bool nullable) => throw new InvalidOperationException("void is not a parameter type.");
 
 	public override string ManagedReturn(string expression) => expression;
 }

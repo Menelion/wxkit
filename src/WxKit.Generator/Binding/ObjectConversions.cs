@@ -41,17 +41,9 @@ internal sealed class AnyObjectConversion : Conversion {
 
 	public override string InteropReturnType => "WxkObject*";
 
-	public override IEnumerable<string> CParameters(string name) => throw new InvalidOperationException("wxObject is only bound as a return type.");
-
-	public override string ToCpp(string name) => throw new InvalidOperationException("wxObject is only bound as a return type.");
-
 	public override string FromCpp(string expression) => $"wxk::Wrap({expression})";
 
-	public override IEnumerable<string> InteropParameters(string name) => throw new InvalidOperationException("wxObject is only bound as a return type.");
-
 	public override string ManagedType(bool nullable) => "EvtHandler?";
-
-	public override IEnumerable<string> InteropArguments(string name, bool nullable) => throw new InvalidOperationException("wxObject is only bound as a return type.");
 
 	public override string ManagedReturn(string expression) => $"ObjectRegistry.Wrap<EvtHandler>({expression})";
 }
@@ -92,17 +84,11 @@ internal sealed class ValueConversion(BoundClass target, string? wrapper = null,
 internal sealed class OwnedConversion(BoundClass target, bool byReference) : Conversion {
 	public override string Suffix => target.Name;
 
-	public override string CReturnType => throw new InvalidOperationException("Owned objects are only bound as parameters.");
-
 	public override string Fallback => "nullptr";
-
-	public override string InteropReturnType => throw new InvalidOperationException("Owned objects are only bound as parameters.");
 
 	public override IEnumerable<string> CParameters(string name) => [$"wxk_Object* {name}"];
 
 	public override string ToCpp(string name) => byReference ? $"*static_cast<{target.CppName}*>(wxk::Unwrap({name}))" : $"static_cast<{target.CppName}*>(wxk::Unwrap({name}))";
-
-	public override string FromCpp(string expression) => throw new InvalidOperationException("Owned objects are only bound as parameters.");
 
 	public override IEnumerable<string> InteropParameters(string name) => [$"WxkObject* {name}"];
 
@@ -111,8 +97,6 @@ internal sealed class OwnedConversion(BoundClass target, bool byReference) : Con
 	public override string? Check(string name, bool nullable) => nullable ? null : $"ArgumentNullException.ThrowIfNull({name});";
 
 	public override IEnumerable<string> InteropArguments(string name, bool nullable) => [nullable ? $"{name} is null ? null : {name}.Native" : $"{name}.Native"];
-
-	public override string ManagedReturn(string expression) => throw new InvalidOperationException("Owned objects are only bound as parameters.");
 
 	public override bool AcceptsNull => !byReference;
 }
@@ -128,17 +112,9 @@ internal sealed class WindowListConversion : Conversion {
 
 	public override string InteropReturnType => "WxkWindowList*";
 
-	public override IEnumerable<string> CParameters(string name) => throw new InvalidOperationException("Window lists are only return types.");
-
-	public override string ToCpp(string name) => throw new InvalidOperationException("Window lists are only return types.");
-
 	public override string FromCpp(string expression) => $"wxk::ToWindowList({expression})";
 
-	public override IEnumerable<string> InteropParameters(string name) => throw new InvalidOperationException("Window lists are only return types.");
-
 	public override string ManagedType(bool nullable) => "Window[]";
-
-	public override IEnumerable<string> InteropArguments(string name, bool nullable) => throw new InvalidOperationException("Window lists are only return types.");
 
 	public override string ManagedReturn(string expression) => $"global::WxKit.NativeWindowList.Take({expression})";
 }
@@ -149,17 +125,11 @@ internal sealed class BitmapListConversion : Conversion {
 
 	public override string Suffix => "Bitmaps";
 
-	public override string CReturnType => throw new InvalidOperationException("Lists of bitmaps are only parameters.");
-
 	public override string Fallback => "nullptr";
-
-	public override string InteropReturnType => throw new InvalidOperationException("Lists of bitmaps are only parameters.");
 
 	public override IEnumerable<string> CParameters(string name) => [$"wxk_Object* const* {name}", $"size_t {name}Count"];
 
 	public override string ToCpp(string name) => $"wxk::ToBitmapBundles({name}, {name}Count)";
-
-	public override string FromCpp(string expression) => throw new InvalidOperationException("Lists of bitmaps are only parameters.");
 
 	public override IEnumerable<string> InteropParameters(string name) => [$"WxkObject** {name}", $"nuint {name}Count"];
 
@@ -172,8 +142,6 @@ internal sealed class BitmapListConversion : Conversion {
 	public override string? Fixed(string name) => $"fixed (nint* {Pointer(name)} = {Native(name)}.Handles)";
 
 	public override IEnumerable<string> InteropArguments(string name, bool nullable) => [$"(WxkObject**){Pointer(name)}", $"(nuint){Native(name)}.Handles.Length"];
-
-	public override string ManagedReturn(string expression) => throw new InvalidOperationException("Lists of bitmaps are only parameters.");
 
 	private static string Native(string name) => name.TrimStart('@') + "Native";
 

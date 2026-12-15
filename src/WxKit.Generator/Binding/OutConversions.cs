@@ -14,17 +14,11 @@ internal sealed class OutConversion(string suffix, string cType, string csharpTy
 
 	public override string Suffix => suffix;
 
-	public override string CReturnType => throw new InvalidOperationException("Output pointers are only parameters.");
-
 	public override string Fallback => "0";
-
-	public override string InteropReturnType => throw new InvalidOperationException("Output pointers are only parameters.");
 
 	public override IEnumerable<string> CParameters(string name) => [$"{cType}* {name}"];
 
 	public override string ToCpp(string name) => isLong ? $"wxk::OutLong{{{name}}}" : name;
-
-	public override string FromCpp(string expression) => throw new InvalidOperationException("Output pointers are only parameters.");
 
 	public override string CallbackParameterCType => $"{cType}*";
 
@@ -49,33 +43,15 @@ internal sealed class OutConversion(string suffix, string cType, string csharpTy
 
 	private static string Wide(string name) => name.TrimStart('@') + "Wide";
 
-	public override string ManagedReturn(string expression) => throw new InvalidOperationException("Output pointers are only parameters.");
-
 	private static string Pointer(string name) => name.TrimStart('@') + "Pointer";
 }
 
 internal sealed class CallbackOutConversion(string cppType, string cType, string interopType, bool byReference) : Conversion {
 	public override string Suffix => "Out" + interopType.TrimEnd('*');
 
-	public override string CReturnType => throw new InvalidOperationException("Only a director's callback gives a value through a pointer this way.");
-
 	public override string Fallback => "{}";
 
-	public override string InteropReturnType => throw new InvalidOperationException("Only a director's callback gives a value through a pointer this way.");
-
-	public override IEnumerable<string> CParameters(string name) => throw new InvalidOperationException("Only a director's callback gives a value through a pointer this way.");
-
-	public override string ToCpp(string name) => throw new InvalidOperationException("Only a director's callback gives a value through a pointer this way.");
-
-	public override string FromCpp(string expression) => throw new InvalidOperationException("Only a director's callback gives a value through a pointer this way.");
-
-	public override IEnumerable<string> InteropParameters(string name) => throw new InvalidOperationException("Only a director's callback gives a value through a pointer this way.");
-
 	public override string ManagedType(bool nullable) => interopType + "*";
-
-	public override IEnumerable<string> InteropArguments(string name, bool nullable) => throw new InvalidOperationException("Only a director's callback gives a value through a pointer this way.");
-
-	public override string ManagedReturn(string expression) => throw new InvalidOperationException("Only a director's callback gives a value through a pointer this way.");
 
 	public override string CallbackParameterCType => cType + "*";
 
@@ -87,25 +63,9 @@ internal sealed class CallbackOutConversion(string cppType, string cType, string
 internal sealed class CallbackLentConversion(string cType, string interopType, string argumentFormat) : Conversion {
 	public override string Suffix => interopType.TrimEnd('*');
 
-	public override string CReturnType => throw new InvalidOperationException("Only a director's callback is lent an object this way.");
-
 	public override string Fallback => "nullptr";
 
-	public override string InteropReturnType => throw new InvalidOperationException("Only a director's callback is lent an object this way.");
-
-	public override IEnumerable<string> CParameters(string name) => throw new InvalidOperationException("Only a director's callback is lent an object this way.");
-
-	public override string ToCpp(string name) => throw new InvalidOperationException("Only a director's callback is lent an object this way.");
-
-	public override string FromCpp(string expression) => throw new InvalidOperationException("Only a director's callback is lent an object this way.");
-
-	public override IEnumerable<string> InteropParameters(string name) => throw new InvalidOperationException("Only a director's callback is lent an object this way.");
-
 	public override string ManagedType(bool nullable) => interopType;
-
-	public override IEnumerable<string> InteropArguments(string name, bool nullable) => throw new InvalidOperationException("Only a director's callback is lent an object this way.");
-
-	public override string ManagedReturn(string expression) => throw new InvalidOperationException("Only a director's callback is lent an object this way.");
 
 	public override string CallbackParameterCType => cType;
 

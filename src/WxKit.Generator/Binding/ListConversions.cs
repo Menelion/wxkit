@@ -45,17 +45,9 @@ internal sealed class FilledListConversion(NumberListKind? kind) : Conversion {
 
 	public override string InteropReturnType => kind is null ? "WxkStringArray*" : "WxkNumbers*";
 
-	public override IEnumerable<string> CParameters(string name) => throw new InvalidOperationException("Filled lists are only return types.");
-
-	public override string ToCpp(string name) => throw new InvalidOperationException("Filled lists are only return types.");
-
 	public override string FromCpp(string expression) => $"[&] {{ {kind?.CppType ?? "wxArrayString"} {Argument}; (void)({expression}); return {(kind is null ? "wxk::CopyStrings" : "wxk::ToNumbers")}({Argument}); }}()";
 
-	public override IEnumerable<string> InteropParameters(string name) => throw new InvalidOperationException("Filled lists are only return types.");
-
 	public override string ManagedType(bool nullable) => kind is null ? "string[]" : kind.ElementType + "[]";
-
-	public override IEnumerable<string> InteropArguments(string name, bool nullable) => throw new InvalidOperationException("Filled lists are only return types.");
 
 	public override string ManagedReturn(string expression) => kind is null ? $"NativeStringArray.Take({expression})" : $"NativeNumbers.{kind.Take}({expression})";
 }
@@ -65,17 +57,11 @@ internal sealed class CountedIntsConversion : Conversion {
 
 	public override string Suffix => "Ints";
 
-	public override string CReturnType => throw new InvalidOperationException("Counted ints are only parameters.");
-
 	public override string Fallback => "nullptr";
-
-	public override string InteropReturnType => throw new InvalidOperationException("Counted ints are only parameters.");
 
 	public override IEnumerable<string> CParameters(string name) => [$"const int32_t* {name}", $"size_t {name}Count"];
 
 	public override string ToCpp(string name) => $"static_cast<int>({name}Count), {name}";
-
-	public override string FromCpp(string expression) => throw new InvalidOperationException("Counted ints are only parameters.");
 
 	public override IEnumerable<string> InteropParameters(string name) => [$"int* {name}", $"nuint {name}Count"];
 
@@ -88,8 +74,6 @@ internal sealed class CountedIntsConversion : Conversion {
 	public override string? Fixed(string name) => $"fixed (int* {Pointer(name)} = {Values(name)})";
 
 	public override IEnumerable<string> InteropArguments(string name, bool nullable) => [Pointer(name), $"(nuint){Values(name)}.Length"];
-
-	public override string ManagedReturn(string expression) => throw new InvalidOperationException("Counted ints are only parameters.");
 
 	private static string Values(string name) => name.TrimStart('@') + "Values";
 
@@ -156,17 +140,11 @@ internal sealed class NumberListOutConversion(NumberListKind kind) : Conversion 
 
 	public override string Suffix => "Out" + kind.ElementType + "s";
 
-	public override string CReturnType => throw new InvalidOperationException("Output lists are only parameters.");
-
 	public override string Fallback => "nullptr";
-
-	public override string InteropReturnType => throw new InvalidOperationException("Output lists are only parameters.");
 
 	public override IEnumerable<string> CParameters(string name) => [$"wxk_Numbers** {name}"];
 
 	public override string ToCpp(string name) => $"wxk::OutNumbers<{kind.CppType}>{{{name}}}";
-
-	public override string FromCpp(string expression) => throw new InvalidOperationException("Output lists are only parameters.");
 
 	public override IEnumerable<string> InteropParameters(string name) => [$"WxkNumbers** {name}"];
 
@@ -177,8 +155,6 @@ internal sealed class NumberListOutConversion(NumberListKind kind) : Conversion 
 	public override IEnumerable<string> InteropArguments(string name, bool nullable) => [$"&{Native(name)}"];
 
 	public override string? Finish(string name) => $"{name} = NativeNumbers.{kind.Take}({Native(name)});";
-
-	public override string ManagedReturn(string expression) => throw new InvalidOperationException("Output lists are only parameters.");
 
 	private static string Native(string name) => name.TrimStart('@') + "Native";
 }

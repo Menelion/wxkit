@@ -149,17 +149,11 @@ internal sealed class StringArrayOutConversion : Conversion {
 
 	public override string Suffix => "OutStrings";
 
-	public override string CReturnType => throw new InvalidOperationException("Output lists are only parameters.");
-
 	public override string Fallback => "nullptr";
-
-	public override string InteropReturnType => throw new InvalidOperationException("Output lists are only parameters.");
 
 	public override IEnumerable<string> CParameters(string name) => [$"wxk_StringArray** {name}"];
 
 	public override string ToCpp(string name) => $"wxk::OutValue<wxArrayString, wxk_StringArray*, wxk::CopyStrings>{{{name}}}";
-
-	public override string FromCpp(string expression) => throw new InvalidOperationException("Output lists are only parameters.");
 
 	public override IEnumerable<string> InteropParameters(string name) => [$"WxkStringArray** {name}"];
 
@@ -170,8 +164,6 @@ internal sealed class StringArrayOutConversion : Conversion {
 	public override IEnumerable<string> InteropArguments(string name, bool nullable) => [$"&{Native(name)}"];
 
 	public override string? Finish(string name) => $"{name} = NativeStringArray.Take({Native(name)});";
-
-	public override string ManagedReturn(string expression) => throw new InvalidOperationException("Output lists are only parameters.");
 
 	private static string Native(string name) => name.TrimStart('@') + "Native";
 }

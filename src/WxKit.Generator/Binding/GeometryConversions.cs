@@ -101,17 +101,11 @@ internal sealed class RectOutConversion : Conversion {
 
 	public override string Suffix => "OutRect";
 
-	public override string CReturnType => throw new InvalidOperationException("Output rectangles are only parameters.");
-
 	public override string Fallback => "0";
-
-	public override string InteropReturnType => throw new InvalidOperationException("Output rectangles are only parameters.");
 
 	public override IEnumerable<string> CParameters(string name) => [$"wxk_Rect* {name}"];
 
 	public override string ToCpp(string name) => $"wxk::OutValue<wxRect, wxk_Rect, wxk::ToRect>{{{name}}}";
-
-	public override string FromCpp(string expression) => throw new InvalidOperationException("Output rectangles are only parameters.");
 
 	public override IEnumerable<string> InteropParameters(string name) => [$"Rect* {name}"];
 
@@ -122,8 +116,6 @@ internal sealed class RectOutConversion : Conversion {
 	public override string? Fixed(string name) => $"fixed (Rect* {Pointer(name)} = &{name})";
 
 	public override IEnumerable<string> InteropArguments(string name, bool nullable) => [Pointer(name)];
-
-	public override string ManagedReturn(string expression) => throw new InvalidOperationException("Output rectangles are only parameters.");
 
 	private static string Pointer(string name) => name.TrimStart('@') + "Pointer";
 }
@@ -139,17 +131,9 @@ internal sealed class FilledSizeConversion : Conversion {
 
 	public override string InteropReturnType => GeometryConversion.Size.InteropReturnType;
 
-	public override IEnumerable<string> CParameters(string name) => throw new InvalidOperationException("Filled sizes are only return types.");
-
-	public override string ToCpp(string name) => throw new InvalidOperationException("Filled sizes are only return types.");
-
 	public override string FromCpp(string expression) => GeometryConversion.Size.FromCpp($"[&] {{ int first = 0; int second = 0; (void)({expression}); return wxSize(first, second); }}()");
 
-	public override IEnumerable<string> InteropParameters(string name) => throw new InvalidOperationException("Filled sizes are only return types.");
-
 	public override string ManagedType(bool nullable) => GeometryConversion.Size.ManagedType(nullable);
-
-	public override IEnumerable<string> InteropArguments(string name, bool nullable) => throw new InvalidOperationException("Filled sizes are only return types.");
 
 	public override string ManagedReturn(string expression) => GeometryConversion.Size.ManagedReturn(expression);
 }
