@@ -54,21 +54,8 @@ public unsafe partial class Image {
 	}
 
 	private bool Load(Stream stream, BitmapType type, int index) {
-		byte[] data;
-		int length;
-		if (stream is MemoryStream memory && memory.TryGetBuffer(out ArraySegment<byte> buffer)) {
-			data = buffer.Array!;
-			int position = (int)Math.Min(memory.Position, buffer.Count);
-			int start = buffer.Offset + position;
-			length = buffer.Count - position;
-			memory.Position = memory.Length;
-			fixed (byte* bytes = data) return WxKitNative.ImageLoadData(Native, bytes + start, (nuint)length, (int)type, index) != 0;
-		}
-		using MemoryStream copy = new();
-		stream.CopyTo(copy);
-		data = copy.GetBuffer();
-		length = (int)copy.Length;
-		fixed (byte* bytes = data) return WxKitNative.ImageLoadData(Native, bytes, (nuint)length, (int)type, index) != 0;
+		ArraySegment<byte> data = StreamBytes.ReadToEnd(stream);
+		fixed (byte* bytes = data.AsSpan()) return WxKitNative.ImageLoadData(Native, bytes, (nuint)data.Count, (int)type, index) != 0;
 	}
 
 	/// <summary>

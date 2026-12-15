@@ -25,24 +25,9 @@ public unsafe partial class Sound {
 	public static Sound? FromStream(Stream stream) {
 		ArgumentNullException.ThrowIfNull(stream);
 		Application.VerifyAccess();
-		byte[] data;
-		int start;
-		int length;
-		if (stream is MemoryStream memory && memory.TryGetBuffer(out ArraySegment<byte> buffer)) {
-			data = buffer.Array!;
-			int position = (int)Math.Min(memory.Position, buffer.Count);
-			start = buffer.Offset + position;
-			length = buffer.Count - position;
-			memory.Position = memory.Length;
-		} else {
-			using MemoryStream copy = new();
-			stream.CopyTo(copy);
-			data = copy.GetBuffer();
-			start = 0;
-			length = (int)copy.Length;
-		}
-		if (length == 0) return null;
-		fixed (byte* bytes = data) return Wrap(WxKitNative.SoundFromData(bytes + start, (nuint)length));
+		ArraySegment<byte> data = StreamBytes.ReadToEnd(stream);
+		if (data.Count == 0) return null;
+		fixed (byte* bytes = data.AsSpan()) return Wrap(WxKitNative.SoundFromData(bytes, (nuint)data.Count));
 	}
 
 	private static Sound? Wrap(WxkObject* native) => native is null ? null : new Sound(native);
