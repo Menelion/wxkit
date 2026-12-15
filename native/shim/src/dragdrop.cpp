@@ -150,9 +150,8 @@ WXK_FUNCTION(int32_t) wxk_DragDrop_DoDragDrop(wxk_Window* source, wxk_ClipboardC
 
 WXK_FUNCTION(uint8_t) wxk_DropTarget_Set(wxk_Window* window, uint32_t kinds, const wxk_StringArray* named, void* userdata) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t {
-		wxArrayString names;
-		if (named != nullptr) names = *wxk::Unwrap(const_cast<wxk_StringArray*>(named));
-		wxk::Unwrap(window)->SetDropTarget(new ManagedDropTarget(kinds, names, userdata));
+		static const wxArrayString none;
+		wxk::Unwrap(window)->SetDropTarget(new ManagedDropTarget(kinds, named != nullptr ? *wxk::Unwrap(named) : none, userdata));
 		return 1;
 	});
 }

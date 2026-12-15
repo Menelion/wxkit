@@ -87,9 +87,10 @@ WXK_FUNCTION(uint8_t) wxk_Variant_GetBool(const wxk_Variant* variant) noexcept {
 WXK_FUNCTION(int64_t) wxk_Variant_GetLong(const wxk_Variant* variant) noexcept {
 	return wxk::Guard<int64_t>(0, [&]() -> int64_t {
 		const wxVariant& value = *wxk::Unwrap(const_cast<wxk_Variant*>(variant));
-		if (value.GetType() == "longlong") return value.GetLongLong().GetValue();
-		if (value.GetType() == "ulonglong") return static_cast<int64_t>(value.GetULongLong().GetValue());
-		if (value.GetType() == "char") return static_cast<int64_t>(static_cast<wxChar>(value.GetChar()));
+		const wxString type = value.GetType();
+		if (type == "longlong") return value.GetLongLong().GetValue();
+		if (type == "ulonglong") return static_cast<int64_t>(value.GetULongLong().GetValue());
+		if (type == "char") return static_cast<int64_t>(static_cast<wxChar>(value.GetChar()));
 		return value.GetLong();
 	});
 }

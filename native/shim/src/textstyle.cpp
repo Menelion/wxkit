@@ -47,9 +47,8 @@ wxTextAttr WithWholeFont(wxTextCtrl* control, const wxTextAttr& attr) {
 	defaults.SetFlags(defaults.GetFlags() & wxTEXT_ATTR_FONT);
 	// Not Merge, which would make a whole font of the parts again.
 	font.Apply(defaults);
-	wxTextAttr whole = font;
-	whole.Apply(attr);
-	return whole;
+	font.Apply(attr);
+	return font;
 }
 
 }

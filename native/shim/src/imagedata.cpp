@@ -58,11 +58,7 @@ WXK_FUNCTION(uint8_t*) wxk_Image_SaveData(wxk_Object* image, int32_t type, size_
 		wxLogNull quiet;
 		wxMemoryOutputStream stream;
 		if (!static_cast<wxImage*>(wxk::Unwrap(image))->SaveFile(stream, static_cast<wxBitmapType>(type))) return nullptr;
-		size_t length = stream.GetSize();
-		auto* copy = new uint8_t[length > 0 ? length : 1];
-		stream.CopyTo(copy, length);
-		*size = length;
-		return copy;
+		return wxk::CopyBytes(stream.GetOutputStreamBuffer()->GetBufferStart(), stream.GetSize(), size);
 	});
 }
 
