@@ -280,7 +280,7 @@ public class EventTests {
 		// RichEdit scrolls for the wheel smoothly, over the next moments.
 		Win32.TurnWheelDown(text);
 		try {
-			await Gui.WaitUntil(() => Win32.FirstVisibleLine(text) > 10);
+			await Gui.WaitUntil(() => Win32.FirstVisibleLine(text) > 10, TimeSpan.FromSeconds(3));
 		} catch (TimeoutException) {
 			Assert.Equal(0, scrolls);
 			Assert.Skip("RichEdit did not scroll for the wheel in time.");
