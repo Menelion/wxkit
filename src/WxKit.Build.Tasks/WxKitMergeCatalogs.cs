@@ -24,12 +24,11 @@ public sealed class WxKitMergeCatalogs : Task {
 			if (!File.Exists(path)) continue;
 			bool crlf = File.ReadAllText(path).Contains("\r\n");
 			string arguments = "--update --backup=none --quiet" + (FuzzyMatching ? string.Empty : " --no-fuzzy-matching") + " " + Quote(path) + " " + Quote(Template);
-			ProcessStartInfo start = new ProcessStartInfo(Msgmerge, arguments) { UseShellExecute = false, RedirectStandardError = true, RedirectStandardOutput = true };
+			ProcessStartInfo start = new ProcessStartInfo(Msgmerge, arguments) { UseShellExecute = false, RedirectStandardError = true };
 			string errors;
 			int exitCode;
 			try {
 				using (Process process = Process.Start(start)!) {
-					process.StandardOutput.ReadToEnd();
 					errors = process.StandardError.ReadToEnd();
 					process.WaitForExit();
 					exitCode = process.ExitCode;
