@@ -101,8 +101,6 @@ public sealed class PoEntry {
 	public bool IsFuzzy { get; set; }
 
 	public bool IsObsolete { get; set; }
-
-	public int Line { get; set; }
 }
 
 public static class PoCatalog {
@@ -135,7 +133,7 @@ public static class PoCatalog {
 			string keyword = line.Substring(0, space);
 			string value = Unquote(line.Substring(space + 1).Trim());
 			if (keyword == "msgctxt" || (keyword == "msgid" && lastKeyword != "msgctxt")) {
-				entry = new PoEntry { IsFuzzy = fuzzy, IsObsolete = isObsolete, Line = number };
+				entry = new PoEntry { IsFuzzy = fuzzy, IsObsolete = isObsolete };
 				entries.Add(entry);
 				fuzzy = false;
 			}
