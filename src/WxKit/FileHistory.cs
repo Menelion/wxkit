@@ -31,7 +31,7 @@ public partial class FileHistory {
 				if (file.Length > 0 && !files.Contains(file, StringComparer.Ordinal)) files.Add(file);
 			}
 			while (Count > 0) RemoveFileFromHistory(Count - 1);
-			// Each file added goes first, so the oldest is added first.
+			// Each added file goes first, so add the oldest first.
 			for (int index = files.Count - 1; index >= 0; index--) AddFileToHistory(files[index]);
 		}
 	}

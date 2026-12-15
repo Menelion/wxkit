@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-	<!-- The source generator WxKit's package carries as an analyzer, which writes the classes XrcAttribute asks for. A compiler loads it, so it targets .NET Standard 2.0 and the oldest Roslyn the .NET 10 SDK's compiler is newer than. -->
+	<!-- Compilers load this, so it targets .NET Standard 2.0 and a Roslyn no newer than the .NET 10 SDK's. -->
 	<PropertyGroup>
 		<TargetFramework>netstandard2.0</TargetFramework>
 		<RootNamespace>WxKit.SourceGenerator</RootNamespace>

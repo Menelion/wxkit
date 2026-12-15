@@ -2,8 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// The parts of Window the generator cannot write: the sizer the window owns, which WxKit tracks so
-// it knows when wxWidgets destroys it, and the platform's own handle.
 /// <remarks>
 /// wxWidgets owns every window. A child belongs to its parent and is destroyed with it, and a
 /// top-level window is destroyed when it closes. Call <see cref="Destroy"/> to destroy one yourself.
@@ -17,8 +15,7 @@ public unsafe partial class Window {
 	/// </summary>
 	public nint NativeHandle => (nint)WxKitNative.WindowGetHandle(Native);
 
-	// The label a screen reader names the window by: the static text just before it, past any live
-	// region, whose text is announced rather than read as a label.
+	// Live regions are skipped: their text is announced, not read as a label.
 	internal StaticText? LabelBefore() {
 		Window? sibling = PreviousSibling;
 		while (sibling is LiveRegion) sibling = sibling.PreviousSibling;
@@ -92,7 +89,6 @@ public unsafe partial class Window {
 	internal static WxkWindow* NativeOf(Window? window) => window is null ? null : window.Native;
 }
 
-// The menu bar a frame owns, which WxKit keeps so the getter returns the same object.
 public unsafe partial class Frame {
 	private MenuBar? _menuBar;
 
@@ -110,14 +106,12 @@ public unsafe partial class Frame {
 			if (ReferenceEquals(value, replaced)) return;
 			WxKitNative.FrameSetMenuBar(native, NativeOf(value));
 			_menuBar = value;
-			// wxWidgets only detaches the menu bar it replaces, so the frame destroys it, as it would have
-			// with itself.
+			// wxWidgets only detaches the replaced menu bar, so destroy it.
 			if (replaced is not null && !replaced.IsDisposed) replaced.Destroy();
 		}
 	}
 }
 
-// A scrolled window's scroll bars, refreshed unless told not to, which wxWidgets says as noRefresh.
 public unsafe partial class ScrolledWindow {
 	/// <summary>
 	/// Sets up vertical and/or horizontal scrollbars: the pixels a unit scrolls, the units the

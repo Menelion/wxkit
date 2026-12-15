@@ -17,11 +17,9 @@ namespace WxKit;
 public unsafe partial class WebView {
 	private const string Switch = "WxKit.WebView";
 	private readonly Dictionary<long, TaskCompletionSource<string>> _scripts = [];
-	// The scripts given before the engine was ready, which run once it is.
 	private readonly List<(long Request, string Script)> _waiting = [];
 	private long _lastRequest;
 	private bool _isCreated;
-	// On Windows, whether the engine is created but hasn't loaded its first page yet.
 	private bool _isLoadingFirstPage;
 
 	/// <summary>Creates a web view that shows <paramref name="url"/>.</summary>
@@ -65,7 +63,6 @@ public unsafe partial class WebView {
 		}
 	}
 
-	// Set by WxKitWebView, which RuntimeHostConfigurationOption bakes into the application.
 	private static bool IsSwitchedOn => AppContext.TryGetSwitch(Switch, out bool enabled) && enabled;
 
 	/// <summary>Shows the page at <paramref name="url"/>. <see cref="Navigating"/> can cancel it, and <see cref="Loaded"/> or <see cref="NavigationFailed"/> says how it went.</summary>
@@ -124,10 +121,7 @@ public unsafe partial class WebView {
 		}
 	}
 
-	// Every engine sends it after the constructor returns, even one that is ready at once. Edge
-	// sends it before it starts to load the page the web view was made with, and a script run
-	// before that page has loaded can come back as null, or not at all, so on Windows the scripts
-	// given until then wait for it.
+	// Edge sends this before loading the first page, and scripts run earlier can be lost, so on Windows they wait for it.
 	private void OnCreated(object? sender, WebViewEventArgs e) {
 		e.Skip();
 		if (OperatingSystem.IsWindows()) _isLoadingFirstPage = true;
@@ -170,7 +164,7 @@ public unsafe partial class WebView {
 		return native;
 	}
 
-	// Edge's own default, beside the executable, is not writable once the application is installed.
+	// Edge's default, beside the executable, isn't writable once the application is installed.
 	private static string DefaultDataFolder() {
 		if (!OperatingSystem.IsWindows()) return string.Empty;
 		string application = Assembly.GetEntryAssembly()?.GetName().Name ?? Path.GetFileNameWithoutExtension(Environment.ProcessPath) ?? "WxKit";
@@ -185,6 +179,5 @@ public unsafe partial class WebView {
 }
 
 public unsafe partial class WebViewEventArgs {
-	// The number ExecuteScriptAsync gave the script whose result this is.
 	internal long Request => WxKitNative.WebViewEventGetRequest(Handle);
 }

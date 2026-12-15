@@ -3,7 +3,7 @@ using WxKit.Interop;
 namespace WxKit;
 
 public unsafe partial class StyledTextCtrl {
-	// Scintilla takes a fractional size in hundredths of a point, its SC_FONT_SIZE_MULTIPLIER.
+	// SC_FONT_SIZE_MULTIPLIER.
 	private const int FontSizeMultiplier = 100;
 
 	/// <summary>Get the size of characters of a style in points, with a fraction of a point, such as 10.5.</summary>

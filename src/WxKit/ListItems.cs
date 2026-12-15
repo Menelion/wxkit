@@ -2,9 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// A list gives what it knows of an item or a column as a ListItem it makes, where wxWidgets fills
-// one the caller made and set up with what to ask for.
-
 public unsafe partial class ListCtrl {
 	/// <summary>
 	/// Gives an item's text, image, data, and state in a column, or null when the list has no such

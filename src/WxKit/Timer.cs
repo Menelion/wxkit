@@ -38,8 +38,7 @@ public sealed unsafe class Timer : EvtHandler, IDisposable {
 	private static WxkEvtHandler* Create() {
 		Application.VerifyAccess();
 		WxkEvtHandler* timer = WxKitNative.TimerNewDefault();
-		// A timer without an owner has nowhere to send its events, so it sends them to itself, where
-		// WxKit binds them like any other handler's.
+		// An ownerless timer sends its events to itself, where WxKit binds them.
 		if (timer is not null) WxKitNative.TimerSetOwner(timer, timer, -1);
 		return timer;
 	}

@@ -32,7 +32,6 @@ public unsafe partial class Window {
 		ArgumentNullException.ThrowIfNull(parts);
 		AccessiblePart[] given = [.. parts];
 		foreach (AccessiblePart part in given) ArgumentNullException.ThrowIfNull(part.Label, nameof(parts));
-		// On Windows, wxWidgets does nothing with the parts, so they are not handed to it.
 		if (DescribedByParts() is PartsAccessible windows) {
 			windows.SetParts(given);
 			return;
@@ -67,7 +66,6 @@ public unsafe partial class Window {
 		foreach (AccessiblePart cell in cells) {
 			if (cell.Label is null) throw new ArgumentNullException(nameof(rows), "A cell's label cannot be null.");
 		}
-		// On Windows, wxWidgets does nothing with the rows, so they are not handed to it.
 		if (windows is not null) {
 			windows.SetRows(given);
 			return;
@@ -91,13 +89,10 @@ public unsafe partial class Window {
 		else WxKitNative.WindowSetAccessibleCurrentRow(Native, index);
 	}
 
-	// On Windows, the accessible object that answers from the parts or rows, which is made the first
-	// time. Elsewhere wxWidgets answers itself.
 	private PartsAccessible? DescribedByParts() {
 		_ = Native;
 		if (!OperatingSystem.IsWindows()) return null;
 		if (Accessible is PartsAccessible parts) return parts;
-		// Only Windows asks an Accessible, so elsewhere one sits beside the parts and rows wxWidgets shows.
 		if (Accessible is not null) throw new InvalidOperationException("The window is described by an Accessible of its own, which its parts or rows would replace.");
 		PartsAccessible made = new();
 		Accessible = made;
@@ -105,9 +100,7 @@ public unsafe partial class Window {
 	}
 }
 
-// On Windows, where wxWidgets's parts and rows do nothing, an accessible object answers Microsoft
-// Active Accessibility from them, and tells screen readers what changed, as macOS and GTK do.
-// Parts are static text, and rows list items, whose names are their cells' labels together.
+// wxMSW ignores parts and rows, so this answers MSAA from them, as macOS and GTK do natively.
 internal sealed class PartsAccessible : Accessible {
 	private AccessiblePart[] _parts = [];
 	private AccessibleRow[] _rows = [];
@@ -161,8 +154,7 @@ internal sealed class PartsAccessible : Accessible {
 		return AccessibleElement.Child(childId);
 	}
 
-	// The window itself is named by the label just before it, as a standard control is, unless
-	// SetAccessibleName named it, which wxWidgets answers before asking.
+	// wxWidgets answers a SetAccessibleName name before asking this.
 	protected override string? GetName(int childId) => childId == 0 ? Window.LabelBefore()?.LabelText : _isTable ? Name(Row(childId)) : Part(childId).Label;
 
 	protected override AccessibleRole? GetRole(int childId) => childId == 0 ? (_isTable ? AccessibleRole.List : null) : _isTable ? AccessibleRole.ListItem : AccessibleRole.StaticText;
@@ -200,7 +192,6 @@ internal sealed class PartsAccessible : Accessible {
 		return null;
 	}
 
-	// A part outside the window, scrolled away, is offscreen.
 	private AccessibleStates StateOf(Rect bounds) {
 		Size client = Window.ClientSize;
 		bool shown = bounds.X < client.Width && bounds.Y < client.Height && bounds.X + bounds.Width > 0 && bounds.Y + bounds.Height > 0;

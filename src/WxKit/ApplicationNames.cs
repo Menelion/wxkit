@@ -2,7 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// The application's names, which wxWidgets and the desktop go by.
 public unsafe partial class Application {
 	private enum NameKind {
 		Name = 0,
@@ -49,7 +48,7 @@ public unsafe partial class Application {
 		get {
 			if (GetName(NameKind.DisplayName) is { Length: > 0 } name) return name;
 			string fallback = Name;
-			// As wxWidgets' default, which capitalizes the name and lowercases the rest of it.
+			// Matches wxWidgets' default.
 			return fallback.Length > 0 ? char.ToUpperInvariant(fallback[0]) + fallback[1..].ToLowerInvariant() : fallback;
 		}
 		set => SetName(NameKind.DisplayName, value);

@@ -1,17 +1,11 @@
 namespace WxKit;
 
-// The cancellations WxKit makes, such as EvtHandler.DisposedToken's, whose
-// OperationCanceledException means the work was only stopped, so it is not reported as unhandled.
 internal static class QuietCancellation {
 	private static readonly Lock Gate = new();
 	private static readonly List<WeakReference<CancellationTokenSource>> Sources = [];
 
-	// The token of an object already destroyed.
 	internal static CancellationToken Canceled { get; } = MakeCanceled();
 
-	// The callbacks registered on the token run now, and any that throws is reported, as an
-	// exception from an event handler is. Only a canceled token's exception can be quiet, so a source
-	// is only kept from here on, until it is collected.
 	internal static void Cancel(CancellationTokenSource source) {
 		lock (Gate) {
 			Sources.RemoveAll(reference => !reference.TryGetTarget(out _));
@@ -24,8 +18,6 @@ internal static class QuietCancellation {
 		}
 	}
 
-	// Only the exception for one of these tokens is quiet, not for a token linked to one, nor
-	// another exception that holds it.
 	internal static bool Covers(Exception error) {
 		if (error is not OperationCanceledException { CancellationToken: { IsCancellationRequested: true } token }) return false;
 		lock (Gate) {

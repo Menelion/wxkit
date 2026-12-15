@@ -95,7 +95,6 @@ public sealed unsafe class DropTarget {
 	/// <summary>The window content is dropped on, or null while no window has the target.</summary>
 	public Window? Window { get; private set; }
 
-	// Makes a window's drop target this one, in place of any it had.
 	internal void Give(Window window) {
 		if (Window is not null) throw new InvalidOperationException("The drop target is another window's already.");
 		WxkWindow* native = window.Native;
@@ -105,7 +104,7 @@ public sealed unsafe class DropTarget {
 		SetCallbacks();
 		GCHandle handle = GCHandle.Alloc(this);
 		using NativeStringArray names = new(named);
-		// The window deletes the target it had, which OnFree hears of, and forgets.
+		// The window deletes its old target, which OnFree hears of.
 		if (WxKitNative.DropTargetSet(native, kinds, names.Handle, (void*)GCHandle.ToIntPtr(handle)) == 0) {
 			handle.Free();
 			throw new InvalidOperationException("The window could not be made a drop target.");
@@ -132,7 +131,6 @@ public sealed unsafe class DropTarget {
 	/// <summary>Raised when content is dropped, with the content. Set the event's Effect to say what was done with it, such as <see cref="DragResult.None"/> when nothing was.</summary>
 	public event EventHandler<DropEventArgs>? Drop;
 
-	// For tests: drags content over the target and drops it, as the system does, without its drag loop.
 	internal DragResult TestDrop(ClipboardContent content, Point position, DragResult suggested = DragResult.Copy) {
 		WxkWindow* window = Window is not null ? Window.Native : throw new InvalidOperationException("No window has the drop target.");
 		return (DragResult)WxKitNative.DropTargetTestDrop(window, content.CreateNative(), position.X, position.Y, (int)suggested);
@@ -191,7 +189,6 @@ public sealed unsafe class DropTarget {
 	private static void OnFree(void* userdata) {
 		GCHandle handle = GCHandle.FromIntPtr((nint)userdata);
 		if (handle.Target is DropTarget target) {
-			// The window deleted it, as it does when it is destroyed, or given another, or none.
 			if (ReferenceEquals(target.Window?.DropTarget, target)) target.Window.KeepDropTarget(null);
 			target.Window = null;
 		}

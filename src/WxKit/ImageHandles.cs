@@ -2,9 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// A bitmap's and an icon's native handles, which each wxWidgets port gives with a call of its own,
-// so the generator binds none of them.
-
 public unsafe partial class Bitmap {
 	/// <summary>
 	/// The platform's own handle for the bitmap, for calling native APIs: an HBITMAP on Windows, the

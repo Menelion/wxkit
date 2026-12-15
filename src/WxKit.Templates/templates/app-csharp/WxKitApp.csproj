@@ -5,10 +5,8 @@
 		<TargetFramework>net11.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
-		<!-- dotnet publish makes one native executable for this machine, or for another with -r, such as -r linux-x64. -->
 		<RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">$(NETCoreSdkRuntimeIdentifier)</RuntimeIdentifier>
 		<PublishAot>true</PublishAot>
-		<!-- On macOS, the app bundle is named after the title, and macOS knows it by the identifier. -->
 		<ApplicationTitle>WxKitApp</ApplicationTitle>
 		<ApplicationId>com.example.wxkitapp</ApplicationId>
 	</PropertyGroup>

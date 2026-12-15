@@ -1,4 +1,4 @@
-// Records need it, and .NET Standard 2.0 doesn't have it. The compiler looks for it by this name.
+// Records need this, and .NET Standard 2.0 lacks it.
 #pragma warning disable IDE0130
 namespace System.Runtime.CompilerServices;
 

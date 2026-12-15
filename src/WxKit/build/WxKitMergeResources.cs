@@ -6,11 +6,7 @@ using System.Text;
 using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
 
-// The linker takes only one set of Win32 resources, so a Native AOT application cannot have both its
-// own, which hold its icon, version, and manifest, and the ones wxWidgets needs, such as its
-// cursors. This task reads the application's resources out of its managed assembly, the same ones
-// Native AOT would copy, and writes them to one .res file together with WxKit's. The application's
-// resources win wherever both have one with the same type, name, and language.
+// The linker takes one set of Win32 resources, so the application's and WxKit's are merged, the application's winning.
 public sealed class WxKitMergeResources : Task {
 	[Required]
 	public string Assembly { get; set; } = string.Empty;
@@ -33,7 +29,7 @@ public sealed class WxKitMergeResources : Task {
 			Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(Output))!);
 			using FileStream stream = File.Create(Output);
 			using BinaryWriter writer = new(stream);
-			// A .res file starts with an empty entry, which tells tools it is 32 bit.
+			// A .res file starts with an empty entry marking it 32-bit.
 			WriteEntry(writer, new Resource(new ResourceName(0), new ResourceName(0), 0, 0, Array.Empty<byte>()));
 			foreach (Resource resource in merged) WriteEntry(writer, resource);
 			return true;
@@ -43,7 +39,6 @@ public sealed class WxKitMergeResources : Task {
 		}
 	}
 
-	// A PE file keeps its resources as a tree of directories: type, then name, then language.
 	private static List<Resource> ReadAssembly(byte[] image) {
 		List<Resource> resources = new();
 		int header = BitConverter.ToInt32(image, 0x3C);
@@ -83,8 +78,7 @@ public sealed class WxKitMergeResources : Task {
 		return resources;
 	}
 
-	// Each entry's offset is relative to the start of the resource section, with the top bit set
-	// when it leads to another directory rather than to data.
+	// Offsets are from the resource section's start; the top bit marks a subdirectory.
 	private static IEnumerable<(ResourceName Name, int Offset)> ReadDirectory(byte[] image, int root, int directory) {
 		int count = BitConverter.ToUInt16(image, directory + 12) + BitConverter.ToUInt16(image, directory + 14);
 		for (int index = 0; index < count; index++) {
@@ -115,7 +109,6 @@ public sealed class WxKitMergeResources : Task {
 			ushort language = BitConverter.ToUInt16(file, cursor + 6);
 			byte[] data = new byte[dataSize];
 			Buffer.BlockCopy(file, position + headerSize, data, 0, dataSize);
-			// The empty entry that starts the file is not a resource.
 			if (!(dataSize == 0 && type.Name is null && type.Id == 0)) resources.Add(new Resource(type, name, language, flags, data));
 			position = Align(position + headerSize + dataSize);
 		}
@@ -166,7 +159,6 @@ public sealed class WxKitMergeResources : Task {
 
 	private static int Align(int value) => (value + 3) & ~3;
 
-	// A resource's type and name are each either a number or a string.
 	private readonly struct ResourceName {
 		public ResourceName(ushort id) {
 			Id = id;

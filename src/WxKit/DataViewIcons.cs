@@ -2,9 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// A data view's icons are Bitmaps, as what sets them takes, where wxWidgets gives back a wxIcon of
-// the bitmap it keeps, which is copied into a bitmap here.
-
 public unsafe partial class DataViewIconText {
 	/// <summary>The image shown beside the text, or null for none.</summary>
 	public Bitmap? Bitmap {
@@ -12,7 +9,6 @@ public unsafe partial class DataViewIconText {
 		set => WxKitNative.DataViewIconTextSetBitmapBundle(Native, value is null ? null : value.Native);
 	}
 
-	// The bitmap of an icon wxWidgets gave, which is null when it has none.
 	internal static Bitmap? ToBitmap(WxkObject* native) {
 		using Icon? icon = Icon.Take(native);
 		return icon is null ? null : Bitmap.FromIcon(icon);

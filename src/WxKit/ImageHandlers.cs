@@ -2,9 +2,7 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// Image file formats are opted into by adding them. Each is a function of its own in the shim, so
-// Native AOT only links the formats an application adds, and the image libraries behind them, the
-// way a Cargo feature would. BMP is always there.
+// One shim function per format, so Native AOT links only the formats an application adds.
 /// <remarks>
 /// An image can only load or save the file formats that have been added, other than BMP. Add the
 /// ones the application uses, such as with <see cref="AddPngHandler"/>, before loading images.

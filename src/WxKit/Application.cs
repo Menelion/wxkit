@@ -13,12 +13,10 @@ namespace WxKit;
 public unsafe partial class Application {
 	private static int _guiThreadId;
 	private static LayoutDirection _layoutDirection = LayoutDirection.Default;
-	// What waits for an application to run, which its start-up posts.
 	private static readonly List<Action> WhenRunning = [];
 	private static readonly Lock WhenRunningGate = new();
 	private ExceptionDispatchInfo? _failure;
 
-	// wxWidgets reports its failed assertions here from the first use of the application on.
 	static Application() {
 		WxKitNative.AppSetAssertCallback(&OnAssertFailed);
 		WxKitNative.AppSetRequestCallback(&OnRequest);
@@ -117,17 +115,13 @@ public unsafe partial class Application {
 		return false;
 	}
 
-	// Runs the action on the GUI thread once an application runs, or now when one does. The lock
-	// keeps an action from coming between a post that fails and the start-up that posts the rest.
+	// The lock keeps an action from slipping between a failed post and start-up posting the rest.
 	internal static void PostWhenRunning(Action action) {
 		lock (WhenRunningGate) {
 			if (!TryPost(action)) WhenRunning.Add(action);
 		}
 	}
 
-	// For what wxWidgets can do before its application starts, such as translations, which a
-	// command-line mode or Main sets up: on the GUI thread while an application runs, and on any
-	// thread while none does.
 	internal static void VerifyAccessOrNotRunning() {
 		if (_guiThreadId == 0) return;
 		VerifyAccess();
@@ -140,8 +134,7 @@ public unsafe partial class Application {
 			: "WxKit objects can only be used on the GUI thread. Use Application.Post, or await, to get back to it.");
 	}
 
-	// An exception cannot unwind back through wxWidgets, so every callback from it catches what it
-	// can and reports it here.
+	// Exceptions cannot unwind through wxWidgets, so every callback catches and reports here.
 	internal static void ReportException(Exception error) {
 		if (QuietCancellation.Covers(error)) return;
 		Application? application = Current;
@@ -155,10 +148,7 @@ public unsafe partial class Application {
 		application?.Fail(error);
 	}
 
-	// OLE, which the clipboard, drag and drop and accessibility use, only works in a single-threaded
-	// apartment. .NET starts Main in the multithreaded one unless it is marked [STAThread], which top-level
-	// statements cannot be, and a thread's apartment cannot change once it is set. wxWidgets would then fail
-	// to start OLE without saying so, so the GUI gets a thread that is set up right instead.
+	// OLE needs an STA thread, top-level statements can't be [STAThread], and wxWidgets fails silently without it.
 	[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 	private int RunOnStaThread() {
 		int exitCode = 0;
@@ -171,7 +161,7 @@ public unsafe partial class Application {
 			}
 		}) {
 			Name = "WxKit GUI",
-			// The calling thread waits for this one, so this one must not also keep the process alive.
+			// Run joins this thread, so it mustn't also keep the process alive.
 			IsBackground = true
 		};
 		thread.SetApartmentState(ApartmentState.STA);
@@ -202,7 +192,6 @@ public unsafe partial class Application {
 		}
 	}
 
-	// The first failure ends the event loop, and is rethrown from Run on the thread that called it.
 	private void Fail(Exception error) {
 		if (_failure is not null) return;
 		_failure = ExceptionDispatchInfo.Capture(error);
@@ -233,7 +222,7 @@ public unsafe partial class Application {
 			Trace.WriteLine(args.ToString());
 			if (Debugger.IsAttached) Debugger.Break();
 		} catch (Exception error) {
-			// An exception cannot unwind into wxWidgets, and an assertion can fail on any thread.
+			// Can't unwind into wxWidgets, and an assertion can fail on any thread.
 			Trace.WriteLine($"An AssertFailed handler threw: {error}");
 		}
 	}
@@ -257,10 +246,9 @@ public unsafe partial class Application {
 		}
 	}
 
-	// Makes await resume on the GUI thread, as it does in Windows Forms and WPF.
 	private sealed class GuiSynchronizationContext : SynchronizationContext {
 		public override void Post(SendOrPostCallback callback, object? state) {
-			// Once the event loop has ended there is nothing left to run the continuation on.
+			// After the event loop ends, the continuation is dropped.
 			TryPost(() => callback(state));
 		}
 
@@ -281,8 +269,7 @@ public unsafe partial class Application {
 				}
 			});
 			if (!posted) throw new InvalidOperationException("No application is running.");
-			// wxWidgets drops a call it took but had not run when the event loop ended, so the wait
-			// looks out for the application ending, rather than going on for good.
+			// wxWidgets drops pending calls when the event loop ends, so watch for that.
 			while (!done.Wait(100)) {
 				if (Volatile.Read(ref _guiThreadId) != 0) continue;
 				if (done.IsSet) break;

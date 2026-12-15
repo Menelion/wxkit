@@ -5,8 +5,6 @@ namespace WxKit;
 /// <summary>A width and a height in fractions of a pixel, as a <see cref="GraphicsContext"/> measures them.</summary>
 public readonly record struct Size2D(double Width, double Height);
 
-// The parts of GraphicsContext the generator cannot write: making one, and what takes arrays or
-// fills pointers.
 /// <remarks>
 /// A graphics context draws anti-aliased, with fractional coordinates, transparency, gradients, and
 /// transforms, which a <see cref="DC"/> doesn't. It uses Direct2D or GDI+ on Windows, Core Graphics
@@ -136,8 +134,6 @@ public unsafe partial class GraphicsContext {
 		fixed (double* filled = widths) {
 			count = WxKitNative.GraphicsContextGetPartialTextExtents(native, chars, NativeString.Length(text), filled, (nuint)widths.Length);
 		}
-		// wxWidgets gives one width for each character, which is each UTF-16 unit, so there are as
-		// many as were asked for.
 		return count == (nuint)widths.Length ? widths : widths[..(int)Math.Min(count, (nuint)widths.Length)];
 	}
 }

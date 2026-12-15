@@ -6,10 +6,7 @@ using System.Linq;
 using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
 
-// Picks wxWidgets' own catalog, wxstd.mo, for each language an application has, to embed as
-// locale/<language>/wxstd.mo, which EmbeddedTranslationsLoader finds. A language uses wxWidgets'
-// catalog of the same name, or else of its base language, as de_AT uses de, or else of the first of
-// that language's regions, as ko uses ko_KR, since wxWidgets names some catalogs by region only.
+// wxWidgets names some catalogs by region only, so a language falls back to its base language, then that language's first region.
 public sealed class WxKitStdCatalogs : Task {
 	[Required]
 	public string Directory { get; set; } = string.Empty;

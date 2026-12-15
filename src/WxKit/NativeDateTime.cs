@@ -2,8 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// A wxDateTime is a DateTime in local time, and wxInvalidDateTime is null. A UTC time goes in as
-// the local time it is.
 internal static class NativeDateTime {
 	internal static WxkDateTime ToNative(DateTime? value) {
 		if (value is not DateTime date) return default;

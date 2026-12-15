@@ -2,9 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// A bitmap of a size in other than pixels is made in one step, where wxWidgets makes an empty
-// bitmap and then creates it.
-
 public unsafe partial class Bitmap {
 	/// <summary>Makes a bitmap from an icon, or returns null if it could not. Wraps CopyFromIcon.</summary>
 	public static Bitmap? FromIcon(Icon icon) {

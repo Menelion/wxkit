@@ -116,7 +116,7 @@ public sealed record TextStyle {
 		return hash.ToHashCode();
 	}
 
-	// The bits of wxk_TextStyle.set, as the shim reads them.
+	// Must match the shim's wxk_TextStyle.set bits.
 	private const uint FaceNameSet = 0x1;
 	private const uint FontSizeSet = 0x2;
 	private const uint FontWeightSet = 0x4;
@@ -204,7 +204,6 @@ public sealed record TextStyle {
 		};
 	}
 
-	// wxWidgets measures indents and tabs in tenths of a millimeter.
 	private static int Tenths(double millimeters, string name) {
 		double tenths = Math.Round(millimeters * 10, MidpointRounding.AwayFromZero);
 		if (!double.IsFinite(tenths) || tenths is < int.MinValue or > int.MaxValue) throw new ArgumentOutOfRangeException(name, millimeters, "An indent or a tab stop must be a finite number of millimeters.");
@@ -287,7 +286,6 @@ public unsafe partial class TextCtrl {
 		if (read == 0) return null;
 		string? faceName = face is null ? null : NativeString.Take(face);
 		if (count > (nuint)tabs.Length) {
-			// More tab stops than there was room for, which the second read has room for.
 			tabs = new int[checked((int)count)];
 			fixed (int* stops = tabs) read = WxKitNative.TextCtrlGetStyle(native, position, &style, &face, stops, (nuint)tabs.Length, &count);
 			if (face is not null) NativeString.Take(face);

@@ -2,11 +2,8 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// A tool belongs to its toolbar, which deletes it when the tool is deleted, the tools are cleared,
-// or the toolbar is destroyed. wxWidgets says nothing when it does, so the toolbar keeps the one
-// managed object of each of its tools, and marks it destroyed then. A tool's own setters only
-// change what the tool records, so its properties change it through the toolbar, by its id, which
-// shows it.
+// The toolbar deletes its tools silently, so it keeps each tool's managed object and marks it destroyed.
+// A tool's own setters only change its record, so properties go through the toolbar.
 public sealed unsafe partial class ToolBarTool {
 	private readonly ToolBar _toolBar;
 	private WxkToolBarTool* _native;
@@ -64,7 +61,6 @@ public sealed unsafe partial class ToolBarTool {
 		}
 	}
 
-	// The toolbar's handle, through which the tool's state changes, once the tool is checked not destroyed.
 	private WxkWindow* ToolBarNative {
 		get {
 			_ = Native;
@@ -72,7 +68,6 @@ public sealed unsafe partial class ToolBarTool {
 		}
 	}
 
-	// The managed object of a tool wxWidgets hands back, which its toolbar keeps.
 	internal static ToolBarTool? Wrap(WxkToolBarTool* native) {
 		if (native is null) return null;
 		ToolBar toolBar = ObjectRegistry.Wrap<ToolBar>(WxKitNative.ToolBarToolGetToolBar(native)) ?? throw new InvalidOperationException("The tool is not on a toolbar WxKit knows.");

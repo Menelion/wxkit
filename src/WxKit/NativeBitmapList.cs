@@ -2,8 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// The handles of a list of bitmaps, such as a tree's images, for the length of one call. The
-// bitmaps stay alive until it is disposed, so none is freed while wxWidgets reads it.
 internal readonly unsafe ref struct NativeBitmapList {
 	private readonly Bitmap[] _bitmaps;
 

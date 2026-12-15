@@ -2,9 +2,7 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// Adding takes SizerFlags, as Sizer.Add does, though a grid bag sizer only uses their flags and
-// border, since its cells, not proportions, decide how items grow. wxWidgets asserts when a cell
-// is taken, and deletes a sizer it could not add, which WxKit still tracks, so each checks first.
+// wxWidgets asserts on a taken cell and deletes a sizer it couldn't add, so each Add checks first.
 public unsafe partial class GridBagSizer {
 	/// <summary>Adds a window at a cell. Returns false when an item is there already, which leaves the window out.</summary>
 	public bool Add(Window window, GridPosition position, GridSpan? span = null, SizerFlags flags = default) {

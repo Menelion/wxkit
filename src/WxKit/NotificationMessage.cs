@@ -2,8 +2,7 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// wxWidgets does not free notifications on its own, so the application does, with Dispose, as it
-// does timers. One that is never disposed lasts as long as the application.
+// wxWidgets never frees notifications itself; an undisposed one lives as long as the application.
 public sealed unsafe partial class NotificationMessage : IDisposable {
 	/// <summary>
 	/// Shows the notification, and hides it after <paramref name="timeout"/>, which the system
@@ -18,7 +17,7 @@ public sealed unsafe partial class NotificationMessage : IDisposable {
 			seconds = 0;
 		} else if (timeout is TimeSpan time) {
 			ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(time, TimeSpan.Zero, nameof(timeout));
-			// A timeout under a second is a second, since none is wxWidgets's way of saying never.
+			// 0 means never, so round up to a second.
 			seconds = Math.Max(1, checked((int)Math.Round(time.TotalSeconds)));
 		}
 		return WxKitNative.NotificationMessageShow(NativeHandler, seconds) != 0;

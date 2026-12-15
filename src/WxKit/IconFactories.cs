@@ -2,9 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// An icon or a cursor from a file, or an icon from a bitmap, as methods that can say they failed.
-// wxWidgets' constructors from a file give an object that is not usable when the file can't be
-// read, and its empty constructors exist for LoadFile and CopyFromBitmap.
 public unsafe partial class Icon {
 	/// <summary>
 	/// Loads an icon from a file, and returns null if it could not, such as when the file is

@@ -2,8 +2,7 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// A taskbar icon is the shim's own class, which shows the menu .NET gives it. wxWidgets keeps the
-// application running while one exists, so dispose of it when the application is done with it.
+// wxWidgets keeps the application running while one exists.
 public sealed unsafe partial class TaskBarIcon : IDisposable {
 	private Menu? _menu;
 	private bool _disposed;

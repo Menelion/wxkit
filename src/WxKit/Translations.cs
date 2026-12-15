@@ -47,7 +47,7 @@ public sealed unsafe class Translations : IDisposable {
 		ArgumentNullException.ThrowIfNull(loader);
 		Application.VerifyAccessOrNotRunning();
 		SetUp();
-		// The native loader holds the managed one strongly, and frees the handle when it is deleted.
+		// The native loader frees the handle when it is deleted.
 		GCHandle handle = GCHandle.Alloc(loader);
 		_native = WxKitNative.TranslationsNew((void*)GCHandle.ToIntPtr(handle));
 		if (_native is null) {
@@ -71,7 +71,7 @@ public sealed unsafe class Translations : IDisposable {
 			lock (Gate) {
 				if (ReferenceEquals(value, _current)) return;
 				WxKitNative.TranslationsSetCurrent(value is null ? null : value._native);
-				// wxWidgets deleted the translations before.
+				// wxWidgets deleted the previous translations.
 				_current?._native = null;
 				_current = value;
 			}
@@ -87,7 +87,7 @@ public sealed unsafe class Translations : IDisposable {
 		get => _language;
 		set {
 			Application.VerifyAccessOrNotRunning();
-			// Lookups on other threads read the catalogs, so changing them waits for those, and they for it.
+			// Lookups on other threads read the catalogs.
 			lock (Gate) {
 				fixed (char* text = value) WxKitNative.TranslationsSetLanguage(Native, text, value is null ? 0 : NativeString.Length(value));
 			}
@@ -301,14 +301,13 @@ public sealed unsafe class Translations : IDisposable {
 		return count == 1 ? singular : plural;
 	}
 
-	// gettext's plural rules take an unsigned count, and look at its last digits, so a negative count
-	// uses its magnitude, and one past uint.MaxValue keeps its last six digits, and stays large.
+	// gettext's plural rules take a uint and look at its last digits.
 	internal static uint PluralCount(long n) {
 		ulong magnitude = n < 0 ? (ulong)(-(n + 1)) + 1 : (ulong)n;
 		return magnitude <= uint.MaxValue ? (uint)magnitude : (uint)(magnitude % 1_000_000 + 1_000_000);
 	}
 
-	// Under the lock, since translations can be made on any thread before the application runs.
+	// Translations can be made on any thread before the application runs.
 	private static void SetUp() {
 		lock (Gate) {
 			if (_callbacksSet) return;

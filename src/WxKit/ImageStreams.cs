@@ -2,10 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// wxImage's constructors from a file, and its LoadFile and SaveFile overloads that take a
-// wxInputStream and a wxOutputStream, over .NET's streams, through memory, such as for an image on
-// the clipboard, in a resource, or from another library. Loading gives null rather than an image
-// that is not usable.
 public unsafe partial class Image {
 	/// <summary>
 	/// Loads an image from a file in a format whose handler was added, such as with
@@ -49,7 +45,6 @@ public unsafe partial class Image {
 		return null;
 	}
 
-	// An image with nothing in it, which is not usable until something is loaded into it.
 	internal static Image Empty() => new(WxKitNative.ImageNewDefault());
 
 	private static Image? Loaded(Image image) {
@@ -62,8 +57,6 @@ public unsafe partial class Image {
 		byte[] data;
 		int length;
 		if (stream is MemoryStream memory && memory.TryGetBuffer(out ArraySegment<byte> buffer)) {
-			// A memory stream's own buffer, from where it is to its end, without a copy. A stream can be
-			// positioned past its end, which leaves nothing to read.
 			data = buffer.Array!;
 			int position = (int)Math.Min(memory.Position, buffer.Count);
 			int start = buffer.Offset + position;

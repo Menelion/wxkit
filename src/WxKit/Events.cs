@@ -2,7 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// The part of NativeEventArgs the generator cannot write: an event only exists while its handlers run.
 /// <remarks>
 /// An event only exists while its handlers run: after they return, every member throws
 /// <see cref="ObjectDisposedException"/>, so copy out anything you need later, such as before an
@@ -21,11 +20,9 @@ public unsafe partial class NativeEventArgs : EventArgs {
 		}
 	}
 
-	// Runs after the handlers, for events whose default has to be applied once they have all had their say.
 	internal virtual void OnHandled() {
 	}
 
-	// Runs once the handlers are done with the event, even if one threw, to free what it lent them.
 	internal virtual void OnFinished() {
 	}
 
@@ -48,9 +45,7 @@ public unsafe partial class PaintEventArgs {
 		}
 	}
 
-	// A window whose paint event is handled without a paint DC being made stays unpainted as far as
-	// the platform knows, and Windows then sends the event again without end. So one is made here
-	// for a handler that painted nothing.
+	// Windows resends an unpainted paint event forever, so make a paint DC if the handler didn't.
 	internal override void OnHandled() {
 		if (_dc is null && !IsSkipped) _ = DC;
 	}
@@ -72,8 +67,7 @@ public unsafe partial class CloseEventArgs {
 		WxKitNative.CloseEventVeto(Handle, veto ? (byte)1 : (byte)0);
 	}
 
-	// wxWidgets only closes a window when its close handler destroys it or skips the event, which
-	// is easy to forget. A handler that does nothing lets the window close, as .NET developers expect.
+	// wxWidgets only closes when the handler destroys or skips, so an unvetoed close closes, as .NET developers expect.
 	internal override void OnHandled() {
 		if (!IsVetoed) Skip();
 	}

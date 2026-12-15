@@ -2,7 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// A dialog is shown modally and then destroyed, which IDisposable lets a using block do.
 /// <remarks>
 /// Show a dialog with <see cref="ShowModal"/> inside a <c>using</c> block, which destroys it once
 /// it closes.

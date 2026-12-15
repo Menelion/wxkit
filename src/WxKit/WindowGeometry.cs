@@ -64,7 +64,6 @@ public sealed class WindowGeometry : IEquatable<WindowGeometry>, IParsable<Windo
 		return hash.ToHashCode();
 	}
 
-	// The shim's form: "name=value" lines.
 	internal static WindowGeometry FromLines(string lines) {
 		SortedDictionary<string, string> values = new(StringComparer.Ordinal);
 		foreach (string line in lines.Split('\n', StringSplitOptions.RemoveEmptyEntries)) {

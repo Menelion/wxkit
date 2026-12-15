@@ -41,13 +41,11 @@ public abstract unsafe class Accessible : IDirected {
 	/// <summary>The window this describes. Throws while no window has it, which is never while a member is asked something.</summary>
 	public Window Window => _window ?? throw new InvalidOperationException("No window has the accessible object. Set a window's Accessible to it.");
 
-	// Makes a window's accessible object this one, in place of the one it had.
 	internal void Give(Window window) {
 		Application.VerifyAccess();
 		if (_window is not null) throw new InvalidOperationException("The accessible object is another window's already.");
 		WxkWindow* owner = window.Native;
-		// Only Windows asks, through Microsoft Active Accessibility. Elsewhere the window keeps the
-		// accessibility its port gives it.
+		// Only Windows (MSAA) asks an Accessible; elsewhere the port's own accessibility stays.
 		if (!OperatingSystem.IsWindows()) {
 			window.Accessible?.Forget();
 			_window = window;
@@ -63,16 +61,15 @@ public abstract unsafe class Accessible : IDirected {
 		}
 		_native = native;
 		_window = window;
-		// The window deletes the one it had, which OnNativeFreed hears of, and forgets.
+		// The window deletes its old accessible object, which OnNativeFreed hears of.
 		if (WxKitNative.WindowGiveAccessible(owner, native) == 0) {
-			// Deleting it calls OnNativeFreed, which forgets it, and frees the handle.
+			// Freeing it calls OnNativeFreed, which frees the handle.
 			WxKitNative.ObjectFree((WxkObject*)native);
 			throw new InvalidOperationException("The window could not be given an accessible object.");
 		}
 		window.KeepAccessible(this);
 	}
 
-	// Gives the window back its standard accessible object.
 	internal void TakeFrom(Window window) {
 		Application.VerifyAccess();
 		if (_native is not null) WxKitNative.WindowGiveAccessible(window.Native, null);
@@ -172,8 +169,7 @@ public abstract unsafe class Accessible : IDirected {
 	/// <summary>Selects the window or a part, or moves the focus to it, as the flags say. Returns false when it cannot.</summary>
 	protected virtual bool? Select(int childId, AccessibleSelection flags) => null;
 
-	// The callbacks every accessible object's director calls, with the userdata it was made with,
-	// which Directors frees when the window deletes the object.
+	// Directors frees the userdata when the window deletes the object.
 	private static void SetDirectors() {
 		if (_directorsSet) return;
 		_directorsSet = true;
@@ -181,7 +177,6 @@ public abstract unsafe class Accessible : IDirected {
 		WxKitNative.AccessibleSetDirectors(&AnswerName, &AnswerDescription, &AnswerHelpText, &AnswerKeyboardShortcut, &AnswerDefaultAction, &AnswerValue, &AnswerRole, &AnswerState, &AnswerChildCount, &AnswerLocation, &AnswerChild, &AnswerFocus, &AnswerHitTest, &AnswerNavigate, &AnswerDoDefaultAction, &AnswerSelect);
 	}
 
-	// The window deleted its accessible object, as it does when it is destroyed or given another.
 	void IDirected.OnNativeFreed() {
 		_native = null;
 		Forget();
@@ -189,8 +184,6 @@ public abstract unsafe class Accessible : IDirected {
 
 	private static Accessible? Of(void* userdata) => (Accessible?)GCHandle.FromIntPtr((nint)userdata).Target;
 
-	// A part that does not exist is an invalid argument, which is the screen reader's to handle.
-	// Anything else is the application's.
 	private static int Fail(Exception error) {
 		if (error is ArgumentOutOfRangeException) return InvalidArgument;
 		Application.ReportException(error);
@@ -215,8 +208,7 @@ public abstract unsafe class Accessible : IDirected {
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
 	private static int AnswerValue(WxkAccessible* self, void* userdata, int childId, WxkString** value) => Text(userdata, value, childId, static (accessible, id) => accessible.GetValue(id));
 
-	// The question's argument is passed through, rather than caught by the lambda, so a screen reader's
-	// many questions allocate nothing.
+	// The argument is passed, not captured, so a screen reader's many questions allocate nothing.
 	private static int Text(void* userdata, WxkString** text, int childId, Func<Accessible, int, string?> ask) {
 		try {
 			if (Of(userdata) is not Accessible accessible || ask(accessible, childId) is not string value) return NotImplemented;
@@ -290,12 +282,7 @@ public abstract unsafe class Accessible : IDirected {
 		Navigate,
 	}
 
-	// A part comes back as its id, and an element with its own accessible object as that object.
-	// The window itself, as the focus, the element at a point, or where navigation leads, is the
-	// window's own object, since wxWidgets reads an id of 0 without one as nothing there. An element
-	// that is not there is not a failure: a point outside the window is false, as is a direction
-	// with nothing in it, and a window without the focus is fine. A child is only asked for as an
-	// object, so it has no id to give.
+	// The window itself is answered as its own object, since wxWidgets reads id 0 without one as nothing there.
 	private static int Element<TArgument>(void* userdata, ElementKind kind, int* resultId, WxkAccessible** resultObject, TArgument argument, Func<Accessible, TArgument, AccessibleElement?> ask) {
 		if (resultId is not null) *resultId = 0;
 		try {
@@ -378,8 +365,7 @@ public readonly struct AccessibleElement {
 	}
 }
 
-// The accessible object WxKit gave a window, if any. It's named after its type, which C# allows, so
-// Accessible.NotifyEvent still names the class inside a control.
+// Named after its type, which C# allows, so Accessible.NotifyEvent still resolves inside a control.
 public partial class Window {
 	private Accessible? _accessible;
 

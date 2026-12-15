@@ -2,9 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// A place is a Point and an extent is a Size, where wxWidgets takes each as two numbers and has
-// no overload that takes one value.
-
 public unsafe partial class DC {
 	/// <summary>
 	/// The rectangle that holds everything drawn so far, in logical coordinates, which

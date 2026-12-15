@@ -6,12 +6,7 @@ using System.Text;
 using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
 
-// Updates each of an application's catalogs from the template with GNU gettext's msgmerge, which
-// keeps the translations of strings that are still there, marks the ones whose string changed
-// fuzzy, for a translator to review, and keeps the ones no longer used as obsolete. Unless
-// FuzzyMatching is on, it doesn't guess at a translation for a new string from a similar old one,
-// which is wrong more often than not. msgmerge writes LF line endings, so a catalog that had CRLF
-// ones gets them back, rather than every line showing as changed.
+// msgmerge writes LF, so a catalog that had CRLF gets it back.
 public sealed class WxKitMergeCatalogs : Task {
 	public ITaskItem[] Catalogs { get; set; } = Array.Empty<ITaskItem>();
 
@@ -52,6 +47,6 @@ public sealed class WxKitMergeCatalogs : Task {
 		return !Log.HasLoggedErrors;
 	}
 
-	// A path as one argument. Catalog paths have no quotes of their own.
+	// Catalog paths contain no quotes.
 	private static string Quote(string path) => "\"" + path + "\"";
 }

@@ -4,9 +4,7 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// Objects a control keeps with its items, such as a list box's or a tree's. Each crosses as a
-// GCHandle, which the shim frees when the control deletes the item, so the object lives as long as
-// the item does.
+// Each item's object crosses as a GCHandle, which the shim frees when the control deletes the item.
 internal static unsafe class ItemData {
 	private static bool _freeSet;
 

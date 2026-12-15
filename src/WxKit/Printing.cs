@@ -68,7 +68,7 @@ public abstract unsafe partial class Printout {
 	protected virtual void OnEndDocument() {
 	}
 
-	// Given to a preview, which frees it from then on.
+	// The preview frees it from now on.
 	internal void GiveAway() {
 		_ = Native;
 		Disown();
@@ -79,9 +79,7 @@ public abstract unsafe partial class Printout {
 		ArgumentNullException.ThrowIfNull(title);
 		Application.VerifyAccess();
 		SetDirectors();
-		// The native printout holds the managed one weakly, so one the application lets go of is
-		// collected and freed, as other native objects are, and Directors frees the handle when it is
-		// deleted. Once a preview takes it, the holder keeps it alive itself.
+		// Weak, so an abandoned printout is collected; once a preview takes it, the holder keeps it alive.
 		GCHandle handle = GCHandle.Alloc(holder, GCHandleType.Weak);
 		fixed (char* titleText = title) {
 			WxkObject* native = WxKitNative.PrintoutNew((void*)GCHandle.ToIntPtr(handle), titleText, NativeString.Length(title));
@@ -90,8 +88,7 @@ public abstract unsafe partial class Printout {
 		}
 	}
 
-	// The callbacks every printout's director calls, with the userdata it was made with, which
-	// Directors frees when wxWidgets deletes the printout.
+	// Directors frees the userdata when wxWidgets deletes the printout.
 	private static void SetDirectors() {
 		if (_directorsSet) return;
 		_directorsSet = true;
@@ -104,7 +101,6 @@ public abstract unsafe partial class Printout {
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
 	private static byte PrintPage(WxkObject* self, void* userdata, int page) {
 		try {
-			// The DC is only good while the page prints.
 			WxkObject* dc = WxKitNative.PrintoutGetDC(self);
 			if (Of(userdata) is not Printout printout || dc is null) return 0;
 			using DC lent = DC.Lend(dc);
@@ -127,7 +123,7 @@ public abstract unsafe partial class Printout {
 
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
 	private static void GetPageInfoCallback(WxkObject* self, void* userdata, int* minPage, int* maxPage, int* fromPage, int* toPage) {
-		// wxWidgets doesn't set what it reads, so a printout that can't answer has one page.
+		// wxWidgets reads these even if unset, so default to one page.
 		*minPage = *maxPage = *fromPage = *toPage = 1;
 		try {
 			if (Of(userdata) is not Printout printout) return;
@@ -171,15 +167,12 @@ public abstract unsafe partial class Printout {
 		}
 	}
 
-	// The handle's target, made before the printout so the native one can be given it. wxWidgets
-	// deletes the printout when the application disposes it or a preview closes.
 	private sealed class Holder : IDirected {
 		private GCHandle _keepAlive;
 
 		public Printout? Printout { get; set; }
 
-		// wxWidgets owns a printout a preview took, and calls it until it deletes it, though the
-		// application may have let go of it.
+		// wxWidgets calls a preview's printout until it deletes it, even if the application let go.
 		public void KeepAlive() {
 			if (!_keepAlive.IsAllocated) _keepAlive = GCHandle.Alloc(this);
 		}

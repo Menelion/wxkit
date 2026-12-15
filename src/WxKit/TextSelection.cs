@@ -2,9 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// The selected text's start and length, as WinForms' text boxes give them, from wxTextEntry's
-// GetSelection and SetSelection, which take the first position and the one after the last.
-
 public unsafe partial class TextCtrl {
 	private void GetSelection(out int from, out int to) {
 		long first = 0;

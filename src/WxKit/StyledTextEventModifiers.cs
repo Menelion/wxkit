@@ -9,9 +9,7 @@ public unsafe partial class StyledTextEventArgs {
 	/// <summary>The modifier keys held when the event happened, such as for a click on a margin or a hotspot.</summary>
 	public KeyModifiers Modifiers => FromScintilla(WxKitNative.StyledTextEventGetModifiers(Handle));
 
-	// Scintilla's modifiers are Shift 1, Ctrl 2, Alt 4, Super 8, and Meta 16, where wxWidgets's are
-	// Alt 1, Control 2, Shift 4, and Meta 8. Super is the Windows key, which wxWidgets calls Meta.
-	// Scintilla's Meta is a Mac's Control key, which wxWidgets gives as 16 there.
+	// Scintilla's bits: Shift 1, Ctrl 2, Alt 4, Super (the Windows key) 8, Meta (a Mac's Control) 16.
 	internal static KeyModifiers FromScintilla(int modifiers) {
 		KeyModifiers keys = KeyModifiers.None;
 		if ((modifiers & 1) != 0) keys |= KeyModifiers.Shift;

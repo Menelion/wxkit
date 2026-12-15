@@ -1,7 +1,5 @@
 namespace WxKit;
 
-// Shows a progress dialog while asynchronous work runs, which reports its progress through
-// IProgress and is canceled through a token, as .NET's asynchronous APIs are.
 public partial class ProgressDialog {
 	/// <summary>
 	/// Shows a progress dialog while <paramref name="work"/> runs, and closes it when the work
@@ -33,10 +31,9 @@ public partial class ProgressDialog {
 		ArgumentNullException.ThrowIfNull(work);
 		ArgumentOutOfRangeException.ThrowIfNegativeOrZero(maximum);
 		using ProgressDialog dialog = new(title, message, maximum, parent, style);
-		// The parent's token is its own, as wxMSW's native task dialog isn't among the parent's
-		// children, which destroying the parent destroys with it.
+		// wxMSW's native task dialog isn't the parent's child, so watch the parent's token too.
 		using CancellationTokenSource canceled = CancellationTokenSource.CreateLinkedTokenSource(dialog.DisposedToken, parent?.DisposedToken ?? CancellationToken.None, cancellation);
-		// wxWidgets notes the Cancel button but only says so when asked, as Update does.
+		// wxWidgets only reports Cancel when asked, so poll.
 		using Timer poll = new();
 		poll.Tick += (_, _) => {
 			if (!dialog.IsDisposed && dialog.IsCanceled) canceled.Cancel();

@@ -7,12 +7,6 @@ using System.Text;
 using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
 
-// Checks an application's catalogs for translations that break what wxWidgets reads out of a
-// label: one that loses its original's accelerator, the & before the letter that chooses a menu
-// item or control from the keyboard, or adds one, or has two, and one that loses its original's
-// shortcut, the text after a tab in a menu item, such as Ctrl+O, or adds one. msgfmt checks the
-// placeholders of strings marked csharp-format, which the extractor marks. Entries that are not
-// translated yet, and fuzzy ones, which are left out, are not checked.
 public sealed class WxKitCheckCatalogs : Task {
 	public ITaskItem[] Catalogs { get; set; } = Array.Empty<ITaskItem>();
 
@@ -68,8 +62,7 @@ public static class CatalogChecker {
 		return problems;
 	}
 
-	// The accelerators in a label: each & before a character other than another &, which is an
-	// ampersand, or a space, as in "Black & white", which is not a label's.
+	// && is a literal ampersand, and & before a space isn't an accelerator.
 	public static int Accelerators(string text) {
 		int count = 0;
 		for (int index = 0; index < text.Length - 1; index++) {
@@ -112,15 +105,12 @@ public sealed class PoEntry {
 	public int Line { get; set; }
 }
 
-// A .po file's entries: their context, original, plural, and translations, with the lines their
-// translations start on, and whether they are fuzzy or obsolete.
 public static class PoCatalog {
 	public static List<PoEntry> Read(string text) {
 		List<PoEntry> entries = new List<PoEntry>();
 		PoEntry? entry = null;
 		bool fuzzy = false;
 		string? lastKeyword = null;
-		// Where the strings that continue on the lines below go.
 		Action<string>? append = null;
 		string[] lines = text.Replace("\r\n", "\n").Split('\n');
 		for (int number = 1; number <= lines.Length; number++) {
@@ -144,7 +134,6 @@ public static class PoCatalog {
 			if (space < 0) continue;
 			string keyword = line.Substring(0, space);
 			string value = Unquote(line.Substring(space + 1).Trim());
-			// An entry starts at its msgctxt, or at its msgid when it has none.
 			if (keyword == "msgctxt" || (keyword == "msgid" && lastKeyword != "msgctxt")) {
 				entry = new PoEntry { IsFuzzy = fuzzy, IsObsolete = isObsolete, Line = number };
 				entries.Add(entry);

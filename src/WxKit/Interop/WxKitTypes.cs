@@ -1,7 +1,6 @@
 namespace WxKit.Interop;
 
-// Each handle type is only ever used through a pointer. As in the shim, every handle points at the
-// start of the wxWidgets object, so a pointer to a derived class's handle can be cast to a base's.
+// Every handle points at the start of its wxWidgets object, so a derived handle's pointer casts to a base's.
 
 /// <summary>Any wxObject.</summary>
 internal struct WxkObject;

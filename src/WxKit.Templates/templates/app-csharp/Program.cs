@@ -1,19 +1,15 @@
 using WxKit;
 using static WxKit.Gettext;
 
-// Text a user reads goes through _, so it can be translated. Translating an application:
-// https://github.com/trypsynth/wxkit/blob/master/docs/translating.md
 Translations.Use("WxKitApp");
 return Application.Run(() => {
 	Frame frame = new(null, _("WxKitApp"), size: new Size(480, 320));
 	Panel panel = new(frame);
-	// Each label comes just before the control it names, so screen readers read the control by
-	// it on every platform. The & marks the letter that Alt and that letter go to.
+	// A label must come just before the control it names, for screen readers.
 	StaticText nameLabel = new(panel, _("&Name:"));
 	TextCtrl name = new(panel, style: TextCtrlStyle.ProcessEnter);
 	Button greet = new(panel, _("&Greet"));
 	StaticText greeting = new(panel, string.Empty);
-	// Speaks news that no control has the focus for, such as the greeting, to screen readers.
 	LiveRegion announcer = new(panel);
 	void Greet() {
 		string text = name.Value.Trim();

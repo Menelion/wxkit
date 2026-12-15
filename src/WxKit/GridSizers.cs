@@ -2,10 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// A grid sizer is made with how many columns it has, and has as many rows as its items need.
-// wxWidgets has four constructors, whose first number is the rows or the columns by how many
-// numbers follow, which reads wrongly as often as not.
-
 public unsafe partial class GridSizer {
 	/// <summary>Makes a grid with this many columns, and as many rows as its items need.</summary>
 	/// <param name="columns">How many columns the grid has.</param>

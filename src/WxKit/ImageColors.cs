@@ -2,9 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// An image's colors are Colors, and its pixels are at Points, where wxWidgets takes a color as
-// three bytes and a pixel as x and y. A pixel's alpha is apart from its color, as in wxWidgets.
-
 public unsafe partial class Image {
 	/// <summary>Gives the color of a pixel, without its alpha, which <see cref="GetAlpha"/> gives. Wraps GetRed, GetGreen, and GetBlue.</summary>
 	public Color GetRgb(Point pixel) => new(WxKitNative.ImageGetRed(Native, pixel.X, pixel.Y), WxKitNative.ImageGetGreen(Native, pixel.X, pixel.Y), WxKitNative.ImageGetBlue(Native, pixel.X, pixel.Y));

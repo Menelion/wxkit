@@ -15,8 +15,6 @@ public abstract unsafe class NativeObject : IDisposable {
 	private protected NativeObject(WxkObject* native) : this(native, owns: true) {
 	}
 
-	// An object wxWidgets owns, such as the DC a printout draws a page on, which WxKit only lends
-	// for as long as wxWidgets says, and never frees.
 	private protected NativeObject(WxkObject* native, bool owns) {
 		if (native is null) throw new InvalidOperationException($"wxWidgets could not create the {GetType().Name}.");
 		_handle = new ValueHandle(native) { Owns = owns };
@@ -38,14 +36,11 @@ public abstract unsafe class NativeObject : IDisposable {
 		GC.SuppressFinalize(this);
 	}
 
-	// Gives the object to wxWidgets, which frees it from then on, as a preview does its printouts.
 	internal void Disown() => _handle.Owns = false;
 
-	// Marks the object freed, once wxWidgets has freed one it was given.
 	internal void Invalidate() => _handle.SetHandleAsInvalid();
 
-	// wxWidgets reference counts are not thread safe, so a reference is released on the GUI thread,
-	// which GuiThreadRelease sees to.
+	// wxWidgets reference counts aren't thread safe, so references are released on the GUI thread.
 	private sealed class ValueHandle : SafeHandle {
 		public ValueHandle(WxkObject* native) : base(0, ownsHandle: true) => SetHandle((nint)native);
 

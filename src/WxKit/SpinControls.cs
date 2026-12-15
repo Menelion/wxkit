@@ -2,10 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// The spin controls' constructors take the value as a number, and their range's ends can be set one
-// at a time, as a slider's can. wxWidgets' constructors also take the value as text, which, when
-// given, takes the place of the number, and set the range only with SetRange.
-
 public unsafe partial class SpinCtrl {
 	/// <summary>Makes a spin control, showing <paramref name="value"/>, which can be from <paramref name="min"/> to <paramref name="max"/>.</summary>
 	public SpinCtrl(Window parent, int value = 0, int min = 0, int max = 100, int id = StandardId.Any, Point? position = null, Size? size = null, SpinCtrlStyle style = SpinCtrlStyle.ArrowKeys) : this(CreateNative(parent, value, min, max, id, position, size, style)) {

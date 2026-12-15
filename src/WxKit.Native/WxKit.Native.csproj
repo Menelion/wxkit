@@ -1,6 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-	<!-- One package per runtime, such as WxKit.Native.win-x64, from that runtime's native build: pack it with -p:WxKitRuntime=<runtime>. It has no managed code. -->
 	<PropertyGroup>
 		<WxKitRuntime Condition="'$(WxKitRuntime)' == ''">win-x64</WxKitRuntime>
 		<TargetFramework>net10.0</TargetFramework>
@@ -27,7 +26,6 @@
 	<ItemGroup>
 		<None Include="$(_WxKitNativeBuild)/shared/*.dll;$(_WxKitNativeBuild)/shared/*.dylib;$(_WxKitNativeBuild)/shared/*.so" Pack="true" PackagePath="runtimes/$(WxKitRuntime)/native/" />
 		<None Include="$(_WxKitNativeBuild)/static/*" Pack="true" PackagePath="native/$(WxKitRuntime)/" />
-		<!-- Linux's shared library with the web view, which WxKitWebView swaps in. -->
 		<None Include="$(_WxKitNativeBuild)/shared/webview/*.so" Pack="true" PackagePath="native/$(WxKitRuntime)/webview/" />
 		<None Include="build/WxKit.Native.targets" Pack="true" PackagePath="buildTransitive/$(PackageId).targets" />
 		<None Include="PACKAGE.md" Pack="true" PackagePath="README.md" />
@@ -43,11 +41,9 @@
 		<None Include="$(_WxKitSources)/3rdparty/nanosvg/LICENSE.txt" Pack="true" PackagePath="licenses/nanosvg/" />
 		<None Include="$(_WxKitSources)/src/stc/scintilla/License.txt" Pack="true" PackagePath="licenses/scintilla/" />
 		<None Include="$(_WxKitSources)/src/stc/lexilla/License.txt" Pack="true" PackagePath="licenses/lexilla/" />
-		<!-- The licenses of what the native build brings in itself, such as the WebView2 SDK's loader on Windows. -->
 		<None Include="$(_WxKitNativeBuild)/licenses/**/*" Pack="true" PackagePath="licenses/%(RecursiveDir)" />
 	</ItemGroup>
 
-	<!-- An empty package would restore and then fail to link, so a missing native build fails the pack instead. -->
 	<Target Name="_WxKitCheckNativeBuild" BeforeTargets="GenerateNuspec">
 		<Error Condition="!Exists('$(_WxKitNativeBuild)/static/WxKit.Native.targets')" Text="There is no native build for $(WxKitRuntime) in $(_WxKitNativeBuild). Run scripts/build-native.ps1 -Runtimes $(WxKitRuntime) first." />
 	</Target>

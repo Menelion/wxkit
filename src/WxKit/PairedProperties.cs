@@ -2,9 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// Properties for what wxWidgets reads with one member and sets with another that the generator
-// can't pair: the setter takes two values, or returns one, or there are two to choose between.
-
 public unsafe partial class SplitterWindow {
 	/// <summary>Where the sash is, in pixels from the left or the top. Setting it moves the sash and lays out the panes.</summary>
 	public int SashPosition {
@@ -134,7 +131,7 @@ public unsafe partial class PrintDialogData {
 				case PrintRange.Selection: WxKitNative.PrintDialogDataSetSelection(Native, 1); break;
 				case PrintRange.CurrentPage: WxKitNative.PrintDialogDataSetCurrentPage(Native, 1); break;
 				case PrintRange.SomePages:
-					// Clearing the range that is set leaves the pages from FromPage to ToPage.
+					// Clearing the other modes leaves the FromPage to ToPage range.
 					WxKitNative.PrintDialogDataSetAllPages(Native, 0);
 					WxKitNative.PrintDialogDataSetSelection(Native, 0);
 					WxKitNative.PrintDialogDataSetCurrentPage(Native, 0);

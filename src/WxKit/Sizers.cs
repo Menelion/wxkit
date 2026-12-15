@@ -16,7 +16,6 @@ public abstract unsafe class Sizer {
 		_native = native is not null ? native : throw new InvalidOperationException($"wxWidgets could not create the {GetType().Name}.");
 	}
 
-	// A sizer nothing owns is freed with its managed object, on the GUI thread.
 	/// <summary>Frees a sizer that never got an owner, on the GUI thread.</summary>
 	~Sizer() {
 		if (_native is null || _owner is not null) return;
@@ -53,8 +52,6 @@ public abstract unsafe class Sizer {
 
 	private protected static int Border(SizerFlags flags) => flags.BorderValue < 0 ? WxKitNative.SizerFlagsGetDefaultBorder() : flags.BorderValue;
 
-	// Makes a sizer this one's, if add, given the child's handle, adds it. A child it could not add
-	// is left to its own managed object, as before.
 	private protected bool Adopt(Sizer sizer, Func<nint, bool> add) {
 		ArgumentNullException.ThrowIfNull(sizer);
 		_ = Native;
@@ -122,7 +119,6 @@ public readonly struct SizerFlags {
 
 	internal int FlagsValue => _flags;
 
-	// A negative border is the platform's default, which a sizer asks wxWidgets for as it adds the item.
 	internal int BorderValue => _defaultBorder ? -1 : _border;
 
 	/// <summary>How much of the space left over in the sizer's direction the item gets, in proportion to the others', or 0 to keep its own size.</summary>

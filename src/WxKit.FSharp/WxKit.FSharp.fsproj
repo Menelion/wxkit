@@ -1,10 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-	<!--
-		WxKit for F#: functions that translate text, as Gettext's _ does in C#, and computation
-		expressions that lay out windows with sizers. It references the WxKit package of the same
-		version, so an application references only this one.
-	-->
 	<PropertyGroup>
 		<TargetFramework>net10.0</TargetFramework>
 		<IsAotCompatible>true</IsAotCompatible>
@@ -26,7 +21,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<!-- An application gets WxKit's build targets through this package too: its native library, its Native AOT link, and its catalogs. -->
+		<!-- PrivateAssets none, so WxKit's build targets reach the application. -->
 		<ProjectReference Include="..\WxKit\WxKit.csproj" PrivateAssets="none" />
 	</ItemGroup>
 

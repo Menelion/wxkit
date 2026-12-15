@@ -141,7 +141,6 @@ public static unsafe class Clipboard {
 		return WxKitNative.ClipboardFlush() != 0;
 	}
 
-	// The name of a format the application names. The standard formats have members of their own.
 	internal static string NameOf(DataFormat format, [System.Runtime.CompilerServices.CallerArgumentExpression(nameof(format))] string? parameter = null) => format.Name ?? throw new ArgumentException($"{format} is a standard format, which has members of its own, such as SetText and ClipboardContent.Text. This takes one made with DataFormat.Named.", parameter);
 
 	private static bool Has(WxkClipboardFormat format) {

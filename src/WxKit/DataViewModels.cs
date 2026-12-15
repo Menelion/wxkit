@@ -45,8 +45,7 @@ public abstract unsafe class DataViewModel {
 		} else {
 			DataViewTreeModel.SetCallbacks();
 		}
-		// The shim reaches the model through a weak handle, since its controls keep it alive, and
-		// Directors frees the handle when the native model goes.
+		// Weak, since the controls keep the model alive; Directors frees the handle.
 		GCHandle self = GCHandle.Alloc(this, GCHandleType.Weak);
 		void* userdata = (void*)GCHandle.ToIntPtr(self);
 		WxkDataViewModel* native = isVirtualList ? WxKitNative.DataViewVirtualListModelNew(userdata, count) : WxKitNative.DataViewModelNew(userdata);
@@ -76,7 +75,6 @@ public abstract unsafe class DataViewModel {
 		return WxKitNative.DataViewModelCleared(Native) != 0;
 	}
 
-	// What a model that keeps its items does before the controls ask for them all again.
 	private protected virtual void OnClearing() {
 	}
 
@@ -85,9 +83,7 @@ public abstract unsafe class DataViewModel {
 
 	internal static T? Of<T>(void* userdata) where T : DataViewModel => GCHandle.FromIntPtr((nint)userdata).Target as T;
 
-	// The model's reference, released on the GUI thread when the model is collected. Its controls
-	// hold references of their own, and keep the model alive while they do, so a Dispose would
-	// only take away the reference the model's members use while a control still shows it.
+	// Released when the model is collected, not on Dispose: controls hold references of their own.
 	private sealed class ModelHandle : SafeHandle {
 		public ModelHandle(WxkDataViewModel* native) : base(0, ownsHandle: true) => SetHandle((nint)native);
 
@@ -121,7 +117,6 @@ public abstract unsafe class DataViewTreeModel : DataViewModel {
 		return deleted;
 	}
 
-	// What a model that keeps its items does once the controls know one is gone.
 	private protected virtual void OnItemDeleted(DataViewItem parent, DataViewItem item) {
 	}
 
@@ -193,8 +188,7 @@ public abstract unsafe class DataViewTreeModel : DataViewModel {
 
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
 	private static uint CallGetChildren(WxkDataViewModel* self, void* userdata, nint item, WxkDataViewItems* children) {
-		// wxWidgets reads how many children were added, which are all of them, even if the model
-		// stopped partway through with an exception.
+		// wxWidgets reads the children added so far, even after an exception.
 		uint added = 0;
 		try {
 			if (Of<DataViewTreeModel>(userdata) is not DataViewTreeModel model) return 0;
@@ -245,10 +239,7 @@ public abstract unsafe class DataViewTreeModel : DataViewModel {
 public abstract class DataViewTreeModel<T> : DataViewTreeModel where T : class {
 	private readonly Dictionary<T, nint> _ids;
 	private readonly Dictionary<nint, T> _items = [];
-	// The ids of the items under each item, and under 0 for the root, so deleting an item forgets
-	// the items under it too, without looking through every item for them.
 	private readonly Dictionary<nint, HashSet<nint>> _children = [];
-	// An object found by the object it is can't be another equal to it, so it needn't be checked for one.
 	private readonly bool _byReference;
 	private nint _lastId;
 
@@ -369,7 +360,6 @@ public abstract class DataViewTreeModel<T> : DataViewTreeModel where T : class {
 		return under;
 	}
 
-	// Forgets an item's id and those of the items under it, which the control no longer has either.
 	private void Forget(nint id) {
 		Stack<nint> gone = new([id]);
 		while (gone.TryPop(out nint each)) {
@@ -473,7 +463,6 @@ public abstract unsafe class DataViewVirtualListModel : DataViewModel {
 	}
 }
 
-// The model a data view shows, which the control keeps alive.
 public unsafe partial class DataViewCtrl {
 	private DataViewModel? _model;
 

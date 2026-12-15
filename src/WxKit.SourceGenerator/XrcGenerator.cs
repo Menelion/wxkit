@@ -32,8 +32,7 @@ public sealed class XrcGenerator : IIncrementalGenerator {
 			.Where(static file => file.Path.EndsWith(".xrc", StringComparison.OrdinalIgnoreCase))
 			.Select(static (file, cancellation) => new XrcFile(file.Path, file.GetText(cancellation)?.ToString()))
 			.Collect();
-		// The compilation changes with every edit, but WxKit's classes don't, so what is read from it
-		// compares equal, and the classes are only written again when something they come from changed.
+		// Types compares equal across edits, so the classes are only regenerated when their inputs change.
 		IncrementalValueProvider<Types> types = context.CompilationProvider.Select(static (compilation, _) => Types.From(compilation));
 		IncrementalValueProvider<string?> projectDirectory = context.AnalyzerConfigOptionsProvider.Select(static (options, _) =>
 			options.GlobalOptions.TryGetValue("build_property.projectdir", out string? directory) && directory.Length > 0 ? directory : null);
@@ -70,8 +69,6 @@ public sealed class XrcGenerator : IIncrementalGenerator {
 		output.AddSource($"{request.HintName}.Xrc.g.cs", SourceText.From(Write(request, resource, resourceName, file.Text), Encoding.UTF8));
 	}
 
-	// The file the attribute names, relative to the project, or, when the build doesn't say where
-	// the project is, the one whose path ends so.
 	private static XrcFile? Find(ImmutableArray<XrcFile> files, string? directory, string path) {
 		string relative = path.Replace('\\', '/').TrimStart('/');
 		if (directory is not null) {
@@ -149,15 +146,13 @@ public sealed class XrcGenerator : IIncrementalGenerator {
 
 	internal sealed record XrcFile(string Path, string? Text);
 
-	// Where a diagnostic goes, kept as its parts, since a Location keeps its syntax tree alive and
-	// doesn't compare equal to the same place in the next one.
+	// Not a Location, which keeps its syntax tree alive and never compares equal across runs.
 	internal sealed record Place(string FilePath, TextSpan Span, LinePositionSpan LineSpan) {
 		public static Place Of(Location location) => new(location.SourceTree?.FilePath ?? "", location.SourceSpan, location.GetLineSpan().Span);
 
 		public Location ToLocation() => Location.Create(FilePath, Span, LineSpan);
 	}
 
-	// What an XrcAttribute asks for, and of which class.
 	internal sealed record Request(string ClassName, string Namespace, string HintName, string Path, string ObjectName, bool IsValid, Place Location, Place AttributeLocation) {
 		public static Request From(GeneratorAttributeSyntaxContext context) {
 			INamedTypeSymbol type = (INamedTypeSymbol)context.TargetSymbol;
@@ -178,11 +173,8 @@ public sealed class XrcGenerator : IIncrementalGenerator {
 		}
 	}
 
-	// A class of WxKit's an XRC class can be: wxButton's is WxKit.Button.
 	internal sealed record Known(string Name, string FullName, bool IsWindow);
 
-	// WxKit's event handler classes, by name, read from the compilation, which they compare equal
-	// across while WxKit doesn't change.
 	internal sealed class Types : IEquatable<Types> {
 		private readonly ImmutableArray<Known> _known;
 		private Dictionary<string, Known>? _byName;
@@ -201,8 +193,6 @@ public sealed class XrcGenerator : IIncrementalGenerator {
 			return new Types(known.ToImmutable());
 		}
 
-		// The class, if WxKit binds it and it is a window, or another event handler for the resource
-		// itself, such as a menu.
 		public Known? Find(string className, bool resource) {
 			if (!className.StartsWith("wx", StringComparison.Ordinal) || className.Length < 3) return null;
 			_byName ??= _known.ToDictionary(static known => known.Name, StringComparer.Ordinal);
@@ -231,9 +221,7 @@ public sealed class XrcGenerator : IIncrementalGenerator {
 		public string PropertyName { get; } = propertyName;
 	}
 
-	// The resource's object, and the named objects in it the class gives.
 	internal sealed class Resource {
-		// The objects in a resource that are parts of their parent, not objects of their own.
 		private static readonly HashSet<string> IdClasses = new(StringComparer.Ordinal) { "wxMenuItem", "tool" };
 
 		public string ClassName { get; private set; } = "";
@@ -257,13 +245,11 @@ public sealed class XrcGenerator : IIncrementalGenerator {
 			foreach (XElement element in root.Descendants().Where(element => element.Name.LocalName == "object")) {
 				string? name = (string?)element.Attribute("name");
 				string objectClass = (string?)element.Attribute("class") ?? "";
-				// A stock id, such as wxID_OK, is wxWidgets', not the resource's.
 				if (name is null || name.Length == 0 || name.StartsWith("wxID_", StringComparison.Ordinal)) continue;
 				if (IdClasses.Contains(objectClass)) {
 					if (seen.Add("id:" + name)) resource.Ids.Add(new Member(name, objectClass, "int", Unique(used, PropertyNameOf(name) + "Id")));
 					continue;
 				}
-				// A window inside a menu bar or a menu isn't one, and a sizer has no window to find.
 				if (!resource.IsWindow || objectClass.EndsWith("Sizer", StringComparison.Ordinal) || objectClass is "wxMenuBar" or "wxMenu" || !seen.Add("window:" + name)) continue;
 				Known? childType = types.Find(objectClass, resource: false);
 				if (childType is null && !IsUnboundWindow(objectClass)) continue;
@@ -273,10 +259,7 @@ public sealed class XrcGenerator : IIncrementalGenerator {
 			return resource;
 		}
 
-		// Classes WxKit doesn't bind that are windows, which the class gives as plain windows: a few of
-		// wxWidgets', unknown, which stands for a control the application makes, and the application's
-		// own controls. XRC's other lowercase classes, such as sizeritem, spacer, and notebookpage,
-		// are parts of their parent.
+		// "unknown" is a control the application makes, and capitalized classes are its own; other lowercase XRC classes are parts of their parent.
 		private static bool IsUnboundWindow(string className) => className.StartsWith("wx", StringComparison.Ordinal)
 			? className is "wxHtmlWindow" or "wxSimpleHtmlListBox" or "wxRichTextCtrl" or "wxPropertySheetDialog" or "wxGrid"
 			: className == "unknown" || (className.Length > 0 && !char.IsLower(className[0]));
@@ -287,7 +270,6 @@ public sealed class XrcGenerator : IIncrementalGenerator {
 			return candidate;
 		}
 
-		// "ok_button" and "m_okButton" are OkButton, as C# names a property.
 		internal static string PropertyNameOf(string name) {
 			string trimmed = name.StartsWith("m_", StringComparison.Ordinal) && name.Length > 2 ? name.Substring(2) : name;
 			StringBuilder property = new();

@@ -43,9 +43,7 @@ public abstract unsafe class CustomValidator : Validator {
 		return WxKitNative.ManagedValidatorNew(&Validate, &TransferToWindow, &TransferFromWindow, &Retain, &Release, &Free, (void*)GCHandle.ToIntPtr(weak));
 	}
 
-	// The callbacks reach the managed validator through a weak handle, which the shim's copies make
-	// strong while any control holds one. A validator that is gone, or a control WxKit cannot wrap,
-	// passes, so a dialog is never stuck.
+	// The shim's copies make the weak handle strong while a control holds one. A missing validator passes, so a dialog is never stuck.
 	private static Target? TargetOf(void* userdata) => (Target?)GCHandle.FromIntPtr((nint)userdata).Target;
 
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
@@ -96,7 +94,6 @@ public abstract unsafe class CustomValidator : Validator {
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
 	private static void Free(void* userdata) => GCHandle.FromIntPtr((nint)userdata).Free();
 
-	// Holds the managed validator for the shim, and counts the controls' copies.
 	private sealed class Target {
 		public CustomValidator? Validator { get; set; }
 
@@ -106,8 +103,7 @@ public abstract unsafe class CustomValidator : Validator {
 	}
 }
 
-// A control's validator. The control holds its own copy, so a change to the validator after it is
-// set does not reach the control; set it again instead.
+// The control holds its own copy, so later changes to the validator don't reach it.
 public unsafe partial class Window {
 	private Validator? _validator;
 

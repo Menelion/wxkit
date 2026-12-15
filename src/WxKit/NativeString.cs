@@ -3,8 +3,7 @@ using WxKit.Interop;
 namespace WxKit;
 
 internal static unsafe class NativeString {
-	// Takes ownership of the shim's string and frees it. Its text follows its length, so it is read
-	// where it is, without a call.
+	// The text follows the length header.
 	internal static string Take(WxkString* text) {
 		if (text is null) return string.Empty;
 		try {
@@ -14,7 +13,7 @@ internal static unsafe class NativeString {
 		}
 	}
 
-	// Hands the shim a copy of the text, which the shim frees, as a director's callback returns it.
+	// The shim frees it.
 	internal static WxkString* Create(string? text) {
 		if (string.IsNullOrEmpty(text)) return null;
 		fixed (char* data = text) return WxKitNative.StringNew(data, Length(text));

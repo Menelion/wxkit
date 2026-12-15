@@ -1,12 +1,10 @@
 <Project>
 
-	<!-- Native AOT links wxWidgets and the shim into the executable, so nothing ships beside it. Everything else loads wxkitnative.dll from the native package's runtimes folder. The native package for the runtime, such as WxKit.Native.win-x64, sets WxKitNativeDirectory to its static build; a project that builds WxKit itself sets it to its own. -->
 	<PropertyGroup>
 		<WxKitStaticLink Condition="'$(WxKitStaticLink)' == '' and '$(PublishAot)' == 'true'">true</WxKitStaticLink>
 		<_WxKitLinkTargets>$(WxKitNativeDirectory)WxKit.Native.targets</_WxKitLinkTargets>
 	</PropertyGroup>
 
-	<!-- wxMSW needs version 6 of the common controls for themed controls, and per-monitor DPI awareness. An application with a manifest of its own has to declare both itself. -->
 	<PropertyGroup Condition="'$(ApplicationManifest)' == '' and '$(NoWin32Manifest)' != 'true' and ('$(OutputType)' == 'Exe' or '$(OutputType)' == 'WinExe')">
 		<ApplicationManifest>$(MSBuildThisFileDirectory)wxkit.manifest</ApplicationManifest>
 	</PropertyGroup>
@@ -15,40 +13,25 @@
 		<DirectPInvoke Include="wxkitnative" />
 	</ItemGroup>
 
-	<!--
-		WxKitWebView set to true lets the application create a WebView, through a runtime switch that
-		WebView checks. On Linux, it also links WebKitGTK: the native package's targets give the
-		application the shared library built with the web view, and a Native AOT publish links
-		WebKitGTK's libraries. Elsewhere, the browser engine is part of the system.
-	-->
 	<ItemGroup Condition="'$(WxKitWebView)' == 'true'">
 		<RuntimeHostConfigurationOption Include="WxKit.WebView" Value="true" Trim="true" />
 	</ItemGroup>
 
-	<!-- XRC files are additional files, which WxKit's source generator reads for the classes XrcAttribute asks for, with the project's folder, which an attribute's path is relative to. Set WxKitXrcFiles to false to leave them out. -->
+	<!-- MSBuildProjectExtension, since the SDK hasn't set Language yet when a project imports this file itself. -->
 	<ItemGroup Condition="'$(WxKitXrcFiles)' != 'false' and '$(MSBuildProjectExtension)' == '.csproj'">
 		<AdditionalFiles Include="**/*.xrc" Exclude="$(DefaultItemExcludes);$(DefaultExcludesInProjectFolder)" />
 		<CompilerVisibleProperty Include="ProjectDir" />
 	</ItemGroup>
 
-	<!-- Implicit usings import System.Threading, whose Timer makes WxKit's ambiguous. An alias wins over an imported namespace, so this makes a bare Timer mean WxKit's. Set WxKitTimerAlias to false to leave it out. The project's extension stands in for its language, which the SDK has not set yet when a project imports this file itself. -->
 	<ItemGroup Condition="'$(WxKitTimerAlias)' != 'false' and '$(MSBuildProjectExtension)' == '.csproj' and ('$(ImplicitUsings)' == 'true' or '$(ImplicitUsings)' == 'enable')">
 		<Using Include="WxKit.Timer" Alias="Timer" />
 	</ItemGroup>
 
-	<!-- An F# record, union, or exception gets a ToString that prints it with %A, by reflection, which Native AOT can't keep, so publishing warns. With reflectionfree, F# gives them none, and ToString is object's, unless the type overrides it. Set WxKitReflectionFree to false to leave it out. -->
+	<!-- F# records' %A ToString uses reflection Native AOT can't keep. -->
 	<PropertyGroup Condition="'$(WxKitReflectionFree)' != 'false' and '$(MSBuildProjectExtension)' == '.fsproj' and '$(PublishAot)' == 'true'">
 		<OtherFlags>$(OtherFlags) --reflectionfree</OtherFlags>
 	</PropertyGroup>
 
-	<!--
-		wxWidgets' own text, such as stock button labels and the text of its dialogs, is translated
-		from its catalogs, which are embedded for each language the application has, so that it
-		follows the application's language. The languages are the WxKitLanguage items, which are by
-		default the names of the application's catalogs in its po folder, such as de for po/de.po. Set
-		WxKitStdCatalogs to all to embed all 46 of wxWidgets' catalogs, about 6 MB, or to none to embed
-		none. A project that builds WxKit itself sets WxKitStdCatalogDirectory to its native build's.
-	-->
 	<PropertyGroup>
 		<WxKitPoDirectory Condition="'$(WxKitPoDirectory)' == ''">po</WxKitPoDirectory>
 		<WxKitStdCatalogDirectory Condition="'$(WxKitStdCatalogDirectory)' == ''">$(MSBuildThisFileDirectory)../locale/</WxKitStdCatalogDirectory>
@@ -74,26 +57,12 @@
 			<_WxKitLanguage Include="@(_WxKitPoFile->'%(Filename)')" Condition="'@(WxKitLanguage)' == '' and '@(WxKitCatalog)' == ''" />
 			<_WxKitLanguage Include="@(WxKitCatalog->'%(Language)')" Condition="'@(WxKitLanguage)' == ''" />
 		</ItemGroup>
-		<!-- MSBuild compiles the task before it can run, which an application with no languages need not wait for. -->
+		<!-- Skipped without languages, since MSBuild compiles the task before it runs. -->
 		<WxKitStdCatalogs Condition="'@(_WxKitLanguage)' != '' or '$(WxKitStdCatalogs)' == 'all'" Directory="$(WxKitStdCatalogDirectory)" Languages="@(_WxKitLanguage)" All="$([System.String]::Equals('$(WxKitStdCatalogs)', 'all'))">
 			<Output TaskParameter="Catalogs" ItemName="EmbeddedResource" />
 		</WxKitStdCatalogs>
 	</Target>
 
-	<!--
-		The application's own catalogs, the .po files in its po folder, such as po/de.po, or its
-		WxKitCatalog items, for catalogs laid out otherwise, each with the language in its Language
-		metadata, as in <WxKitCatalog Include="locale/de/MyApp.po" Language="de" />, are compiled
-		with GNU gettext's msgfmt on each build that changes them, and embedded as
-		locale/<language>/<domain>.mo, where EmbeddedTranslationsLoader finds them. The domain is
-		WxKitTranslationDomain, the assembly's name by default, which the application passes to
-		Translations.Use. msgfmt checks that each translation formats as its original does, and
-		leaves out entries marked fuzzy, as gettext does, until a translator reviews them. Set
-		WxKitMsgfmt to msgfmt's path when it is not on the PATH. Without msgfmt, the build warns and
-		embeds no catalogs, so the application's text stays in English. Each catalog compiled is
-		checked too, for translations that lose or add an accelerator or a shortcut, as warnings
-		WXKIT1001 to WXKIT1005.
-	-->
 	<PropertyGroup>
 		<WxKitMsgfmt Condition="'$(WxKitMsgfmt)' == ''">msgfmt</WxKitMsgfmt>
 	</PropertyGroup>
@@ -138,7 +107,7 @@
 		<Exec Command="&quot;$(WxKitMsgfmt)&quot; --check-format --output-file=&quot;%(_WxKitCatalog.Compiled)&quot; &quot;%(_WxKitCatalog.FullPath)&quot;" />
 	</Target>
 
-	<!-- A target of its own, so the catalogs are embedded when the compile is skipped as up to date. The compile's condition is checked before its dependencies run, so this resolves the catalogs first. -->
+	<!-- Separate, so catalogs are embedded when the compile is skipped as up to date; the compile's condition is checked before its dependencies run. -->
 	<Target Name="_WxKitEmbedCatalogs" BeforeTargets="AssignTargetPaths" DependsOnTargets="_WxKitResolveCatalogs;_WxKitCompileCatalogs">
 		<ItemGroup>
 			<EmbeddedResource Include="@(_WxKitCatalog->'%(Compiled)')" LogicalName="%(_WxKitCatalog.LogicalName)" WithCulture="false" />
@@ -146,18 +115,6 @@
 		</ItemGroup>
 	</Target>
 
-	<!--
-		WxKitExtract extracts the strings the application passes to Gettext's shortcuts, _, _n, _p,
-		and _pn, and to Translations' lookups, such as Translations.Translate, into the gettext
-		template po/<domain>.pot, or WxKitTranslationTemplate, which each language's catalog is made
-		from, with msginit, as in msginit -i po/MyApp.pot -o po/de.po -l de. WxKitUpdateCatalogs
-		extracts them and updates each of the application's catalogs, the ones the build compiles, from
-		the template with msgmerge, which marks strings that changed as fuzzy, for a translator to
-		review. It doesn't guess at a new string's translation from a similar old one unless
-		WxKitFuzzyMatching is true, since the guess is wrong more often than not. Both keep each file's
-		line endings. Run them with dotnet build -t:WxKitExtract or -t:WxKitUpdateCatalogs. Set
-		WxKitMsgmerge to msgmerge's path when it is not on the PATH.
-	-->
 	<PropertyGroup>
 		<WxKitMsgmerge Condition="'$(WxKitMsgmerge)' == ''">msgmerge</WxKitMsgmerge>
 		<WxKitFuzzyMatching Condition="'$(WxKitFuzzyMatching)' == ''">false</WxKitFuzzyMatching>
@@ -187,7 +144,6 @@
 		</Task>
 	</UsingTask>
 
-	<!-- The project's own sources, not the ones its build generates, such as its assembly attributes. -->
 	<Target Name="WxKitExtract" DependsOnTargets="_WxKitResolveCatalogs">
 		<PropertyGroup>
 			<_WxKitIntermediate>$([System.IO.Path]::GetFullPath('$(BaseIntermediateOutputPath)'))</_WxKitIntermediate>
@@ -208,10 +164,10 @@
 		<WxKitMergeCatalogs Catalogs="@(_WxKitCatalogToUpdate)" Template="$(_WxKitTemplate)" Msgmerge="$(WxKitMsgmerge)" FuzzyMatching="$(WxKitFuzzyMatching)" Condition="'@(_WxKitCatalogToUpdate)' != ''" />
 	</Target>
 
-	<!-- The native package imports the link targets too, when it comes first, since NuGet does not say in which order packages' targets are imported. -->
+	<!-- NuGet doesn't order packages' targets, so the native package may have imported these first. -->
 	<Import Project="$(_WxKitLinkTargets)" Condition="'$(WxKitStaticLink)' == 'true' and '$(WxKitNativeDirectory)' != '' and '$(_WxKitLinkTargetsImported)' != 'true' and Exists('$(_WxKitLinkTargets)')" />
 
-	<!-- The linker takes one set of Win32 resources, so the application's own and wxWidgets's are merged into one file, which replaces the copy Native AOT would make of the application's. -->
+	<!-- The linker takes one set of Win32 resources, so the application's and wxWidgets' are merged. -->
 	<PropertyGroup Condition="'$(WxKitStaticLink)' == 'true' and $(RuntimeIdentifier.StartsWith('win'))">
 		<IlcGenerateWin32Resources>false</IlcGenerateWin32Resources>
 		<_WxKitMergeWin32Resources>true</_WxKitMergeWin32Resources>
@@ -228,7 +184,7 @@
 		</Task>
 	</UsingTask>
 
-	<!-- Native AOT turns NativeLibrary items into linker arguments in SetupOSSpecificProps, so the merged file has to be named before that. This is a target of its own, rather than part of the merge, so the file is still linked when the merge is skipped as up to date. The path is resolved here rather than at evaluation, because a project can import this file before the SDK sets IntermediateOutputPath. -->
+	<!-- Named before SetupOSSpecificProps turns NativeLibrary items into linker arguments; separate so it's linked when the merge is skipped; resolved here since IntermediateOutputPath may be unset at evaluation. -->
 	<Target Name="_WxKitResolveResources" Condition="'$(_WxKitMergeWin32Resources)' == 'true'">
 		<PropertyGroup>
 			<_WxKitMergedResources>$([System.IO.Path]::GetFullPath('$(IntermediateOutputPath)wxkit-application.res'))</_WxKitMergedResources>
@@ -242,7 +198,6 @@
 		<WxKitMergeResources Assembly="@(IntermediateAssembly->'%(FullPath)')" Resources="@(WxKitResource)" Output="$(_WxKitMergedResources)" />
 	</Target>
 
-	<!-- A project in the WxKit repository, such as a sample, names the native build it uses, which a fresh clone does not have until the build script makes it. A package always has its own. -->
 	<Target Name="_WxKitCheckNativeDirectory" BeforeTargets="BeforeBuild;PrepareForPublish" Condition="'$(WxKitNativeDirectory)' != '' and !Exists('$(WxKitNativeDirectory)')">
 		<Error Text="WxKit's native libraries for '$(RuntimeIdentifier)' are not built yet: there is no $(WxKitNativeDirectory). From the root of the WxKit repository, run ./scripts/build-native.ps1 -Runtimes $(RuntimeIdentifier), which takes 10 to 20 minutes the first time, and build again. An application of your own can use the WxKit package from nuget.org instead, which has them." />
 	</Target>
@@ -257,23 +212,10 @@
 		</ItemGroup>
 	</Target>
 
-	<!--
-		A GUI application on macOS runs from an app bundle, without which its menu bar and focus can
-		misbehave. Publishing an application for macOS makes one beside the published files, named
-		after it, such as Hello.app. Its Info.plist takes the properties .NET MAUI uses for the same:
-		ApplicationTitle, ApplicationId, ApplicationDisplayVersion, and ApplicationVersion. Set
-		WxKitMacIcon to an .icns file to give it an icon, WxKitInfoPlist to an Info.plist to use instead
-		of WxKit's, and WxKitAppBundle to false to make none. A WxKitDocumentType item, named for the
-		kind of file, with its Extensions, such as txt;text, and a Role of Editor, the default, Viewer,
-		or None, is a kind of file Finder offers the application for, which it opens with
-		Application.OpenFilesRequested. A WxKitUrlScheme item, such as myapp, is a URL scheme it opens
-		with Application.OpenUrlRequested.
-	-->
 	<PropertyGroup Condition="'$(WxKitAppBundle)' == '' and $(RuntimeIdentifier.StartsWith('osx')) and ('$(OutputType)' == 'Exe' or '$(OutputType)' == 'WinExe')">
 		<WxKitAppBundle>true</WxKitAppBundle>
 	</PropertyGroup>
 
-	<!-- Documentation files are for IntelliSense, not for an application, and every file in a bundle's Contents/MacOS has to be signed. -->
 	<PropertyGroup Condition="'$(WxKitAppBundle)' == 'true'">
 		<PublishDocumentationFile Condition="'$(PublishDocumentationFile)' == ''">false</PublishDocumentationFile>
 		<PublishReferencesDocumentationFiles Condition="'$(PublishReferencesDocumentationFiles)' == ''">false</PublishReferencesDocumentationFiles>
@@ -283,7 +225,7 @@
 		<PropertyGroup>
 			<ApplicationTitle Condition="'$(ApplicationTitle)' == ''">$(Product)</ApplicationTitle>
 			<ApplicationTitle Condition="'$(ApplicationTitle)' == ''">$(AssemblyName)</ApplicationTitle>
-			<!-- A bundle's versions are numbers separated by periods, so a version's prerelease label is left out. -->
+			<!-- Bundle versions are numbers only, without a prerelease label. -->
 			<ApplicationDisplayVersion Condition="'$(ApplicationDisplayVersion)' == ''">$([System.Text.RegularExpressions.Regex]::Match('$(Version)', '^[0-9]+(\.[0-9]+)*').Value)</ApplicationDisplayVersion>
 			<ApplicationDisplayVersion Condition="'$(ApplicationDisplayVersion)' == ''">1.0</ApplicationDisplayVersion>
 			<ApplicationVersion Condition="'$(ApplicationVersion)' == ''">$(ApplicationDisplayVersion)</ApplicationVersion>
@@ -302,7 +244,6 @@
 		<Error Condition="'%(WxKitDocumentType.Extensions)' == '' and '@(WxKitDocumentType)' != ''" Text="The WxKitDocumentType %(WxKitDocumentType.Identity) has no Extensions, such as txt;text." />
 		<Error Condition="'%(WxKitDocumentType.Role)' != '' and '%(WxKitDocumentType.Role)' != 'Editor' and '%(WxKitDocumentType.Role)' != 'Viewer' and '%(WxKitDocumentType.Role)' != 'None'" Text="The WxKitDocumentType %(WxKitDocumentType.Identity) has the Role %(WxKitDocumentType.Role), which is not Editor, Viewer, or None." />
 		<ItemGroup>
-			<!-- Everything published goes in Contents/MacOS, where the executable finds what it loads, but not symbols, or an earlier bundle. -->
 			<_WxKitBundleFile Include="$(PublishDir)**/*" Exclude="$(PublishDir)*.app/**;$(PublishDir)**/*.pdb;$(PublishDir)**/*.dSYM/**;$(PublishDir)**/*.dbg" />
 			<!-- A question mark in an item is a wildcard, so the declaration's are escaped. -->
 			<_WxKitPlistLine Include="&lt;%3Fxml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;%3F&gt;" />
@@ -321,7 +262,7 @@
 			<_WxKitPlistLine Include="%09&lt;key&gt;CFBundleIconFile&lt;/key&gt;%0A%09&lt;string&gt;$(_WxKitBundleIcon)&lt;/string&gt;" Condition="'$(_WxKitBundleIcon)' != ''" />
 			<_WxKitPlistLine Include="%09&lt;key&gt;NSHumanReadableCopyright&lt;/key&gt;%0A%09&lt;string&gt;$([System.String]::Copy('$(Copyright)').Replace('&amp;', '&amp;amp;').Replace('&lt;', '&amp;lt;'))&lt;/string&gt;" Condition="'$(Copyright)' != ''" />
 			<_WxKitPlistLine Include="%09&lt;key&gt;LSMinimumSystemVersion&lt;/key&gt;%0A%09&lt;string&gt;12.0&lt;/string&gt;" />
-			<!-- wxWidgets's own bundles name its application class, which handles the events Cocoa sends it. -->
+			<!-- wxWidgets' application class, which handles Cocoa's events. -->
 			<_WxKitPlistLine Include="%09&lt;key&gt;NSPrincipalClass&lt;/key&gt;%0A%09&lt;string&gt;wxNSApplication&lt;/string&gt;" />
 			<_WxKitPlistLine Include="%09&lt;key&gt;NSHighResolutionCapable&lt;/key&gt;%0A%09&lt;true/&gt;" />
 			<_WxKitPlistLine Include="%09&lt;key&gt;CFBundleDocumentTypes&lt;/key&gt;%0A%09&lt;array&gt;" Condition="'@(WxKitDocumentType)' != ''" />
@@ -342,18 +283,7 @@
 		<Message Importance="high" Text="$(MSBuildProjectName) -> $(_WxKitBundle)" />
 	</Target>
 
-	<!--
-		Signs the bundle on a Mac, innermost first, as Apple recommends over deep signing: each file in
-		Contents/MacOS other than the executable, such as a library, then the executable, then the
-		bundle. A file that is not code, such as a framework-dependent application's assemblies, gets
-		its signature in its extended attributes. With WxKitCodesignIdentity, such as
-		"Developer ID Application: Jane Doe (TEAMID)", it signs with the hardened runtime and a secure
-		timestamp, which notarization needs. An application that is not Native AOT gets the entitlement
-		to compile code at run time, which .NET's JIT needs under the hardened runtime, and one that is
-		framework dependent the entitlement to load libraries another team signed, since it loads .NET
-		from its shared install, which Microsoft signed.
-		Without one, it signs ad hoc, which runs on the Mac that built it.
-	-->
+	<!-- Innermost first, as Apple recommends over deep signing. The JIT needs allow-jit under the hardened runtime, and framework-dependent apps load Microsoft-signed .NET. -->
 	<Target Name="_WxKitSignAppBundle" AfterTargets="_WxKitCreateAppBundle" Condition="'$(WxKitAppBundle)' == 'true' and $([MSBuild]::IsOSPlatform('OSX'))">
 		<PropertyGroup>
 			<_WxKitSigningIdentity>$(WxKitCodesignIdentity)</_WxKitSigningIdentity>

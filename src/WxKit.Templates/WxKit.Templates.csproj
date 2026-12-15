@@ -1,10 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-	<!--
-		The dotnet new templates, as one package: dotnet new install WxKit.Templates, then
-		dotnet new wxkit -n MyApp, in C# or with -lang F#. The projects reference the WxKit package
-		of the same version as this one, which the pack writes into them.
-	-->
 	<PropertyGroup>
 		<PackageType>Template</PackageType>
 		<PackageId>WxKit.Templates</PackageId>
@@ -26,7 +21,6 @@
 		<_WxKitTemplateFile Include="templates/**/*" Folder="%(RecursiveDir)" />
 	</ItemGroup>
 
-	<!-- Each template's copy, in obj, with the WxKit version it references written in. -->
 	<Target Name="_WxKitStampTemplates" BeforeTargets="_GetPackageFiles">
 		<PropertyGroup>
 			<_WxKitStamped>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/$(IntermediateOutputPath)stamped-templates'))/</_WxKitStamped>

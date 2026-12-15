@@ -50,8 +50,6 @@ public static unsafe class UIActionSimulator {
 		fixed (char* data = text) return WxKitNative.UIActionSimulatorSelect(Simulator, data, NativeString.Length(text)) != 0;
 	}
 
-	// One simulator, made on the GUI thread the first time it's needed, serves every call, since it
-	// keeps no state between them that matters.
 	private static WxkUIActionSimulator* _simulator;
 
 	private static WxkUIActionSimulator* Simulator {

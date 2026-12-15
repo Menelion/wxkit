@@ -4,12 +4,10 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// What a director's userdata holds a GC handle to, which the director tells when it is deleted.
 internal interface IDirected {
 	void OnNativeFreed();
 }
 
-// The one onFree every director calls with its userdata when wxWidgets deletes it.
 internal static unsafe class Directors {
 	private static bool _installed;
 
@@ -32,9 +30,7 @@ internal static unsafe class Directors {
 	}
 }
 
-// What a generated class's director is made with: its userdata is a handle to this, which points
-// at the managed object once its constructor runs. Until then, and once wxWidgets deletes the
-// object, a callback finds nothing, and calls wxWidgets' own member.
+// Until the constructor runs, and after wxWidgets deletes the object, callbacks find no target and call wxWidgets' member.
 internal sealed unsafe class DirectorTarget : IDirected {
 	private GCHandle _handle;
 

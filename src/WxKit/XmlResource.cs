@@ -28,7 +28,6 @@ public static unsafe partial class XmlResource {
 	/// </summary>
 	public static void Load(string name, string xml) {
 		ArgumentNullException.ThrowIfNull(xml);
-		// The document is given to wxWidgets as UTF-8, whatever its declaration says it was.
 		Load(name, Encoding.UTF8.GetBytes(DeclaredEncoding().Replace(xml, "${start}UTF-8${end}", 1)));
 	}
 
@@ -91,7 +90,6 @@ public static unsafe partial class XmlResource {
 		fixed (char* nameText = name) return WxKitNative.XmlResourceGetId(nameText, NativeString.Length(name));
 	}
 
-	// wxWidgets' resources go as the application ends.
 	internal static void Forget() => Loaded.Clear();
 
 	[GeneratedRegex("""^(?<start>\s*<\?xml[^?]*?encoding\s*=\s*["'])[^"']*(?<end>["'])""")]

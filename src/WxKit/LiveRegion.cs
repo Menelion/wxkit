@@ -56,8 +56,6 @@ public sealed unsafe class LiveRegion : Control {
 	public LiveRegion(Window parent) : base(CreateNative(parent)) {
 	}
 
-	// It is an empty wxStaticText, which is the window each platform's announcement is raised from.
-	// It isn't a StaticText here, since it has no label to set.
 	private static WxkWindow* CreateNative(Window parent) {
 		Application.VerifyAccess();
 		ArgumentNullException.ThrowIfNull(parent);
@@ -82,8 +80,6 @@ public sealed unsafe class LiveRegion : Control {
 		fixed (char* text = cleaned) return WxKitNative.LiveRegionAnnounce((WxkWindow*)Native, text, NativeString.Length(cleaned), (int)priority) != 0;
 	}
 
-	// One line of speech: line breaks and tabs as spaces, no other control characters, single
-	// spaces, and at most MaxLength characters, without half a surrogate pair at the end.
 	internal static string Clean(string message) {
 		StringBuilder text = new(message.Length);
 		bool space = false;

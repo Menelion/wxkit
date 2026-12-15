@@ -16,9 +16,7 @@ public static class ColumnWidth {
 	public const int AutoSize = -2;
 }
 
-// A column belongs to its data view, which deletes it when the column is deleted, the columns are
-// cleared, or the control is destroyed. wxWidgets says nothing when it does, so the control keeps
-// the one managed object of each of its columns, and marks it destroyed then.
+// The data view deletes its columns silently, so it keeps each column's managed object and marks it destroyed.
 public sealed unsafe partial class DataViewColumn {
 	private WxkDataViewColumn* _native;
 
@@ -34,7 +32,6 @@ public sealed unsafe partial class DataViewColumn {
 		}
 	}
 
-	// The managed object of a column wxWidgets hands back, which its control keeps.
 	internal static DataViewColumn? Wrap(WxkDataViewColumn* native) {
 		if (native is null) return null;
 		DataViewCtrl owner = ObjectRegistry.Wrap<DataViewCtrl>(WxKitNative.DataViewColumnGetOwner(native)) ?? throw new InvalidOperationException("The column does not belong to a data view WxKit knows.");

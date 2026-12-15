@@ -2,10 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// A wxVariant, which crosses as an object: null, a string, a bool, a long, a double, a Bitmap, an
-// Icon, or a DataViewIconText. Other numbers and enums go in as a long or a double, but for an
-// unsigned one past a long's range, which goes in as its text. Any other type wxWidgets hands back
-// reads as its text.
 internal readonly unsafe ref struct NativeVariant {
 	public NativeVariant(object? value) {
 		Handle = WxKitNative.VariantNew();
@@ -58,8 +54,7 @@ internal readonly unsafe ref struct NativeVariant {
 		}
 	}
 
-	// A wxVariant's whole numbers are signed, so one past a long's range goes in as its text, which
-	// is how a renderer shows it anyway.
+	// wxVariant has no unsigned long, so larger values go in as text.
 	private static void SetUnsigned(WxkVariant* variant, ulong number) {
 		if (number <= long.MaxValue) {
 			WxKitNative.VariantSetLong(variant, (long)number);
@@ -80,7 +75,6 @@ internal readonly unsafe ref struct NativeVariant {
 		_ => NativeString.Take(WxKitNative.VariantGetString(variant)),
 	};
 
-	// Takes ownership of a variant the shim hands out, reads it, and frees it.
 	public static object? Take(WxkVariant* variant) {
 		if (variant is null) return null;
 		try {
@@ -91,7 +85,6 @@ internal readonly unsafe ref struct NativeVariant {
 	}
 }
 
-// A wxVector<wxVariant>, such as a data view list row's values, built for the length of one call.
 internal readonly unsafe ref struct NativeVariantList {
 	public NativeVariantList(IEnumerable<object?> values) {
 		ArgumentNullException.ThrowIfNull(values);

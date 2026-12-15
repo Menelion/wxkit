@@ -18,7 +18,7 @@ public unsafe partial class InfoBar {
 	public void ShowMessageFor(string message, TimeSpan? timeout = null, MessageIcon icon = MessageIcon.Information) {
 		ArgumentNullException.ThrowIfNull(message);
 		if (timeout is TimeSpan duration && duration <= TimeSpan.Zero) throw new ArgumentOutOfRangeException(nameof(timeout), "A message that doesn't hide is one ShowMessage shows.");
-		// wxInfoBar::Timeout_Auto, which takes the system's.
+		// -1 is wxInfoBar::Timeout_Auto, the system's timeout.
 		int seconds = timeout is TimeSpan given ? checked((int)Math.Ceiling(given.TotalSeconds)) : -1;
 		fixed (char* text = message) WxKitNative.InfoBarShowMessageFor(Native, text, NativeString.Length(message), seconds, (int)icon);
 	}

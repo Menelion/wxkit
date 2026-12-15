@@ -2,10 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// An image's pixels in bulk, as bytes: three for each pixel's color, red, green, and blue, and one
-// for each pixel's alpha, row by row from the top left, as wxWidgets keeps them. The image copies
-// the bytes it is given, and gives copies of its own.
-
 public unsafe partial class Image {
 	/// <summary>
 	/// Makes an image from its pixels' colors, and optionally their alpha. Wraps the wxImage
@@ -61,10 +57,9 @@ public unsafe partial class Image {
 		}
 	}
 
-	// As a long, since an image's pixels can be more than an int counts.
 	private static long PixelCount(WxkObject* native) => (long)WxKitNative.ImageGetWidth(native) * WxKitNative.ImageGetHeight(native);
 
-	// Divides rather than multiplies, since a large image's bytes can be more than a long counts.
+	// Divides, since multiplying could overflow a long.
 	private static void CheckLength(ReadOnlySpan<byte> bytes, long pixels, int bytesPerPixel, string name) {
 		if (bytes.Length % bytesPerPixel != 0 || bytes.Length / bytesPerPixel != pixels) throw new ArgumentException($"There are {bytes.Length} bytes, and the image needs {bytesPerPixel} for each of its {pixels} pixels.", name);
 	}

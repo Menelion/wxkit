@@ -12,7 +12,7 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
-		<!-- A tag names a release's version. Every other build is a development one, whose version no release on nuget.org has, so a package made from it is never mistaken for one there. -->
+		<!-- Releases take their version from the tag; this stays a -dev version. -->
 		<Version>0.2.0-dev</Version>
 		<Authors>Quin Gillespie</Authors>
 		<Copyright>Copyright (c) Quin Gillespie</Copyright>
@@ -22,7 +22,6 @@
 		<PublishRepositoryUrl>true</PublishRepositoryUrl>
 	</PropertyGroup>
 
-	<!-- A CI build is deterministic, with paths that do not name the machine that built it, so its symbols point at the repository's sources through Source Link. -->
 	<PropertyGroup Condition="'$(GITHUB_ACTIONS)' == 'true'">
 		<ContinuousIntegrationBuild>true</ContinuousIntegrationBuild>
 	</PropertyGroup>

@@ -8,14 +8,6 @@ using System.Text;
 using Microsoft.Build.Framework;
 using Microsoft.Build.Utilities;
 
-// Extracts the strings an application passes to Gettext's shortcuts and Translations' lookups into
-// a gettext template, <domain>.pot, which translators' catalogs are made and updated from. It reads
-// C# and F# with a lexer for each, so that strings in comments, char literals, and
-// verbatim, raw, and interpolated strings are told apart from the ones a call passes, and it takes
-// only string literals, and literals joined with +, since it reads the source
-// and does not run it. A comment just above a call that starts with TRANSLATORS: goes to translators
-// with the string, and a call that formats the string with arguments marks it csharp-format, so
-// that msgfmt checks each translation formats as the original does.
 public sealed class WxKitExtractStrings : Task {
 	public ITaskItem[] Sources { get; set; } = Array.Empty<ITaskItem>();
 
@@ -43,8 +35,7 @@ public sealed class WxKitExtractStrings : Task {
 		string text = template.Write(Domain);
 		string? directory = Path.GetDirectoryName(Path.GetFullPath(Output));
 		if (directory is not null) System.IO.Directory.CreateDirectory(directory);
-		// The template has no creation date, so it only changes when the strings do, and it keeps
-		// the line endings it had.
+		// No creation date, so the template only changes when the strings do.
 		string? existing = File.Exists(Output) ? File.ReadAllText(Output) : null;
 		if (existing is not null && existing.Contains("\r\n")) text = text.Replace("\n", "\r\n");
 		if (existing != text) File.WriteAllText(Output, text, new UTF8Encoding(false));
@@ -97,7 +88,6 @@ public sealed class ExtractedString {
 	public bool IsFormat { get; set; }
 }
 
-// The strings found so far, each once, in the order they were first found.
 public sealed class StringTemplate {
 	private readonly Dictionary<string, ExtractedString> _byKey = new Dictionary<string, ExtractedString>(StringComparer.Ordinal);
 	private readonly List<ExtractedString> _strings = new List<ExtractedString>();
@@ -106,7 +96,6 @@ public sealed class StringTemplate {
 
 	public IReadOnlyList<ExtractedString> Strings => _strings;
 
-	// Adds a string, and returns why it conflicts with the same string found before, if it does.
 	public string? Add(string? context, string id, string? plural, string reference, string? comment, bool isFormat) {
 		string key = (context ?? "\u0004") + "\u0004" + id;
 		if (!_byKey.TryGetValue(key, out ExtractedString? found)) {
@@ -152,7 +141,6 @@ public sealed class StringTemplate {
 		return text.ToString();
 	}
 
-	// A string with line breaks is written a line at a time, as gettext's tools write it.
 	private static void AppendString(StringBuilder text, string keyword, string value) {
 		text.Append(keyword).Append(' ');
 		int newline = value.IndexOf('\n');
@@ -194,8 +182,6 @@ public sealed class StringTemplate {
 }
 
 public static class StringExtractor {
-	// Each function, how many string literals it takes first, and how many arguments it takes before
-	// any to format with. The context comes first, as in _p(context, text).
 	private sealed class Keyword {
 		public Keyword(int literals, int arguments, bool hasContext, bool hasPlural) {
 			Literals = literals;
@@ -251,14 +237,11 @@ public static class StringExtractor {
 		return problems;
 	}
 
-	// The calls in a run of tokens, and in the holes of its interpolated strings, as they come.
 	private static void Extract(List<Token> tokens, Lexer lexer, SourceLanguage language, string reference, StringTemplate template, List<ExtractionProblem> problems) {
 		for (int index = 0; index < tokens.Count; index++) {
 			Token token = tokens[index];
-			// A hole is code, so a call in it, as in $"{_("Text files")} (*.txt)", is one like any other.
 			if (token.Holes is not null) foreach (List<Token> hole in token.Holes) Extract(hole, lexer, language, reference, template, problems);
 			if (token.Kind != TokenKind.Identifier) continue;
-			// An application's own shortcut passes its arguments on, so neither it nor its body has strings.
 			if (IsDeclaration(tokens, index, language)) {
 				index = BodyEnd(tokens, index, language) - 1;
 				continue;
@@ -268,7 +251,7 @@ public static class StringExtractor {
 			if (language == SourceLanguage.FSharp && IsFSharpFunction(tokens, index, out keyword)) {
 				arguments = CurriedArguments(tokens, index + 1, keyword!.Literals, language, IsFSharpArgument(tokens, index));
 				if (arguments is null) continue;
-				// A curried call has no arguments to format with, so it counts as taking them all.
+				// A curried call can't format, so it counts as taking all its arguments.
 				if (arguments.Count < keyword.Arguments) arguments.AddRange(Enumerable.Repeat(new List<Token>(), keyword.Arguments - arguments.Count));
 			} else {
 				if (!IsCall(tokens, index, out keyword)) continue;
@@ -291,7 +274,6 @@ public static class StringExtractor {
 			string? context = keyword.HasContext ? literals[next++] : null;
 			string id = literals[next++]!;
 			string? plural = keyword.HasPlural ? literals[next] : null;
-			// A catalog keeps its header under the empty string, so a second one would break it.
 			if (id.Length == 0) {
 				problems.Add(new ExtractionProblem(token.Line, token.Column, "WXKIT2005", $"{token.Text}'s string is empty, which a catalog keeps its header under, so it is left out."));
 				continue;
@@ -301,25 +283,18 @@ public static class StringExtractor {
 		}
 	}
 
-	// Whether the call is String.Format's first argument, as F# formats a translation, in
-	// String.Format(tr "{0} files", count), and C# can, in string.Format(Translations.Translate(...), ...).
 	private static bool IsFormatted(List<Token> tokens, int index) {
 		int before = index - 1;
 		if (before >= 1 && tokens[before].Is('.')) before -= 2;
 		return before >= 1 && tokens[before].Is('(') && tokens[before - 1].Text == "Format";
 	}
 
-	// WxKit.FSharp's functions, as tr "text" or Translation.tr "text", which F# calls with its
-	// arguments one after another rather than in parentheses. One being declared, as by let tr, is
-	// not a call, and nor is a member of something else with the same name.
 	private static bool IsFSharpFunction(List<Token> tokens, int index, out Keyword? keyword) {
 		if (!FSharpFunctions.TryGetValue(tokens[index].Text, out keyword)) return false;
 		if (index >= 1 && tokens[index - 1].Is('.')) return index >= 2 && tokens[index - 2].Text == "Translation";
 		return index == 0 || tokens[index - 1].Kind != TokenKind.Identifier || !FSharpDeclarationKeywords.Contains(tokens[index - 1].Text);
 	}
 
-	// Whether the function is itself an argument, as in List.map tr labels, after a name that is
-	// not one of the keywords an expression follows, such as then.
 	private static bool IsFSharpArgument(List<Token> tokens, int index) {
 		if (index == 0 || tokens[index - 1].Kind != TokenKind.Identifier) return false;
 		return !FSharpExpressionKeywords.Contains(tokens[index - 1].Text);
@@ -329,10 +304,6 @@ public static class StringExtractor {
 		"then", "else", "elif", "if", "in", "do", "yield", "return", "match", "with", "when", "not", "lazy", "upcast", "downcast",
 	};
 
-	// A curried call's strings, each one argument: tr "text", or trn "one" "many" count. One in
-	// parentheses, as in tr ("text"), is read as other calls are. Another name after it, as in
-	// tr label, is an argument that is not a literal, unless the function is an argument itself,
-	// as in List.map tr labels, and the function on its own is no call.
 	private static List<List<Token>>? CurriedArguments(List<Token> tokens, int start, int literals, SourceLanguage language, bool isArgument) {
 		if (start >= tokens.Count) return null;
 		if (tokens[start].Is('(')) {
@@ -352,8 +323,6 @@ public static class StringExtractor {
 		return arguments.Count == literals ? arguments : null;
 	}
 
-	// A shortcut, bare or as Gettext's, or a lookup as Translations', followed by its arguments in
-	// parentheses.
 	private static bool IsCall(List<Token> tokens, int index, out Keyword? keyword) {
 		string name = tokens[index].Text;
 		keyword = null;
@@ -374,7 +343,6 @@ public static class StringExtractor {
 		return false;
 	}
 
-	// The words that come before a call, which a declaration's return type does not look like.
 	private static readonly HashSet<string> CSharpCallKeywords = new HashSet<string>(StringComparer.Ordinal) {
 		"return", "await", "throw", "yield", "else", "case", "in", "is", "as", "when", "and", "or", "not", "new", "out", "ref", "default", "select", "where", "orderby", "group", "by",
 	};
@@ -383,9 +351,6 @@ public static class StringExtractor {
 		"let", "rec", "inline", "member", "static", "private", "internal", "public", "override", "default", "and",
 	};
 
-	// A method named as a shortcut or a lookup, or in F# as one of WxKit.FSharp's functions, which an
-	// application declares to wrap Gettext's or Translations', rather than a call of one: after a
-	// return type in C#, and let or member in F#, whose parameters need no parentheses.
 	private static bool IsDeclaration(List<Token> tokens, int index, SourceLanguage language) {
 		string name = tokens[index].Text;
 		bool named = Shortcuts.ContainsKey(name) || Lookups.ContainsKey(name) || (language == SourceLanguage.FSharp && FSharpFunctions.ContainsKey(name));
@@ -397,14 +362,12 @@ public static class StringExtractor {
 				return (after.Is('(') || after.Kind == TokenKind.Identifier) && before.Kind == TokenKind.Identifier && FSharpDeclarationKeywords.Contains(before.Text);
 			default:
 				if (!after.Is('(')) return false;
-				// A generic return type ends in >, which => also does.
+				// => also ends in >.
 				if (before.Is('>')) return !(index >= 2 && tokens[index - 2].Is('='));
 				return before.Kind == TokenKind.Identifier && !CSharpCallKeywords.Contains(before.Text);
 		}
 	}
 
-	// Where the body of the declaration at index ends: its block or expression body's ; in C#, and
-	// the next line indented no deeper in F#.
 	private static int BodyEnd(List<Token> tokens, int index, SourceLanguage language) {
 		switch (language) {
 			case SourceLanguage.FSharp:
@@ -428,7 +391,6 @@ public static class StringExtractor {
 		}
 	}
 
-	// Just past the } that closes the { at open.
 	private static int BlockEnd(List<Token> tokens, int open) {
 		int braces = 0;
 		for (int at = open; at < tokens.Count; at++) {
@@ -438,7 +400,6 @@ public static class StringExtractor {
 		return tokens.Count;
 	}
 
-	// The arguments between the parentheses at open, split at the commas outside any brackets.
 	private static List<List<Token>>? Arguments(List<Token> tokens, int open, SourceLanguage language) {
 		List<List<Token>> arguments = new List<List<Token>>();
 		List<Token> current = new List<Token>();
@@ -463,7 +424,6 @@ public static class StringExtractor {
 		return null;
 	}
 
-	// A string literal, or literals joined with +, or null.
 	private static string? Literal(List<Token> argument, out string? why) {
 		why = null;
 		if (argument.Count == 0 || argument.Count % 2 == 0) return null;
@@ -509,7 +469,6 @@ public sealed class Token {
 
 	public int Column { get; }
 
-	// An interpolated string's holes, each the tokens of its code.
 	public List<List<Token>>? Holes { get; set; }
 
 	public bool Is(char punctuation) => Kind == TokenKind.Punctuation && Text.Length == 1 && Text[0] == punctuation;
@@ -522,7 +481,6 @@ public sealed class Lexer {
 	private readonly SourceLanguage _language;
 	private readonly List<(int Start, int End, int Column, string Text)> _comments = new List<(int, int, int, string)>();
 	private int _index;
-	// The holes of the interpolated string being read, which its token takes.
 	private List<List<Token>> _holes = new List<List<Token>>();
 	private int _line = 1;
 	private int _lineStart;
@@ -552,7 +510,6 @@ public sealed class Lexer {
 				Advance();
 				continue;
 			}
-			// A preprocessor directive, such as #region, runs to the end of its line, whatever is in it.
 			if (lineStart && character == '#') {
 				SkipLine();
 				continue;
@@ -564,8 +521,6 @@ public sealed class Lexer {
 		return tokens;
 	}
 
-	// The comment just above a token, or before it on its line, when it is for translators, and the
-	// comments just above that one, from where TRANSLATORS: starts.
 	public string? CommentBefore(Token token) {
 		int index = _comments.FindLastIndex(comment => comment.End == token.Line - 1 || (comment.End == token.Line && comment.Column < token.Column));
 		if (index < 0) return null;
@@ -631,7 +586,6 @@ public sealed class Lexer {
 		int end = _source.IndexOf('\n', _index);
 		if (end < 0) end = _source.Length;
 		string text = _source.Substring(_index, end - _index).TrimEnd('\r');
-		// An XML documentation comment's extra marker is not part of the text.
 		if (text.StartsWith("/", StringComparison.Ordinal)) text = text.TrimStart('/');
 		_comments.Add((start, start, column, text));
 		AdvanceTo(end);
@@ -657,8 +611,7 @@ public sealed class Lexer {
 				AdvanceTo(_index + open.Length);
 				continue;
 			}
-			// F# strings in a comment are read as strings, so a *) in one does not end it. A char that
-			// holds a quote is not one.
+			// F# lexes strings inside comments, so a *) in one doesn't end it; '"' is a char.
 			if (nests && Current == '\'' && Peek(1) == '"' && Peek(2) == '\'') {
 				text.Append(_source, _index, 3);
 				AdvanceTo(_index + 3);
@@ -675,7 +628,6 @@ public sealed class Lexer {
 		}
 		if (depth > 0) Unterminated(start, column, "comment");
 		string comment = text.ToString();
-		// The asterisks that start the lines of a block comment are not part of the text.
 		comment = string.Join("\n", comment.Split('\n').Select(line => line.TrimStart().StartsWith("*", StringComparison.Ordinal) ? line.TrimStart().Substring(1) : line));
 		_comments.Add((start, _line, column, comment));
 		return null;
@@ -686,7 +638,6 @@ public sealed class Lexer {
 		AdvanceTo(end < 0 ? _source.Length : end);
 	}
 
-	// C#: 'a', '\n', '\u0041', and '\''.
 	private Token CSharpChar(int line, int column) {
 		Advance();
 		while (_index < _source.Length && Current != '\'' && Current != '\n') {
@@ -732,7 +683,6 @@ public sealed class Lexer {
 		} else {
 			text = EscapedString(dollars > 0 ? 1 : 0, false);
 		}
-		// A UTF-8 literal, such as "text"u8, is bytes, not a string.
 		if ((Current == 'u' || Current == 'U') && Peek(1) == '8') {
 			AdvanceTo(_index + 2);
 			return new Token(TokenKind.Other, string.Empty, line, column);
@@ -740,8 +690,6 @@ public sealed class Lexer {
 		return dollars > 0 ? new Token(TokenKind.Interpolated, string.Empty, line, column) { Holes = _holes } : new Token(TokenKind.String, text ?? string.Empty, line, column);
 	}
 
-	// A string with backslash escapes, as C# and F# have, which holes interrupt when it is interpolated.
-	// An F# one can span lines.
 	private string EscapedString(int holeBraces, bool fsharp) {
 		int line = _line;
 		int column = Column;
@@ -786,7 +734,7 @@ public sealed class Lexer {
 		Advance();
 		char character = Current;
 		Advance();
-		// F#'s trigraphs, such as \065, are decimal, and one can start with a 0.
+		// F#'s trigraphs, such as \065, are decimal.
 		if (fsharp && char.IsDigit(character) && char.IsDigit(Current) && char.IsDigit(Peek(1))) {
 			int value = (character - '0') * 100 + (Current - '0') * 10 + (Peek(1) - '0');
 			AdvanceTo(_index + 2);
@@ -807,7 +755,6 @@ public sealed class Lexer {
 			case 'u': return CodePoint(Hex(4, 4));
 			case 'U': return CodePoint(Hex(8, 8));
 			case '\n':
-				// An F# string continues on the next line after a backslash, without its indentation.
 				if (fsharp) {
 					while (Current == ' ' || Current == '\t') Advance();
 					return string.Empty;
@@ -825,7 +772,6 @@ public sealed class Lexer {
 		}
 	}
 
-	// A lone surrogate, such as half of "\uD83D\uDE00", is a char of its own.
 	private static string CodePoint(int value) => value >= 0xD800 && value <= 0xDFFF ? ((char)value).ToString() : char.ConvertFromUtf32(value);
 
 	private int Hex(int least, int most) {
@@ -879,9 +825,6 @@ public sealed class Lexer {
 		return text.ToString();
 	}
 
-	// C#'s raw strings, which end at as many quotes as they start with. One that starts at the end of
-	// its line takes the lines up to the closing quotes, less the closing line's indentation. In an
-	// interpolated one, a hole opens with as many braces as there are dollar signs.
 	private string RawString(int quotes, int dollars) {
 		int line = _line;
 		int column = Column;
@@ -923,8 +866,6 @@ public sealed class Lexer {
 		return count;
 	}
 
-	// An interpolated string's hole, from its opening braces to its closing ones, read as code, so
-	// that a string or brace in it does not end the string, and kept, for the calls in it.
 	private void SkipHole(int braces) {
 		List<List<Token>> holes = _holes;
 		List<Token> hole = new List<Token>();
@@ -941,9 +882,7 @@ public sealed class Lexer {
 				Advance();
 				continue;
 			}
-			// A format, as in {count:N0}, is text up to the closing brace, not code. A colon in the
-			// code is inside brackets, as a conditional has to be, or two, as in global::, or starts
-			// F#'s casts, :> and :?>.
+			// A conditional's colon must be parenthesized in a hole, so a bare colon starts a format, as in {count:N0}.
 			if (character == ':' && depth == 0 && Peek(1) != ':' && (hole.Count == 0 || !hole[hole.Count - 1].Is(':')) && !IsFSharpCast()) {
 				while (_index < _source.Length && Current != '}' && Current != '\n') Advance();
 				continue;
@@ -955,12 +894,10 @@ public sealed class Lexer {
 			if (token.Is(')') || token.Is(']')) depth--;
 			if (token.Is('}')) depth--;
 		}
-		// A hole that never closes took the rest of the file, whose calls aren't in it.
 		hole.Clear();
 	}
 
-	// F#: 'a' and '\n' are chars, but 'T is a type variable and x' an identifier, so a quote only
-	// starts a char when a closing quote follows the one character or escape.
+	// A quote starts an F# char only when a closing quote follows: 'T and x' aren't chars.
 	private Token FSharpChar(int line, int column) {
 		int length = Peek(1) == '\\' ? (Peek(2) == 'u' ? 6 : Peek(2) == 'U' ? 10 : char.IsDigit(Peek(2)) ? 4 : 2) : 1;
 		if (Peek(1 + length) == '\'' && Peek(1) != '\n') {
@@ -1003,7 +940,6 @@ public sealed class Lexer {
 		} else {
 			text = EscapedString(dollars > 0 ? 1 : 0, true);
 		}
-		// A byte string, such as "text"B, is bytes, not a string.
 		if (Current == 'B') {
 			Advance();
 			return new Token(TokenKind.Other, string.Empty, line, column);
@@ -1011,8 +947,6 @@ public sealed class Lexer {
 		return dollars > 0 ? new Token(TokenKind.Interpolated, string.Empty, line, column) { Holes = _holes } : new Token(TokenKind.String, text, line, column);
 	}
 
-	// F#'s triple-quoted strings have no escapes, and end at the first three quotes. In an
-	// interpolated one, a hole opens with as many braces as there are dollar signs.
 	private string TripleQuoted(int dollars) {
 		int line = _line;
 		int column = Column;
@@ -1040,8 +974,6 @@ public sealed class Lexer {
 		return text.ToString();
 	}
 
-	// A string or comment that runs to the end of the file takes every string after it along, so the
-	// first one is reported, where it starts.
 	private void Unterminated(int line, int column, string what) {
 		if (Problems.Count == 0) Problems.Add(new ExtractionProblem(line, column, "WXKIT2004", $"This {what} never ends, so no string after it in the file is extracted."));
 	}

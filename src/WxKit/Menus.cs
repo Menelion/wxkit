@@ -8,7 +8,7 @@ namespace WxKit;
 /// appended to it, and destroys it. A menu on neither is the application's, to dispose.
 /// </summary>
 public sealed unsafe class Menu : EvtHandler, IDisposable {
-	// One object for each item, however it was found, since nothing removes an item from its menu.
+	// Never pruned: nothing removes an item from its menu.
 	private readonly Dictionary<nint, MenuItem> _items = [];
 
 	/// <summary>Creates an empty menu, to append items to.</summary>
@@ -78,20 +78,17 @@ public sealed unsafe class Menu : EvtHandler, IDisposable {
 		ArgumentNullException.ThrowIfNull(label);
 		WxkMenu* native = Native;
 		WxkMenuItem* found;
-		// The shim searches as wxMenu::FindItem does, but gives the item rather than its id, which
-		// other items can share.
+		// By item, not id, since items can share an id.
 		fixed (char* text = label) found = WxKitNative.MenuFindItemByLabel(native, text, NativeString.Length(label));
 		return found is null ? null : ItemOf(found);
 	}
 
-	// The object for an item of this menu, the same one each time.
 	internal MenuItem Item(WxkMenuItem* native) {
 		if (native is null) throw new InvalidOperationException("wxWidgets could not add the menu item.");
 		if (!_items.TryGetValue((nint)native, out MenuItem? item)) _items[(nint)native] = item = new MenuItem(this, native);
 		return item;
 	}
 
-	// An item found in this menu or a submenu, whose own menu keeps its object.
 	private MenuItem ItemOf(WxkMenuItem* native) => (ObjectRegistry.Wrap<Menu>(WxKitNative.MenuItemGetMenu(native)) ?? this).Item(native);
 
 	/// <summary>
@@ -125,7 +122,7 @@ public sealed unsafe class MenuItem {
 		Id = WxKitNative.MenuItemGetId(native);
 	}
 
-	// A menu deletes its items with itself, and has nothing else that removes one.
+	// Items are only deleted with their menu.
 	private WxkMenuItem* Native {
 		get {
 			Application.VerifyAccess();
@@ -186,7 +183,6 @@ public sealed unsafe class MenuItem {
 	internal static MenuItem Wrap(Menu menu, WxkMenuItem* native) => menu.Item(native);
 }
 
-// A menu bar finds an item by its id, in any of its menus, as a menu does in its own.
 public unsafe partial class MenuBar {
 	/// <summary>The item with an id, in any of the menu bar's menus, or null when there is none. Wraps FindItem.</summary>
 	public MenuItem? FindItem(int id) {

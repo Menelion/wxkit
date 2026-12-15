@@ -2,9 +2,7 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// A time picker's value is a TimeOnly, since the control shows no date, which wxWidgets sets to
-// today, and always has a time. It is set with SetTime, which, unlike a wxDateTime of today, can
-// set a time that today's change to summer time skips.
+// SetTime, unlike a wxDateTime of today, can set a time that today's DST change skips.
 public unsafe partial class TimePickerCtrl {
 	/// <summary>Makes a time picker showing <paramref name="time"/>, or the time now when it is null.</summary>
 	public TimePickerCtrl(Window parent, TimeOnly? time = null, int id = StandardId.Any, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None) : this(CreateNative(parent, id, position, size, style)) {

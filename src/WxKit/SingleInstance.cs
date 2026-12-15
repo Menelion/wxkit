@@ -76,8 +76,7 @@ public sealed unsafe class SingleInstanceChecker : IDisposable {
 /// </para>
 /// </remarks>
 public sealed partial class SingleInstance : IDisposable {
-	// A message is its length, then a count of strings, then each string's length and UTF-8 bytes,
-	// all as little-endian 32-bit numbers, which is doorbell's format, with the length before it.
+	// doorbell's wire format: little-endian 32-bit lengths and counts, UTF-8 strings.
 	internal const int MaxMessageBytes = 1 << 20;
 	private static readonly TimeSpan AnswerTimeout = TimeSpan.FromSeconds(5);
 	private static readonly TimeSpan ConnectTimeout = TimeSpan.FromSeconds(3);
@@ -95,7 +94,7 @@ public sealed partial class SingleInstance : IDisposable {
 		_pipe = pipe;
 		_socket = socket;
 		_socketPath = socketPath;
-		// The token is taken here, since Dispose can dispose of its source before the task starts.
+		// Read now: Dispose can dispose the source before the task starts.
 		CancellationToken closing = _closing.Token;
 		_ = Task.Run(() => ListenAsync(closing));
 	}
@@ -135,7 +134,7 @@ public sealed partial class SingleInstance : IDisposable {
 		string user = string.Concat(Environment.UserName.Select(static character => char.IsAsciiLetterOrDigit(character) || character is '.' or '-' or '_' ? character : '_'));
 		string id = $"{name}-{user}";
 		string? folder = OperatingSystem.IsWindows() ? null : PrivateFolder();
-		// Twice more when the other copy exits between being found and being reached.
+		// Retry when the other copy exits between being found and being reached.
 		for (int attempt = 0; attempt < 3; attempt++) {
 			SingleInstanceChecker checker = new(id, folder);
 			if (!checker.IsAnotherRunning) {
@@ -167,7 +166,7 @@ public sealed partial class SingleInstance : IDisposable {
 			}
 		}
 		_checker.Dispose();
-		// Its token, which was cancelled first, still says so to the listener as it stops.
+		// The listener still sees its token as canceled.
 		_closing.Dispose();
 	}
 
@@ -188,8 +187,6 @@ public sealed partial class SingleInstance : IDisposable {
 		return frame;
 	}
 
-	// Null for anything that is not a whole, well-formed message, so a stray connection cannot reach
-	// the application.
 	internal static List<string>? Decode(ReadOnlySpan<byte> bytes) {
 		if (bytes.Length < 4) return null;
 		int count = BinaryPrimitives.ReadInt32LittleEndian(bytes);
@@ -212,8 +209,7 @@ public sealed partial class SingleInstance : IDisposable {
 		return bytes.IsEmpty ? parts : null;
 	}
 
-	// The pipe's name includes the user's, and only the same user can open it. Only one pipe of the
-	// name can be made, so a copy that is still exiting can hold it a moment longer.
+	// Only one pipe of a name can exist, so retry while an exiting copy still holds it.
 	private static NamedPipeServerStream CreatePipe(string id) {
 		for (int attempt = 0; ; attempt++) {
 			try {
@@ -225,7 +221,7 @@ public sealed partial class SingleInstance : IDisposable {
 	}
 
 	private static SingleInstance CreateSocket(SingleInstanceChecker checker, string path) {
-		// The checker is free, so no copy is running, and a socket one that crashed left can go.
+		// No copy holds the checker, so any socket file is a crashed copy's.
 		File.Delete(path);
 		Socket socket = new(AddressFamily.Unix, SocketType.Stream, ProtocolType.Unspecified);
 		try {
@@ -238,8 +234,7 @@ public sealed partial class SingleInstance : IDisposable {
 		}
 	}
 
-	// A socket's path can be at most 104 bytes on macOS and 108 on Linux, and macOS's temporary
-	// folder is long, so a name that would make it longer is shortened to a hash of it.
+	// Socket paths are at most 104 bytes on macOS and 108 on Linux.
 	internal static string SocketPath(string folder, string name) {
 		const int MaxBytes = 100;
 		string path = Path.Combine(folder, $"{name}.sock");
@@ -249,24 +244,19 @@ public sealed partial class SingleInstance : IDisposable {
 		throw new IOException($"{folder} is too long a path for the socket the copies talk over.");
 	}
 
-	// $XDG_RUNTIME_DIR where there is one, which only the user can open. Elsewhere, such as on macOS,
-	// a folder of WxKit's own in the temporary folder, which on macOS is the user's own already.
 	[UnsupportedOSPlatform("windows")]
 	private static string PrivateFolder() {
 		string? runtime = Environment.GetEnvironmentVariable("XDG_RUNTIME_DIR");
 		if (!string.IsNullOrEmpty(runtime)) return runtime;
 		string folder = Path.Combine(Path.GetTempPath(), $"wxkit-{Environment.UserName}");
 		Directory.CreateDirectory(folder, UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
-		// Someone else could make it first in a shared temporary folder. If they did, either it is
-		// not private, or it is theirs, and making the lock file in it fails.
+		// In a shared temporary folder, another user could have made it first.
 		if ((File.GetUnixFileMode(folder) & (UnixFileMode.GroupRead | UnixFileMode.GroupWrite | UnixFileMode.GroupExecute | UnixFileMode.OtherRead | UnixFileMode.OtherWrite | UnixFileMode.OtherExecute)) != 0) throw new IOException($"{folder} can be opened by other users.");
 		return folder;
 	}
 
-	// False when no copy is listening, as when the one found has just exited.
 	private static bool DeliverToPipe(string id, byte[] frame) {
-		// Windows only lets the process the user is using bring a window to the front, so this one
-		// passes that on to the first copy.
+		// Windows only lets the foreground process raise a window, so pass that on to the first copy.
 		if (OperatingSystem.IsWindows()) _ = AllowSetForegroundWindow(-1);
 		using NamedPipeClientStream pipe = new(".", id, PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
 		try {
@@ -285,8 +275,7 @@ public sealed partial class SingleInstance : IDisposable {
 		return true;
 	}
 
-	// The first copy listens just after it claims its place, so this waits a moment for it. The
-	// stream owns the socket, which is disposed of here when there is no stream, however it fails.
+	// The stream owns the socket once made; until then it's disposed here.
 	private static NetworkStream? Connect(string path) {
 		Socket socket = new(AddressFamily.Unix, SocketType.Stream, ProtocolType.Unspecified);
 		try {
@@ -308,8 +297,6 @@ public sealed partial class SingleInstance : IDisposable {
 		}
 	}
 
-	// Writes the message, and waits for the first copy to answer that it has it, which one that is
-	// stuck exiting never does.
 	private static void Send(Stream stream, byte[] frame) {
 		using CancellationTokenSource timeout = new(AnswerTimeout);
 		try {
@@ -347,13 +334,12 @@ public sealed partial class SingleInstance : IDisposable {
 			} catch (ObjectDisposedException) when (closing.IsCancellationRequested) {
 				return;
 			} catch (Exception error) when (error is IOException or SocketException or OperationCanceledException or InvalidOperationException) {
-				// A copy that sent something broken, or went away partway, is not this one's problem.
+				// A broken or vanished sender is ignored.
 			}
 		}
 	}
 
-	// Reads one message, so a copy that connects and never writes cannot hold up the ones after it
-	// for longer than a few seconds, answers that it has it, and passes it on.
+	// The timeout keeps a silent connection from holding up the rest.
 	private async Task ReceiveAsync(Stream stream, CancellationToken closing) {
 		using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(closing);
 		timeout.CancelAfter(AnswerTimeout);
@@ -374,7 +360,6 @@ public sealed partial class SingleInstance : IDisposable {
 		lock (_gate) {
 			if (_messageReceived is null || _pending.IsEmpty) return;
 		}
-		// Before the application runs, the messages wait for it to start.
 		Application.PostWhenRunning(RaisePending);
 	}
 

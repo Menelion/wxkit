@@ -2,9 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// A sound from a WAV file, or from one's bytes in a stream, as methods that can say they failed.
-// wxWidgets' constructors give an object that is not usable when the file can't be read, and log
-// why, which would show the user an error dialog.
 public unsafe partial class Sound {
 	/// <summary>
 	/// Loads a sound from a WAV file, and returns null if it could not, such as when the file is
@@ -32,8 +29,6 @@ public unsafe partial class Sound {
 		int start;
 		int length;
 		if (stream is MemoryStream memory && memory.TryGetBuffer(out ArraySegment<byte> buffer)) {
-			// A memory stream's own buffer, from where it is to its end, without a copy. A stream can be
-			// positioned past its end, which leaves nothing to read.
 			data = buffer.Array!;
 			int position = (int)Math.Min(memory.Position, buffer.Count);
 			start = buffer.Offset + position;

@@ -116,7 +116,7 @@ public sealed unsafe class PreferencesEditor : IDisposable {
 	public void AddPage(PreferencesPage page) {
 		ArgumentNullException.ThrowIfNull(page);
 		WxkPreferencesEditor* native = Native;
-		// The page's native one frees the handle once the editor deletes it.
+		// The native page frees the handle when the editor deletes it.
 		void* userdata = (void*)GCHandle.ToIntPtr(GCHandle.Alloc(page));
 		if (page.Stock is StockPreferencesPage stock) {
 			WxKitNative.PreferencesEditorAddStockPage(native, userdata, (int)stock);
@@ -167,7 +167,7 @@ public sealed unsafe class PreferencesEditor : IDisposable {
 			if (GCHandle.FromIntPtr((nint)userdata).Target is not PreferencesPage page || ObjectRegistry.Wrap<Window>(parent) is not Window owner) return null;
 			return page.CreateWindow(owner).Native;
 		} catch (Exception error) {
-			// The shim gives the page an empty panel instead.
+			// The shim shows an empty panel instead.
 			Application.ReportException(error);
 			return null;
 		}

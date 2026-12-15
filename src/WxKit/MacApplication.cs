@@ -5,7 +5,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// What macOS asks of the application, which Finder, the Dock, and other applications send it.
 public unsafe partial class Application {
 	private static bool _automaticWindowTabbing;
 
@@ -72,7 +71,6 @@ public unsafe partial class Application {
 		return HandleRequest(kind, strings) ? (byte)1 : (byte)0;
 	}
 
-	// What OnRequest does with the strings it took, which the tests call, since only macOS sends requests.
 	internal static bool HandleRequest(int kind, string[] items) {
 		try {
 			switch ((RequestKind)kind) {

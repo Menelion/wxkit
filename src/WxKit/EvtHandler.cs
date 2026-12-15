@@ -14,15 +14,13 @@ public abstract unsafe class EvtHandler {
 	private Dictionary<(int Type, int Id, int LastId), EventSlot>? _slots;
 	private CancellationTokenSource? _disposedSource;
 
-	// Every constructor that creates a native object checks the thread before it does, not here,
-	// since by the time this runs the object would already exist on the wrong thread.
+	// Too late to catch a wrong thread here: constructors check before creating the native object.
 	private protected EvtHandler(WxkEvtHandler* native) {
 		Application.VerifyAccess();
 		if (native is null) throw new InvalidOperationException($"wxWidgets could not create the {GetType().Name}.");
 		_native = native;
 		ObjectRegistry.Register(this, native);
-		// A control is named by the label before it, which on Linux WxKit has to add for some, and
-		// an icon button inside a window, such as an editable list box's, by its tooltip.
+		// Off Windows, screen readers need a control linked to the label before it.
 		if (this is Control control and not StaticText && !OperatingSystem.IsWindows() && control.LabelBefore() is StaticText label) WxKitNative.WindowLinkLabel((WxkWindow*)native, label.Native);
 		if (this is Window) WxKitNative.WindowNameIconButtons((WxkWindow*)native);
 		if (this is ProgressDialog) WxKitNative.ProgressDialogWatchParent((WxkWindow*)native);
@@ -71,7 +69,6 @@ public abstract unsafe class EvtHandler {
 		}
 	}
 
-	// The same handle, for code that passes another object's to the shim, which Handle cannot give.
 	internal WxkEvtHandler* NativeHandler => Handle;
 
 	private protected WxkEvtHandler* Handle {
@@ -106,16 +103,11 @@ public abstract unsafe class EvtHandler {
 		RemoveHandler(type, id, lastId, handler);
 	}
 
-	// Objects the native one uses for as long as it exists, such as the data a find dialog reads and
-	// writes, which have to stay alive as long as this does.
 	private List<object>? _keptAlive;
 
 	internal void KeepAlive(object value) => (_keptAlive ??= []).Add(value);
 
-	// wxWidgets binds one functor per event type and id range, the first time a handler is added,
-	// and never unbinds it: once the last handler is removed, the functor skips the event, which
-	// leaves wxWidgets to handle it as if nothing were bound. The functor is released, and the
-	// slot with it, when wxWidgets destroys this object.
+	// wxWidgets never unbinds the functor: with no handlers it skips the event, and it goes with this object.
 	internal void AddHandler<TEventArgs>(EventType<TEventArgs> type, int id, int lastId, EventHandler<TEventArgs>? handler, object sender) where TEventArgs : NativeEventArgs {
 		if (handler is null) return;
 		WxkEvtHandler* native = Handle;
@@ -139,9 +131,6 @@ public abstract unsafe class EvtHandler {
 		if (_slots is not null && _slots.TryGetValue((type.Value, id, lastId), out EventSlot? slot)) ((EventSlot<TEventArgs>)slot).Handlers -= handler;
 	}
 
-	// As the application ends, the objects wxWidgets never destroyed, which its own clean-up of the
-	// top-level windows left, are only marked, without raising Disposed, since what its handlers
-	// would let go of goes with the application.
 	internal void OnNativeDestroyed(bool raise = true) {
 		_native = null;
 		_slots = null;
@@ -180,7 +169,6 @@ public abstract unsafe class EvtHandler {
 		public EventHandler<TEventArgs>? Handlers { get; set; }
 
 		public override void Dispatch(WxkEvent* native) {
-			// With no handler left, the event goes on as if nothing were bound, and no object is made for it.
 			EventHandler<TEventArgs>? handlers = Handlers;
 			if (handlers is null) {
 				WxKitNative.EventSkip(native, 1);

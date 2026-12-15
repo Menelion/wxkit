@@ -50,7 +50,6 @@ public readonly record struct Color(byte R, byte G, byte B, byte A = 255) {
 public readonly record struct TreeItemId {
 	internal TreeItemId(nint value) => Value = value;
 
-	// The item a native call gave, or null when it gave none.
 	internal static TreeItemId? OrNull(nint value) => value == 0 ? null : new TreeItemId(value);
 
 	internal nint Value { get; }
@@ -63,7 +62,6 @@ public readonly record struct TreeItemId {
 public readonly record struct TreeListItem {
 	internal TreeListItem(nint value) => Value = value;
 
-	// The item a native call gave, or null when it gave none.
 	internal static TreeListItem? OrNull(nint value) => value == 0 ? null : new TreeListItem(value);
 
 	internal nint Value { get; }

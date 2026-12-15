@@ -2,9 +2,7 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// Keeps wxWidgets from logging while a method that gives null when it can't load a file loads one.
-// wxWidgets logs why it couldn't, which shows the user an error dialog, on Linux and macOS when the
-// event loop is next idle, or as the application exits, though the caller is told.
+// wxWidgets' failed-load log shows the user an error dialog, though the caller is told.
 internal readonly ref struct QuietLog {
 	private readonly bool _wasEnabled;
 

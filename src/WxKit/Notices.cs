@@ -73,7 +73,7 @@ public sealed unsafe class RichToolTip {
 			if (area is Rect rect) WxKitNative.RichToolTipShowForRect(tip, target, rect);
 			else WxKitNative.RichToolTipShowFor(tip, target);
 		} finally {
-			// The tooltip wxWidgets shows stays when the object that showed it goes.
+			// The shown tooltip outlives this object.
 			WxKitNative.RichToolTipDelete(tip);
 		}
 	}

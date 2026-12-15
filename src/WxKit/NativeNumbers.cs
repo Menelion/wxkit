@@ -2,7 +2,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-// Lists of ints or item ids, such as a list box's selections, which cross as 64-bit numbers.
 internal static unsafe class NativeNumbers {
 	internal static int[] TakeInts(WxkNumbers* numbers) {
 		long[] values = Take<long>(numbers);
@@ -21,9 +20,6 @@ internal static unsafe class NativeNumbers {
 
 	internal static long[] From(IEnumerable<DataViewItem> items) => [.. items.Select(static item => (long)item.Value)];
 
-	// Takes ownership of the shim's list and frees it. Null is an empty list. The numbers are copied
-	// straight into an array of a 64-bit type: a long, or an item that is a pointer, as it is on
-	// every platform WxKit runs on.
 	private static T[] Take<T>(WxkNumbers* numbers) where T : unmanaged {
 		if (sizeof(T) != sizeof(long)) throw new InvalidOperationException($"{typeof(T)} is not 64 bits.");
 		if (numbers is null) return [];
