@@ -1,18 +1,12 @@
 using Xunit.MicrosoftTestingPlatform;
 using Xunit.Runner.InProc.SystemConsole;
 
-// Every test touches the GUI, and on macOS the GUI has to run on the main thread, which the test
-// runner would otherwise take. So wxWidgets gets the main thread, the runner gets a thread of its
-// own, and each test hands its body to the GUI thread through Gui.Run. The runner is chosen the
-// same way xUnit's generated entry point chooses it. Tests do not run in parallel, as
-// xunit.runner.json says, because they share the one GUI thread.
+// macOS needs the GUI on the main thread, so the test runner gets a thread of its own.
 
 namespace WxKit.Tests;
 
 internal static class Program {
 	public static int Main(string[] args) {
-		// SingleInstanceTests runs this as another copy of an application, before any GUI, as an
-		// application's Main would.
 		if (args is [SingleInstanceTests.AnotherCopy, ..]) return SingleInstanceTests.RunAsAnotherCopy(args[1..]);
 		int result = 1;
 		int exitCode = Application.Run(() => {

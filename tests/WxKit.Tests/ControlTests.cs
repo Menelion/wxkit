@@ -1,6 +1,5 @@
 namespace WxKit.Tests;
 
-// The common controls, through their generated bindings.
 public class ControlTests {
 	[Fact]
 	public Task FillsAChoiceFromAList() => Gui.WithFrame(frame => {
@@ -22,8 +21,6 @@ public class ControlTests {
 		Assert.Equal("Four", list.GetString(3));
 	});
 
-	// Text goes to wxWidgets and back whole, including characters a UTF-16 string holds as two
-	// units, which wxString holds as one outside Windows.
 	[Fact]
 	public Task RoundTripsTextOutsideTheBasicPlane() => Gui.WithFrame(frame => {
 		foreach (string text in new[] { "", "plain", "caf\u00e9", "\U0001F600", "a\U0001F600b\U0010FFFFc\uFFFF" }) {
@@ -103,7 +100,6 @@ public class ControlTests {
 		Assert.Equal(new Color(255, 0, 255), image.MaskColor);
 		image.MaskColor = null;
 		Assert.False(image.HasMask);
-		// A color is a Color, and a pixel is at a Point.
 		image.SetRgb(new Rect(0, 0, 4, 4), new Color(1, 2, 3));
 		image.SetRgb(new Point(1, 1), new Color(9, 8, 7));
 		Assert.Equal(new Color(9, 8, 7), image.GetRgb(new Point(1, 1)));
@@ -139,10 +135,8 @@ public class ControlTests {
 
 	[Fact]
 	public Task CutsAnArraysCountWithIt() => Gui.WithFrame(frame => {
-		// wxChoice(parent, id, pos, size, int n, const wxString choices[]) is bound without n.
 		Choice empty = new(frame);
 		Assert.Equal(0, empty.Count);
-		// The list can be left out, so a control made empty can still be given a style.
 		ListBox several = new(frame, style: ListBoxStyle.Multiple);
 		Assert.True(several.HasMultipleSelection);
 		several.Append(["One", "Two"]);
@@ -153,8 +147,7 @@ public class ControlTests {
 		Assert.Equal(2, filled.Count);
 	});
 
-	// Windows checks spelling in a rich text control, and macOS in a multi-line one. Linux would
-	// need gspell, which WxKit leaves out.
+	// Windows checks spelling in a rich text control and macOS in a multi-line one; Linux would need gspell.
 	[Fact]
 	public Task ChecksSpellingWhereThePlatformCan() => Gui.WithFrame(frame => {
 		TextCtrl text = new(frame, style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2);
@@ -169,7 +162,6 @@ public class ControlTests {
 		text.DragAcceptFiles(false);
 	});
 
-	// A window's styles are one property, of its class's own style enum.
 	[Fact]
 	public Task GivesAWindowsStylesAsItsOwnEnum() => Gui.WithFrame(frame => {
 		ListBox list = new(frame, style: ListBoxStyle.Multiple);
@@ -179,15 +171,12 @@ public class ControlTests {
 		Assert.True(panel.Style.HasFlag(WindowStyle.WantsChars));
 		panel.Style &= ~WindowStyle.WantsChars;
 		Assert.False(panel.Style.HasFlag(WindowStyle.WantsChars));
-		// A window seen as its base has the same styles, as the base's enum.
 		Window seen = list;
 		Assert.Equal((long)list.Style, (long)seen.Style);
-		// A control's enum has the styles every window takes, with the window's numbers.
 		ListBox plain = new(frame, style: ListBoxStyle.Single | ListBoxStyle.BorderNone);
 		Assert.True(plain.Style.HasFlag(ListBoxStyle.BorderNone));
 		Assert.Equal((long)WindowStyle.WantsChars, (long)TextCtrlStyle.WantsChars);
 		Assert.Equal((long)WindowStyle.BorderSimple, (long)ButtonStyle.BorderSimple);
-		// The text entry and choice dialogs' defaults have names.
 		Assert.Equal(TextEntryDialogStyle.Ok | TextEntryDialogStyle.Cancel | TextEntryDialogStyle.Center, TextEntryDialogStyle.Default);
 		Assert.True(MultiChoiceDialogStyle.Default.HasFlag(MultiChoiceDialogStyle.ResizeBorder | MultiChoiceDialogStyle.Ok));
 	});

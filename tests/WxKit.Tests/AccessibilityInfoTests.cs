@@ -1,8 +1,5 @@
 namespace WxKit.Tests;
 
-// What screen readers read of standard controls, from each platform's accessibility API: MSAA on
-// Windows, NSAccessibility on macOS, and ATK on Linux. A control is named by the label just before
-// it, as WxKit's samples and docs make forms.
 public partial class AccessibilityInfoTests {
 	[Fact]
 	public Task ReadsAFormAsAScreenReaderDoes() => Gui.WithFrame(async frame => {
@@ -42,8 +39,6 @@ public partial class AccessibilityInfoTests {
 		Assert.True(gauge.Role == AccessibleRole.ProgressBar, gauge.ToString());
 	});
 
-	// A live region's text is announced, not read as a label, so a control after one is named by the
-	// label before it.
 	[Fact]
 	public Task NamesAControlPastALiveRegion() => Gui.WithFrame(async frame => {
 		Assert.SkipWhen(OperatingSystem.IsWindows(), "Windows names a control by the static text before it itself, which a live region is.");
@@ -65,7 +60,7 @@ public partial class AccessibilityInfoTests {
 		frame.Show();
 		frame.Raise();
 		second.SetFocus();
-		// Windows reports a control focused only in the window in front, which a CI runner's may not be.
+		// Windows reports focus only in the window in front, which a CI runner's may not be.
 		try {
 			await Gui.WaitUntil(() => frame.IsActive && Window.FindFocus() == second && IsInFront(frame), TimeSpan.FromSeconds(5));
 		} catch (TimeoutException) {
@@ -75,8 +70,6 @@ public partial class AccessibilityInfoTests {
 		Assert.False(AccessibilityInfo.Of(first).IsFocused, AccessibilityInfo.Of(first).ToString());
 	});
 
-	// A button that shows only an icon is named by its tooltip, or by the name an application gives
-	// it, which a tooltip set later leaves alone.
 	[Fact]
 	public Task NamesIconButtons() => Gui.WithFrame(async frame => {
 		Panel panel = new(frame);

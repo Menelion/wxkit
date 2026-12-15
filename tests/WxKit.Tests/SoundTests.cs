@@ -3,8 +3,7 @@ using System.Text;
 namespace WxKit.Tests;
 
 public class SoundTests {
-	// A twentieth of a second of silence, as 8-bit mono PCM at 8 kHz, so a test that plays it can't
-	// be heard over a screen reader.
+	// Silence, so a test that plays it can't be heard over a screen reader.
 	private static byte[] Silence() {
 		const int rate = 8000;
 		byte[] samples = new byte[rate / 20];
@@ -29,8 +28,7 @@ public class SoundTests {
 		return wave.ToArray();
 	}
 
-	// Windows fails to play a sound when there is nothing to play it on, as on CI's runners, and on
-	// macOS, wxWidgets' Play returns false even when it plays.
+	// Windows can't play without an output device, and on macOS wxWidgets' Play returns false even when it plays.
 	private static bool CanPlay => OperatingSystem.IsWindows() ? Win32.HasAudioOutput : !OperatingSystem.IsMacOS();
 
 	// macOS can't play a sound from memory, so a stream gives null there.
@@ -63,8 +61,6 @@ public class SoundTests {
 		}
 	});
 
-	// wxMSW plays a sound from memory out of the sound's own bytes, which a sound disposed of as it
-	// plays, as the garbage collector may do, would take with it.
 	[Fact]
 	public Task GoesOnPlayingASoundFromAStreamOnceItIsDisposed() => Gui.Run(() => {
 		Assert.SkipUnless(CanLoadFromAStream, "macOS can't play a sound from memory.");

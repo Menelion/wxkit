@@ -1,6 +1,5 @@
 namespace WxKit.Tests;
 
-// The system clipboard, which these tests replace, since the formats can only be read back from it.
 public class ClipboardTests {
 	[Fact]
 	public Task RoundTripsText() => Gui.Run(() => {
@@ -69,7 +68,6 @@ public class ClipboardTests {
 
 	[Fact]
 	public Task GivesNullForAMissingFormat() => Gui.Run(() => {
-		// Only this format is on the clipboard, unless another application copies something meanwhile.
 		Assert.True(Clipboard.SetData(DataFormat.Named("WxKit.Tests.Only"), [1]));
 		Assert.False(Clipboard.HasText);
 		Assert.Null(Clipboard.GetText());
@@ -85,7 +83,6 @@ public class ClipboardTests {
 		Assert.False(Clipboard.HasData(DataFormat.Named("WxKit.Tests.Only")));
 	});
 
-	// What was flushed is no longer the application's, so this empties what another one put there too.
 	[Fact]
 	public Task EmptiesWhatWasFlushed() => Gui.Run(() => {
 		Assert.True(Clipboard.SetText("Flushed"));
@@ -94,7 +91,6 @@ public class ClipboardTests {
 		Assert.False(Clipboard.HasText);
 	});
 
-	// GTK's own clipboard is not wxWidgets', so to wxWidgets its content is another application's.
 	[Fact]
 	public Task EmptiesWhatAnotherApplicationPutThere() => Gui.Run(() => {
 		Assert.SkipUnless(OperatingSystem.IsLinux(), "Only on Linux can the test put content there past wxWidgets.");

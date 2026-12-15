@@ -1,6 +1,5 @@
 namespace WxKit.Tests;
 
-// A top-level window's geometry, kept as text and given back to another window.
 public class WindowGeometryTests {
 	[Fact]
 	public Task RestoresWhereAWindowWas() => Gui.Run(() => {

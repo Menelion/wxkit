@@ -1,6 +1,5 @@
 namespace WxKit.Tests;
 
-// The find and replace dialog, which keeps its data alive, and the font and color dialogs, which copy their data.
 public class FindAndFontTests {
 	[Fact]
 	public Task RoundTripsFindData() => Gui.Run(() => {
@@ -21,7 +20,6 @@ public class FindAndFontTests {
 			GC.WaitForPendingFinalizers();
 			await Task.Yield();
 		}
-		// The dialog reads its data as it shows, which would be freed if nothing kept it alive.
 		dialog.Show();
 		dialog.Destroy();
 	});

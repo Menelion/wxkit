@@ -2,9 +2,6 @@ using System.Runtime.Versioning;
 
 namespace WxKit.Tests;
 
-// The parts and rows of a window that draws itself, which screen readers see on every platform: on
-// Windows through the window's accessible object, which these tests read as a screen reader does,
-// and on macOS and Linux through wxWidgets's own helpers, which the tests can only call.
 public class AccessiblePartsTests {
 	[Fact]
 	public Task DescribesParts() => Gui.WithFrame(frame => {
@@ -61,16 +58,12 @@ public class AccessiblePartsTests {
 		Assert.Equal("Shopping list:", msaa.GetName(0));
 		list.SetAccessibleName("Groceries");
 		Assert.Equal("Groceries", msaa.GetName(0));
-		// A name given before the parts are survives them.
 		Panel named = new(panel);
 		named.SetAccessibleName("Named first");
 		named.SetAccessibleParts([]);
 		Assert.Equal("Named first", Msaa.Of(named).GetName(0));
 	});
 
-	// On Windows, parts and rows answer through an accessible object of their own, which would replace
-	// the window's Accessible. Elsewhere only wxWidgets shows them, and an Accessible, which only
-	// Windows asks, sits beside them, so a window can describe itself to every platform's screen readers.
 	[Fact]
 	public Task RefusesAWindowWithAnAccessibleOfItsOwnOnWindows() => Gui.WithFrame(frame => {
 		Panel panel = new(frame);

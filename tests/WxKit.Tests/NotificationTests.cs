@@ -1,7 +1,6 @@
 namespace WxKit.Tests;
 
-// Notifications, which the tests make and free without showing, since a notification posted from a
-// test run can stay on the desktop, and macOS only posts them from an app bundle.
+// Never shown: a test's notification can stay on the desktop, and macOS posts only from an app bundle.
 public class NotificationTests {
 	[Fact]
 	public Task MakesAndFreesANotification() => Gui.WithFrame(frame => {

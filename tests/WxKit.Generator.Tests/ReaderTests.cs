@@ -5,9 +5,6 @@ using WxKit.Generator.Doxygen;
 namespace WxKit.Generator.Tests;
 
 public class ReaderTests {
-	// Trimmed from Doxygen's output for wxButton, with the shapes the reader has to handle: a type
-	// with a reference in it, defaults, a port-only member, a deprecated one, and the style and
-	// event tables as headed lists, with the version an entry was added in.
 	private const string ButtonXml = """
 		<compounddef kind="class">
 			<compoundname>wxButton</compoundname>
@@ -98,8 +95,7 @@ public class ReaderTests {
 			});
 	}
 
-	// Doxygen ends a brief at the first full stop before a space, so "e.g." and "i.e." cut it short,
-	// and the rest of the sentence starts the detailed description, as for wxButton::SetDefault.
+	// Doxygen ends a brief at the first full stop before a space, so "e.g." cuts it short.
 	[Theory]
 	[InlineData("This sets the button to be the default item in its top-level window (e.g. ", "<para>the panel or the dialog box containing it).</para><para>As normal, pressing return presses it.</para>", "This sets the button to be the default item in its top-level window (e.g. the panel or the dialog box containing it).")]
 	[InlineData("Match case, i.e. ", "<para>case sensitive searching </para>", "Match case, i.e. case sensitive searching")]
@@ -122,7 +118,6 @@ public class ReaderTests {
 	[InlineData("No full stop", "No full stop")]
 	public void EndsASentenceWhereItEnds(string text, string expected) => Assert.Equal(expected, DoxygenReader.FirstSentence(text));
 
-	// An enum class's values, and those of an enum declared in a class, are named in their scope.
 	[Fact]
 	public void ReadsWhatAnEnumsValuesAreNamedIn() {
 		XElement definition = XElement.Parse("""

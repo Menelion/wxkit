@@ -1,7 +1,6 @@
 namespace WxKit.Tests;
 
 public class DrawingTests {
-	// A memory DC's handle is the platform's own context, so a native API can draw into the bitmap.
 	[Fact]
 	public Task GivesTheNativeHandleOfADrawingContext() => Gui.Run(() => {
 		using Bitmap bitmap = new(4, 4, 24);
@@ -25,8 +24,6 @@ public class DrawingTests {
 		}
 	});
 
-	// A bitmap's and an icon's handles are the platform's own, so a native API can take them, such
-	// as one that shows an icon in the notification area, which needs an HICON on Windows.
 	[Fact]
 	public Task GivesTheNativeHandlesOfABitmapAndAnIcon() => Gui.Run(() => {
 		using Bitmap red = new(4, 3, 24);
@@ -40,7 +37,6 @@ public class DrawingTests {
 		Assert.NotEqual(0, icon.NativeHandle);
 		if (OperatingSystem.IsWindows()) {
 			Assert.Equal(new Size(4, 3), Win32.BitmapSizeOf(red.NativeHandle));
-			// The HICON draws the icon, red, over white.
 			using Bitmap white = new(4, 3, 24);
 			using MemoryDC dc = new(white);
 			using Brush brush = new(new Color(255, 255, 255));
@@ -97,8 +93,7 @@ public class DrawingTests {
 	});
 
 	[Fact]
-	// Windows paints during Update, and GTK on its next frame once the window is shown, so the test
-	// waits for the paint, running the event loop meanwhile.
+	// Windows paints during Update, but GTK only on a later frame, so the test waits for the paint.
 	public Task PaintsAWindow() => Gui.WithFrame(async frame => {
 		Panel panel = new(frame, size: new Size(50, 50));
 		int paints = 0;
@@ -113,7 +108,6 @@ public class DrawingTests {
 		panel.Refresh();
 		panel.Update();
 		await Gui.WaitUntil(() => paints > 0);
-		// The DC was the event's, which disposed it when the handler returned.
 		Assert.True(lent?.IsDisposed);
 	});
 
@@ -138,7 +132,6 @@ public class DrawingTests {
 		Assert.Throws<ArgumentOutOfRangeException>(() => Bitmap.FromLogicalSize(new Size(0, 5), 1));
 	});
 
-	// A place is a Point and an extent a Size, in what copies from one drawing to another.
 	[Fact]
 	public Task CopiesToAPoint() => Gui.Run(() => {
 		using Bitmap from = new(10, 10);
@@ -163,7 +156,6 @@ public class DrawingTests {
 		Assert.Equal(new Color(0, 0, 255), image.GetRgb(new Point(2, 2)));
 	});
 
-	// An icon or a cursor that can't be loaded is null, not an object that isn't usable.
 	[Fact]
 	public Task MakesIconsAndCursorsThatAreUsableOrNull() => Gui.Run(() => {
 		using Bitmap bitmap = new(16, 16);

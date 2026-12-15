@@ -1,6 +1,5 @@
 namespace WxKit.Tests;
 
-// Checks that each kind of value crosses into wxWidgets and back intact.
 public class ConversionTests {
 	[Fact]
 	public Task RoundTripsAColor() => Gui.WithFrame(frame => {

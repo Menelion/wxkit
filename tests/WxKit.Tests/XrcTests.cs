@@ -9,7 +9,6 @@ internal sealed partial class XrcSettingsPanel;
 [Xrc("Resources/Dialogs.xrc", "context_menu")]
 internal sealed partial class XrcContextMenu;
 
-// Windows and menus made from XRC, by name and through the classes the source generator writes.
 public class XrcTests {
 	private const string Document = """
 		<?xml version="1.0" encoding="ISO-8859-1"?>

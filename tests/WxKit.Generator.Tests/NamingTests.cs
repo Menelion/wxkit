@@ -15,8 +15,6 @@ public class NamingTests {
 	[InlineData("GetLabel", "GetLabel")]
 	public void RespellsMembersByWholeWord(string cpp, string managed) => Assert.Equal(managed, Naming.Member(cpp));
 
-	// A class's own words, as the styled text control's tweak gives them, by whole word, in a
-	// member's name and a parameter's.
 	[Theory]
 	[InlineData("SetSelAlpha", "SetSelectionAlpha")]
 	[InlineData("GoToPos", "GoToPosition")]
@@ -25,7 +23,6 @@ public class NamingTests {
 	[InlineData("sel", "selection")]
 	public void RespellsAClassesOwnWords(string name, string respelled) => Assert.Equal(respelled, Naming.Respell(name, new Dictionary<string, string> { ["Sel"] = "Selection", ["Pos"] = "Position" }));
 
-	// Scintilla's abbreviations are spelled out in the styled text control's constants only.
 	[Fact]
 	public void SpellsOutScintillasAbbreviationsWhereGiven() {
 		Assert.Equal("DartStringDoubleQuoted", Naming.Words("DART_STRING_DQ", StyledTextWords.Abbreviations));
@@ -33,7 +30,6 @@ public class NamingTests {
 		Assert.Equal("Kw", Naming.Words("KW"));
 	}
 
-	// .NET writes an acronym of three letters or more in Pascal case, and keeps two in upper case.
 	[Theory]
 	[InlineData("GetURL", "GetUrl")]
 	[InlineData("FromDIP", "FromDip")]
@@ -49,7 +45,6 @@ public class NamingTests {
 	[InlineData("IsOk", "IsOk")]
 	public void WritesAcronymsAsDotNetDoes(string cpp, string managed) => Assert.Equal(managed, Naming.Member(cpp));
 
-	// A count or an order of things names them in the singular, as ItemCount does.
 	[Theory]
 	[InlineData("SelectedItemsCount", "SelectedItemCount")]
 	[InlineData("GetColumnsOrder", "GetColumnOrder")]
@@ -116,8 +111,6 @@ public class NamingTests {
 	[InlineData("wxCENTRE", null, "wxMessageDialog", "Center")]
 	public void NamesStyles(string constant, string? prefix, string className, string name) => Assert.Equal(name, Naming.Style(constant, prefix, className));
 
-	// A leading digit is spelled out, since an identifier cannot start with one, but not one later,
-	// and a number after a number keeps the underscore between them.
 	[Theory]
 	[InlineData("3STATE", "ThreeState")]
 	[InlineData("ZOOM_100", "Zoom100")]

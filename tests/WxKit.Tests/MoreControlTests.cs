@@ -1,9 +1,6 @@
 namespace WxKit.Tests;
 
-// Bitmaps and bitmap buttons, the book controls besides the notebook, and other smaller controls.
 public class MoreControlTests {
-	// A window-modal dialog, which on macOS is a sheet that isn't waited for, gives what it
-	// returned when it closes.
 	[Fact]
 	public Task SaysWhenAWindowModalDialogCloses() => Gui.WithFrame(async frame => {
 		Dialog dialog = new(frame, "Window modal");
@@ -12,7 +9,6 @@ public class MoreControlTests {
 		dialog.Destroy();
 	});
 
-	// A dialog makes its standard buttons, in the platform's order, as a sizer to add.
 	[Fact]
 	public Task MakesADialogsStandardButtons() => Gui.WithFrame(frame => {
 		using Dialog dialog = new(frame, "Buttons");
@@ -26,9 +22,6 @@ public class MoreControlTests {
 		Assert.NotNull(dialog.FindWindow(StandardId.Ok));
 	});
 
-	// A progress dialog shows how far a task has got, and says whether the user canceled it.
-	// A link's address is a Uri, and no address is null. Text the constructor takes is kept as it
-	// is, and text that can't be a Uri comes back as null rather than an exception.
 	[Fact]
 	public Task GivesALinksAddressAsAUri() => Gui.WithFrame(frame => {
 		HyperlinkCtrl link = new(frame, "Site", new Uri("https://example.com/page?q=a b"));
@@ -40,7 +33,6 @@ public class MoreControlTests {
 		Assert.Null(link.Url);
 		HyperlinkCtrl typed = new(frame, "Mail", "mailto:someone@example.com");
 		Assert.Equal("mailto", typed.Url?.Scheme);
-		// Without an address, the label is the address, on every platform.
 		HyperlinkCtrl labelled = new(frame, "https://example.com/", (Uri?)null);
 		Assert.Equal(new Uri("https://example.com/"), labelled.Url);
 		HyperlinkCtrl odd = new(frame, "Odd", "http://a b/");
@@ -129,7 +121,6 @@ public class MoreControlTests {
 		Assert.Throws<ArgumentOutOfRangeException>(() => bar.ShowMessageFor("Saved.", TimeSpan.Zero));
 	});
 
-	// The effects are set together in wxWidgets, so setting one keeps the other.
 	[Fact]
 	public Task SetsAnInfoBarsEffectsOneAtATime() => Gui.WithFrame(frame => {
 		InfoBar bar = new(frame);
@@ -186,7 +177,6 @@ public class MoreControlTests {
 		scrolled.Sizer = sizer;
 		scrolled.FitInside();
 		Assert.Equal(new Size(0, 10), scrolled.ScrollPixelsPerUnit);
-		// A child's parent comes back as the same object, of the class WxKit made.
 		Assert.Same(scrolled, scrolled.Children[0].Parent);
 	});
 }

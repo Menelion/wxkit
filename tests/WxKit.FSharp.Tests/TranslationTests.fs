@@ -3,7 +3,6 @@ module WxKit.FSharp.Tests.TranslationTests
 open WxKit.FSharp
 open Xunit
 
-// Without a catalog for the language, each function gives back its text, or the form for n.
 [<Fact>]
 let ``gives back text that has no translation`` () =
     Assert.Equal("&Open", tr "&Open")

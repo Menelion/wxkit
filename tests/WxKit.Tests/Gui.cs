@@ -1,6 +1,5 @@
 namespace WxKit.Tests;
 
-// Runs test code on the GUI thread, and keeps the application alive between tests.
 internal static class Gui {
 	private static readonly List<Exception> Unhandled = [];
 	private static readonly List<AssertFailedEventArgs> Assertions = [];
@@ -21,8 +20,7 @@ internal static class Gui {
 		};
 	}
 
-	// Exiting directly, rather than waiting for the last window to go, means a test that leaks a
-	// window cannot keep the run from ending.
+	// Exits directly, so a test that leaks a window can't keep the run from ending.
 	public static void Stop() => Application.Post(() => {
 		_keeper?.Destroy();
 		Application.Exit();
@@ -40,12 +38,8 @@ internal static class Gui {
 		return true;
 	});
 
-	// The body runs on the GUI thread, and so do its continuations. An exception that escapes an
-	// event handler while it runs fails the test, since nothing else would see it, and so does a
-	// failed wxWidgets assertion, which means the test, or WxKit, called wxWidgets wrongly.
 	public static Task<T> Run<T>(Func<Task<T>> body) => Run(body, Timeout);
 
-	// For a test that waits for something slower than the GUI, such as a browser engine starting.
 	public static Task<T> Run<T>(Func<Task<T>> body, TimeSpan timeout) {
 		TaskCompletionSource<T> completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
 		Application.Post(async () => {

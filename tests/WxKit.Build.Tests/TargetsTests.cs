@@ -4,8 +4,6 @@ using System.Reflection;
 
 namespace WxKit.Build.Tests;
 
-// WxKit's targets, run by MSBuild on a project of their own, which compiles the tasks as an
-// application's build does.
 public class TargetsTests {
 	private static readonly string TargetsFile = typeof(TargetsTests).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().Single(attribute => attribute.Key == "TargetsFile").Value!;
 
@@ -42,7 +40,6 @@ public class TargetsTests {
 		}
 	}
 
-	// The catalogs a build compiles, from po by default, or from WxKitCatalog items laid out otherwise.
 	[Theory]
 	[InlineData(false)]
 	[InlineData(true)]
@@ -63,7 +60,7 @@ public class TargetsTests {
 			string catalog = laidOutOtherwise ? Path.Combine(project, "locale", "pt-BR", "App.po") : Path.Combine(project, "po", "pt-BR.po");
 			Directory.CreateDirectory(Path.GetDirectoryName(catalog)!);
 			File.WriteAllText(catalog, "msgid \"\"\nmsgstr \"\"\n");
-			// dotnet --version stands in for msgfmt --version, so the catalogs are found without gettext.
+			// dotnet stands in for msgfmt, so the catalogs are found without gettext.
 			(int exitCode, string output) = Run(project, "msbuild", "-t:_WxKitResolveCatalogs", "-getItem:_WxKitCatalog", "-p:WxKitMsgfmt=dotnet", "-nologo");
 			Assert.True(exitCode == 0, output);
 			Assert.Contains("\"LogicalName\": \"locale/pt_BR/App.mo\"", output);
@@ -72,7 +69,6 @@ public class TargetsTests {
 		}
 	}
 
-	// The catalogs updated are the ones the build compiles, so catalogs laid out otherwise are too.
 	[Fact]
 	public void UpdatesCatalogsLaidOutOtherwise() {
 		Assert.SkipUnless(HasMsgmerge(), "msgmerge, from GNU gettext, is not installed.");
@@ -102,8 +98,6 @@ public class TargetsTests {
 		}
 	}
 
-	// A catalog keeps its CRLF line endings, as does the template, and a new string similar to an
-	// old one gets no guessed translation, unless WxKitFuzzyMatching asks for one.
 	[Theory]
 	[InlineData(false)]
 	[InlineData(true)]
@@ -152,7 +146,7 @@ public class TargetsTests {
 	private static (int ExitCode, string Output) Run(string directory, params string[] arguments) {
 		ProcessStartInfo start = new("dotnet") { WorkingDirectory = directory, RedirectStandardOutput = true, RedirectStandardError = true };
 		foreach (string argument in arguments) start.ArgumentList.Add(argument);
-		// The test run's own MSBuild settings would otherwise reach the build it starts.
+		// Keeps the test run's own MSBuild settings out of the build it starts.
 		foreach (string variable in new[] { "MSBuildExtensionsPath", "MSBUILD_EXE_PATH", "MSBuildSDKsPath" }) start.Environment.Remove(variable);
 		using Process process = Process.Start(start)!;
 		string output = process.StandardOutput.ReadToEnd() + process.StandardError.ReadToEnd();

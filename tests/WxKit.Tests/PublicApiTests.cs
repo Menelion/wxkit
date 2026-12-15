@@ -4,11 +4,6 @@ using System.Text;
 
 namespace WxKit.Tests;
 
-// WxKit's public API, written out and compared with PublicApi.txt, so a change to it, such as a
-// generator rule that renames members, shows up in review rather than in an application. The raw
-// interop layer is internal, and fails this test if any of it becomes public.
-//
-// When a change is meant, set WXKIT_UPDATE_API to 1 and run this test, which rewrites the file.
 public class PublicApiTests {
 	private const string SnapshotName = "PublicApi.txt";
 
@@ -34,8 +29,6 @@ public class PublicApiTests {
 	private static string ProjectDirectory() => typeof(PublicApiTests).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>().First(static attribute => attribute.Key == "ProjectDirectory").Value!;
 }
 
-// A line for each public type and member, in a C# like form with nullability and defaults, sorted
-// so the file only changes where the API does.
 internal static class PublicApi {
 	private static readonly NullabilityInfoContext Nullability = new();
 

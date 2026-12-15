@@ -3,8 +3,6 @@ using WxKit.Generator.Doxygen;
 namespace WxKit.Generator.Tests;
 
 public sealed class HeaderConstantsTests : IDisposable {
-	// Shaped like the real headers: comments, values that follow the one before them, a scoped enum
-	// with an underlying type, a continued line, and values and macros that depend on the platform.
 	private const string Header = """
 		enum wxTextValidatorStyle
 		{

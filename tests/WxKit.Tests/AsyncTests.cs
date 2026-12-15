@@ -1,9 +1,6 @@
 namespace WxKit.Tests;
 
-// The token canceled as an object is destroyed, and the progress dialog that runs asynchronous work.
 public class AsyncTests {
-	// The token is canceled as wxWidgets destroys the object, before Disposed is raised, and an
-	// object already destroyed gives one canceled already.
 	[Fact]
 	public Task CancelsTheTokenOfADestroyedObject() => Gui.WithFrame(frame => {
 		Button button = new(frame, "Go");
@@ -19,8 +16,6 @@ public class AsyncTests {
 		Assert.True(button.DisposedToken.IsCancellationRequested);
 	});
 
-	// Work an async handler awaited with the token ends without being reported when the window
-	// goes, but another cancellation still is.
 	[Fact]
 	public Task KeepsQuietWhenWorkForADestroyedWindowStops() => Gui.WithFrame(async frame => {
 		Button button = new(frame, "Go");
@@ -71,14 +66,12 @@ public class AsyncTests {
 		Application.Post(cancel.Cancel);
 		Assert.False(await ProgressDialog.RunAsync("Copying", "Starting", (_, cancellation) => Task.Delay(Timeout.Infinite, cancellation), frame, cancellation: cancel.Token));
 
-		// Destroying the parent destroys the dialog, which stops the work.
 		Frame parent = new(frame, "Parent");
 		Task<bool> running = ProgressDialog.RunAsync("Copying", "Starting", (_, cancellation) => Task.Delay(Timeout.Infinite, cancellation), parent);
 		await Task.Delay(20);
 		parent.Destroy();
 		Assert.False(await running);
 
-		// So does a dialog that only disables its parent, which is gone by the time the dialog goes.
 		Frame other = new(frame, "Other parent");
 		running = ProgressDialog.RunAsync("Copying", "Starting", (_, cancellation) => Task.Delay(Timeout.Infinite, cancellation), other, style: ProgressDialogStyle.CanAbort);
 		await Task.Delay(20);

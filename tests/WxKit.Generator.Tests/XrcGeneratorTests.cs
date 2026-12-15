@@ -6,7 +6,6 @@ using WxKit.SourceGenerator;
 
 namespace WxKit.Generator.Tests;
 
-// The source generator that writes the classes XrcAttribute asks for, run on a small stand-in for WxKit.
 public class XrcGeneratorTests {
 	private const string WxKit = """
 		namespace WxKit {
@@ -87,16 +86,12 @@ public class XrcGeneratorTests {
 		Assert.Contains("public global::WxKit.Frame Frame { get; }", main);
 		Assert.Contains("public global::WxKit.Button OkButton { get; }", main);
 		Assert.Contains("public global::WxKit.TextCtrl Name { get; }", main);
-		// A window WxKit doesn't bind is a plain window, and one it doesn't know isn't given.
 		Assert.Contains("public global::WxKit.Window Help { get; }", main);
 		Assert.DoesNotContain(" Progress {", main);
 		Assert.Contains("public static int OpenItemId => global::WxKit.XmlResource.Id(@\"open_item\");", main);
-		// A sizer has no window, and a stock id is wxWidgets'.
 		Assert.DoesNotContain(" Sizer {", main);
 		Assert.DoesNotContain(" WxIDOK {", main);
 		Assert.DoesNotContain("FindWindow(@\"wxID_OK\")", main);
-		// XRC's own objects, such as a spacer or a notebook page, are parts of their parent, but
-		// for unknown, a control the application makes, as is a class of the application's own.
 		Assert.DoesNotContain(" Gap {", main);
 		Assert.DoesNotContain(" GeneralPage {", main);
 		Assert.Contains("public global::WxKit.Window Chart { get; }", main);
@@ -107,8 +102,6 @@ public class XrcGeneratorTests {
 		Assert.Contains("CopyId", popup);
 	}
 
-	// An edit that changes neither the class nor its file, such as one to another class, which the
-	// IDE makes on every keystroke, leaves what was written as it was.
 	[Fact]
 	public void WritesNothingAgainForAnUnrelatedEdit() {
 		CSharpCompilation compilation = Compile("""

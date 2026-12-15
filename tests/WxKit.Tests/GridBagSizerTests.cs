@@ -1,6 +1,5 @@
 namespace WxKit.Tests;
 
-// Sizers that place items in cells, or wrap them onto more lines.
 public class GridBagSizerTests {
 	[Fact]
 	public Task PlacesItemsInCells() => Gui.WithFrame(frame => {

@@ -3,8 +3,6 @@ using static WxKit.Gettext;
 
 namespace WxKit.Tests;
 
-// Translations from a catalog built here, in Polish, whose three plural forms show that the
-// catalog's own rules pick the form.
 public class TranslationsTests {
 	private const string PolishPlurals = "nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);";
 
@@ -52,7 +50,6 @@ public class TranslationsTests {
 		Assert.Equal("pl", translations.GetHeaderValue("Language", "test"));
 	});
 
-	// English, which the strings are in, has no catalog, but is the language the text is in.
 	[Fact]
 	public Task NamesEnglishAsTheBestTranslationOfTheStringsAsTheyAre() => Gui.Run(() => {
 		using Translations english = new(new MemoryLoader()) { Language = "en" };
@@ -68,8 +65,7 @@ public class TranslationsTests {
 		Assert.Null(german.GetBestTranslation("test"));
 	});
 
-	// wxWidgets takes the user's preferred languages from WXLANGUAGE when it's set, as GNU gettext
-	// does from LANGUAGE, so another copy of the tests is given its own.
+	// wxWidgets reads the preferred languages from WXLANGUAGE, so each case runs in another process.
 	[Theory]
 	[InlineData("en:de", "en", "Hello from the test catalog")]
 	[InlineData("en_US:de", "en", "Hello from the test catalog")]
@@ -96,9 +92,6 @@ public class TranslationsTests {
 		}
 	});
 
-	// A library's catalogs are embedded in the library, and wxWidgets' only in the application, so
-	// stock labels are translated from the entry assembly's. WxKit itself embeds no catalogs, so
-	// the tests' are found in the entry assembly too.
 	[Fact]
 	public Task TranslatesStockLabelsFromTheEntryAssemblyAfterTheOneItIsGiven() => Gui.WithFrame(frame => {
 		Assert.SkipWhen(!new EmbeddedTranslationsLoader().GetAvailableTranslations("WxKit.Tests").Any() && Environment.GetEnvironmentVariable("CI") is null, "The catalogs are not compiled without GNU gettext's msgfmt.");
@@ -114,8 +107,6 @@ public class TranslationsTests {
 		}
 	});
 
-	// The application's strings are looked up in its own catalog, so one it leaves untranslated
-	// doesn't take another catalog's translation, such as wxWidgets', with that catalog's accelerator.
 	[Fact]
 	public Task LooksUpInTheDomainItIsGiven() => Gui.Run(() => {
 		Translations translations = new(new MemoryLoader()) { Language = "pl" };
@@ -124,7 +115,6 @@ public class TranslationsTests {
 			Assert.True(translations.AddCatalog("other"));
 			Assert.True(translations.AddCatalog("test"));
 			Translations.Current = translations;
-			// Without a domain, every catalog is looked in, as before.
 			Assert.Equal("&Zamknij", _("&Close"));
 			Assert.Equal("Otwórz", _("Open"));
 			translations.Domain = "test";
@@ -170,9 +160,6 @@ public class TranslationsTests {
 		Assert.Null(LanguageInfo.Find("not a language"));
 	});
 
-	// The test project's build compiles and embeds its po/de.po, and wxWidgets' German catalog with
-	// it, as an application's does. A machine without gettext's msgfmt builds without them, and
-	// skips this, but CI has it.
 	[Fact]
 	public Task TranslatesFromTheApplicationsEmbeddedCatalogs() => Gui.WithFrame(frame => {
 		EmbeddedTranslationsLoader embedded = new();
@@ -188,8 +175,7 @@ public class TranslationsTests {
 			Assert.Equal("1 Datei", _n("{0} file", "{0} files", 1, 1));
 			Assert.Equal("4 Dateien", _n("{0} file", "{0} files", 4, 4));
 			Assert.Equal("Not reviewed yet", _("Not reviewed yet"));
-			// The test catalog has no "&Cancel", so it stays in English, though wxWidgets' catalog
-			// has it, and a stock button still takes wxWidgets' label.
+			// The test catalog lacks "&Cancel", though wxWidgets' has it and still labels the stock button.
 			Assert.Equal("&Cancel", _("&Cancel"));
 			Button cancel = new(frame, id: StandardId.Cancel);
 			Assert.Equal("Abbrechen", cancel.LabelText);
@@ -200,7 +186,6 @@ public class TranslationsTests {
 		}
 	});
 
-	// A command-line mode, or Main, sets translations up before Application.Run, or without it.
 	[Fact]
 	public Task SetsUpBeforeTheApplicationRuns() => Gui.Run(async () => {
 		Assert.SkipWhen(!new EmbeddedTranslationsLoader().GetAvailableTranslations("WxKit.Tests").Any() && Environment.GetEnvironmentVariable("CI") is null, "The catalogs are not compiled without GNU gettext's msgfmt.");
@@ -242,14 +227,11 @@ public class TranslationsTests {
 		("{0} file\0{0} files", "{0} plik\0{0} pliki\0{0} plików"),
 	]);
 
-	// Another domain's catalog, as wxWidgets' own is beside an application's.
 	private static byte[] OtherCatalog() => Catalog([
 		("&Close", "&Zamknij"),
 		("{0} closed file\0{0} closed files", "{0} zamknięty\0{0} zamknięte\0{0} zamkniętych"),
 	]);
 
-	// A .mo file: its header, then a table of where each original is, and one of where each
-	// translation is, with a context before \u0004, and plural forms after \0.
 	private static byte[] Catalog((string Original, string Translation)[] translated) {
 		(string Original, string Translation)[] entries = [
 			("", $"Content-Type: text/plain; charset=UTF-8\nLanguage: pl\nPlural-Forms: {PolishPlurals}\n"),

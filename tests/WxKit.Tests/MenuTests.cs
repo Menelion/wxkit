@@ -15,7 +15,6 @@ public class MenuTests {
 		MenuBar bar = new();
 		bar.Append(menu, "&File");
 		frame.MenuBar = bar;
-		// A menu bar the frame replaces is destroyed, as it would have been with the frame.
 		MenuBar next = new();
 		next.Append(new Menu(), "&Edit");
 		frame.MenuBar = next;
@@ -23,7 +22,6 @@ public class MenuTests {
 		Assert.Same(next, frame.MenuBar);
 	});
 
-	// The items are the objects Append returned, found in order, by id, or by label, in submenus too.
 	[Fact]
 	public Task ListsAndFindsItems() => Gui.WithFrame(frame => {
 		Menu file = new();
@@ -56,7 +54,6 @@ public class MenuTests {
 		Assert.Same(open, bar.GetMenu(0)!.Items[0]);
 	});
 
-	// wxWidgets lets items share an id, so a label finds its own item, not the first with its id.
 	[Fact]
 	public Task FindsAnItemByLabelAmongItemsThatShareItsId() => Gui.Run(() => {
 		using Menu menu = new();
@@ -92,7 +89,6 @@ public class MenuTests {
 		Assert.Equal("&Open...	Ctrl+O", open.Label);
 	});
 
-	// The menu bar finds an item by its id, in any of its menus, as the same object its menu gives.
 	[Fact]
 	public Task FindsItemsThroughTheMenuBar() => Gui.WithFrame(frame => {
 		Menu menu = new();
@@ -104,8 +100,6 @@ public class MenuTests {
 		Assert.Null(bar.FindItem(StandardId.Exit));
 	});
 
-	// A menu on no menu bar and in no menu is the application's to dispose, and one that is on
-	// one is its owner's.
 	[Fact]
 	public Task FreesAMenuNothingOwns() => Gui.WithFrame(frame => {
 		Menu popup = new();
@@ -128,7 +122,6 @@ public class MenuTests {
 		Assert.False(file.IsDisposed);
 	});
 
-	// A menu on a menu bar is destroyed with it, as its frame is, and raises Disposed once then.
 	[Fact]
 	public Task RaisesDisposedForAMenuDestroyedWithItsMenuBar() => Gui.Run(async () => {
 		Frame frame = new(null, "Menus");
@@ -158,7 +151,6 @@ public class MenuTests {
 		Assert.False(empty.IsEnabled);
 		Assert.False(convert.Append(StandardId.Any, "x").Id == submenu.Id);
 		Assert.Equal("&Presets", submenu.Label);
-		// An item is the native item, so it says what it is, and two separators are apart.
 		Assert.Same(presets, submenu.SubMenu);
 		Assert.Null(empty.SubMenu);
 		MenuItem line = convert.AppendSeparator();
@@ -230,8 +222,6 @@ public class TimerTests {
 }
 
 public class DialogTests {
-	// A string that defaults to one of wxWidgets's constants is null by default, which passes the
-	// constant, and an empty string stays empty.
 	[Fact]
 	public Task GivesADialogItsStringsOrWxWidgetsDefaults() => Gui.WithFrame(frame => {
 		using FileDialog given = new(frame, "Open a note", wildcard: "Notes (*.txt)|*.txt", style: FileDialogStyle.Open | FileDialogStyle.FileMustExist);

@@ -1,11 +1,5 @@
 namespace WxKit.Tests;
 
-// Real input, sent through the system as a user's is, so these check that events really arrive,
-// not only that a handler can be added. The input goes to the active window, and some machines do
-// not deliver simulated input at all, as GitHub's Windows runners do not, so each test first sends
-// a probe and is skipped, rather than failed, when nothing arrives. Once input is shown to arrive,
-// the event the test is for must too. macOS only lets an application send input with a permission
-// CI does not have.
 public partial class InputTests {
 	// The waits add up to less than a test's own timeout, so a test fails at the wait that did not hold.
 	private static readonly TimeSpan ActivateWait = TimeSpan.FromSeconds(2);
@@ -42,7 +36,7 @@ public partial class InputTests {
 		await Activate(frame, text);
 		Assert.True(UIActionSimulator.Text("hello"));
 		await Probe(() => keys.Count > 0);
-		// Caps Lock, which some screen readers use as their key, can leave it on, and makes it HELLO.
+		// Caps Lock, which some screen readers use, can be left on and give HELLO.
 		try {
 			await Gui.WaitUntil(() => string.Equals(text.Value, "hello", StringComparison.OrdinalIgnoreCase), Wait);
 		} catch (TimeoutException) {
@@ -66,17 +60,13 @@ public partial class InputTests {
 			e.Skip();
 		};
 		await Activate(frame, text);
-		// A key with Ctrl held, which the text control receives, shows that input arrives with its
-		// modifiers, as it does not under WSLg, before the shortcut, which the menu bar takes before
-		// the control sees it.
+		// Probes with a key the control gets, since the menu bar takes the shortcut first, and WSLg drops modifiers.
 		Assert.True(UIActionSimulator.Char(KeyCode.Right, KeyModifiers.Control));
 		await Probe(() => typed);
 		Assert.True(UIActionSimulator.Char((KeyCode)'M', KeyModifiers.Control));
 		await Gui.WaitUntil(() => chosen == 1, Wait);
 	});
 
-	// A shortcut with no menu item sends its menu event to the frame it is set on, from a control
-	// inside it.
 	[Fact]
 	public Task SendsAnAcceleratorsMenuEvent() => Gui.WithFrame(async frame => {
 		int chosen = 0;
@@ -95,8 +85,6 @@ public partial class InputTests {
 		await Gui.WaitUntil(() => chosen == 1, Wait);
 	});
 
-	// A key assigned a command by Scintilla's code for it runs the command, where KeyCode's code for
-	// the same key assigned none.
 	[Fact]
 	public Task RunsTheCommandAssignedToAKey() => Gui.WithFrame(async frame => {
 		StyledTextCtrl editor = new(frame) { Value = "one\ntwo\nthree\nfour" };
@@ -113,8 +101,6 @@ public partial class InputTests {
 		await Gui.WaitUntil(() => editor.InsertionPoint == editor.LastPosition, Wait);
 	});
 
-	// A click on the down arrow of a multi-line text control's scroll bar, which on Windows is
-	// RichEdit's own, scrolls the control a line, and raises ScrollWinLineDown first.
 	[Fact]
 	public Task ScrollsATextControlFromItsScrollBar() => Gui.WithFrame(async frame => {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "The scroll bar's arrow is placed as Windows places it.");
@@ -135,8 +121,6 @@ public partial class InputTests {
 		Size size = text.ClientSize;
 		Assert.True(UIActionSimulator.MouseMove(text.ClientToScreen(new Point(size.Width / 2, size.Height / 2))));
 		await Probe(() => moved);
-		// The vertical scroll bar is just right of the client area, and its down arrow at the bottom,
-		// above the horizontal one.
 		int barWidth = SystemSettings.GetMetric(SystemMetric.VerticalScrollBarX, text);
 		int arrowHeight = SystemSettings.GetMetric(SystemMetric.VerticalScrollBarArrowY, text);
 		Assert.True(UIActionSimulator.MouseMove(text.ClientToScreen(new Point(size.Width + barWidth / 2, size.Height - arrowHeight / 2))));
@@ -144,9 +128,6 @@ public partial class InputTests {
 		await Gui.WaitUntil(() => lineDowns == 1, Wait);
 	});
 
-	// Page Down scrolls a multi-line text control, which scrolls itself for the keyboard without
-	// a scroll event: RichEdit on Windows, and GtkTextView on Linux, whose scroll bar wxGTK raises
-	// none for.
 	[Fact]
 	public Task ScrollsATextControlFromTheKeyboardWithoutAScrollEvent() => Gui.WithFrame(async frame => {
 		TextCtrl text = EventTests.LongText(frame);
@@ -165,7 +146,6 @@ public partial class InputTests {
 		Assert.Empty(scrolls);
 	});
 
-	// A ScrolledWindow scrolls for the keyboard itself, and raises the scroll event for the key first.
 	[Fact]
 	public Task ScrollsAScrolledWindowFromTheKeyboard() => Gui.WithFrame(async frame => {
 		ScrolledWindow window = EventTests.LongPanel(frame);
@@ -182,8 +162,6 @@ public partial class InputTests {
 		Assert.Equal(["PageDown"], scrolls);
 	});
 
-	// Shows the frame and focuses the window the input is for, or skips the test when the system
-	// will not make the frame active, as it only lets the foreground application take it.
 	private static async Task Activate(Frame frame, Window focus) {
 		Assert.SkipWhen(OperatingSystem.IsMacOS(), "macOS only lets an application send input with the accessibility permission, which the test run does not have.");
 		frame.Show();
@@ -196,15 +174,12 @@ public partial class InputTests {
 		}
 	}
 
-	// Simulated input goes to the foreground window, whichever application's it is, so a test
-	// sends none unless that is its own. On Windows, a window can be its thread's active one while
-	// another application's is in front, which IsActive alone cannot tell.
+	// On Windows, a window can be its thread's active one while another application's is in front.
 	private static bool IsInFront(Frame frame) => !OperatingSystem.IsWindows() || GetForegroundWindow() == frame.NativeHandle;
 
 	[System.Runtime.InteropServices.LibraryImport("user32.dll")]
 	private static partial nint GetForegroundWindow();
 
-	// Skips the test when no simulated input arrived at all, as on a machine that does not deliver it.
 	private static async Task Probe(Func<bool> arrived) {
 		try {
 			await Gui.WaitUntil(arrived, ProbeWait);

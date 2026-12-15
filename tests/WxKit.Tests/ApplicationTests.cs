@@ -11,7 +11,6 @@ public class ApplicationTests {
 		Assert.Equal(ApartmentState.STA, state);
 	}
 
-	// The tests run wxWidgets on the main thread, which on macOS is the only one it can run on.
 	[Fact]
 	public async Task RunsOnlyOnTheMainThreadOnMacOS() {
 		Assert.True(await Gui.Run(() => WxKit.Interop.WxKitNative.AppCanRunOnThisThread() != 0));
@@ -19,7 +18,7 @@ public class ApplicationTests {
 		Assert.Equal(!OperatingSystem.IsMacOS(), elsewhere);
 	}
 
-	// Nothing awaits between setting the direction and setting it back, so no other test's windows see it.
+	// Nothing may await before the direction is set back, or other tests' windows would see it.
 	[Fact]
 	public async Task LaysOutWindowsWithNoParentInItsDirection() {
 		Assert.SkipWhen(OperatingSystem.IsMacOS(), "Cocoa takes its direction from the application's localization.");
@@ -50,10 +49,9 @@ public class ApplicationTests {
 	[Fact]
 	public void RefusesADirectionThatIsNotOne() => Assert.Throws<ArgumentOutOfRangeException>(() => Application.LayoutDirection = (LayoutDirection)7);
 
-	// The native library keeps wxWidgets' assertions, which report wrong use rather than ignore it.
 	[Fact]
 	public Task ReportsAFailedAssertion() => Gui.WithFrame(frame => {
-		// A minimum larger than the maximum, which wxWidgets' common code checks on every port.
+		// A minimum above the maximum, which wxWidgets' common code checks on every port.
 		new Panel(frame).SetSizeHints(new Size(200, 200), new Size(100, 100));
 		AssertFailedEventArgs failure = Assert.Single(Gui.TakeAssertions());
 		Assert.Contains("minW <= maxW", failure.Condition);
@@ -92,7 +90,6 @@ public class ApplicationTests {
 		Frame frame = await Gui.Run(() => new Frame(null, "Other thread"));
 		try {
 			Assert.Throws<InvalidOperationException>(() => frame.Title);
-			// Each refuses before it creates anything, or the native object would leak on the wrong thread.
 			Assert.Throws<InvalidOperationException>(() => new Frame(null, "Not on the GUI thread"));
 			Assert.Throws<InvalidOperationException>(() => new MessageDialog(null, "Not on the GUI thread"));
 			Assert.Throws<InvalidOperationException>(() => new MenuBar());

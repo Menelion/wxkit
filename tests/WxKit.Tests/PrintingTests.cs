@@ -1,7 +1,5 @@
 namespace WxKit.Tests;
 
-// Printing, which a test machine has no printer for, so the tests check the settings and a
-// printout's life, and draw pages through a preview, which only needs the screen.
 public class PrintingTests {
 	[Fact]
 	public Task KeepsPrintSettings() => Gui.Run(() => {
@@ -29,7 +27,6 @@ public class PrintingTests {
 		Assert.Equal(9, printer.PrintDialogData?.MaxPage);
 	});
 
-	// wxPrintData's GetPaperSize, which the interface headers leave out, gives what was set.
 	[Fact]
 	public Task KeepsACustomPaperSize() => Gui.Run(() => {
 		using PrintData print = new() { PaperSize = new Size(100, 150) };

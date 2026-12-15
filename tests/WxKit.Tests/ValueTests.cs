@@ -1,6 +1,5 @@
 namespace WxKit.Tests;
 
-// Fonts, bitmaps, images, and the other objects WxKit holds a reference to rather than a window.
 public class ValueTests {
 	[Fact]
 	public Task CreatesAndReadsAFont() => Gui.Run(() => {
@@ -22,8 +21,7 @@ public class ValueTests {
 	});
 
 	[Fact]
-	// The default comes back, though not always at the size the frame started with: on macOS, a frame
-	// starts with the 13 point system font, and its default afterwards is wxWidgets's normal font.
+	// On macOS a frame starts with the 13 point system font, but its default is wxWidgets' normal font.
 	public Task RestoresTheDefaultFontWhenSetToNull() => Gui.WithFrame(frame => {
 		using Font? original = frame.Font;
 		frame.Font = new Font(30, FontFamily.Default, FontStyle.Normal, FontWeight.Normal);
@@ -72,8 +70,6 @@ public class ValueTests {
 	public Task GivesAnEmptyValueAsNull() => Gui.Run(() => {
 		using Image empty = Image.Empty();
 		Assert.False(empty.IsOk);
-		// Copying an empty image out gives nothing, rather than an object that is not usable, and
-		// wxWidgets says it was a mistake.
 		Assert.Null(empty.Copy());
 		Assert.Contains("invalid image", Assert.Single(Gui.TakeAssertions()).Message);
 	});

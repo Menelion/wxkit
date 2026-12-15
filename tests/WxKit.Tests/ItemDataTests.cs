@@ -2,7 +2,6 @@ using System.Runtime.CompilerServices;
 
 namespace WxKit.Tests;
 
-// Objects controls keep with their items, which live as long as the item does.
 public class ItemDataTests {
 	private sealed record Book(string Title);
 
@@ -13,7 +12,6 @@ public class ItemDataTests {
 		Assert.Equal(0, list.Append("A novel", novel));
 		Assert.Equal(1, list.Append("Untitled", null));
 		Assert.Same(novel, list.GetItemData(0));
-		// A list box, a choice, and a combo box are item containers alike.
 		IItemContainer[] containers = [list, new Choice(frame, ["One"]), new ComboBox(frame, choices: ["One", "Two"])];
 		Assert.Equal([2, 1, 2], containers.Select(static container => container.Count));
 		Assert.Null(list.GetItemData(1));
@@ -64,7 +62,6 @@ public class ItemDataTests {
 		Assert.Null(tree.GetItemData(fiction));
 	});
 
-	// A data view tree's icons are indexes into the images it's given.
 	[Fact]
 	public Task ShowsADataViewTreesIcons() => Gui.WithFrame(frame => {
 		DataViewTreeCtrl tree = new(frame);

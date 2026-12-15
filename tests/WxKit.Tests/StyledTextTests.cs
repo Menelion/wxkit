@@ -1,6 +1,5 @@
 namespace WxKit.Tests;
 
-// The styled text control, Scintilla, with its constants in StyledText.
 public class StyledTextTests {
 	[Fact]
 	public Task EditsText() => Gui.WithFrame(frame => {
@@ -43,7 +42,6 @@ public class StyledTextTests {
 		Assert.True(editor.IsModified);
 	});
 
-	// The control's choices and flags are enums, where Scintilla has ints.
 	[Fact]
 	public Task TakesItsConstantsAsEnums() => Gui.WithFrame(frame => {
 		StyledTextCtrl editor = new(frame) { Value = "one two one" };
@@ -64,8 +62,6 @@ public class StyledTextTests {
 		Assert.Equal(StyledTextAnnotationVisible.Boxed, editor.AnnotationVisible);
 	});
 
-	// A command is assigned to a key by Scintilla's own codes, which differ from KeyCode's, so
-	// passing a KeyCode assigned none.
 	[Fact]
 	public void NumbersKeysAsScintillaDoes() {
 		Assert.Equal(300, (int)StyledTextKey.Down);
@@ -76,7 +72,6 @@ public class StyledTextTests {
 		Assert.Equal('A', (int)(StyledTextKey)'A');
 	}
 
-	// A color that isn't used is null, and a time that never comes is Timeout.InfiniteTimeSpan.
 	[Fact]
 	public Task TakesColorsTimesAndSizesAsTheirTypes() => Gui.WithFrame(frame => {
 		StyledTextCtrl editor = new(frame) { Value = "text" };
@@ -103,7 +98,6 @@ public class StyledTextTests {
 		Assert.Equal(StyledTextCursor.Arrow, editor.GetMarginCursor(0));
 	});
 
-	// Scintilla numbers the modifier keys its own way, which an event gives as KeyModifiers.
 	[Fact]
 	public void ConvertsScintillasModifiers() {
 		Assert.Equal(KeyModifiers.None, StyledTextEventArgs.FromScintilla(0));

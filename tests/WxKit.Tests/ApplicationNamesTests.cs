@@ -17,7 +17,6 @@ public class ApplicationNamesTests {
 			Assert.Equal("com.example.TextEditor", Application.Name);
 			Assert.Equal("Text Editor", Application.DisplayName);
 			Assert.Equal("Example", Application.VendorName);
-			// The vendor's display name is its name until it is set.
 			Assert.Equal("Example", Application.VendorDisplayName);
 			Application.VendorDisplayName = "Example Inc.";
 			Assert.Equal("Example Inc.", Application.VendorDisplayName);

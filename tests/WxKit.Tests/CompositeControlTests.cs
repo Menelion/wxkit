@@ -1,7 +1,5 @@
 namespace WxKit.Tests;
 
-// The dialogs and controls wxWidgets makes from others that screen readers know: entry dialogs, a
-// rich message dialog, a property sheet, a wizard, a tree with columns, and file system choosers.
 public class CompositeControlTests {
 	[Fact]
 	public Task AsksForANumber() => Gui.WithFrame(frame => {
@@ -67,7 +65,6 @@ public class CompositeControlTests {
 		tree.Expand(folder);
 		tree.SelectItem(file);
 		tree.CheckItem(file, CheckBoxState.Checked);
-		// Where there is no item, the tree gives null.
 		Assert.Null(tree.GetNextSibling(folder));
 		Assert.Equal(folder, tree.GetItemParent(file));
 		Assert.Equal("2 KB", tree.GetItemText(file, 1));
@@ -83,7 +80,6 @@ public class CompositeControlTests {
 		box.Strings = ["One", "Two"];
 		Assert.Equal(["One", "Two"], box.Strings);
 		Assert.NotNull(box.ListCtrl);
-		// Its buttons show only icons, so screen readers name them by their tooltips.
 		await Gui.WaitUntil(() => AccessibilityInfo.Of(box.NewButton!).Name.Length > 0);
 		foreach ((BitmapButton? button, string name) in (List<(BitmapButton?, string)>)[(box.NewButton, "New item"), (box.EditButton, "Edit item"), (box.DeleteButton, "Delete item"), (box.UpButton, "Move up"), (box.DownButton, "Move down")]) {
 			AccessibilityInfo info = AccessibilityInfo.Of(Assert.IsAssignableFrom<BitmapButton>(button));

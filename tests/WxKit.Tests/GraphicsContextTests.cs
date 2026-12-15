@@ -29,8 +29,6 @@ public class GraphicsContextTests {
 		}
 		Assert.Equal(Red, Pixel(image, 20, 20));
 		Assert.Equal(White, Pixel(image, 1, 1));
-		// A pixel the circle's edge crosses is a blend of the two, which drawing without
-		// anti-aliasing never makes.
 		bool blended = false;
 		for (int x = 0; x < 40 && !blended; x++) {
 			Color pixel = Pixel(image, x, 20);

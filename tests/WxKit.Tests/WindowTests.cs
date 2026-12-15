@@ -3,8 +3,6 @@ using WxKit.Interop;
 namespace WxKit.Tests;
 
 public class WindowTests {
-	// Screen readers know an application by the module its windows belong to, and wxWidgets' own
-	// resources, such as this cursor, are in wxkitnative.dll.
 	[Fact]
 	public Task BelongsToTheExecutable() => Gui.Run(() => {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows' windows belong to a module.");
@@ -26,8 +24,6 @@ public class WindowTests {
 		Assert.Equal(Title, button.Label);
 	});
 
-	// wxWidgets keeps its own copy of a control's label, so this round trip does not depend on what
-	// the native control does with a null character.
 	[Fact]
 	public Task KeepsTextWithNullCharactersWhole() => Gui.WithFrame(frame => {
 		StaticText text = new(frame, "before\0after");
@@ -96,8 +92,6 @@ public class WindowTests {
 		Assert.True(text.IsDisposed);
 	});
 
-	// Disposed is for letting go of what an application kept for a window, so it's raised once,
-	// for each window destroyed with its parent too, when the object can no longer be used.
 	[Fact]
 	public Task RaisesDisposedOnceForEachWindowDestroyed() => Gui.Run(async () => {
 		Frame frame = new(null, "Disposed");
@@ -169,7 +163,6 @@ public class WindowTests {
 		public string Note { get; set; } = string.Empty;
 	}
 
-	// Code inside a control can name WxKit's types and .NET's, which a member of the same name would hide.
 	[Fact]
 	public Task NamesTypesFromInsideAControl() => Gui.WithFrame(frame => {
 		Board board = new(frame);

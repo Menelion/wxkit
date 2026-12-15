@@ -1,8 +1,6 @@
 namespace WxKit.Tests;
 
-// What a drop target does with content dragged over it and dropped. The system's own drag loop is
-// modal and can't be driven from a test, so TestDrop gives the target the content as the system
-// would, through the same enter, over, and drop calls.
+// The system's drag loop is modal and can't be driven from a test, so TestDrop stands in for it.
 public class DragDropTests {
 	private static readonly DataFormat Shape = DataFormat.Named("WxKit.Tests.Shape");
 
@@ -115,7 +113,6 @@ public class DragDropTests {
 		panel.DropTarget = null;
 		Assert.Null(panel.DropTarget);
 		Assert.Null(target.Window);
-		// Another target takes the first's place, and a target is one window's at a time.
 		panel.DropTarget = target;
 		DropTarget second = new(DataFormat.Text);
 		panel.DropTarget = second;

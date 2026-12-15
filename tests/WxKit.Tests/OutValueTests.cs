@@ -1,6 +1,5 @@
 namespace WxKit.Tests;
 
-// Members that fill a rectangle or a list by reference, or take ints after their count.
 public class OutValueTests {
 	[Fact]
 	public Task GivesAStatusBarFieldsWidths() => Gui.WithFrame(frame => {

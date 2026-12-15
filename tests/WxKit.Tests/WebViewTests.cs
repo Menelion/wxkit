@@ -1,11 +1,9 @@
 namespace WxKit.Tests;
 
-// The system's real browser engine, which a runner may not have, so each test needs one.
 public class WebViewTests {
 	private static readonly TimeSpan PageWait = TimeSpan.FromSeconds(30);
 
-	// A test waits for the engine more than once, and the first to make a web view on a runner also
-	// waits for the engine to start, which can take longer than Gui.Timeout.
+	// Starting the engine on a runner can take longer than Gui.Timeout.
 	private static readonly TimeSpan TestWait = TimeSpan.FromMinutes(1);
 
 	[Fact]
@@ -73,7 +71,6 @@ public class WebViewTests {
 		}
 	});
 
-	// On Windows the engine starts after the control is created, and a script waits for it.
 	[Fact]
 	public Task RunsAScriptGivenBeforeTheEngineIsReady() => Gui.WithFrame(async frame => {
 		Assert.SkipUnless(WebView.IsAvailable, "This system has no browser engine for a web view.");

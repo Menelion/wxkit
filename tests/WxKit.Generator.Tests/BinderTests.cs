@@ -6,7 +6,6 @@ namespace WxKit.Generator.Tests;
 public class BinderTests {
 	private static DoxygenMember Function(string name, string type = "void", params DoxygenParameter[] parameters) => new(name, type, parameters, IsConst: false, IsStatic: false, IsVirtual: false, IsPublic: true, IsDeprecated: false, OnlyFor: [], Brief: string.Empty);
 
-	// A protected virtual member, as a virtual list's OnGetItemText is.
 	private static DoxygenMember Overridable(string name, string type, params DoxygenParameter[] parameters) => Function(name, type, parameters) with { IsVirtual = true, IsPublic = false, IsConst = true };
 
 	private static DoxygenParameter Parameter(string type, string name, string? defaultValue = null) => new(type, name, defaultValue);
@@ -14,7 +13,6 @@ public class BinderTests {
 	private static DoxygenClass Class(string name, string? baseName, DoxygenMember[]? members = null, DoxygenStyle[]? styles = null, DoxygenEvent[]? events = null) =>
 		new(name, baseName is null ? [] : [baseName], $"wx/{name}.h", string.Empty, members ?? [], styles ?? [], events ?? []);
 
-	// A small hierarchy shaped like wxWidgets's: a window, a button, and the events they send.
 	private static DoxygenApi Api() {
 		DoxygenClass[] classes = [
 			Class("wxObject", null),
@@ -48,7 +46,6 @@ public class BinderTests {
 			Class("wxCommandEvent", "wxEvent", [Function("GetString", "wxString"), Function("GetMetric", "wxSysMetric")], events: [new DoxygenEvent("EVT_BUTTON", "wxEVT_BUTTON", "wxCommandEvent", "Process a wxEVT_BUTTON event.")]),
 		];
 		Dictionary<string, string> constants = new() { ["wxBU_LEFT"] = "0x0040", ["wxBU_TOP"] = "0x0080", ["wxBOTH"] = "0x000C", ["wxACC_STATE_SYSTEM_FOCUSED"] = "0x1000", ["wxACC_STATE_SYSTEM_BUSY"] = "0x0010", ["Other"] = "(-1) + 1", ["CursorSize"] = "(Other) + 1", ["wxSAME_ONE"] = "1", ["wxSAME_UNO"] = "wxSAME_ONE", ["wxSAME_TWO"] = "2" };
-		// An enum class, whose values C++ names as wxSysMetric::Other.
 		Dictionary<string, DoxygenEnum> enums = new() { ["wxSysMetric"] = new DoxygenEnum("wxSysMetric", [new DoxygenEnumValue("Other", "Something else changed."), new DoxygenEnumValue("CursorSize", string.Empty)]) { Scope = "wxSysMetric" } };
 		return new DoxygenApi(classes.ToDictionary(static found => found.Name), constants, new Dictionary<string, string> { ["wxEVT_BUTTON"] = "wx/button.h" }, enums) {
 			Functions = new Dictionary<string, IReadOnlyList<DoxygenMember>> {
@@ -71,8 +68,6 @@ public class BinderTests {
 
 	private static BoundClass Bound(BindingResult result, string name) => result.Classes.Single(bound => bound.CppName == name);
 
-	// Free functions bound as a group, which the shim calls without a class, and whose exports drop
-	// their wx, for hand-written code to call, since the group has no managed class.
 	[Fact]
 	public void BindsFreeFunctionsAsAGroup() {
 		BindingResult result = Bind(static tweaks => tweaks.Functions("Desktop", "wx/utils.h", "wxBell", "wxLaunchDefaultBrowser"));
@@ -86,8 +81,6 @@ public class BinderTests {
 		Assert.Throws<InvalidOperationException>(() => Bind(static tweaks => tweaks.Functions("Nothing", "wx/utils.h", "wxNoSuchFunction")));
 	}
 
-	// An internal member has a shim function and an import for hand-written code to call, and no
-	// managed member. A hand-written class binds only its internal members.
 	[Fact]
 	public void BindsInternalMembersForHandwrittenCode() {
 		BindingResult result = Bind(static tweaks => tweaks.Class("wxButton").Internal("Press"));
@@ -118,7 +111,6 @@ public class BinderTests {
 		Assert.Equal("Enable", enabled.Setter?.Source.Name);
 	}
 
-	// Of overloaded setters, a tweak's property takes the one that takes what its getter gives.
 	[Fact]
 	public void PairsAGetterWithTheSetterOfItsType() {
 		BoundClass button = Bound(Bind(static tweaks => tweaks.Class("wxButton").Property("NoteText", "GetNote", "SetNote")), "wxButton");
@@ -127,7 +119,6 @@ public class BinderTests {
 		Assert.Contains(button.Methods, static method => method.Name == "SetNote" && method.Function.Parameters.Single().CppName == "number");
 	}
 
-	// A header column's special widths are written as ColumnWidth's constants.
 	[Fact]
 	public void WritesAColumnsWidthAsColumnWidth() {
 		BoundMethod width = Bound(Bind(), "wxButton").Methods.Single(static method => method.Name == "SetColumnWidth");
@@ -142,8 +133,6 @@ public class BinderTests {
 		Assert.Equal("Orientation.Both", direction.Default);
 	}
 
-	// Text a tweak says is an address is a Uri in the managed API, and text everywhere else, so the
-	// shim's function stays the same.
 	[Fact]
 	public void MakesAnAddressAUri() {
 		BindingResult result = Bind(static tweaks => tweaks.Class("wxButton").ParameterUri("GetNote", "return").ParameterUri("SetNote", "text"));
@@ -166,10 +155,9 @@ public class BinderTests {
 	[Fact]
 	public void BindsOneStepConstructorsWithIdsMovedAfterTheLabel() {
 		BoundFunction constructor = Assert.Single(Bound(Bind(), "wxButton").Constructors);
-		// The validator, which WxKit cannot convert yet, is left to its C++ default.
+		// WxKit can't convert the validator yet, so it keeps its C++ default.
 		Assert.Equal(["parent", "id", "label", "pos", "style"], constructor.Parameters.Select(static parameter => parameter.CppName));
 		Assert.Equal(["parent", "label", "id", "position", "style"], constructor.ManagedParameters.Select(static parameter => parameter.Name));
-		// The id has a default now, so it is optional like the parameters around it.
 		Assert.Equal([null, "\"\"", "StandardId.Any", "null", "ButtonStyle.None"], constructor.ManagedParameters.Select(static parameter => parameter.Default));
 	}
 
@@ -188,8 +176,6 @@ public class BinderTests {
 		Assert.Same(Bound(result, "wxCommandEvent"), click.Type.EventClass);
 	}
 
-	// An event class is named as .NET names its events' arguments, with a name a tweak gives kept
-	// when it already ends in EventArgs, as wxEvent's must, since EventArgs is System.EventArgs.
 	[Fact]
 	public void NamesEventClassesEventArgs() {
 		Assert.Equal("CommandEventArgs", Bound(Bind(), "wxCommandEvent").Name);
@@ -198,8 +184,6 @@ public class BinderTests {
 		Assert.Equal("Button", Bound(Bind(), "wxButton").Name);
 	}
 
-	// An event type is named for its event, after the class that sends it, except a Window's, and
-	// its shim function keeps the name its constant gives.
 	[Fact]
 	public void NamesEventTypesForTheirEvents() {
 		BoundEventType click = Assert.Single(Bound(Bind(), "wxButton").Events).Type;
@@ -209,8 +193,6 @@ public class BinderTests {
 		Assert.Equal("Pressed", pressed.Name);
 	}
 
-	// An event a tweak adds keeps the description it's given, and an event type the headers declare
-	// only under a condition is a type of the shim's own where the condition doesn't hold.
 	[Fact]
 	public void BindsAddedEventsAndGuardedEventTypes() {
 		BindingResult result = Bind(static tweaks => {
@@ -225,7 +207,6 @@ public class BinderTests {
 		Assert.Throws<InvalidOperationException>(() => Bind(static tweaks => tweaks.GuardEventType("wxUSE_NOTHING", "wxEVT_NOTHING")));
 	}
 
-	// An event a tweak adds without a description has the one its event class's own table gives it.
 	[Fact]
 	public void DocumentsAddedEventsAsTheirEventClassDoes() {
 		BoundEvent pressed = Assert.Single(Bound(Bind(static tweaks => tweaks.Class("wxWindow").AddEvent("EVT_BUTTON", "wxEVT_BUTTON", "wxCommandEvent", "Pressed")), "wxWindow").Events);
@@ -250,8 +231,6 @@ public class BinderTests {
 		Assert.DoesNotContain(button.Methods, static method => method.Name == "OnGetLabel");
 	}
 
-	// A director made with userdata, whose callbacks hand-written code gives, has no managed
-	// override and no export of the class's own member, and its constructor takes the userdata.
 	[Fact]
 	public void BindsDirectorsForHandwrittenCallbacks() {
 		BindingResult result = Bind(static tweaks => tweaks.Class("wxButton").InternalDirector("OnGetLabel"));
@@ -267,9 +246,6 @@ public class BinderTests {
 		Assert.Throws<InvalidOperationException>(() => Bind(static tweaks => tweaks.Class("wxButton").InternalDirector("OnGetLabel").DirectorBeforeBase("OnGetLabel")));
 	}
 
-	// A hand-written callback gives text and numbers back through pointers, which the director
-	// passes as temporaries that write them through wxWidgets' own once the callback returns. A
-	// class under a condition has only its callbacks outside it.
 	[Fact]
 	public void PassesHandwrittenCallbacksWhatTheyGiveBack() {
 		BindingResult result = Bind(static tweaks => tweaks.Class("wxButton").InternalDirector("OnGetText").GuardClass("wxUSE_BUTTON"));
@@ -280,8 +256,6 @@ public class BinderTests {
 		Assert.Throws<InvalidOperationException>(() => Bind(static tweaks => tweaks.Class("wxButton").Director("OnGetText")));
 	}
 
-	// A hand-written callback is lent an object for the call, as a model is the variant it fills,
-	// and can give back a count. A class can leave out its bound base, and the directors with it.
 	[Fact]
 	public void LendsHandwrittenCallbacksWhatTheyFill() {
 		BindingResult result = Bind(static tweaks => tweaks.Class("wxButton").InternalDirector("OnFill").NoBase());
@@ -299,8 +273,6 @@ public class BinderTests {
 	[Fact]
 	public void RefusesToOverrideWhatADirectorCannotConvert() => Assert.Throws<InvalidOperationException>(() => Bind(tweaks => tweaks.Class("wxButton").Director("OnGetNamed")));
 
-	// What a value of an enum class wraps is its name in C++, which says what it is, and which the
-	// shim checks its value as.
 	[Fact]
 	public void NamesTheValuesOfAnEnumClassInItsScope() {
 		BindingResult result = Bind();
@@ -325,7 +297,6 @@ public class BinderTests {
 		Assert.Equal(0x1000, states.Members[^1].Value);
 	}
 
-	// A second name for a value fails the generator, unless a tweak leaves one out or allows it.
 	[Fact]
 	public void RefusesAnEnumMemberThatIsASecondName() {
 		Assert.Throws<InvalidOperationException>(() => Bind(static tweaks => tweaks.ConstantEnum("Same", "wxSAME_")));

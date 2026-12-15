@@ -1,6 +1,5 @@
 namespace WxKit.Tests;
 
-// Pickers: a button, and optionally a text box, that choose a color, a file, a folder, or a font.
 public class PickerTests {
 	[Fact]
 	public Task PicksAColor() => Gui.WithFrame(frame => {

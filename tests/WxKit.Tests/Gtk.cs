@@ -2,7 +2,6 @@ using System.Runtime.InteropServices;
 
 namespace WxKit.Tests;
 
-// Calls GTK past wxWidgets, for tests of what wxWidgets didn't do itself.
 internal static partial class Gtk {
 	public static void SetClipboardText(string text) => SetText(GetDefault(GetDisplay()), text, -1);
 

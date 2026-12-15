@@ -8,7 +8,6 @@ public class AppPiecesTests {
 		Menu recent = new();
 		history.UseMenu(recent);
 		foreach (string file in (string[])["/a/one.txt", "/a/two.txt", "/a/three.txt", "/a/four.txt"]) history.AddFileToHistory(file);
-		// The newest file comes first, and the oldest goes past the maximum.
 		Assert.Equal(3, history.Count);
 		Assert.Equal("/a/four.txt", history.GetHistoryFile(0));
 		Assert.Equal("/a/two.txt", history.GetHistoryFile(2));
@@ -30,7 +29,6 @@ public class AppPiecesTests {
 		history.AddFileToHistory("/a/one.txt");
 		history.AddFileToHistory("/a/two.txt");
 		Assert.Equal(["/a/two.txt", "/a/one.txt"], history.Files);
-		// Restoring keeps the order, leaves out a repeat and an empty name, and stops at the maximum.
 		history.Files = ["/b/new.txt", "/b/old.txt", "/b/new.txt", "", "/b/older.txt", "/b/oldest.txt"];
 		Assert.Equal(["/b/new.txt", "/b/old.txt", "/b/older.txt"], history.Files);
 		Assert.Equal(3, recent.ItemCount);
@@ -66,7 +64,7 @@ public class AppPiecesTests {
 		popup.PlaceNear(button.ClientToScreen(new Point(0, 0)), button.Size);
 		popup.Popup();
 		Assert.True(popup.IsShown);
-		// Dismiss hides it without OnDismiss, which only the user dismissing it calls.
+		// Only the user dismissing it calls OnDismiss.
 		popup.Dismiss();
 		Assert.False(popup.IsShown);
 		Assert.Equal(0, popup.Dismissals);

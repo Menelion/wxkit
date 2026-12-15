@@ -4,7 +4,6 @@ open WxKit
 open WxKit.FSharp
 open Xunit
 
-// A panel the size given, laid out by its sizer.
 let private laidOut (frame: Frame) (panel: Panel) =
     frame.ClientSize <- Size(300, 400)
     panel.Size <- Size(300, 400)
@@ -38,7 +37,6 @@ let ``stacks a column and grows what grows`` () =
         Assert.Equal(second.Position.Y, third.Position.Y)
         Assert.True(right second <= third.Position.X)
         Assert.True(bottom second <= list.Position.Y)
-        // The list takes the room left, and the column's width, less the borders.
         Assert.True(bottom list > 350, string (bottom list))
         Assert.True(list.Size.Width > 270, string list.Size.Width))
 
@@ -59,7 +57,6 @@ let ``changes a window or a sizer as it does an item`` () =
                 list |> grow
             }
         laidOut frame panel
-        // The row fills the column, so the text box in it grows to the column's edge.
         Assert.True(right text > 270, string (right text))
         Assert.True(bottom list > 350, string (bottom list)))
 
@@ -100,7 +97,6 @@ let ``lays out a form of labels and fields`` () =
         Assert.True(right nameLabel <= name.Position.X)
         Assert.Equal(name.Position.X, email.Position.X)
         Assert.True(email.Position.Y >= bottom name)
-        // The field column takes the width the labels leave.
         Assert.True(right name > 280, string (right name)))
 
 [<Fact>]
@@ -122,11 +118,8 @@ let ``takes items from loops and conditions`` () =
         laidOut frame panel
         Assert.True(right buttons[0] <= buttons[1].Position.X)
         Assert.True(right buttons[1] <= buttons[2].Position.X)
-        // The button left out stays where it was made.
         Assert.Equal(before, extra.Position))
 
-// A change is inline, so that it takes a window, a sizer, or an item. Passed as a value, it takes
-// its type from what it is given.
 [<Fact>]
 let ``passes a change as a value`` () =
     Gui.withFrame (fun frame ->
@@ -141,6 +134,5 @@ let ``passes a change as a value`` () =
                 wide (new Button(panel, "T&hree"))
             }
         laidOut frame panel
-        // The two grown share the width alike, and the one without a border reaches the edge.
         Assert.Equal(buttons[0].Size.Width, buttons[1].Size.Width)
         Assert.Equal(300, right panel.Children[2]))

@@ -1,11 +1,9 @@
 namespace WxKit.Tests;
 
-// Desktop.Open and OpenUrl aren't run, since they would open a real browser or application.
 public class DesktopTests {
 	[Fact]
 	public Task AsksTheSystemAboutTheKeyboardAndThePointer() => Gui.Run(() => {
 		Desktop.Bell();
-		// Whatever the person at the computer is pressing, asking works and says something.
 		_ = Keyboard.IsKeyDown(KeyCode.Shift);
 		_ = Keyboard.IsCapsLockOn;
 		_ = Keyboard.IsNumLockOn;
@@ -69,7 +67,7 @@ public class DesktopTests {
 	public Task SaysWhetherTheSystemIsDark() => Gui.Run(() => {
 		SystemAppearance appearance = SystemSettings.Appearance;
 		Assert.NotNull(appearance.Name);
-		// Following the system is what macOS and Linux do already, and Windows can always be asked to.
+		// macOS and Linux follow the system already, and Windows can always be asked to.
 		bool followed = Application.SetAppearance(Appearance.System);
 		if (OperatingSystem.IsWindows()) Assert.True(followed);
 		Assert.Throws<ArgumentOutOfRangeException>(() => Application.SetAppearance((Appearance)7));

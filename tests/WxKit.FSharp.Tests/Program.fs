@@ -1,5 +1,4 @@
-// wxWidgets gets the main thread, as macOS needs, and xUnit's runner a thread of its own, as in
-// WxKit.Tests' Program.cs.
+// wxWidgets needs the main thread on macOS, so xUnit's runner gets a thread of its own.
 module WxKit.FSharp.Tests.Program
 
 open System.Threading
@@ -7,8 +6,7 @@ open WxKit
 open Xunit.MicrosoftTestingPlatform
 open Xunit.Runner.InProc.SystemConsole
 
-// The testing platform's extensions, which its generated SelfRegisteredExtensions adds, but which F#
-// compiles after this file.
+// F# compiles the generated SelfRegisteredExtensions after this file, so the extensions are added here.
 let private addExtensions (builder: Microsoft.Testing.Platform.Builder.ITestApplicationBuilder) (args: string array) =
     Microsoft.Testing.Platform.MSBuild.TestingPlatformBuilderHook.AddExtensions(builder, args)
     Microsoft.Testing.Extensions.Telemetry.TestingPlatformBuilderHook.AddExtensions(builder, args)

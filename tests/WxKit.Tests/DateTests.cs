@@ -1,6 +1,5 @@
 namespace WxKit.Tests;
 
-// Date and time controls, whose values are DateTimes in local time.
 public class DateTests {
 	[Fact]
 	public Task PicksADate() => Gui.WithFrame(frame => {
@@ -27,7 +26,6 @@ public class DateTests {
 		DateTime day = new(2026, 11, 15);
 		CalendarCtrl calendar = new(frame, day);
 		Assert.Equal(day, calendar.Date?.Date);
-		// A UTC time goes in as the local time it is.
 		DateTime noon = new(2026, 3, 9, 12, 0, 0, DateTimeKind.Utc);
 		calendar.Date = noon;
 		Assert.Equal(noon.ToLocalTime().Date, calendar.Date?.Date);

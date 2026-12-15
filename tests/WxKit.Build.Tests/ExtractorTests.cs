@@ -60,7 +60,6 @@ public class ExtractorTests {
 		Assert.Equal(("WXKIT2002", 4), (problem.Code, problem.Line));
 	}
 
-	// A hole is code, so a call in it takes a literal like any other, as a file dialog's filter does.
 	[Fact]
 	public void FindsCallsInTheHolesOfInterpolatedStrings() {
 		List<ExtractionProblem> problems = Extract("""""
@@ -162,8 +161,6 @@ public class ExtractorTests {
 		Assert.Equal(["context", null, "verbatim \"quoted\"", "spans lines", "after"], template.Strings.Select(found => found.Context));
 	}
 
-	// A string passed first to String.Format is formatted, so msgfmt checks each translation's
-	// placeholders, as it does for a C# call that takes the arguments itself.
 	[Fact]
 	public void MarksAStringFormatted() {
 		StringTemplate fsharp = Extract("""
@@ -180,9 +177,6 @@ public class ExtractorTests {
 		Assert.Equal([true, true, false], csharp.Strings.Select(found => found.IsFormat));
 	}
 
-	// WxKit.FSharp's functions take their strings one after another, or one in parentheses. A
-	// declaration of the same name, a member of something else, and the function passed as a
-	// value are not calls.
 	[Fact]
 	public void ReadsWxKitFSharpsFunctions() {
 		List<ExtractionProblem> problems = Extract("""
@@ -231,8 +225,6 @@ public class ExtractorTests {
 		Assert.DoesNotContain("Creation-Date", text);
 	}
 
-	// An application's own shortcuts, which pass their arguments on to Gettext's, are declarations,
-	// not calls, so neither they nor the calls in them are warned about. A call elsewhere still is.
 	[Theory]
 	[InlineData(SourceLanguage.CSharp, """
 		public static string _(string text) => Gettext._(text);
@@ -263,8 +255,6 @@ public class ExtractorTests {
 		Assert.Equal(source.Split('\n').Length - 1, problem.Line);
 	}
 
-	// A verbatim string that starts with a doubled quote is not a raw string, which would run to the
-	// end of the file.
 	[Fact]
 	public void ReadsAVerbatimStringThatStartsWithAQuote() {
 		StringTemplate csharp = Extract(""""
@@ -291,8 +281,6 @@ public class ExtractorTests {
 		Assert.Equal(["ABC", "ABD", "x", "after a comment"], template.Strings.Select(found => found.Id));
 	}
 
-	// A string or comment that never ends takes the rest of the file with it, which is said once,
-	// where it starts.
 	[Theory]
 	[InlineData(SourceLanguage.CSharp, "var a = _(\"first\");\nvar b = $\"{t\nvar c = _(\"lost\");\n", 2)]
 	[InlineData(SourceLanguage.CSharp, "var a = _(\"first\");\n/* never closed\nvar c = _(\"lost\");\n", 2)]

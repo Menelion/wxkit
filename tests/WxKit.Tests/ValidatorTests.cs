@@ -2,7 +2,6 @@ using System.Runtime.CompilerServices;
 
 namespace WxKit.Tests;
 
-// Validators: wxTextValidator through its generated binding, and validators written in C#.
 public class ValidatorTests {
 	[Fact]
 	public Task ChecksTextAgainstAStyle() => Gui.Run(() => {
@@ -94,7 +93,6 @@ public class ValidatorTests {
 		Assert.IsType<InvalidOperationException>(error);
 	});
 
-	// Gives the control a validator and takes it away again, keeping only a weak reference.
 	[MethodImpl(MethodImplOptions.NoInlining)]
 	private static WeakReference SetAndRemove(TextCtrl text) {
 		NotEmpty validator = new();

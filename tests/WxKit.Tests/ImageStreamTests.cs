@@ -1,6 +1,5 @@
 namespace WxKit.Tests;
 
-// Images loaded from and saved to .NET streams, through memory.
 public class ImageStreamTests {
 	private static readonly byte[] PngSignature = [0x89, (byte)'P', (byte)'N', (byte)'G', 0x0D, 0x0A, 0x1A, 0x0A];
 
@@ -20,7 +19,6 @@ public class ImageStreamTests {
 		Assert.Equal(saved.Length, saved.Position);
 	});
 
-	// A memory stream can be positioned past its end, which leaves nothing to load.
 	[Fact]
 	public Task LoadsNothingPastAStreamsEnd() => Gui.Run(() => {
 		Image.AddPngHandler();
@@ -31,8 +29,7 @@ public class ImageStreamTests {
 		Assert.Null(Image.FromStream(saved, BitmapType.Png));
 	});
 
-	// No test adds the TGA handler, so saving as TGA has none. wxWidgets would open the file first,
-	// leaving it empty, and then log a warning, which shows the user a dialog.
+	// No test adds the TGA handler.
 	[Fact]
 	public Task SavesNothingInAFormatWithoutAHandler() => Gui.Run(() => {
 		string folder = Directory.CreateTempSubdirectory("wxkit-save-").FullName;
@@ -61,8 +58,7 @@ public class ImageStreamTests {
 		}
 	});
 
-	// No test adds the JPEG handler either, but on Linux, wxGTK saves a bitmap through gdk-pixbuf
-	// first, which writes JPEG itself. An image has no such way.
+	// No test adds the JPEG handler, so only wxGTK's gdk-pixbuf path can write JPEG.
 	[Fact]
 	public Task SavesABitmapThroughGdkPixbufOnLinux() => Gui.Run(() => {
 		string folder = Directory.CreateTempSubdirectory("wxkit-save-").FullName;
@@ -106,7 +102,6 @@ public class ImageStreamTests {
 		using Image original = Pattern();
 		using MemoryStream png = new();
 		original.SaveFile(png, BitmapType.Png);
-		// A memory stream partway through a buffer of its own, and a stream that is not in memory.
 		using MemoryStream prefixed = new();
 		prefixed.Write("junk"u8);
 		png.WriteTo(prefixed);

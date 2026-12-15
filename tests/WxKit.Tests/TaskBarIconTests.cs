@@ -1,7 +1,6 @@
 namespace WxKit.Tests;
 
-// Taskbar icons, which the tests make, give a menu, and free, since a test machine may have no
-// taskbar or tray to show one in.
+// Never shown, since a test machine may have no taskbar or tray.
 public class TaskBarIconTests {
 	[Fact]
 	public Task MakesAndFreesATaskBarIcon() => Gui.WithFrame(frame => {

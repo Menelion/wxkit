@@ -2,7 +2,6 @@ using System.Runtime.Versioning;
 
 namespace WxKit.Tests;
 
-// Data views, through their own stores, the models C# writes, and the values that cross between.
 public class DataViewTests {
 	[Fact]
 	public Task FillsAList() => Gui.WithFrame(frame => {
@@ -160,7 +159,6 @@ public class DataViewTests {
 		Assert.True(model.NotifyItemChanged(blues));
 		Assert.Same(music, model.ObjectOf(model.ItemOf(music)));
 		Assert.Equal(DataViewItem.Root, model.ItemOf(null));
-		// Deleting a folder forgets the items under it too.
 		DataViewItem bluesItem = model.ItemOf(blues);
 		top.Remove(music);
 		Assert.True(model.NotifyItemDeleted(null, music));
@@ -168,7 +166,6 @@ public class DataViewTests {
 		Assert.Null(model.ObjectOf(bluesItem));
 	});
 
-	// With a comparer, an object that changes by being copied stays the item it was.
 	[Fact]
 	public Task KnowsACopiedItemByItsKey() => Gui.WithFrame(frame => {
 		DataViewCtrl view = new(frame);
@@ -212,7 +209,6 @@ public class DataViewTests {
 		Assert.Equal(5, model.Count);
 	});
 
-	// A screen reader hears a row's first column as its name, and the others, with their headings, as its description.
 	[Fact]
 	[SupportedOSPlatform("windows")]
 	public Task DescribesItsRowsToScreenReaders() => Gui.WithFrame(frame => {

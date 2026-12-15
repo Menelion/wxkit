@@ -22,7 +22,6 @@ public class TextStyleTests {
 		Assert.True(text.SetStyle(6, 10, new TextStyle { FontWeight = FontWeight.Bold }));
 		TextStyle bold = text.GetStyle(7)!;
 		Assert.Equal(FontWeight.Bold, bold.FontWeight);
-		// The parts of the font the style didn't set stay the control's, not the standard font's.
 		Assert.Equal(font.PointSize, bold.FontSize);
 		Assert.Equal(font.FaceName, bold.FaceName);
 		Assert.NotEqual(FontWeight.Bold, text.GetStyle(1)!.FontWeight);
@@ -55,7 +54,6 @@ public class TextStyleTests {
 		Assert.Equal(new TextStyle(), text.DefaultStyle);
 		Assert.True(text.SetDefaultStyle(new TextStyle { ForegroundColor = Red }));
 		Assert.True(text.SetDefaultStyle(new TextStyle { IsStrikethrough = true }));
-		// The second style was merged into the first.
 		Assert.Equal(Red, text.DefaultStyle.ForegroundColor);
 		Assert.True(text.DefaultStyle.IsStrikethrough);
 		int start = text.LastPosition;

@@ -3,9 +3,6 @@ using System.Runtime.Versioning;
 
 namespace WxKit.Tests;
 
-// Microsoft Active Accessibility, as a screen reader reads a window. In the same process and on
-// the GUI thread, Windows hands back the window's own IAccessible, so the calls reach WxKit
-// directly, as a screen reader's do through COM.
 [SupportedOSPlatform("windows")]
 internal static partial class Msaa {
 	public const int RoleClient = 0x0A;
@@ -32,7 +29,7 @@ internal static partial class Msaa {
 	private static partial int AccessibleObjectFromWindow(nint window, uint objectId, ref Guid interfaceId, out nint accessible);
 }
 
-// IAccessible's members, in its vtable's order. A child id is a VARIANT, 0 for the object itself.
+// In vtable order. A child id of 0 is the object itself.
 [ComImport]
 [Guid("618736E0-3C3D-11CF-810C-00AA00389B71")]
 [InterfaceType(ComInterfaceType.InterfaceIsDual)]

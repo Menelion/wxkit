@@ -1,6 +1,5 @@
 namespace WxKit.Tests;
 
-// Static members, and classes that only have them.
 public class StaticTests {
 	[Fact]
 	public Task ReadsSystemSettings() => Gui.Run(() => {
@@ -11,9 +10,6 @@ public class StaticTests {
 	});
 
 	[Fact]
-	// macOS only gives the keyboard focus to the active application, which a test run is not when
-	// nothing activates it, as on a CI runner, so the test waits for the focus, and there skips
-	// when it does not come.
 	public Task FindsTheFocusedWindow() => Gui.WithFrame(async frame => {
 		TextCtrl text = new(frame);
 		frame.Show();

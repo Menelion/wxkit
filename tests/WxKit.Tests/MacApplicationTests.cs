@@ -33,7 +33,6 @@ public class MacApplicationTests {
 			Application.NewDocumentRequested -= newDocument;
 			Application.Reopened -= reopened;
 		}
-		// Unhandled, a reopen is left to wxWidgets.
 		Assert.False(Application.HandleRequest(4, []));
 	});
 

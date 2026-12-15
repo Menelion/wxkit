@@ -1,6 +1,5 @@
 namespace WxKit.Tests;
 
-// The About box, which only Windows shows as a modal dialog a test can close.
 public class AboutBoxTests {
 	[Fact]
 	public Task ShowsAnAboutBox() => Gui.WithFrame(frame => {
@@ -15,8 +14,7 @@ public class AboutBoxTests {
 			Developers = { "Ada", "Grace" },
 		};
 		string? title = null;
-		// The posted action runs inside the About box's modal loop, and closes it. wxWidgets
-		// destroys the box once it is closed, so its title is read here.
+		// wxWidgets destroys the box once it closes, so the title is read in its modal loop.
 		Application.Post(() => {
 			for (Window? window = Window.FindFocus(); window is not null; window = window.Parent) {
 				if (window is Dialog dialog && dialog.IsModal) {

@@ -2,8 +2,6 @@ using WxKit.Generator.Emitting;
 
 namespace WxKit.Generator.Tests;
 
-// The imports written from wxkit.h, and the check that the header and the shim's sources declare
-// and define the same functions.
 public sealed class HeaderInteropTests : IDisposable {
 	private readonly string _folder = Directory.CreateTempSubdirectory("wxkit-header-").FullName;
 
@@ -50,8 +48,6 @@ public sealed class HeaderInteropTests : IDisposable {
 		Assert.Contains("bool", error.Message, StringComparison.Ordinal);
 	}
 
-	// A function that calls into C++ runs the call in Guard, or says why it can't throw, so no
-	// exception ends the process. One that only stores or returns needs neither.
 	[Fact]
 	public void RefusesACallOutsideGuard() {
 		string header = """

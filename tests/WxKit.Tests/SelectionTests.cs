@@ -1,11 +1,10 @@
 namespace WxKit.Tests;
 
-// Controls with more than one item selected or checked at once, which give them back as arrays.
 public class SelectionTests {
 	[Fact]
 	public Task GivesBackAListBoxsSelections() => Gui.WithFrame(frame => {
 		ListBox list = new(frame, ["Milk", "Bread", "Eggs", "Tea"], style: ListBoxStyle.Multiple);
-		// Setting a list box's selection, where it selects more than one, adds to it.
+		// With Multiple, setting Selection adds to it.
 		list.Selection = 1;
 		list.Selection = 3;
 		Assert.Equal([1, 3], list.Selections);
@@ -46,7 +45,6 @@ public class SelectionTests {
 	public Task ChoosesSeveralInADialog() => Gui.WithFrame(frame => {
 		using MultiChoiceDialog dialog = new(frame, "Which?", "Choose", ["Milk", "Bread", "Eggs"]);
 		dialog.Selections = [0, 2];
-		// The dialog gives back what was chosen when OK was pressed, which reads the check boxes.
 		Assert.True(dialog.TransferDataFromWindow());
 		Assert.Equal([0, 2], dialog.Selections);
 	});

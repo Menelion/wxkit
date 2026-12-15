@@ -2,9 +2,7 @@ using System.Diagnostics;
 
 namespace WxKit.Tests;
 
-// The other copies are this test application run again, as a process of its own, since
-// wxWidgets counts a lock its own process holds as no other copy on Linux and macOS. Other tests
-// run it the same way, for what an application does before Application.Run.
+// Other copies run as processes of their own, since on Linux and macOS wxWidgets ignores a lock its own process holds.
 public class SingleInstanceTests {
 	internal const string AnotherCopy = "--wxkit-another-copy";
 	private const int Delivered = 10;
@@ -63,13 +61,12 @@ public class SingleInstanceTests {
 		string name = UniqueName();
 		SingleInstance? first = SingleInstance.Claim(name, []);
 		Assert.NotNull(first);
-		// At once, before its listener may have started, and again, which does nothing.
+		// Before its listener may have started, and twice.
 		first.Dispose();
 		first.Dispose();
 		Assert.Equal(First, await RunAnotherCopy("claim", name));
 	});
 
-	// As macOS's temporary folder is, which made the whole path longer than a socket's can be.
 	[Fact]
 	public void ShortensASocketPathThatWouldBeTooLong() {
 		string folder = "/var/folders/20/jp1_0n3n7kndh6rnbqb5344m0000gn/T/wxkit-runner";
@@ -103,9 +100,6 @@ public class SingleInstanceTests {
 		Assert.Null(SingleInstance.Decode([0xFF, 0xFF, 0xFF, 0x7F]));
 	}
 
-	// The other copy: check name folder, or claim name message..., which exits with what it found,
-	// or translate language text, which writes the translation, or best text, which writes the
-	// language the user's preferred languages pick and the translation in it, on two lines.
 	internal static int RunAsAnotherCopy(string[] args) {
 		try {
 			if (args is ["translate", string language, string text]) {
@@ -136,13 +130,11 @@ public class SingleInstanceTests {
 
 	internal static Task<(int ExitCode, string Output)> RunAnotherProcess(params string[] args) => RunAnotherProcess(new Dictionary<string, string?>(), args);
 
-	// The environment variables are set in the other process only, since on Linux and macOS
-	// Environment.SetEnvironmentVariable doesn't change the variables native code reads.
+	// Set in the other process only: on Linux and macOS, SetEnvironmentVariable doesn't reach native code.
 	internal static async Task<(int ExitCode, string Output)> RunAnotherProcess(IReadOnlyDictionary<string, string?> environment, params string[] args) {
 		string path = Environment.ProcessPath!;
 		ProcessStartInfo start = new(path) { RedirectStandardError = true, RedirectStandardOutput = true, StandardOutputEncoding = System.Text.Encoding.UTF8 };
 		foreach ((string name, string? value) in environment) start.Environment[name] = value;
-		// Run as dotnet WxKit.Tests.dll, the other copy needs the assembly too.
 		if (Path.GetFileNameWithoutExtension(path) == "dotnet") start.ArgumentList.Add(typeof(SingleInstanceTests).Assembly.Location);
 		start.ArgumentList.Add(AnotherCopy);
 		foreach (string arg in args) start.ArgumentList.Add(arg);

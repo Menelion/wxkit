@@ -1,7 +1,5 @@
 namespace WxKit.Tests;
 
-// Whether a screen reader hears an announcement needs one running, so these check what WxKit
-// controls: the message it sends, and that a live region gets ready and announces without harm.
 public class LiveRegionTests {
 	[Theory]
 	[InlineData("Ready", "Ready")]
@@ -14,7 +12,6 @@ public class LiveRegionTests {
 	[Fact]
 	public void CutsALongMessageWithoutSplittingAPair() {
 		Assert.Equal(new string('a', LiveRegion.MaxLength), LiveRegion.Clean(new string('a', LiveRegion.MaxLength + 100)));
-		// An emoji is two chars, so one that would straddle the limit is left out whole.
 		string straddling = new string('a', LiveRegion.MaxLength - 1) + "\U0001F600";
 		Assert.Equal(new string('a', LiveRegion.MaxLength - 1), LiveRegion.Clean(straddling));
 	}
@@ -24,7 +21,7 @@ public class LiveRegionTests {
 		LiveRegion region = new(frame);
 		Assert.Equal(string.Empty, region.LabelText);
 		if (OperatingSystem.IsWindows() || OperatingSystem.IsLinux()) Assert.True(region.Prepare());
-		// Whether a screen reader was told depends on there being one, but announcing never throws.
+		// Whether a screen reader was told depends on there being one.
 		_ = region.Announce("Preset applied: Blog");
 		_ = region.Announce("Queued", AnnouncementPriority.Low);
 		_ = region.Announce("Converting", AnnouncementPriority.Medium);

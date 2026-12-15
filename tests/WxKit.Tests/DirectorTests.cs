@@ -1,6 +1,5 @@
 namespace WxKit.Tests;
 
-// Virtual members C# overrides, which the shim's directors call.
 public class DirectorTests {
 	[Fact]
 	public Task AsksAVirtualListForItsRows() => Gui.WithFrame(frame => {
@@ -28,7 +27,7 @@ public class DirectorTests {
 		list.InsertColumn(0, "Name");
 		list.ItemCount = 3;
 		Assert.Equal(string.Empty, list.GetItemText(1));
-		// A virtual list is meant to override it, so wxWidgets' own says it was called by mistake.
+		// A virtual list must override it, so wxWidgets' own asserts.
 		Assert.Contains("not supposed to be called", Assert.Single(Gui.TakeAssertions()).Message);
 	});
 

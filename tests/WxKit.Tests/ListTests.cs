@@ -1,9 +1,6 @@
 namespace WxKit.Tests;
 
-// List and tree controls, which most applications show their data in.
 public class ListTests {
-	// A column added without a width gets a fixed one, since it has no items yet, and one sized to
-	// its heading fits it, or on Windows, as the last column, fills the rest of the list.
 	[Fact]
 	public Task SizesColumnsToWhatTheyShow() => Gui.WithFrame(frame => {
 		ListView list = new(frame, size: new Size(400, 200));
@@ -32,7 +29,6 @@ public class ListTests {
 		list.Select(1);
 		Assert.True(list.IsSelected(1));
 		Assert.Equal(1, list.FirstSelected);
-		// The list gives an item, and a column, as an item it makes.
 		using (ListItem? size = list.GetItem(first, 1)) {
 			Assert.NotNull(size);
 			Assert.Equal("4 KB", size.Text);
@@ -47,7 +43,6 @@ public class ListTests {
 		}
 		Assert.Null(list.GetItem(99));
 		Assert.Null(list.GetColumn(99));
-		// An item's data, such as a key into the application's own records, can be read back and found.
 		Assert.True(list.SetItemData(1, 42));
 		Assert.Equal(42, list.GetItemData(1));
 		Assert.Equal(1, list.FindItem(-1, 42));
@@ -65,7 +60,6 @@ public class ListTests {
 		Assert.Equal(2, tree.GetChildrenCount(root, recursively: false));
 		Assert.Equal(fiction, tree.GetItemParent(novel));
 		Assert.Equal("A novel", tree.GetItemText(novel));
-		// Where there is no item, the tree gives null.
 		Assert.Null(tree.GetItemParent(root));
 		Assert.Null(tree.GetNextSibling(novel));
 		// The tree wxWidgets draws itself, on GTK and macOS, selects the root when it is added.
@@ -73,7 +67,6 @@ public class ListTests {
 		Assert.Null(tree.Selection);
 	});
 
-	// A tree sorts an item's children by their text, or as a derived class's OnCompareItems says.
 	[Fact]
 	public Task SortsATreesItems() => Gui.WithFrame(frame => {
 		static string[] Sorted(TreeCtrl tree) {

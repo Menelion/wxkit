@@ -3,8 +3,6 @@ using System.Runtime.Versioning;
 
 namespace WxKit.Tests;
 
-// A control that draws itself, described to screen readers through Accessible, and read back
-// through MSAA as a screen reader reads it, which is Windows's.
 [SupportedOSPlatform("windows")]
 public class AccessibleTests {
 	[Fact]
@@ -44,8 +42,6 @@ public class AccessibleTests {
 		Assert.Equal(5, Msaa.Of(board).GetFocus());
 	});
 
-	// A screen reader asks what's at a point, or where navigation leads, and the window itself is an
-	// answer, not nothing there.
 	[Fact]
 	public Task AnswersWithTheWindowItself() => Gui.WithFrame(frame => {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Microsoft Active Accessibility is Windows's.");
@@ -105,9 +101,7 @@ public class AccessibleTests {
 		Assert.Throws<InvalidOperationException>(() => described.Window);
 		panel.Accessible = described;
 		Assert.Same(panel, described.Window);
-		// An accessible object is one window's at a time.
 		Assert.Throws<InvalidOperationException>(() => new Panel(frame).Accessible = described);
-		// Without one, the window answers as it did, with the name it was given.
 		panel.SetAccessibleName("Kept");
 		panel.Accessible = null;
 		Assert.Null(panel.Accessible);
@@ -127,7 +121,6 @@ public class AccessibleTests {
 		Accessible.NotifyEvent(AccessibleEvent.ObjectNameChange, board, 5);
 	});
 
-	// A three by three board, with the middle cell focused and marked.
 	private sealed class BoardAccessible : Accessible {
 		public int Pressed { get; private set; }
 

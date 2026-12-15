@@ -12,8 +12,6 @@ public class EventTests {
 		Assert.Equal("hello", change.Value);
 	});
 
-	// A search control's documentation lists only its search events, but it's typed in as a text
-	// control is, and says so, for filtering as the user types.
 	[Fact]
 	public Task RaisesASearchControlsTextChanged() => Gui.WithFrame(frame => {
 		SearchCtrl search = new(frame);
@@ -125,8 +123,7 @@ public class EventTests {
 		Assert.Equal((KeyCode)'A', keyCode);
 	});
 
-	// The combination is one nothing else is likely to have registered, and the test sends the
-	// message Windows would, rather than pressing the keys.
+	// A combination nothing else is likely to have registered.
 	[Fact]
 	public Task RaisesHotKeyPressedWithTheHotKeysId() => Gui.WithFrame(frame => {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Hot keys are sent as Windows messages.");
@@ -147,8 +144,6 @@ public class EventTests {
 		}
 	});
 
-	// Windows sends top-level windows the system's power and display changes as messages, which the
-	// tests send as Windows would.
 	[Fact]
 	public Task RaisesPowerSuspendedAndResumed() => Gui.WithFrame(frame => {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Power events are sent as Windows messages.");
@@ -177,7 +172,6 @@ public class EventTests {
 		Assert.Same(frame, Assert.Single(senders));
 	});
 
-	// Windows sends the message to top-level windows, which pass it on to their children.
 	[Fact]
 	public Task RaisesSystemMetricChangedInTheWindowAndItsChildren() => Gui.WithFrame(frame => {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "System metric changes are sent as Windows messages.");
@@ -204,8 +198,6 @@ public class EventTests {
 		Assert.Equal(new Win32.NativeRect(10, 20, 410, 320), given);
 	});
 
-	// A multi-line text control on Windows is RichEdit, which scrolls itself. Its scroll bars send it
-	// WM_VSCROLL, which wxWidgets raises the scroll events for before the control scrolls.
 	[Fact]
 	public Task RaisesScrollEventsWhenATextControlsScrollBarIsUsed() => Gui.WithFrame(frame => {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Scroll bars are used through Windows messages.");
@@ -236,14 +228,12 @@ public class EventTests {
 			Assert.Same(text, scroll.Sender);
 			Assert.Equal(Orientation.Vertical, scroll.Orientation);
 		});
-		// The thumb's position is the scroll bar's, which wxWidgets reads from it, and the event
-		// comes before the control scrolls: the line down's first line is still the top.
+		// The event comes before the control scrolls, so the first line is still the top.
 		Assert.True(scrolls[2].Position > 0);
 		Assert.Equal(0, scrolls[0].FirstLine);
 	});
 
-	// ScrollLines and ScrollPages send the control the scroll bar's messages, and AppendText scrolls
-	// a Rich2 control to its end with one.
+	// AppendText scrolls a Rich2 control to its end with a Bottom.
 	[Fact]
 	public Task RaisesScrollEventsWhenATextControlIsScrolledAsItsScrollBarWould() => Gui.WithFrame(frame => {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Scrolling a text control is a Windows message.");
@@ -299,7 +289,6 @@ public class EventTests {
 		Assert.Equal(0, scrolls);
 	});
 
-	// A handler consumes the event, as any does, so the control doesn't scroll unless it skips it.
 	[Fact]
 	public Task KeepsATextControlFromScrollingUnlessTheScrollEventIsSkipped() => Gui.WithFrame(frame => {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Scroll bars are used through Windows messages.");
@@ -311,8 +300,7 @@ public class EventTests {
 		Assert.Equal(0, Win32.FirstVisibleLine(text));
 	});
 
-	// wxGTK keeps a text control's scroll bar only for ScrollLines and ScrollPages, and raises no
-	// scroll event as it moves, and macOS raises none for a text control either.
+	// wxGTK keeps a text control's scroll bar only for ScrollLines and ScrollPages.
 	[Fact]
 	public Task RaisesNoScrollEventForATextControlOnLinuxOrMacOS() => Gui.WithFrame(async frame => {
 		Assert.SkipWhen(OperatingSystem.IsWindows(), "On Windows, a text control's scroll bar raises the scroll events.");
@@ -333,9 +321,7 @@ public class EventTests {
 		Assert.Empty(scrolls);
 	});
 
-	// A ScrolledWindow's scroll bar is its own. Windows sends it a WM_VSCROLL for each line
-	// ScrollLines scrolls, and wxGTK raises one event for each move of the scroll bar: a line or a
-	// page if it moved by exactly one, and a thumb track otherwise.
+	// Windows sends a WM_VSCROLL per line, and wxGTK one event per move: a thumb track unless it moved by one.
 	[Fact]
 	public Task RaisesScrollEventsAsAScrolledWindowScrolls() => Gui.WithFrame(frame => {
 		ScrolledWindow window = LongPanel(frame);
@@ -352,8 +338,7 @@ public class EventTests {
 		Assert.Equal(OperatingSystem.IsWindows() ? ["LineDown", "LineDown", "LineDown"] : ["ThumbTrack"], scrolls);
 	});
 
-	// A handler that doesn't skip the event keeps the window from scrolling. GTK has moved the
-	// scroll bar before wxWidgets raises the event, so on Linux the scroll bar moves anyway.
+	// GTK moves the scroll bar before wxWidgets raises the event.
 	[Fact]
 	public Task KeepsAScrolledWindowFromScrollingUnlessTheScrollEventIsSkipped() => Gui.WithFrame(frame => {
 		Assert.SkipWhen(OperatingSystem.IsMacOS(), "macOS raises no scroll event for ScrollLines.");
@@ -365,7 +350,6 @@ public class EventTests {
 		Assert.Equal(OperatingSystem.IsLinux() ? 1 : 0, window.GetScrollPosition(Orientation.Vertical));
 	});
 
-	// A panel 300 rows of 10 pixels high, which its frame shows 30 of.
 	internal static ScrolledWindow LongPanel(Frame frame) {
 		frame.ClientSize = new Size(400, 300);
 		ScrolledWindow window = new(frame);
@@ -376,7 +360,6 @@ public class EventTests {
 		return window;
 	}
 
-	// The scroll events a window raises, by name, each skipped unless skip is false.
 	internal static List<string> RecordScrolls(Window window, bool skip = true) {
 		List<string> scrolls = [];
 		void Record(string name, ScrollWinEventArgs e) {
@@ -394,23 +377,18 @@ public class EventTests {
 		return scrolls;
 	}
 
-	// A Rich2 control of 300 lines, more than its frame shows, as an editor's text is.
 	internal static TextCtrl LongText(Frame frame) {
 		frame.ClientSize = new Size(400, 300);
 		TextCtrl text = new(frame, string.Join("\n", Enumerable.Range(1, 300).Select(static line => $"Line {line}")), style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.DontWrap);
-		// A frame's only child fills it as the frame lays it out.
 		frame.Layout();
 		frame.Show();
-		// RichEdit lays out its lines as it gets time to, and scrolls only as far as it has, so this
-		// has it lay out every line at once.
+		// RichEdit lays out lines lazily and scrolls only as far as it has, so this lays them all out.
 		text.ShowPosition(text.LastPosition);
 		text.ShowPosition(0);
 		return text;
 	}
 
-	// No test can send a gesture: Windows sends WM_GESTURE with a handle only the system makes, which
-	// wxWidgets reads it through. This checks that a window asks for every gesture, which Windows
-	// always lets it, and takes and lets go of a handler for each, which raise nothing by themselves.
+	// No test can send WM_GESTURE, whose handle only the system makes, so this only takes and lets go of handlers.
 	[Fact]
 	public Task TakesAHandlerForEachGesture() => Gui.WithFrame(frame => {
 		Panel panel = new(frame);
