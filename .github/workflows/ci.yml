@@ -100,8 +100,8 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: artifacts/native-build/${{ matrix.runtime }}
-          key: native-${{ matrix.runtime }}-${{ steps.wx.outputs.commit }}-${{ hashFiles('scripts/build-native.ps1', 'native/patches/**') }}-${{ hashFiles('native/shim/**') }}
-          restore-keys: native-${{ matrix.runtime }}-${{ steps.wx.outputs.commit }}-${{ hashFiles('scripts/build-native.ps1', 'native/patches/**') }}-
+          key: native-${{ matrix.runtime }}-${{ steps.wx.outputs.commit }}-${{ hashFiles('native/patches/**') }}-${{ hashFiles('scripts/build-native.ps1', 'native/shim/**') }}
+          restore-keys: native-${{ matrix.runtime }}-${{ steps.wx.outputs.commit }}-${{ hashFiles('native/patches/**') }}-
 
       # Before the sources are dated, so a cached build that has the patches is reused.
       - name: Patch wxWidgets
@@ -186,8 +186,8 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: artifacts/native-build/linux-x64-sanitize
-          key: sanitize-linux-x64-${{ steps.wx.outputs.commit }}-${{ hashFiles('scripts/test-sanitizers.ps1', 'native/patches/**') }}-${{ hashFiles('native/shim/**') }}
-          restore-keys: sanitize-linux-x64-${{ steps.wx.outputs.commit }}-${{ hashFiles('scripts/test-sanitizers.ps1', 'native/patches/**') }}-
+          key: sanitize-linux-x64-${{ steps.wx.outputs.commit }}-${{ hashFiles('native/patches/**') }}-${{ hashFiles('scripts/test-sanitizers.ps1', 'native/shim/**') }}
+          restore-keys: sanitize-linux-x64-${{ steps.wx.outputs.commit }}-${{ hashFiles('native/patches/**') }}-
 
       # Before the sources are dated, so a cached build that has the patches is reused.
       - name: Patch wxWidgets
