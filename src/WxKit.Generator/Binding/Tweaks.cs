@@ -42,7 +42,7 @@ internal sealed class Tweaks {
 
 	/// <param name="memberPrefix">A prefix most members share that their names leave out, such as wxROLE_SYSTEM_.</param>
 	/// <param name="guard">The preprocessor condition under which wxWidgets declares the enum, such as wxUSE_ACCESSIBILITY, which only wxMSW has.</param>
-	public void Enum(string cppName, string managedName, bool isFlags = false, string? memberPrefix = null, string? guard = null, string[]? exclude = null) => Enums[cppName] = new EnumTweak(managedName, isFlags, memberPrefix, guard, exclude ?? []);
+	public void Enum(string cppName, string managedName, bool isFlags = false, string? memberPrefix = null, string? guard = null) => Enums[cppName] = new EnumTweak(managedName, isFlags, memberPrefix, guard);
 
 	/// <summary>Members an enum gains that the headers give no one value, each with the value WxKit gives it, a description, and what it wraps.</summary>
 	public Dictionary<string, List<(string Name, long Value, string Description, string Wraps)>> AddedEnumMembers { get; } = new(StringComparer.Ordinal);
@@ -68,7 +68,7 @@ internal sealed class Tweaks {
 
 	public void NameEnumMember(string constant, string name) => EnumMemberNames[constant] = name;
 
-	/// <summary>Members an enum leaves out, such as a second spelling or a bound, beside those its own tweak excludes.</summary>
+	/// <summary>Members an enum leaves out, such as a second spelling or a bound.</summary>
 	public Dictionary<string, HashSet<string>> ExcludedEnumMembers { get; } = new(StringComparer.Ordinal);
 
 	public void ExcludeEnumMembers(string cppName, params string[] members) {
@@ -96,21 +96,11 @@ internal sealed class Tweaks {
 	/// constants, as the styled text control's wxSTC_ ones are Stc, since they are too many, in too
 	/// many groups, to be enums.
 	/// </summary>
-	public Dictionary<string, string> PrefixConstantClasses { get; } = new(StringComparer.Ordinal);
-
-	/// <summary>Prefixes of the constants a class of prefixed constants leaves out, such as numbers an enum or another type has.</summary>
-	public Dictionary<string, string[]> PrefixConstantExclusions { get; } = new(StringComparer.Ordinal);
-
-	/// <summary>Names for the first word after the prefix, such as a lexer's short code for its name.</summary>
-	public Dictionary<string, IReadOnlyDictionary<string, string>> PrefixConstantLeadingWords { get; } = new(StringComparer.Ordinal);
+	public List<PrefixConstantClassTweak> PrefixConstantClasses { get; } = [];
 
 	/// <param name="exclude">Constants left out, or, ending in an underscore, prefixes of them.</param>
 	/// <param name="leadingWords">The names the first word after the prefix becomes, such as P for Python, which no two constants may then share.</param>
-	public void ConstantClassOf(string managedName, string prefix, string[]? exclude = null, IReadOnlyDictionary<string, string>? leadingWords = null) {
-		PrefixConstantClasses[prefix] = managedName;
-		PrefixConstantExclusions[prefix] = exclude ?? [];
-		if (leadingWords is not null) PrefixConstantLeadingWords[prefix] = leadingWords;
-	}
+	public void ConstantClassOf(string managedName, string prefix, string[]? exclude = null, IReadOnlyDictionary<string, string>? leadingWords = null) => PrefixConstantClasses.Add(new PrefixConstantClassTweak(managedName, prefix, exclude ?? [], leadingWords));
 
 	/// <summary>Classes wxWidgets makes from a template, such as wxScrolledWindow from wxScrolled&lt;wxPanel&gt;, which the interface headers only give as the template.</summary>
 	public List<TemplateInstanceTweak> TemplateInstances { get; } = [];
@@ -134,9 +124,7 @@ internal sealed class Tweaks {
 	}
 }
 
-internal sealed record OverloadGuard(string Member, string Parameter, string Type, string Condition) {
-	public bool Matches(DoxygenMember member) => member.Name == Member && member.Parameters.Any(parameter => parameter.Name == Parameter && parameter.Type.Replace(" ", string.Empty, StringComparison.Ordinal) == Type.Replace(" ", string.Empty, StringComparison.Ordinal));
-}
+internal sealed record OverloadGuard(OverloadMatch Overload, string Condition);
 
 internal sealed record OverloadMatch(string Member, string Parameter, string Type) {
 	public bool Matches(DoxygenMember member) => member.Name == Member && member.Parameters.Any(parameter => parameter.Name == Parameter && parameter.Type.Replace(" ", string.Empty, StringComparison.Ordinal) == Type.Replace(" ", string.Empty, StringComparison.Ordinal));
@@ -148,7 +136,9 @@ internal sealed record TemplateInstanceTweak(string Template, string Name, strin
 
 internal sealed record FunctionGroupTweak(string Name, string Header, IReadOnlyList<string> Functions);
 
-internal sealed record EnumTweak(string Name, bool IsFlags, string? MemberPrefix, string? Guard, string[] Exclude);
+internal sealed record EnumTweak(string Name, bool IsFlags, string? MemberPrefix, string? Guard);
+
+internal sealed record PrefixConstantClassTweak(string Name, string Prefix, string[] Exclude, IReadOnlyDictionary<string, string>? LeadingWords);
 
 internal sealed record ConstantEnumTweak(string Name, string Prefix, bool IsFlags, string? Guard, IReadOnlyList<string> ExcludePrefixes, IReadOnlyList<string>? Constants = null);
 
@@ -280,7 +270,7 @@ internal sealed class ClassTweak(string name) {
 	public List<OverloadGuard> OverloadGuards { get; } = [];
 
 	public ClassTweak GuardOverload(string condition, string member, string parameter, string type) {
-		OverloadGuards.Add(new OverloadGuard(member, parameter, type, condition));
+		OverloadGuards.Add(new OverloadGuard(new OverloadMatch(member, parameter, type), condition));
 		return this;
 	}
 

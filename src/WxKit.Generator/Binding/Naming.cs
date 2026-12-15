@@ -575,7 +575,7 @@ internal static partial class Naming {
 		{ "EVT_TOGGLEBUTTON", "Toggled" },
 	};
 
-	private static readonly HashSet<string> Keywords = ["base", "checked", "class", "default", "event", "fixed", "lock", "object", "operator", "out", "params", "ref", "string", "this"];
+	internal static readonly HashSet<string> Keywords = ["base", "checked", "class", "default", "event", "fixed", "lock", "object", "operator", "out", "params", "ref", "string", "this"];
 
 	/// <summary>wxButton to Button.</summary>
 	public static string Type(string name) => Acronyms(Respell(name.StartsWith("wx", StringComparison.Ordinal) ? name[2..] : name));

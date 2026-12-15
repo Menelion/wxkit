@@ -81,7 +81,8 @@ internal static class Windows {
 			.AddEvent("EVT_SIZING", "wxEVT_SIZING", "wxSizeEvent", "SizeChanging", "Process a wxEVT_SIZING event (the user is resizing the window). The event's Rect is the window's new bounds, in screen coordinates, and a handler can set it to other bounds. Only Windows sends it. See wxSizeEvent."));
 		// Not HitTest, which Window.HitTest would hide inside a control.
 		tweaks.Enum("wxHitTest", "HitTestResult");
-		tweaks.Enum("wxAlignment", "Alignment", isFlags: true, exclude: ["wxALIGN_NOT", "wxALIGN_MASK", "wxALIGN_INVALID"]);
+		tweaks.Enum("wxAlignment", "Alignment", isFlags: true);
+		tweaks.ExcludeEnumMembers("wxAlignment", "wxALIGN_NOT", "wxALIGN_MASK", "wxALIGN_INVALID");
 		tweaks.Class("wxDC", dc => dc.ParameterEnum("DrawLabel", "alignment", "wxAlignment"));
 		tweaks.ConstantEnum("WindowExtraStyle", "wxWS_EX_", isFlags: true);
 		tweaks.ConstantEnum("SizeFlags", "wxSIZE_", isFlags: true, excludePrefixes: ["wxSIZE_CONV_", "wxSIZE_SET_"]);

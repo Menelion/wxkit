@@ -33,8 +33,6 @@ internal static partial class HeaderInteropEmitter {
 		{ "wxk_GridSpan", "GridSpan" },
 	};
 
-	private static readonly HashSet<string> Keywords = ["base", "checked", "class", "default", "event", "fixed", "lock", "object", "operator", "out", "params", "ref", "string", "this"];
-
 	public static string Source(string header, IEnumerable<string> sources) {
 		string text = File.ReadAllText(header).Replace("\r\n", "\n", StringComparison.Ordinal);
 		Dictionary<string, string> callbacks = [];
@@ -180,7 +178,7 @@ internal static partial class HeaderInteropEmitter {
 		return mapped + new string('*', pointers);
 	}
 
-	private static string Escape(string name) => Keywords.Contains(name) ? "@" + name : name;
+	private static string Escape(string name) => Binding.Naming.Keywords.Contains(name) ? "@" + name : name;
 
 	[GeneratedRegex(@"^typedef (?<returns>[\w ]+\**)\s*\(\*(?<name>wxk_\w+)\)\((?<parameters>[^;]*)\);", RegexOptions.Multiline)]
 	private static partial Regex CallbackTypedef();

@@ -33,7 +33,8 @@ internal static class Drawing {
 		}
 		tweaks.NameEnumMember("wxODDEVEN_RULE", "OddEven");
 		tweaks.NameEnumMember("wxWINDING_RULE", "Winding");
-		tweaks.Enum("wxFontFlag", "FontFlags", isFlags: true, memberPrefix: "wxFONTFLAG_", exclude: ["wxFONTFLAG_MASK"]);
+		tweaks.Enum("wxFontFlag", "FontFlags", isFlags: true, memberPrefix: "wxFONTFLAG_");
+		tweaks.ExcludeEnumMembers("wxFontFlag", "wxFONTFLAG_MASK");
 		tweaks.Class("wxGraphicsContext", context => context
 			.Owned()
 			.NonNullReturn("CreateBitmap", "CreateBitmapFromImage", "CreateBrush", "CreateFont", "CreateLinearGradientBrush", "CreateMatrix", "CreatePath", "CreatePen", "CreateRadialGradientBrush", "CreateSubBitmap")

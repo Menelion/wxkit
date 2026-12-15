@@ -30,15 +30,15 @@ internal static class InteropEmitter {
 			}
 			if (ShimEmitter.HasDelete(bound)) {
 				writer.Line();
-				Import(writer, $"wxk_{Naming.Type(bound.CppName)}_delete", $"public static partial void {Naming.Type(bound.CppName)}Delete({bound.Handle.InteropType}* self);");
+				Import(writer, ShimEmitter.DeleteName(bound), $"public static partial void {Naming.Type(bound.CppName)}Delete({bound.Handle.InteropType}* self);");
 			}
 			if (bound.Directors.Count > 0) {
 				writer.Line();
 				IEnumerable<string> callbacks = bound.Directors.Select(director => {
 					IEnumerable<string> types = director.Parameters.Select(static parameter => parameter.Conversion.CallbackParameterInteropType).Prepend("void*").Prepend($"{bound.Handle.InteropType}*").Append(director.Returns.CallbackInteropType);
-					return $"delegate* unmanaged[Cdecl]<{string.Join(", ", types)}> {char.ToLowerInvariant(director.Source.Name[0])}{director.Source.Name[1..]}";
+					return $"delegate* unmanaged[Cdecl]<{string.Join(", ", types)}> {ShimEmitter.Camel(director.Source.Name)}";
 				});
-				Import(writer, $"wxk_{Naming.Type(bound.CppName)}_SetDirectors", $"public static partial void {Naming.Type(bound.CppName)}SetDirectors({string.Join(", ", callbacks)});");
+				Import(writer, ShimEmitter.SetDirectorsName(bound), $"public static partial void {Naming.Type(bound.CppName)}SetDirectors({string.Join(", ", callbacks)});");
 			}
 		}
 		if (result.Classes.Any(static bound => bound.Directors.Count > 0)) {

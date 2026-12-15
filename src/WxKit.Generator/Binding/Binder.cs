@@ -65,12 +65,11 @@ internal sealed partial class Binder(DoxygenApi api, Tweaks tweaks) {
 			if (EnumFor(cppName) is null) throw new InvalidOperationException($"A tweak binds the enum {cppName}, which the interface headers do not have.");
 		}
 		foreach (ConstantEnumTweak group in tweaks.ConstantEnums) BindConstantEnum(group);
-		foreach ((string prefix, string managedName) in tweaks.PrefixConstantClasses) {
-			string[] excluded = tweaks.PrefixConstantExclusions.GetValueOrDefault(prefix) ?? [];
+		foreach ((string managedName, string prefix, string[] excluded, IReadOnlyDictionary<string, string>? leadingWords) in tweaks.PrefixConstantClasses) {
 			List<string> names = [.. api.Constants.Keys.Where(name => name.StartsWith(prefix, StringComparison.Ordinal) && !_groupedConstants.Contains(name) && !excluded.Any(other => other.EndsWith('_') ? name.StartsWith(other, StringComparison.Ordinal) : name == other) && api.HeaderDefines.TryGetValue(name, out string? defined) && !defined.Contains("DEPRECATED", StringComparison.Ordinal)).Order(StringComparer.Ordinal)];
 			if (names.Count == 0) throw new InvalidOperationException($"A tweak binds the constants named {prefix}*, which the headers do not define.");
 			DoxygenEnum source = new($"{prefix}*", [.. names.Select(static name => new DoxygenEnumValue(name, string.Empty))]);
-			_enums[$"{prefix}* constants"] = new BoundEnum(managedName, source.Name, EnumMembers(source.Name, source, memberPrefix: null, sentinels: true, leadingWords: tweaks.PrefixConstantLeadingWords.GetValueOrDefault(prefix))) { IsConstantClass = true };
+			_enums[$"{prefix}* constants"] = new BoundEnum(managedName, source.Name, EnumMembers(source.Name, source, memberPrefix: null, sentinels: true, leadingWords: leadingWords)) { IsConstantClass = true };
 		}
 		foreach ((string cppName, ConstantClassTweak constants) in tweaks.ConstantClasses) {
 			if (!api.Enums.TryGetValue(cppName, out DoxygenEnum? source)) throw new InvalidOperationException($"A tweak binds the enum {cppName} as constants, which the interface headers do not have.");
@@ -101,9 +100,9 @@ internal sealed partial class Binder(DoxygenApi api, Tweaks tweaks) {
 
 	private void CheckAliases() {
 		List<string> found = [];
-		IEnumerable<(string Name, IReadOnlyList<BoundStyle> Members, bool IsFlags)> enums = _enums.Values.OfType<BoundEnum>().Where(static e => !e.Name.StartsWith("StyledText", StringComparison.Ordinal)).Select(static e => (e.Name, e.Members, e.IsFlags))
-			.Concat(_classes.Values.Where(static bound => bound.Styles is not null).Select(static bound => (bound.Styles!.Name, bound.Styles.Members, true)));
-		foreach ((string name, IReadOnlyList<BoundStyle> members, bool _) in enums) {
+		IEnumerable<(string Name, IReadOnlyList<BoundStyle> Members)> enums = _enums.Values.OfType<BoundEnum>().Where(static e => !e.Name.StartsWith("StyledText", StringComparison.Ordinal)).Select(static e => (e.Name, e.Members))
+			.Concat(_classes.Values.Where(static bound => bound.Styles is not null).Select(static bound => (bound.Styles!.Name, bound.Styles.Members)));
+		foreach ((string name, IReadOnlyList<BoundStyle> members) in enums) {
 			foreach (IGrouping<long, BoundStyle> group in members.GroupBy(static member => member.Value).Where(static group => group.Count() > 1)) {
 				List<BoundStyle> unallowed = [.. group.Where(member => !tweaks.EnumAliases.Contains($"{name}.{member.Name}"))];
 				if (unallowed.Count > 1) found.Add($"{name}: {string.Join(", ", unallowed.Select(static member => $"{member.Name} ({member.Constant})"))} are {group.Key}");

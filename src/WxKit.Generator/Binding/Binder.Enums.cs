@@ -48,8 +48,7 @@ internal sealed partial class Binder {
 		if (!api.Enums.TryGetValue(cppName, out DoxygenEnum? source) || source.Values.Count == 0) return null;
 		EnumTweak? tweak = tweaks.Enums.GetValueOrDefault(cppName);
 		string managed = tweak?.Name ?? Naming.Type(cppName.Contains("::", StringComparison.Ordinal) ? cppName[(cppName.LastIndexOf(':') + 1)..] : cppName);
-		string[] excluded = [.. tweak?.Exclude ?? [], .. tweaks.ExcludedEnumMembers.GetValueOrDefault(cppName) ?? []];
-		List<BoundStyle> members = EnumMembers(cppName, source, tweak?.MemberPrefix, excluded);
+		List<BoundStyle> members = EnumMembers(cppName, source, tweak?.MemberPrefix, [.. tweaks.ExcludedEnumMembers.GetValueOrDefault(cppName) ?? []]);
 		if (tweaks.AddedEnumMembers.TryGetValue(cppName, out List<(string Name, long Value, string Description, string Wraps)>? added)) members.AddRange(added.Select(static member => new BoundStyle(member.Name, member.Wraps, member.Value, member.Description)));
 		if (tweak?.IsFlags == true && members.All(static member => member.Value != 0)) members.Insert(0, new BoundStyle("None", "0", 0, "None of the flags."));
 		BoundEnum bound = new(managed, cppName, members) { IsFlags = tweak?.IsFlags ?? false, Guard = tweak?.Guard };
@@ -86,7 +85,7 @@ internal sealed partial class Binder {
 		List<string> names = group.Constants is IReadOnlyList<string> named
 			? [.. named.Select(name => api.Constants.ContainsKey(name) ? name : throw new InvalidOperationException($"A tweak binds the constant {name}, which the interface headers do not have."))]
 			: [.. api.Constants.Keys.Where(name => name.StartsWith(group.Prefix, StringComparison.Ordinal) && !group.ExcludePrefixes.Any(excluded => name.StartsWith(excluded, StringComparison.Ordinal))).Order(StringComparer.Ordinal)];
-		if (tweaks.PrefixConstantClasses.Keys.Any(prefix => group.Prefix.StartsWith(prefix, StringComparison.Ordinal) || names.Any(name => name.StartsWith(prefix, StringComparison.Ordinal)))) {
+		if (tweaks.PrefixConstantClasses.Any(constants => group.Prefix.StartsWith(constants.Prefix, StringComparison.Ordinal) || names.Any(name => name.StartsWith(constants.Prefix, StringComparison.Ordinal)))) {
 			names.RemoveAll(name => !api.HeaderDefines.TryGetValue(name, out string? defined) || defined.Contains("DEPRECATED", StringComparison.Ordinal));
 			_groupedConstants.UnionWith(names);
 		}

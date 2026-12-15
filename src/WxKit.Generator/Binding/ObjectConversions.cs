@@ -70,8 +70,6 @@ internal sealed class ValueConversion(BoundClass target, string? wrapper = null,
 
 	public override string ManagedType(bool nullable) => nullable ? Target.Name + "?" : Target.Name;
 
-	public override string ManagedReturnType(bool nullable) => nullable ? Target.Name + "?" : Target.Name;
-
 	public override string? Check(string name, bool nullable) => nullable && !mutable ? null : $"ArgumentNullException.ThrowIfNull({name});";
 
 	public override IEnumerable<string> InteropArguments(string name, bool nullable) => [nullable && !mutable ? $"{name} is null ? null : {name}.Native" : $"{name}.Native"];

@@ -25,7 +25,7 @@ internal sealed partial class Binder {
 		if (conversion == OutConversion.Long && owner.Tweak.HasIntIndexes) conversion = OutConversion.Index;
 		(string, string) key = (member, isReturn ? "return" : parameter ?? string.Empty);
 		if (owner.Tweak.Uris.Contains(key)) return conversion == StringConversion.Instance ? UriConversion.Instance : throw new InvalidOperationException($"A tweak makes {owner.CppName}::{member}'s {key.Item2} a Uri, which isn't text.");
-		return conversion is not null and not MillisecondsConversion && owner.Tweak.Milliseconds.Contains(key) ? new MillisecondsConversion(conversion, owner.Tweak.MillisecondsForever.TryGetValue(key, out int forever) ? forever : null) : conversion;
+		return conversion is not null && owner.Tweak.Milliseconds.Contains(key) ? new MillisecondsConversion(conversion, owner.Tweak.MillisecondsForever.TryGetValue(key, out int forever) ? forever : null) : conversion;
 	}
 
 	private Conversion? MapType(CppType type, BoundClass owner, string member, string? parameter, bool isReturn) {

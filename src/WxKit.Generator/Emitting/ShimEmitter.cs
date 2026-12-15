@@ -257,7 +257,11 @@ internal static class ShimEmitter {
 
 	internal static bool HasDelete(BoundClass bound) => bound.Handle.IsPlain && bound.Constructors.Count > 0;
 
-	private static string DeleteSignature(BoundClass bound) => $"WXK_FUNCTION(void) wxk_{Naming.Type(bound.CppName)}_delete({bound.Handle.CType}* self)";
+	internal static string DeleteName(BoundClass bound) => $"wxk_{Naming.Type(bound.CppName)}_delete";
+
+	internal static string SetDirectorsName(BoundClass bound) => $"wxk_{Naming.Type(bound.CppName)}_SetDirectors";
+
+	private static string DeleteSignature(BoundClass bound) => $"WXK_FUNCTION(void) {DeleteName(bound)}({bound.Handle.CType}* self)";
 
 	private static string BaseInterface(BoundClass bound) => Naming.Type(bound.CppName) + "Base";
 
@@ -287,7 +291,7 @@ internal static class ShimEmitter {
 
 	private static string CallbackName(BoundFunction director) => $"{Naming.Type(director.Owner.CppName)}_{director.Source.Name}";
 
-	private static string Camel(string name) => char.ToLowerInvariant(name[0]) + name[1..];
+	internal static string Camel(string name) => char.ToLowerInvariant(name[0]) + name[1..];
 
 	private static string Arguments(BoundFunction director) => string.Join(", ", director.Source.Parameters.Select(static parameter => parameter.Name));
 
@@ -296,7 +300,7 @@ internal static class ShimEmitter {
 		return $"{director.Returns.CallbackCType} (*{name})({string.Join(", ", parameters)})";
 	}
 
-	private static string SetDirectorsSignature(BoundClass bound) => $"WXK_FUNCTION(void) wxk_{Naming.Type(bound.CppName)}_SetDirectors({string.Join(", ", bound.Directors.Select(static director => CallbackPointer(director, Camel(director.Source.Name))))})";
+	private static string SetDirectorsSignature(BoundClass bound) => $"WXK_FUNCTION(void) {SetDirectorsName(bound)}({string.Join(", ", bound.Directors.Select(static director => CallbackPointer(director, Camel(director.Source.Name))))})";
 
 	private static string Signature(BoundFunction function) {
 		BoundClass owner = function.Owner;
@@ -317,7 +321,7 @@ internal static class ShimEmitter {
 		string fallback = function.IsConstructor ? "nullptr" : function.Returns.Fallback;
 		writer.Open(Signature(function).Replace(" WXK_NOEXCEPT", string.Empty) + " noexcept");
 		string? ports = function.OnlyFor.Count == 0 ? null : string.Join(" || ", function.OnlyFor.Select(static port => Ports.TryGetValue(port, out string? symbol) ? $"defined({symbol})" : "0"));
-		string? feature = owner.Tweak.MemberGuards.GetValueOrDefault(function.Source.Name) ?? owner.Tweak.OverloadGuards.FirstOrDefault(guard => guard.Matches(function.Source))?.Condition;
+		string? feature = owner.Tweak.MemberGuards.GetValueOrDefault(function.Source.Name) ?? owner.Tweak.OverloadGuards.FirstOrDefault(guard => guard.Overload.Matches(function.Source))?.Condition;
 		string[] conditions = [.. new[] { ports, feature, owner.Tweak.ClassGuard }.OfType<string>()];
 		string? guard = conditions.Length switch {
 			0 => null,
