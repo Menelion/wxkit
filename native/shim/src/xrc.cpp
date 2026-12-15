@@ -79,12 +79,12 @@ WXK_FUNCTION(uint8_t) wxk_XmlResource_Unload(const char16_t* name, size_t nameLe
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return Resources()->Unload(wxk::FromUtf16(name, nameLength)) ? 1 : 0; });
 }
 
-WXK_FUNCTION(wxk_Object*) wxk_XmlResource_LoadObject(wxk_Window* parent, const char16_t* name, size_t nameLength, const char16_t* className, size_t classNameLength, wxk_String** error) noexcept {
+WXK_FUNCTION(wxk_Object*) wxk_XmlResource_LoadObject(wxk_Window* parent, const char16_t* name, size_t nameLength, wxk_String** error) noexcept {
 	*error = nullptr;
 	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* {
 		wxWindow* const parentWindow = parent == nullptr ? nullptr : wxk::Unwrap(parent);
 		LogCapture log;
-		wxObject* const object = Resources()->LoadObject(parentWindow, wxk::FromUtf16(name, nameLength), wxk::FromUtf16(className, classNameLength));
+		wxObject* const object = Resources()->LoadObject(parentWindow, wxk::FromUtf16(name, nameLength), wxEmptyString);
 		// wxWidgets can log mistakes yet still make the object, so its log is passed on.
 		if (object != nullptr) log.Replay();
 		else *error = wxk::ToUtf16(log.Text());

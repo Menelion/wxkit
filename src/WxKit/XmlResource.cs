@@ -73,7 +73,7 @@ public static unsafe partial class XmlResource {
 		WxkWindow* parentNative = parent is null ? null : parent.Native;
 		WxkObject* native;
 		WxkString* error;
-		fixed (char* nameText = name) native = WxKitNative.XmlResourceLoadObject(parentNative, nameText, NativeString.Length(name), null, 0, &error);
+		fixed (char* nameText = name) native = WxKitNative.XmlResourceLoadObject(parentNative, nameText, NativeString.Length(name), &error);
 		string why = NativeString.Take(error);
 		if (native is null) throw new InvalidOperationException(why.Length > 0 ? why : $"No resource loaded is named '{name}', or wxWidgets could not make it.");
 		EvtHandler? made = ObjectRegistry.Wrap<EvtHandler>(native);
