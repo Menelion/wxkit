@@ -24,14 +24,14 @@ namespace {
 // sound is deleted, though Windows goes on reading it as it plays, as when the garbage collector
 // frees a sound nothing refers to any more. So a sound made from bytes plays a copy of its own,
 // which the last sound played keeps alive until another plays, so that it goes on playing once
-// deleted, as it does on the other platforms.
+// deleted, as it does on the other platforms. It is the only copy: the wxSound itself is left
+// empty, since only DoPlay, which plays this one, would read its own.
 class DataSound final : public wxSound {
 public:
-	DataSound(const uint8_t* data, size_t length) : wxSound(length, data), _data(std::make_shared<const std::vector<uint8_t>>(data, data + length)) {}
+	DataSound(const uint8_t* data, size_t length) : _data(std::make_shared<const std::vector<uint8_t>>(data, data + length)) {}
 
 protected:
 	bool DoPlay(unsigned flags) const override {
-		if (!IsOk()) return false;
 		// Windows only loops a sound it plays asynchronously.
 		DWORD options = SND_MEMORY | SND_NODEFAULT | ((flags & (wxSOUND_ASYNC | wxSOUND_LOOP)) != 0 ? SND_ASYNC : SND_SYNC);
 		if ((flags & wxSOUND_LOOP) != 0) options |= SND_LOOP;
@@ -68,7 +68,8 @@ WXK_FUNCTION(wxk_Object*) wxk_Sound_FromData(const uint8_t* data, size_t length)
 	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* {
 		wxLogNull quiet;
 #ifdef __WXMSW__
-		return Loaded(std::make_unique<DataSound>(data, length));
+		if (length == 0) return nullptr;
+		return wxk::Wrap(static_cast<wxObject*>(new DataSound(data, length)));
 #elif defined(__WXOSX__)
 		// wxOSX can't load a sound from memory, and fails an assertion that says so.
 		(void)data;
