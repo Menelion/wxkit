@@ -42,7 +42,6 @@ public sealed unsafe class Menu : EvtHandler, IDisposable {
 		ArgumentNullException.ThrowIfNull(submenu);
 		ArgumentNullException.ThrowIfNull(text);
 		ArgumentNullException.ThrowIfNull(help);
-		Application.VerifyAccess();
 		fixed (char* itemText = text)
 		fixed (char* helpText = help) {
 			return MenuItem.Wrap(this, WxKitNative.MenuAppendSubMenu(Native, submenu.Native, itemText, NativeString.Length(text), helpText, NativeString.Length(help)));

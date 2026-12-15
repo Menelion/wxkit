@@ -68,10 +68,7 @@ public sealed unsafe class LiveRegion : Control {
 	/// Gets the live region ready, and returns whether announcements can work. Announcing does it
 	/// too, so call this only to find out early.
 	/// </summary>
-	public bool Prepare() {
-		Application.VerifyAccess();
-		return WxKitNative.LiveRegionPrepare((WxkWindow*)Native) != 0;
-	}
+	public bool Prepare() => WxKitNative.LiveRegionPrepare((WxkWindow*)Native) != 0;
 
 	/// <summary>
 	/// Has screen readers speak a message, and returns whether one could be told. On Windows, that

@@ -37,7 +37,7 @@ public unsafe partial class Window {
 		set {
 			WxkWindow* native = Native;
 			if (ReferenceEquals(value, _sizer)) return;
-			value?.Attach(this);
+			value?.Claim(this);
 			WxKitNative.WindowSetSizer(native, value is null ? null : value.Native, 1);
 			_sizer?.MarkDestroyed();
 			_sizer = value;

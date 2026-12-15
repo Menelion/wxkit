@@ -51,8 +51,6 @@ public abstract unsafe class Sizer {
 	/// <summary>Adds empty space that grows to take up room, in proportion to the other items.</summary>
 	public void AddStretchSpacer(int proportion = 1) => WxKitNative.SizerAddStretchSpacer(Native, proportion);
 
-	internal void Attach(Window window) => Claim(window);
-
 	private protected static int Border(SizerFlags flags) => flags.BorderValue < 0 ? WxKitNative.SizerFlagsGetDefaultBorder() : flags.BorderValue;
 
 	// Makes a sizer this one's, if add, given the child's handle, adds it. A child it could not add
@@ -79,7 +77,7 @@ public abstract unsafe class Sizer {
 		GC.SuppressFinalize(this);
 	}
 
-	private void Claim(object owner) {
+	internal void Claim(object owner) {
 		_ = Native;
 		if (_owner is not null) throw new InvalidOperationException("The sizer already belongs to a window or another sizer.");
 		_owner = owner;
