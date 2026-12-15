@@ -248,6 +248,8 @@ public abstract class DataViewTreeModel<T> : DataViewTreeModel where T : class {
 	// The ids of the items under each item, and under 0 for the root, so deleting an item forgets
 	// the items under it too, without looking through every item for them.
 	private readonly Dictionary<nint, HashSet<nint>> _children = [];
+	// An object found by the object it is can't be another equal to it, so it needn't be checked for one.
+	private readonly bool _byReference;
 	private nint _lastId;
 
 	/// <summary>Makes a model that knows an object by the object it is.</summary>
@@ -255,7 +257,10 @@ public abstract class DataViewTreeModel<T> : DataViewTreeModel where T : class {
 	}
 
 	/// <summary>Makes a model that knows an object by what a comparer compares, or by the object it is for null.</summary>
-	protected DataViewTreeModel(IEqualityComparer<T>? comparer) => _ids = comparer is null ? new(ReferenceEqualityComparer.Instance) : new(comparer);
+	protected DataViewTreeModel(IEqualityComparer<T>? comparer) {
+		_byReference = comparer is null;
+		_ids = comparer is null ? new(ReferenceEqualityComparer.Instance) : new(comparer);
+	}
 
 	/// <summary>
 	/// The item for an object, or <see cref="DataViewItem.Root"/> for null. An object equal to one
@@ -267,7 +272,7 @@ public abstract class DataViewTreeModel<T> : DataViewTreeModel where T : class {
 			id = ++_lastId;
 			_ids[item] = id;
 			_items[id] = item;
-		} else if (!ReferenceEquals(_items[id], item)) {
+		} else if (!_byReference && !ReferenceEquals(_items[id], item)) {
 			// The key is replaced too, so the object it was isn't kept alive.
 			_ids.Remove(item);
 			_ids[item] = id;
@@ -349,9 +354,13 @@ public abstract class DataViewTreeModel<T> : DataViewTreeModel where T : class {
 	protected sealed override IEnumerable<DataViewItem> GetChildren(DataViewItem item) {
 		T? parent = ObjectOf(item);
 		if (item.IsOk && parent is null) return [];
-		DataViewItem[] children = [.. GetChildren(parent).Select(ItemOf)];
 		HashSet<nint> under = Under(item.Value);
-		foreach (DataViewItem child in children) under.Add(child.Value);
+		List<DataViewItem> children = [];
+		foreach (T child in GetChildren(parent)) {
+			DataViewItem added = ItemOf(child);
+			under.Add(added.Value);
+			children.Add(added);
+		}
 		return children;
 	}
 
