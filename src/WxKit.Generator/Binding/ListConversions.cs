@@ -1,7 +1,5 @@
 namespace WxKit.Generator.Binding;
 
-// An unsigned C++ size or count, such as size_t, which the managed API shows as int, the way .NET
-// shows counts. A negative value going in, or one too large for int coming back, throws.
 internal sealed class CountConversion(string suffix, string cType, string interopType) : Conversion {
 	public static CountConversion Size { get; } = new("SizeT", "size_t", "nuint");
 
@@ -9,7 +7,6 @@ internal sealed class CountConversion(string suffix, string cType, string intero
 
 	public override string Suffix => suffix;
 
-	// A callback gives a count as its C type, as a model's GetChildren gives how many children it added.
 	public override string? CallbackCType => cType;
 
 	public override string CReturnType => cType;
@@ -33,9 +30,6 @@ internal sealed class CountConversion(string suffix, string cType, string intero
 	public override string ManagedReturn(string expression) => $"checked((int){expression})";
 }
 
-// A list that a call fills, as GetSelections(wxArrayInt&) and GetPaths(wxArrayString&) do, which
-// the shim gives the call as a list of its own, and returns, as .NET returns a list. The function's
-// FilledArgument says where the list goes among the call's arguments.
 internal sealed class FilledListConversion(NumberListKind? kind) : Conversion {
 	public static FilledListConversion Strings { get; } = new(null);
 
@@ -66,8 +60,6 @@ internal sealed class FilledListConversion(NumberListKind? kind) : Conversion {
 	public override string ManagedReturn(string expression) => kind is null ? $"NativeStringArray.Take({expression})" : $"NativeNumbers.{kind.Take}({expression})";
 }
 
-// Ints after their count, as in SetStatusWidths(int n, const int widths[]), are any sequence of
-// them, which passes both, so the count is not a parameter of its own.
 internal sealed class CountedIntsConversion : Conversion {
 	public static CountedIntsConversion Instance { get; } = new();
 
@@ -81,7 +73,6 @@ internal sealed class CountedIntsConversion : Conversion {
 
 	public override IEnumerable<string> CParameters(string name) => [$"const int32_t* {name}", $"size_t {name}Count"];
 
-	// The count goes first, where the parameter it replaces was.
 	public override string ToCpp(string name) => $"static_cast<int>({name}Count), {name}";
 
 	public override string FromCpp(string expression) => throw new InvalidOperationException("Counted ints are only parameters.");
@@ -105,7 +96,6 @@ internal sealed class CountedIntsConversion : Conversion {
 	private static string Pointer(string name) => name.TrimStart('@') + "Pointer";
 }
 
-// What a list of numbers holds: ints, as in a wxArrayInt, or item ids, as in a wxArrayTreeItemIds.
 // Each crosses as a list of 64-bit numbers, which holds an int or an id alike.
 internal sealed record NumberListKind(string CppType, string ElementType, string Take, string? ToCpp) {
 	public static NumberListKind Int { get; } = new("wxArrayInt", "int", "TakeInts", "wxk::ToIntArray");
@@ -125,7 +115,6 @@ internal sealed record NumberListKind(string CppType, string ElementType, string
 	};
 }
 
-// A list of numbers coming back is an array, and one going in is any sequence of them.
 internal sealed class NumberListConversion(NumberListKind kind) : Conversion {
 	public override string Suffix => kind.ElementType + "s";
 
@@ -162,8 +151,6 @@ internal sealed class NumberListConversion(NumberListKind kind) : Conversion {
 	private static string Pointer(string name) => name.TrimStart('@') + "Pointer";
 }
 
-// A list a call fills, passed by a reference that can change, such as a list box's selections,
-// is an out array. The shim fills a list of its own, and hands a copy back as the call returns.
 internal sealed class NumberListOutConversion(NumberListKind kind) : Conversion {
 	public NumberListKind Kind => kind;
 

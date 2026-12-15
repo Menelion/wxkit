@@ -1,8 +1,5 @@
 namespace WxKit.Generator.Tweaks;
 
-// The styled text control's constants that are one choice or a set of flags, each group an enum
-// named StyledText and what it chooses, and the members that take or give one. Scintilla takes
-// them all as ints.
 internal static class StyledText {
 	public static void Apply(Binding.Tweaks tweaks) {
 		Binding.ClassTweak control = tweaks.Class("wxStyledTextCtrl");
@@ -10,8 +7,7 @@ internal static class StyledText {
 		control.ParameterEnum("GetLexer", "return", "StyledTextLexer").ParameterEnum("SetLexer", "lexer", "StyledTextLexer");
 		tweaks.ConstantEnum("StyledTextCommand", "wxSTC_CMD_");
 		control.ParameterEnum("CmdKeyAssign", "cmd", "StyledTextCommand").ParameterEnum("CmdKeyExecute", "cmd", "StyledTextCommand");
-		// The keys a command is assigned to are Scintilla's codes, which differ from KeyCode's, as
-		// Down is 300 rather than 317, and a character's key is the character, as (StyledTextKey)'A'.
+		// Scintilla's key codes differ from KeyCode's: Down is 300, not 317.
 		tweaks.ConstantEnum("StyledTextKey", "wxSTC_KEY_");
 		tweaks.NameEnumMember("wxSTC_KEY_PRIOR", "PageUp");
 		tweaks.NameEnumMember("wxSTC_KEY_NEXT", "PageDown");
@@ -126,7 +122,6 @@ internal static class StyledText {
 		tweaks.ConstantEnum("StyledTextCharacterSource", "wxSTC_CHARACTERSOURCE_");
 		tweaks.ConstantEnum("StyledTextCase", "wxSTC_CASE_");
 		control.ParameterEnum("StyleSetCase", "caseVisible", "StyledTextCase").ParameterEnum("StyleGetCase", "return", "StyledTextCase");
-		// What changed a document, whose constants share no prefix.
 		tweaks.ConstantEnumOf("StyledTextModificationFlags", isFlags: true, "wxSTC_MOD_NONE", "wxSTC_MOD_INSERTTEXT", "wxSTC_MOD_DELETETEXT", "wxSTC_MOD_CHANGESTYLE", "wxSTC_MOD_CHANGEFOLD", "wxSTC_PERFORMED_USER", "wxSTC_PERFORMED_UNDO", "wxSTC_PERFORMED_REDO", "wxSTC_MULTISTEPUNDOREDO", "wxSTC_LASTSTEPINUNDOREDO", "wxSTC_MOD_CHANGEMARKER", "wxSTC_MOD_BEFOREINSERT", "wxSTC_MOD_BEFOREDELETE", "wxSTC_MULTILINEUNDOREDO", "wxSTC_STARTACTION", "wxSTC_MOD_CHANGEINDICATOR", "wxSTC_MOD_CHANGELINESTATE", "wxSTC_MOD_CHANGEMARGIN", "wxSTC_MOD_CHANGEANNOTATION", "wxSTC_MOD_CONTAINER", "wxSTC_MOD_LEXERSTATE", "wxSTC_MOD_INSERTCHECK", "wxSTC_MOD_CHANGETABSTOPS", "wxSTC_MOD_CHANGEEOLANNOTATION", "wxSTC_MODEVENTMASKALL");
 		tweaks.NameEnumMember("wxSTC_MOD_NONE", "None");
 		tweaks.NameEnumMember("wxSTC_MOD_INSERTTEXT", "InsertText");
@@ -161,19 +156,15 @@ internal static class StyledText {
 		tweaks.NameEnumMember("wxSTC_CURSORREVERSEARROW", "ReverseArrow");
 		control.ParameterEnum("SetSTCCursor", "cursorType", "StyledTextCursor").ParameterEnum("GetSTCCursor", "return", "StyledTextCursor");
 		control.ParameterEnum("SetMarginCursor", "cursor", "StyledTextCursor").ParameterEnum("GetMarginCursor", "return", "StyledTextCursor");
-		// A style's weight is a font's, with the same numbers, and Scintilla's names for them,
-		// wxSTC_WEIGHT_, are left out of StyledText.
+		// Scintilla's weights are FontWeight's numbers.
 		control.ParameterEnum("StyleSetWeight", "weight", "FontWeight").ParameterEnum("StyleGetWeight", "return", "FontWeight");
-		// Times are TimeSpans, and Scintilla's SC_TIME_FOREVER, for a dwell that never comes, is
-		// Timeout.InfiniteTimeSpan, as for the other times WxKit takes.
+		// SC_TIME_FOREVER, which becomes Timeout.InfiniteTimeSpan.
 		const int forever = 10000000;
 		control
 			.ParameterMilliseconds("GetCaretPeriod", "return", forever).ParameterMilliseconds("SetCaretPeriod", "periodMilliseconds", forever)
 			.ParameterMilliseconds("GetMouseDwellTime", "return", forever).ParameterMilliseconds("SetMouseDwellTime", "periodMilliseconds", forever);
-		// A size in hundredths of a point is a double of points, in StyledTextSizes.cs.
 		control.Internal("StyleGetSizeFractional", "StyleSetSizeFractional");
-		// Scintilla's abbreviations, spelled out, as the rest of WxKit's names are. Back and Fore are
-		// spelled out in parameters only, since BackTab and DeleteBack mean going back.
+		// Back and Fore are respelled in parameters only, since BackTab and DeleteBack mean going back.
 		control
 			.RespellMembers(("Sel", "Selection"), ("Stc", "StyledText"), ("Goto", "GoTo"), ("Pos", "Position"), ("Hotspot", "HotSpot"), ("Hi", "Highlight"), ("Keydown", "KeyDown"), ("Doc", "Document"))
 			.RespellParameters(("Back", "Background"), ("Fore", "Foreground"))
@@ -187,8 +178,6 @@ internal static class StyledText {
 		tweaks.NameEnumMember("wxSTC_KEYMOD_CTRL", "Control");
 		tweaks.NameEnumMember("wxSTC_CARETSTYLE_INS_MASK", "InsertMask");
 		control.ParameterEnum("SetRectangularSelectionModifier", "modifier", "StyledTextKeyModifiers").ParameterEnum("GetRectangularSelectionModifier", "return", "StyledTextKeyModifiers");
-		// Getters and setters Scintilla names with the verb in the middle are properties, a count
-		// says it is one, and booleans are named as IsChecked is.
 		control
 			.Property("AnnotationVisible", "AnnotationGetVisible", "AnnotationSetVisible")
 			.Property("EolAnnotationVisible", "EOLAnnotationGetVisible", "EOLAnnotationSetVisible")
@@ -199,10 +188,7 @@ internal static class StyledText {
 			.Property("SelectionCount", "GetSelections")
 			.Property("IsSelectionEmpty", "GetSelectionEmpty")
 			.Property("IsOvertype", "GetOvertype", "SetOvertype");
-		// A recorded macro's message and its parameters are for SendMsg, which WxKit doesn't bind,
-		// and where the pointer was is a Point, in StyledTextEventModifiers.cs.
 		tweaks.Class("wxStyledTextEvent").Ignore("GetMessage", "GetWParam", "GetLParam").Internal("GetX", "GetY");
-		// What an event says of itself.
 		tweaks.Class("wxStyledTextEvent").ParameterEnum("GetModificationType", "return", "StyledTextModificationFlags").ParameterEnum("GetUpdated", "return", "StyledTextUpdateFlags").ParameterEnum("GetListCompletionMethod", "return", "StyledTextCompletionMethod");
 	}
 }

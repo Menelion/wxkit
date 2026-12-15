@@ -1,9 +1,5 @@
 namespace WxKit.Generator.Tweaks;
 
-// What the interface headers don't say of members WxKit binds, which every public member needs,
-// as the build fails on one without a summary. A member the headers describe keeps their words,
-// so these only fill gaps, such as an overload they leave undocumented. A property is named by its
-// getter, and a constructor by its class.
 internal static class Summaries {
 	public static void Apply(Binding.Tweaks tweaks) {
 		tweaks.Class("wxGraphicsObject").Summary("IsNull", "Whether the object is empty, with nothing to draw with, as a pen or brush of a null one is.");
@@ -21,10 +17,8 @@ internal static class Summaries {
 		tweaks.Class("wxMenuBar", menuBar => menuBar
 			.Summary("GetFrame", "The frame the menu bar is on, or null when it is on none.")
 			.Summary("IsAttached", "Whether the menu bar is on a frame."));
-		// The window's bounds come with an event only as the user moves or sizes it, on Windows.
 		tweaks.Class("wxMoveEvent").Summary("GetRect", "In a Moving event, which only Windows sends, the bounds the window is moving to, in screen coordinates. It is empty in the other move events, whose Position is where the window is.");
 		tweaks.Class("wxSizeEvent").Summary("GetRect", "In a SizeChanging event, which only Windows sends, the bounds the window is being sized to, in screen coordinates, which a handler can set to other bounds. It is empty in a SizeChanged event, whose Size is the window's.");
-		// RichMessageDialog has MessageDialog's members, through the base the two share.
 		foreach (string dialog in (string[])["wxMessageDialog", "wxRichMessageDialog"]) {
 			tweaks.Class(dialog, messageDialog => messageDialog
 				.Summary("GetCaption", "The dialog's title.")

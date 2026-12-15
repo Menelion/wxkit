@@ -2,7 +2,6 @@ using System.Text;
 
 namespace WxKit.Generator.Emitting;
 
-// Writes indented code with tabs and LF line endings, as the repository's .editorconfig asks.
 internal sealed class CodeWriter {
 	private readonly StringBuilder _text = new();
 	private int _depth;

@@ -1,15 +1,11 @@
 namespace WxKit.Generator.Binding;
 
-// How a value crosses from managed code through the shim to wxWidgets and back. Each kind of
-// type has one conversion, which knows its form in all three places and the code that converts
-// between them: the C parameters and return type in the shim, the C# types in the interop layer,
-// and the C# type in the managed API. Managed code names WxKit's own types with global::WxKit,
-// since a generated member can hide one, as Pen's Color property hides the Color type.
+// Managed code names WxKit's types with global::WxKit, since a generated member can hide one,
+// as Pen's Color property hides the Color type.
 internal abstract class Conversion {
 	/// <summary>A short name used to tell overloads apart, such as String or Int.</summary>
 	public abstract string Suffix { get; }
 
-	// The shim's side.
 	public abstract IEnumerable<string> CParameters(string name);
 
 	public abstract string ToCpp(string name);
@@ -21,25 +17,18 @@ internal abstract class Conversion {
 	/// <summary>What the shim returns when wxWidgets throws.</summary>
 	public abstract string Fallback { get; }
 
-	// The interop layer's side.
 	public abstract IEnumerable<string> InteropParameters(string name);
 
 	public abstract string InteropReturnType { get; }
 
-	// The managed side.
 	public abstract string ManagedType(bool nullable);
 
 	/// <summary>The managed type of a value coming back, which can be more specific than the type going in.</summary>
 	public virtual string ManagedReturnType(bool nullable) => ManagedType(nullable);
 
-	// A director's callback, which wxWidgets calls through an overridden virtual member. Its
-	// parameters come from C++ the way a return value does, so they use FromCpp and ManagedReturn,
-	// and its result goes back the way a parameter does, through these.
-
 	/// <summary>The C type a director's callback returns this as, or null when a callback cannot return it.</summary>
 	public virtual string? CallbackCType => null;
 
-	// A parameter a director's callback takes, as the shim passes it on from the overridden member.
 	public virtual string CallbackParameterCType => CReturnType;
 
 	public virtual string CallbackParameterInteropType => InteropReturnType;

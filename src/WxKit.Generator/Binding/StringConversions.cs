@@ -61,8 +61,7 @@ internal sealed class PlatformDefaultConversion(EnumConversion inner, string cpp
 	public override string ManagedReturn(string expression) => inner.ManagedReturn(expression);
 }
 
-// Text goes in as UTF-16 with a length, pinned rather than copied, and comes out as a wxk_String
-// the managed side reads and frees.
+// Goes in pinned, and comes out as a wxk_String the managed side reads and frees.
 internal class StringConversion : Conversion {
 	public static StringConversion Instance { get; } = new();
 
@@ -101,8 +100,6 @@ internal class StringConversion : Conversion {
 	private static string Pinned(string name) => name.TrimStart('@') + "Text";
 }
 
-// Text that is an address, such as a URL, which is a Uri in the managed API, and null for none,
-// which wxWidgets holds as empty text. It crosses as text, which NativeUri converts.
 internal sealed class UriConversion : Conversion {
 	public static UriConversion Instance { get; } = new();
 
@@ -139,8 +136,6 @@ internal sealed class UriConversion : Conversion {
 	private static string Pinned(string name) => name.TrimStart('@') + "Text";
 }
 
-// UTF-8 text a function takes as a const char*, as wxUIActionSimulator::Text does, which .NET
-// gives as a string, and the shim converts for the call.
 internal sealed class Utf8StringConversion : StringConversion {
 	public static new Utf8StringConversion Instance { get; } = new();
 
@@ -149,7 +144,6 @@ internal sealed class Utf8StringConversion : StringConversion {
 	public override string ToCpp(string name) => $"wxk::FromUtf16({name}, {name}Length).utf8_str()";
 }
 
-// Strings a call fills by reference, such as a file dialog's paths, are an out array.
 internal sealed class StringArrayOutConversion : Conversion {
 	public static StringArrayOutConversion Instance { get; } = new();
 
@@ -182,8 +176,6 @@ internal sealed class StringArrayOutConversion : Conversion {
 	private static string Native(string name) => name.TrimStart('@') + "Native";
 }
 
-// A wxArrayString goes in as a native copy of any sequence of strings, made for the call, and
-// comes out as a string array.
 internal sealed class StringArrayConversion : Conversion {
 	public static StringArrayConversion Instance { get; } = new();
 
@@ -207,7 +199,6 @@ internal sealed class StringArrayConversion : Conversion {
 
 	public override string ManagedReturnType(bool nullable) => "string[]";
 
-	// A list that can be left out is null, which NativeStringArray makes empty.
 	public override string? Check(string name, bool nullable) => nullable ? null : $"ArgumentNullException.ThrowIfNull({name});";
 
 	public override string? Prepare(string name) => $"using NativeStringArray {Native(name)} = new({name});";

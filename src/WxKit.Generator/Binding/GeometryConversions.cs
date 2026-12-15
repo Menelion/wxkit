@@ -1,18 +1,14 @@
 namespace WxKit.Generator.Binding;
 
-// wxPoint and wxSize cross as structs with the same layout on both sides. wxDefaultPosition and
-// wxDefaultSize, which are (-1, -1), become null in the managed API.
 internal sealed class GeometryConversion(string suffix, string cType, string cppType, string managedType, string? cppDefault) : Conversion {
 	public static GeometryConversion Point { get; } = new("Point", "wxk_Point", "wxPoint", "Point", "wxDefaultPosition");
 
 	public static GeometryConversion Size { get; } = new("Size", "wxk_Size", "wxSize", "Size", "wxDefaultSize");
 
-	// A grid bag sizer's cells, and the rows and columns an item spans, whose default is one of each.
 	public static GeometryConversion GridPosition { get; } = new("GridPosition", "wxk_GridPosition", "wxGBPosition", "GridPosition", cppDefault: null);
 
 	public static GeometryConversion GridSpan { get; } = new("GridSpan", "wxk_GridSpan", "wxGBSpan", "GridSpan", "wxDefaultSpan");
 
-	// A graphics context's positions and rectangles, in fractions of a pixel, which have no default.
 	public static GeometryConversion Point2D { get; } = new("Point2D", "wxk_Point2D", "wxPoint2DDouble", "Point2D", cppDefault: null);
 
 	public static GeometryConversion Rect2D { get; } = new("Rect2D", "wxk_Rect2D", "wxRect2DDouble", "Rect2D", cppDefault: null);
@@ -46,7 +42,6 @@ internal sealed class GeometryConversion(string suffix, string cType, string cpp
 	public string CppType => cppType;
 }
 
-// wxRect crosses as a struct with the same layout on both sides.
 internal sealed class RectConversion : Conversion {
 	public static RectConversion Instance { get; } = new();
 
@@ -73,8 +68,6 @@ internal sealed class RectConversion : Conversion {
 	public override string ManagedReturn(string expression) => expression;
 }
 
-// A wxColour crosses as its channels and whether it is set. An unset one, wxNullColour, is null in
-// the managed API, so setting a window's color to null restores its default.
 internal sealed class ColorConversion : Conversion {
 	public static ColorConversion Instance { get; } = new();
 
@@ -103,7 +96,6 @@ internal sealed class ColorConversion : Conversion {
 	public override bool AcceptsNull => true;
 }
 
-// A rectangle a call fills by reference, such as a list item's, is an out Rect.
 internal sealed class RectOutConversion : Conversion {
 	public static RectOutConversion Instance { get; } = new();
 
@@ -125,7 +117,6 @@ internal sealed class RectOutConversion : Conversion {
 
 	public override string ManagedType(bool nullable) => "out Rect";
 
-	// An out parameter has to be assigned before its address is taken.
 	public override string? Prepare(string name) => $"{name} = default;";
 
 	public override string? Fixed(string name) => $"fixed (Rect* {Pointer(name)} = &{name})";
@@ -137,8 +128,6 @@ internal sealed class RectOutConversion : Conversion {
 	private static string Pointer(string name) => name.TrimStart('@') + "Pointer";
 }
 
-// Two ints that a call fills, such as a width and a height, which the shim gives the call as
-// locals of its own, named first and second, and returns as a size.
 internal sealed class FilledSizeConversion : Conversion {
 	public static FilledSizeConversion Instance { get; } = new();
 
@@ -165,7 +154,6 @@ internal sealed class FilledSizeConversion : Conversion {
 	public override string ManagedReturn(string expression) => GeometryConversion.Size.ManagedReturn(expression);
 }
 
-// A color whose default is one of wxWidgets's colors, such as *wxBLACK, which a null color stands for.
 internal sealed class ColorDefaultConversion(string cppDefault) : Conversion {
 	public override string Suffix => ColorConversion.Instance.Suffix;
 

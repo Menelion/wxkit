@@ -2,9 +2,6 @@ using System.Text.RegularExpressions;
 
 namespace WxKit.Generator.Doxygen;
 
-// A few constants are only in wxWidgets's real headers, not its interface headers, though the
-// interface headers use them: wxFONTFAMILY_DEFAULT is wxDEFAULT, for example, which only the
-// deprecated enum in wx/defs.h defines. This reads that enum from the same pinned wxWidgets.
 internal static partial class HeaderConstants {
 	public static Dictionary<string, string> ReadDeprecatedGuiConstants(string defsHeader) {
 		Dictionary<string, string> constants = new(StringComparer.Ordinal);
@@ -14,23 +11,13 @@ internal static partial class HeaderConstants {
 		string previous = "-1";
 		foreach (string entry in body.Split(',', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries)) {
 			string[] parts = entry.Split('=', 2, StringSplitOptions.TrimEntries);
-			// A value without an initializer follows the one before, as in C.
 			constants[parts[0]] = parts.Length == 2 ? parts[1] : $"({previous}) + 1";
 			previous = parts[0];
 		}
 		return constants;
 	}
 
-	// The interface headers sometimes list an enum's values without their initializers, as for
-	// wxTextValidatorStyle's flags, which would then count up from zero. This reads the values of
-	// the enums in the real headers, following C for those without an initializer.
-	//
-	// The real headers also show which constants depend on the platform or the build, which a C#
-	// constant cannot: an enum value inside an #if, or one that follows such a value without an
-	// initializer, as wxCURSOR_ARROWWAIT follows wxGTK's wxCURSOR_DEFAULT, and a #define written
-	// more than one way, as wxTR_DEFAULT_STYLE is for each platform.
-	// The headers of each directory, but not its subdirectories, which hold the ports' own headers,
-	// whose values would differ.
+	// Not their subdirectories, which hold the ports' own headers, whose values differ.
 	public static HeaderValues ReadValues(params string[] includeDirectories) {
 		Dictionary<string, string> values = new(StringComparer.Ordinal);
 		HashSet<string> conditional = new(StringComparer.Ordinal);
@@ -43,7 +30,6 @@ internal static partial class HeaderConstants {
 				if (defines.TryGetValue(name, out string? existing) && existing != value) conditional.Add(name);
 				defines[name] = value;
 			}
-			// Each directive becomes an entry of its own, so the enum's entries can be read in order with them.
 			string marked = DirectivePattern().Replace(text, static directive => $",#{directive.Groups[1].Value},");
 			foreach (Match block in AnyEnumPattern().Matches(marked)) {
 				string previous = "-1";
@@ -60,8 +46,6 @@ internal static partial class HeaderConstants {
 					string value = parts.Length == 2 ? WhitespacePattern().Replace(parts[1], " ") : $"({previous}) + 1";
 					previous = parts[0];
 					if (depth > 0 || (shifted && parts.Length == 1)) conditional.Add(parts[0]);
-					// A value after an #if follows it only until one gives its own value, as
-					// wxID_EDIT = 5030 does, after which the count no longer depends on the platform.
 					shifted = depth > 0 || (shifted && parts.Length == 1);
 					if (values.TryGetValue(parts[0], out string? existing) && existing != value) conditional.Add(parts[0]);
 					values[parts[0]] = value;
@@ -73,8 +57,7 @@ internal static partial class HeaderConstants {
 		return new HeaderValues(values, conditional) { Defines = defines };
 	}
 
-	// The art provider's ids are macros that make strings, which the interface headers only declare
-	// as variables: wxART_MAKE_ART_ID(X) is "X", and wxART_MAKE_CLIENT_ID(X) is "X_C".
+	// The interface headers declare the art ids only as variables.
 	public static Dictionary<string, string> ReadArtIds(string artProviderHeader) {
 		Dictionary<string, string> ids = new(StringComparer.Ordinal);
 		foreach (Match match in ArtIdPattern().Matches(File.ReadAllText(artProviderHeader))) {
@@ -102,12 +85,9 @@ internal static partial class HeaderConstants {
 	[GeneratedRegex(@"^[ \t]*#[ \t]*define[ \t]+(wx\w+)\b(?!\()[ \t]+(.+?)[ \t]*\r?$", RegexOptions.Multiline)]
 	private static partial Regex DefinePattern();
 
-	// A backslash at the end of a line continues it, in a macro or, as for wxEVT_CATEGORY_ALL, an initializer.
 	[GeneratedRegex(@"\\[ \t]*\r?\n")]
 	private static partial Regex ContinuationPattern();
 
-	// wxWidgets's constants, such as wxID_OK, the key codes, such as WXK_LEFT, and the few that mix
-	// cases, such as wxLayout_RightToLeft.
 	[GeneratedRegex(@"^(?:wx|WX)\w+$")]
 	private static partial Regex IdentifierPattern();
 

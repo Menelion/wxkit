@@ -3,18 +3,15 @@ using System.Xml.Linq;
 
 namespace WxKit.Generator.Doxygen;
 
-// Reads Doxygen's XML of the wxWidgets interface headers. The style and event tables are not
-// Doxygen constructs: wxWidgets writes them with aliases that come out as a heading followed by a
-// list, so they are read from each class's description in document order.
+// The style and event tables aren't Doxygen constructs, only a heading and a list, so they are
+// read from each class's description in order.
 internal static partial class DoxygenReader {
 	private const string StylesHeading = "Styles";
 	private const string EventsHeadingPrefix = "Events ";
 	private const string Etcetera = "etc.";
 
-	// Abbreviations a sentence goes on after.
 	private static readonly string[] Abbreviations = ["e.g.", "i.e."];
 
-	// What Doxygen nests in a paragraph that isn't one of its sentences, such as a remark or a list.
 	private static readonly HashSet<string> BlockElements = new(StringComparer.Ordinal) { "simplesect", "parameterlist", "itemizedlist", "orderedlist", "programlisting", "table", "xrefsect", "heading" };
 
 	public static DoxygenApi Read(string directory) {
@@ -29,16 +26,11 @@ internal static partial class DoxygenReader {
 			string kind = (string)compound.Attribute("kind")!;
 			if (kind is not ("class" or "struct" or "file" or "group")) continue;
 			XElement definition = XDocument.Load(Path.Combine(directory, (string)compound.Attribute("refid")! + ".xml")).Root!.Element("compounddef")!;
-			// Event types are variables: the common ones in a group of their own, and a control's in
-			// its own header, such as wxEVT_TEXT in textctrl.h. Each is kept with the header that
-			// declares it, which the shim has to include to use it.
 			foreach (XElement variable in definition.Descendants("memberdef").Where(static member => (string?)member.Attribute("kind") == "variable")) {
 				string name = (string)variable.Element("name")!;
 				string? file = (string?)variable.Element("location")?.Attribute("file");
 				if (name.StartsWith("wxEVT_", StringComparison.Ordinal) && file is not null && file.StartsWith("interface/", StringComparison.Ordinal)) eventTypes.TryAdd(name, file["interface/".Length..]);
 			}
-			// Functions outside any class, such as wxBell, defined in a group of related functions, such
-			// as the dialog functions, or in their header's own file. A file refers to those its groups define.
 			if (kind is "group" or "file") {
 				foreach (XElement function in definition.Elements("sectiondef").Where(static section => (string?)section.Attribute("kind") == "func").Elements("memberdef")) {
 					if (!functionIds.Add((string)function.Attribute("id")!)) continue;
@@ -51,7 +43,7 @@ internal static partial class DoxygenReader {
 			ReadConstants(definition, constants, enums, kind == "file" ? null : (string)definition.Element("compoundname")!);
 			if (kind == "file") continue;
 			DoxygenClass read = ReadClass(definition);
-			// A class documented twice, which wxWidgets does for a few platform-specific ones, keeps its first entry.
+			// wxWidgets documents a few platform-specific classes twice; the first entry wins.
 			classes.TryAdd(read.Name, read);
 		}
 		return new DoxygenApi(classes, constants, eventTypes, enums) {
@@ -76,10 +68,9 @@ internal static partial class DoxygenReader {
 	private static DoxygenMember ReadMember(XElement member) {
 		List<DoxygenParameter> parameters = [];
 		foreach (XElement parameter in member.Elements("param")) {
-			// Doxygen gives an array parameter's brackets apart from its type, as in wxMenu* menus[]. They
-			// stay part of the type, which no conversion accepts, so the parameter is not bound as a pointer.
+			// Doxygen gives an array's brackets apart from its type. They stay on it, so no conversion binds
+			// the parameter as a pointer.
 			string type = Text(parameter.Element("type")) + (parameter.Element("array") is XElement array ? " " + array.Value : string.Empty);
-			// A parameter list of just "void" has no parameters.
 			if (type == "void" && parameter.Element("declname") is null) continue;
 			XElement? defaultValue = parameter.Element("defval");
 			parameters.Add(new DoxygenParameter(type, (string?)parameter.Element("declname") ?? $"arg{parameters.Count}", defaultValue is null ? null : Text(defaultValue)));
@@ -116,8 +107,6 @@ internal static partial class DoxygenReader {
 					eventClass = null;
 					inList = false;
 					break;
-				// The sentence before an event list names the class its handlers receive, when they
-				// all receive the same one. An entry can name its own, which the entry itself reads.
 				case "ref" when !inList && section.StartsWith(EventsHeadingPrefix, StringComparison.Ordinal) && eventClass is null && EventClassPattern().IsMatch(element.Value):
 					eventClass = element.Value;
 					break;
@@ -129,8 +118,7 @@ internal static partial class DoxygenReader {
 					break;
 				case "listitem" when section.StartsWith(EventsHeadingPrefix, StringComparison.Ordinal):
 					if (ReadEntry(element) is (string macro, string about)) {
-						// The event type the macro is named after, rather than another the entry mentions, as
-						// EVT_TREE_ITEM_MENU's suggests wxEVT_CONTEXT_MENU before giving its own.
+						// The type the macro is named after, since EVT_TREE_ITEM_MENU's entry mentions wxEVT_CONTEXT_MENU first.
 						string named = "wx" + macro.Split('(')[0].Trim();
 						List<string> eventTypes = [.. element.Descendants("computeroutput").Select(static code => Normalize(code.Value)).Where(static code => code.StartsWith("wxEVT_", StringComparison.Ordinal))];
 						string? eventType = eventTypes.Contains(named) ? named : eventTypes.FirstOrDefault();
@@ -143,8 +131,6 @@ internal static partial class DoxygenReader {
 		return (styles, events);
 	}
 
-	// A table entry reads "NAME: what it does", or "EVT_NAME(id, func): what it does", and can end
-	// with the version of wxWidgets that added it, which isn't what it does.
 	private static (string Name, string Text)? ReadEntry(XElement item) {
 		string text = Normalize(string.Concat(item.DescendantNodes().OfType<XText>().Where(static node => !node.Ancestors("simplesect").Any(static section => (string?)section.Attribute("kind") == "since")).Select(static node => node.Value)));
 		int colon = text.IndexOf("):", StringComparison.Ordinal) is int call and >= 0 ? call + 1 : text.IndexOf(':');
@@ -159,7 +145,6 @@ internal static partial class DoxygenReader {
 				constants.TryAdd((string)member.Element("name")!, Normalize(initializer.Value));
 			} else if (kind == "enum") {
 				string enumName = (string)member.Element("name")!;
-				// An anonymous enum only holds constants, which the loop below still reads.
 				if (enumName.Length > 0 && !enumName.StartsWith('@')) {
 					string qualified = owner is null ? enumName : $"{owner}::{enumName}";
 					DoxygenEnum read = new(enumName, [.. member.Elements("enumvalue").Select(static value => new DoxygenEnumValue((string)value.Element("name")!, Brief(value)))]) {
@@ -168,7 +153,6 @@ internal static partial class DoxygenReader {
 					enums.TryAdd(enumName, read);
 					if (owner is not null) enums.TryAdd(qualified, read);
 				}
-				// Values without an initializer follow the one before, as in C.
 				string previous = "-1";
 				foreach (XElement value in member.Elements("enumvalue")) {
 					string name = (string)value.Element("name")!;
@@ -180,11 +164,8 @@ internal static partial class DoxygenReader {
 		}
 	}
 
-	// wxWidgets' Doxyfile takes a comment's first sentence as its brief, and Doxygen ends the sentence
-	// at the first full stop before a space, even one of "e.g." or "i.e.", as in "Reparents the
-	// window, i.e. the window will be removed from its current parent window (e.g.", and starts the
-	// detailed description with the rest of it. The brief takes the rest back, up to where the
-	// sentence ends.
+	// Doxygen ends a brief at the first full stop before a space, even in "e.g.", and puts the rest
+	// in the details, so it is taken back.
 	internal static string Brief(XElement element) {
 		string brief = Text(element.Element("briefdescription"));
 		if (!IsCutShort(brief, out bool always) || element.Element("detaileddescription")?.Element("para") is not XElement next) return brief;
@@ -193,8 +174,6 @@ internal static partial class DoxygenReader {
 		return $"{brief} {FirstSentence(rest)}";
 	}
 
-	// "etc." can end a sentence too, so a brief ending with it is only cut short when what follows
-	// it starts in lowercase.
 	private static bool IsCutShort(string brief, out bool always) {
 		always = Abbreviations.Any(abbreviation => EndsWithWord(brief, abbreviation));
 		return always || EndsWithWord(brief, Etcetera);
@@ -202,7 +181,6 @@ internal static partial class DoxygenReader {
 
 	private static bool EndsWithWord(string text, string word) => text.EndsWith(word, StringComparison.Ordinal) && (text.Length == word.Length || !char.IsLetter(text[^(word.Length + 1)]));
 
-	// The text up to the first full stop that ends a sentence, or all of it when none does.
 	internal static string FirstSentence(string text) {
 		for (int index = text.IndexOf('.', StringComparison.Ordinal); index >= 0; index = text.IndexOf('.', index + 1)) {
 			if (index + 1 < text.Length && !char.IsWhiteSpace(text[index + 1])) continue;

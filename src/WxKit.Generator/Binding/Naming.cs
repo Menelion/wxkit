@@ -4,11 +4,8 @@ using System.Text.RegularExpressions;
 
 namespace WxKit.Generator.Binding;
 
-// The rules that turn wxWidgets names into .NET ones.
 internal static partial class Naming {
-	// British spellings wxWidgets uses, and the .NET ones WxKit uses instead, by whole word.
-	// Each table is filled with Add, which throws on a duplicate key, rather than with the
-	// indexer, which would let a later entry replace an earlier one unnoticed.
+	// Filled with Add, which throws on a duplicate key, where the indexer would silently replace it.
 	private static readonly Dictionary<string, string> Respellings = new(StringComparer.Ordinal) {
 		{ "Centre", "Center" },
 		{ "Colour", "Color" },
@@ -17,22 +14,18 @@ internal static partial class Naming {
 		{ "Cancelled", "Canceled" },
 		{ "Greyscale", "Grayscale" },
 		{ "Colourise", "Colorize" },
-		// Words wxWidgets spells two ways, spelled one way: as the class is, or as .NET does.
 		{ "Scrollbar", "ScrollBar" },
 		{ "Scrollbars", "ScrollBars" },
 		{ "Filename", "FileName" },
 		{ "Filenames", "FileNames" },
 		{ "Autoscroll", "AutoScroll" },
-		// Abbreviations .NET spells out, as in PreviousSibling.
 		{ "Prev", "Previous" },
 		{ "Cols", "Columns" },
 		{ "Freq", "Frequency" },
 		{ "Phys", "Physical" },
-		// A misspelling.
 		{ "Resizeable", "Resizable" },
 	};
 
-	// Words that wxWidgets writes run together in upper case, so they cannot be split on their own.
 	private static readonly Dictionary<string, string> CompoundWords = new(StringComparer.Ordinal) {
 		{ "MULTILINE", "MultiLine" },
 		{ "CHECKBOX", "CheckBox" },
@@ -43,7 +36,6 @@ internal static partial class Naming {
 		{ "DONTWRAP", "DontWrap" },
 		{ "CHARWRAP", "CharWrap" },
 		{ "WORDWRAP", "WordWrap" },
-		// The pickers, their styles, and their events.
 		{ "COLOURPICKER", "ColorPicker" },
 		{ "FILEPICKER", "FilePicker" },
 		{ "DIRPICKER", "DirPicker" },
@@ -52,13 +44,11 @@ internal static partial class Naming {
 		{ "FONTDESC", "FontDescription" },
 		{ "USEFONT", "UseFont" },
 		{ "STATUSITEM", "StatusItem" },
-		// The mouse buttons, as keys.
 		{ "LBUTTON", "LeftButton" },
 		{ "RBUTTON", "RightButton" },
 		{ "MBUTTON", "MiddleButton" },
 		{ "NUMLOCK", "NumLock" },
 		{ "ALTGR", "AltGr" },
-		// The system colors, which run their words together as Windows's COLOR_ constants do.
 		{ "ACTIVECAPTION", "ActiveCaption" },
 		{ "INACTIVECAPTION", "InactiveCaption" },
 		{ "INACTIVECAPTIONTEXT", "InactiveCaptionText" },
@@ -92,7 +82,6 @@ internal static partial class Naming {
 		{ "LISTBOXHIGHLIGHTTEXT", "ListBoxHighlightText" },
 		{ "GRIDLINES", "GridLines" },
 		{ "CONTEXTHELP", "ContextHelp" },
-		// The scroll events.
 		{ "SCROLLWIN", "ScrollWin" },
 		{ "LINEUP", "LineUp" },
 		{ "LINEDOWN", "LineDown" },
@@ -100,7 +89,6 @@ internal static partial class Naming {
 		{ "PAGEDOWN", "PageDown" },
 		{ "THUMBTRACK", "ThumbTrack" },
 		{ "THUMBRELEASE", "ThumbRelease" },
-		// The full screen styles and the update UI flags.
 		{ "FULLSCREEN", "FullScreen" },
 		{ "NOMENUBAR", "NoMenuBar" },
 		{ "NOTOOLBAR", "NoToolBar" },
@@ -116,7 +104,6 @@ internal static partial class Naming {
 		{ "3D", "ThreeD" },
 		{ "3DSASH", "ThreeDSash" },
 		{ "DATAVIEW", "DataView" },
-		// So do the standard ids.
 		{ "SAVEAS", "SaveAs" },
 		{ "SELECTALL", "SelectAll" },
 		{ "LARGEICONS", "LargeIcons" },
@@ -129,14 +116,12 @@ internal static partial class Naming {
 		{ "NOTOALL", "NoToAll" },
 		{ "CDROM", "CdRom" },
 		{ "HARDDISK", "HardDisk" },
-		// The find dialog's flags and styles run theirs together too.
 		{ "MATCHCASE", "MatchCase" },
 		{ "WHOLEWORD", "WholeWord" },
 		{ "REPLACEDIALOG", "ReplaceDialog" },
 		{ "NOUPDOWN", "NoUpDown" },
 		{ "NOMATCHCASE", "NoMatchCase" },
 		{ "NOWHOLEWORD", "NoWholeWord" },
-		// The accessibility roles, states, and events run their words together.
 		{ "BUTTONDROPDOWN", "ButtonDropDown" },
 		{ "BUTTONDROPDOWNGRID", "ButtonDropDownGrid" },
 		{ "BUTTONMENU", "ButtonMenu" },
@@ -213,13 +198,11 @@ internal static partial class Naming {
 		{ "HELPCHANGE", "HelpChange" },
 		{ "DEFACTIONCHANGE", "DefaultActionChange" },
 		{ "ACCELERATORCHANGE", "AcceleratorChange" },
-		// Words in enum members that the headers run together.
 		{ "TASKBAR", "TaskBar" },
 		// UI stays in upper case, as in UpdateUIEventArgs.
 		{ "UI", "UI" },
 		{ "DROPHILITED", "DropHighlighted" },
 		{ "FIXEDPITCH", "FixedPitch" },
-		// A list item state of no state, which is what a flags enum calls None.
 		{ "DONTCARE", "None" },
 		{ "GRADIENTCENTRE", "GradientCenter" },
 		{ "COLOURONWHITE", "ColorOnWhite" },
@@ -288,7 +271,6 @@ internal static partial class Naming {
 		{ "12X11", "Standard12x11" },
 		{ "15X11", "Standard15x11" },
 		{ "9X11", "Standard9x11" },
-		// The Mac's font encodings, and its cursor files.
 		{ "MACARABIC", "MacArabic" },
 		{ "MACARABICEXT", "MacArabicExt" },
 		{ "MACARMENIAN", "MacArmenian" },
@@ -330,7 +312,6 @@ internal static partial class Naming {
 		{ "MACTURKISH", "MacTurkish" },
 		{ "MACVIETNAMESE", "MacVietnamese" },
 		{ "MACCURSOR", "MacCursor" },
-		// Abbreviations, spelled out as the rest are.
 		{ "SB", "ScrollBar" },
 		{ "HORIZ", "Horizontal" },
 		{ "HORZ", "Horizontal" },
@@ -353,7 +334,6 @@ internal static partial class Naming {
 		{ "winid", "id" },
 		{ "colFg", "foreground" },
 		{ "colBg", "background" },
-		// Hungarian and abbreviated names, spelled out, and one name for one thing.
 		{ "bCase", "caseSensitive" },
 		{ "sa", "startAngle" },
 		{ "ea", "endAngle" },
@@ -436,9 +416,6 @@ internal static partial class Naming {
 		{ "idx", "index" },
 		{ "w", "width" },
 		{ "h", "height" },
-		// One name for one thing across classes: an alignment, an image's index, a page, a
-		// hot key's id, a file's name, a value to convert, a string, whether to turn something on,
-		// and whether a box is checked, which as checked would be a keyword.
 		{ "align", "alignment" },
 		{ "imageId", "image" },
 		{ "pageId", "page" },
@@ -450,8 +427,6 @@ internal static partial class Naming {
 		{ "checked", "isChecked" },
 	};
 
-	// What the common events are called, in the way .NET names events. An event the table leaves
-	// out is named after its macro, as EVT_TEXT_ENTER becomes TextEnter.
 	private static readonly Dictionary<string, string> EventNames = new(StringComparer.Ordinal) {
 		{ "EVT_ACTIVATE", "Activated" },
 		{ "EVT_CHILD_FOCUS", "ChildFocused" },
@@ -476,7 +451,6 @@ internal static partial class Naming {
 		{ "EVT_SYS_COLOUR_CHANGED", "SystemColorsChanged" },
 		{ "EVT_TEXT_MAXLEN", "MaxLengthReached" },
 		{ "EVT_TEXT_URL", "UrlClicked" },
-		// The controls' own events.
 		{ "EVT_CHECKBOX", "CheckedChanged" },
 		{ "EVT_CHECKLISTBOX", "ItemCheckedChanged" },
 		{ "EVT_CHOICE", "SelectionChanged" },
@@ -485,7 +459,6 @@ internal static partial class Naming {
 		{ "EVT_COMBOBOX_CLOSEUP", "DropDownClosed" },
 		{ "EVT_COMBOBOX_DROPDOWN", "DropDownOpened" },
 		{ "EVT_HYPERLINK", "Click" },
-		// A control's events don't repeat its name, so wxListCtrl's EVT_LIST_ITEM_SELECTED is ItemSelected.
 		{ "EVT_LIST_BEGIN_DRAG", "BeginDrag" },
 		{ "EVT_LIST_BEGIN_RDRAG", "BeginRightDrag" },
 		{ "EVT_LIST_BEGIN_LABEL_EDIT", "BeginLabelEdit" },
@@ -618,9 +591,6 @@ internal static partial class Naming {
 	/// <summary>A method or property name, respelled. A leading digit is spelled out, as Get3StateValue gives ThreeStateValue.</summary>
 	public static string Member(string name) => Singular(Acronyms(Respell(name.Length > 0 && char.IsDigit(name[0]) ? Digits[name[0] - '0'] + name[1..] : name)));
 
-	// A count or an order of things names them in the singular, as .NET does in Count and
-	// ItemCount, so GetFieldsCount is FieldCount and GetColumnsOrder is ColumnOrder. A word ending
-	// in ss, us, or is, such as Status, isn't a plural.
 	private static string Singular(string name) => PluralBeforeCount().Replace(name, string.Empty);
 
 	[GeneratedRegex("(?<=[a-z])(?<![sui])s(?=(Count|Order)$)")]
@@ -630,7 +600,6 @@ internal static partial class Naming {
 
 	public static string Parameter(string name) {
 		string renamed = ParameterNames.GetValueOrDefault(name, name);
-		// A snake_case name, such as model_column, becomes modelColumn.
 		if (renamed.Contains('_', StringComparison.Ordinal)) renamed = string.Concat(renamed.Split('_', StringSplitOptions.RemoveEmptyEntries).Select(static (word, index) => index == 0 ? word : char.ToUpperInvariant(word[0]) + word[1..]));
 		string pascal = Acronyms(Respell(char.ToUpperInvariant(renamed[0]) + renamed[1..]));
 		string camel = char.ToLowerInvariant(pascal[0]) + pascal[1..];
@@ -647,8 +616,6 @@ internal static partial class Naming {
 	/// </summary>
 	public static string EventType(string constant) => EventTypeNames.TryGetValue(constant, out string? name) ? name : Words(string.Join('_', constant["wxEVT_".Length..].Split('_').Select(static word => EventTypeWords.GetValueOrDefault(word, word))));
 
-	// Event types named for what wxWidgets does, rather than for what happened, named as their
-	// events are. The shim's functions keep these names, so they stay as they are.
 	private static readonly Dictionary<string, string> EventTypeNames = new(StringComparer.Ordinal) {
 		{ "wxEVT_SET_FOCUS", "GotFocus" },
 		{ "wxEVT_KILL_FOCUS", "LostFocus" },
@@ -672,7 +639,6 @@ internal static partial class Naming {
 		{ "SEL", "SELECTION" },
 		{ "COL", "COLUMN" },
 		{ "POS", "POSITION" },
-		// Words wxWidgets runs together in some event types, such as wxEVT_DIRCTRL_FILEACTIVATED.
 		{ "DIRCTRL", "GenericDirCtrl" },
 		{ "FILECTRL", "FILE_CTRL" },
 		{ "TREELIST", "TREE_LIST" },
@@ -692,7 +658,6 @@ internal static partial class Naming {
 		{ "MAXLEN", "MAX_LENGTH" },
 		{ "GETTOOLTIP", "GET_TOOL_TIP" },
 		{ "NEWWINDOW", "NEW_WINDOW" },
-		// Controls, spelled as their classes are.
 		{ "CHECKLISTBOX", "CheckListBox" },
 		{ "COLLAPSIBLEPANE", "CollapsiblePane" },
 		{ "RADIOBOX", "RadioBox" },
@@ -702,7 +667,6 @@ internal static partial class Naming {
 		{ "WEBVIEW", "WebView" },
 		{ "TASKBAR", "TaskBar" },
 		{ "STC", "StyledText" },
-		// The styled text control's, which Scintilla runs together.
 		{ "AUTOCOMP", "AutoComp" },
 		{ "CALLTIP", "CALL_TIP" },
 		{ "CHARADDED", "CHAR_ADDED" },
@@ -727,8 +691,6 @@ internal static partial class Naming {
 	public static string Style(string constant, string? sharedPrefix, string className) {
 		string[] words = constant[2..].Split('_', StringSplitOptions.RemoveEmptyEntries);
 		string classWord = Type(className).ToUpperInvariant();
-		// A style borrowed from another control, such as a combo box's wxTE_PROCESS_ENTER, loses that
-		// control's prefix too.
 		if (words.Length > 1 && (words[0] == sharedPrefix || words[0] == classWord || BorrowedStylePrefixes.Contains(words[0]))) words = words[1..];
 		if (words is ["DEFAULT", .., "STYLE"]) return "Default";
 		return Words(string.Join('_', words));
@@ -756,16 +718,12 @@ internal static partial class Naming {
 				result.Append(compound);
 				continue;
 			}
-			// A word already in mixed case, such as RightToLeft in wxLayout_RightToLeft, keeps its own
-			// casing. A leading digit is spelled out, since an identifier cannot start with one, but
-			// only at the start, so ZOOM_100 is Zoom100.
 			string rest = word.Any(char.IsLower) ? word[1..] : word[1..].ToLower(CultureInfo.InvariantCulture);
 			if (char.IsDigit(word[0]) && result.Length == 0) {
 				result.Append(Digits[word[0] - '0']);
 				if (rest.Length > 0) result.Append(char.ToUpperInvariant(rest[0])).Append(rest[1..]);
 				continue;
 			}
-			// A number after a number keeps the underscore between them, so ISO8859_10 is Iso8859_10.
 			if (char.IsDigit(word[0]) && char.IsDigit(result[^1])) result.Append('_');
 			result.Append(char.ToUpperInvariant(word[0])).Append(rest);
 		}
@@ -788,7 +746,6 @@ internal static partial class Naming {
 			}
 			int end = index;
 			while (end < identifier.Length && char.IsUpper(identifier[end])) end++;
-			// The last capital of a run that a lowercase letter follows starts the next word.
 			int acronymEnd = end < identifier.Length && char.IsLower(identifier[end]) && end - index > 1 ? end - 1 : end;
 			string run = identifier[index..acronymEnd];
 			result.Append(run.Length >= 3 || run == "OK" ? run[0] + run[1..].ToLower(CultureInfo.InvariantCulture) : run);

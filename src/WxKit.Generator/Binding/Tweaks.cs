@@ -2,9 +2,6 @@ using WxKit.Generator.Doxygen;
 
 namespace WxKit.Generator.Binding;
 
-// The decisions the XML cannot make on its own: which classes and members to bind, what to call
-// events, which getters and setters form a property, and which types a number really has. Every
-// name a tweak gives is checked against the XML, so a tweak cannot quietly go stale.
 internal sealed class Tweaks {
 	private readonly Dictionary<string, ClassTweak> _classes = new(StringComparer.Ordinal);
 

@@ -1,7 +1,5 @@
 namespace WxKit.Generator.Doxygen;
 
-// What Doxygen says about the wxWidgets interface headers, before any decision about binding it.
-
 /// <param name="EventTypes">Every wxEVT_ constant the headers declare, and the header that declares it, such as wx/textctrl.h.</param>
 /// <param name="Enums">Every enum, by its name and, for one inside a class, also by Class::Name.</param>
 internal sealed record DoxygenApi(IReadOnlyDictionary<string, DoxygenClass> Classes, IReadOnlyDictionary<string, string> Constants, IReadOnlyDictionary<string, string> EventTypes, IReadOnlyDictionary<string, DoxygenEnum> Enums) {
@@ -63,5 +61,4 @@ internal sealed record DoxygenParameter(string Type, string Name, string? Defaul
 
 internal sealed record DoxygenStyle(string Name, string Description);
 
-// An entry in a class's event table, such as EVT_BUTTON, which sends wxEVT_BUTTON as a wxCommandEvent.
 internal sealed record DoxygenEvent(string Macro, string? EventType, string? EventClass, string Description);

@@ -1,7 +1,5 @@
 namespace WxKit.Generator.Binding;
 
-// A pointer to a class WxKit wraps, which crosses as the class's handle. One coming back is wrapped
-// in its managed object, which is made if WxKit has not seen the native one before.
 internal sealed class ObjectConversion(BoundClass target) : Conversion {
 	public BoundClass Target { get; } = target;
 
@@ -27,14 +25,11 @@ internal sealed class ObjectConversion(BoundClass target) : Conversion {
 
 	public override IEnumerable<string> InteropArguments(string name, bool nullable) => [nullable ? $"{name} is null ? null : ({Target.Handle.InteropType}*){name}.{Target.Handle.Accessor}" : $"({Target.Handle.InteropType}*){name}.{Target.Handle.Accessor}"];
 
-	// A column or a tool comes back as the one managed object its control keeps for it.
 	public override string ManagedReturn(string expression) => Target.Handle.IsKeptByOwner ? $"{Target.Name}.Wrap({expression})" : $"ObjectRegistry.Wrap<{Target.Name}>({expression})";
 
 	public override bool AcceptsNull => true;
 }
 
-// A wxObject that may or may not be an event handler, such as an event's source. It crosses as
-// itself, and comes back wrapped only when it is a class WxKit wraps.
 internal sealed class AnyObjectConversion : Conversion {
 	public static AnyObjectConversion Instance { get; } = new();
 
@@ -61,9 +56,7 @@ internal sealed class AnyObjectConversion : Conversion {
 	public override string ManagedReturn(string expression) => $"ObjectRegistry.Wrap<EvtHandler>({expression})";
 }
 
-// A value object, such as a font, crosses as a handle to a heap copy the managed side owns. One
-// going in can be null, for the class's empty object; one coming back empty is null. A bundle of
-// bitmaps or icons is made from one, as C++ would convert it.
+// Crosses as a handle to a heap copy the managed side owns.
 internal sealed class ValueConversion(BoundClass target, string? wrapper = null, bool mutable = false) : Conversion {
 	public BoundClass Target { get; } = target;
 
@@ -96,7 +89,6 @@ internal sealed class ValueConversion(BoundClass target, string? wrapper = null,
 	public override bool AcceptsNull => true;
 }
 
-// An object the managed side owns, such as a drawing context, passed by reference or pointer.
 internal sealed class OwnedConversion(BoundClass target, bool byReference) : Conversion {
 	public override string Suffix => target.Name;
 
@@ -125,8 +117,6 @@ internal sealed class OwnedConversion(BoundClass target, bool byReference) : Con
 	public override bool AcceptsNull => !byReference;
 }
 
-// A function that changes its object and returns it, such as wxFont::MakeBold, returns the same
-// managed object, so calls chain.
 internal sealed class SelfConversion(BoundClass owner) : Conversion {
 	public override string Suffix => "Self";
 
@@ -151,7 +141,6 @@ internal sealed class SelfConversion(BoundClass owner) : Conversion {
 	public override string ManagedReturn(string expression) => expression;
 }
 
-// A list of windows, such as a window's children, which comes back as an array of their managed objects.
 internal sealed class WindowListConversion : Conversion {
 	public static WindowListConversion Instance { get; } = new();
 
@@ -178,8 +167,7 @@ internal sealed class WindowListConversion : Conversion {
 	public override string ManagedReturn(string expression) => $"global::WxKit.NativeWindowList.Take({expression})";
 }
 
-// A wxVector<wxBitmapBundle>, such as a tree's images, is a sequence of bitmaps, which cross as an
-// array of their handles that the shim makes bundles of. The bitmaps stay alive for the call.
+// The bitmaps stay alive for the call.
 internal sealed class BitmapListConversion : Conversion {
 	public static BitmapListConversion Instance { get; } = new();
 

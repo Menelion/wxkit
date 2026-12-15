@@ -2,8 +2,6 @@ using WxKit.Generator.Doxygen;
 
 namespace WxKit.Generator.Binding;
 
-// What the generator decided to bind, and how, which the emitters turn into code.
-
 internal sealed record BindingResult(
 	IReadOnlyList<BoundClass> Classes,
 	IReadOnlyList<BoundEventType> EventTypes,

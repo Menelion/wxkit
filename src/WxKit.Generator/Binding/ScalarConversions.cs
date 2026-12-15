@@ -67,8 +67,6 @@ internal sealed class NumberConversion(string suffix, string cType, string cppTy
 
 	public static NumberConversion Long { get; } = new("Long", "int64_t", "long", "long");
 
-	// A long that counts or numbers things, such as a list's items or a text control's positions,
-	// which is an int in the managed API, as .NET's indexes are.
 	public static NumberConversion Index { get; } = new("Int", "int32_t", "long", "int");
 
 	public static NumberConversion Double { get; } = new("Double", "double", "double", "double");
@@ -77,7 +75,6 @@ internal sealed class NumberConversion(string suffix, string cType, string cppTy
 
 	public static NumberConversion Byte { get; } = new("Byte", "uint8_t", "unsigned char", "byte");
 
-	// Data a list keeps with an item, as wxListCtrl::GetItemData gives it, which SetItemData takes as a long.
 	public static NumberConversion ItemData { get; } = new("Long", "int64_t", "wxUIntPtr", "long");
 
 	public override string Suffix => suffix;
@@ -208,7 +205,6 @@ internal sealed class UseSettingConversion(Conversion value) : Conversion {
 	public override bool AcceptsNull => true;
 }
 
-// A wxDateTime is a DateTime in local time, which crosses as its parts. wxInvalidDateTime is null.
 internal sealed class DateTimeConversion : Conversion {
 	public static DateTimeConversion Instance { get; } = new();
 

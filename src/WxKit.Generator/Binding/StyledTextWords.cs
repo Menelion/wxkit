@@ -1,7 +1,5 @@
 namespace WxKit.Generator.Binding;
 
-// The words Scintilla runs together in its constants, such as COMMENTLINE, split as the control's
-// own methods split them, and its commands, each named as the method that does the same.
 internal static class StyledTextWords {
 	public static readonly Dictionary<string, string> Compounds = new(StringComparer.Ordinal) {
 		{ "ADDEDKEY", "AddedKey" },
@@ -471,8 +469,7 @@ internal static class StyledTextWords {
 		{ "ZOOMOUT", "ZoomOut" },
 	};
 
-	// Abbreviations in Scintilla's constants, spelled out, which only the styled text control's
-	// constants use, since another constant may mean something else by them.
+	// Only for the styled text control's constants, since another constant may mean something else by them.
 	public static readonly Dictionary<string, string> Abbreviations = new(StringComparer.Ordinal) {
 		{ "1ST", "First" },
 		{ "ARG", "Argument" },
@@ -493,12 +490,6 @@ internal static class StyledTextWords {
 		{ "VARS", "Variables" },
 	};
 
-	// The short codes Scintilla's lexers give their styles, such as P in SCE_P_WORD, each as the
-	// name of its lexer, as StyledTextLexer has it, so StyledText.PythonWord is a style of
-	// StyledTextLexer.Python. A code that several lexers share is named for the family: C for every
-	// lexer of a language like C's, which is Cpp's, B for the Basics, and H for HTML and XML, whose
-	// embedded scripts are each a code of their own, such as HJ for JavaScript. Codes that are a
-	// lexer's name already, such as LUA, are left as they are.
 	public static readonly Dictionary<string, string> LexerPrefixes = new(StringComparer.Ordinal) {
 		{ "ABL", "Progress" },
 		{ "ASY", "Asymptote" },

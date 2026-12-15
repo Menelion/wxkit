@@ -2,7 +2,6 @@ using WxKit.Generator.Binding;
 
 namespace WxKit.Generator.Emitting;
 
-// Writes the LibraryImport declarations for the generated shim functions, as part of WxKitNative.
 internal static class InteropEmitter {
 	public static string Source(BindingResult result) {
 		CodeWriter writer = new();
@@ -12,7 +11,6 @@ internal static class InteropEmitter {
 			.Line()
 			.Line("namespace WxKit.Interop;")
 			.Line();
-		// A class that isn't a wxObject has a handle of its own type.
 		foreach (BoundClass bound in result.Classes.Where(static bound => !bound.Tweak.IsHandwritten && bound.Handle.IsPlain)) {
 			writer.Line($"/// <summary>A {bound.CppName}, which {bound.Handle.CType}'s functions take.</summary>");
 			writer.Line($"internal struct {bound.Handle.InteropType};").Line();

@@ -1,6 +1,5 @@
 namespace WxKit.Generator.Binding;
 
-// A C++ type as the interface headers write it, such as "const wxString &" or "wxWindow *".
 internal sealed record CppType(string Name, bool IsConst, int Pointers, bool IsReference) {
 	public static CppType Parse(string text) {
 		string spaced = text.Replace("*", " * ").Replace("&", " & ");

@@ -2,10 +2,6 @@ using System.Text.RegularExpressions;
 
 namespace WxKit.Generator.Emitting;
 
-// Writes the LibraryImport declarations for the shim's hand-written functions from wxkit.h, which
-// declares each of them, so the C# side can't disagree with the C side. It also checks that every
-// function the shim's sources define is declared there, and every one declared is defined: the
-// C++ compiler checks that a definition matches its declaration, since the sources include it.
 internal static partial class HeaderInteropEmitter {
 	private static readonly Dictionary<string, string> Numbers = new(StringComparer.Ordinal) {
 		{ "void", "void" },
@@ -26,7 +22,6 @@ internal static partial class HeaderInteropEmitter {
 		{ "char16_t", "char" },
 	};
 
-	// Structs the shim passes by value, which have a C# type of the same layout in WxKit itself.
 	private static readonly Dictionary<string, string> Values = new(StringComparer.Ordinal) {
 		{ "wxk_Point", "Point" },
 		{ "wxk_Size", "Size" },
@@ -57,7 +52,6 @@ internal static partial class HeaderInteropEmitter {
 		string? section = null;
 		string[] lines = text.Split('\n');
 		for (int index = 0; index < lines.Length; index++) {
-			// A section's heading is a comment on a line of its own, with a blank line after it.
 			if (lines[index].StartsWith("// ", StringComparison.Ordinal) && index + 1 < lines.Length && lines[index + 1].Length == 0 && (index == 0 || lines[index - 1].Length == 0)) {
 				section = lines[index];
 				continue;
@@ -85,7 +79,6 @@ internal static partial class HeaderInteropEmitter {
 		return writer.ToString();
 	}
 
-	// wxk_Menu_new is MenuNew: each part after wxk_ begins with a capital.
 	private static string ManagedName(string name) => string.Concat(name["wxk_".Length..].Split('_').Select(static part => char.ToUpperInvariant(part[0]) + part[1..]));
 
 	private static void Check(HashSet<string> declared, IEnumerable<string> sources) {
@@ -101,8 +94,6 @@ internal static partial class HeaderInteropEmitter {
 		if (unguarded.Count > 0) throw new InvalidOperationException($"The shim's functions call into C++ outside wxk::Guard, so an exception would end the process rather than reach .NET: {string.Join(", ", unguarded)}. Run the call in Guard, or put a line before the function that begins \"// Can't throw:\" and says why.");
 	}
 
-	// A function whose body calls something, other than through Guard, unless the line before it says
-	// why it can't throw. A body that only stores, returns, or deletes a struct of WxKit's own is fine.
 	private static IEnumerable<string> Unguarded(string source) {
 		foreach (Match definition in Body().Matches(source)) {
 			string body = BodyFrom(source, definition.Index + definition.Length);
@@ -114,8 +105,6 @@ internal static partial class HeaderInteropEmitter {
 		}
 	}
 
-	// The text between a function's braces, from just after the opening one, without its comments and
-	// literals, which could hold braces of their own.
 	private static string BodyFrom(string source, int start) {
 		System.Text.StringBuilder body = new();
 		int depth = 1;
@@ -211,7 +200,6 @@ internal static partial class HeaderInteropEmitter {
 	[GeneratedRegex(@"^WXK_FUNCTION\([^)]*\)\s+(?<name>wxk_\w+)\([^{;]*\)\s*noexcept\s*\{", RegexOptions.Multiline)]
 	private static partial Regex Body();
 
-	// A call, which is a name and an opening parenthesis, other than the keywords that look like one.
 	[GeneratedRegex(@"\b(?!if\b|while\b|for\b|return\b|sizeof\b|switch\b|defined\b)[A-Za-z_]\w*\s*\(")]
 	private static partial Regex Call();
 }

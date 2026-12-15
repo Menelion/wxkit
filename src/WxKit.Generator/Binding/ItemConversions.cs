@@ -1,10 +1,5 @@
 namespace WxKit.Generator.Binding;
 
-// An item id that wraps one pointer, as wxTreeItemId and wxDataViewItem do, crosses as that
-// pointer and becomes a value type that holds it, such as TreeItemId. One whose pointer is typed,
-// as wxTreeListItem's is, is made from it after a cast. A tree's item that isn't one, such as the
-// selection when nothing is selected, is null in the managed API. A data view's is an item that
-// isn't valid, since a model makes its own and gives the root as one.
 internal sealed class ItemIdConversion(string managedName, string cppName, string? pointerType = null, bool nullWhenNone = false) : Conversion {
 	public static ItemIdConversion TreeItem { get; } = new("TreeItemId", "wxTreeItemId", nullWhenNone: true);
 
@@ -51,9 +46,7 @@ internal sealed class ItemIdConversion(string managedName, string cppName, strin
 	private string Make(string pointer) => pointerType is null ? $"{cppName}({pointer})" : $"{cppName}(static_cast<{pointerType}>({pointer}))";
 }
 
-// A wxVariant crosses as a handle to one, and is an object in the managed API: null, a string, a
-// bool, a long, a double, or a bitmap, icon, or icon text. One going in is built for the call, and
-// one coming back is read and freed.
+// One going in is built for the call, and one coming back is read and freed.
 internal sealed class VariantConversion : Conversion {
 	public static VariantConversion Instance { get; } = new();
 
@@ -86,11 +79,8 @@ internal sealed class VariantConversion : Conversion {
 	private static string Native(string name) => name.TrimStart('@') + "Native";
 }
 
-// A wxVector<wxVariant>, such as a data view list row's values, is built from the managed values
-// for the call.
-// A wxClientData* or wxTreeItemData*, the data a control keeps with an item, is any object. It
-// crosses as a GCHandle, which the shim wraps in data that frees it when the control deletes it.
-// Only members whose control takes the data, and deletes what it replaces, may use it.
+// Crosses as a GCHandle, which the shim frees when the control deletes the data. Only members whose
+// control takes the data, and deletes what it replaces, may use it.
 internal sealed class ItemDataConversion(string helper) : Conversion {
 	public static ItemDataConversion Client { get; } = new("ToClientData");
 

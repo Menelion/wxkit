@@ -2,7 +2,6 @@ using WxKit.Generator.Binding;
 using WxKit.Generator.Doxygen;
 using WxKit.Generator.Emitting;
 
-// Usage: WxKit.Generator <Doxygen XML directory> <repository root>
 if (args.Length != 2) {
 	Console.Error.WriteLine("Usage: WxKit.Generator <Doxygen XML directory> <repository root>");
 	return 2;
@@ -13,15 +12,12 @@ DoxygenApi read = DoxygenReader.Read(xml);
 // The interface headers use a few constants only the real headers define, such as wxDEFAULT.
 Dictionary<string, string> constants = new(read.Constants);
 foreach ((string name, string value) in HeaderConstants.ReadDeprecatedGuiConstants(Path.Combine(root, "native", "wxWidgets", "include", "wx", "defs.h"))) constants.TryAdd(name, value);
-// The real headers are what the shim compiles against, so their enum values win. The interface
-// headers leave some out, such as wxTextValidatorStyle's flags, and Doxygen cuts others short at a
-// continued line, such as wxEVT_CATEGORY_ALL.
-// The styled text control's headers, in wx/stc, define its constants.
+// The real headers' enum values win: the interface headers leave some out, and Doxygen cuts
+// others short at a continued line.
 string include = Path.Combine(root, "native", "wxWidgets", "include", "wx");
 HeaderValues header = HeaderConstants.ReadValues(include, Path.Combine(include, "stc"));
 foreach ((string name, string value) in header.Values) constants[name] = value;
-// A constant whose value depends on the platform has no one value to give a C# constant, so it is
-// left out, and the C++ default applies where it would have been one.
+// A platform-dependent constant has no one C# value, so the C++ default applies instead.
 foreach (string name in header.Conditional) constants.Remove(name);
 Dictionary<string, string> artIds = HeaderConstants.ReadArtIds(Path.Combine(root, "native", "wxWidgets", "include", "wx", "artprov.h"));
 DoxygenApi api = read with { Constants = constants, StringConstants = artIds, PlatformConstants = header.Conditional, HeaderDefines = header.Defines };
@@ -35,14 +31,11 @@ List<(string Path, string Text)> files = [(Path.Combine(shim, "include", "wxkit_
 string generated = Path.Combine(shim, "generated");
 foreach ((string fileName, string text) in ShimEmitter.Files(result)) files.Add((Path.Combine(generated, fileName), text));
 files.Add((Path.Combine(root, "src", "WxKit", "Interop", "WxKitNative.g.cs"), InteropEmitter.Source(result)));
-// The hand-written functions' imports come from wxkit.h, which declares them, and which every
-// function the shim's sources define has to be declared in.
 string[] handwritten = Directory.GetFiles(Path.Combine(shim, "src"), "*.cpp", SearchOption.AllDirectories);
 files.Add((Path.Combine(root, "src", "WxKit", "Interop", "WxKitNative.Header.g.cs"), HeaderInteropEmitter.Source(Path.Combine(shim, "include", "wxkit.h"), handwritten)));
 foreach ((string fileName, string text) in ManagedEmitter.Files(result)) files.Add((Path.Combine(managed, fileName), text));
 foreach ((string path, string text) in files) Write(path, text);
-// A file for a class no longer bound must not linger, in the shim or in the managed code. Windows'
-// and macOS's file systems ignore case, so a file written over one named with other case is the same.
+// Windows' and macOS's file systems ignore case.
 HashSet<string> written = new(files.Select(static file => Path.GetFullPath(file.Path)), OperatingSystem.IsWindows() || OperatingSystem.IsMacOS() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal);
 foreach (string stale in Directory.GetFiles(generated).Concat(Directory.GetFiles(managed, "*.g.cs")).Where(file => !written.Contains(Path.GetFullPath(file)))) File.Delete(stale);
 int functions = result.Classes.Sum(static bound => bound.Functions.Count());
@@ -52,8 +45,7 @@ Write(report, string.Join('\n', result.Skipped) + "\n");
 Console.WriteLine($"Skipped {result.Skipped.Count} members; see {report}.");
 return 0;
 
-// A file that would not change is left alone, so the native build compiles only what did: the
-// generated headers are in the precompiled header every shim source uses.
+// Unchanged files are left alone, since the generated headers are in every shim source's precompiled header.
 static void Write(string path, string text) {
 	text = text.ReplaceLineEndings("\n");
 	if (File.Exists(path) && File.ReadAllText(path) == text) return;
