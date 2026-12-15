@@ -2,7 +2,6 @@
 
 #include <wx/progdlg.h>
 #include <wx/tracker.h>
-#include <wx/weakref.h>
 
 namespace {
 
@@ -27,19 +26,38 @@ private:
 // wxMSW's native progress dialog keeps its parent but isn't destroyed with it.
 class ProgressParent final : public wxTrackerNode {
 public:
-	explicit ProgressParent(wxProgressDialog* dialog) : _dialog(dialog) {}
+	ProgressParent(wxWindow* parent, wxProgressDialog* dialog) : _parent(parent), _dialog(dialog), _watch(*this) {
+		parent->AddNode(this);
+		dialog->AddNode(&_watch);
+	}
 
 	void OnObjectDestroy() override {
 		// SetTopParent is protected.
 		struct Access : wxProgressDialog {
 			static void Forget(wxProgressDialog& dialog) { (dialog.*(&Access::SetTopParent))(nullptr); }
 		};
-		if (_dialog) Access::Forget(*_dialog);
+		Access::Forget(*_dialog);
+		_dialog->RemoveNode(&_watch);
 		delete this;
 	}
 
 private:
-	wxWeakRef<wxProgressDialog> _dialog;
+	class DialogWatch final : public wxTrackerNode {
+	public:
+		explicit DialogWatch(ProgressParent& owner) : _owner(owner) {}
+
+		void OnObjectDestroy() override {
+			_owner._parent->RemoveNode(&_owner);
+			delete &_owner;
+		}
+
+	private:
+		ProgressParent& _owner;
+	};
+
+	wxWindow* _parent;
+	wxProgressDialog* _dialog;
+	DialogWatch _watch;
 };
 #endif
 
@@ -56,7 +74,7 @@ WXK_FUNCTION(void) wxk_ProgressDialog_WatchParent(wxk_Window* dialog) noexcept {
 	wxk::Guard([&] {
 #ifdef __WXMSW__
 		auto* const progress = static_cast<wxProgressDialog*>(wxk::Unwrap(dialog));
-		if (wxWindow* const parent = progress->GetParent()) parent->AddNode(new ProgressParent(progress));
+		if (wxWindow* const parent = progress->GetParent()) new ProgressParent(parent, progress);
 #else
 		(void)dialog;
 #endif
