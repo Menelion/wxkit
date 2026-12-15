@@ -13,6 +13,11 @@ internal static unsafe class GuiThreadRelease {
 
 	internal static void DecRef(WxkDataViewModel* model) => Release((nint)model, isModel: true);
 
+	internal static void Reset() {
+		Pending.Clear();
+		Volatile.Write(ref _posted, 0);
+	}
+
 	private static void Release(nint native, bool isModel) {
 		if (Application.IsGuiThread) {
 			Run(native, isModel);
