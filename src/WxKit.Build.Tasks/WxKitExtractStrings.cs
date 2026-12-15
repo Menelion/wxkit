@@ -536,7 +536,7 @@ public sealed class Lexer {
 				if (character == '/' && Peek(1) == '/') return LineComment(2);
 				if (character == '/' && Peek(1) == '*') return BlockComment("/*", "*/", false);
 				if (character == '\'') return CSharpChar(line, column);
-				if (character == '"' || ((character == '@' || character == '$') && IsCSharpStringPrefix())) return CSharpString(line, column);
+				if (character == '"' || ((character == '@' || character == '$') && IsStringPrefix())) return StringLiteral(line, column);
 				if (character == '@' && IsIdentifierStart(Peek(1))) {
 					Advance();
 					return Identifier(line, column);
@@ -546,7 +546,7 @@ public sealed class Lexer {
 				if (character == '/' && Peek(1) == '/') return LineComment(2);
 				if (character == '(' && Peek(1) == '*' && Peek(2) != ')') return BlockComment("(*", "*)", true);
 				if (character == '\'') return FSharpChar(line, column);
-				if (character == '"' || ((character == '@' || character == '$') && IsFSharpStringPrefix())) return FSharpString(line, column);
+				if (character == '"' || ((character == '@' || character == '$') && IsStringPrefix())) return StringLiteral(line, column);
 				if (character == '`' && Peek(1) == '`') {
 					int end = _source.IndexOf("``", _index + 2, StringComparison.Ordinal);
 					string name = end < 0 ? string.Empty : _source.Substring(_index + 2, end - _index - 2);
@@ -613,7 +613,7 @@ public sealed class Lexer {
 			}
 			if (nests && Current == '"') {
 				int stringStart = _index;
-				FSharpString(_line, Column);
+				StringLiteral(_line, Column);
 				text.Append(_source, stringStart, _index - stringStart);
 				continue;
 			}
@@ -642,17 +642,17 @@ public sealed class Lexer {
 		return new Token(TokenKind.Other, string.Empty, line, column);
 	}
 
-	private bool IsCSharpStringPrefix() {
+	private bool IsStringPrefix() {
 		int index = _index;
 		while (index < _source.Length && (_source[index] == '$' || _source[index] == '@')) index++;
 		return index < _source.Length && _source[index] == '"' && index > _index;
 	}
 
-	private Token CSharpString(int line, int column) {
+	private Token StringLiteral(int line, int column) {
 		List<List<Token>> outer = _holes;
 		_holes = new List<List<Token>>();
 		try {
-			return CSharpStringIn(line, column);
+			return _language == SourceLanguage.FSharp ? FSharpStringIn(line, column) : CSharpStringIn(line, column);
 		} finally {
 			_holes = outer;
 		}
@@ -700,20 +700,7 @@ public sealed class Lexer {
 				break;
 			}
 			if (character == '\n' && !fsharp) break;
-			if (holeBraces > 0 && character == '{') {
-				if (Peek(1) == '{') {
-					AdvanceTo(_index + 2);
-					text.Append('{');
-					continue;
-				}
-				SkipHole(holeBraces);
-				continue;
-			}
-			if (holeBraces > 0 && character == '}' && Peek(1) == '}') {
-				AdvanceTo(_index + 2);
-				text.Append('}');
-				continue;
-			}
+			if (BracedHole(holeBraces, text)) continue;
 			if (character == '\\') {
 				text.Append(Escape(fsharp));
 				continue;
@@ -799,20 +786,7 @@ public sealed class Lexer {
 				Advance();
 				break;
 			}
-			if (holeBraces > 0 && character == '{') {
-				if (Peek(1) == '{') {
-					AdvanceTo(_index + 2);
-					text.Append('{');
-					continue;
-				}
-				SkipHole(holeBraces);
-				continue;
-			}
-			if (holeBraces > 0 && character == '}' && Peek(1) == '}') {
-				AdvanceTo(_index + 2);
-				text.Append('}');
-				continue;
-			}
+			if (BracedHole(holeBraces, text)) continue;
 			if (character != '\r') text.Append(character);
 			Advance();
 		}
@@ -836,13 +810,7 @@ public sealed class Lexer {
 				AdvanceTo(_index + Count('"'));
 				break;
 			}
-			if (dollars > 0 && Current == '{' && Count('{') >= dollars) {
-				int braces = Count('{');
-				text.Append('{', braces - dollars);
-				AdvanceTo(_index + braces - dollars);
-				SkipHole(dollars);
-				continue;
-			}
+			if (DollarHole(dollars, text)) continue;
 			if (Current != '\r') text.Append(Current);
 			Advance();
 		}
@@ -902,22 +870,6 @@ public sealed class Lexer {
 		return new Token(TokenKind.Punctuation, "'", line, column);
 	}
 
-	private bool IsFSharpStringPrefix() {
-		int index = _index;
-		while (index < _source.Length && (_source[index] == '$' || _source[index] == '@')) index++;
-		return index < _source.Length && _source[index] == '"' && index > _index;
-	}
-
-	private Token FSharpString(int line, int column) {
-		List<List<Token>> outer = _holes;
-		_holes = new List<List<Token>>();
-		try {
-			return FSharpStringIn(line, column);
-		} finally {
-			_holes = outer;
-		}
-	}
-
 	private Token FSharpStringIn(int line, int column) {
 		int dollars = 0;
 		bool verbatim = false;
@@ -955,17 +907,37 @@ public sealed class Lexer {
 				AdvanceTo(_index + 3);
 				break;
 			}
-			if (dollars > 0 && Current == '{' && Count('{') >= dollars) {
-				int braces = Count('{');
-				text.Append('{', braces - dollars);
-				AdvanceTo(_index + braces - dollars);
-				SkipHole(dollars);
-				continue;
-			}
+			if (DollarHole(dollars, text)) continue;
 			if (Current != '\r') text.Append(Current);
 			Advance();
 		}
 		return text.ToString();
+	}
+
+	private bool BracedHole(int holeBraces, StringBuilder text) {
+		if (holeBraces == 0) return false;
+		if (Current == '{') {
+			if (Peek(1) == '{') {
+				AdvanceTo(_index + 2);
+				text.Append('{');
+			} else {
+				SkipHole(holeBraces);
+			}
+			return true;
+		}
+		if (Current != '}' || Peek(1) != '}') return false;
+		AdvanceTo(_index + 2);
+		text.Append('}');
+		return true;
+	}
+
+	private bool DollarHole(int dollars, StringBuilder text) {
+		if (dollars == 0 || Current != '{' || Count('{') < dollars) return false;
+		int braces = Count('{');
+		text.Append('{', braces - dollars);
+		AdvanceTo(_index + braces - dollars);
+		SkipHole(dollars);
+		return true;
 	}
 
 	private void Unterminated(int line, int column, string what) {
