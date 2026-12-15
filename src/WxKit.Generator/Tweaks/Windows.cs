@@ -20,7 +20,6 @@ internal static class Windows {
 			.Property("IsEnabled", "IsEnabled", "Enable")
 			.ParameterEnum("Centre", "direction", "Orientation")
 			.ParameterEnum("Move", "flags", "SizeFlags")
-			.ParameterEnum("SetSize", "sizeFlags", "SizeFlags")
 			.ParameterEnum("SendSizeEvent", "flags", "SendSizeEventFlags")
 			.ParameterEnum("SendSizeEventToParent", "flags", "SendSizeEventFlags")
 			.ParameterEnum("UpdateWindowUI", "flags", "wxUpdateUI")
@@ -48,7 +47,6 @@ internal static class Windows {
 			.ParameterEnum("NavigateIn", "flags", "NavigationFlags")
 			.ParameterEnum("GetExtraStyle", "return", "WindowExtraStyle")
 			.ParameterEnum("SetExtraStyle", "exStyle", "WindowExtraStyle")
-			.ParameterEnum("HasExtraStyle", "exFlag", "WindowExtraStyle")
 			// Char would hide System.Char inside a control.
 			.Event("EVT_CHAR", "CharTyped")
 			.Guard("wxUSE_HOTKEY", "RegisterHotKey", "UnregisterHotKey")
@@ -67,7 +65,6 @@ internal static class Windows {
 		tweaks.Class("wxTopLevelWindow", window => window
 			.NoConstructors()
 			.NullableParameter("SetDefaultItem", "win")
-			.NullableParameter("SetTmpDefaultItem", "win")
 			// Only wxUniversal has these, though the documentation doesn't say so.
 			.Ignore("UseNativeDecorations", "UseNativeDecorationsByDefault", "IsUsingNativeDecorations")
 			.Guard("defined(__WXMSW__)", "MSWGetSystemMenu")

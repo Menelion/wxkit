@@ -54,16 +54,12 @@ internal static class Dialogs {
 			.ParameterEnum("SetFooterIcon", "icon", "MessageDialogStyle")
 			.ParameterEnum("GetFooterIcon", "return", "MessageDialogStyle"));
 		tweaks.Class("wxCredentialEntryDialog").Ignore("SetUser", "SetPassword");
-		tweaks.Class("wxWizardPage").NoConstructors().Rename("GetPrev", "Previous");
+		tweaks.Class("wxWizardPage").NoConstructors();
 		tweaks.Class("wxWizardPageSimple", page => page
 			.NullableParameter("SetNext", "next")
-			.NullableParameter("SetPrev", "prev")
-			.Rename("SetPrev", "SetPrevious")
-			.ParameterName("wxWizardPageSimple", "prev", "previous")
-			.ParameterName("SetPrev", "prev", "previous"));
+			.NullableParameter("SetPrev", "prev"));
 		tweaks.ConstantEnumOf("WizardBitmapPlacement", isFlags: true, "wxWIZARD_VALIGN_TOP", "wxWIZARD_VALIGN_CENTRE", "wxWIZARD_VALIGN_BOTTOM", "wxWIZARD_HALIGN_LEFT", "wxWIZARD_HALIGN_CENTRE", "wxWIZARD_HALIGN_RIGHT", "wxWIZARD_TILE");
 		tweaks.Class("wxWizard", wizard => wizard
-			.Rename("HasPrevPage", "HasPreviousPage")
 			.ParameterEnum("SetBitmapPlacement", "placement", "WizardBitmapPlacement")
 			.ParameterEnum("GetBitmapPlacement", "return", "WizardBitmapPlacement"));
 		tweaks.Class("wxWizardEvent").Rename("GetDirection", "IsForward");

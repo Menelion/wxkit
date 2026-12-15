@@ -119,7 +119,6 @@ internal static class Controls {
 			.Internal("GetToolEnabled", "EnableTool", "GetToolState", "ToggleTool", "GetToolShortHelp", "SetToolShortHelp", "GetToolLongHelp", "SetToolLongHelp")
 			.Ignore("CreateTool", "CreateSeparator", "RemoveTool", "GetToolClientData", "SetToolClientData")
 			.Rename("GetToolByPos", "GetToolByPosition")
-			.Rename("DeleteToolByPos", "DeleteToolByPosition")
 			.Rename("GetToolPos", "GetToolPosition"));
 		tweaks.Class("wxToolBarToolBase", tool => tool
 			.Named("ToolBarTool")

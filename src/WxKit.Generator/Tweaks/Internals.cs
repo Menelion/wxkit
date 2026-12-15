@@ -34,7 +34,6 @@ internal static class Internals {
 		// wxWidgets' constructors take rows or columns first by how many follow, so this one is hand-written.
 		foreach (string grid in (string[])["wxGridSizer", "wxFlexGridSizer"]) tweaks.Class(grid).IgnoreOverload(grid, "vgap", "int").InternalOverload(grid, "gap", "const wxSize &");
 		tweaks.Class("wxWindow").IntParameter("FindWindow", "id").IntParameter("FindWindowById", "id");
-		tweaks.Class("wxImage").DiscardReturn("Rescale", "Resize");
 		foreach (string text in (string[])["wxTextCtrl", "wxStyledTextCtrl"]) {
 			tweaks.Class(text).Rename("PositionToXY", "TryGetColumnAndLine").ParameterName("PositionToXY", "x", "column").ParameterName("PositionToXY", "y", "line")
 				.Rename("XYToPosition", "PositionFromColumnAndLine").ParameterName("XYToPosition", "x", "column").ParameterName("XYToPosition", "y", "line");
@@ -151,7 +150,6 @@ internal static class Internals {
 		tweaks.NameEnumMember("wxSYS_SYSTEM_FONT", "System");
 		tweaks.NameEnumMember("wxSYS_DEVICE_DEFAULT_FONT", "DeviceDefault");
 		tweaks.NameEnumMember("wxSYS_DEFAULT_GUI_FONT", "DefaultGui");
-		tweaks.NameEnumMember("wxSYS_SYSTEM_FIXED_FONT", "SystemFixed");
 		tweaks.Enum("wxWebViewNavigationActionFlags", "WebViewNavigationAction");
 		tweaks.Enum("wxWebViewReloadFlags", "WebViewReload");
 		foreach (string text in (string[])["wxTextCtrl", "wxSearchCtrl", "wxStyledTextCtrl"]) tweaks.Class(text).Property("SelectedText", "GetStringSelection");

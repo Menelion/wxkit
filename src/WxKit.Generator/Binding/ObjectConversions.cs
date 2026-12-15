@@ -117,30 +117,6 @@ internal sealed class OwnedConversion(BoundClass target, bool byReference) : Con
 	public override bool AcceptsNull => !byReference;
 }
 
-internal sealed class SelfConversion(BoundClass owner) : Conversion {
-	public override string Suffix => "Self";
-
-	public override string CReturnType => "void";
-
-	public override string Fallback => string.Empty;
-
-	public override string InteropReturnType => "void";
-
-	public override IEnumerable<string> CParameters(string name) => throw new InvalidOperationException("Self is only a return type.");
-
-	public override string ToCpp(string name) => throw new InvalidOperationException("Self is only a return type.");
-
-	public override string FromCpp(string expression) => expression;
-
-	public override IEnumerable<string> InteropParameters(string name) => throw new InvalidOperationException("Self is only a return type.");
-
-	public override string ManagedType(bool nullable) => owner.Name;
-
-	public override IEnumerable<string> InteropArguments(string name, bool nullable) => throw new InvalidOperationException("Self is only a return type.");
-
-	public override string ManagedReturn(string expression) => expression;
-}
-
 internal sealed class WindowListConversion : Conversion {
 	public static WindowListConversion Instance { get; } = new();
 

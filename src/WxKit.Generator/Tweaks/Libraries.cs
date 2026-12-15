@@ -61,7 +61,6 @@ internal static class Libraries {
 			.Property("IsContextMenuEnabled", "IsContextMenuEnabled", "EnableContextMenu")
 			.Property("IsAccessToDevToolsEnabled", "IsAccessToDevToolsEnabled", "EnableAccessToDevTools")
 			.Property("AreBrowserAcceleratorKeysEnabled", "AreBrowserAcceleratorKeysEnabled", "EnableBrowserAcceleratorKeys")
-			.Rename("PrintToPDF", "PrintToPdf")
 			.ParameterName("PrintToPDF", "filePath", "fileName")
 			.Internal("GetZoomFactor", "SetZoomFactor")
 			.ParameterEnum("ClearBrowsingData", "types", "WebViewBrowsingDataTypes")
@@ -81,6 +80,6 @@ internal static class Libraries {
 			.AddEvent("EVT_WEBVIEW_BROWSING_DATA_CLEARED", "wxEVT_WEBVIEW_BROWSING_DATA_CLEARED", "wxWebViewEvent", "BrowsingDataCleared", "Process a wxEVT_WEBVIEW_BROWSING_DATA_CLEARED event, generated when a ClearBrowsingData() operation completes. Use wxWebViewEvent::IsError() to check whether it succeeded.")
 			.Event("EVT_WEBVIEW_PDF_SAVED", "PdfSaved")
 			.Event("EVT_WEBVIEW_DOWNLOAD_REQUESTED", "DownloadRequested"));
-		tweaks.Class("wxWebViewEvent", e => e.Ignore("GetTargetWindowFeatures").Rename("GetURL", "Url").ParameterUri("GetURL", "return"));
+		tweaks.Class("wxWebViewEvent", e => e.Ignore("GetTargetWindowFeatures").ParameterUri("GetURL", "return"));
 	}
 }

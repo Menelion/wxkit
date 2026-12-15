@@ -12,7 +12,7 @@ internal static class Drawing {
 			.Rename("Strikethrough", "WithStrikethrough")
 			.Guard("wxUSE_PRIVATE_FONTS", "AddPrivateFont"));
 		// SetAlpha without an array leaves the new alpha uninitialized, where InitAlpha makes it opaque.
-		tweaks.Class("wxImage").Rename("GetImageExtWildcard", "ImageExtensionWildcard").Rename("Size", "Resized").IgnoreOverload("SetAlpha", "alpha", "unsigned char *");
+		tweaks.Class("wxImage").Rename("GetImageExtWildcard", "ImageExtensionWildcard").IgnoreOverload("SetAlpha", "alpha", "unsigned char *");
 		// wxMSW's wxIcon has no ConvertToDisabled, though the documentation gives it one.
 		tweaks.Class("wxIcon").Ignore("ConvertToDisabled");
 		foreach (string dc in (string[])["wxDC", "wxWindowDC", "wxClientDC", "wxPaintDC", "wxMemoryDC", "wxScreenDC"]) {

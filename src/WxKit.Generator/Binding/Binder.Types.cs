@@ -53,7 +53,7 @@ internal sealed partial class Binder {
 					return OutConversion.Double;
 			}
 		}
-		if (isReturn && type.IsReference && !type.IsConst && type.Pointers == 0 && type.Name == owner.CppName && owner.Handle.IsOwned) return new SelfConversion(owner);
+		if (isReturn && type.IsReference && !type.IsConst && type.Pointers == 0 && type.Name == owner.CppName && owner.Handle.IsOwned) return VoidConversion.Instance;
 		if (isReturn && type.Name is "wxWindowList" && type.Pointers == 0) return WindowListConversion.Instance;
 		if (type.Pointers == 1 && !type.IsReference) {
 			if (type.Name == "wxObject" && isReturn) return AnyObjectConversion.Instance;

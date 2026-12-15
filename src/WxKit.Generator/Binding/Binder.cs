@@ -11,7 +11,6 @@ internal sealed partial class Binder(DoxygenApi api, Tweaks tweaks) {
 	private readonly Dictionary<string, BoundEnum?> _enums = new(StringComparer.Ordinal);
 
 	private static readonly Dictionary<string, string> HandwrittenEnums = new(StringComparer.Ordinal) {
-		["wxOrientation"] = "Orientation",
 		["wxDirection"] = "Direction",
 		["wxItemKind"] = "MenuItemKind",
 	};
