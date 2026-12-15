@@ -136,6 +136,11 @@ public unsafe partial class SplitterEventArgs {
 
 public unsafe partial class GridBagSizer {
 	/// <summary>Makes a sizer whose cells are a gap apart, across and down, as <see cref="GridSizer"/> takes it.</summary>
-	public GridBagSizer(Size? gap = null) : this(WxKitNative.GridBagSizerNew((gap ?? default).Height, (gap ?? default).Width)) {
+	public GridBagSizer(Size? gap = null) : this(CreateNative(gap ?? default)) {
+	}
+
+	private static WxkSizer* CreateNative(Size gap) {
+		Application.VerifyAccess();
+		return WxKitNative.GridBagSizerNew(gap.Height, gap.Width);
 	}
 }
