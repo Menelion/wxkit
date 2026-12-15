@@ -13,6 +13,9 @@ internal static partial class Win32 {
 	// WM_SYSCOMMAND
 	public static void ChooseSystemMenuItem(TopLevelWindow window, MenuItem item) => SendMessage(window.NativeHandle, 0x0112, item.Id & 0xFFFF, 0);
 
+	// WM_COMMAND
+	public static void ChooseMenuItem(TopLevelWindow window, MenuItem item) => SendMessage(window.NativeHandle, 0x0111, item.Id & 0xFFFF, 0);
+
 	// GWLP_HINSTANCE
 	public static nint ModuleOf(Window window) => GetWindowLongPtr(window.NativeHandle, -6);
 

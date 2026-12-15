@@ -114,7 +114,7 @@ public abstract unsafe class EvtHandler {
 		(int, int, int) key = (type.Value, id, lastId);
 		_slots ??= [];
 		if (!_slots.TryGetValue(key, out EventSlot? slot)) {
-			slot = new EventSlot<TEventArgs>(type, sender);
+			slot = new EventSlot<TEventArgs>(type);
 			GCHandle handle = GCHandle.Alloc(slot);
 			if (WxKitNative.EvtHandlerBind(native, key.Item1, id, lastId, &Dispatch, (void*)GCHandle.ToIntPtr(handle), &Release) == 0) {
 				handle.Free();
@@ -122,13 +122,13 @@ public abstract unsafe class EvtHandler {
 			}
 			_slots.Add(key, slot);
 		}
-		((EventSlot<TEventArgs>)slot).Handlers += handler;
+		((EventSlot<TEventArgs>)slot).Add(sender, handler);
 	}
 
-	internal void RemoveHandler<TEventArgs>(EventType<TEventArgs> type, int id, int lastId, EventHandler<TEventArgs>? handler) where TEventArgs : NativeEventArgs {
+	internal void RemoveHandler<TEventArgs>(EventType<TEventArgs> type, int id, int lastId, EventHandler<TEventArgs>? handler, object? sender = null) where TEventArgs : NativeEventArgs {
 		if (handler is null || _native is null) return;
 		Application.VerifyAccess();
-		if (_slots is not null && _slots.TryGetValue((type.Value, id, lastId), out EventSlot? slot)) ((EventSlot<TEventArgs>)slot).Handlers -= handler;
+		if (_slots is not null && _slots.TryGetValue((type.Value, id, lastId), out EventSlot? slot)) ((EventSlot<TEventArgs>)slot).Remove(sender ?? this, handler);
 	}
 
 	internal void OnNativeDestroyed(bool raise = true) {
@@ -165,18 +165,28 @@ public abstract unsafe class EvtHandler {
 		public abstract void Dispatch(WxkEvent* native);
 	}
 
-	private sealed class EventSlot<TEventArgs>(EventType<TEventArgs> type, object sender) : EventSlot where TEventArgs : NativeEventArgs {
-		public EventHandler<TEventArgs>? Handlers { get; set; }
+	private sealed class EventSlot<TEventArgs>(EventType<TEventArgs> type) : EventSlot where TEventArgs : NativeEventArgs {
+		private (object Sender, EventHandler<TEventArgs> Handler)[] _handlers = [];
+
+		public void Add(object sender, EventHandler<TEventArgs> handler) => _handlers = [.. _handlers, (sender, handler)];
+
+		public void Remove(object sender, EventHandler<TEventArgs> handler) {
+			for (int index = _handlers.Length - 1; index >= 0; index--) {
+				if (_handlers[index].Sender != sender || !_handlers[index].Handler.Equals(handler)) continue;
+				_handlers = [.. _handlers.AsSpan(0, index), .. _handlers.AsSpan(index + 1)];
+				return;
+			}
+		}
 
 		public override void Dispatch(WxkEvent* native) {
-			EventHandler<TEventArgs>? handlers = Handlers;
-			if (handlers is null) {
+			(object Sender, EventHandler<TEventArgs> Handler)[] handlers = _handlers;
+			if (handlers.Length == 0) {
 				WxKitNative.EventSkip(native, 1);
 				return;
 			}
 			TEventArgs e = type.Create(native);
 			try {
-				handlers(sender, e);
+				foreach ((object sender, EventHandler<TEventArgs> handler) in handlers) handler(sender, e);
 				e.OnHandled();
 			} finally {
 				e.OnFinished();

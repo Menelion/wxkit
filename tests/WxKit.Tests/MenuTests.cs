@@ -168,6 +168,26 @@ public class MenuTests {
 	});
 
 	[Fact]
+	public Task GivesTheMenuAndTheItemEachTheirOwnSender() => Gui.WithFrame(frame => {
+		if (!OperatingSystem.IsWindows()) return;
+		Menu menu = new();
+		MenuItem item = menu.Append(StandardId.Any, "&Item");
+		MenuBar bar = new();
+		bar.Append(menu, "&File");
+		frame.MenuBar = bar;
+		List<object?> senders = [];
+		EventHandler<CommandEventArgs> fromMenu = (sender, _) => senders.Add(sender);
+		EventHandler<CommandEventArgs> fromItem = (sender, _) => senders.Add(sender);
+		menu.Bind(EventType.MenuItemClick, item.Id, fromMenu);
+		item.Click += fromItem;
+		Win32.ChooseMenuItem(frame, item);
+		Assert.Equal([menu, item], senders);
+		item.Click -= fromItem;
+		Win32.ChooseMenuItem(frame, item);
+		Assert.Equal([menu, item, menu], senders);
+	});
+
+	[Fact]
 	public Task GivesTheMenuBarToItsFrame() => Gui.Run(async () => {
 		Frame frame = new(null, "Menus");
 		Menu menu = new();
