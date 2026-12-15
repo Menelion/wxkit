@@ -42,16 +42,10 @@ public abstract unsafe class NativeObject : IDisposable {
 	internal void Disown() => _handle.Owns = false;
 
 	// Marks the object freed, once wxWidgets has freed one it was given.
-	internal void Invalidate() {
-		_handle.SetHandleAsInvalid();
-		GC.SuppressFinalize(this);
-	}
+	internal void Invalidate() => _handle.SetHandleAsInvalid();
 
-	// wxWidgets reference counts are not thread safe, so a reference is only ever released on the
-	// GUI thread. One released anywhere else, as by the finalizer, is posted there. That also keeps
-	// it alive through any native call the GUI thread is in the middle of with it, since the post
-	// only runs once that call returns. Once the application has ended, wxWidgets is gone, and the
-	// reference goes with the process.
+	// wxWidgets reference counts are not thread safe, so a reference is released on the GUI thread,
+	// which GuiThreadRelease sees to.
 	private sealed class ValueHandle : SafeHandle {
 		public ValueHandle(WxkObject* native) : base(0, ownsHandle: true) => SetHandle((nint)native);
 
@@ -60,13 +54,7 @@ public abstract unsafe class NativeObject : IDisposable {
 		public override bool IsInvalid => handle == 0;
 
 		protected override bool ReleaseHandle() {
-			if (!Owns) return true;
-			nint native = handle;
-			if (Application.IsGuiThread) {
-				WxKitNative.ObjectFree((WxkObject*)native);
-			} else {
-				Application.TryPost(() => WxKitNative.ObjectFree((WxkObject*)native));
-			}
+			if (Owns) GuiThreadRelease.Free((WxkObject*)handle);
 			return true;
 		}
 	}

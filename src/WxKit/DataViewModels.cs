@@ -94,12 +94,7 @@ public abstract unsafe class DataViewModel {
 		public override bool IsInvalid => handle == 0;
 
 		protected override bool ReleaseHandle() {
-			nint native = handle;
-			if (Application.IsGuiThread) {
-				WxKitNative.DataViewModelDecRef((WxkDataViewModel*)native);
-			} else {
-				Application.TryPost(() => WxKitNative.DataViewModelDecRef((WxkDataViewModel*)native));
-			}
+			GuiThreadRelease.DecRef((WxkDataViewModel*)handle);
 			return true;
 		}
 	}

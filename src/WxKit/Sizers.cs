@@ -16,13 +16,11 @@ public abstract unsafe class Sizer {
 		_native = native is not null ? native : throw new InvalidOperationException($"wxWidgets could not create the {GetType().Name}.");
 	}
 
-	// A sizer nothing owns is freed with its managed object. Its finalizer runs on the finalizer
-	// thread, and wxWidgets objects must be freed on the GUI thread, so the free is posted there.
+	// A sizer nothing owns is freed with its managed object, on the GUI thread.
 	/// <summary>Frees a sizer that never got an owner, on the GUI thread.</summary>
 	~Sizer() {
 		if (_native is null || _owner is not null) return;
-		nint native = (nint)_native;
-		Application.TryPost(() => WxKitNative.ObjectFree((WxkObject*)native));
+		GuiThreadRelease.Free((WxkObject*)_native);
 	}
 
 	/// <summary>Whether wxWidgets has destroyed the sizer, along with the window or sizer that owned it.</summary>
