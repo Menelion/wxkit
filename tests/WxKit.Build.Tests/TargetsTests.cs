@@ -60,10 +60,33 @@ public class TargetsTests {
 			string catalog = laidOutOtherwise ? Path.Combine(project, "locale", "pt-BR", "App.po") : Path.Combine(project, "po", "pt-BR.po");
 			Directory.CreateDirectory(Path.GetDirectoryName(catalog)!);
 			File.WriteAllText(catalog, "msgid \"\"\nmsgstr \"\"\n");
-			// dotnet stands in for msgfmt, so the catalogs are found without gettext.
-			(int exitCode, string output) = Run(project, "msbuild", "-t:_WxKitResolveCatalogs", "-getItem:_WxKitCatalog", "-p:WxKitMsgfmt=dotnet", "-nologo");
+			(int exitCode, string output) = Run(project, "msbuild", "-t:_WxKitResolveCatalogs", "-getItem:_WxKitCatalog", "-nologo");
 			Assert.True(exitCode == 0, output);
 			Assert.Contains("\"LogicalName\": \"locale/pt_BR/App.mo\"", output);
+		} finally {
+			Directory.Delete(project, true);
+		}
+	}
+
+	[Fact]
+	public void WarnsAndEmbedsNoCatalogsWithoutMsgfmt() {
+		string project = Directory.CreateTempSubdirectory("wxkit-msgfmt-").FullName;
+		try {
+			File.WriteAllText(Path.Combine(project, "App.csproj"), $"""
+				<Project Sdk="Microsoft.NET.Sdk">
+					<PropertyGroup>
+						<OutputType>Exe</OutputType>
+						<TargetFramework>net10.0</TargetFramework>
+					</PropertyGroup>
+					<Import Project="{TargetsFile}" />
+				</Project>
+				""");
+			Directory.CreateDirectory(Path.Combine(project, "po"));
+			File.WriteAllText(Path.Combine(project, "po", "de.po"), "msgid \"\"\nmsgstr \"\"\n");
+			(int exitCode, string output) = Run(project, "msbuild", "-t:_WxKitEmbedCatalogs", "-getItem:EmbeddedResource", "-p:WxKitMsgfmt=wxkit-no-msgfmt", "-nologo");
+			Assert.True(exitCode == 0, output);
+			Assert.Contains("msgfmt, from GNU gettext, is not installed", output);
+			Assert.DoesNotContain("App.mo", output);
 		} finally {
 			Directory.Delete(project, true);
 		}

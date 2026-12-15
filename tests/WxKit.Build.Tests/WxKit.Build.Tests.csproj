@@ -1,13 +1,10 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-	<!-- The build tasks MSBuild compiles from WxKit's build folder, compiled here to test what they read and write. -->
 	<PropertyGroup>
 		<OutputType>Exe</OutputType>
 		<TargetFramework>net11.0</TargetFramework>
 		<IsPackable>false</IsPackable>
 		<IsTestProject>true</IsTestProject>
-		<!-- System.Threading.Tasks' Task would clash with MSBuild's, which the tasks derive from, as MSBuild compiles them without implicit usings. -->
-		<ImplicitUsings>disable</ImplicitUsings>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -16,7 +13,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Compile Include="..\..\src\WxKit\build\WxKitExtractStrings.cs;..\..\src\WxKit\build\WxKitCheckCatalogs.cs;..\..\src\WxKit\build\WxKitStdCatalogs.cs;..\..\src\WxKit\build\WxKitMergeCatalogs.cs" Link="Tasks\%(Filename)%(Extension)" />
+		<ProjectReference Include="..\..\src\WxKit.Build.Tasks\WxKit.Build.Tasks.csproj" />
 	</ItemGroup>
 
 	<!-- TargetsTests runs WxKit's targets themselves, from the repository. -->
@@ -28,9 +25,6 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Using Include="System" />
-		<Using Include="System.Collections.Generic" />
-		<Using Include="System.Linq" />
 		<Using Include="Xunit" />
 	</ItemGroup>
 

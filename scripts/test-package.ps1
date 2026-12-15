@@ -3,6 +3,8 @@ param(
 	[int]$TimeoutSeconds = 30
 )
 $ErrorActionPreference = "Stop"
+# Nodes left running would keep the packaged tasks loaded, and the next run couldn't replace them.
+$env:MSBUILDDISABLENODEREUSE = "1"
 $root = Split-Path $PSScriptRoot -Parent
 $packages = Join-Path $root "artifacts/packages"
 $test = Join-Path $root "artifacts/package-test"

@@ -1,6 +1,7 @@
 <Solution>
 	<Folder Name="/src/">
 		<Project Path="src/WxKit/WxKit.csproj" />
+		<Project Path="src/WxKit.Build.Tasks/WxKit.Build.Tasks.csproj" />
 		<Project Path="src/WxKit.FSharp/WxKit.FSharp.fsproj" />
 		<Project Path="src/WxKit.Generator/WxKit.Generator.csproj" />
 		<Project Path="src/WxKit.Native/WxKit.Native.csproj" />

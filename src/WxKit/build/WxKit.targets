@@ -33,21 +33,21 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
+		<_WxKitTasksAssembly>$(MSBuildThisFileDirectory)WxKit.Build.Tasks.dll</_WxKitTasksAssembly>
+		<_WxKitTaskFactory>AssemblyTaskFactory</_WxKitTaskFactory>
+	</PropertyGroup>
+	<!-- In the repository a task host runs them, so MSBuild's node doesn't keep the assembly locked between builds. -->
+	<PropertyGroup Condition="!Exists('$(_WxKitTasksAssembly)')">
+		<_WxKitTasksAssembly>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../../../artifacts/tasks/WxKit.Build.Tasks.dll'))</_WxKitTasksAssembly>
+		<_WxKitTaskFactory>TaskHostFactory</_WxKitTaskFactory>
+	</PropertyGroup>
+
+	<PropertyGroup>
 		<WxKitPoDirectory Condition="'$(WxKitPoDirectory)' == ''">po</WxKitPoDirectory>
 		<WxKitStdCatalogDirectory Condition="'$(WxKitStdCatalogDirectory)' == ''">$(MSBuildThisFileDirectory)../locale/</WxKitStdCatalogDirectory>
 	</PropertyGroup>
 
-	<UsingTask TaskName="WxKitStdCatalogs" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
-		<ParameterGroup>
-			<Directory ParameterType="System.String" Required="true" />
-			<Languages ParameterType="Microsoft.Build.Framework.ITaskItem[]" />
-			<All ParameterType="System.Boolean" />
-			<Catalogs ParameterType="Microsoft.Build.Framework.ITaskItem[]" Output="true" />
-		</ParameterGroup>
-		<Task>
-			<Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)WxKitStdCatalogs.cs" />
-		</Task>
-	</UsingTask>
+	<UsingTask TaskName="WxKitStdCatalogs" AssemblyFile="$(_WxKitTasksAssembly)" TaskFactory="$(_WxKitTaskFactory)" />
 
 	<!-- Resources are sorted by culture in AssignTargetPaths' dependents, so the catalogs are added before it. -->
 	<Target Name="_WxKitEmbedStdCatalogs" BeforeTargets="AssignTargetPaths" Condition="'$(WxKitStdCatalogs)' != 'none' and ('$(OutputType)' == 'Exe' or '$(OutputType)' == 'WinExe')">
@@ -57,7 +57,6 @@
 			<_WxKitLanguage Include="@(_WxKitPoFile->'%(Filename)')" Condition="'@(WxKitLanguage)' == '' and '@(WxKitCatalog)' == ''" />
 			<_WxKitLanguage Include="@(WxKitCatalog->'%(Language)')" Condition="'@(WxKitLanguage)' == ''" />
 		</ItemGroup>
-		<!-- Skipped without languages, since MSBuild compiles the task before it runs. -->
 		<WxKitStdCatalogs Condition="'@(_WxKitLanguage)' != '' or '$(WxKitStdCatalogs)' == 'all'" Directory="$(WxKitStdCatalogDirectory)" Languages="@(_WxKitLanguage)" All="$([System.String]::Equals('$(WxKitStdCatalogs)', 'all'))">
 			<Output TaskParameter="Catalogs" ItemName="EmbeddedResource" />
 		</WxKitStdCatalogs>
@@ -67,14 +66,7 @@
 		<WxKitMsgfmt Condition="'$(WxKitMsgfmt)' == ''">msgfmt</WxKitMsgfmt>
 	</PropertyGroup>
 
-	<UsingTask TaskName="WxKitCheckCatalogs" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
-		<ParameterGroup>
-			<Catalogs ParameterType="Microsoft.Build.Framework.ITaskItem[]" />
-		</ParameterGroup>
-		<Task>
-			<Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)WxKitCheckCatalogs.cs" />
-		</Task>
-	</UsingTask>
+	<UsingTask TaskName="WxKitCheckCatalogs" AssemblyFile="$(_WxKitTasksAssembly)" TaskFactory="$(_WxKitTaskFactory)" />
 
 	<Target Name="_WxKitResolveCatalogs">
 		<PropertyGroup>
@@ -92,19 +84,19 @@
 				<LogicalName>locale/$([System.String]::Copy('%(_WxKitCatalogSource.Language)').Replace('-', '_'))/$(_WxKitTranslationDomain).mo</LogicalName>
 			</_WxKitCatalog>
 		</ItemGroup>
-		<Exec Command="&quot;$(WxKitMsgfmt)&quot; --version" Condition="'@(_WxKitCatalog)' != ''" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" EchoOff="true">
-			<Output TaskParameter="ExitCode" PropertyName="_WxKitMsgfmtExitCode" />
-		</Exec>
-		<Warning Condition="'@(_WxKitCatalog)' != '' and '$(_WxKitMsgfmtExitCode)' != '0'" Text="msgfmt, from GNU gettext, is not installed, so the catalogs in $(WxKitPoDirectory) are not compiled, and the application's text stays in English. Install gettext: on Windows, winget install mlocati.GetText, on macOS, brew install gettext, and on Linux, the distribution's gettext package. Or set WxKitMsgfmt to msgfmt's path." />
-		<ItemGroup Condition="'$(_WxKitMsgfmtExitCode)' != '0'">
-			<_WxKitCatalog Remove="@(_WxKitCatalog)" />
-		</ItemGroup>
 	</Target>
 
-	<Target Name="_WxKitCompileCatalogs" DependsOnTargets="_WxKitResolveCatalogs" Inputs="@(_WxKitCatalog)" Outputs="%(_WxKitCatalog.Compiled)" Condition="'@(_WxKitCatalog)' != ''">
-		<WxKitCheckCatalogs Catalogs="@(_WxKitCatalog)" />
-		<MakeDir Directories="$([System.IO.Path]::GetDirectoryName('%(_WxKitCatalog.Compiled)'))" />
-		<Exec Command="&quot;$(WxKitMsgfmt)&quot; --check-format --output-file=&quot;%(_WxKitCatalog.Compiled)&quot; &quot;%(_WxKitCatalog.FullPath)&quot;" />
+	<Target Name="_WxKitCompileCatalogs" DependsOnTargets="_WxKitResolveCatalogs" Inputs="@(_WxKitCatalog)" Outputs="@(_WxKitCatalog->'%(Compiled)')" Condition="'@(_WxKitCatalog)' != ''">
+		<Exec Command="&quot;$(WxKitMsgfmt)&quot; --version" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" EchoOff="true">
+			<Output TaskParameter="ExitCode" PropertyName="_WxKitMsgfmtExitCode" />
+		</Exec>
+		<Warning Condition="'$(_WxKitMsgfmtExitCode)' != '0'" Text="msgfmt, from GNU gettext, is not installed, so the catalogs in $(WxKitPoDirectory) are not compiled, and the application's text stays in English. Install gettext: on Windows, winget install mlocati.GetText, on macOS, brew install gettext, and on Linux, the distribution's gettext package. Or set WxKitMsgfmt to msgfmt's path." />
+		<ItemGroup Condition="'$(_WxKitMsgfmtExitCode)' != '0'">
+			<_WxKitCatalog Remove="@(_WxKitCatalog)" Condition="!Exists('%(Compiled)')" />
+		</ItemGroup>
+		<WxKitCheckCatalogs Catalogs="@(_WxKitCatalog)" Condition="'$(_WxKitMsgfmtExitCode)' == '0'" />
+		<MakeDir Condition="'$(_WxKitMsgfmtExitCode)' == '0'" Directories="$([System.IO.Path]::GetDirectoryName('%(_WxKitCatalog.Compiled)'))" />
+		<Exec Condition="'$(_WxKitMsgfmtExitCode)' == '0'" Command="&quot;$(WxKitMsgfmt)&quot; --check-format --output-file=&quot;%(_WxKitCatalog.Compiled)&quot; &quot;%(_WxKitCatalog.FullPath)&quot;" />
 	</Target>
 
 	<!-- Separate, so catalogs are embedded when the compile is skipped as up to date; the compile's condition is checked before its dependencies run. -->
@@ -120,29 +112,9 @@
 		<WxKitFuzzyMatching Condition="'$(WxKitFuzzyMatching)' == ''">false</WxKitFuzzyMatching>
 	</PropertyGroup>
 
-	<UsingTask TaskName="WxKitMergeCatalogs" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
-		<ParameterGroup>
-			<Catalogs ParameterType="Microsoft.Build.Framework.ITaskItem[]" />
-			<Template ParameterType="System.String" Required="true" />
-			<Msgmerge ParameterType="System.String" Required="true" />
-			<FuzzyMatching ParameterType="System.Boolean" />
-		</ParameterGroup>
-		<Task>
-			<Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)WxKitMergeCatalogs.cs" />
-		</Task>
-	</UsingTask>
+	<UsingTask TaskName="WxKitMergeCatalogs" AssemblyFile="$(_WxKitTasksAssembly)" TaskFactory="$(_WxKitTaskFactory)" />
 
-	<UsingTask TaskName="WxKitExtractStrings" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
-		<ParameterGroup>
-			<Sources ParameterType="Microsoft.Build.Framework.ITaskItem[]" />
-			<ProjectDirectory ParameterType="System.String" Required="true" />
-			<Output ParameterType="System.String" Required="true" />
-			<Domain ParameterType="System.String" Required="true" />
-		</ParameterGroup>
-		<Task>
-			<Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)WxKitExtractStrings.cs" />
-		</Task>
-	</UsingTask>
+	<UsingTask TaskName="WxKitExtractStrings" AssemblyFile="$(_WxKitTasksAssembly)" TaskFactory="$(_WxKitTaskFactory)" />
 
 	<Target Name="WxKitExtract" DependsOnTargets="_WxKitResolveCatalogs">
 		<PropertyGroup>
@@ -173,16 +145,7 @@
 		<_WxKitMergeWin32Resources>true</_WxKitMergeWin32Resources>
 	</PropertyGroup>
 
-	<UsingTask TaskName="WxKitMergeResources" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)/Microsoft.Build.Tasks.Core.dll">
-		<ParameterGroup>
-			<Assembly ParameterType="System.String" Required="true" />
-			<Resources ParameterType="Microsoft.Build.Framework.ITaskItem[]" />
-			<Output ParameterType="System.String" Required="true" />
-		</ParameterGroup>
-		<Task>
-			<Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)WxKitMergeResources.cs" />
-		</Task>
-	</UsingTask>
+	<UsingTask TaskName="WxKitMergeResources" AssemblyFile="$(_WxKitTasksAssembly)" TaskFactory="$(_WxKitTaskFactory)" />
 
 	<!-- Named before SetupOSSpecificProps turns NativeLibrary items into linker arguments; separate so it's linked when the merge is skipped; resolved here since IntermediateOutputPath may be unset at evaluation. -->
 	<Target Name="_WxKitResolveResources" Condition="'$(_WxKitMergeWin32Resources)' == 'true'">

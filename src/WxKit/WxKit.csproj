@@ -23,7 +23,7 @@
 	<ItemGroup>
 		<None Include="PACKAGE.md" Pack="true" PackagePath="README.md" />
 		<None Include="../../LICENSE" Pack="true" PackagePath="/" />
-		<None Include="build/WxKit.targets;build/wxkit.manifest;build/WxKitMergeResources.cs;build/WxKitStdCatalogs.cs;build/WxKitCheckCatalogs.cs;build/WxKitExtractStrings.cs;build/WxKitMergeCatalogs.cs" Pack="true" PackagePath="buildTransitive/" />
+		<None Include="build/WxKit.targets;build/wxkit.manifest;$(ArtifactsRoot)/tasks/WxKit.Build.Tasks.dll" Pack="true" PackagePath="buildTransitive/" />
 	</ItemGroup>
 
 	<!-- scripts/pack.ps1 passes WxKitRuntimes joined with plus signs. -->
@@ -52,11 +52,7 @@
 	<ItemGroup>
 		<ProjectReference Include="../WxKit.SourceGenerator/WxKit.SourceGenerator.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
 		<None Include="../WxKit.SourceGenerator/bin/$(Configuration)/netstandard2.0/WxKit.SourceGenerator.dll" Pack="true" PackagePath="analyzers/dotnet/cs/" Visible="false" />
-	</ItemGroup>
-
-	<!-- MSBuild compiles these tasks in the consuming build. -->
-	<ItemGroup>
-		<Compile Remove="build/**" />
+		<ProjectReference Include="../WxKit.Build.Tasks/WxKit.Build.Tasks.csproj" ReferenceOutputAssembly="false" PrivateAssets="all" />
 	</ItemGroup>
 
 </Project>

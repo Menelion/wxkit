@@ -28,6 +28,7 @@
 		<ProjectReference Include="..\..\src\WxKit\WxKit.csproj" />
 		<!-- A package brings the source generator in on its own, which a project reference has to ask for. -->
 		<ProjectReference Include="..\..\src\WxKit.SourceGenerator\WxKit.SourceGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+		<ProjectReference Include="..\..\src\WxKit.Build.Tasks\WxKit.Build.Tasks.csproj" ReferenceOutputAssembly="false" />
 	</ItemGroup>
 
 	<!-- The tests run as an application would, with WxKit's manifest and Timer alias. -->
