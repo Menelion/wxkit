@@ -349,18 +349,6 @@ inline wxk_StringArray* CopyStrings(const wxArrayString& strings) {
 	return Wrap(new wxArrayString(strings));
 }
 
-template <typename T>
-struct OutNumbers {
-	wxk_Numbers** target;
-	T value{};
-
-	operator T&() { return value; }
-
-	~OutNumbers() {
-		if (target != nullptr) *target = ToNumbers(value);
-	}
-};
-
 struct WindowList {
 	std::vector<wxWindow*> windows;
 };

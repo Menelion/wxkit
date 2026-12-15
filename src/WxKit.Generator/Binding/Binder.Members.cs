@@ -207,11 +207,15 @@ internal sealed partial class Binder {
 			string managedName = owner.Tweak.ParameterNames.GetValueOrDefault((member.Name, parameter.Name)) ?? (parameter.Name == "col" && parameter.Type.Contains("wxColour", StringComparison.Ordinal) ? "color" : Naming.Respell(Naming.Respell(Naming.Parameter(parameter.Name), owner.Tweak.MemberWords), owner.Tweak.ParameterWords));
 			parameters.Add(new BoundParameter(parameter.Name, managedName, conversion, nullable, managedDefault));
 		}
-		List<int> lists = [.. parameters.Select(static (parameter, index) => (parameter, index)).Where(static pair => pair.parameter.Conversion is StringArrayOutConversion or NumberListOutConversion && pair.parameter.Default is null).Select(static pair => pair.index)];
+		List<int> lists = [.. parameters.Select(static (parameter, index) => (parameter, index)).Where(static pair => pair.parameter.Conversion is OutListConversion && pair.parameter.Default is null).Select(static pair => pair.index)];
 		if (!isConstructor && lists is [int position] && returns is VoidConversion or BoolConversion or NumberConversion or CountConversion) {
-			returns = parameters[position].Conversion is NumberListOutConversion numbers ? FilledListConversion.Of(numbers.Kind) : FilledListConversion.Strings;
+			returns = ((OutListConversion)parameters[position].Conversion).Kind is NumberListKind kind ? FilledListConversion.Of(kind) : FilledListConversion.Strings;
 			parameters.RemoveAt(position);
 			filled.Add((position, FilledListConversion.Argument));
+		}
+		if (parameters.Any(static parameter => parameter.Conversion is OutListConversion)) {
+			Skip(owner, member, "WxKit only returns a list the function fills, when it fills one with no default and returns nothing else");
+			return null;
 		}
 		if (!isConstructor && returns is VoidConversion && parameters.Count == 2 && parameters.All(static parameter => parameter.Conversion == OutConversion.Int) && (parameters[0].CppName, parameters[1].CppName) is ("w", "h") or ("width", "height") or ("xUnit", "yUnit")) {
 			bool byReference = member.Parameters[0].Type.Contains('&', StringComparison.Ordinal);

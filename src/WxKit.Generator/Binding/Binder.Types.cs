@@ -68,11 +68,11 @@ internal sealed partial class Binder {
 		// Only a getter's rectangle, since wxWindow::IsExposed reads one by non-const reference.
 		if (!isReturn && type.Pointers == 0 && type.IsReference && !type.IsConst) {
 			if (type.Name == "wxRect" && member.StartsWith("Get", StringComparison.Ordinal)) return RectOutConversion.Instance;
-			if (type.Name == "wxArrayString") return StringArrayOutConversion.Instance;
+			if (type.Name == "wxArrayString") return OutListConversion.Strings;
 		}
 		if (type.Pointers == 0 && NumberListKind.For(type.Name) is NumberListKind list) {
 			if (isReturn) return new NumberListConversion(list);
-			if (type.IsReference && !type.IsConst) return new NumberListOutConversion(list);
+			if (type.IsReference && !type.IsConst) return new OutListConversion(list);
 			return list.ToCpp is null ? null : new NumberListConversion(list);
 		}
 		// wxPen::SetColour's documentation takes a non-const wxColour, though wxWidgets' own takes const.

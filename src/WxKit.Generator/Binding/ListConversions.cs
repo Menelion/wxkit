@@ -135,26 +135,15 @@ internal sealed class NumberListConversion(NumberListKind kind) : Conversion {
 	private static string Pointer(string name) => name.TrimStart('@') + "Pointer";
 }
 
-internal sealed class NumberListOutConversion(NumberListKind kind) : Conversion {
-	public NumberListKind Kind => kind;
+// Only ever bound as the list FilledListConversion returns.
+internal sealed class OutListConversion(NumberListKind? kind) : Conversion {
+	public static OutListConversion Strings { get; } = new(null);
 
-	public override string Suffix => "Out" + kind.ElementType + "s";
+	public NumberListKind? Kind => kind;
+
+	public override string Suffix => "OutList";
 
 	public override string Fallback => "nullptr";
 
-	public override IEnumerable<string> CParameters(string name) => [$"wxk_Numbers** {name}"];
-
-	public override string ToCpp(string name) => $"wxk::OutNumbers<{kind.CppType}>{{{name}}}";
-
-	public override IEnumerable<string> InteropParameters(string name) => [$"WxkNumbers** {name}"];
-
-	public override string ManagedType(bool nullable) => $"out {kind.ElementType}[]";
-
-	public override string? Prepare(string name) => $"WxkNumbers* {Native(name)} = null;";
-
-	public override IEnumerable<string> InteropArguments(string name, bool nullable) => [$"&{Native(name)}"];
-
-	public override string? Finish(string name) => $"{name} = NativeNumbers.{kind.Take}({Native(name)});";
-
-	private static string Native(string name) => name.TrimStart('@') + "Native";
+	public override string ManagedType(bool nullable) => throw new InvalidOperationException("An output list is only bound as a return.");
 }

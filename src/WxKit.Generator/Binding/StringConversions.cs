@@ -144,30 +144,6 @@ internal sealed class Utf8StringConversion : StringConversion {
 	public override string ToCpp(string name) => $"wxk::FromUtf16({name}, {name}Length).utf8_str()";
 }
 
-internal sealed class StringArrayOutConversion : Conversion {
-	public static StringArrayOutConversion Instance { get; } = new();
-
-	public override string Suffix => "OutStrings";
-
-	public override string Fallback => "nullptr";
-
-	public override IEnumerable<string> CParameters(string name) => [$"wxk_StringArray** {name}"];
-
-	public override string ToCpp(string name) => $"wxk::OutValue<wxArrayString, wxk_StringArray*, wxk::CopyStrings>{{{name}}}";
-
-	public override IEnumerable<string> InteropParameters(string name) => [$"WxkStringArray** {name}"];
-
-	public override string ManagedType(bool nullable) => "out string[]";
-
-	public override string? Prepare(string name) => $"WxkStringArray* {Native(name)} = null;";
-
-	public override IEnumerable<string> InteropArguments(string name, bool nullable) => [$"&{Native(name)}"];
-
-	public override string? Finish(string name) => $"{name} = NativeStringArray.Take({Native(name)});";
-
-	private static string Native(string name) => name.TrimStart('@') + "Native";
-}
-
 internal sealed class StringArrayConversion : Conversion {
 	public static StringArrayConversion Instance { get; } = new();
 
