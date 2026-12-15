@@ -2,19 +2,19 @@ using WxKit.Interop;
 
 namespace WxKit;
 
+// Each is made the first time it is used, by a class of its own, so the number is read from
+// wxWidgets then.
 /// <summary>A kind of event, such as a button click, and the class its handlers receive. Wraps wxEventType.</summary>
 public sealed unsafe class EventType<TEventArgs> where TEventArgs : NativeEventArgs {
-	private readonly Func<int> _resolve;
 	private readonly Func<nint, TEventArgs> _create;
-	private int? _value;
 
-	internal EventType(Func<int> resolve, Func<nint, TEventArgs> create) {
-		_resolve = resolve;
+	internal EventType(int value, Func<nint, TEventArgs> create) {
+		Value = value;
 		_create = create;
 	}
 
 	/// <summary>The number wxWidgets gives this kind of event, which can differ between runs.</summary>
-	public int Value => _value ??= _resolve();
+	public int Value { get; }
 
 	internal TEventArgs Create(WxkEvent* native) => _create((nint)native);
 }
