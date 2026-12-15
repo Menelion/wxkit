@@ -223,12 +223,7 @@ WXK_FUNCTION(uint8_t*) wxk_Clipboard_GetData(const char16_t* format, size_t form
 	return wxk::Guard<uint8_t*>(nullptr, [&]() -> uint8_t* {
 		wxDataFormat id(wxk::FromUtf16(format, formatLength));
 		wxCustomDataObject data(id);
-		return GetFormat(id, data, static_cast<uint8_t*>(nullptr), [&](wxCustomDataObject& custom) -> uint8_t* {
-			auto* copy = new uint8_t[custom.GetSize() > 0 ? custom.GetSize() : 1];
-			std::memcpy(copy, custom.GetData(), custom.GetSize());
-			*size = custom.GetSize();
-			return copy;
-		});
+		return GetFormat(id, data, static_cast<uint8_t*>(nullptr), [&](wxCustomDataObject& custom) { return wxk::CopyBytes(custom.GetData(), custom.GetSize(), size); });
 	});
 }
 

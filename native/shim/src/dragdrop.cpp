@@ -209,10 +209,7 @@ WXK_FUNCTION(uint8_t*) wxk_DropData_GetBytes(wxk_DropData* data, size_t* size) n
 		DropData* dropped = Unwrap(data);
 		if (dropped->kind != WXK_DROP_NAMED) return nullptr;
 		auto* custom = static_cast<wxCustomDataObject*>(dropped->part);
-		auto* copy = new uint8_t[custom->GetSize() == 0 ? 1 : custom->GetSize()];
-		if (custom->GetSize() > 0) std::memcpy(copy, custom->GetData(), custom->GetSize());
-		*size = custom->GetSize();
-		return copy;
+		return wxk::CopyBytes(custom->GetData(), custom->GetSize(), size);
 	});
 }
 

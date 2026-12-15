@@ -81,6 +81,15 @@ inline wxk_String* NewString(const char16_t* text, size_t length) {
 	return result;
 }
 
+// A copy of bytes for .NET, which frees it with wxk_Bytes_Free. Empty data still gets a block, so
+// the copy is never null, which means the data is missing, and is never read from a null pointer.
+inline uint8_t* CopyBytes(const void* data, size_t length, size_t* size) {
+	auto* copy = new uint8_t[length > 0 ? length : 1];
+	if (length > 0) std::memcpy(copy, data, length);
+	*size = length;
+	return copy;
+}
+
 inline void FreeString(wxk_String* text) {
 	::operator delete(text);
 }
