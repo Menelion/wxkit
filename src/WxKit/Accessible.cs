@@ -198,26 +198,28 @@ public abstract unsafe class Accessible : IDirected {
 	}
 
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-	private static int AnswerName(WxkAccessible* self, void* userdata, int childId, WxkString** name) => Text(userdata, name, accessible => accessible.GetName(childId));
+	private static int AnswerName(WxkAccessible* self, void* userdata, int childId, WxkString** name) => Text(userdata, name, childId, static (accessible, id) => accessible.GetName(id));
 
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-	private static int AnswerDescription(WxkAccessible* self, void* userdata, int childId, WxkString** description) => Text(userdata, description, accessible => accessible.GetDescription(childId));
+	private static int AnswerDescription(WxkAccessible* self, void* userdata, int childId, WxkString** description) => Text(userdata, description, childId, static (accessible, id) => accessible.GetDescription(id));
 
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-	private static int AnswerHelpText(WxkAccessible* self, void* userdata, int childId, WxkString** helpText) => Text(userdata, helpText, accessible => accessible.GetHelpText(childId));
+	private static int AnswerHelpText(WxkAccessible* self, void* userdata, int childId, WxkString** helpText) => Text(userdata, helpText, childId, static (accessible, id) => accessible.GetHelpText(id));
 
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-	private static int AnswerKeyboardShortcut(WxkAccessible* self, void* userdata, int childId, WxkString** shortcut) => Text(userdata, shortcut, accessible => accessible.GetKeyboardShortcut(childId));
+	private static int AnswerKeyboardShortcut(WxkAccessible* self, void* userdata, int childId, WxkString** shortcut) => Text(userdata, shortcut, childId, static (accessible, id) => accessible.GetKeyboardShortcut(id));
 
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-	private static int AnswerDefaultAction(WxkAccessible* self, void* userdata, int childId, WxkString** action) => Text(userdata, action, accessible => accessible.GetDefaultAction(childId));
+	private static int AnswerDefaultAction(WxkAccessible* self, void* userdata, int childId, WxkString** action) => Text(userdata, action, childId, static (accessible, id) => accessible.GetDefaultAction(id));
 
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-	private static int AnswerValue(WxkAccessible* self, void* userdata, int childId, WxkString** value) => Text(userdata, value, accessible => accessible.GetValue(childId));
+	private static int AnswerValue(WxkAccessible* self, void* userdata, int childId, WxkString** value) => Text(userdata, value, childId, static (accessible, id) => accessible.GetValue(id));
 
-	private static int Text(void* userdata, WxkString** text, Func<Accessible, string?> ask) {
+	// The question's argument is passed through, rather than caught by the lambda, so a screen reader's
+	// many questions allocate nothing.
+	private static int Text(void* userdata, WxkString** text, int childId, Func<Accessible, int, string?> ask) {
 		try {
-			if (Of(userdata) is not Accessible accessible || ask(accessible) is not string value) return NotImplemented;
+			if (Of(userdata) is not Accessible accessible || ask(accessible, childId) is not string value) return NotImplemented;
 			*text = NativeString.Create(value);
 			return Ok;
 		} catch (Exception error) {
@@ -270,16 +272,16 @@ public abstract unsafe class Accessible : IDirected {
 	}
 
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-	private static int AnswerChild(WxkAccessible* self, void* userdata, int childId, WxkAccessible** child) => Element(userdata, ElementKind.Child, null, child, accessible => accessible.GetChild(childId));
+	private static int AnswerChild(WxkAccessible* self, void* userdata, int childId, WxkAccessible** child) => Element(userdata, ElementKind.Child, null, child, childId, static (accessible, id) => accessible.GetChild(id));
 
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-	private static int AnswerFocus(WxkAccessible* self, void* userdata, int* childId, WxkAccessible** child) => Element(userdata, ElementKind.Focus, childId, child, static accessible => accessible.GetFocus());
+	private static int AnswerFocus(WxkAccessible* self, void* userdata, int* childId, WxkAccessible** child) => Element(userdata, ElementKind.Focus, childId, child, 0, static (accessible, _) => accessible.GetFocus());
 
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-	private static int AnswerHitTest(WxkAccessible* self, void* userdata, Point point, int* childId, WxkAccessible** child) => Element(userdata, ElementKind.HitTest, childId, child, accessible => accessible.HitTest(point));
+	private static int AnswerHitTest(WxkAccessible* self, void* userdata, Point point, int* childId, WxkAccessible** child) => Element(userdata, ElementKind.HitTest, childId, child, point, static (accessible, at) => accessible.HitTest(at));
 
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
-	private static int AnswerNavigate(WxkAccessible* self, void* userdata, int direction, int fromId, int* toId, WxkAccessible** toObject) => Element(userdata, ElementKind.Navigate, toId, toObject, accessible => accessible.Navigate((NavigationDirection)direction, fromId));
+	private static int AnswerNavigate(WxkAccessible* self, void* userdata, int direction, int fromId, int* toId, WxkAccessible** toObject) => Element(userdata, ElementKind.Navigate, toId, toObject, (Direction: (NavigationDirection)direction, From: fromId), static (accessible, move) => accessible.Navigate(move.Direction, move.From));
 
 	private enum ElementKind {
 		Child,
@@ -294,10 +296,10 @@ public abstract unsafe class Accessible : IDirected {
 	// that is not there is not a failure: a point outside the window is false, as is a direction
 	// with nothing in it, and a window without the focus is fine. A child is only asked for as an
 	// object, so it has no id to give.
-	private static int Element(void* userdata, ElementKind kind, int* resultId, WxkAccessible** resultObject, Func<Accessible, AccessibleElement?> ask) {
+	private static int Element<TArgument>(void* userdata, ElementKind kind, int* resultId, WxkAccessible** resultObject, TArgument argument, Func<Accessible, TArgument, AccessibleElement?> ask) {
 		if (resultId is not null) *resultId = 0;
 		try {
-			if (Of(userdata) is not Accessible accessible || ask(accessible) is not AccessibleElement element) return NotImplemented;
+			if (Of(userdata) is not Accessible accessible || ask(accessible, argument) is not AccessibleElement element) return NotImplemented;
 			if (element.IsNone) {
 				return kind switch {
 					ElementKind.Focus => Ok,
