@@ -21,12 +21,13 @@ internal static unsafe class Directors {
 
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
 	private static void OnFree(void* userdata) {
+		GCHandle handle = GCHandle.FromIntPtr((nint)userdata);
 		try {
-			GCHandle handle = GCHandle.FromIntPtr((nint)userdata);
 			(handle.Target as IDirected)?.OnNativeFreed();
-			handle.Free();
 		} catch (Exception error) {
 			Application.ReportException(error);
+		} finally {
+			handle.Free();
 		}
 	}
 }
