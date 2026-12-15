@@ -8,11 +8,14 @@ internal static unsafe class NativeWindowList {
 	public static Window[] Take(WxkWindowList* list) {
 		if (list is null) return [];
 		try {
-			List<Window> windows = new(checked((int)WxKitNative.WindowListGetCount(list)));
-			for (nuint index = 0; index < (nuint)windows.Capacity; index++) {
-				if (ObjectRegistry.Wrap<Window>(WxKitNative.WindowListItem(list, index)) is Window window) windows.Add(window);
+			Window[] windows = new Window[checked((int)WxKitNative.WindowListGetCount(list))];
+			int count = 0;
+			for (nuint index = 0; index < (nuint)windows.Length; index++) {
+				if (ObjectRegistry.Wrap<Window>(WxKitNative.WindowListItem(list, index)) is Window window) windows[count++] = window;
 			}
-			return [.. windows];
+			// A window WxKit doesn't wrap, which few are, is left out.
+			if (count < windows.Length) Array.Resize(ref windows, count);
+			return windows;
 		} finally {
 			WxKitNative.WindowListFree(list);
 		}
