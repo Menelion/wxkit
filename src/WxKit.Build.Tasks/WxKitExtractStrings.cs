@@ -329,18 +329,12 @@ public static class StringExtractor {
 		if (index + 1 >= tokens.Count || !tokens[index + 1].Is('(')) return false;
 		bool qualified = index >= 1 && tokens[index - 1].Is('.');
 		string? qualifier = qualified && index >= 2 && tokens[index - 2].Kind == TokenKind.Identifier ? tokens[index - 2].Text : null;
-		foreach (KeyValuePair<string, Keyword> shortcut in Shortcuts) {
-			if (shortcut.Key != name) continue;
-			if (qualified && qualifier != "Gettext") return false;
-			keyword = shortcut.Value;
-			return true;
+		if (Shortcuts.TryGetValue(name, out keyword)) {
+			if (!qualified || qualifier == "Gettext") return true;
+			keyword = null;
+			return false;
 		}
-		foreach (KeyValuePair<string, Keyword> lookup in Lookups) {
-			if (lookup.Key != name || qualifier != "Translations") continue;
-			keyword = lookup.Value;
-			return true;
-		}
-		return false;
+		return qualifier == "Translations" && Lookups.TryGetValue(name, out keyword);
 	}
 
 	private static readonly HashSet<string> CSharpCallKeywords = new HashSet<string>(StringComparer.Ordinal) {
