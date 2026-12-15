@@ -39,10 +39,7 @@ public abstract unsafe class Sizer {
 	}
 
 	/// <summary>Adds a sizer inside this one, which then owns it.</summary>
-	public void Add(Sizer sizer, SizerFlags flags = default) => Adopt(sizer, child => {
-		WxKitNative.SizerAddSizerIntIntInt(Native, (WxkSizer*)child, flags.ProportionValue, flags.FlagsValue, Border(flags));
-		return true;
-	});
+	public void Add(Sizer sizer, SizerFlags flags = default) => WxKitNative.SizerAddSizerIntIntInt(Native, Adopt(sizer), flags.ProportionValue, flags.FlagsValue, Border(flags));
 
 	/// <summary>Adds empty space of a fixed size.</summary>
 	public void AddSpacer(int size) => WxKitNative.SizerAddSpacer(Native, size);
@@ -52,17 +49,13 @@ public abstract unsafe class Sizer {
 
 	private protected static int Border(SizerFlags flags) => flags.BorderValue < 0 ? WxKitNative.SizerFlagsGetDefaultBorder() : flags.BorderValue;
 
-	private protected bool Adopt(Sizer sizer, Func<nint, bool> add) {
+	private protected WxkSizer* Adopt(Sizer sizer) {
 		ArgumentNullException.ThrowIfNull(sizer);
 		_ = Native;
 		if (ReferenceEquals(sizer, this)) throw new ArgumentException("A sizer cannot contain itself.", nameof(sizer));
 		sizer.Claim(this);
-		if (!add((nint)sizer.Native)) {
-			sizer._owner = null;
-			return false;
-		}
 		(_children ??= []).Add(sizer);
-		return true;
+		return sizer.Native;
 	}
 
 	internal void MarkDestroyed() {

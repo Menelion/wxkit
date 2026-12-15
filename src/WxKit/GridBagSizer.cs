@@ -14,12 +14,13 @@ public unsafe partial class GridBagSizer {
 	}
 
 	/// <summary>Adds a sizer at a cell, which then belongs to this one. Returns false when an item is there already, which leaves the sizer out.</summary>
-	public bool Add(Sizer sizer, GridPosition position, GridSpan? span = null, SizerFlags flags = default) => Adopt(sizer, child => {
+	public bool Add(Sizer sizer, GridPosition position, GridSpan? span = null, SizerFlags flags = default) {
+		ArgumentNullException.ThrowIfNull(sizer);
 		GridSpan cells = span ?? GridSpan.Default;
 		if (IsTaken(position, cells)) return false;
-		WxKitNative.GridBagSizerAddSizerGridPositionGridSpanIntInt(Native, (WxkSizer*)child, position, cells, flags.FlagsValue, Border(flags));
+		WxKitNative.GridBagSizerAddSizerGridPositionGridSpanIntInt(Native, Adopt(sizer), position, cells, flags.FlagsValue, Border(flags));
 		return true;
-	});
+	}
 
 	/// <summary>Adds empty space of a size at a cell. Returns false when an item is there already.</summary>
 	public bool AddSpacer(Size size, GridPosition position, GridSpan? span = null, SizerFlags flags = default) {
