@@ -66,7 +66,7 @@ public abstract unsafe class EvtHandler {
 		get {
 			Application.VerifyAccess();
 			if (_native is null) return QuietCancellation.Canceled;
-			_disposedSource ??= QuietCancellation.CreateSource();
+			_disposedSource ??= new CancellationTokenSource();
 			return _disposedSource.Token;
 		}
 	}

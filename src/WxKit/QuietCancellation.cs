@@ -9,18 +9,14 @@ internal static class QuietCancellation {
 	// The token of an object already destroyed.
 	internal static CancellationToken Canceled { get; } = MakeCanceled();
 
-	internal static CancellationTokenSource CreateSource() {
-		CancellationTokenSource source = new();
+	// The callbacks registered on the token run now, and any that throws is reported, as an
+	// exception from an event handler is. Only a canceled token's exception can be quiet, so a source
+	// is only kept from here on, until it is collected.
+	internal static void Cancel(CancellationTokenSource source) {
 		lock (Gate) {
 			Sources.RemoveAll(reference => !reference.TryGetTarget(out _));
 			Sources.Add(new(source));
 		}
-		return source;
-	}
-
-	// The callbacks registered on the token run now, and any that throws is reported, as an
-	// exception from an event handler is.
-	internal static void Cancel(CancellationTokenSource source) {
 		try {
 			source.Cancel();
 		} catch (AggregateException errors) {
@@ -41,8 +37,8 @@ internal static class QuietCancellation {
 	}
 
 	private static CancellationToken MakeCanceled() {
-		CancellationTokenSource source = CreateSource();
-		source.Cancel();
+		CancellationTokenSource source = new();
+		Cancel(source);
 		return source.Token;
 	}
 }
