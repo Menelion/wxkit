@@ -308,16 +308,19 @@ public sealed unsafe class Translations : IDisposable {
 		return magnitude <= uint.MaxValue ? (uint)magnitude : (uint)(magnitude % 1_000_000 + 1_000_000);
 	}
 
+	// Under the lock, since translations can be made on any thread before the application runs.
 	private static void SetUp() {
-		if (_callbacksSet) return;
-		_callbacksSet = true;
-		WxkTranslationsLoaderCallbacks callbacks = new() {
-			LoadCatalog = &LoadCatalog,
-			AvailableTranslations = &AvailableTranslations,
-			OnFree = &OnFree,
-		};
-		WxKitNative.TranslationsLoaderSetCallbacks(&callbacks);
-		AddCatalogLookupPathPrefix(Path.Combine(AppContext.BaseDirectory, "locale"));
+		lock (Gate) {
+			if (_callbacksSet) return;
+			WxkTranslationsLoaderCallbacks callbacks = new() {
+				LoadCatalog = &LoadCatalog,
+				AvailableTranslations = &AvailableTranslations,
+				OnFree = &OnFree,
+			};
+			WxKitNative.TranslationsLoaderSetCallbacks(&callbacks);
+			AddCatalogLookupPathPrefix(Path.Combine(AppContext.BaseDirectory, "locale"));
+			_callbacksSet = true;
+		}
 	}
 
 	private static TranslationsLoader? Of(void* userdata) => (TranslationsLoader?)GCHandle.FromIntPtr((nint)userdata).Target;
