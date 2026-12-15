@@ -32,37 +32,40 @@ public sealed class XrcGenerator : IIncrementalGenerator {
 			.Where(static file => file.Path.EndsWith(".xrc", StringComparison.OrdinalIgnoreCase))
 			.Select(static (file, cancellation) => new XrcFile(file.Path, file.GetText(cancellation)?.ToString()))
 			.Collect();
+		// The compilation changes with every edit, but WxKit's classes don't, so what is read from it
+		// compares equal, and the classes are only written again when something they come from changed.
+		IncrementalValueProvider<Types> types = context.CompilationProvider.Select(static (compilation, _) => Types.From(compilation));
 		IncrementalValueProvider<string?> projectDirectory = context.AnalyzerConfigOptionsProvider.Select(static (options, _) =>
 			options.GlobalOptions.TryGetValue("build_property.projectdir", out string? directory) && directory.Length > 0 ? directory : null);
-		context.RegisterSourceOutput(requests.Combine(files).Combine(projectDirectory).Combine(context.CompilationProvider), static (output, input) => {
-			(((Request request, ImmutableArray<XrcFile> xrcFiles), string? directory), Compilation compilation) = input;
-			Generate(output, request, xrcFiles, directory, compilation);
+		context.RegisterSourceOutput(requests.Combine(files).Combine(projectDirectory).Combine(types).WithTrackingName("Xrc"), static (output, input) => {
+			(((Request request, ImmutableArray<XrcFile> xrcFiles), string? directory), Types types) = input;
+			Generate(output, request, xrcFiles, directory, types);
 		});
 	}
 
-	private static void Generate(SourceProductionContext output, Request request, ImmutableArray<XrcFile> files, string? directory, Compilation compilation) {
+	private static void Generate(SourceProductionContext output, Request request, ImmutableArray<XrcFile> files, string? directory, Types types) {
 		if (!request.IsValid) {
-			output.ReportDiagnostic(Diagnostic.Create(NotPartial, request.Location, request.ClassName));
+			output.ReportDiagnostic(Diagnostic.Create(NotPartial, request.Location.ToLocation(), request.ClassName));
 			return;
 		}
 		XrcFile? file = Find(files, directory, request.Path);
 		if (file?.Text is null) {
-			output.ReportDiagnostic(Diagnostic.Create(NoFile, request.AttributeLocation, request.Path));
+			output.ReportDiagnostic(Diagnostic.Create(NoFile, request.AttributeLocation.ToLocation(), request.Path));
 			return;
 		}
 		XDocument document;
 		try {
 			document = XDocument.Parse(file.Text);
 		} catch (XmlException error) {
-			output.ReportDiagnostic(Diagnostic.Create(BadXml, request.AttributeLocation, request.Path, error.Message));
+			output.ReportDiagnostic(Diagnostic.Create(BadXml, request.AttributeLocation.ToLocation(), request.Path, error.Message));
 			return;
 		}
 		XElement? root = document.Root?.Elements().FirstOrDefault(element => element.Name.LocalName == "object" && (string?)element.Attribute("name") == request.ObjectName);
 		if (root is null) {
-			output.ReportDiagnostic(Diagnostic.Create(NoObject, request.AttributeLocation, request.Path, request.ObjectName));
+			output.ReportDiagnostic(Diagnostic.Create(NoObject, request.AttributeLocation.ToLocation(), request.Path, request.ObjectName));
 			return;
 		}
-		Resource resource = Resource.Read(root, new Types(compilation));
+		Resource resource = Resource.Read(root, types);
 		string resourceName = "xrc:" + request.Path.Replace('\\', '/');
 		output.AddSource($"{request.HintName}.Xrc.g.cs", SourceText.From(Write(request, resource, resourceName, file.Text), Encoding.UTF8));
 	}
@@ -144,56 +147,73 @@ public sealed class XrcGenerator : IIncrementalGenerator {
 
 	private static string Escape(string text) => text.Replace("&", "&amp;").Replace("<", "&lt;").Replace(">", "&gt;");
 
-	internal sealed class XrcFile(string path, string? text) {
-		public string Path { get; } = path;
-		public string? Text { get; } = text;
+	internal sealed record XrcFile(string Path, string? Text);
+
+	// Where a diagnostic goes, kept as its parts, since a Location keeps its syntax tree alive and
+	// doesn't compare equal to the same place in the next one.
+	internal sealed record Place(string FilePath, TextSpan Span, LinePositionSpan LineSpan) {
+		public static Place Of(Location location) => new(location.SourceTree?.FilePath ?? "", location.SourceSpan, location.GetLineSpan().Span);
+
+		public Location ToLocation() => Location.Create(FilePath, Span, LineSpan);
 	}
 
 	// What an XrcAttribute asks for, and of which class.
-	internal sealed class Request {
-		public string ClassName { get; private set; } = "";
-		public string Namespace { get; private set; } = "";
-		public string HintName { get; private set; } = "";
-		public string Path { get; private set; } = "";
-		public string ObjectName { get; private set; } = "";
-		public bool IsValid { get; private set; }
-		public Location? Location { get; private set; }
-		public Location? AttributeLocation { get; private set; }
-
+	internal sealed record Request(string ClassName, string Namespace, string HintName, string Path, string ObjectName, bool IsValid, Place Location, Place AttributeLocation) {
 		public static Request From(GeneratorAttributeSyntaxContext context) {
 			INamedTypeSymbol type = (INamedTypeSymbol)context.TargetSymbol;
 			ClassDeclarationSyntax declaration = (ClassDeclarationSyntax)context.TargetNode;
 			AttributeData attribute = context.Attributes[0];
 			ImmutableArray<TypedConstant> arguments = attribute.ConstructorArguments;
 			bool isPartial = declaration.Modifiers.Any(modifier => modifier.ValueText == "partial");
-			return new Request {
-				ClassName = type.Name,
-				Namespace = type.ContainingNamespace.IsGlobalNamespace ? "" : type.ContainingNamespace.ToDisplayString(),
-				HintName = type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat).Replace("global::", "").Replace('<', '_').Replace('>', '_'),
-				Path = arguments.Length > 0 ? arguments[0].Value as string ?? "" : "",
-				ObjectName = arguments.Length > 1 ? arguments[1].Value as string ?? "" : "",
-				IsValid = isPartial && !type.IsStatic && type.TypeParameters.Length == 0 && type.ContainingType is null,
-				Location = declaration.Identifier.GetLocation(),
-				AttributeLocation = attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation() ?? declaration.Identifier.GetLocation(),
-			};
+			Location identifier = declaration.Identifier.GetLocation();
+			return new Request(
+				type.Name,
+				type.ContainingNamespace.IsGlobalNamespace ? "" : type.ContainingNamespace.ToDisplayString(),
+				type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat).Replace("global::", "").Replace('<', '_').Replace('>', '_'),
+				arguments.Length > 0 ? arguments[0].Value as string ?? "" : "",
+				arguments.Length > 1 ? arguments[1].Value as string ?? "" : "",
+				isPartial && !type.IsStatic && type.TypeParameters.Length == 0 && type.ContainingType is null,
+				Place.Of(identifier),
+				Place.Of(attribute.ApplicationSyntaxReference?.GetSyntax().GetLocation() ?? identifier));
 		}
 	}
 
-	// WxKit's classes, by the XRC class they wrap: wxButton's is WxKit.Button.
-	internal sealed class Types(Compilation compilation) {
-		private readonly INamedTypeSymbol? _window = compilation.GetTypeByMetadataName("WxKit.Window");
-		private readonly INamedTypeSymbol? _handler = compilation.GetTypeByMetadataName("WxKit.EvtHandler");
+	// A class of WxKit's an XRC class can be: wxButton's is WxKit.Button.
+	internal sealed record Known(string Name, string FullName, bool IsWindow);
+
+	// WxKit's event handler classes, by name, read from the compilation, which they compare equal
+	// across while WxKit doesn't change.
+	internal sealed class Types : IEquatable<Types> {
+		private readonly ImmutableArray<Known> _known;
+		private Dictionary<string, Known>? _byName;
+
+		private Types(ImmutableArray<Known> known) => _known = known;
+
+		public static Types From(Compilation compilation) {
+			INamedTypeSymbol? handler = compilation.GetTypeByMetadataName("WxKit.EvtHandler");
+			INamedTypeSymbol? window = compilation.GetTypeByMetadataName("WxKit.Window");
+			if (handler is null) return new Types([]);
+			ImmutableArray<Known>.Builder known = ImmutableArray.CreateBuilder<Known>();
+			foreach (INamedTypeSymbol type in handler.ContainingNamespace.GetTypeMembers()) {
+				if (type.Arity == 0 && DerivesFrom(type, handler)) known.Add(new Known(type.Name, type.ToDisplayString(), DerivesFrom(type, window)));
+			}
+			known.Sort(static (first, second) => string.CompareOrdinal(first.Name, second.Name));
+			return new Types(known.ToImmutable());
+		}
 
 		// The class, if WxKit binds it and it is a window, or another event handler for the resource
 		// itself, such as a menu.
-		public INamedTypeSymbol? Find(string className, bool resource) {
+		public Known? Find(string className, bool resource) {
 			if (!className.StartsWith("wx", StringComparison.Ordinal) || className.Length < 3) return null;
-			INamedTypeSymbol? type = compilation.GetTypeByMetadataName("WxKit." + className.Substring(2));
-			if (type is null) return null;
-			return DerivesFrom(type, _window) || (resource && DerivesFrom(type, _handler)) ? type : null;
+			_byName ??= _known.ToDictionary(static known => known.Name, StringComparer.Ordinal);
+			return _byName.TryGetValue(className.Substring(2), out Known? type) && (type.IsWindow || resource) ? type : null;
 		}
 
-		public bool IsWindow(INamedTypeSymbol type) => DerivesFrom(type, _window);
+		public bool Equals(Types? other) => other is not null && _known.SequenceEqual(other._known);
+
+		public override bool Equals(object? obj) => Equals(obj as Types);
+
+		public override int GetHashCode() => _known.Length;
 
 		private static bool DerivesFrom(INamedTypeSymbol type, INamedTypeSymbol? baseType) {
 			if (baseType is null) return false;
@@ -225,12 +245,12 @@ public sealed class XrcGenerator : IIncrementalGenerator {
 
 		public static Resource Read(XElement root, Types types) {
 			string className = (string?)root.Attribute("class") ?? "";
-			INamedTypeSymbol? type = types.Find(className, resource: true);
+			Known? type = types.Find(className, resource: true);
 			Resource resource = new() {
 				ClassName = className,
-				TypeName = type is null ? "global::WxKit.Window" : "global::" + type.ToDisplayString(),
+				TypeName = type is null ? "global::WxKit.Window" : "global::" + type.FullName,
 				PropertyName = type?.Name ?? "Window",
-				IsWindow = type is null || types.IsWindow(type),
+				IsWindow = type is null || type.IsWindow,
 			};
 			HashSet<string> used = new(StringComparer.Ordinal) { resource.PropertyName };
 			HashSet<string> seen = new(StringComparer.Ordinal);
@@ -245,9 +265,9 @@ public sealed class XrcGenerator : IIncrementalGenerator {
 				}
 				// A window inside a menu bar or a menu isn't one, and a sizer has no window to find.
 				if (!resource.IsWindow || objectClass.EndsWith("Sizer", StringComparison.Ordinal) || objectClass is "wxMenuBar" or "wxMenu" || !seen.Add("window:" + name)) continue;
-				INamedTypeSymbol? childType = types.Find(objectClass, resource: false);
+				Known? childType = types.Find(objectClass, resource: false);
 				if (childType is null && !IsUnboundWindow(objectClass)) continue;
-				string typeName = childType is null ? "global::WxKit.Window" : "global::" + childType.ToDisplayString();
+				string typeName = childType is null ? "global::WxKit.Window" : "global::" + childType.FullName;
 				resource.Windows.Add(new Member(name, objectClass, typeName, Unique(used, PropertyNameOf(name))));
 			}
 			return resource;

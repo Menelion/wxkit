@@ -59,11 +59,13 @@ public class XrcGeneratorTests {
 		</resource>
 		""";
 
+	private static CSharpCompilation Compile(string code) => CSharpCompilation.Create("App",
+		[CSharpSyntaxTree.ParseText(WxKit), CSharpSyntaxTree.ParseText(code)],
+		[MetadataReference.CreateFromFile(typeof(object).Assembly.Location), MetadataReference.CreateFromFile(Path.Combine(Path.GetDirectoryName(typeof(object).Assembly.Location)!, "System.Runtime.dll"))],
+		new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, nullableContextOptions: NullableContextOptions.Enable));
+
 	private static (ImmutableArray<Diagnostic> Diagnostics, string[] Sources, ImmutableArray<Diagnostic> CompileErrors) Run(string code, string path = "/project/Ui/Main.xrc", string xrc = Xrc) {
-		CSharpCompilation compilation = CSharpCompilation.Create("App",
-			[CSharpSyntaxTree.ParseText(WxKit), CSharpSyntaxTree.ParseText(code)],
-			[MetadataReference.CreateFromFile(typeof(object).Assembly.Location), MetadataReference.CreateFromFile(Path.Combine(Path.GetDirectoryName(typeof(object).Assembly.Location)!, "System.Runtime.dll"))],
-			new CSharpCompilationOptions(OutputKind.DynamicallyLinkedLibrary, nullableContextOptions: NullableContextOptions.Enable));
+		CSharpCompilation compilation = Compile(code);
 		GeneratorDriver driver = CSharpGeneratorDriver.Create([new XrcGenerator().AsSourceGenerator()], [new Text(path, xrc)]);
 		driver = driver.RunGeneratorsAndUpdateCompilation(compilation, out Compilation output, out ImmutableArray<Diagnostic> diagnostics, TestContext.Current.CancellationToken);
 		GeneratorDriverRunResult result = driver.GetRunResult();
@@ -103,6 +105,22 @@ public class XrcGeneratorTests {
 		string popup = Assert.Single(sources, source => source.Contains("class Popup"));
 		Assert.Contains("public global::WxKit.Menu Menu { get; }", popup);
 		Assert.Contains("CopyId", popup);
+	}
+
+	// An edit that changes neither the class nor its file, such as one to another class, which the
+	// IDE makes on every keystroke, leaves what was written as it was.
+	[Fact]
+	public void WritesNothingAgainForAnUnrelatedEdit() {
+		CSharpCompilation compilation = Compile("""
+			namespace App;
+			[WxKit.Xrc("Ui/Main.xrc", "main_frame")]
+			internal sealed partial class MainWindow;
+			""");
+		GeneratorDriver driver = CSharpGeneratorDriver.Create([new XrcGenerator().AsSourceGenerator()], [new Text("/project/Ui/Main.xrc", Xrc)], driverOptions: new GeneratorDriverOptions(IncrementalGeneratorOutputKind.None, trackIncrementalGeneratorSteps: true));
+		driver = driver.RunGenerators(compilation, TestContext.Current.CancellationToken);
+		driver = driver.RunGenerators(compilation.AddSyntaxTrees(CSharpSyntaxTree.ParseText("namespace App; internal sealed class Other;", cancellationToken: TestContext.Current.CancellationToken)), TestContext.Current.CancellationToken);
+		IncrementalGeneratorRunStep step = Assert.Single(driver.GetRunResult().Results[0].TrackedSteps["Xrc"]);
+		Assert.All(step.Outputs, output => Assert.Equal(IncrementalStepRunReason.Cached, output.Reason));
 	}
 
 	[Fact]
