@@ -246,15 +246,20 @@ public sealed class XrcGenerator : IIncrementalGenerator {
 				// A window inside a menu bar or a menu isn't one, and a sizer has no window to find.
 				if (!resource.IsWindow || objectClass.EndsWith("Sizer", StringComparison.Ordinal) || objectClass is "wxMenuBar" or "wxMenu" || !seen.Add("window:" + name)) continue;
 				INamedTypeSymbol? childType = types.Find(objectClass, resource: false);
-				if (childType is null && objectClass.StartsWith("wx", StringComparison.Ordinal) && objectClass != "unknown" && !IsKnownWindow(objectClass)) continue;
+				if (childType is null && !IsUnboundWindow(objectClass)) continue;
 				string typeName = childType is null ? "global::WxKit.Window" : "global::" + childType.ToDisplayString();
 				resource.Windows.Add(new Member(name, objectClass, typeName, Unique(used, PropertyNameOf(name))));
 			}
 			return resource;
 		}
 
-		// XRC classes WxKit doesn't bind that are windows, which the class gives as plain windows.
-		private static bool IsKnownWindow(string className) => className is "wxHtmlWindow" or "wxSimpleHtmlListBox" or "wxRichTextCtrl" or "wxPropertySheetDialog" or "wxGrid";
+		// Classes WxKit doesn't bind that are windows, which the class gives as plain windows: a few of
+		// wxWidgets', unknown, which stands for a control the application makes, and the application's
+		// own controls. XRC's other lowercase classes, such as sizeritem, spacer, and notebookpage,
+		// are parts of their parent.
+		private static bool IsUnboundWindow(string className) => className.StartsWith("wx", StringComparison.Ordinal)
+			? className is "wxHtmlWindow" or "wxSimpleHtmlListBox" or "wxRichTextCtrl" or "wxPropertySheetDialog" or "wxGrid"
+			: className == "unknown" || (className.Length > 0 && !char.IsLower(className[0]));
 
 		private static string Unique(HashSet<string> used, string name) {
 			string candidate = name;

@@ -16,6 +16,7 @@ public class XrcGeneratorTests {
 			public class Panel : Window { }
 			public class Button : Window { }
 			public class TextCtrl : Window { }
+			public class Notebook : Window { }
 			public sealed class Menu : EvtHandler { }
 			public static class XmlResource {
 				public static void EnsureLoaded(string name, string xml) { }
@@ -42,6 +43,14 @@ public class XrcGeneratorTests {
 					<object class="sizeritem"><object class="wxGauge" name="progress"/></object>
 					<object class="sizeritem"><object class="wxHtmlWindow" name="help"/></object>
 					<object class="sizeritem"><object class="wxButton" name="wxID_OK"/></object>
+					<object class="spacer" name="gap"/>
+					<object class="sizeritem"><object class="unknown" name="chart"/></object>
+					<object class="sizeritem"><object class="ColorWheel" name="wheel"/></object>
+					<object class="sizeritem">
+						<object class="wxNotebook" name="tabs">
+							<object class="notebookpage" name="general_page"><object class="wxPanel" name="general"/></object>
+						</object>
+					</object>
 				</object>
 			</object>
 			<object class="wxMenu" name="popup">
@@ -84,6 +93,13 @@ public class XrcGeneratorTests {
 		Assert.DoesNotContain(" Sizer {", main);
 		Assert.DoesNotContain(" WxIDOK {", main);
 		Assert.DoesNotContain("FindWindow(@\"wxID_OK\")", main);
+		// XRC's own objects, such as a spacer or a notebook page, are parts of their parent, but
+		// for unknown, a control the application makes, as is a class of the application's own.
+		Assert.DoesNotContain(" Gap {", main);
+		Assert.DoesNotContain(" GeneralPage {", main);
+		Assert.Contains("public global::WxKit.Window Chart { get; }", main);
+		Assert.Contains("public global::WxKit.Window Wheel { get; }", main);
+		Assert.Contains("public global::WxKit.Notebook Tabs { get; }", main);
 		string popup = Assert.Single(sources, source => source.Contains("class Popup"));
 		Assert.Contains("public global::WxKit.Menu Menu { get; }", popup);
 		Assert.Contains("CopyId", popup);
