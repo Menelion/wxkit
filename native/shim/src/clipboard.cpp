@@ -29,14 +29,22 @@ private:
 	bool _opened;
 };
 
+uint8_t SetData(wxDataObject* data) {
+	const bool set = wxTheClipboard->SetData(data);
+#ifdef __WXMSW__
+	// wxMSW keeps the data only when it succeeds.
+	if (!set) delete data;
+#endif
+	return set ? 1 : 0;
+}
+
 } // namespace
 
 WXK_FUNCTION(uint8_t) wxk_Clipboard_SetText(const char16_t* text, size_t textLength) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t {
 		ClipboardSession clipboard;
 		if (!clipboard) return 0;
-		// The clipboard takes ownership of the data object.
-		return wxTheClipboard->SetData(new wxTextDataObject(wxk::FromUtf16(text, textLength))) ? 1 : 0;
+		return SetData(new wxTextDataObject(wxk::FromUtf16(text, textLength)));
 	});
 }
 
@@ -121,7 +129,7 @@ WXK_FUNCTION(uint8_t) wxk_Clipboard_SetContent(wxk_ClipboardContent* content) no
 			delete data;
 			return 0;
 		}
-		return wxTheClipboard->SetData(data) ? 1 : 0;
+		return SetData(data);
 	});
 }
 
