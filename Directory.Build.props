@@ -12,7 +12,8 @@
 	</PropertyGroup>
 
 	<PropertyGroup>
-		<Version>0.1.0-preview.1</Version>
+		<!-- A tag names a release's version. Every other build is a development one, whose version no release on nuget.org has, so a package made from it is never mistaken for one there. -->
+		<Version>0.2.0-dev</Version>
 		<Authors>Quin Gillespie</Authors>
 		<Copyright>Copyright (c) Quin Gillespie</Copyright>
 		<NeutralLanguage>en-US</NeutralLanguage>
