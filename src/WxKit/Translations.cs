@@ -401,9 +401,9 @@ public sealed class EmbeddedTranslationsLoader : TranslationsLoader {
 			if (catalogDomain != domain || !string.Equals(catalogLanguage, wanted, StringComparison.OrdinalIgnoreCase)) continue;
 			using Stream? stream = assembly.GetManifestResourceStream(resource);
 			if (stream is null) continue;
-			using MemoryStream bytes = new();
-			stream.CopyTo(bytes);
-			return bytes.ToArray();
+			byte[] data = new byte[stream.Length];
+			stream.ReadExactly(data);
+			return data;
 		}
 		return null;
 	}
