@@ -12,8 +12,6 @@
 #include <ole2.h>
 #include <uiautomation.h>
 
-#include <unordered_map>
-
 #pragma comment(lib, "uiautomationcore.lib")
 #pragma comment(lib, "comctl32.lib")
 #pragma comment(lib, "oleaut32.lib")
@@ -75,36 +73,25 @@ private:
 	HWND _hwnd;
 };
 
-// One provider for each live region's window, which the subclass hands out on every
-// WM_GETOBJECT, as UI Automation holds on to it across events. The GUI thread owns them.
-std::unordered_map<HWND, Announcer*> providers;
-
-LRESULT CALLBACK SubclassProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam, UINT_PTR, DWORD_PTR) {
-	if (message == WM_GETOBJECT && static_cast<LONG>(lParam) == static_cast<LONG>(UiaRootObjectId)) {
-		auto found = providers.find(hwnd);
-		if (found != providers.end()) return UiaReturnRawElementProvider(hwnd, wParam, lParam, found->second);
-	}
+// One provider for each live region's window, which its subclass keeps as its reference data and
+// hands out on every WM_GETOBJECT, as UI Automation holds on to it across events.
+LRESULT CALLBACK SubclassProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam, UINT_PTR, DWORD_PTR data) {
+	auto* provider = reinterpret_cast<Announcer*>(data);
+	if (message == WM_GETOBJECT && static_cast<LONG>(lParam) == static_cast<LONG>(UiaRootObjectId)) return UiaReturnRawElementProvider(hwnd, wParam, lParam, provider);
 	// The window's last message, so the provider and the subclass go with it.
 	if (message == WM_NCDESTROY) {
-		auto found = providers.find(hwnd);
-		if (found != providers.end()) {
-			found->second->Release();
-			providers.erase(found);
-		}
 		RemoveWindowSubclass(hwnd, SubclassProc, SubclassId);
+		provider->Release();
 	}
 	return DefSubclassProc(hwnd, message, wParam, lParam);
 }
 
 // The window's provider, which is made and served the first time, or null when it cannot be.
 Announcer* Provider(HWND hwnd) {
-	auto found = providers.find(hwnd);
-	if (found != providers.end()) return found->second;
-	// The provider is there before the subclass, since installing it can draw a WM_GETOBJECT.
+	DWORD_PTR data = 0;
+	if (GetWindowSubclass(hwnd, SubclassProc, SubclassId, &data)) return reinterpret_cast<Announcer*>(data);
 	auto* provider = new Announcer(hwnd);
-	providers.emplace(hwnd, provider);
-	if (!SetWindowSubclass(hwnd, SubclassProc, SubclassId, 0)) {
-		providers.erase(hwnd);
+	if (!SetWindowSubclass(hwnd, SubclassProc, SubclassId, reinterpret_cast<DWORD_PTR>(provider))) {
 		provider->Release();
 		return nullptr;
 	}
