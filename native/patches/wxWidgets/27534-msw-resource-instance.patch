@@ -1,4 +1,5 @@
-Subject: [PATCH] Load resources from another module when the executable has none
+Subject: [PATCH] Load resources from another module when the executable has
+ none
 
 wxGetInstance() is both the module windows are created for and the one
 resources are loaded from, so with wxWidgets linked into a DLL which has its
@@ -7,27 +8,31 @@ and not to the application.
 
 Allow setting the module containing the resources separately.
 ---
+ include/wx/msw/private.h |  3 +++
+ src/common/image.cpp     |  4 ++--
+ src/msw/app.cpp          |  2 +-
+ src/msw/bmpbndl.cpp      |  2 +-
+ src/msw/cursor.cpp       |  6 +++---
+ src/msw/gdiimage.cpp     |  6 +++---
+ src/msw/main.cpp         | 15 +++++++++++++++
+ 7 files changed, 28 insertions(+), 10 deletions(-)
+
 diff --git a/include/wx/msw/private.h b/include/wx/msw/private.h
-index 06eb8bb..f6181e1 100644
+index 4654e9dd8d..a6e8660759 100644
 --- a/include/wx/msw/private.h
 +++ b/include/wx/msw/private.h
-@@ -64,6 +64,14 @@ extern "C"
+@@ -64,6 +64,9 @@ extern "C"
  
  WXDLLIMPEXP_BASE void wxSetInstance(HINSTANCE hInst);
  
-+// Set the module containing the resources from wx/msw/wx.rc if it is different
-+// from wxGetInstance(), e.g. because wxWidgets is linked into a DLL.
 +WXDLLIMPEXP_BASE void wxSetResourceInstance(HINSTANCE hInst);
-+
-+// Return the module to load the given resource from: this is wxGetInstance() if
-+// it has this resource or the module set by wxSetResourceInstance() otherwise.
 +WXDLLIMPEXP_BASE HINSTANCE wxGetResourceInstance(LPCWSTR name, LPCWSTR type);
 +
  // ---------------------------------------------------------------------------
  // define things missing from some compilers' headers
  // ---------------------------------------------------------------------------
 diff --git a/src/common/image.cpp b/src/common/image.cpp
-index ab94afa..61bf417 100644
+index ab94afa056..61bf4174bb 100644
 --- a/src/common/image.cpp
 +++ b/src/common/image.cpp
 @@ -2634,7 +2634,7 @@ static wxImage LoadImageFromResource(const wxString &name, wxBitmapType type)
@@ -49,10 +54,10 @@ index ab94afa..61bf417 100644
          if ( !hIcon )
          {
 diff --git a/src/msw/app.cpp b/src/msw/app.cpp
-index 941f7d7..49f9a77 100644
+index 30896bc2a7..e05ae27d74 100644
 --- a/src/msw/app.cpp
 +++ b/src/msw/app.cpp
-@@ -512,7 +512,7 @@ bool wxApp::Initialize(int& argc_, wxChar **argv_)
+@@ -524,7 +524,7 @@ bool wxApp::Initialize(int& argc_, wxChar **argv_)
              // mandatory, but recommended and could be the simplest way to
              // resolve the problem when not using MSVC.
              wxString maybeNoResources;
@@ -62,7 +67,7 @@ index 941f7d7..49f9a77 100644
                  maybeNoResources = " (unless you don't include wx/msw/wx.rc "
                      "from your resource file intentionally, you should do it "
 diff --git a/src/msw/bmpbndl.cpp b/src/msw/bmpbndl.cpp
-index d94d0d0..d2b1e58 100644
+index d94d0d0d06..d2b1e58248 100644
 --- a/src/msw/bmpbndl.cpp
 +++ b/src/msw/bmpbndl.cpp
 @@ -364,7 +364,7 @@ wxBitmapBundle wxBitmapBundle::FromSVGResource(const wxString& name, const wxSiz
@@ -75,7 +80,7 @@ index d94d0d0..d2b1e58 100644
      if ( !svgData.data() )
      {
 diff --git a/src/msw/cursor.cpp b/src/msw/cursor.cpp
-index 8fc9a88..7c696db 100644
+index 8fc9a8852f..7c696db83f 100644
 --- a/src/msw/cursor.cpp
 +++ b/src/msw/cursor.cpp
 @@ -176,7 +176,7 @@ wxCursor::wxCursor(const wxString& filename,
@@ -104,7 +109,7 @@ index 8fc9a88..7c696db 100644
      }
  
 diff --git a/src/msw/gdiimage.cpp b/src/msw/gdiimage.cpp
-index c77d71d..5408043 100644
+index c77d71df06..5408043464 100644
 --- a/src/msw/gdiimage.cpp
 +++ b/src/msw/gdiimage.cpp
 @@ -392,7 +392,7 @@ bool wxBMPResourceHandler::LoadFile(wxBitmap *bitmap,
@@ -135,7 +140,7 @@ index c77d71d..5408043 100644
          // Notice that this message is not translated because only the
          // programmer (and not the end user) can make any use of it.
 diff --git a/src/msw/main.cpp b/src/msw/main.cpp
-index 4e4d138..ced7863 100644
+index 4e4d13849e..ced7863bca 100644
 --- a/src/msw/main.cpp
 +++ b/src/msw/main.cpp
 @@ -254,4 +254,19 @@ void wxSetInstance(HINSTANCE hInst)
