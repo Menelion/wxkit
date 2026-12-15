@@ -26,7 +26,15 @@ public sealed unsafe record Display(int Index, string Name, Rect Bounds, Rect Wo
 	}
 
 	/// <summary>The primary display, which the system shows new windows on.</summary>
-	public static Display Primary => All.FirstOrDefault(display => display.IsPrimary) ?? All[0];
+	public static Display Primary {
+		get {
+			IReadOnlyList<Display> all = All;
+			foreach (Display display in all) {
+				if (display.IsPrimary) return display;
+			}
+			return all[0];
+		}
+	}
 
 	/// <summary>The display <paramref name="window"/> is on, or most of it is, or null when it is on none.</summary>
 	public static Display? FromWindow(Window window) {
