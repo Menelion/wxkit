@@ -383,17 +383,20 @@ public static class StringExtractor {
 		"let", "rec", "inline", "member", "static", "private", "internal", "public", "override", "default", "and",
 	};
 
-	// A method named as a shortcut or a lookup, which an application declares to wrap Gettext's
-	// or Translations', rather than a call of one: after a return type in C#, and let or member in F#.
+	// A method named as a shortcut or a lookup, or in F# as one of WxKit.FSharp's functions, which an
+	// application declares to wrap Gettext's or Translations', rather than a call of one: after a
+	// return type in C#, and let or member in F#, whose parameters need no parentheses.
 	private static bool IsDeclaration(List<Token> tokens, int index, SourceLanguage language) {
 		string name = tokens[index].Text;
-		bool named = Shortcuts.ContainsKey(name) || Lookups.ContainsKey(name);
-		if (!named || index == 0 || index + 1 >= tokens.Count || !tokens[index + 1].Is('(')) return false;
+		bool named = Shortcuts.ContainsKey(name) || Lookups.ContainsKey(name) || (language == SourceLanguage.FSharp && FSharpFunctions.ContainsKey(name));
+		if (!named || index == 0 || index + 1 >= tokens.Count) return false;
 		Token before = tokens[index - 1];
+		Token after = tokens[index + 1];
 		switch (language) {
 			case SourceLanguage.FSharp:
-				return before.Kind == TokenKind.Identifier && FSharpDeclarationKeywords.Contains(before.Text);
+				return (after.Is('(') || after.Kind == TokenKind.Identifier) && before.Kind == TokenKind.Identifier && FSharpDeclarationKeywords.Contains(before.Text);
 			default:
+				if (!after.Is('(')) return false;
 				// A generic return type ends in >, which => also does.
 				if (before.Is('>')) return !(index >= 2 && tokens[index - 2].Is('='));
 				return before.Kind == TokenKind.Identifier && !CSharpCallKeywords.Contains(before.Text);

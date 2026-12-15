@@ -247,6 +247,11 @@ public class ExtractorTests {
 		let _p (context: string) (text: string) = Gettext._p(context, text)
 		let inline _n (text: string) (plural: string) (n: int64) =
 		    Gettext._n(text, plural, n)
+		let _pn context text plural n = Gettext._pn(context, text, plural, n)
+		let tr (text: string) = Translations.Translate(text)
+		let inline trn singular plural n =
+		    Translations.TranslatePlural(singular, plural, int64 n)
+		let _ = printfn "discarded"
 		let name = Translations.Translate(label)
 		let title = Translations.Translate("Title")
 		""")]
