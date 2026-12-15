@@ -22,6 +22,16 @@ public class ControlTests {
 		Assert.Equal("Four", list.GetString(3));
 	});
 
+	// Text goes to wxWidgets and back whole, including characters a UTF-16 string holds as two
+	// units, which wxString holds as one outside Windows.
+	[Fact]
+	public Task RoundTripsTextOutsideTheBasicPlane() => Gui.WithFrame(frame => {
+		foreach (string text in new[] { "", "plain", "caf\u00e9", "\U0001F600", "a\U0001F600b\U0010FFFFc\uFFFF" }) {
+			frame.Name = text;
+			Assert.Equal(text, frame.Name);
+		}
+	});
+
 	[Fact]
 	public Task RoundTripsValues() => Gui.WithFrame(frame => {
 		CheckBox check = new(frame, "&Check");

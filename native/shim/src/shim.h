@@ -60,7 +60,27 @@ inline wxString FromUtf16(const char16_t* text, size_t length) {
 	if constexpr (sizeof(wchar_t) == sizeof(char16_t)) {
 		return wxString(reinterpret_cast<const wchar_t*>(text), length);
 	} else {
-		return wxString(reinterpret_cast<const char*>(text), wxMBConvUTF16(), length * sizeof(char16_t));
+		// wxString holds UTF-32 here, so the text is decoded straight into it. A surrogate without
+		// its other half becomes U+FFFD, as .NET's own encoders make it.
+		wxString result;
+		{
+			wxStringBufferLength buffer(result, length);
+			wchar_t* out = buffer;
+			size_t written = 0;
+			for (size_t i = 0; i < length; i++) {
+				char32_t unit = text[i];
+				if (unit >= 0xD800 && unit <= 0xDFFF) {
+					if (unit <= 0xDBFF && i + 1 < length && text[i + 1] >= 0xDC00 && text[i + 1] <= 0xDFFF) {
+						unit = 0x10000 + ((unit - 0xD800) << 10) + (text[++i] - 0xDC00);
+					} else {
+						unit = 0xFFFD;
+					}
+				}
+				out[written++] = static_cast<wchar_t>(unit);
+			}
+			buffer.SetLength(written);
+		}
+		return result;
 	}
 }
 
@@ -69,10 +89,17 @@ inline char16_t* StringText(wxk_String* text) {
 	return reinterpret_cast<char16_t*>(text + 1);
 }
 
-// A string that holds a copy of the text, in one allocation, which .NET reads without a call.
-inline wxk_String* NewString(const char16_t* text, size_t length) {
+// A string of length units, in one allocation, which .NET reads without a call, for the caller
+// to fill.
+inline wxk_String* AllocString(size_t length) {
 	auto* result = static_cast<wxk_String*>(::operator new(sizeof(wxk_String) + length * sizeof(char16_t)));
 	result->length = length;
+	return result;
+}
+
+// A string that holds a copy of the text.
+inline wxk_String* NewString(const char16_t* text, size_t length) {
+	wxk_String* result = AllocString(length);
 	if (length > 0) std::memcpy(StringText(result), text, length * sizeof(char16_t));
 	return result;
 }
@@ -102,8 +129,29 @@ inline wxk_String* ToUtf16(const wxString& text) {
 	if constexpr (sizeof(wchar_t) == sizeof(char16_t)) {
 		return NewString(reinterpret_cast<const char16_t*>(text.wc_str()), text.length());
 	} else {
-		const wxCharBuffer buffer = text.mb_str(wxMBConvUTF16());
-		return NewString(reinterpret_cast<const char16_t*>(buffer.data()), buffer.length() / sizeof(char16_t));
+		// wxString holds UTF-32 here, so the text is encoded straight into the string handed out,
+		// once it is known how many units that takes.
+		const wchar_t* source = text.wc_str();
+		const size_t count = text.length();
+		size_t length = count;
+		for (size_t i = 0; i < count; i++) {
+			if (static_cast<char32_t>(source[i]) > 0xFFFF && static_cast<char32_t>(source[i]) <= 0x10FFFF) length++;
+		}
+		wxk_String* result = AllocString(length);
+		char16_t* out = StringText(result);
+		for (size_t i = 0; i < count; i++) {
+			auto code = static_cast<char32_t>(source[i]);
+			if (code > 0x10FFFF) {
+				*out++ = 0xFFFD;
+			} else if (code > 0xFFFF) {
+				code -= 0x10000;
+				*out++ = static_cast<char16_t>(0xD800 + (code >> 10));
+				*out++ = static_cast<char16_t>(0xDC00 + (code & 0x3FF));
+			} else {
+				*out++ = static_cast<char16_t>(code);
+			}
+		}
+		return result;
 	}
 }
 
