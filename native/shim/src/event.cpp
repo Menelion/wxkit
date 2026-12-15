@@ -40,5 +40,5 @@ WXK_FUNCTION(uint8_t) wxk_EvtHandler_Bind(wxk_EvtHandler* handler, int32_t event
 }
 
 WXK_FUNCTION(void) wxk_CloseEvent_Veto(wxk_Event* event, uint8_t veto) noexcept {
-	wxk::Guard([&] { wxk::As<wxCloseEvent>(event)->Veto(veto != 0); });
+	wxk::Guard([&] { static_cast<wxCloseEvent*>(wxk::Unwrap(event))->Veto(veto != 0); });
 }

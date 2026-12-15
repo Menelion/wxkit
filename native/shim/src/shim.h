@@ -298,25 +298,22 @@ struct CallbackOut<wxRect, wxk_Rect> {
 
 inline wxk_Numbers* ToNumbers(const wxArrayInt& values) {
 	auto* numbers = new wxk_Numbers;
+	numbers->values.reserve(values.size());
 	for (int value : values) numbers->values.push_back(value);
 	return numbers;
 }
 
 inline wxk_Numbers* ToNumbers(const wxArrayTreeItemIds& items) {
 	auto* numbers = new wxk_Numbers;
+	numbers->values.reserve(items.size());
 	for (const wxTreeItemId& item : items) numbers->values.push_back(reinterpret_cast<intptr_t>(item.GetID()));
-	return numbers;
-}
-
-inline wxk_Numbers* ToNumbers(const wxDataViewItemArray& items) {
-	auto* numbers = new wxk_Numbers;
-	for (const wxDataViewItem& item : items) numbers->values.push_back(reinterpret_cast<intptr_t>(item.GetID()));
 	return numbers;
 }
 
 template <typename Items>
 inline auto ToNumbers(const Items& items) -> decltype(items.begin()->GetID(), static_cast<wxk_Numbers*>(nullptr)) {
 	auto* numbers = new wxk_Numbers;
+	numbers->values.reserve(items.size());
 	for (const auto& item : items) numbers->values.push_back(reinterpret_cast<intptr_t>(item.GetID()));
 	return numbers;
 }
@@ -398,10 +395,5 @@ void AddImageHandler(wxBitmapType type) {
 	if (wxImage::FindHandler(type) == nullptr) wxImage::AddHandler(new Handler());
 }
 // NOLINTEND(clang-analyzer-cplusplus.NewDeleteLeaks)
-
-template <typename T>
-T* As(wxk_Event* event) {
-	return static_cast<T*>(Unwrap(event));
-}
 
 } // namespace wxk
