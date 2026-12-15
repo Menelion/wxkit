@@ -177,12 +177,13 @@ jobs:
           if ($IsLinux) { xvfb-run -a pwsh ./scripts/test-aot.ps1 -Runtime ${{ matrix.runtime }} } else { ./scripts/test-aot.ps1 -Runtime ${{ matrix.runtime }} }
           exit $LASTEXITCODE
 
-      # The pack job gathers every runtime's build into one set of packages.
+      # The pack job gathers every runtime's build into one set of packages. The runner built only
+      # its own, so the folder holds that runtime's, under its name.
       - name: Upload the native build
         uses: actions/upload-artifact@v4
         with:
           name: native-${{ matrix.runtime }}
-          path: artifacts/native/${{ matrix.runtime }}
+          path: artifacts/native
           retention-days: 1
 
   # The shim's own code, built with AddressSanitizer and UndefinedBehaviorSanitizer, runs the tests
@@ -268,41 +269,12 @@ jobs:
         with:
           dotnet-version: 11.0.x
 
-      - name: Download the win-x64 build
+      - name: Download every runtime's build
         uses: actions/download-artifact@v4
         with:
-          name: native-win-x64
-          path: artifacts/native/win-x64
-
-      - name: Download the win-arm64 build
-        uses: actions/download-artifact@v4
-        with:
-          name: native-win-arm64
-          path: artifacts/native/win-arm64
-
-      - name: Download the linux-x64 build
-        uses: actions/download-artifact@v4
-        with:
-          name: native-linux-x64
-          path: artifacts/native/linux-x64
-
-      - name: Download the linux-arm64 build
-        uses: actions/download-artifact@v4
-        with:
-          name: native-linux-arm64
-          path: artifacts/native/linux-arm64
-
-      - name: Download the osx-arm64 build
-        uses: actions/download-artifact@v4
-        with:
-          name: native-osx-arm64
-          path: artifacts/native/osx-arm64
-
-      - name: Download the osx-x64 build
-        uses: actions/download-artifact@v4
-        with:
-          name: native-osx-x64
-          path: artifacts/native/osx-x64
+          pattern: native-*
+          path: artifacts/native
+          merge-multiple: true
 
       # A tag names the version, as v0.1.0-preview.1 does. Anything else packs the version in
       # Directory.Build.props.
