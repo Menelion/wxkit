@@ -30,12 +30,12 @@ public sealed unsafe class Menu : EvtHandler, IDisposable {
 		ArgumentNullException.ThrowIfNull(help);
 		fixed (char* itemText = text)
 		fixed (char* helpText = help) {
-			return MenuItem.Wrap(this, WxKitNative.MenuAppendIntStringStringMenuItemKind(Native, id, itemText, NativeString.Length(text), helpText, NativeString.Length(help), (int)kind));
+			return Item(WxKitNative.MenuAppendIntStringStringMenuItemKind(Native, id, itemText, NativeString.Length(text), helpText, NativeString.Length(help), (int)kind));
 		}
 	}
 
 	/// <summary>Adds a line between the items before it and those after it.</summary>
-	public MenuItem AppendSeparator() => MenuItem.Wrap(this, WxKitNative.MenuAppendSeparator(Native));
+	public MenuItem AppendSeparator() => Item(WxKitNative.MenuAppendSeparator(Native));
 
 	/// <summary>Adds a submenu, which this menu then owns, as an item that opens it.</summary>
 	public MenuItem AppendSubMenu(Menu submenu, string text, string help = "") {
@@ -44,7 +44,7 @@ public sealed unsafe class Menu : EvtHandler, IDisposable {
 		ArgumentNullException.ThrowIfNull(help);
 		fixed (char* itemText = text)
 		fixed (char* helpText = help) {
-			return MenuItem.Wrap(this, WxKitNative.MenuAppendSubMenu(Native, submenu.Native, itemText, NativeString.Length(text), helpText, NativeString.Length(help)));
+			return Item(WxKitNative.MenuAppendSubMenu(Native, submenu.Native, itemText, NativeString.Length(text), helpText, NativeString.Length(help)));
 		}
 	}
 
@@ -179,8 +179,6 @@ public sealed unsafe class MenuItem {
 		add => Menu.AddHandler(EventType.MenuItemClick, Id, Id, value, this);
 		remove => Menu.RemoveHandler(EventType.MenuItemClick, Id, Id, value, this);
 	}
-
-	internal static MenuItem Wrap(Menu menu, WxkMenuItem* native) => menu.Item(native);
 }
 
 public unsafe partial class MenuBar {

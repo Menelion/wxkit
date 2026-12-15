@@ -22,7 +22,7 @@ public static unsafe class Desktop {
 	/// <summary>Opens <paramref name="url"/> in the default browser, and returns whether it could.</summary>
 	public static bool OpenUrl(Uri url) {
 		ArgumentNullException.ThrowIfNull(url);
-		return OpenUrl(url.IsAbsoluteUri ? url.AbsoluteUri : url.OriginalString);
+		return OpenUrl(NativeUri.ToText(url));
 	}
 
 	/// <summary>
