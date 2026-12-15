@@ -162,35 +162,39 @@ set_target_properties(wxkitnative_static PROPERTIES
 	ARCHIVE_OUTPUT_DIRECTORY $<1:${CMAKE_BINARY_DIR}/static>
 )
 
-# A shared library, built from the shim's sources, with the web view's or without. On Linux, the
-# one with it goes in a directory of its own, shared/webview, for applications that set WxKitWebView.
-function(wxk_add_shared target directory)
-	add_library(${target} SHARED ${ARGN})
+function(wxk_compile_shared target)
 	target_include_directories(${target} PUBLIC include)
 	target_compile_definitions(${target} PRIVATE WXK_BUILDING_SHARED)
 	target_link_libraries(${target} PRIVATE wx::xrc wx::stc wx::core wx::base)
 	target_precompile_headers(${target} PRIVATE generated/includes.h)
+	if(UNIX)
+		set_target_properties(${target} PROPERTIES CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
+	endif()
+endfunction()
+
+function(wxk_add_shared target directory)
+	add_library(${target} SHARED ${ARGN})
+	wxk_compile_shared(${target})
 	set_target_properties(${target} PROPERTIES
+		LINKER_LANGUAGE CXX
 		OUTPUT_NAME wxkitnative
 		RUNTIME_OUTPUT_DIRECTORY $<1:${CMAKE_BINARY_DIR}/${directory}>
 		LIBRARY_OUTPUT_DIRECTORY $<1:${CMAKE_BINARY_DIR}/${directory}>
 		ARCHIVE_OUTPUT_DIRECTORY $<1:${CMAKE_BINARY_DIR}/${directory}>
 	)
-	if(UNIX)
-		# The shared library exports the shim's functions and nothing of wxWidgets, as on Windows, where
-		# only what is marked for export is.
-		set_target_properties(${target} PROPERTIES CXX_VISIBILITY_PRESET hidden VISIBILITY_INLINES_HIDDEN ON)
-		if(APPLE)
-			target_link_options(${target} PRIVATE "-Wl,-exported_symbol,_wxk_*" -Wl,-dead_strip)
-		else()
-			target_link_options(${target} PRIVATE -Wl,--exclude-libs,ALL -Wl,--no-undefined -Wl,--gc-sections)
-		endif()
+	if(APPLE)
+		target_link_options(${target} PRIVATE "-Wl,-exported_symbol,_wxk_*" -Wl,-dead_strip)
+	elseif(UNIX)
+		target_link_options(${target} PRIVATE -Wl,--exclude-libs,ALL -Wl,--no-undefined -Wl,--gc-sections)
 	endif()
 endfunction()
 
 if(UNIX AND NOT APPLE)
-	wxk_add_shared(wxkitnative shared ${WXK_SOURCES})
-	wxk_add_shared(wxkitnative_webview shared/webview ${WXK_SOURCES} ${WXK_WEBVIEW})
+	add_library(wxkitnative_objects OBJECT ${WXK_SOURCES})
+	set_target_properties(wxkitnative_objects PROPERTIES POSITION_INDEPENDENT_CODE ON)
+	wxk_compile_shared(wxkitnative_objects)
+	wxk_add_shared(wxkitnative shared $<TARGET_OBJECTS:wxkitnative_objects>)
+	wxk_add_shared(wxkitnative_webview shared/webview $<TARGET_OBJECTS:wxkitnative_objects> ${WXK_WEBVIEW})
 	target_link_libraries(wxkitnative_webview PRIVATE wx::webview)
 else()
 	wxk_add_shared(wxkitnative shared ${WXK_SOURCES} ${WXK_WEBVIEW})
