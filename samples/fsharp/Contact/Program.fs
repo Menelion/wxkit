@@ -1,6 +1,3 @@
-// The Contact sample in F#: a frame described in Contact.xrc, as a designer such as wxFormBuilder
-// writes it, rather than in code. F# has no source generators, so the sample embeds the file,
-// loads it with XmlResource, makes the frame by name, and finds its controls by theirs.
 open System
 open System.IO
 open System.Reflection
@@ -23,8 +20,6 @@ let loadForm () =
 
 [<EntryPoint>]
 let main args =
-    // With --smoke, the sample fills the form in and closes, so CI can check that a published
-    // executable makes it.
     let smoke = args = [| "--smoke" |]
     Application.Run(fun () ->
         loadForm ()
@@ -37,14 +32,12 @@ let main args =
         let summary () =
             let wanted = if reply.IsChecked then ", who would like a reply" else ""
             $"{topic.StringSelection} from {name.Value.Trim()}{wanted}:\n\n{message.Value.Trim()}"
-        // Sending needs a name and a message.
         let update () = send.IsEnabled <- name.Value.Trim().Length > 0 && message.Value.Trim().Length > 0
         name.TextChanged.Add(fun _ -> update ())
         message.TextChanged.Add(fun _ -> update ())
         send.Click.Add(fun _ ->
             MessageBox.Show(summary (), "Sent", MessageDialogStyle.Ok ||| MessageDialogStyle.IconInformation, frame) |> ignore
             message.Clear())
-        // XRC gives each named menu item an id, the same each time for the same name.
         let item id =
             match frame.MenuBar with
             | null -> invalidOp "Contact.xrc has no menu bar."

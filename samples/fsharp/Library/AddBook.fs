@@ -5,7 +5,6 @@ open System
 open WxKit
 open WxKit.FSharp
 
-// Keeps the dialog open, and says what's missing, while a field is empty.
 let private required what =
     { new CustomValidator() with
         override _.OnValidate(window, parent) =
@@ -21,14 +20,12 @@ let private required what =
 /// title and the author are filled in.
 let ask (parent: Window) =
     use dialog = new Dialog(parent, "Add Book")
-    // Each label is made just before its field, so a screen reader names the field after it.
     let titleLabel = new StaticText(dialog, "&Title:")
     let title = new TextCtrl(dialog, size = Size(260, -1), Validator = required "a title")
     let authorLabel = new StaticText(dialog, "&Author:")
     let author = new TextCtrl(dialog, Validator = required "an author")
     let yearLabel = new StaticText(dialog, "&Year:")
     let year = new SpinCtrl(dialog, DateTime.Now.Year, min = 1450, max = DateTime.Now.Year)
-    // OK and Cancel, in the order and with the labels the platform uses.
     let buttons = dialog.CreateStdDialogButtonSizer(DialogButtons.Ok ||| DialogButtons.Cancel)
     dialog.Sizer <-
         column {

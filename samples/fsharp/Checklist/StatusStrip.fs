@@ -11,7 +11,6 @@ type StatusStrip(parent: Window) as this =
     inherit Control(parent)
     let mutable fields: string list = []
 
-    // Each field takes an equal share of the width.
     let bounds index =
         let size = this.ClientSize
         let width = if fields.IsEmpty then 0 else size.Width / fields.Length

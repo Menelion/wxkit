@@ -4,12 +4,9 @@ using static WxKit.Gettext;
 
 namespace Settings;
 
-// What the sample remembers, as lines of key=value in a file of its own.
 internal sealed class AppSettings {
-	// The themes' names, in the current language, which the file stores the position of.
 	public static string[] Themes => [_("Match the system"), _("Light"), _("Dark")];
 
-	// The events' names, in the current language, which the file stores the positions of.
 	public static string[] Events => [
 		_("A file is saved"), _("A file is changed elsewhere"), _("An update is ready"), _("A backup finishes"),
 		_("A backup fails"), _("A download finishes"), _("Someone shares a file"), _("A comment is added"),
@@ -20,12 +17,10 @@ internal sealed class AppSettings {
 
 	public string Name { get; set; } = Environment.UserName;
 
-	// An index into Themes.
 	public int Theme { get; set; }
 
 	public Color Accent { get; set; } = new(0, 120, 215);
 
-	// The font's description, as Font.NativeFontInfoDescription gives it, or empty for the default font.
 	public string Font { get; set; } = string.Empty;
 
 	public int RecentFiles { get; set; } = 10;
@@ -34,13 +29,10 @@ internal sealed class AppSettings {
 
 	public bool StartWithSystem { get; set; }
 
-	// The language, such as de, or empty for the user's preferred language that there is a catalog for.
 	public string Language { get; set; } = string.Empty;
 
-	// The indexes in Events of the events to be notified of.
 	public HashSet<int> Notifications { get; } = [0, 2, 4];
 
-	// Reads the settings, or gives the defaults when there are none yet or the file cannot be read.
 	public static AppSettings Load(string path) {
 		AppSettings settings = new();
 		string[] lines;

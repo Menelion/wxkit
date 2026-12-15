@@ -2,11 +2,6 @@
 
 	<Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
 
-	<!--
-		What every sample is: a desktop application, published with Native AOT, for the machine's own
-		system and architecture unless the publish names another. Each sample's project adds its title
-		and identifier, which on macOS name the app bundle, and what it needs beyond these.
-	-->
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
 		<TargetFramework>net11.0</TargetFramework>

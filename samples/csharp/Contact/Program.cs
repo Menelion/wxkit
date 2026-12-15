@@ -1,9 +1,6 @@
 using Contact;
 using WxKit;
 
-// A frame described in XRC, as a designer such as wxFormBuilder writes it, rather than in code.
-// The ContactWindow class makes it and gives its controls as typed properties. With --smoke, the
-// sample fills the form in and closes, so CI can check that a published executable makes it.
 bool smoke = args is ["--smoke"];
 return Application.Run(() => {
 	ContactWindow contact = ContactWindow.Create();

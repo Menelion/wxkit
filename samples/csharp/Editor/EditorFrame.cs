@@ -3,11 +3,10 @@ using WxKit;
 
 namespace Editor;
 
-// The editor's window: one text control, its menus, and the file it shows.
 internal sealed class EditorFrame : Frame {
 	private const string AppName = "Editor";
 	private const string Wildcard = "Text files (*.txt)|*.txt|All files (*.*)|*.*";
-	// Ids of the commands without a standard one, above the ids wxWidgets keeps for itself.
+	// Above the ids wxWidgets reserves.
 	private const int FindNextId = 6001;
 	private const int GoToLineId = 6002;
 	private const int WordWrapId = 6003;
@@ -16,11 +15,10 @@ internal sealed class EditorFrame : Frame {
 	private FindReplaceDialog? _findDialog;
 	private bool _findDialogReplaces;
 	private string? _path;
-	// The line ending the file had, which saving keeps. The control itself only knows "\n".
+	// The control only knows "\n", so saving restores the file's line ending.
 	private string _newLine = Environment.NewLine;
 	private bool _wordWrap = true;
 	private string _status = string.Empty;
-	// The printer and page settings, which the page setup dialog and printing keep between uses.
 	private PrintData _printData = new();
 	private PageSetupDialogData _pageSetup = new();
 
@@ -29,14 +27,12 @@ internal sealed class EditorFrame : Frame {
 		MenuBar = CreateMenus();
 		CreateStatusBar();
 		Closing += OnClosing;
-		// The menu items, and the text control, ask whether they apply as the window goes idle.
 		Bind(EventType.UpdateUI, OnUpdateUi);
 		UpdateTitle();
 	}
 
 	private string DocumentName => _path is null ? "Untitled" : Path.GetFileName(_path);
 
-	// Opens a file into the editor, after asking about unsaved changes.
 	public async Task OpenAsync(string path) {
 		string contents;
 		try {
@@ -55,12 +51,9 @@ internal sealed class EditorFrame : Frame {
 
 	private TextCtrl CreateText(string value) {
 		TextCtrlStyle wrap = _wordWrap ? TextCtrlStyle.WordWrap : TextCtrlStyle.DontWrap;
-		// A rich text control on Windows counts a line break as one character, as the text does,
-		// so positions in one are positions in the other. Tab types a tab, as in any editor.
+		// On Windows, Rich2 counts a line break as one character, so positions match the text.
 		TextCtrl text = new(this, value, style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.ProcessTab | wrap);
-		// Windows and macOS check spelling as you type. Linux, without gspell, does not.
 		text.EnableProofCheck();
-		// A file dropped on the text opens, as File > Open does, rather than being inserted.
 		text.DragAcceptFiles(true);
 		text.DropFiles += async (_, e) => {
 			IReadOnlyList<string> files = e.Files;
@@ -150,9 +143,6 @@ internal sealed class EditorFrame : Frame {
 		UpdateTitle();
 	}
 
-	// On macOS, a document window's title is the document's name, its close button has a dot while
-	// it has unsaved changes, and its title has the file's icon, which the user can drag or
-	// Command-click for the folders it is in. Elsewhere the title says all of that.
 	private void UpdateTitle() {
 		if (OperatingSystem.IsMacOS()) {
 			if (Title != DocumentName) Title = DocumentName;
@@ -164,7 +154,6 @@ internal sealed class EditorFrame : Frame {
 		if (Title != title) Title = title;
 	}
 
-	// Asks what to do with unsaved changes. Returns false when the user cancels, or saving fails.
 	private async Task<bool> ConfirmDiscardAsync() {
 		if (!_text.IsModified) return true;
 		int answer = MessageBox.Show($"Do you want to save the changes to {DocumentName}?", AppName, MessageDialogStyle.YesNo | MessageDialogStyle.Cancel | MessageDialogStyle.IconWarning, this);
@@ -175,8 +164,7 @@ internal sealed class EditorFrame : Frame {
 		};
 	}
 
-	// A close the user asks for waits for an answer about unsaved changes, which may mean saving,
-	// so it is vetoed, and the window closes itself once the answer allows it.
+	// The handler can't wait for an async save, so it vetoes and closes the window once confirmed.
 	private void OnClosing(object? sender, CloseEventArgs e) {
 		if (!e.CanVeto || !_text.IsModified) return;
 		e.Veto();
@@ -203,13 +191,11 @@ internal sealed class EditorFrame : Frame {
 		await OpenAsync(dialog.Path);
 	}
 
-	// Opens a file dropped on the window, or opened from Finder, after asking about unsaved changes.
 	public async Task ConfirmAndOpenAsync(string path) {
 		if (!await ConfirmDiscardAsync()) return;
 		await OpenAsync(path);
 	}
 
-	// Saves to the file the editor shows, or asks where first. Returns false when the user cancels, or saving fails.
 	private async Task<bool> SaveAsync(bool saveAs) {
 		string? path = _path;
 		if (saveAs || path is null) {
@@ -235,7 +221,6 @@ internal sealed class EditorFrame : Frame {
 		if (to > from) _text.Remove(from, to);
 	}
 
-	// Find and replace share one modeless dialog, which starts with the selected text, if any.
 	private void ShowFindDialog(bool replace) {
 		string selected = _text.SelectedText;
 		if (selected.Length > 0 && !selected.Contains('\n', StringComparison.Ordinal)) _findData.FindString = selected;
@@ -260,7 +245,6 @@ internal sealed class EditorFrame : Frame {
 		dialog.Show();
 	}
 
-	// Selects the next match after the selection, or the one before it, going up.
 	private bool FindNext(string needle, FindReplaceFlags flags) {
 		if (needle.Length == 0) {
 			ShowFindDialog(replace: false);
@@ -311,8 +295,6 @@ internal sealed class EditorFrame : Frame {
 
 	private static StringComparison Comparison(FindReplaceFlags flags) => flags.HasFlag(FindReplaceFlags.MatchCase) ? StringComparison.CurrentCulture : StringComparison.CurrentCultureIgnoreCase;
 
-	// The index of the first match at or after start, or, going up, the last one that ends at or
-	// before it, which is a whole word when the flags say so. -1 when there is none.
 	private static int Search(string text, string needle, int start, bool down, FindReplaceFlags flags) {
 		StringComparison comparison = Comparison(flags);
 		bool wholeWord = flags.HasFlag(FindReplaceFlags.WholeWord);
@@ -350,8 +332,7 @@ internal sealed class EditorFrame : Frame {
 		_text.ShowPosition(position);
 	}
 
-	// A text control wraps lines or not from when it is created, so turning wrapping on or off
-	// replaces it with one that does, keeping the text, the selection, the font, and whether it changed.
+	// Wrapping is fixed when a text control is created, so this replaces the control.
 	private void ToggleWordWrap() {
 		_wordWrap = !_wordWrap;
 		TextCtrl old = _text;
@@ -381,16 +362,12 @@ internal sealed class EditorFrame : Frame {
 		return new TextPrintout(DocumentName, _text.Value, font?.NativeFontInfoDescription);
 	}
 
-	// The preview takes its printouts, one to show and one for its Print button.
 	private void PreviewPrint() {
 		using PrintDialogData data = new() { PrintData = _printData };
 		Frame? preview = PrintPreview.Show(CreatePrintout(), CreatePrintout(), this, $"Print Preview of {DocumentName}", data, new Size(700, 800));
 		if (preview is null) MessageBox.Show("There is no printer to preview for.", AppName, MessageDialogStyle.Ok | MessageDialogStyle.IconWarning, this);
 	}
 
-	// For the smoke test: makes a preview, waits for it to lay out and draw the first page, which
-	// wxWidgets does the first time it shows one, and closes it. Without a printer, some platforms
-	// can't make a preview.
 	internal async Task PreviewAndCloseAsync() {
 		using PrintDialogData data = new() { PrintData = _printData };
 		TextPrintout printout = CreatePrintout();

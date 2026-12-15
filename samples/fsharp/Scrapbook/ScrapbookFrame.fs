@@ -63,7 +63,6 @@ type ScrapbookFrame() as this =
         paste.Click.Add(fun _ -> pasteSnippet ())
         copy.Click.Add(fun _ -> copySelected ())
         remove.Click.Add(fun _ -> removeSelected ())
-        // Copy and Remove only apply while a snippet is selected.
         let needsSelection = set [ copy.Id; remove.Id; StandardId.Copy; StandardId.Delete ]
         this.Bind(
             EventType.UpdateUI,
@@ -71,14 +70,12 @@ type ScrapbookFrame() as this =
                 if needsSelection.Contains e.Id then
                     e.IsEnabled <- selected () |> Option.isSome
         )
-        // The list takes files and text dropped on it, and copies them, rather than moving them.
         let target = DropTarget(DataFormat.Files, DataFormat.Text)
         target.DragOver.Add(fun e -> e.Effect <- DragResult.Copy)
         target.Drop.Add(fun e ->
             from e.Files e.Text |> Option.iter add
             e.Effect <- DragResult.Copy)
         list.DropTarget <- target
-        // Dragging the selected snippet out of the list gives it to wherever it's dropped.
         list.MouseMoved.Add(fun e ->
             match selected () with
             | Some index when e.IsDragging && e.IsLeftButtonPressed && not dragging ->

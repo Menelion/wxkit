@@ -2,10 +2,7 @@ using WxKit;
 
 namespace Checklist;
 
-// A strip of fields that draws itself, as a status bar does. Screen readers read each field as
-// text, through SetAccessibleParts, as they read a status bar's fields. It is a plain control,
-// not a panel, since a panel takes the focus from the keyboard when it has no children whatever
-// it is told, and a status strip is read, not typed in, so it is no Tab stop.
+// A Control, not a Panel: a childless panel takes keyboard focus whatever it is told.
 internal sealed class StatusStrip : Control {
 	private string[] _fields = [];
 
@@ -27,7 +24,6 @@ internal sealed class StatusStrip : Control {
 		Describe();
 	}
 
-	// Each field takes an equal share of the width.
 	private Rect FieldBounds(int index) {
 		Size size = ClientSize;
 		int width = _fields.Length == 0 ? 0 : size.Width / _fields.Length;

@@ -19,7 +19,6 @@ type TextPrintout(title: string, text: string, fontDescription: string option) =
     let makeFont () =
         fontDescription |> Option.map (fun description -> new Font(description)) |> Option.toObj
 
-    // Breaks a line at spaces so each part fits the width, or within a word too long to fit.
     let rec wrap (line: string) width (measure: DC) =
         let fits (part: string) = measure.GetTextExtent(part).Width <= width
         if line = "" || fits line then
@@ -42,7 +41,6 @@ type TextPrintout(title: string, text: string, fontDescription: string option) =
         let screen = this.ScreenPpi
         let printer = this.PrinterPpi
         let page = this.PageSizeInPixels
-        // The page's size in screen pixels, which the page is drawn in.
         let width = int (int64 page.Width * int64 screen.Width / int64 (max printer.Width 1))
         let height = int (int64 page.Height * int64 screen.Height / int64 (max printer.Height 1))
         margin <- screen.Height / 2

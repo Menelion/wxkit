@@ -5,7 +5,7 @@ module Settings.Languages
 open System
 open WxKit
 
-// The name of the sample's catalogs, its assembly's name, as in po/de.po's compiled Settings.mo.
+// Must match the catalogs' name, which is the assembly's.
 let private domain = "Settings"
 
 /// A language's name in itself, as a language picker names it, or its code when WxKit has none.

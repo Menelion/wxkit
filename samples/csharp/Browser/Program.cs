@@ -1,9 +1,5 @@
 using WxKit;
 
-// A small browser: an address, Back, Forward, and Reload, and a web view, whose pages screen
-// readers read as they do in any browser. It starts on a page of its own, so it runs offline.
-// With --smoke, the frame closes as soon as the event loop is running, so CI can check that a
-// published executable starts and ends cleanly.
 bool smoke = args is ["--smoke"];
 const string StartPage = """
 	<!doctype html>
@@ -19,8 +15,7 @@ const string StartPage = """
 return Application.Run(() => {
 	Frame frame = new(null, "WxKit browser", size: new Size(900, 700));
 	Panel panel = new(frame);
-	// Each label is created just before the control it names, so a screen reader names the control
-	// after it, and the tab order follows.
+	// Each label comes just before the control it names, so screen readers name the control after it.
 	StaticText addressLabel = new(panel, "&Address:");
 	TextCtrl address = new(panel, style: TextCtrlStyle.ProcessEnter);
 	Button back = new(panel, "&Back") { IsEnabled = false };
@@ -36,7 +31,6 @@ return Application.Run(() => {
 	back.Click += (_, _) => view.GoBack();
 	forward.Click += (_, _) => view.GoForward();
 	reload.Click += (_, _) => view.Reload();
-	// The address and the buttons follow the page, and the window is named after it.
 	view.Navigated += (_, e) => {
 		address.Value = e.Url is null or { IsAbsoluteUri: true, Scheme: "data" or "about" } ? string.Empty : e.Url.ToString();
 		back.IsEnabled = view.CanGoBack;

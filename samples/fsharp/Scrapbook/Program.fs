@@ -1,13 +1,9 @@
-// The Scrapbook sample in F#: the clipboard and drag and drop. Snippets of text and lists of files,
-// a union, pasted or dropped into a list, and copied or dragged back out.
 open WxKit
 open Scrapbook
 open Scrapbook.Snippet
 
 [<EntryPoint>]
 let main args =
-    // With --smoke, the sample adds a snippet, copies it to the clipboard, and pastes it back, then
-    // closes, so CI can check that a published sample does and ends cleanly.
     let smoke = args = [| "--smoke" |]
     Application.Run(fun () ->
         let frame = new ScrapbookFrame()

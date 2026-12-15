@@ -2,9 +2,6 @@ using WxKit;
 
 namespace Checksums;
 
-// A folder picker, a button that hashes the folder's files, and the list of their checksums. The
-// hashing runs on a thread pool thread, so the window keeps responding, while a progress dialog,
-// which can cancel it, follows it.
 internal sealed class ChecksumsFrame : Frame {
 	private readonly DirPickerCtrl _folder;
 	private readonly Button _compute;
@@ -12,8 +9,7 @@ internal sealed class ChecksumsFrame : Frame {
 
 	public ChecksumsFrame() : base(null, "Checksums", size: new Size(640, 440)) {
 		Panel panel = new(this);
-		// Each label is made just before the control it names, so a screen reader names the control
-		// after it.
+		// Each label comes just before the control it names, so screen readers name the control after it.
 		StaticText folderLabel = new(panel, "&Folder:");
 		_folder = new DirPickerCtrl(panel, Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Choose a folder to hash", style: DirPickerCtrlStyle.UseTextCtrl | DirPickerCtrlStyle.DirectoryMustExist);
 		_compute = new Button(panel, "&Compute Checksums");
@@ -33,7 +29,6 @@ internal sealed class ChecksumsFrame : Frame {
 
 	public int ResultCount => _results.Count;
 
-	// Hashes the files in the folder, showing their checksums when it's done, or that it was canceled.
 	public async Task ComputeAsync(string folder) {
 		string[] files;
 		try {
@@ -46,12 +41,10 @@ internal sealed class ChecksumsFrame : Frame {
 		_compute.IsEnabled = false;
 		_results.Clear();
 		List<Checksum> sums = [];
-		// The dialog shows the progress the hashing reports from the thread pool, and its Cancel
-		// button, or closing this window, cancels the token the hashing stops for.
 		bool finished = await ProgressDialog.RunAsync("Checksums", "Starting...", async (progress, cancellation) => {
 			sums = await Task.Run(() => Checksum.Compute(files, progress, cancellation), cancellation);
 		}, this, Math.Max(files.Length, 1), ProgressDialogStyle.AppModal | ProgressDialogStyle.CanAbort | ProgressDialogStyle.ElapsedTime | ProgressDialogStyle.RemainingTime);
-		// The dialog was canceled as this window closed, which leaves nothing to show the result in.
+		// Closing this window cancels the dialog, so it may be gone by now.
 		if (IsDisposed) return;
 		_compute.IsEnabled = true;
 		if (!finished) {

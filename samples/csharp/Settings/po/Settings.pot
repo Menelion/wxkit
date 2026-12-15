@@ -10,230 +10,230 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
-#: AppSettings.cs:10
+#: AppSettings.cs:8
 msgid "Match the system"
 msgstr ""
 
-#: AppSettings.cs:10
+#: AppSettings.cs:8
 msgid "Light"
 msgstr ""
 
-#: AppSettings.cs:10
+#: AppSettings.cs:8
 msgid "Dark"
 msgstr ""
 
-#: AppSettings.cs:14
+#: AppSettings.cs:11
 msgid "A file is saved"
 msgstr ""
 
-#: AppSettings.cs:14
+#: AppSettings.cs:11
 msgid "A file is changed elsewhere"
 msgstr ""
 
-#: AppSettings.cs:14
+#: AppSettings.cs:11
 msgid "An update is ready"
 msgstr ""
 
-#: AppSettings.cs:14
+#: AppSettings.cs:11
 msgid "A backup finishes"
 msgstr ""
 
-#: AppSettings.cs:15
+#: AppSettings.cs:12
 msgid "A backup fails"
 msgstr ""
 
-#: AppSettings.cs:15
+#: AppSettings.cs:12
 msgid "A download finishes"
 msgstr ""
 
-#: AppSettings.cs:15
+#: AppSettings.cs:12
 msgid "Someone shares a file"
 msgstr ""
 
-#: AppSettings.cs:15
+#: AppSettings.cs:12
 msgid "A comment is added"
 msgstr ""
 
-#: AppSettings.cs:16
+#: AppSettings.cs:13
 msgid "A reminder is due"
 msgstr ""
 
-#: AppSettings.cs:16
+#: AppSettings.cs:13
 msgid "The disk is nearly full"
 msgstr ""
 
-#: AppSettings.cs:16
+#: AppSettings.cs:13
 msgid "The battery is low"
 msgstr ""
 
-#: AppSettings.cs:16
+#: AppSettings.cs:13
 msgid "A sync conflict is found"
 msgstr ""
 
-#: MainFrame.cs:11
-#: MainFrame.cs:50
+#: MainFrame.cs:10
+#: MainFrame.cs:47
 msgid "Settings sample"
 msgstr ""
 
 #. TRANSLATORS: Keep the tab and the shortcut after it, which the menu shows and the keyboard uses.
-#: MainFrame.cs:20
+#: MainFrame.cs:18
 msgid "&Settings...\tCtrl+,"
 msgstr ""
 
-#: MainFrame.cs:22
+#: MainFrame.cs:20
 msgid "&File"
 msgstr ""
 
-#: MainFrame.cs:23
+#: MainFrame.cs:21
 msgid "&Edit"
 msgstr ""
 
-#: MainFrame.cs:27
+#: MainFrame.cs:24
 msgid "&Current settings:"
 msgstr ""
 
-#: MainFrame.cs:29
+#: MainFrame.cs:26
 msgid "&Change settings..."
 msgstr ""
 
-#: MainFrame.cs:50
+#: MainFrame.cs:47
 #, csharp-format
 msgid "The settings could not be saved. {0}"
 msgstr ""
 
-#: MainFrame.cs:72
+#: MainFrame.cs:68
 msgid "the default"
 msgstr ""
 
-#: MainFrame.cs:73
+#: MainFrame.cs:69
 msgid "none"
 msgstr ""
 
-#: MainFrame.cs:74
+#: MainFrame.cs:70
 msgid "the system's"
 msgstr ""
 
-#: MainFrame.cs:76
+#: MainFrame.cs:72
 #, csharp-format
 msgid "Name: {0}"
 msgstr ""
 
-#: MainFrame.cs:77
+#: MainFrame.cs:73
 #, csharp-format
 msgid "Theme: {0}"
 msgstr ""
 
-#: MainFrame.cs:78
+#: MainFrame.cs:74
 #, csharp-format
 msgid "Accent color: red {0}, green {1}, blue {2}"
 msgstr ""
 
-#: MainFrame.cs:79
+#: MainFrame.cs:75
 #, csharp-format
 msgid "Font: {0}"
 msgstr ""
 
-#: MainFrame.cs:80
+#: MainFrame.cs:76
 #, csharp-format
 msgid "Recent files remembered: {0}"
 msgstr ""
 
-#: MainFrame.cs:81
+#: MainFrame.cs:77
 #, csharp-format
 msgid "Documents folder: {0}"
 msgstr ""
 
-#: MainFrame.cs:82
+#: MainFrame.cs:78
 #, csharp-format
 msgid "Language: {0}"
 msgstr ""
 
-#: MainFrame.cs:83
+#: MainFrame.cs:79
 #, csharp-format
 msgid "Start when you sign in: {0}"
 msgstr ""
 
-#: MainFrame.cs:83
+#: MainFrame.cs:79
 msgid "yes"
 msgstr ""
 
-#: MainFrame.cs:83
+#: MainFrame.cs:79
 msgid "no"
 msgstr ""
 
-#: MainFrame.cs:84
+#: MainFrame.cs:80
 #, csharp-format
 msgid "Notify when: {0}"
 msgstr ""
 
-#: MainFrame.cs:90
+#: MainFrame.cs:86
 #, csharp-format
 msgid "{0}, {1} point"
 msgid_plural "{0}, {1} points"
 msgstr[0] ""
 msgstr[1] ""
 
-#: SettingsDialog.cs:20
-#: SettingsDialog.cs:115
+#: SettingsDialog.cs:18
+#: SettingsDialog.cs:101
 msgid "Settings"
 msgstr ""
 
-#: SettingsDialog.cs:28
+#: SettingsDialog.cs:25
 msgid "&Name:"
 msgstr ""
 
-#: SettingsDialog.cs:30
+#: SettingsDialog.cs:27
 msgid "&Theme:"
 msgstr ""
 
-#: SettingsDialog.cs:32
+#: SettingsDialog.cs:29
 msgid "&Accent color:"
 msgstr ""
 
-#: SettingsDialog.cs:34
+#: SettingsDialog.cs:31
 msgid "&Font:"
 msgstr ""
 
-#: SettingsDialog.cs:35
+#: SettingsDialog.cs:32
 msgid "&Recent files to remember:"
 msgstr ""
 
-#: SettingsDialog.cs:40
+#: SettingsDialog.cs:35
 msgid "&Language:"
 msgstr ""
 
-#: SettingsDialog.cs:40
+#: SettingsDialog.cs:35
 msgid "The system's language"
 msgstr ""
 
-#: SettingsDialog.cs:42
+#: SettingsDialog.cs:37
 msgid "&Start when I sign in"
 msgstr ""
 
-#: SettingsDialog.cs:48
+#: SettingsDialog.cs:43
 msgid "General"
 msgstr ""
 
-#: SettingsDialog.cs:52
+#: SettingsDialog.cs:46
 msgid "&Documents folder:"
 msgstr ""
 
-#: SettingsDialog.cs:53
+#: SettingsDialog.cs:47
 msgid "Choose the documents folder"
 msgstr ""
 
-#: SettingsDialog.cs:56
+#: SettingsDialog.cs:50
 msgid "Folders"
 msgstr ""
 
-#: SettingsDialog.cs:60
+#: SettingsDialog.cs:53
 msgid "Notify me when"
 msgstr ""
 
-#: SettingsDialog.cs:70
+#: SettingsDialog.cs:63
 msgid "Notifications"
 msgstr ""
 
-#: SettingsDialog.cs:115
+#: SettingsDialog.cs:101
 msgid "Enter a name, which the application shows as yours."
 msgstr ""

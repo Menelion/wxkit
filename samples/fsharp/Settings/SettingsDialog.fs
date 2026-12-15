@@ -9,7 +9,6 @@ open WxKit.FSharp
 type SettingsDialog(parent: Window, settings: AppSettings) as this =
     inherit Dialog(parent, tr "Settings", style = (DialogStyle.Default ||| DialogStyle.ResizeBorder))
 
-    // Keeps the dialog open, and says why, until the name is filled in.
     let nameRequired () =
         { new CustomValidator() with
             override _.OnValidate(window, parent) =
@@ -27,8 +26,7 @@ type SettingsDialog(parent: Window, settings: AppSettings) as this =
 
     // The notebook comes before the buttons, so the Tab key reaches the pages first.
     let pages = new Notebook(this)
-    // The general page is a form, each label made just before its field, so a screen reader names
-    // the field after it.
+    // Each label comes just before its field, so screen readers name the field after it.
     let general = new Panel(pages)
     let nameLabel = new StaticText(general, tr "&Name:")
     let name = new TextCtrl(general, settings.Name, Validator = nameRequired ())
@@ -43,21 +41,17 @@ type SettingsDialog(parent: Window, settings: AppSettings) as this =
         new FontPickerCtrl(general, chosen)
     let recentLabel = new StaticText(general, tr "&Recent files to remember:")
     let recentFiles = new SpinCtrl(general, settings.RecentFiles, min = 0, max = 50)
-    // The user's preferred language comes first, and then each one there is a catalog for, named in
-    // itself. None stands for the user's preferred language.
     let languages = (None, tr "The system's language") :: [ for code, name in Languages.available () -> Some code, name ]
     let languageLabel = new StaticText(general, tr "&Language:")
     let language =
         let chosen = languages |> List.tryFindIndex (fun (code, _) -> code = settings.Language)
         new Choice(general, List.map snd languages, Selection = Option.defaultValue 0 chosen)
     let startWithSystem = new CheckBox(general, tr "&Start when I sign in", IsChecked = settings.StartWithSystem)
-    // The folders page has a picker with a text box, which can be typed in as well as browsed.
     let folders = new Panel(pages)
     let documentsLabel = new StaticText(folders, tr "&Documents folder:")
     let documents =
         let style = DirPickerCtrlStyle.UseTextCtrl ||| DirPickerCtrlStyle.DirectoryMustExist
         new DirPickerCtrl(folders, settings.DocumentsFolder, tr "Choose the documents folder", style = style)
-    // The notifications page has more check boxes than fit, so it scrolls, by rows of 10 pixels.
     let notifications = new ScrolledWindow(pages)
     let group = new StaticBoxSizer(Orientation.Vertical, notifications, tr "Notify me when")
     let events =
@@ -90,8 +84,6 @@ type SettingsDialog(parent: Window, settings: AppSettings) as this =
             group.Add(box, SizerFlags.Default.Border(Direction.Top ||| Direction.Bottom)) |> ignore
         notifications.Sizer <- column { group |> grow }
         pages.AddPage(notifications, tr "Notifications") |> ignore
-        // OK and Cancel, in the order and with the labels the platform uses, which wxWidgets
-        // translates itself.
         let buttons = this.CreateStdDialogButtonSizer(DialogButtons.Ok ||| DialogButtons.Cancel)
         this.Sizer <-
             column {

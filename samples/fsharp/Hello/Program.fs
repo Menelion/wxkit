@@ -1,15 +1,10 @@
-// The Hello sample's counterpart in F#: a counter that keeps a history, with WxKit.FSharp's
-// translations and layouts. It avoids printf and sprintf, whose formatting FSharp.Core does by
-// reflection that Native AOT can't keep, and formats with String.Format, as gettext's
-// translations are formatted.
+// printf and sprintf need reflection that Native AOT can't keep, so this uses String.Format.
 open System
 open WxKit
 open WxKit.FSharp
 
 [<EntryPoint>]
 let main args =
-    // With --smoke, the frame closes as soon as the event loop is running, so CI can check that a
-    // published executable starts and ends cleanly.
     let smoke = args = [| "--smoke" |]
     Application.Run(fun () ->
         let frame = new Frame(null, tr "Hello from F#", size = Size(420, 320))
@@ -18,8 +13,7 @@ let main args =
         let menuBar = new MenuBar()
         menuBar.Append(fileMenu, tr "&File") |> ignore
         frame.MenuBar <- menuBar
-        // Each label is created just before the control it names, so a screen reader names the
-        // control after it, and the tab order follows.
+        // Each label comes just before the control it names, so screen readers name the control after it.
         let panel = new Panel(frame)
         let count = new StaticText(panel, String.Format(tr "Count: {0}", 0))
         let add = new Button(panel, tr "&Add One")

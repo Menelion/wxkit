@@ -1,10 +1,6 @@
 using Checklist;
 using WxKit;
 
-// Controls that draw themselves, described to screen readers on Windows, macOS, and Linux: a
-// checklist, which they see as a list whose current item they announce, and a status strip,
-// whose fields they read as text. With --smoke, the window closes as soon as the event loop runs,
-// so CI can check that a published sample starts and ends cleanly.
 bool smoke = args is ["--smoke"];
 return Application.Run(() => {
 	Frame frame = new(null, "Checklist", size: new Size(360, 340));

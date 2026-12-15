@@ -1,7 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<!-- On macOS, the app bundle is named after the title and known by the identifier. -->
 		<ApplicationTitle>Hello</ApplicationTitle>
 		<ApplicationId>io.github.trypsynth.wxkit.hello.fsharp</ApplicationId>
 	</PropertyGroup>
@@ -9,7 +8,5 @@
 	<ItemGroup>
 		<Compile Include="Program.fs" />
 	</ItemGroup>
-
-	<!-- WxKit comes from its source or from its package, as samples/Directory.Build.targets says, and what a sample is from samples/Directory.Build.props. -->
 
 </Project>

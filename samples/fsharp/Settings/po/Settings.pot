@@ -77,163 +77,163 @@ msgid_plural "{0}, {1} points"
 msgstr[0] ""
 msgstr[1] ""
 
-#: MainFrame.fs:18
+#: MainFrame.fs:17
 msgid "none"
 msgstr ""
 
-#: MainFrame.fs:20
+#: MainFrame.fs:19
 msgid "the default"
 msgstr ""
 
-#: MainFrame.fs:21
+#: MainFrame.fs:20
 msgid "the system's"
 msgstr ""
 
-#: MainFrame.fs:25
+#: MainFrame.fs:24
 #, csharp-format
 msgid "Name: {0}"
 msgstr ""
 
-#: MainFrame.fs:26
+#: MainFrame.fs:25
 #, csharp-format
 msgid "Theme: {0}"
 msgstr ""
 
-#: MainFrame.fs:27
+#: MainFrame.fs:26
 #, csharp-format
 msgid "Accent color: red {0}, green {1}, blue {2}"
 msgstr ""
 
-#: MainFrame.fs:28
+#: MainFrame.fs:27
 #, csharp-format
 msgid "Font: {0}"
 msgstr ""
 
-#: MainFrame.fs:29
+#: MainFrame.fs:28
 #, csharp-format
 msgid "Recent files remembered: {0}"
 msgstr ""
 
-#: MainFrame.fs:30
+#: MainFrame.fs:29
 #, csharp-format
 msgid "Documents folder: {0}"
 msgstr ""
 
-#: MainFrame.fs:31
+#: MainFrame.fs:30
 #, csharp-format
 msgid "Language: {0}"
 msgstr ""
 
-#: MainFrame.fs:32
+#: MainFrame.fs:31
 #, csharp-format
 msgid "Start when you sign in: {0}"
 msgstr ""
 
-#: MainFrame.fs:32
+#: MainFrame.fs:31
 msgid "yes"
 msgstr ""
 
-#: MainFrame.fs:32
+#: MainFrame.fs:31
 msgid "no"
 msgstr ""
 
-#: MainFrame.fs:33
+#: MainFrame.fs:32
 #, csharp-format
 msgid "Notify when: {0}"
 msgstr ""
 
-#: MainFrame.fs:39
-#: MainFrame.fs:56
+#: MainFrame.fs:38
+#: MainFrame.fs:54
 msgid "Settings sample"
 msgstr ""
 
-#: MainFrame.fs:45
+#: MainFrame.fs:43
 msgid "&Current settings:"
 msgstr ""
 
-#: MainFrame.fs:47
+#: MainFrame.fs:45
 msgid "&Change settings..."
 msgstr ""
 
-#: MainFrame.fs:56
+#: MainFrame.fs:54
 #, csharp-format
 msgid "The settings could not be saved. {0}"
 msgstr ""
 
 #. TRANSLATORS: Keep the tab and the shortcut after it, which the menu shows and the keyboard uses.
-#: MainFrame.fs:79
+#: MainFrame.fs:76
 msgid "&Settings...\tCtrl+,"
 msgstr ""
 
-#: MainFrame.fs:81
+#: MainFrame.fs:78
 msgid "&File"
 msgstr ""
 
-#: MainFrame.fs:82
+#: MainFrame.fs:79
 msgid "&Edit"
 msgstr ""
 
 #: SettingsDialog.fs:10
-#: SettingsDialog.fs:20
+#: SettingsDialog.fs:19
 msgid "Settings"
 msgstr ""
 
-#: SettingsDialog.fs:20
+#: SettingsDialog.fs:19
 msgid "Enter a name, which the application shows as yours."
 msgstr ""
 
-#: SettingsDialog.fs:33
+#: SettingsDialog.fs:31
 msgid "&Name:"
 msgstr ""
 
-#: SettingsDialog.fs:35
+#: SettingsDialog.fs:33
 msgid "&Theme:"
 msgstr ""
 
-#: SettingsDialog.fs:38
+#: SettingsDialog.fs:36
 msgid "&Accent color:"
 msgstr ""
 
-#: SettingsDialog.fs:40
+#: SettingsDialog.fs:38
 msgid "&Font:"
 msgstr ""
 
-#: SettingsDialog.fs:44
+#: SettingsDialog.fs:42
 msgid "&Recent files to remember:"
 msgstr ""
 
-#: SettingsDialog.fs:48
+#: SettingsDialog.fs:44
 msgid "The system's language"
 msgstr ""
 
-#: SettingsDialog.fs:49
+#: SettingsDialog.fs:45
 msgid "&Language:"
 msgstr ""
 
-#: SettingsDialog.fs:53
+#: SettingsDialog.fs:49
 msgid "&Start when I sign in"
 msgstr ""
 
-#: SettingsDialog.fs:56
+#: SettingsDialog.fs:51
 msgid "&Documents folder:"
 msgstr ""
 
-#: SettingsDialog.fs:59
+#: SettingsDialog.fs:54
 msgid "Choose the documents folder"
 msgstr ""
 
-#: SettingsDialog.fs:62
+#: SettingsDialog.fs:56
 msgid "Notify me when"
 msgstr ""
 
-#: SettingsDialog.fs:82
+#: SettingsDialog.fs:75
 msgid "General"
 msgstr ""
 
-#: SettingsDialog.fs:88
+#: SettingsDialog.fs:81
 msgid "Folders"
 msgstr ""
 
-#: SettingsDialog.fs:93
+#: SettingsDialog.fs:86
 msgid "Notifications"
 msgstr ""

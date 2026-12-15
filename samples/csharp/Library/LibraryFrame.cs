@@ -2,9 +2,6 @@ using WxKit;
 
 namespace Library;
 
-// The library's window: a search box, a choice of order, the list of books, and buttons that add a
-// book, remove one, and mark one read. The list shows the books that match the search, in the
-// order chosen, which the model reads by row.
 internal sealed class LibraryFrame : Frame {
 	private readonly List<Book> _books = [
 		new() { Title = "Pride and Prejudice", Author = "Jane Austen", Year = 1813, IsRead = true },
@@ -24,8 +21,7 @@ internal sealed class LibraryFrame : Frame {
 
 	public LibraryFrame() : base(null, "Library", size: new Size(680, 480)) {
 		Panel panel = new(this);
-		// Each label is made just before the control it names, so a screen reader names the
-		// control after it, and the tab order follows.
+		// Each label comes just before the control it names, so screen readers name the control after it.
 		StaticText searchLabel = new(panel, "&Search:");
 		_search = new SearchCtrl(panel) { Hint = "Title or author" };
 		StaticText orderLabel = new(panel, "&Order by:");
@@ -46,7 +42,6 @@ internal sealed class LibraryFrame : Frame {
 		add.Click += (_, _) => AddBook();
 		remove.Click += (_, _) => RemoveSelected();
 		markRead.Click += (_, _) => ToggleSelected();
-		// The buttons that act on a book only apply while one is selected.
 		Bind(EventType.UpdateUI, (_, e) => {
 			if (e.Id == remove.Id || e.Id == markRead.Id) e.IsEnabled = SelectedRow >= 0;
 		});
@@ -70,10 +65,8 @@ internal sealed class LibraryFrame : Frame {
 		Center();
 	}
 
-	// The row of the selected book, or -1 when none is.
 	private int SelectedRow => _list.HasSelection ? _model.GetRow(_list.Selection) : -1;
 
-	// Shows the books that match the search, in the order chosen, and says how many there are.
 	private void ShowBooks() {
 		string search = _search.Value.Trim();
 		IEnumerable<Book> matching = _books.Where(book => search.Length == 0 || book.Matches(search));
@@ -91,7 +84,6 @@ internal sealed class LibraryFrame : Frame {
 		SetStatusText($"{_shown.Count} of {_books.Count} books shown, {read} of them read");
 	}
 
-	// Puts a changed copy of the book in a row in place of the book, in the list and the library.
 	private void Replace(int row, Book changed) {
 		Book book = _shown[row];
 		_books[_books.FindIndex(found => ReferenceEquals(found, book))] = changed;
@@ -106,7 +98,6 @@ internal sealed class LibraryFrame : Frame {
 			book = dialog.Book;
 		}
 		_books.Add(book);
-		// The search is cleared, so the new book is shown, and selected, so a screen reader reads it.
 		_search.ChangeValue(string.Empty);
 		ShowBooks();
 		DataViewItem item = _model.GetItem(_shown.IndexOf(book));
@@ -132,7 +123,6 @@ internal sealed class LibraryFrame : Frame {
 		_model.NotifyRowChanged(row);
 	}
 
-	// For the smoke test: searches, selects the first book shown, marks it read, and removes it.
 	internal void Exercise() {
 		_search.Value = "Austen";
 		if (_shown.Count != 2) throw new InvalidOperationException($"The search showed {_shown.Count} books, not 2.");

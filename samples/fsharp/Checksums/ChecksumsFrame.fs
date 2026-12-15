@@ -13,8 +13,7 @@ open WxKit.FSharp
 type ChecksumsFrame() as this =
     inherit Frame(null, "Checksums", size = Size(640, 440))
     let panel = new Panel(this)
-    // Each label is made just before the control it names, so a screen reader names the control
-    // after it.
+    // Each label comes just before the control it names, so screen readers name the control after it.
     let folderLabel = new StaticText(panel, "&Folder:")
     let folder =
         let style = DirPickerCtrlStyle.UseTextCtrl ||| DirPickerCtrlStyle.DirectoryMustExist
@@ -44,16 +43,13 @@ type ChecksumsFrame() as this =
                 let style =
                     ProgressDialogStyle.AppModal ||| ProgressDialogStyle.CanAbort ||| ProgressDialogStyle.ElapsedTime ||| ProgressDialogStyle.RemainingTime
                 let mutable sums = []
-                // The dialog shows the progress the hashing reports from the thread pool, and its
-                // Cancel button, or closing this window, cancels the token the hashing stops for.
                 let! finished =
                     ProgressDialog.RunAsync("Checksums", "Starting...", (fun progress cancellation ->
                         task {
                             let! computed = Task.Run((fun () -> Checksum.compute files progress cancellation), cancellation)
                             sums <- computed
                         } :> Task), this, max files.Length 1, style)
-                // The dialog was canceled as this window closed, which leaves nothing to show the
-                // result in.
+                // Closing this window cancels the dialog, so it may be gone by now.
                 if not this.IsDisposed then
                     compute.IsEnabled <- true
                     if not finished then

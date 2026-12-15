@@ -2,10 +2,6 @@ using WxKit;
 
 namespace ProjectWizard;
 
-// A wizard that plans a new project, a page at a time: its name and folder, its kind, the options a
-// desktop application has, and a summary. The options page is skipped for any other kind, by
-// chaining the kind page to the summary instead, before the wizard moves on. The name has to be
-// filled in before the first page can be left.
 internal sealed class NewProjectWizard : Wizard {
 	private readonly WizardPageSimple _details;
 	private readonly WizardPageSimple _kindPage;
@@ -20,7 +16,7 @@ internal sealed class NewProjectWizard : Wizard {
 	private readonly TextCtrl _summaryText;
 
 	public NewProjectWizard(Window parent) : base(parent, "New Project") {
-		// Each label is made just before its field, so a screen reader names the field after it.
+		// Each label comes just before its field, so screen readers name the field after it.
 		_details = new WizardPageSimple(this);
 		StaticText nameLabel = new(_details, "Project &name:");
 		_name = new TextCtrl(_details) { Validator = new NameRequired() };
@@ -42,7 +38,7 @@ internal sealed class NewProjectWizard : Wizard {
 		WizardPageSimple.Chain(_details, _kindPage);
 		WizardPageSimple.Chain(_kindPage, _options);
 		WizardPageSimple.Chain(_options, _summary);
-		// After the page's validators pass, and before the wizard asks the page which comes next.
+		// Runs after the page's validators pass, before the wizard asks which page is next.
 		BeforePageChanged += (_, e) => {
 			if (e.IsForward && e.Page == _kindPage) Rechain();
 		};
@@ -61,10 +57,8 @@ internal sealed class NewProjectWizard : Wizard {
 		IsTranslated = _translated.IsChecked,
 	};
 
-	// Runs the wizard, and gives the plan when it's finished, or null when it's canceled.
 	public ProjectPlan? Run() => RunWizard(_details) ? Plan : null;
 
-	// For the smoke test: fills the pages in as the user would, and checks which pages follow which.
 	internal void Exercise() {
 		_name.Value = "Smoke";
 		foreach (ProjectKind kind in Enum.GetValues<ProjectKind>()) {
@@ -75,7 +69,6 @@ internal sealed class NewProjectWizard : Wizard {
 		}
 	}
 
-	// The options page comes after the kind page only for a desktop application.
 	private void Rechain() {
 		bool desktop = (ProjectKind)_kind.Selection == ProjectKind.Desktop;
 		_kindPage.SetNext(desktop ? _options : _summary);
@@ -88,7 +81,6 @@ internal sealed class NewProjectWizard : Wizard {
 		return sizer;
 	}
 
-	// Keeps the wizard on the first page, and says why, until the name is filled in.
 	private sealed class NameRequired : CustomValidator {
 		protected override bool OnValidate(Window window, Window? parent) {
 			if (window is TextCtrl text && text.Value.Trim().Length > 0) return true;

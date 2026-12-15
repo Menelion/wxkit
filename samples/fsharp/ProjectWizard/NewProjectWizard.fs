@@ -11,7 +11,6 @@ open WxKit.FSharp
 type NewProjectWizard(parent: Window) as this =
     inherit Wizard(parent, "New Project")
 
-    // Keeps the wizard on the first page, and says why, until the name is filled in.
     let nameRequired =
         { new CustomValidator() with
             override _.OnValidate(window, parent) =
@@ -23,7 +22,7 @@ type NewProjectWizard(parent: Window) as this =
                     window.SetFocus()
                     false }
 
-    // Each label is made just before its field, so a screen reader names the field after it.
+    // Each label comes just before its field, so screen readers name the field after it.
     let details = new WizardPageSimple(this)
     let nameLabel = new StaticText(details, "Project &name:")
     let name = new TextCtrl(details, Validator = nameRequired)
@@ -54,7 +53,6 @@ type NewProjectWizard(parent: Window) as this =
             | 2 -> Library
             | _ -> ConsoleApp }
 
-    // The options page comes after the kind page only for a desktop application.
     let rechain () =
         let before, after =
             match (plan ()).Kind with
@@ -78,7 +76,7 @@ type NewProjectWizard(parent: Window) as this =
         WizardPageSimple.Chain(details, kindPage)
         WizardPageSimple.Chain(kindPage, options)
         WizardPageSimple.Chain(options, summary)
-        // After the page's validators pass, and before the wizard asks the page which comes next.
+        // Runs after the page's validators pass, before the wizard asks which page is next.
         this.BeforePageChanged.Add(fun e ->
             if e.IsForward && e.Page = kindPage then
                 rechain ())

@@ -74,7 +74,6 @@ module AppSettings =
         | true, value -> Some value
         | _ -> None
 
-    // A color as #rrggbb.
     let private (|Rgb|_|) (text: string) =
         match text.Length, Int32.TryParse(text.Substring(min 1 text.Length), NumberStyles.HexNumber, CultureInfo.InvariantCulture) with
         | 7, (true, rgb) when text[0] = '#' -> Some(Color(byte (rgb >>> 16), byte (rgb >>> 8), byte rgb))
@@ -82,7 +81,6 @@ module AppSettings =
 
     let private optional text = if text = "" then None else Some text
 
-    // A line's setting, over the defaults. A value that can't be read leaves the default.
     let private read settings (key, value) =
         match key, value with
         | "name", name -> { settings with Name = name }

@@ -3,8 +3,6 @@ using WxKit;
 
 namespace Checksums;
 
-// A file's SHA-256, or why it couldn't be read. A checksum has to be given the file's name, and
-// either its hash or the error.
 internal sealed record Checksum {
 	public required string Name { get; init; }
 
@@ -14,8 +12,6 @@ internal sealed record Checksum {
 
 	public override string ToString() => Hash is null ? $"{Name}: {Error}" : $"{Name}: {Hash}";
 
-	// Hashes the files in order, on whatever thread calls it, telling progress about each before it
-	// starts, and stopping between files once the token is canceled.
 	public static List<Checksum> Compute(IReadOnlyList<string> files, IProgress<ProgressUpdate> progress, CancellationToken token) {
 		List<Checksum> sums = [];
 		for (int index = 0; index < files.Count; index++) {

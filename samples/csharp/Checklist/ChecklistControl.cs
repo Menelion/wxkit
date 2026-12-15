@@ -2,20 +2,14 @@ using WxKit;
 
 namespace Checklist;
 
-// A checklist that draws itself, rather than using a list control, as a game board or a custom
-// list might. Up, Down, Home, and End move between items, Space ticks the current one, and the
-// mouse does both. Screen readers see it as a list, through SetAccessibleRows, and hear each item
-// as it becomes the current one, through SetAccessibleCurrentRow.
 internal sealed class ChecklistControl : Panel {
 	private readonly List<ChecklistItem> _items;
 	private int _current;
 
 	public ChecklistControl(Window parent, IEnumerable<string> items) : base(parent, style: WindowStyle.WantsChars) {
 		_items = [.. items.Select(static text => new ChecklistItem { Text = text })];
-		// A window that draws itself has no name of its own, so it takes the label's, which macOS
-		// needs given, and Windows also finds as the label before the control.
+		// A self-drawn window has no name of its own, which macOS needs, so take the label's.
 		if (PreviousSibling is StaticText label) SetAccessibleName(label.LabelText);
-		// The control paints all of itself, so wxWidgets need not erase it first.
 		BackgroundStyle = BackgroundStyle.Paint;
 		MinSize = new Size(240, RowHeight * Math.Max(_items.Count, 4));
 		Paint += (_, e) => Draw(e.DC);
@@ -35,7 +29,6 @@ internal sealed class ChecklistControl : Panel {
 		Describe();
 	}
 
-	// Raised when an item is ticked or the current item changes, for the status strip.
 	public event EventHandler? Changed;
 
 	public IReadOnlyList<ChecklistItem> Items => _items;
@@ -61,7 +54,7 @@ internal sealed class ChecklistControl : Panel {
 			case KeyCode.Space:
 				Toggle();
 				break;
-			// The control wants every key, so it passes Tab on itself, as a standard control does.
+			// WantsChars sends Tab here too, so pass it on.
 			case KeyCode.Tab:
 				Navigate(e.Modifiers.HasFlag(KeyModifiers.Shift) ? NavigationFlags.Backward | NavigationFlags.FromTab : NavigationFlags.Forward | NavigationFlags.FromTab);
 				break;
@@ -89,8 +82,6 @@ internal sealed class ChecklistControl : Panel {
 		Changed?.Invoke(this, EventArgs.Empty);
 	}
 
-	// Tells screen readers what the control shows: a row for each item, whose text says whether it
-	// is done, and which one is current. Every item is shown here, so all of them are given.
 	private void Describe() {
 		int width = ClientSize.Width;
 		IEnumerable<AccessibleRow> rows = _items.Select((item, index) => {
@@ -135,7 +126,6 @@ internal sealed class ChecklistControl : Panel {
 	}
 }
 
-// An item on the list, which has to be given its text, and starts not done.
 internal sealed class ChecklistItem {
 	public required string Text { get; init; }
 

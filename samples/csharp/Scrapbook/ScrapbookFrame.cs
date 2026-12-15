@@ -2,9 +2,6 @@ using WxKit;
 
 namespace Scrapbook;
 
-// A list of snippets, which come from the clipboard or from text or files dropped on the list, and
-// go back to the clipboard, or are dragged out of the list to another application. Copying and
-// pasting are the keyboard's way to do what dragging does with the mouse.
 internal sealed class ScrapbookFrame : Frame {
 	private readonly List<Snippet> _snippets = [];
 	private readonly ListBox _list;
@@ -28,11 +25,9 @@ internal sealed class ScrapbookFrame : Frame {
 		paste.Click += (_, _) => Paste();
 		copy.Click += (_, _) => Copy();
 		remove.Click += (_, _) => RemoveSelected();
-		// Copy and Remove only apply while a snippet is selected.
 		Bind(EventType.UpdateUI, (_, e) => {
 			if (e.Id == copy.Id || e.Id == remove.Id || e.Id == StandardId.Copy || e.Id == StandardId.Delete) e.IsEnabled = _list.Selection >= 0;
 		});
-		// The list takes files and text dropped on it, and copies them, rather than moving them.
 		DropTarget target = new(DataFormat.Files, DataFormat.Text);
 		target.DragOver += (_, e) => e.Effect = DragResult.Copy;
 		target.Drop += (_, e) => {
@@ -41,7 +36,6 @@ internal sealed class ScrapbookFrame : Frame {
 			e.Effect = DragResult.Copy;
 		};
 		_list.DropTarget = target;
-		// Dragging the selected snippet out of the list gives it to wherever it's dropped.
 		_list.MouseMoved += (_, e) => {
 			if (!e.IsDragging || !e.IsLeftButtonPressed || _dragging || _list.Selection < 0) {
 				e.Skip();

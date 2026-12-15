@@ -9,7 +9,7 @@ open WxKit
 module internal Commands =
     let [<Literal>] AppName = "Editor"
     let [<Literal>] Wildcard = "Text files (*.txt)|*.txt|All files (*.*)|*.*"
-    // Ids of the commands without a standard one, above the ids wxWidgets keeps for itself.
+    // Above the ids wxWidgets reserves.
     let [<Literal>] FindNext = 6001
     let [<Literal>] GoToLine = 6002
     let [<Literal>] WordWrap = 6003
@@ -22,23 +22,19 @@ type EditorFrame() as this =
     let findData = new FindReplaceData(FindReplaceFlags.Down)
     let mutable findDialog: (FindReplaceDialog * bool) option = None
     let mutable path: string option = None
-    // The line ending the file had, which saving keeps. The control itself only knows "\n".
+    // The control only knows "\n", so saving restores the file's line ending.
     let mutable newLine = Environment.NewLine
     let mutable wordWrap = true
     let mutable status = ""
-    // The printer and page settings, which the page setup dialog and printing keep between uses.
     let mutable printData = new PrintData()
     let mutable pageSetup = new PageSetupDialogData()
-    // A file dropped on the text, which opens, as File > Open does, rather than being inserted.
     let dropped = Event<string>()
 
     let createText value =
         let wrap = if wordWrap then TextCtrlStyle.WordWrap else TextCtrlStyle.DontWrap
-        // A rich text control on Windows counts a line break as one character, as the text does,
-        // so positions in one are positions in the other. Tab types a tab, as in any editor.
+        // On Windows, Rich2 counts a line break as one character, so positions match the text.
         let style = TextCtrlStyle.MultiLine ||| TextCtrlStyle.Rich2 ||| TextCtrlStyle.ProcessTab ||| wrap
         let text = new TextCtrl(this, value, style = style)
-        // Windows and macOS check spelling as you type. Linux, without gspell, does not.
         text.EnableProofCheck() |> ignore
         text.DragAcceptFiles true
         text.DropFiles.Add(fun e -> e.Files |> Seq.tryHead |> Option.iter dropped.Trigger)
@@ -54,7 +50,6 @@ type EditorFrame() as this =
     let message text (style: MessageDialogStyle) (parent: Window) =
         MessageBox.Show(text, AppName, MessageDialogStyle.Ok ||| style, parent) |> ignore
 
-    // The find dialog, while it's open, or the frame, as the parent of a message about a search.
     let searchParent () =
         match findDialog with
         | Some(dialog, _) -> dialog :> Window
@@ -89,8 +84,6 @@ type EditorFrame() as this =
                 message $"{AppName} could not open {file}. {error.Message}" MessageDialogStyle.IconError this
         }
 
-    // Saves to the file the editor shows, or asks where first. False when the user cancels, or
-    // saving fails.
     let save saveAs =
         task {
             let target =
@@ -117,7 +110,6 @@ type EditorFrame() as this =
                     return false
         }
 
-    // Asks what to do with unsaved changes. False when the user cancels, or saving fails.
     let confirmDiscard () =
         task {
             if not text.IsModified then
@@ -130,7 +122,6 @@ type EditorFrame() as this =
                 | _ -> return false
         }
 
-    // Runs one of the file commands, which wait for the user and the disk, from a menu or an event.
     let start (command: unit -> #Task) = command () |> ignore
 
     let newFile () =
@@ -164,7 +155,6 @@ type EditorFrame() as this =
                 do! openFile file
         }
 
-    // Find and replace share one modeless dialog, which starts with the selected text, if any.
     let rec showFindDialog replace =
         let selected = text.SelectedText
         if selected <> "" && not (selected.Contains '\n') then
@@ -185,7 +175,6 @@ type EditorFrame() as this =
             findDialog <- Some(dialog, replace)
             dialog.Show() |> ignore
 
-    // Selects the next match after the selection, or the one before it, going up.
     and findNext needle flags =
         if needle = "" then
             showFindDialog false
@@ -246,8 +235,7 @@ type EditorFrame() as this =
             let icon = MessageDialogStyle.Ok ||| MessageDialogStyle.IconWarning
             MessageBox.Show($"The line number has to be from 1 to {lines}.", "Go To Line", icon, this) |> ignore
 
-    // A text control wraps lines or not from when it's created, so turning wrapping on or off
-    // replaces it with one that does, keeping the text, the selection, the font, and whether it changed.
+    // Wrapping is fixed when a text control is created, so this replaces the control.
     let toggleWordWrap () =
         wordWrap <- not wordWrap
         let old = text
@@ -276,7 +264,6 @@ type EditorFrame() as this =
         use font = text.Font
         new TextPrintout(documentName (), text.Value, font |> Option.ofObj |> Option.map _.NativeFontInfoDescription)
 
-    // The preview takes its printouts, one to show and one for its Print button.
     let preview () =
         use data = new PrintDialogData(PrintData = printData)
         let title = $"Print Preview of {documentName ()}"
@@ -321,7 +308,6 @@ type EditorFrame() as this =
             )
         AboutBox.Show(info, this)
 
-    // The menu items, and the text control, ask whether they apply as the window goes idle.
     let onUpdateUi (e: UpdateUIEventArgs) =
         match e.Id with
         | StandardId.Undo -> e.IsEnabled <- text.CanUndo
@@ -334,8 +320,7 @@ type EditorFrame() as this =
         | id when id = text.Id -> updateStatus ()
         | _ -> ()
 
-    // A close the user asks for waits for an answer about unsaved changes, which may mean saving,
-    // so it's vetoed, and the window closes itself once the answer allows it.
+    // The handler can't wait for an async save, so it vetoes and closes the window once confirmed.
     let onClosing (e: CloseEventArgs) =
         if e.CanVeto && text.IsModified then
             e.Veto() |> ignore

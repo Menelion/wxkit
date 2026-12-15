@@ -1,5 +1,3 @@
-// The Browser sample in F#: an address, Back, Forward, and Reload, and a web view, whose pages
-// screen readers read as they do in any browser. It starts on a page of its own, so it runs offline.
 open System
 open WxKit
 open WxKit.FSharp
@@ -33,14 +31,11 @@ let shownAddress (url: Uri | null) =
 
 [<EntryPoint>]
 let main args =
-    // With --smoke, the frame closes as soon as the event loop is running, so CI can check that a
-    // published executable starts and ends cleanly.
     let smoke = args = [| "--smoke" |]
     Application.Run(fun () ->
         let frame = new Frame(null, name, size = Size(900, 700))
         let panel = new Panel(frame)
-        // Each label is created just before the control it names, so a screen reader names the
-        // control after it, and the tab order follows.
+        // Each label comes just before the control it names, so screen readers name the control after it.
         let addressLabel = new StaticText(panel, "&Address:")
         let address = new TextCtrl(panel, style = TextCtrlStyle.ProcessEnter)
         let back = new Button(panel, "&Back", IsEnabled = false)
@@ -55,7 +50,6 @@ let main args =
         back.Click.Add(fun _ -> view.GoBack())
         forward.Click.Add(fun _ -> view.GoForward())
         reload.Click.Add(fun _ -> view.Reload())
-        // The address and the buttons follow the page, and the window is named after it.
         view.Navigated.Add(fun e ->
             address.Value <- shownAddress e.Url
             back.IsEnabled <- view.CanGoBack

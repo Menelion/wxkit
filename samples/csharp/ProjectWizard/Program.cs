@@ -1,10 +1,6 @@
 using ProjectWizard;
 using WxKit;
 
-// A wizard that plans a new project, a page at a time, which skips a page that doesn't apply and
-// keeps the user on a page until it's filled in. The window shows the last plan made. With --smoke,
-// the sample fills the wizard's pages in, checks which follow which, opens it, and cancels it, then
-// closes, so CI can check that a published sample does and ends cleanly.
 bool smoke = args is ["--smoke"];
 return Application.Run(() => {
 	Frame frame = new(null, "Project Wizard", size: new Size(480, 360));

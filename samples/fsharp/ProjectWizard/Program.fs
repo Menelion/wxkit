@@ -1,14 +1,9 @@
-// The ProjectWizard sample in F#: a wizard that plans a new project, a page at a time, which skips a
-// page that doesn't apply and keeps the user on a page until it's filled in. The plan is a record,
-// whose kind is a union that holds a desktop application's options. The window shows the last plan.
 open WxKit
 open WxKit.FSharp
 open ProjectWizard
 
 [<EntryPoint>]
 let main args =
-    // With --smoke, the sample fills the wizard's pages in, checks which follow which, opens it, and
-    // cancels it, then closes, so CI can check that a published sample does and ends cleanly.
     let smoke = args = [| "--smoke" |]
     Application.Run(fun () ->
         let frame = new Frame(null, "Project Wizard", size = Size(480, 360))

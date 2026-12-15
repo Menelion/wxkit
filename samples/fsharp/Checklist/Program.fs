@@ -1,14 +1,9 @@
-// The Checklist sample in F#: controls that draw themselves, described to screen readers on
-// Windows, macOS, and Linux. A checklist, which they see as a list whose current item they
-// announce, and a status strip, whose fields they read as text.
 open WxKit
 open WxKit.FSharp
 open Checklist
 
 [<EntryPoint>]
 let main args =
-    // With --smoke, the window closes as soon as the event loop runs, so CI can check that a
-    // published sample starts and ends cleanly.
     let smoke = args = [| "--smoke" |]
     Application.Run(fun () ->
         let frame = new Frame(null, "Checklist", size = Size(360, 340))

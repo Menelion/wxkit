@@ -3,8 +3,6 @@ using static WxKit.Gettext;
 
 namespace Settings;
 
-// The settings, a page each in a notebook, with OK and Cancel. OK runs the validators on every
-// page first, and the dialog stays open while one fails.
 internal sealed class SettingsDialog : Dialog {
 	private readonly TextCtrl _name;
 	private readonly Choice _theme;
@@ -21,8 +19,7 @@ internal sealed class SettingsDialog : Dialog {
 		if (Languages.IsRightToLeft) LayoutDirection = LayoutDirection.RightToLeft;
 		// The notebook comes before the buttons, so the Tab key reaches the pages first.
 		Notebook pages = new(this);
-		// The general page is a form: a label in the first column and its field in the second,
-		// each label made just before its field, so a screen reader names the field after it.
+		// Each label comes just before its field, so screen readers name the field after it.
 		Panel general = new(pages);
 		GridBagSizer form = new(new Size(10, 5));
 		AddField(form, 0, new StaticText(general, _("&Name:")), _name = new TextCtrl(general, settings.Name));
@@ -33,8 +30,6 @@ internal sealed class SettingsDialog : Dialog {
 		using Font? font = settings.Font.Length == 0 ? null : new Font(settings.Font);
 		AddField(form, 3, new StaticText(general, _("&Font:")), _font = new FontPickerCtrl(general, font));
 		AddField(form, 4, new StaticText(general, _("&Recent files to remember:")), _recentFiles = new SpinCtrl(general, settings.RecentFiles, min: 0, max: 50));
-		// The user's preferred language comes first, and then each one there is a catalog for,
-		// named in itself.
 		List<(string Code, string Name)> languages = Languages.Available();
 		_languageCodes.AddRange(languages.Select(static language => language.Code));
 		AddField(form, 5, new StaticText(general, _("&Language:")), _language = new Choice(general, [_("The system's language"), .. languages.Select(static language => language.Name)]));
@@ -46,7 +41,6 @@ internal sealed class SettingsDialog : Dialog {
 		form.AddGrowableColumn(1);
 		general.Sizer = Bordered(form);
 		pages.AddPage(general, _("General"));
-		// The folders page has a picker with a text box, which can be typed in as well as browsed.
 		Panel folders = new(pages);
 		BoxSizer folderSizer = new(Orientation.Vertical);
 		folderSizer.Add(new StaticText(folders, _("&Documents folder:")));
@@ -54,7 +48,6 @@ internal sealed class SettingsDialog : Dialog {
 		folderSizer.Add(_documents, SizerFlags.Default.Expand().Border(Direction.Top));
 		folders.Sizer = Bordered(folderSizer);
 		pages.AddPage(folders, _("Folders"));
-		// The notifications page has more check boxes than fit, so it scrolls, by rows of 10 pixels.
 		ScrolledWindow notifications = new(pages);
 		notifications.SetScrollRate(0, 10);
 		StaticBoxSizer group = new(Orientation.Vertical, notifications, _("Notify me when"));
@@ -68,8 +61,6 @@ internal sealed class SettingsDialog : Dialog {
 		}
 		notifications.Sizer = Bordered(group);
 		pages.AddPage(notifications, _("Notifications"));
-		// OK and Cancel, in the order and with the labels the platform uses, which wxWidgets
-		// translates itself.
 		StdDialogButtonSizer buttons = CreateStdDialogButtonSizer(DialogButtons.Ok | DialogButtons.Cancel);
 		BoxSizer sizer = new(Orientation.Vertical);
 		sizer.Add(pages, new SizerFlags(1).Expand().Border());
@@ -98,14 +89,12 @@ internal sealed class SettingsDialog : Dialog {
 		form.Add(field, new GridPosition(row, 1), flags: SizerFlags.Default.Expand());
 	}
 
-	// A page's contents, with the platform's border around them.
 	private static BoxSizer Bordered(Sizer contents) {
 		BoxSizer border = new(Orientation.Vertical);
 		border.Add(contents, new SizerFlags(1).Expand().Border());
 		return border;
 	}
 
-	// Keeps the dialog open, and says why, until the name is filled in.
 	private sealed class NameRequired : CustomValidator {
 		protected override bool OnValidate(Window window, Window? parent) {
 			if (window is TextCtrl text && text.Value.Trim().Length > 0) return true;

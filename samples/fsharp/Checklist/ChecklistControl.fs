@@ -18,8 +18,6 @@ type ChecklistControl(parent: Window, texts: string seq) as this =
     let changed = Event<unit>()
     let rowHeight () = this.CharHeight + 8
 
-    // Tells screen readers what the control shows: a row for each item, whose text says whether it
-    // is done, and which one is current. Every item is shown here, so all of them are given.
     let describe () =
         let width = this.ClientSize.Width
         let height = rowHeight ()
@@ -56,7 +54,7 @@ type ChecklistControl(parent: Window, texts: string seq) as this =
         | KeyCode.Home -> moveTo 0
         | KeyCode.End -> moveTo (items.Length - 1)
         | KeyCode.Space -> toggle ()
-        // The control wants every key, so it passes Tab on itself, as a standard control does.
+        // WantsChars sends Tab here too, so pass it on.
         | KeyCode.Tab ->
             let direction = if e.Modifiers.HasFlag KeyModifiers.Shift then NavigationFlags.Backward else NavigationFlags.Forward
             this.Navigate(direction ||| NavigationFlags.FromTab) |> ignore
@@ -94,12 +92,10 @@ type ChecklistControl(parent: Window, texts: string seq) as this =
             dc.DrawText(item.Text, Point(12 + box, top + 4)))
 
     do
-        // A window that draws itself has no name of its own, so it takes the label's, which macOS
-        // needs given, and Windows also finds as the label before the control.
+        // A self-drawn window has no name of its own, which macOS needs, so take the label's.
         match this.PreviousSibling with
         | :? StaticText as label -> this.SetAccessibleName label.LabelText
         | _ -> ()
-        // The control paints all of itself, so wxWidgets need not erase it first.
         this.BackgroundStyle <- BackgroundStyle.Paint
         this.MinSize <- Size(240, rowHeight () * max items.Length 4)
         this.Paint.Add(fun e -> draw e.DC)

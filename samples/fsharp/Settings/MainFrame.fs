@@ -10,7 +10,6 @@ let private describeFont (description: string) =
     use font = new Font(description)
     String.Format(trn "{0}, {1} point" "{0}, {1} points" (int64 font.PointSize), font.FaceName, font.PointSize)
 
-// The settings as lines of text, in the current language.
 let private summary settings =
     let events = AppSettings.events ()
     let notifications =
@@ -40,7 +39,6 @@ let rec show (settings: AppSettings) (position: Point option) =
     if Languages.isRightToLeft () then
         frame.LayoutDirection <- LayoutDirection.RightToLeft
     let current = ref settings
-    // The settings are read-only text, which a screen reader can read line by line.
     let panel = new Panel(frame)
     let label = new StaticText(panel, tr "&Current settings:")
     let shown = new TextCtrl(panel, style = (TextCtrlStyle.MultiLine ||| TextCtrlStyle.ReadOnly))
@@ -70,8 +68,7 @@ let rec show (settings: AppSettings) (position: Point option) =
                 frame.Close() |> ignore
             else
                 showSummary ()
-    // On macOS, Preferences goes in the application menu, where Mac applications have it, and Exit
-    // becomes Quit there. Exit's label is wxWidgets', which it translates itself.
+    // On macOS, wxWidgets moves Exit and Preferences to the application menu.
     let fileMenu = new Menu()
     fileMenu.Append(StandardId.Exit).Click.Add(fun _ -> frame.Close() |> ignore)
     let editMenu = new Menu()

@@ -1,7 +1,5 @@
 using WxKit;
 
-// With --smoke, the frame closes as soon as the event loop is running, so CI can check that a
-// published executable starts and ends cleanly.
 bool smoke = args is ["--smoke"];
 return Application.Run(() => {
 	Frame frame = new(null, "Hello from WxKit", size: new Size(420, 260));
@@ -12,8 +10,7 @@ return Application.Run(() => {
 	MenuBar menuBar = new();
 	menuBar.Append(fileMenu, "&File");
 	frame.MenuBar = menuBar;
-	// Each label is created just before the control it names, so a screen reader names the control
-	// after it, and the tab order follows.
+	// Each label comes just before the control it names, so screen readers name the control after it.
 	Panel panel = new(frame);
 	StaticText label = new(panel, "&Name:");
 	TextCtrl name = new(panel);

@@ -27,8 +27,7 @@ type LibraryFrame() as this =
 
     let mutable shown: Book[] = [||]
     let panel = new Panel(this)
-    // Each label is made just before the control it names, so a screen reader names the control
-    // after it, and the tab order follows.
+    // Each label comes just before the control it names, so screen readers name the control after it.
     let searchLabel = new StaticText(panel, "&Search:")
     let search = new SearchCtrl(panel, Hint = "Title or author")
     let orderLabel = new StaticText(panel, "&Order by:")
@@ -43,7 +42,6 @@ type LibraryFrame() as this =
         let read = shown |> Array.filter _.IsRead |> Array.length
         this.SetStatusText $"{shown.Length} of {books.Length} books shown, {read} of them read"
 
-    // Puts a changed copy of the book in a row in place of the book, in the list and the library.
     let replace row changed =
         let old = shown[row]
         books <- books |> List.map (fun book -> if LanguagePrimitives.PhysicalEquality book old then changed else book)
@@ -52,11 +50,9 @@ type LibraryFrame() as this =
 
     let model = BookModel.create (fun () -> shown) (fun row read -> replace row { shown[row] with IsRead = read })
 
-    // The row of the selected book, if one is.
     let selectedRow () =
         if list.HasSelection then Some(model.GetRow list.Selection) else None
 
-    // Shows the books that match the search, in the order chosen, and says how many there are.
     let showBooks () =
         let text = search.Value.Trim()
         shown <-
@@ -72,7 +68,6 @@ type LibraryFrame() as this =
         | None -> ()
         | Some added ->
             books <- books @ [ added ]
-            // The search is cleared, so the new book is shown, and selected, so a screen reader reads it.
             search.ChangeValue ""
             showBooks ()
             let item = model.GetItem(shown |> Array.findIndex (LanguagePrimitives.PhysicalEquality added))
@@ -106,7 +101,6 @@ type LibraryFrame() as this =
         add.Click.Add(fun _ -> addBook ())
         remove.Click.Add(fun _ -> removeSelected ())
         markRead.Click.Add(fun _ -> toggleSelected ())
-        // The buttons that act on a book only apply while one is selected.
         this.Bind(
             EventType.UpdateUI,
             fun _ (e: UpdateUIEventArgs) ->

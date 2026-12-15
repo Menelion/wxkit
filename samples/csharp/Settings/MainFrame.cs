@@ -3,7 +3,6 @@ using static WxKit.Gettext;
 
 namespace Settings;
 
-// The sample's window, which lists the settings and opens the dialog that changes them.
 internal sealed class MainFrame : Frame {
 	private readonly AppSettings _settings;
 	private readonly TextCtrl _summary;
@@ -11,8 +10,7 @@ internal sealed class MainFrame : Frame {
 	public MainFrame(AppSettings settings) : base(null, _("Settings sample"), size: new Size(520, 420)) {
 		_settings = settings;
 		if (Languages.IsRightToLeft) LayoutDirection = LayoutDirection.RightToLeft;
-		// On macOS, Preferences goes in the application menu, where Mac applications have it, and
-		// Exit becomes Quit there. Exit's label is wxWidgets', which it translates itself.
+		// On macOS, wxWidgets moves Exit and Preferences to the application menu.
 		Menu file = new();
 		file.Append(StandardId.Exit).Click += (_, _) => Close();
 		Menu edit = new();
@@ -22,7 +20,6 @@ internal sealed class MainFrame : Frame {
 		menuBar.Append(file, _("&File"));
 		menuBar.Append(edit, _("&Edit"));
 		MenuBar = menuBar;
-		// The settings are read-only text, which a screen reader can read line by line.
 		Panel panel = new(this);
 		StaticText label = new(panel, _("&Current settings:"));
 		_summary = new TextCtrl(panel, style: TextCtrlStyle.MultiLine | TextCtrlStyle.ReadOnly);
@@ -61,7 +58,6 @@ internal sealed class MainFrame : Frame {
 		Close();
 	}
 
-	// For the smoke test: opens the dialog, and cancels it once its modal loop runs.
 	internal void OpenAndCancelSettings() {
 		using SettingsDialog dialog = new(this, _settings);
 		Application.Post(() => dialog.EndModal(StandardId.Cancel));
