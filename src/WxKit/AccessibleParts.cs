@@ -54,24 +54,32 @@ public unsafe partial class Window {
 		ArgumentNullException.ThrowIfNull(rows);
 		ArgumentOutOfRangeException.ThrowIfNegative(rowCount);
 		AccessibleRow[] given = [.. rows];
-		PartsAccessible? windows = DescribedByParts();
-		WxkAccessibleRow[] native = new WxkAccessibleRow[given.Length];
-		List<AccessiblePart> cells = [];
-		for (int index = 0; index < given.Length; index++) {
-			AccessibleRow row = given[index] ?? throw new ArgumentNullException(nameof(rows), "The rows cannot hold null.");
+		int cellCount = 0;
+		foreach (AccessibleRow row in given) {
+			if (row is null) throw new ArgumentNullException(nameof(rows), "The rows cannot hold null.");
 			ArgumentNullException.ThrowIfNull(row.Cells, nameof(rows));
-			native[index] = new WxkAccessibleRow { Index = row.Index, Bounds = row.Bounds, Selected = row.IsSelected ? (byte)1 : (byte)0, FirstCell = cells.Count, CellCount = row.Cells.Count };
-			cells.AddRange(row.Cells);
+			foreach (AccessiblePart cell in row.Cells) {
+				if (cell.Label is null) throw new ArgumentNullException(nameof(rows), "A cell's label cannot be null.");
+			}
+			cellCount += row.Cells.Count;
 		}
-		foreach (AccessiblePart cell in cells) {
-			if (cell.Label is null) throw new ArgumentNullException(nameof(rows), "A cell's label cannot be null.");
-		}
-		if (windows is not null) {
+		if (DescribedByParts() is PartsAccessible windows) {
 			windows.SetRows(given);
 			return;
 		}
-		using NativeStringArray labels = new(cells.Select(static cell => cell.Label));
-		Rect[] rects = [.. cells.Select(static cell => cell.Bounds)];
+		WxkAccessibleRow[] native = new WxkAccessibleRow[given.Length];
+		string[] texts = new string[cellCount];
+		Rect[] rects = new Rect[cellCount];
+		int next = 0;
+		for (int index = 0; index < given.Length; index++) {
+			AccessibleRow row = given[index];
+			native[index] = new WxkAccessibleRow { Index = row.Index, Bounds = row.Bounds, Selected = row.IsSelected ? (byte)1 : (byte)0, FirstCell = next, CellCount = row.Cells.Count };
+			foreach (AccessiblePart cell in row.Cells) {
+				texts[next] = cell.Label;
+				rects[next++] = cell.Bounds;
+			}
+		}
+		using NativeStringArray labels = new(texts);
 		fixed (WxkAccessibleRow* rowsPointer = native)
 		fixed (Rect* bounds = rects) {
 			WxKitNative.WindowSetAccessibleRows(Native, rowsPointer, (nuint)native.Length, labels.Handle, bounds, rowCount);
@@ -104,6 +112,7 @@ public unsafe partial class Window {
 internal sealed class PartsAccessible : Accessible {
 	private AccessiblePart[] _parts = [];
 	private AccessibleRow[] _rows = [];
+	private string[] _rowNames = [];
 	private bool _isTable;
 	private int _currentRow = -1;
 
@@ -112,6 +121,7 @@ internal sealed class PartsAccessible : Accessible {
 		bool reordered = _isTable || old.Length != parts.Length;
 		_parts = parts;
 		_rows = [];
+		_rowNames = [];
 		_isTable = false;
 		if (reordered) {
 			Notify(AccessibleEvent.ObjectReorder, 0);
@@ -124,8 +134,15 @@ internal sealed class PartsAccessible : Accessible {
 
 	public void SetRows(AccessibleRow[] rows) {
 		AccessibleRow[] old = _rows;
-		bool reordered = !_isTable || old.Length != rows.Length || rows.Where((row, index) => row.Index != old[index].Index).Any();
+		string[] oldNames = _rowNames;
+		bool reordered = !_isTable || old.Length != rows.Length;
+		string[] names = new string[rows.Length];
+		for (int index = 0; index < rows.Length; index++) {
+			names[index] = Name(rows[index]);
+			reordered = reordered || rows[index].Index != old[index].Index;
+		}
 		_rows = rows;
+		_rowNames = names;
 		_parts = [];
 		_isTable = true;
 		if (reordered) {
@@ -133,7 +150,7 @@ internal sealed class PartsAccessible : Accessible {
 			return;
 		}
 		for (int index = 0; index < rows.Length; index++) {
-			if (Name(old[index]) != Name(rows[index])) Notify(AccessibleEvent.ObjectNameChange, index + 1);
+			if (oldNames[index] != names[index]) Notify(AccessibleEvent.ObjectNameChange, index + 1);
 			if (old[index].IsSelected != rows[index].IsSelected) Notify(AccessibleEvent.ObjectStateChange, index + 1);
 		}
 	}
@@ -141,7 +158,7 @@ internal sealed class PartsAccessible : Accessible {
 	public void SetCurrentRow(int index) {
 		if (index == _currentRow) return;
 		_currentRow = index;
-		int position = Array.FindIndex(_rows, row => row.Index == index);
+		int position = PositionOf(index);
 		if (position < 0 || Window.FindFocus() != Window) return;
 		Notify(AccessibleEvent.ObjectFocus, position + 1);
 		if (_rows[position].IsSelected) Notify(AccessibleEvent.ObjectSelection, position + 1);
@@ -155,7 +172,7 @@ internal sealed class PartsAccessible : Accessible {
 	}
 
 	// wxWidgets answers a SetAccessibleName name before asking this.
-	protected override string? GetName(int childId) => childId == 0 ? Window.LabelBefore()?.LabelText : _isTable ? Name(Row(childId)) : Part(childId).Label;
+	protected override string? GetName(int childId) => childId == 0 ? Window.LabelBefore()?.LabelText : _isTable ? _rowNames[Position(childId)] : Part(childId).Label;
 
 	protected override AccessibleRole? GetRole(int childId) => childId == 0 ? (_isTable ? AccessibleRole.List : null) : _isTable ? AccessibleRole.ListItem : AccessibleRole.StaticText;
 
@@ -178,7 +195,7 @@ internal sealed class PartsAccessible : Accessible {
 
 	protected override AccessibleElement? GetFocus() {
 		if (!_isTable || Window.FindFocus() != Window) return null;
-		int position = Array.FindIndex(_rows, row => row.Index == _currentRow);
+		int position = PositionOf(_currentRow);
 		return position < 0 ? AccessibleElement.Self : AccessibleElement.Child(position + 1);
 	}
 
@@ -202,7 +219,16 @@ internal sealed class PartsAccessible : Accessible {
 
 	private AccessiblePart Part(int childId) => childId >= 1 && childId <= _parts.Length ? _parts[childId - 1] : throw new ArgumentOutOfRangeException(nameof(childId));
 
-	private AccessibleRow Row(int childId) => childId >= 1 && childId <= _rows.Length ? _rows[childId - 1] : throw new ArgumentOutOfRangeException(nameof(childId));
+	private AccessibleRow Row(int childId) => _rows[Position(childId)];
+
+	private int Position(int childId) => childId >= 1 && childId <= _rows.Length ? childId - 1 : throw new ArgumentOutOfRangeException(nameof(childId));
+
+	private int PositionOf(int rowIndex) {
+		for (int position = 0; position < _rows.Length; position++) {
+			if (_rows[position].Index == rowIndex) return position;
+		}
+		return -1;
+	}
 
 	private static string Name(AccessibleRow row) => string.Join(", ", row.Cells.Select(static cell => cell.Label).Where(static label => label.Length > 0));
 
