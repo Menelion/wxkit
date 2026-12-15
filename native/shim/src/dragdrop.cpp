@@ -205,6 +205,10 @@ WXK_FUNCTION(int32_t) wxk_DropTarget_TestDrop(wxk_Window* window, wxk_ClipboardC
 		for (const wxDataFormat& format : accepted) {
 			if (!offered->IsSupported(format, wxDataObject::Get)) continue;
 			target->SetTestFormat(format);
+			struct Reset {
+				ManagedDropTarget* target;
+				~Reset() { target->SetTestFormat(wxDataFormat()); }
+			} reset{target};
 			auto drag = static_cast<wxDragResult>(suggested);
 			wxDragResult entered = target->OnEnter(x, y, drag);
 			if (entered == wxDragNone) {
@@ -219,9 +223,7 @@ WXK_FUNCTION(int32_t) wxk_DropTarget_TestDrop(wxk_Window* window, wxk_ClipboardC
 			std::vector<unsigned char> bytes(offered->GetDataSize(format) + 1);
 			offered->GetDataHere(format, bytes.data());
 			target->Content()->SetData(format, offered->GetDataSize(format), bytes.data());
-			wxDragResult dropped = target->Dropped(x, y, drag);
-			target->SetTestFormat(wxDataFormat());
-			return dropped;
+			return target->Dropped(x, y, drag);
 		}
 		return wxDragNone;
 	});
