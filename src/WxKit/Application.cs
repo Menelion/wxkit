@@ -108,8 +108,10 @@ public unsafe partial class Application {
 	/// <summary>Creates the first windows. Returning false ends the application without running the event loop.</summary>
 	protected virtual bool OnInit() => true;
 
-	internal static bool TryPost(Action action) {
-		GCHandle handle = GCHandle.Alloc(action);
+	internal static bool TryPost(Action action) => TryPostWork(action);
+
+	private static bool TryPostWork(object work) {
+		GCHandle handle = GCHandle.Alloc(work);
 		if (WxKitNative.AppCallAfter(&RunPosted, (void*)GCHandle.ToIntPtr(handle)) != 0) return true;
 		handle.Free();
 		return false;
@@ -231,10 +233,11 @@ public unsafe partial class Application {
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
 	private static void RunPosted(void* userdata) {
 		GCHandle handle = GCHandle.FromIntPtr((nint)userdata);
-		Action action = (Action)handle.Target!;
+		object work = handle.Target!;
 		handle.Free();
 		try {
-			action();
+			if (work is Continuation continuation) continuation.Callback(continuation.State);
+			else ((Action)work)();
 		} catch (Exception error) {
 			ReportException(error);
 		}
@@ -247,10 +250,12 @@ public unsafe partial class Application {
 		}
 	}
 
+	private sealed record Continuation(SendOrPostCallback Callback, object? State);
+
 	private sealed class GuiSynchronizationContext : SynchronizationContext {
 		public override void Post(SendOrPostCallback callback, object? state) {
 			// After the event loop ends, the continuation is dropped.
-			TryPost(() => callback(state));
+			TryPostWork(new Continuation(callback, state));
 		}
 
 		public override void Send(SendOrPostCallback callback, object? state) {
