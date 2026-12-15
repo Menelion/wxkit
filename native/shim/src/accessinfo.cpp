@@ -224,23 +224,7 @@ void wxkMacRecordName(void* element, const void* name) {
 
 #elif defined(__WXGTK__)
 
-// The shim is built without GTK's and ATK's headers, so the calls it makes are declared here.
-extern "C" {
-void* gtk_widget_get_accessible(void* widget);
-int atk_object_get_role(void* accessible);
-const char* atk_role_get_name(int role);
-const char* atk_object_get_name(void* accessible);
-void* atk_object_ref_state_set(void* accessible);
-int atk_state_set_contains_state(void* set, int state);
-int atk_state_type_for_name(const char* name);
-void* atk_object_ref_relation_set(void* accessible);
-int atk_relation_type_for_name(const char* name);
-void* atk_relation_set_get_relation_by_type(void* set, int type);
-void* atk_relation_get_target(void* relation);
-int atk_object_get_n_accessible_children(void* accessible);
-void* atk_object_ref_accessible_child(void* accessible, int index);
-void g_object_unref(void* object);
-}
+#include "gtk.h"
 
 // GLib's GPtrArray, whose first members are its items and their count.
 struct PointerArray {

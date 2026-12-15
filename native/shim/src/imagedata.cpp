@@ -7,20 +7,7 @@
 #include <wx/mstream.h>
 
 #ifdef __WXGTK__
-// The shim is built without GTK's headers, so the calls it makes are declared here. A
-// GdkPixbufFormat is one of the formats gdk-pixbuf has a module for, which reads the format, and
-// may write it.
-extern "C" {
-struct GdkPixbufFormat;
-GSList* gdk_pixbuf_get_formats(void);
-char* gdk_pixbuf_format_get_name(GdkPixbufFormat* format);
-int gdk_pixbuf_format_is_writable(GdkPixbufFormat* format);
-int gdk_pixbuf_format_is_disabled(GdkPixbufFormat* format);
-unsigned int g_slist_length(GSList* list);
-void* g_slist_nth_data(GSList* list, unsigned int n);
-void g_slist_free(GSList* list);
-void g_free(void* memory);
-}
+#include "gtk.h"
 
 namespace {
 

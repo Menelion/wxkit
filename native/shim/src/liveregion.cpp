@@ -186,14 +186,7 @@ WXK_FUNCTION(uint8_t) wxk_LiveRegion_Announce(wxk_Window*, const char16_t* messa
 
 #elif defined(__WXGTK__)
 
-#include <cstddef>
-
-// GTK's and GObject's, which wxGTK links. A GObject starts with its class, whose type is its first field.
-extern "C" {
-void* gtk_widget_get_accessible(void* widget);
-unsigned int g_signal_lookup(const char* name, std::size_t type);
-void g_signal_emit_by_name(void* instance, const char* signal, ...);
-}
+#include "gtk.h"
 
 namespace {
 
@@ -201,6 +194,7 @@ namespace {
 constexpr int AtkLivePolite = 1;
 constexpr int AtkLiveAssertive = 2;
 
+// A GObject starts with its class, whose type is its first field.
 std::size_t TypeOf(void* instance) {
 	auto* type = *static_cast<std::size_t**>(instance);
 	return *type;

@@ -12,19 +12,7 @@
 
 #ifdef __WXGTK__
 
-// The shim is built without GTK's and ATK's headers, so the calls it makes are declared here.
-extern "C" {
-void* gtk_widget_get_accessible(void* widget);
-int gtk_widget_get_can_focus(void* widget);
-std::size_t gtk_container_get_type(void);
-void* gtk_container_get_children(void* container);
-int g_type_check_instance_is_a(void* instance, std::size_t type);
-void g_list_free(void* list);
-int atk_relation_type_for_name(const char* name);
-int atk_object_add_relationship(void* accessible, int relationship, void* target);
-const char* atk_object_get_name(void* accessible);
-void atk_object_set_name(void* accessible, const char* name);
-}
+#include "gtk.h"
 
 namespace {
 

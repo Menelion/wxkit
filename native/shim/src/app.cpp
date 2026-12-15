@@ -15,16 +15,7 @@
 	#include <csignal>
 	#include <sys/wait.h>
 	#include <unistd.h>
-// The shim is built without GTK's headers, so the calls it makes are declared here. A
-// GtkTextDirection is none, left to right, or right to left. A GPid is a pid_t on Linux.
-extern "C" {
-int gtk_widget_get_default_direction(void);
-void gtk_widget_set_default_direction(int direction);
-const char* glib_check_version(unsigned int major, unsigned int minor, unsigned int micro);
-void* g_child_watch_source_new(pid_t pid);
-void g_set_prgname(const char* name);
-void g_set_application_name(const char* name);
-}
+	#include "gtk.h"
 #endif
 
 namespace {

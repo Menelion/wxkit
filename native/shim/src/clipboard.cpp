@@ -10,13 +10,7 @@
 
 	#include <ole2.h>
 #elif defined(__WXGTK__)
-// The shim is built without GTK's headers, so the calls it makes are declared here.
-extern "C" {
-void* gdk_display_get_default(void);
-void* gtk_clipboard_get_default(void* display);
-void gtk_clipboard_set_text(void* clipboard, const char* text, int length);
-void gtk_clipboard_clear(void* clipboard);
-}
+	#include "gtk.h"
 #endif
 
 namespace {
