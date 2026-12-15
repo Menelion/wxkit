@@ -50,12 +50,10 @@
 	<UsingTask TaskName="WxKitStdCatalogs" AssemblyFile="$(_WxKitTasksAssembly)" TaskFactory="$(_WxKitTaskFactory)" />
 
 	<!-- Resources are sorted by culture in AssignTargetPaths' dependents, so the catalogs are added before it. -->
-	<Target Name="_WxKitEmbedStdCatalogs" BeforeTargets="AssignTargetPaths" Condition="'$(WxKitStdCatalogs)' != 'none' and ('$(OutputType)' == 'Exe' or '$(OutputType)' == 'WinExe')">
+	<Target Name="_WxKitEmbedStdCatalogs" BeforeTargets="AssignTargetPaths" DependsOnTargets="_WxKitResolveCatalogs" Condition="'$(WxKitStdCatalogs)' != 'none' and ('$(OutputType)' == 'Exe' or '$(OutputType)' == 'WinExe')">
 		<ItemGroup>
-			<_WxKitPoFile Include="$(WxKitPoDirectory)/*.po" />
 			<_WxKitLanguage Include="@(WxKitLanguage)" />
-			<_WxKitLanguage Include="@(_WxKitPoFile->'%(Filename)')" Condition="'@(WxKitLanguage)' == '' and '@(WxKitCatalog)' == ''" />
-			<_WxKitLanguage Include="@(WxKitCatalog->'%(Language)')" Condition="'@(WxKitLanguage)' == ''" />
+			<_WxKitLanguage Include="@(_WxKitCatalogSource->'%(Language)')" Condition="'@(WxKitLanguage)' == ''" />
 		</ItemGroup>
 		<WxKitStdCatalogs Condition="'@(_WxKitLanguage)' != '' or '$(WxKitStdCatalogs)' == 'all'" Directory="$(WxKitStdCatalogDirectory)" Languages="@(_WxKitLanguage)" All="$([System.String]::Equals('$(WxKitStdCatalogs)', 'all'))">
 			<Output TaskParameter="Catalogs" ItemName="EmbeddedResource" />
@@ -130,10 +128,7 @@
 	</Target>
 
 	<Target Name="WxKitUpdateCatalogs" DependsOnTargets="WxKitExtract">
-		<ItemGroup>
-			<_WxKitCatalogToUpdate Include="@(_WxKitCatalogSource)" />
-		</ItemGroup>
-		<WxKitMergeCatalogs Catalogs="@(_WxKitCatalogToUpdate)" Template="$(_WxKitTemplate)" Msgmerge="$(WxKitMsgmerge)" FuzzyMatching="$(WxKitFuzzyMatching)" Condition="'@(_WxKitCatalogToUpdate)' != ''" />
+		<WxKitMergeCatalogs Catalogs="@(_WxKitCatalogSource)" Template="$(_WxKitTemplate)" Msgmerge="$(WxKitMsgmerge)" FuzzyMatching="$(WxKitFuzzyMatching)" Condition="'@(_WxKitCatalogSource)' != ''" />
 	</Target>
 
 	<!-- NuGet doesn't order packages' targets, so the native package may have imported these first. -->
