@@ -68,6 +68,7 @@ LRESULT CALLBACK SubclassProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 	auto* provider = reinterpret_cast<Announcer*>(data);
 	if (message == WM_GETOBJECT && static_cast<LONG>(lParam) == static_cast<LONG>(UiaRootObjectId)) return UiaReturnRawElementProvider(hwnd, wParam, lParam, provider);
 	if (message == WM_NCDESTROY) {
+		UiaReturnRawElementProvider(hwnd, 0, 0, nullptr);
 		RemoveWindowSubclass(hwnd, SubclassProc, SubclassId);
 		provider->Release();
 	}
