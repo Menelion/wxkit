@@ -92,10 +92,6 @@ WXK_FUNCTION(wxk_Point) wxk_ScrolledWindow_GetViewStart(wxk_Window* self) noexce
 	return wxk::Guard<wxk_Point>(wxk_Point{-1, -1}, [&]() -> wxk_Point { return wxk::ToPoint(static_cast<wxScrolledWindow*>(wxk::Unwrap(self))->GetViewStart()); });
 }
 
-WXK_FUNCTION(wxk_Point) wxk_ScrolledWindow_GetViewStartPixels(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_Point>(wxk_Point{-1, -1}, [&]() -> wxk_Point { return wxk::ToPoint(static_cast<wxScrolledWindow*>(wxk::Unwrap(self))->GetViewStartPixels()); });
-}
-
 WXK_FUNCTION(wxk_Window*) wxk_ScrolledWindow_GetTargetWindow(wxk_Window* self) noexcept {
 	return wxk::Guard<wxk_Window*>(nullptr, [&]() -> wxk_Window* { return wxk::Wrap(static_cast<wxWindow*>(static_cast<wxScrolledWindow*>(wxk::Unwrap(self))->GetTargetWindow())); });
 }

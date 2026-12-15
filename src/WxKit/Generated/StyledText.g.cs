@@ -2574,6 +2574,12 @@ public static partial class StyledText {
 	public const int MarkdownEm1 = 4;
 	/// <summary>Wraps wxSTC_MARKDOWN_EM2.</summary>
 	public const int MarkdownEm2 = 5;
+	/// <summary>Wraps wxSTC_MARKDOWN_FRONT.</summary>
+	public const int MarkdownFront = 23;
+	/// <summary>Wraps wxSTC_MARKDOWN_FRONT_KEY.</summary>
+	public const int MarkdownFrontKey = 24;
+	/// <summary>Wraps wxSTC_MARKDOWN_FRONT_MARK.</summary>
+	public const int MarkdownFrontMark = 22;
 	/// <summary>Wraps wxSTC_MARKDOWN_HEADER1.</summary>
 	public const int MarkdownHeader1 = 6;
 	/// <summary>Wraps wxSTC_MARKDOWN_HEADER2.</summary>

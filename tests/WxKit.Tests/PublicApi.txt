@@ -1980,6 +1980,7 @@ static class WxKit.EventType
     static EventType<UpdateUIEventArgs> UpdateUI { get; }
     static EventType<WebViewEventArgs> WebViewBrowsingDataCleared { get; }
     static EventType<WebViewEventArgs> WebViewCreated { get; }
+    static EventType<WebViewEventArgs> WebViewDownloadRequested { get; }
     static EventType<WebViewEventArgs> WebViewFullScreenChanged { get; }
     static EventType<WebViewEventArgs> WebViewLoaded { get; }
     static EventType<WebViewEventArgs> WebViewNavigated { get; }
@@ -2571,12 +2572,14 @@ class WxKit.GraphicsContext : GraphicsObject
     GraphicsBrush CreateBrush(Brush brush)
     GraphicsBrush CreateLinearGradientBrush(double x1, double y1, double x2, double y2, Color? startColor, Color? endColor, GraphicsMatrix? matrix = null)
     GraphicsBrush CreateRadialGradientBrush(double startX, double startY, double endX, double endY, double radius, Color? startColor, Color? endColor, GraphicsMatrix? matrix = null)
+    GraphicsBrush? Brush { get; set; }
     GraphicsFont CreateFont(Font font, Color? color = null)
     GraphicsFont CreateFont(double sizeInPixels, string faceName, FontFlags flags = FontFlags.Default, Color? color = null)
     GraphicsMatrix CreateMatrix(double a = 1, double b = 0, double c = 0, double d = 1, double tx = 0, double ty = 0)
     GraphicsMatrix? Transform { get; set; }
     GraphicsPath CreatePath()
     GraphicsPen CreatePen(Pen pen)
+    GraphicsPen? Pen { get; set; }
     InterpolationQuality InterpolationQuality { get; set; }
     Point FromDip(Point point)
     Point ToDip(Point point)
@@ -2635,10 +2638,8 @@ class WxKit.GraphicsContext : GraphicsObject
     void Rotate(double angle)
     void Scale(double xScale, double yScale)
     void SetBrush(Brush brush)
-    void SetBrush(GraphicsBrush brush)
     void SetFont(Font font, Color? color)
     void SetFont(GraphicsFont font)
-    void SetPen(GraphicsPen pen)
     void SetPen(Pen pen)
     void StartPage(double width = 0, double height = 0)
     void StrokeLine(Point2D point1, Point2D point2)
@@ -2938,9 +2939,16 @@ class WxKit.InfoBar : Control
     int GetButtonId(int index)
     void AddButton(int buttonId, string label = "")
     void Dismiss()
+    void RemoveAllButtons()
     void RemoveButton(int buttonId)
     void ShowCheckBox(string checkBoxText, bool isChecked)
+    void ShowCloseButton(InfoBarCloseButton show)
     void ShowMessage(string message, MessageIcon icon = MessageIcon.Information)
+    void ShowMessageFor(string message, TimeSpan? timeout = null, MessageIcon icon = MessageIcon.Information)
+enum WxKit.InfoBarCloseButton : int
+    Auto = 0
+    No = 2
+    Yes = 1
 class WxKit.InitDialogEventArgs : NativeEventArgs
 enum WxKit.InterpolationQuality : int
     Best = 4
@@ -4556,7 +4564,6 @@ class WxKit.ScrolledWindow : Panel
     Point CalcScrolledPosition(Point point)
     Point CalcUnscrolledPosition(Point point)
     Point ViewStart { get; }
-    Point ViewStartPixels { get; }
     Rect TargetRect { get; set; }
     ScrolledWindow(Window parent, int id = -1, Point? position = null, Size? size = null, ScrolledWindowStyle style = ScrolledWindowStyle.HorizontalScrollBar | ScrolledWindowStyle.VerticalScrollBar)
     ScrolledWindowStyle Style { get; set; }
@@ -6568,6 +6575,9 @@ static class WxKit.StyledText
     const int MarkdownDefault = 0
     const int MarkdownEm1 = 4
     const int MarkdownEm2 = 5
+    const int MarkdownFront = 23
+    const int MarkdownFrontKey = 24
+    const int MarkdownFrontMark = 22
     const int MarkdownHeader1 = 6
     const int MarkdownHeader2 = 7
     const int MarkdownHeader3 = 8
@@ -7545,6 +7555,10 @@ enum WxKit.StyledTextAutoCompleteOrder : int
     Click = 2
     None = 0
     Show = 1
+enum WxKit.StyledTextBidirectional : int
+    Disabled = 0
+    LeftToRight = 1
+    RightToLeft = 2
 [Flags] enum WxKit.StyledTextCaretPolicy : int
     Even = 8
     Jumps = 16
@@ -7723,6 +7737,7 @@ class WxKit.StyledTextCtrl : Control
     StyledTextAnnotationVisible AnnotationVisible { get; set; }
     StyledTextAutoCompleteOrder AutoCompOrder { get; set; }
     StyledTextAutomaticFold AutomaticFold { get; set; }
+    StyledTextBidirectional Bidirectional { get; set; }
     StyledTextCaretSticky CaretSticky { get; set; }
     StyledTextCaretStyle CaretStyle { get; set; }
     StyledTextCase StyleGetCase(int style)
@@ -9643,6 +9658,7 @@ class WxKit.WebView : Control
     double ZoomFactor { get; set; }
     event EventHandler<WebViewEventArgs>? BrowsingDataCleared
     event EventHandler<WebViewEventArgs>? Created
+    event EventHandler<WebViewEventArgs>? DownloadRequested
     event EventHandler<WebViewEventArgs>? FullScreenChanged
     event EventHandler<WebViewEventArgs>? Loaded
     event EventHandler<WebViewEventArgs>? Navigated
@@ -9750,6 +9766,7 @@ class WxKit.Window : EvtHandler
     Point ScreenToClient(Point point)
     Point ToDip(Point point)
     Point ToPhysical(Point point)
+    Point ViewStartPixels { get; }
     Rect ClientRect { get; }
     Rect InputMethodCursorRect { get; }
     Rect Rect { get; set; }

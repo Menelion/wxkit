@@ -112,6 +112,10 @@ internal static class StyledText {
 		control.ParameterEnum("SetVirtualSpaceOptions", "virtualSpaceOptions", "StyledTextVirtualSpace").ParameterEnum("GetVirtualSpaceOptions", "return", "StyledTextVirtualSpace");
 		tweaks.ConstantEnum("StyledTextTechnology", "wxSTC_TECHNOLOGY_");
 		control.ParameterEnum("SetTechnology", "technology", "StyledTextTechnology").ParameterEnum("GetTechnology", "return", "StyledTextTechnology");
+		tweaks.ConstantEnum("StyledTextBidirectional", "wxSTC_BIDIRECTIONAL_");
+		tweaks.NameEnumMember("wxSTC_BIDIRECTIONAL_L2R", "LeftToRight");
+		tweaks.NameEnumMember("wxSTC_BIDIRECTIONAL_R2L", "RightToLeft");
+		control.ParameterEnum("SetBidirectional", "bidirectional", "StyledTextBidirectional").ParameterEnum("GetBidirectional", "return", "StyledTextBidirectional");
 		tweaks.ConstantEnum("StyledTextLineEndTypes", "wxSTC_LINE_END_TYPE_", isFlags: true);
 		control.ParameterEnum("SetLineEndTypesAllowed", "lineEndBitSet", "StyledTextLineEndTypes").ParameterEnum("GetLineEndTypesAllowed", "return", "StyledTextLineEndTypes").ParameterEnum("GetLineEndTypesActive", "return", "StyledTextLineEndTypes").ParameterEnum("GetLineEndTypesSupported", "return", "StyledTextLineEndTypes");
 		tweaks.ConstantEnum("StyledTextPropertyType", "wxSTC_TYPE_");

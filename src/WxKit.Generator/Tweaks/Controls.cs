@@ -122,7 +122,14 @@ internal static class Controls {
 			.ParameterName("RemoveButton", "btnid", "buttonId")
 			.ParameterName("ShowMessage", "msg", "message")
 			.ParameterName("ShowMessage", "flags", "icon")
-			.ParameterEnum("ShowMessage", "flags", "MessageIcon"));
+			.ParameterEnum("ShowMessage", "flags", "MessageIcon")
+			// Its timeout is whole seconds, or a value that means the system's, which a TimeSpan? in
+			// InfoBar.cs gives.
+			.ParameterName("ShowMessageFor", "msg", "message")
+			.ParameterName("ShowMessageFor", "flags", "icon")
+			.ParameterEnum("ShowMessageFor", "flags", "MessageIcon")
+			.Internal("ShowMessageFor"));
+		tweaks.Enum("wxInfoBar::ShowButton", "InfoBarCloseButton");
 		// wxOSX has no static box with a window as its label.
 		tweaks.Class("wxStaticBox").GuardOverload("defined(wxHAS_WINDOW_LABEL_IN_STATIC_BOX)", "wxStaticBox", "label", "wxWindow *");
 		// Validators, which WxKit creates and windows copy. Custom ones are hand-written, in CustomValidator.

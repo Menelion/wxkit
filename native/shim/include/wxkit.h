@@ -255,7 +255,7 @@ WXK_FUNCTION(uint8_t) wxk_XmlResource_Unload(const char16_t* name, size_t nameLe
 WXK_FUNCTION(wxk_Object*) wxk_XmlResource_LoadObject(wxk_Window* parent, const char16_t* name, size_t nameLength, const char16_t* className, size_t classNameLength, wxk_String** error) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_XmlResource_GetId(const char16_t* name, size_t nameLength) WXK_NOEXCEPT;
 
-// The wxWidgets version, such as "wxWidgets 3.3.4".
+// The wxWidgets version, such as "wxWidgets 3.4.0".
 WXK_FUNCTION(wxk_String*) wxk_Version_GetString(void) WXK_NOEXCEPT;
 
 // Objects and events

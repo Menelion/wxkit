@@ -103,10 +103,7 @@ internal static class Lists {
 		// Its items' icons are indexes into images, which wxWithImages gives it, though the interface
 		// headers leave that base out. Its image list, which is not bound, is the old way to give them.
 		tweaks.Class("wxDataViewTreeCtrl", view => view.Bases("wxDataViewCtrl", "wxWithImages").DiscardUnboundReturns().Ignore("GetStore", "GetImageList", "SetImageList", "GetUpdatedImageListFor"));
-		// The interface headers document SetItem, which the real wxDataViewEvent does not have. Events
-		// are only received, so the column is only read.
 		tweaks.Class("wxDataViewEvent", dataViewEvent => dataViewEvent
-			.Ignore("SetItem", "SetDataViewColumn")
 			.ParameterEnum("SetDragFlags", "flags", "DragFlags")
 			.ParameterEnum("GetDragFlags", "return", "DragFlags"));
 		tweaks.Class("wxDataViewIconText").ValueObject();

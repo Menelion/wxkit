@@ -237,6 +237,10 @@ WXK_FUNCTION(int32_t) wxk_EventType_WebViewCreated(void) noexcept {
 	return wxEVT_WEBVIEW_CREATED;
 }
 
+WXK_FUNCTION(int32_t) wxk_EventType_WebViewDownloadRequested(void) noexcept {
+	return wxEVT_WEBVIEW_DOWNLOAD_REQUESTED;
+}
+
 WXK_FUNCTION(int32_t) wxk_EventType_WebViewError(void) noexcept {
 	return wxEVT_WEBVIEW_ERROR;
 }

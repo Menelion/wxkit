@@ -43,9 +43,6 @@ public unsafe partial class ScrolledWindow : Panel {
 	/// <summary>This is a simple overload of GetViewStart(int*,int*); see that function for more info.</summary>
 	public Point ViewStart => WxKitNative.ScrolledWindowGetViewStart(Native);
 
-	/// <summary>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.</summary>
-	public Point ViewStartPixels => WxKitNative.ScrolledWindowGetViewStartPixels(Native);
-
 	/// <summary>The window's styles. Some only take effect when the window is made, and some need <see cref="Window.Refresh"/> to show.</summary>
 	public new ScrolledWindowStyle Style {
 		get => (ScrolledWindowStyle)WxKitNative.WindowGetWindowStyleFlag((WxkWindow*)Native);

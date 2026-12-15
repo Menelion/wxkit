@@ -20,6 +20,10 @@ WXK_FUNCTION(int32_t) wxk_InfoBar_GetHideEffect(wxk_Window* self) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxInfoBar*>(wxk::Unwrap(self))->GetHideEffect()); });
 }
 
+WXK_FUNCTION(void) wxk_InfoBar_ShowMessageFor(wxk_Window* self, const char16_t* message, size_t messageLength, int32_t timeoutInSeconds, int32_t icon) noexcept {
+	wxk::Guard([&] { static_cast<wxInfoBar*>(wxk::Unwrap(self))->ShowMessageFor(wxk::FromUtf16(message, messageLength), static_cast<int>(timeoutInSeconds), static_cast<int>(icon)); });
+}
+
 WXK_FUNCTION(void) wxk_InfoBar_ShowCheckBox(wxk_Window* self, const char16_t* checkBoxText, size_t checkBoxTextLength, uint8_t isChecked) noexcept {
 	wxk::Guard([&] { static_cast<wxInfoBar*>(wxk::Unwrap(self))->ShowCheckBox(wxk::FromUtf16(checkBoxText, checkBoxTextLength), isChecked != 0); });
 }
@@ -34,6 +38,14 @@ WXK_FUNCTION(void) wxk_InfoBar_Dismiss(wxk_Window* self) noexcept {
 
 WXK_FUNCTION(void) wxk_InfoBar_RemoveButton(wxk_Window* self, int32_t buttonId) noexcept {
 	wxk::Guard([&] { static_cast<wxInfoBar*>(wxk::Unwrap(self))->RemoveButton(static_cast<int>(buttonId)); });
+}
+
+WXK_FUNCTION(void) wxk_InfoBar_RemoveAllButtons(wxk_Window* self) noexcept {
+	wxk::Guard([&] { static_cast<wxInfoBar*>(wxk::Unwrap(self))->RemoveAllButtons(); });
+}
+
+WXK_FUNCTION(void) wxk_InfoBar_ShowCloseButton(wxk_Window* self, int32_t show) noexcept {
+	wxk::Guard([&] { static_cast<wxInfoBar*>(wxk::Unwrap(self))->ShowCloseButton(static_cast<wxInfoBar::ShowButton>(show)); });
 }
 
 WXK_FUNCTION(void) wxk_InfoBar_ShowMessage(wxk_Window* self, const char16_t* message, size_t messageLength, int32_t icon) noexcept {

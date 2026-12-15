@@ -160,6 +160,12 @@ public unsafe partial class StyledTextCtrl : Control {
 		set => WxKitNative.StyledTextCtrlSetBackSpaceUnIndents(Native, value ? (byte)1 : (byte)0);
 	}
 
+	/// <summary>Retrieve bidirectional text display state.</summary>
+	public StyledTextBidirectional Bidirectional {
+		get => (StyledTextBidirectional)WxKitNative.StyledTextCtrlGetBidirectional(Native);
+		set => WxKitNative.StyledTextCtrlSetBidirectional(Native, (int)value);
+	}
+
 	/// <summary>Is drawing done first into a buffer or direct to the screen?</summary>
 	public bool BufferedDraw {
 		get => WxKitNative.StyledTextCtrlGetBufferedDraw(Native) != 0;

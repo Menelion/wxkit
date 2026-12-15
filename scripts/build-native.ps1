@@ -89,8 +89,9 @@ function Write-Targets([string]$directory, [string[]]$items, [string[]]$webViewI
 	Set-Content -Path (Join-Path $directory "WxKit.Native.targets") -Value $lines -Encoding utf8NoBOM
 }
 
-# wxWidgets keeps its bundled libraries, such as zlib and libpng, in submodules of its own.
-if (-not (Test-Path (Join-Path $wxWidgets "src/zlib/zlib.h"))) {
+# wxWidgets keeps its bundled libraries, such as zlib and libpng, in submodules of its own, which
+# are fetched when one is missing or, after moving to another wxWidgets, not the commit it names.
+if (git -C $wxWidgets submodule status --recursive | Where-Object { $_ -match "^[-+]" }) {
 	git -C $wxWidgets submodule update --init --recursive --depth 1
 	Invoke-Checked "Fetching the wxWidgets submodules"
 }

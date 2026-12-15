@@ -18,12 +18,12 @@ public unsafe partial class WebViewEventArgs : NotifyEventArgs {
 	/// <summary>Get the name of the script handler.</summary>
 	public string MessageHandler => NativeString.Take(WxKitNative.WebViewEventGetMessageHandler(Handle));
 
-	/// <summary>Get the type of navigation action.</summary>
+	/// <summary>Returns the navigation action for wxEVT_WEBVIEW_NAVIGATING and wxEVT_WEBVIEW_NEWWINDOW events.</summary>
 	public WebViewNavigationAction NavigationAction => (WebViewNavigationAction)WxKitNative.WebViewEventGetNavigationAction(Handle);
 
 	/// <summary>Get the name of the target frame which the url of this event has been or will be loaded into.</summary>
 	public string Target => NativeString.Take(WxKitNative.WebViewEventGetTarget(Handle));
 
-	/// <summary>Get the URL being visited.</summary>
+	/// <summary>Get the URL being visited or downloaded.</summary>
 	public Uri? Url => NativeUri.Take(WxKitNative.WebViewEventGetURL(Handle));
 }

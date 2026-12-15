@@ -42,6 +42,9 @@ public unsafe partial class InfoBar : Control {
 	/// <summary>Returns whether a button with the given ID is currently shown.</summary>
 	public bool HasButtonId(int buttonId) => WxKitNative.InfoBarHasButtonId(Native, buttonId) != 0;
 
+	/// <summary>Remove all buttons previously added by AddButton().</summary>
+	public void RemoveAllButtons() => WxKitNative.InfoBarRemoveAllButtons(Native);
+
 	/// <summary>Remove a button previously added by AddButton().</summary>
 	public void RemoveButton(int buttonId) => WxKitNative.InfoBarRemoveButton(Native, buttonId);
 
@@ -52,6 +55,9 @@ public unsafe partial class InfoBar : Control {
 			WxKitNative.InfoBarShowCheckBox(Native, checkBoxTextText, NativeString.Length(checkBoxText), isChecked ? (byte)1 : (byte)0);
 		}
 	}
+
+	/// <summary>Choose when the default "Close" button is shown.</summary>
+	public void ShowCloseButton(InfoBarCloseButton show) => WxKitNative.InfoBarShowCloseButton(Native, (int)show);
 
 	/// <summary>Show a message in the bar.</summary>
 	public void ShowMessage(string message, MessageIcon icon = MessageIcon.Information) {

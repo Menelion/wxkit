@@ -48,7 +48,7 @@ public unsafe partial class Application {
 	/// <summary>Whether the calling thread is the one running the event loop.</summary>
 	public static bool IsGuiThread => _guiThreadId != 0 && _guiThreadId == Environment.CurrentManagedThreadId;
 
-	/// <summary>The version of wxWidgets that WxKit is built with, such as "wxWidgets 3.3.4".</summary>
+	/// <summary>The version of wxWidgets that WxKit is built with, such as "wxWidgets 3.4.0".</summary>
 	public static string WxWidgetsVersion => NativeString.Take(WxKitNative.VersionGetString());
 
 	/// <summary>

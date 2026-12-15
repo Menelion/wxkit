@@ -2640,6 +2640,14 @@ WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetNamedStyles(wxk_Window* self) noexce
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->GetNamedStyles()); });
 }
 
+WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetBidirectional(wxk_Window* self) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->GetBidirectional()); });
+}
+
+WXK_FUNCTION(void) wxk_StyledTextCtrl_SetBidirectional(wxk_Window* self, int32_t bidirectional) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetBidirectional(static_cast<int>(bidirectional)); });
+}
+
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetTabWidth(wxk_Window* self) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->GetTabWidth()); });
 }

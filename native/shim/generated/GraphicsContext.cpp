@@ -53,20 +53,12 @@ WXK_FUNCTION(void) wxk_GraphicsContext_SetBrush_Brush(wxk_Object* self, const wx
 	wxk::Guard([&] { static_cast<wxGraphicsContext*>(wxk::Unwrap(self))->SetBrush(wxk::ValueOf<wxBrush>(brush)); });
 }
 
-WXK_FUNCTION(void) wxk_GraphicsContext_SetBrush_GraphicsBrush(wxk_Object* self, const wxk_Object* brush) noexcept {
-	wxk::Guard([&] { static_cast<wxGraphicsContext*>(wxk::Unwrap(self))->SetBrush(wxk::ValueOf<wxGraphicsBrush>(brush)); });
-}
-
 WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreatePen(wxk_Object* self, const wxk_Object* pen) noexcept {
 	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxGraphicsPen>(static_cast<wxGraphicsContext*>(wxk::Unwrap(self))->CreatePen(wxk::ValueOf<wxPen>(pen))); });
 }
 
 WXK_FUNCTION(void) wxk_GraphicsContext_SetPen_Pen(wxk_Object* self, const wxk_Object* pen) noexcept {
 	wxk::Guard([&] { static_cast<wxGraphicsContext*>(wxk::Unwrap(self))->SetPen(wxk::ValueOf<wxPen>(pen)); });
-}
-
-WXK_FUNCTION(void) wxk_GraphicsContext_SetPen_GraphicsPen(wxk_Object* self, const wxk_Object* pen) noexcept {
-	wxk::Guard([&] { static_cast<wxGraphicsContext*>(wxk::Unwrap(self))->SetPen(wxk::ValueOf<wxGraphicsPen>(pen)); });
 }
 
 WXK_FUNCTION(void) wxk_GraphicsContext_DrawBitmap_GraphicsBitmapDoubleDoubleDoubleDouble(wxk_Object* self, const wxk_Object* bitmap, double x, double y, double width, double height) noexcept {
@@ -275,6 +267,22 @@ WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_GetTransform(wxk_Object* self) noe
 
 WXK_FUNCTION(void) wxk_GraphicsContext_SetTransform(wxk_Object* self, const wxk_Object* matrix) noexcept {
 	wxk::Guard([&] { static_cast<wxGraphicsContext*>(wxk::Unwrap(self))->SetTransform(wxk::ValueOf<wxGraphicsMatrix>(matrix)); });
+}
+
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_GetBrush(wxk_Object* self) noexcept {
+	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxGraphicsBrush>(static_cast<wxGraphicsContext*>(wxk::Unwrap(self))->GetBrush()); });
+}
+
+WXK_FUNCTION(void) wxk_GraphicsContext_SetBrush_GraphicsBrush(wxk_Object* self, const wxk_Object* brush) noexcept {
+	wxk::Guard([&] { static_cast<wxGraphicsContext*>(wxk::Unwrap(self))->SetBrush(wxk::ValueOf<wxGraphicsBrush>(brush)); });
+}
+
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_GetPen(wxk_Object* self) noexcept {
+	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxGraphicsPen>(static_cast<wxGraphicsContext*>(wxk::Unwrap(self))->GetPen()); });
+}
+
+WXK_FUNCTION(void) wxk_GraphicsContext_SetPen_GraphicsPen(wxk_Object* self, const wxk_Object* pen) noexcept {
+	wxk::Guard([&] { static_cast<wxGraphicsContext*>(wxk::Unwrap(self))->SetPen(wxk::ValueOf<wxGraphicsPen>(pen)); });
 }
 
 WXK_FUNCTION(int32_t) wxk_GraphicsContext_GetAntialiasMode(wxk_Object* self) noexcept {

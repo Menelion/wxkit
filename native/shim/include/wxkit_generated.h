@@ -1190,10 +1190,8 @@ WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreateBrush(wxk_Object* self, cons
 WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreateLinearGradientBrush(wxk_Object* self, double x1, double y1, double x2, double y2, wxk_Colour startColor, wxk_Colour endColor, const wxk_Object* matrix) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreateRadialGradientBrush(wxk_Object* self, double startX, double startY, double endX, double endY, double radius, wxk_Colour startColor, wxk_Colour endColor, const wxk_Object* matrix) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_GraphicsContext_SetBrush_Brush(wxk_Object* self, const wxk_Object* brush) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_GraphicsContext_SetBrush_GraphicsBrush(wxk_Object* self, const wxk_Object* brush) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_CreatePen(wxk_Object* self, const wxk_Object* pen) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_GraphicsContext_SetPen_Pen(wxk_Object* self, const wxk_Object* pen) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_GraphicsContext_SetPen_GraphicsPen(wxk_Object* self, const wxk_Object* pen) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_GraphicsContext_DrawBitmap_GraphicsBitmapDoubleDoubleDoubleDouble(wxk_Object* self, const wxk_Object* bitmap, double x, double y, double width, double height) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_GraphicsContext_DrawBitmap_BitmapDoubleDoubleDoubleDouble(wxk_Object* self, const wxk_Object* bitmap, double x, double y, double width, double height) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_GraphicsContext_DrawBitmap_GraphicsBitmapRect2D(wxk_Object* self, const wxk_Object* bitmap, wxk_Rect2D rect) WXK_NOEXCEPT;
@@ -1246,6 +1244,10 @@ WXK_FUNCTION(uint8_t) wxk_GraphicsContext_OffsetEnabled(wxk_Object* self) WXK_NO
 WXK_FUNCTION(wxk_Rect2D) wxk_GraphicsContext_GetClipBox(wxk_Object* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_GetTransform(wxk_Object* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_GraphicsContext_SetTransform(wxk_Object* self, const wxk_Object* matrix) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_GetBrush(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_SetBrush_GraphicsBrush(wxk_Object* self, const wxk_Object* brush) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_GetPen(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_SetPen_GraphicsPen(wxk_Object* self, const wxk_Object* pen) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_GraphicsContext_GetAntialiasMode(wxk_Object* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_GraphicsContext_SetAntialiasMode(wxk_Object* self, int32_t antialias) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_GraphicsContext_GetInterpolationQuality(wxk_Object* self) WXK_NOEXCEPT;
@@ -1467,10 +1469,13 @@ WXK_FUNCTION(wxk_Window*) wxk_InfoBar_new(wxk_Window* parent, int32_t id, int64_
 WXK_FUNCTION(void) wxk_InfoBar_SetShowHideEffects(wxk_Window* self, int32_t showEffect, int32_t hideEffect) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_InfoBar_GetShowEffect(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_InfoBar_GetHideEffect(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_InfoBar_ShowMessageFor(wxk_Window* self, const char16_t* message, size_t messageLength, int32_t timeoutInSeconds, int32_t icon) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_InfoBar_ShowCheckBox(wxk_Window* self, const char16_t* checkBoxText, size_t checkBoxTextLength, uint8_t isChecked) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_InfoBar_AddButton(wxk_Window* self, int32_t buttonId, const char16_t* label, size_t labelLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_InfoBar_Dismiss(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_InfoBar_RemoveButton(wxk_Window* self, int32_t buttonId) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_InfoBar_RemoveAllButtons(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_InfoBar_ShowCloseButton(wxk_Window* self, int32_t show) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_InfoBar_ShowMessage(wxk_Window* self, const char16_t* message, size_t messageLength, int32_t icon) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_InfoBar_GetButtonId(wxk_Window* self, size_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_InfoBar_HasButtonId(wxk_Window* self, int32_t buttonId) WXK_NOEXCEPT;
@@ -2280,7 +2285,6 @@ WXK_FUNCTION(void) wxk_ScrolledWindow_AdjustScrollbars(wxk_Window* self) WXK_NOE
 WXK_FUNCTION(void) wxk_ScrolledWindow_StopAutoScrolling(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_ScrolledWindow_GetScrollPixelsPerUnit(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Point) wxk_ScrolledWindow_GetViewStart(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_Point) wxk_ScrolledWindow_GetViewStartPixels(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Window*) wxk_ScrolledWindow_GetTargetWindow(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ScrolledWindow_SetTargetWindow(wxk_Window* self, wxk_Window* window) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Rect) wxk_ScrolledWindow_GetTargetRect(wxk_Window* self) WXK_NOEXCEPT;
@@ -3239,6 +3243,8 @@ WXK_FUNCTION(uint8_t) wxk_StyledTextCtrl_GetMoveExtendsSelection(wxk_Window* sel
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetTechnology(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_SetTechnology(wxk_Window* self, int32_t technology) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetNamedStyles(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetBidirectional(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_StyledTextCtrl_SetBidirectional(wxk_Window* self, int32_t bidirectional) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetTabWidth(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_SetTabWidth(wxk_Window* self, int32_t tabWidth) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetIndent(wxk_Window* self) WXK_NOEXCEPT;
@@ -4007,6 +4013,7 @@ WXK_FUNCTION(wxk_Window*) wxk_Window_GetGrandParent(wxk_Window* self) WXK_NOEXCE
 WXK_FUNCTION(wxk_Window*) wxk_Window_GetNextSibling(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Window*) wxk_Window_GetParent(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Window*) wxk_Window_GetPrevSibling(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Point) wxk_Window_GetViewStartPixels(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_Window_GetBestSize(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_Window_GetClientSize_Default(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_SetClientSize(wxk_Window* self, wxk_Size size) WXK_NOEXCEPT;
@@ -4430,6 +4437,7 @@ WXK_FUNCTION(int32_t) wxk_EventType_TwoFingerTap(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_UpdateUI(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_WebViewBrowsingDataCleared(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_WebViewCreated(void) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_EventType_WebViewDownloadRequested(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_WebViewError(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_WebViewFullScreenChanged(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_WebViewLoaded(void) WXK_NOEXCEPT;

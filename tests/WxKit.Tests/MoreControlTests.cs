@@ -113,6 +113,22 @@ public class MoreControlTests {
 		bar.Dismiss();
 	});
 
+	[Fact]
+	public Task HidesAnInfoBarAfterItsTimeout() => Gui.WithFrame(async frame => {
+		InfoBar bar = new(frame) {
+			ShowEffect = ShowEffect.None,
+			HideEffect = ShowEffect.None,
+		};
+		bar.AddButton(StandardId.Undo, "&Undo");
+		bar.ShowCloseButton(InfoBarCloseButton.Yes);
+		bar.ShowMessageFor("Saved.", TimeSpan.FromMilliseconds(100));
+		Assert.True(bar.IsShown);
+		await Gui.WaitUntil(() => !bar.IsShown);
+		bar.RemoveAllButtons();
+		Assert.False(bar.HasButtonId(StandardId.Undo));
+		Assert.Throws<ArgumentOutOfRangeException>(() => bar.ShowMessageFor("Saved.", TimeSpan.Zero));
+	});
+
 	// The effects are set together in wxWidgets, so setting one keeps the other.
 	[Fact]
 	public Task SetsAnInfoBarsEffectsOneAtATime() => Gui.WithFrame(frame => {

@@ -4,7 +4,7 @@ This document covers how WxKit builds wxWidgets and the shim, how Native AOT lin
 
 ## Versions and names
 
-WxKit tracks the wxWidgets 3.3 series: the `native/wxWidgets` submodule is pinned to the `v3.3.4` tag, and WxKit moves to 3.4.0 when it comes out. WxKit's own version is independent of the wxWidgets version it bundles. Everything targets `net10.0`, since .NET 8 leaves support in November 2026.
+WxKit tracks the wxWidgets 3.4 series: the `native/wxWidgets` submodule is pinned to the `v3.4.0` tag. WxKit's own version is independent of the wxWidgets version it bundles. Everything targets `net10.0`, since .NET 8 leaves support in November 2026.
 
 WxKit follows semantic versioning, as it applies before 1.0:
 

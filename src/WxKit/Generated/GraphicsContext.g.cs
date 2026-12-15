@@ -15,6 +15,12 @@ public unsafe partial class GraphicsContext : GraphicsObject {
 		set => WxKitNative.GraphicsContextSetAntialiasMode(Native, (int)value);
 	}
 
+	/// <summary>Returns the current brush used for filling paths.</summary>
+	public GraphicsBrush? Brush {
+		get => global::WxKit.GraphicsBrush.Take(WxKitNative.GraphicsContextGetBrush(Native));
+		set => WxKitNative.GraphicsContextSetBrushGraphicsBrush(Native, value is null ? null : value.Native);
+	}
+
 	/// <summary>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.</summary>
 	public Rect2D ClipBox => WxKitNative.GraphicsContextGetClipBox(Native);
 
@@ -32,6 +38,12 @@ public unsafe partial class GraphicsContext : GraphicsObject {
 
 	/// <summary>Helper to determine if a 0.5 offset should be applied for the drawing operation.</summary>
 	public bool IsOffsetEnabled => WxKitNative.GraphicsContextOffsetEnabled(Native) != 0;
+
+	/// <summary>Returns the current pen used for stroking.</summary>
+	public GraphicsPen? Pen {
+		get => global::WxKit.GraphicsPen.Take(WxKitNative.GraphicsContextGetPen(Native));
+		set => WxKitNative.GraphicsContextSetPenGraphicsPen(Native, value is null ? null : value.Native);
+	}
 
 	/// <summary>Gets the current transformation matrix of this context.</summary>
 	public GraphicsMatrix? Transform {
@@ -266,12 +278,6 @@ public unsafe partial class GraphicsContext : GraphicsObject {
 		WxKitNative.GraphicsContextSetBrushBrush(Native, brush.Native);
 	}
 
-	/// <summary>Sets the brush for filling paths.</summary>
-	public void SetBrush(GraphicsBrush brush) {
-		ArgumentNullException.ThrowIfNull(brush);
-		WxKitNative.GraphicsContextSetBrushGraphicsBrush(Native, brush.Native);
-	}
-
 	/// <summary>Sets the font for drawing text.</summary>
 	public void SetFont(Font font, Color? color) {
 		ArgumentNullException.ThrowIfNull(font);
@@ -288,12 +294,6 @@ public unsafe partial class GraphicsContext : GraphicsObject {
 	public void SetPen(Pen pen) {
 		ArgumentNullException.ThrowIfNull(pen);
 		WxKitNative.GraphicsContextSetPenPen(Native, pen.Native);
-	}
-
-	/// <summary>Sets the pen used for stroking.</summary>
-	public void SetPen(GraphicsPen pen) {
-		ArgumentNullException.ThrowIfNull(pen);
-		WxKitNative.GraphicsContextSetPenGraphicsPen(Native, pen.Native);
 	}
 
 	/// <summary>Helper to determine if a 0.5 offset should be applied for the drawing operation.</summary>

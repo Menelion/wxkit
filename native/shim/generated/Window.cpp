@@ -563,6 +563,10 @@ WXK_FUNCTION(wxk_Window*) wxk_Window_GetPrevSibling(wxk_Window* self) noexcept {
 	return wxk::Guard<wxk_Window*>(nullptr, [&]() -> wxk_Window* { return wxk::Wrap(static_cast<wxWindow*>(static_cast<wxWindow*>(wxk::Unwrap(self))->GetPrevSibling())); });
 }
 
+WXK_FUNCTION(wxk_Point) wxk_Window_GetViewStartPixels(wxk_Window* self) noexcept {
+	return wxk::Guard<wxk_Point>(wxk_Point{-1, -1}, [&]() -> wxk_Point { return wxk::ToPoint(static_cast<wxWindow*>(wxk::Unwrap(self))->GetViewStartPixels()); });
+}
+
 WXK_FUNCTION(wxk_Size) wxk_Window_GetBestSize(wxk_Window* self) noexcept {
 	return wxk::Guard<wxk_Size>(wxk_Size{-1, -1}, [&]() -> wxk_Size { return wxk::ToSize(static_cast<wxWindow*>(wxk::Unwrap(self))->GetBestSize()); });
 }

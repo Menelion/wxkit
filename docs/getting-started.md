@@ -214,4 +214,4 @@ On Windows, if publishing fails with "'vswhere.exe' is not recognized", add `%Pr
 - [Translating an application](translating.md) shows how to translate your text, and have wxWidgets' own text follow the same language.
 - The [managed API](design/managed-api.md) explains how WxKit maps wxWidgets to .NET: naming, object lifetimes, events, threading, and accessibility.
 - [Building and packaging](design/building-and-packaging.md) covers Native AOT, static linking, and macOS app bundles in depth.
-- The [wxWidgets documentation](https://docs.wxwidgets.org/3.3/) describes each class. WxKit's names drop the `wx` prefix, so `wxListBox` is `ListBox`.
+- The [wxWidgets documentation](https://docs.wxwidgets.org/3.4/) describes each class. WxKit's names drop the `wx` prefix, so `wxListBox` is `ListBox`.

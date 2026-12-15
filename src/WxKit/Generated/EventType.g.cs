@@ -2021,6 +2021,13 @@ public static unsafe partial class EventType {
 		public static readonly EventType<WebViewEventArgs> Value = new(WxKitNative.EventTypeWebViewCreated, static native => new WebViewEventArgs((WxkEvent*)native));
 	}
 
+	/// <summary>Wraps wxEVT_WEBVIEW_DOWNLOAD_REQUESTED.</summary>
+	public static EventType<WebViewEventArgs> WebViewDownloadRequested => WebViewDownloadRequestedType.Value;
+
+	private static class WebViewDownloadRequestedType {
+		public static readonly EventType<WebViewEventArgs> Value = new(WxKitNative.EventTypeWebViewDownloadRequested, static native => new WebViewEventArgs((WxkEvent*)native));
+	}
+
 	/// <summary>Wraps wxEVT_WEBVIEW_FULLSCREEN_CHANGED.</summary>
 	public static EventType<WebViewEventArgs> WebViewFullScreenChanged => WebViewFullScreenChangedType.Value;
 

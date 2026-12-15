@@ -287,6 +287,9 @@ public unsafe partial class Window : EvtHandler {
 	/// <summary>Return true if a background colour has been set for this window.</summary>
 	public bool UsesBackgroundColor => WxKitNative.WindowUseBgCol(Native) != 0;
 
+	/// <summary>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.</summary>
+	public Point ViewStartPixels => WxKitNative.WindowGetViewStartPixels(Native);
+
 	/// <summary>This gets the virtual size of the window in pixels.</summary>
 	public Size VirtualSize {
 		get => WxKitNative.WindowGetVirtualSizeDefault(Native);

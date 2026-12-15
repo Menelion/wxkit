@@ -1108,6 +1108,16 @@ public enum ImageResizeQuality {
 	High = 4,
 }
 
+/// <summary>Wraps wxInfoBar::ShowButton.</summary>
+public enum InfoBarCloseButton {
+	/// <summary>Show the close button only if no other buttons were added. Wraps wxInfoBar::ShowButton::Auto.</summary>
+	Auto = 0,
+	/// <summary>Always show the close button, after all the other buttons. Wraps wxInfoBar::ShowButton::Yes.</summary>
+	Yes = 1,
+	/// <summary>Never show the close button, even if there are no other buttons. Wraps wxInfoBar::ShowButton::No.</summary>
+	No = 2,
+}
+
 /// <summary>Wraps wxInterpolationQuality.</summary>
 public enum InterpolationQuality {
 	/// <summary>default interpolation, based on type of context, in general medium quality. Wraps wxINTERPOLATION_DEFAULT.</summary>
@@ -2418,6 +2428,16 @@ public enum StyledTextAutomaticFold {
 	Click = 2,
 	/// <summary>Wraps wxSTC_AUTOMATICFOLD_CHANGE.</summary>
 	Change = 4,
+}
+
+/// <summary>Wraps wxSTC_BIDIRECTIONAL_*.</summary>
+public enum StyledTextBidirectional {
+	/// <summary>Wraps wxSTC_BIDIRECTIONAL_DISABLED.</summary>
+	Disabled = 0,
+	/// <summary>Wraps wxSTC_BIDIRECTIONAL_L2R.</summary>
+	LeftToRight = 1,
+	/// <summary>Wraps wxSTC_BIDIRECTIONAL_R2L.</summary>
+	RightToLeft = 2,
 }
 
 /// <summary>Wraps wxSTC_CARET_*.</summary>
@@ -4095,11 +4115,11 @@ public enum WebViewFindFlags {
 
 /// <summary>Wraps wxWebViewNavigationActionFlags.</summary>
 public enum WebViewNavigationAction {
-	/// <summary>No navigation action. Wraps wxWEBVIEW_NAV_ACTION_NONE.</summary>
+	/// <summary>No navigation action, or classification is unknown. Wraps wxWEBVIEW_NAV_ACTION_NONE.</summary>
 	None = 0,
 	/// <summary>The navigation was started by the user. Wraps wxWEBVIEW_NAV_ACTION_USER.</summary>
 	User = 1,
-	/// <summary>The navigation was started but not by the user. Wraps wxWEBVIEW_NAV_ACTION_OTHER.</summary>
+	/// <summary>The navigation was not user-initiated. Wraps wxWEBVIEW_NAV_ACTION_OTHER.</summary>
 	Other = 2,
 }
 

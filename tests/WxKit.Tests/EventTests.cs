@@ -189,20 +189,18 @@ public class EventTests {
 		Assert.Equal([(frame, ChangedSystemMetric.CursorSize), (panel, ChangedSystemMetric.CursorSize)], changes);
 	});
 
-	// wxWidgets counts a RECT's right and bottom as inside it, so its bounds are a pixel wider and
-	// taller than the RECT's, both ways.
 	[Fact]
 	public Task LetsSizeChangingChangeTheNewBounds() => Gui.WithFrame(frame => {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Resizing is sent as a Windows message.");
 		List<(object? Sender, Rect Bounds)> resizes = [];
 		frame.SizeChanging += (sender, e) => {
 			resizes.Add((sender, e.Rect));
-			e.Rect = new Rect(10, 20, 401, 301);
+			e.Rect = new Rect(10, 20, 400, 300);
 		};
 		Win32.NativeRect given = Win32.Resize(frame, new Win32.NativeRect(10, 20, 310, 220));
 		var resize = Assert.Single(resizes);
 		Assert.Same(frame, resize.Sender);
-		Assert.Equal(new Rect(10, 20, 301, 201), resize.Bounds);
+		Assert.Equal(new Rect(10, 20, 300, 200), resize.Bounds);
 		Assert.Equal(new Win32.NativeRect(10, 20, 410, 320), given);
 	});
 

@@ -110,6 +110,12 @@ public unsafe partial class WebView : Control {
 		remove => RemoveHandler(EventType.WebViewCreated, StandardId.Any, StandardId.Any, value);
 	}
 
+	/// <summary>Process a wxEVT_WEBVIEW_DOWNLOAD_REQUESTED event when a file download is requested. Use wxWebViewEvent::GetURL() to get the download URL. Downloads are vetoed by default. Call wxNotifyEvent::Allow() to let the backend handle the download. Only implemented in the Edge, IE and WebKit2GTK backends. Available only in wxWidgets 3.4.0 or later.</summary>
+	public event EventHandler<WebViewEventArgs>? DownloadRequested {
+		add => AddHandler(EventType.WebViewDownloadRequested, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.WebViewDownloadRequested, StandardId.Any, StandardId.Any, value);
+	}
+
 	/// <summary>Process a wxEVT_WEBVIEW_FULLSCREEN_CHANGED event, generated when the page wants to enter or leave fullscreen. Use GetInt to get the status. Not implemented for the IE backend. Available only in wxWidgets 3.1.5 or later.</summary>
 	public event EventHandler<WebViewEventArgs>? FullScreenChanged {
 		add => AddHandler(EventType.WebViewFullScreenChanged, StandardId.Any, StandardId.Any, value, this);
