@@ -8,9 +8,7 @@
 # A Windows runtime builds on Windows, for any architecture, a Linux runtime on Linux, for the
 # machine's own, and a macOS runtime on macOS, for either, since Apple's clang builds for both.
 param(
-	[string[]]$Runtimes = @($IsLinux ? "linux-x64" : $IsMacOS ? "osx-arm64" : "win-x64"),
-	[ValidateSet("Release")]
-	[string]$Configuration = "Release"
+	[string[]]$Runtimes = @($IsLinux ? "linux-x64" : $IsMacOS ? "osx-arm64" : "win-x64")
 )
 $ErrorActionPreference = "Stop"
 $root = Split-Path $PSScriptRoot -Parent
@@ -117,7 +115,7 @@ function Build-Linux([string]$runtime) {
 	$build = Join-Path $root "artifacts/native-build/$runtime"
 	$output = Join-Path $root "artifacts/native/$runtime"
 	# The compile commands are what scripts/check-tidy.ps1 reads.
-	cmake -S $source -B $build -G Ninja "-DCMAKE_BUILD_TYPE=$Configuration" "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+	cmake -S $source -B $build -G Ninja "-DCMAKE_BUILD_TYPE=Release" "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
 	Invoke-Checked "Configuring $runtime"
 	cmake --build $build --target wxkitnative_static wxkitnative wxkitnative_webview
 	Invoke-Checked "Building $runtime"
@@ -151,7 +149,7 @@ function Build-Mac([string]$runtime) {
 	if (-not $IsMacOS) { throw "$runtime builds on macOS." }
 	$build = Join-Path $root "artifacts/native-build/$runtime"
 	$output = Join-Path $root "artifacts/native/$runtime"
-	cmake -S $source -B $build -G Ninja "-DCMAKE_BUILD_TYPE=$Configuration" "-DCMAKE_OSX_ARCHITECTURES=$($macArchitectures[$runtime])" "-DCMAKE_OSX_DEPLOYMENT_TARGET=$macDeploymentTarget"
+	cmake -S $source -B $build -G Ninja "-DCMAKE_BUILD_TYPE=Release" "-DCMAKE_OSX_ARCHITECTURES=$($macArchitectures[$runtime])" "-DCMAKE_OSX_DEPLOYMENT_TARGET=$macDeploymentTarget"
 	Invoke-Checked "Configuring $runtime"
 	cmake --build $build --target wxkitnative_static wxkitnative
 	Invoke-Checked "Building $runtime"
@@ -207,7 +205,7 @@ foreach ($runtime in $Runtimes) {
 	$output = Join-Path $root "artifacts/native/$runtime"
 	& $cmake -S $source -B $build -G $generator -A $windowsArchitectures[$runtime] "-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded"
 	Invoke-Checked "Configuring $runtime"
-	& $cmake --build $build --config $Configuration --parallel --target wxkitnative_static wxkitnative wxkit_resources
+	& $cmake --build $build --config Release --parallel --target wxkitnative_static wxkitnative wxkit_resources
 	Invoke-Checked "Building $runtime"
 	$static = Join-Path $output "static"
 	$shared = Join-Path $output "shared"
