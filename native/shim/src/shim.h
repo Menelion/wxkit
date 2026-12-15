@@ -30,13 +30,9 @@ struct wxk_Numbers {
 
 namespace wxk {
 
-// An item id's pointer, which wxTreeItemId and wxDataViewItem are made from, and back.
+// An item id's pointer, which wxTreeItemId and wxDataViewItem are made from.
 inline void* ItemPointer(wxk_ItemId item) {
 	return reinterpret_cast<void*>(item);
-}
-
-inline wxk_ItemId ItemId(void* pointer) {
-	return reinterpret_cast<wxk_ItemId>(pointer);
 }
 
 // Every exported function runs its body through Guard, because a C++ exception that reached .NET
@@ -406,17 +402,8 @@ void AddImageHandler(wxBitmapType type) {
 // NOLINTEND(clang-analyzer-cplusplus.NewDeleteLeaks)
 
 template <typename T>
-T* As(wxk_Window* window) {
-	return static_cast<T*>(Unwrap(window));
-}
-
-template <typename T>
 T* As(wxk_Event* event) {
 	return static_cast<T*>(Unwrap(event));
-}
-
-inline wxk_Window* WrapWindow(wxWindow* window) {
-	return Wrap(window);
 }
 
 } // namespace wxk

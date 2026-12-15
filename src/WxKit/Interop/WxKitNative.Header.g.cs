@@ -116,10 +116,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte EvtHandlerBind(WxkEvtHandler* handler, int eventType, int id, int lastId, delegate* unmanaged[Cdecl]<void*, WxkEvent*, void> callback, void* userdata, delegate* unmanaged[Cdecl]<void*, void> onFree);
 
-	[LibraryImport(Library, EntryPoint = "wxk_Event_GetEventType")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int EventGetEventType(WxkEvent* @event);
-
 	[LibraryImport(Library, EntryPoint = "wxk_CloseEvent_Veto")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void CloseEventVeto(WxkEvent* @event, byte veto);
