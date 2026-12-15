@@ -14,12 +14,7 @@ namespace WxKit;
 /// </remarks>
 public static unsafe class Clipboard {
 	/// <summary>Whether the clipboard holds text.</summary>
-	public static bool HasText {
-		get {
-			Application.VerifyAccess();
-			return WxKitNative.ClipboardHasText() != 0;
-		}
-	}
+	public static bool HasText => Has(WxkClipboardFormat.Text);
 
 	/// <summary>Whether the clipboard holds a bitmap.</summary>
 	public static bool HasBitmap => Has(WxkClipboardFormat.Bitmap);

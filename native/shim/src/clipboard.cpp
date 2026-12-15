@@ -48,22 +48,6 @@ WXK_FUNCTION(uint8_t) wxk_Clipboard_SetText(const char16_t* text, size_t textLen
 	});
 }
 
-WXK_FUNCTION(wxk_String*) wxk_Clipboard_GetText(void) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, []() -> wxk_String* {
-		ClipboardSession clipboard;
-		if (!clipboard || !wxTheClipboard->IsSupported(wxDF_UNICODETEXT)) return nullptr;
-		wxTextDataObject data;
-		return wxTheClipboard->GetData(data) ? wxk::ToUtf16(data.GetText()) : nullptr;
-	});
-}
-
-WXK_FUNCTION(uint8_t) wxk_Clipboard_HasText(void) noexcept {
-	return wxk::Guard<uint8_t>(0, []() -> uint8_t {
-		ClipboardSession clipboard;
-		return clipboard && wxTheClipboard->IsSupported(wxDF_UNICODETEXT) ? 1 : 0;
-	});
-}
-
 WXK_FUNCTION(void) wxk_Clipboard_Clear(void) noexcept {
 	wxk::Guard([] {
 		ClipboardSession clipboard;
@@ -191,6 +175,13 @@ WXK_FUNCTION(uint8_t) wxk_Clipboard_HasData(const char16_t* format, size_t forma
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t {
 		ClipboardSession clipboard;
 		return clipboard && wxTheClipboard->IsSupported(wxDataFormat(wxk::FromUtf16(format, formatLength))) ? 1 : 0;
+	});
+}
+
+WXK_FUNCTION(wxk_String*) wxk_Clipboard_GetText(void) noexcept {
+	return wxk::Guard<wxk_String*>(nullptr, [] {
+		wxTextDataObject data;
+		return GetFormat(wxDF_UNICODETEXT, data, static_cast<wxk_String*>(nullptr), [](wxTextDataObject& text) { return wxk::ToUtf16(text.GetText()); });
 	});
 }
 
