@@ -26,6 +26,28 @@ public class DataViewTests {
 	});
 
 	[Fact]
+	public Task ShowsEveryKindOfWholeNumber() => Gui.WithFrame(frame => {
+		DataViewListCtrl list = new(frame);
+		list.AppendTextColumn("Size");
+		list.AppendItem([0]);
+		// More than a 32-bit long, which wxWidgets' long is on Windows.
+		list.SetValue(5_000_000_000L, 0, 0);
+		Assert.Equal("5000000000", list.GetTextValue(0, 0));
+		list.SetValue(ulong.MaxValue, 0, 0);
+		Assert.Equal("18446744073709551615", list.GetTextValue(0, 0));
+		list.SetValue((nint)(-7), 0, 0);
+		Assert.Equal("-7", list.GetTextValue(0, 0));
+		list.SetValue((nuint)8, 0, 0);
+		Assert.Equal("8", list.GetTextValue(0, 0));
+		list.SetValue(Huge.Top, 0, 0);
+		Assert.Equal("9223372036854775808", list.GetTextValue(0, 0));
+	});
+
+	private enum Huge : ulong {
+		Top = 1UL << 63,
+	}
+
+	[Fact]
 	public Task GivesBackItsColumns() => Gui.WithFrame(frame => {
 		DataViewListCtrl list = new(frame);
 		DataViewColumn? task = list.AppendTextColumn("Task", width: 120);

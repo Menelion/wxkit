@@ -2,6 +2,8 @@
 
 #include <wx/dataview.h>
 
+#include <limits>
+
 // A wxVariant holds one of the types .NET knows, and anything else reads as text. Bitmaps, icons,
 // and icon texts are objects WxKit binds, which cross as heap copies.
 
@@ -26,8 +28,18 @@ WXK_FUNCTION(void) wxk_Variant_SetBool(wxk_Variant* variant, uint8_t value) noex
 	wxk::Guard([&] { *wxk::Unwrap(variant) = value != 0; });
 }
 
+// A long is 32 bits on Windows, so a number that doesn't fit one goes in as a wxLongLong, which
+// renderers show as text all the same. Others stay a long, the type the numeric renderers read.
 WXK_FUNCTION(void) wxk_Variant_SetLong(wxk_Variant* variant, int64_t value) noexcept {
-	wxk::Guard([&] { *wxk::Unwrap(variant) = static_cast<long>(value); });
+	wxk::Guard([&] {
+		if constexpr (sizeof(long) < sizeof(int64_t)) {
+			if (value < std::numeric_limits<long>::min() || value > std::numeric_limits<long>::max()) {
+				*wxk::Unwrap(variant) = wxLongLong(value);
+				return;
+			}
+		}
+		*wxk::Unwrap(variant) = static_cast<long>(value);
+	});
 }
 
 WXK_FUNCTION(void) wxk_Variant_SetDouble(wxk_Variant* variant, double value) noexcept {
