@@ -1,10 +1,5 @@
 #include "shim.h"
 
-// Speech for screen readers, from a live region: a window an application announces through,
-// such as an empty label, as accessware/live-region does for wxDragon. Each platform's backend
-// follows that crate's, which was tested against NVDA, VoiceOver, and Orca. The priorities are
-// 0, 1, and 2, for low, medium, and high.
-
 #ifdef __WXMSW__
 
 #include <windows.h>
@@ -18,13 +13,9 @@
 
 namespace {
 
-// Only has to be unique among the subclasses on a window.
 constexpr UINT_PTR SubclassId = 0x77786b6c;
 
-// The smallest server-side provider there can be: it identifies itself, supports no patterns,
-// and leaves every property to the window's host provider, so the window keeps what it was. A
-// notification needs one, since raising it on the provider UiaHostProviderFromHwnd gives
-// succeeds and reaches no client at all.
+// Raising on UiaHostProviderFromHwnd's provider succeeds but reaches no client.
 class Announcer final : public IRawElementProviderSimple {
 public:
 	explicit Announcer(HWND hwnd) : _hwnd(hwnd) {}
@@ -58,7 +49,6 @@ public:
 		return S_OK;
 	}
 
-	// An empty value leaves each property to the host provider.
 	HRESULT STDMETHODCALLTYPE GetPropertyValue(PROPERTYID, VARIANT* value) override {
 		value->vt = VT_EMPTY;
 		return S_OK;
@@ -73,12 +63,10 @@ private:
 	HWND _hwnd;
 };
 
-// One provider for each live region's window, which its subclass keeps as its reference data and
-// hands out on every WM_GETOBJECT, as UI Automation holds on to it across events.
+// One provider per window, since UI Automation holds on to it across events.
 LRESULT CALLBACK SubclassProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lParam, UINT_PTR, DWORD_PTR data) {
 	auto* provider = reinterpret_cast<Announcer*>(data);
 	if (message == WM_GETOBJECT && static_cast<LONG>(lParam) == static_cast<LONG>(UiaRootObjectId)) return UiaReturnRawElementProvider(hwnd, wParam, lParam, provider);
-	// The window's last message, so the provider and the subclass go with it.
 	if (message == WM_NCDESTROY) {
 		RemoveWindowSubclass(hwnd, SubclassProc, SubclassId);
 		provider->Release();
@@ -86,7 +74,6 @@ LRESULT CALLBACK SubclassProc(HWND hwnd, UINT message, WPARAM wParam, LPARAM lPa
 	return DefSubclassProc(hwnd, message, wParam, lParam);
 }
 
-// The window's provider, which is made and served the first time, or null when it cannot be.
 Announcer* Provider(HWND hwnd) {
 	DWORD_PTR data = 0;
 	if (GetWindowSubclass(hwnd, SubclassProc, SubclassId, &data)) return reinterpret_cast<Announcer*>(data);
@@ -98,8 +85,6 @@ Announcer* Provider(HWND hwnd) {
 	return provider;
 }
 
-// Low queues behind everything pending, medium lets what is being said finish and then drops
-// anything staler, and high cuts off what is being said.
 NotificationProcessing Processing(int32_t priority) {
 	switch (priority) {
 		case 0: return NotificationProcessing_All;
@@ -121,8 +106,6 @@ WXK_FUNCTION(uint8_t) wxk_LiveRegion_Announce(wxk_Window* window, const char16_t
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t {
 		HWND hwnd = static_cast<HWND>(wxk::Unwrap(window)->GetHWND());
 		Announcer* provider = hwnd != nullptr ? Provider(hwnd) : nullptr;
-		// With no client listening, the event would be raised and reach no one, which is not
-		// an announcement made.
 		if (provider == nullptr || !UiaClientsAreListening()) return 0;
 		BSTR text = SysAllocStringLen(reinterpret_cast<const OLECHAR*>(message), static_cast<UINT>(messageLength));
 		BSTR activity = SysAllocString(L"");
@@ -140,7 +123,7 @@ WXK_FUNCTION(uint8_t) wxk_LiveRegion_Announce(wxk_Window* window, const char16_t
 #include <objc/message.h>
 #include <objc/runtime.h>
 
-// AppKit's, which wxOSX links. An NSString and an NSDictionary are a CFString and a CFDictionary.
+// AppKit's, declared by hand with toll-free bridged CF types.
 extern "C" void NSAccessibilityPostNotificationWithUserInfo(void* element, CFStringRef notification, CFDictionaryRef userInfo);
 
 namespace {
@@ -150,8 +133,7 @@ struct PendingAnnouncement {
 	long priority;
 };
 
-// Posted on the next pass of the main run loop, rather than at once, so that VoiceOver speech
-// the current pass makes, such as for a caret move just after it, does not drown it out.
+// On the next run loop pass, so VoiceOver speech from this one doesn't drown it out.
 void PostAnnouncement(void* context) {
 	auto* pending = static_cast<PendingAnnouncement*>(context);
 	using SendId = void* (*)(void*, SEL);
@@ -169,7 +151,6 @@ void PostAnnouncement(void* context) {
 
 } // namespace
 
-// VoiceOver needs nothing set up.
 WXK_FUNCTION(uint8_t) wxk_LiveRegion_Prepare(wxk_Window*) noexcept {
 	return 1;
 }
@@ -190,7 +171,6 @@ WXK_FUNCTION(uint8_t) wxk_LiveRegion_Announce(wxk_Window*, const char16_t* messa
 
 namespace {
 
-// AtkLive's polite and assertive.
 constexpr int AtkLivePolite = 1;
 constexpr int AtkLiveAssertive = 2;
 
@@ -207,14 +187,11 @@ void* Accessible(wxk_Window* window) {
 
 } // namespace
 
-// AT-SPI keeps no live region setting, since each announcement carries its politeness, so this
-// only says whether announcing can work.
 WXK_FUNCTION(uint8_t) wxk_LiveRegion_Prepare(wxk_Window* window) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return Accessible(window) != nullptr ? 1 : 0; });
 }
 
-// ATK's notification signal, from 2.50, carries a politeness: polite for low and medium, and
-// assertive for high. Before 2.50, the announcement signal carries none.
+// ATK 2.50's notification signal carries a politeness; the older announcement signal doesn't.
 WXK_FUNCTION(uint8_t) wxk_LiveRegion_Announce(wxk_Window* window, const char16_t* message, size_t messageLength, int32_t priority) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t {
 		void* accessible = Accessible(window);

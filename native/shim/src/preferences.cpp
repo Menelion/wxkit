@@ -15,14 +15,12 @@ wxPreferencesEditor* Unwrap(wxk_PreferencesEditor* editor) {
 	return reinterpret_cast<wxPreferencesEditor*>(editor);
 }
 
-// The window of a page, which .NET makes, or an empty panel when it makes none, since wxWidgets
-// takes the window for granted.
+// wxWidgets requires a window.
 wxWindow* CreatePageWindow(void* userdata, wxWindow* parent) {
 	wxk_Window* created = callbacks.createWindow != nullptr ? callbacks.createWindow(userdata, wxk::Wrap(parent)) : nullptr;
 	return created != nullptr ? static_cast<wxWindow*>(wxk::Unwrap(created)) : new wxPanel(parent);
 }
 
-// A page whose window .NET makes, with the name and icon it was given.
 class ManagedPage final : public wxPreferencesPage {
 public:
 	ManagedPage(void* userdata, const wxString& name, const wxBitmapBundle& icon) : _userdata(userdata), _name(name), _icon(icon) {}
@@ -52,7 +50,6 @@ private:
 	wxBitmapBundle _icon;
 };
 
-// The platform's General or Advanced page, with its name and icon, whose window .NET makes.
 class ManagedStockPage final : public wxStockPreferencesPage {
 public:
 	ManagedStockPage(void* userdata, Kind kind) : wxStockPreferencesPage(kind), _userdata(userdata) {}
@@ -87,7 +84,6 @@ WXK_FUNCTION(void) wxk_PreferencesEditor_AddPage(wxk_PreferencesEditor* editor, 
 		const wxString title = wxk::FromUtf16(name, nameLength);
 		wxBitmapBundle bundle = icon != nullptr ? wxBitmapBundle(wxk::ValueOf<wxBitmap>(icon)) : wxBitmapBundle();
 #ifdef __WXOSX__
-		// An SF Symbol, which VoiceOver names by the page, takes the icon's place.
 		if (symbolLength > 0) {
 			NSImage* image = [NSImage imageWithSystemSymbolName:wxCFStringRef(wxk::FromUtf16(symbol, symbolLength)).AsNSString() accessibilityDescription:wxCFStringRef(title).AsNSString()];
 			if (image != nil) bundle = wxOSXMakeBundleFromImage(image);

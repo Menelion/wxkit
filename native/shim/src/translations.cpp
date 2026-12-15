@@ -19,10 +19,7 @@ wxTranslations* Unwrap(wxk_Translations* translations) {
 	return reinterpret_cast<wxTranslations*>(translations);
 }
 
-// A loader that asks .NET for each catalog first, as the bytes of a .mo file, such as one embedded
-// in the application, and looks for a file when .NET has none. Before the application starts,
-// it looks for no file, since wxWidgets' file loader asks wxStandardPaths for its folders, which
-// reads the application's name and vendor from wxTheApp.
+// No file lookup before the app starts: wxFileTranslationsLoader needs wxTheApp.
 class ManagedTranslationsLoader final : public wxTranslationsLoader {
 public:
 	explicit ManagedTranslationsLoader(void* userdata) : _userdata(userdata) {}
@@ -70,7 +67,7 @@ WXK_FUNCTION(void) wxk_TranslationsLoader_SetCallbacks(const wxk_TranslationsLoa
 
 WXK_FUNCTION(uint8_t) wxk_CatalogSink_Supply(wxk_CatalogSink* sink, const uint8_t* data, size_t length) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t {
-		// The catalog copies what it needs out of the data, which only lives for this call.
+		// CreateFromData copies what it needs; data lives only for this call.
 		delete sink->catalog;
 		sink->catalog = wxMsgCatalog::CreateFromData(wxScopedCharBuffer::CreateNonOwned(reinterpret_cast<const char*>(data), length), sink->domain);
 		return sink->catalog != nullptr ? 1 : 0;
@@ -118,9 +115,7 @@ WXK_FUNCTION(wxk_StringArray*) wxk_Translations_GetAvailableTranslations(wxk_Tra
 
 WXK_FUNCTION(wxk_String*) wxk_Translations_GetBestTranslation(wxk_Translations* translations, const char16_t* domain, size_t domainLength) noexcept {
 	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* {
-		// GetBestAvailableTranslation leaves out English, which the strings are in and so has no
-		// catalog, and names the next language the user prefers when English comes first, though
-		// AddCatalog then loads none. GetBestTranslation counts English, as AddCatalog does.
+		// Not GetBestAvailableTranslation, which leaves out English, the strings' own language.
 		wxString best = Unwrap(translations)->GetBestTranslation(wxk::FromUtf16(domain, domainLength));
 		return best.empty() ? nullptr : wxk::ToUtf16(best);
 	});
@@ -170,8 +165,7 @@ WXK_FUNCTION(wxk_StringArray*) wxk_UILocale_GetPreferredUILanguages(void) noexce
 
 WXK_FUNCTION(uint8_t) wxk_LanguageInfo_Find(const char16_t* locale, size_t localeLength, wxk_LanguageInfo* info) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t {
-		// The string overload only takes an underscore before the region, so a hyphen means a BCP 47
-		// tag, such as the user's preferred languages are.
+		// The string overload only takes an underscore before the region; a hyphen means BCP 47.
 		wxString name = wxk::FromUtf16(locale, localeLength);
 		const wxLanguageInfo* found = name.Contains('-') ? wxUILocale::FindLanguageInfo(wxLocaleIdent::FromTag(name)) : wxUILocale::FindLanguageInfo(name);
 		if (found == nullptr) return 0;

@@ -1,37 +1,30 @@
 name: CI
 
-# A tag such as v0.1.0-preview.1 runs everything a push does, and then publishes the packages it
-# made, with the tag's version.
 on:
   push:
     branches: [master]
     tags: ["v*"]
   pull_request:
 
-# A newer push to a pull request makes an older run moot, so only the newest runs. On master, a
-# run is left to finish, and newer pushes wait for it, since a cold wxWidgets build takes longer
-# than the gap between pushes and its cache is only saved once it ends.
+# On master, runs finish: a cold wxWidgets build outlasts the gap between pushes, and its cache
+# is saved only at the end.
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Each runtime builds and tests on a machine of its own architecture, so its tests and its Native
-  # AOT executable run as they would for a user.
   build:
     name: Build and test (${{ matrix.runtime }})
     strategy:
       fail-fast: false
       matrix:
         include:
-          # MSVC links libraries from an older toolset but not a newer one, so wxWidgets is built
-          # with the oldest Visual Studio an application is likely to publish with.
+          # The oldest Visual Studio, since MSVC links libraries from older toolsets but not newer ones.
           - runtime: win-x64
             runner: windows-2022
           - runtime: win-arm64
             runner: windows-11-arm
-          # Linux builds on the oldest supported Ubuntu, so the packages work with its glibc and
-          # anything newer.
+          # The oldest supported Ubuntu, so the packages work with its glibc and newer.
           - runtime: linux-x64
             runner: ubuntu-22.04
           - runtime: linux-arm64
@@ -41,7 +34,6 @@ jobs:
           - runtime: osx-x64
             runner: macos-15-intel
     runs-on: ${{ matrix.runner }}
-    # A cold wxWidgets build takes most of this. A hung test would otherwise hold the runner for hours.
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
@@ -52,29 +44,21 @@ jobs:
         with:
           dotnet-version: 11.0.x
 
-      # wxGTK builds against GTK 3, and its web view against WebKitGTK, and the tests and the smoke
-      # test need a display, which Xvfb gives. gettext's msgfmt compiles wxWidgets' catalogs, on
-      # every runner.
       - name: Install GTK 3, WebKitGTK, Xvfb, and gettext
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq libgtk-3-dev libwebkit2gtk-4.1-dev ninja-build xvfb gettext
-          # WebKitGTK brings the desktop portal, which nothing on a runner answers for, and GTK
-          # waits 25 seconds for it each time an application starts. Without its D-Bus service,
-          # GTK is told at once that there is none.
+          # GTK waits 25 seconds for the desktop portal WebKitGTK brings, unless its service is gone.
           sudo rm -f /usr/share/dbus-1/services/org.freedesktop.portal.Desktop.service
 
-      # Xcode, its clang, and a window server come with the runner, and so do these, usually. One
-      # that is there is left as it is, since Homebrew may have no build of a newer one for Intel,
-      # and takes half an hour to compile CMake.
+      # Homebrew may have no Intel build of a newer one, and takes half an hour to compile CMake.
       - name: Install CMake, Ninja, and gettext
         if: runner.os == 'macOS'
         env:
           HOMEBREW_NO_INSTALL_UPGRADE: 1
         run: brew install cmake ninja gettext
 
-      # mlocati's static build of gettext, pinned by its hash, which runs on Arm64 Windows too.
       - name: Install gettext
         if: runner.os == 'Windows'
         shell: pwsh
@@ -86,19 +70,14 @@ jobs:
           Expand-Archive $archive $gettext
           Add-Content $env:GITHUB_PATH (Join-Path $gettext "bin")
 
-      # The generator, the generated bindings, and the formatting are the same on every runtime, so
-      # one runtime checks them.
       - name: Test the generator
         if: matrix.runtime == 'win-x64'
         run: dotnet test --project tests/WxKit.Generator.Tests -c Release
 
-      # The build tasks' extractor and checks are the same on every runtime, but the tasks run on
-      # each, so each tests them.
       - name: Test the build tasks
         run: dotnet test --project tests/WxKit.Build.Tests -c Release
 
-      # The generated bindings are checked in, so they have to match what the script makes from the
-      # pinned wxWidgets. This runs before the native build, so a stale binding fails in a minute.
+      # Before the native build, so stale bindings fail in a minute.
       - name: Check the generated bindings are current
         if: matrix.runtime == 'win-x64'
         shell: pwsh
@@ -116,9 +95,6 @@ jobs:
         shell: pwsh
         run: echo "commit=$(git -C native/wxWidgets rev-parse HEAD)" >> $env:GITHUB_OUTPUT
 
-      # The build folder is cached, so a change to the shim rebuilds only the shim. The key starts
-      # with the runtime, the wxWidgets commit, and the build script, so a cache from another
-      # runtime, another wxWidgets, or other build options is never restored.
       - name: Restore the native build
         id: native-cache
         uses: actions/cache/restore@v4
@@ -127,21 +103,18 @@ jobs:
           key: native-${{ matrix.runtime }}-${{ steps.wx.outputs.commit }}-${{ hashFiles('scripts/build-native.ps1', 'native/patches/**') }}-${{ hashFiles('native/shim/**') }}
           restore-keys: native-${{ matrix.runtime }}-${{ steps.wx.outputs.commit }}-${{ hashFiles('scripts/build-native.ps1', 'native/patches/**') }}-
 
-      # WxKit's fixes to wxWidgets, applied before the sources are dated, so a cached build
-      # that has them is reused, and the cache keys name the patches, so one without them isn't.
+      # Before the sources are dated, so a cached build that has the patches is reused.
       - name: Patch wxWidgets
         shell: pwsh
         run: ./scripts/patch-wxwidgets.ps1
 
-      # A fresh checkout makes every source newer than the cached objects, so MSBuild would rebuild
-      # wxWidgets from scratch. Its sources only change with its commit, which is in the cache key,
-      # so dating them before any build lets MSBuild reuse the cached objects.
+      # A checkout makes every source newer than the cached objects. wxWidgets' commit is in the
+      # cache key, so dating its sources is safe.
       - name: Date the wxWidgets sources
         shell: bash
         run: find native/wxWidgets -type f -not -path '*/.git/*' -exec touch -t 200001010000 {} +
 
-      # An exact hit means the cached objects were built from these very shim sources, which are in
-      # the key, so they are dated too, and the shim is not rebuilt either.
+      # An exact hit was built from these shim sources, which are in the key.
       - name: Date the shim's sources
         if: steps.native-cache.outputs.cache-hit == 'true'
         shell: bash
@@ -177,8 +150,6 @@ jobs:
           if ($IsLinux) { xvfb-run -a pwsh ./scripts/test-aot.ps1 -Runtime ${{ matrix.runtime }} } else { ./scripts/test-aot.ps1 -Runtime ${{ matrix.runtime }} }
           exit $LASTEXITCODE
 
-      # The pack job gathers every runtime's build into one set of packages. The runner built only
-      # its own, so the folder holds that runtime's, under its name.
       - name: Upload the native build
         uses: actions/upload-artifact@v4
         with:
@@ -186,13 +157,9 @@ jobs:
           path: artifacts/native
           retention-days: 1
 
-  # The shim's own code, built with AddressSanitizer and UndefinedBehaviorSanitizer, runs the tests
-  # on Linux, which fail on any memory error or undefined behavior the sanitizers report. It runs
-  # beside the builds, with a wxWidgets build of its own, and a release waits for it.
   sanitizers:
     name: Test with sanitizers and clang-tidy (linux-x64)
-    # It ships nothing, so it runs on a newer Ubuntu than the builds, whose clang-tidy is the one
-    # scripts/check-tidy.ps1 is written against.
+    # It ships nothing, so it uses a newer Ubuntu, whose clang-tidy check-tidy.ps1 targets.
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
@@ -204,7 +171,6 @@ jobs:
         with:
           dotnet-version: 11.0.x
 
-      # gettext's msgfmt compiles the tests' own catalogs, which the translation tests read.
       - name: Install GTK 3, WebKitGTK, Xvfb, gettext, and clang-tidy
         run: |
           sudo apt-get update -qq
@@ -223,8 +189,7 @@ jobs:
           key: sanitize-linux-x64-${{ steps.wx.outputs.commit }}-${{ hashFiles('scripts/test-sanitizers.ps1', 'native/patches/**') }}-${{ hashFiles('native/shim/**') }}
           restore-keys: sanitize-linux-x64-${{ steps.wx.outputs.commit }}-${{ hashFiles('scripts/test-sanitizers.ps1', 'native/patches/**') }}-
 
-      # WxKit's fixes to wxWidgets, applied before the sources are dated, so a cached build
-      # that has them is reused, and the cache keys name the patches, so one without them isn't.
+      # Before the sources are dated, so a cached build that has the patches is reused.
       - name: Patch wxWidgets
         shell: pwsh
         run: ./scripts/patch-wxwidgets.ps1
@@ -259,8 +224,7 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 20
     steps:
-      # The native packages carry the license texts of wxWidgets and its bundled libraries, which
-      # are in its submodules.
+      # Submodules for the license texts the native packages carry.
       - uses: actions/checkout@v4
         with:
           submodules: recursive
@@ -276,8 +240,6 @@ jobs:
           path: artifacts/native
           merge-multiple: true
 
-      # A tag names the version, as v0.1.0-preview.1 does. Anything else packs the version in
-      # Directory.Build.props.
       - name: Pack
         shell: pwsh
         run: |
@@ -288,7 +250,6 @@ jobs:
           }
           ./scripts/pack.ps1 -Runtimes win-x64, win-arm64, linux-x64, linux-arm64, osx-arm64, osx-x64 -Version $version
 
-      # The packages are kept for a week, to try before any are published. They are compressed already.
       - name: Upload the packages
         uses: actions/upload-artifact@v4
         with:
@@ -299,8 +260,6 @@ jobs:
           retention-days: 7
           compression-level: 0
 
-  # A new project restores WxKit from the packages, runs, and publishes with Native AOT, as an
-  # application would, on each runtime's own architecture.
   test-packages:
     name: Test the packages (${{ matrix.runtime }})
     needs: pack
@@ -329,8 +288,6 @@ jobs:
         with:
           dotnet-version: 11.0.x
 
-      # An application needs GTK itself, but not its development files, and Native AOT needs clang
-      # and zlib's, as on any Linux.
       - name: Install GTK 3, Native AOT's tools, and Xvfb
         if: runner.os == 'Linux'
         run: |
@@ -349,11 +306,6 @@ jobs:
           if ($IsLinux) { xvfb-run -a pwsh ./scripts/test-package.ps1 -Runtime ${{ matrix.runtime }} } else { ./scripts/test-package.ps1 -Runtime ${{ matrix.runtime }} }
           exit $LASTEXITCODE
 
-  # Only a tag publishes, and only once every runtime's packages passed their tests. The job runs in
-  # the nuget environment, where the repository's settings can require an approval first. It signs
-  # in to nuget.org with Trusted Publishing, which trades the job's GitHub identity for a key that
-  # lasts an hour, so no key is kept in the repository. docs/design/building-and-packaging.md
-  # describes setting it up.
   publish:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: [test-packages, sanitizers]
@@ -364,7 +316,6 @@ jobs:
       contents: write
       id-token: write
     steps:
-      # Only for the release notes, in docs/releases.
       - uses: actions/checkout@v4
         with:
           sparse-checkout: docs/releases
@@ -385,8 +336,7 @@ jobs:
         with:
           user: ${{ vars.NUGET_USER }}
 
-      # The native packages go first, so WxKit's dependencies are there when it is. Symbol packages
-      # go with their packages. A version already published is skipped, so a failed run can run again.
+      # Native packages first, so WxKit's dependencies are there when it is.
       - name: Publish to nuget.org
         shell: bash
         env:
@@ -396,8 +346,6 @@ jobs:
             dotnet nuget push "$package" --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json --skip-duplicate
           done
 
-      # A release's own notes, in docs/releases/<version>.md, come before the notes generated from
-      # its commits.
       - name: Create the GitHub release
         shell: bash
         env:

@@ -10,7 +10,6 @@
 namespace {
 
 wxXmlResource* Resources() {
-	// The handlers make every kind of object a resource can describe, so the first load adds them.
 	static bool initialized = false;
 	wxXmlResource* resources = wxXmlResource::Get();
 	if (!initialized) {
@@ -20,9 +19,6 @@ wxXmlResource* Resources() {
 	return resources;
 }
 
-// Takes what wxWidgets logs while it is alive, which would otherwise show the user an error
-// dialog, so a failure can be reported in an exception's message instead, and gives it to the log
-// it took it from when what logged it succeeded after all.
 class LogCapture final : public wxLog {
 public:
 	LogCapture() : previous(wxLog::SetActiveTarget(this)) {}
@@ -70,7 +66,6 @@ WXK_FUNCTION(uint8_t) wxk_XmlResource_Load(const char16_t* name, size_t nameLeng
 		wxMemoryInputStream stream(xml, xmlLength);
 		auto document = std::make_unique<wxXmlDocument>();
 		const wxString key = wxk::FromUtf16(name, nameLength);
-		// Loading under a name already loaded replaces what was loaded under it.
 		if (document->Load(stream)) {
 			resources->Unload(key);
 			if (resources->LoadDocument(document.release(), key)) return 1;
@@ -90,8 +85,7 @@ WXK_FUNCTION(wxk_Object*) wxk_XmlResource_LoadObject(wxk_Window* parent, const c
 		wxWindow* const parentWindow = parent == nullptr ? nullptr : wxk::Unwrap(parent);
 		LogCapture log;
 		wxObject* const object = Resources()->LoadObject(parentWindow, wxk::FromUtf16(name, nameLength), wxk::FromUtf16(className, classNameLength));
-		// A resource with a mistake wxWidgets got past, such as a value it couldn't read, is still
-		// made, and wxWidgets logs the mistake as it would have.
+		// wxWidgets can log mistakes yet still make the object, so its log is passed on.
 		if (object != nullptr) log.Replay();
 		else *error = wxk::ToUtf16(log.Text());
 		return reinterpret_cast<wxk_Object*>(object);

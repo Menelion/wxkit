@@ -15,8 +15,6 @@
 
 namespace {
 
-// wxTheClipboard has to be opened around every use, and closed again whatever happens, so that
-// other applications can use it.
 class ClipboardSession {
 public:
 	ClipboardSession() : _opened(wxTheClipboard->Open()) {}
@@ -47,8 +45,7 @@ WXK_FUNCTION(void) wxk_Clipboard_Clear(void) noexcept {
 		ClipboardSession clipboard;
 		if (!clipboard) return;
 		wxTheClipboard->Clear();
-		// On Windows and Linux, wxWidgets leaves what another application put there, and on Windows
-		// what this one flushed.
+		// wxWidgets leaves other applications' content, and on Windows what this one flushed.
 #ifdef __WXMSW__
 		const HRESULT result = ::OleSetClipboard(nullptr);
 		if (FAILED(result)) wxLogApiError("OleSetClipboard", result);
@@ -61,8 +58,6 @@ WXK_FUNCTION(void) wxk_Clipboard_Clear(void) noexcept {
 	});
 }
 
-// Content in several formats, which the clipboard offers together. Applications pick the format
-// they understand, and the first added is preferred.
 WXK_FUNCTION(wxk_ClipboardContent*) wxk_ClipboardContent_new(void) noexcept {
 	return wxk::Guard<wxk_ClipboardContent*>(nullptr, [] { return reinterpret_cast<wxk_ClipboardContent*>(new wxDataObjectComposite()); });
 }
@@ -73,8 +68,7 @@ WXK_FUNCTION(void) wxk_ClipboardContent_Free(wxk_ClipboardContent* content) noex
 
 namespace {
 
-// wxGTK hands a bitmap to the clipboard, and takes one back, as a PNG image, which needs the PNG
-// handler, so the clipboard's bitmaps add it, as Image.AddPngHandler would.
+// wxGTK passes clipboard bitmaps as PNG.
 void UsePngForBitmaps() {
 #ifdef __WXGTK__
 	wxk::AddImageHandler<wxPNGHandler>(wxBITMAP_TYPE_PNG);
@@ -119,8 +113,6 @@ WXK_FUNCTION(void) wxk_ClipboardContent_AddData(wxk_ClipboardContent* content, c
 	});
 }
 
-// Replaces the clipboard's content. The clipboard takes ownership of the content, and frees it if
-// it cannot be opened.
 WXK_FUNCTION(uint8_t) wxk_Clipboard_SetContent(wxk_ClipboardContent* content) noexcept {
 	auto* data = reinterpret_cast<wxDataObjectComposite*>(content);
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t {
@@ -148,7 +140,6 @@ wxDataFormat FormatOf(wxk_ClipboardFormat format) {
 	}
 }
 
-// Opens the clipboard and reads one format from it, if the clipboard has it.
 template <typename Data, typename Result, typename Read>
 Result GetFormat(const wxDataFormat& format, Data& data, Result none, Read read) {
 	ClipboardSession clipboard;
@@ -201,8 +192,6 @@ WXK_FUNCTION(wxk_StringArray*) wxk_Clipboard_GetFiles(void) noexcept {
 	});
 }
 
-// Hands out a copy of the data in a custom format, which the caller frees with wxk_Bytes_Free, or
-// null when the clipboard does not have it.
 WXK_FUNCTION(uint8_t*) wxk_Clipboard_GetData(const char16_t* format, size_t formatLength, size_t* size) noexcept {
 	*size = 0;
 	return wxk::Guard<uint8_t*>(nullptr, [&]() -> uint8_t* {
@@ -216,7 +205,6 @@ WXK_FUNCTION(void) wxk_Bytes_Free(uint8_t* bytes) noexcept {
 	delete[] bytes;
 }
 
-// Keeps the clipboard's content after the application exits, which it otherwise takes with it.
 WXK_FUNCTION(uint8_t) wxk_Clipboard_Flush(void) noexcept {
 	return wxk::Guard<uint8_t>(0, []() -> uint8_t {
 		ClipboardSession clipboard;

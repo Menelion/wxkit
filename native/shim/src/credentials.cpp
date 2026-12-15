@@ -3,18 +3,13 @@
 #include <wx/creddlg.h>
 #include <wx/textctrl.h>
 
-// A credential dialog's user name and password, as strings. wxWidgets gives the password as a
-// wxSecretValue, which wipes its memory when it goes, but a .NET string cannot be wiped, so there
-// is nothing to gain from it on the managed side.
 namespace {
 
 wxCredentialEntryDialog* Unwrap(wxk_Window* dialog) {
 	return static_cast<wxCredentialEntryDialog*>(wxk::Unwrap(dialog));
 }
 
-// The text box the password is typed in, which is read directly: without the secret store, as on
-// Linux, wxWidgets' stand-in for wxSecretValue gives back the password's UTF-8 bytes as if each
-// were a character.
+// Read from the box: without a secret store, wxSecretValue gives UTF-8 bytes as characters.
 wxTextCtrl* PasswordBox(wxWindow* window) {
 	if (window == nullptr) return nullptr;
 	for (wxWindow* child : window->GetChildren()) {

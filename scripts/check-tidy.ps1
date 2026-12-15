@@ -1,6 +1,3 @@
-# Runs clang-tidy over the shim's hand-written C++, with the checks native/shim/.clang-tidy lists,
-# and fails on any warning. It reads how each file compiles from a Linux build's
-# compile_commands.json, which scripts/build-native.ps1 and scripts/test-sanitizers.ps1 write.
 param(
 	[string]$Build = "artifacts/native-build/linux-x64"
 )
@@ -12,9 +9,7 @@ $files = Get-ChildItem (Join-Path $root "native/shim/src") -Filter *.cpp -Recurs
 $reports = $files | ForEach-Object -ThrottleLimit ([Environment]::ProcessorCount) -Parallel {
 	clang-tidy -p $using:build --quiet $_ 2>$null
 }
-# Only what is in the shim's own files counts. The static analyzer also reports along a path from
-# the shim into wxWidgets' headers, such as into its reference-counted buffers, which it can't
-# follow, and clang-tidy's header filter doesn't drop those.
+# Only the shim's own files count: clang-tidy's header filter doesn't drop analyzer paths into wxWidgets.
 $warnings = $reports | Where-Object { $_ -match "native/shim/(src|include)/[^:]+:\d+:\d+: (warning|error): " } | Sort-Object -Unique
 if ($warnings) {
 	$warnings | Write-Host

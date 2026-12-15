@@ -12,7 +12,7 @@ void AddPeople(const wxk_StringArray* people, void (wxAboutDialogInfo::*add)(con
 }
 
 WXK_FUNCTION(void) wxk_AboutBox_Show(const wxk_AboutInfo* about, wxk_Window* parent) noexcept {
-	// The strings are taken first, so they are freed whatever wxWidgets does.
+	// Taken before Guard, so they are freed whatever wxWidgets does.
 	const bool hasName = about->name != nullptr;
 	const bool hasVersion = about->version != nullptr;
 	const bool hasDescription = about->description != nullptr;

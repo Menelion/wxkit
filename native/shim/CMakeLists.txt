@@ -4,9 +4,7 @@ project(wxkit LANGUAGES C CXX)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-# wxWidgets is always linked statically: into the application by Native AOT, or into wxkit's own
-# shared library otherwise. Its options are forced here, rather than passed by the build script, so
-# the generator can rely on exactly this set of features.
+# Forced, so the generator can rely on exactly these features.
 set(wxBUILD_SHARED OFF CACHE BOOL "" FORCE)
 set(wxBUILD_MONOLITHIC OFF CACHE BOOL "" FORCE)
 set(wxBUILD_SAMPLES OFF CACHE STRING "" FORCE)
@@ -15,30 +13,21 @@ set(wxBUILD_DEMOS OFF CACHE BOOL "" FORCE)
 set(wxBUILD_BENCHMARKS OFF CACHE BOOL "" FORCE)
 set(wxBUILD_INSTALL OFF CACHE BOOL "" FORCE)
 set(wxBUILD_COMPATIBILITY NONE CACHE STRING "" FORCE)
-# Native AOT links the static C runtime, so everything it links has to agree with it.
+# Native AOT links the static C runtime.
 set(wxBUILD_USE_STATIC_RUNTIME ON CACHE BOOL "" FORCE)
-# wxAccessible is Microsoft Active Accessibility's, so only wxMSW has it.
 if(WIN32)
 	set(wxUSE_ACCESSIBILITY ON CACHE BOOL "" FORCE)
 else()
 	set(wxUSE_ACCESSIBILITY OFF CACHE BOOL "" FORCE)
 endif()
-# The web view is the system's browser engine: Edge's WebView2 on Windows, whose SDK wxWidgets
-# downloads from NuGet while configuring, and whose loader is linked in, so nothing ships beside
-# the application; WebKit on macOS; and WebKitGTK on Linux. Internet Explorer's is left out.
 set(wxUSE_WEBVIEW ON CACHE BOOL "" FORCE)
 if(WIN32)
 	set(wxUSE_WEBVIEW_EDGE ON CACHE BOOL "" FORCE)
 	set(wxUSE_WEBVIEW_EDGE_STATIC ON CACHE BOOL "" FORCE)
 	set(wxUSE_WEBVIEW_IE OFF CACHE BOOL "" FORCE)
 endif()
-# wxWidgets checks its preconditions with assertions, which it recommends keeping in release builds,
-# and a failed one raises Application.AssertFailed, so applications learn of misuse that would
-# otherwise go unnoticed. WXKIT_DEBUG_LEVEL 0 compiles them out.
 option(WXKIT_SANITIZE "Build wxWidgets and the shim with AddressSanitizer and UndefinedBehaviorSanitizer" OFF)
-# For scripts/test-sanitizers.ps1: wxWidgets and the shim report memory errors and undefined behavior
-# as the tests run. What they find in wxWidgets, WxKit fixes with a patch in native/patches until
-# wxWidgets has it. Line numbers are enough for the reports, and keep the library a reasonable size.
+# -g1: line numbers are enough for the reports, and keep the library smaller.
 if(WXKIT_SANITIZE)
 	add_compile_options(-fsanitize=address,undefined -fno-omit-frame-pointer -g1)
 	add_link_options(-fsanitize=address,undefined)
@@ -47,23 +36,16 @@ set(WXKIT_DEBUG_LEVEL 1 CACHE STRING "wxWidgets' debug level: 1 keeps its assert
 set(wxBUILD_DEBUG_LEVEL ${WXKIT_DEBUG_LEVEL} CACHE STRING "" FORCE)
 
 if(UNIX)
-	# Native AOT links position-independent executables, so every static library it links has to be
-	# position independent too, as the shared library is.
+	# Native AOT links position-independent executables.
 	set(CMAKE_POSITION_INDEPENDENT_CODE ON)
-	# A feature that needs a system library beyond GTK's would make every application need it, so
-	# these are left out until WxKit binds what uses them: web requests need libcurl, the secret
-	# store libsecret, and notifications libnotify. wxSound is bound, but without SDL it plays only
-	# through OSS, which few systems have.
+	# Each would make every application need another system library.
 	set(wxUSE_WEBREQUEST OFF CACHE BOOL "" FORCE)
 	set(wxUSE_SECRETSTORE OFF CACHE BOOL "" FORCE)
 	set(wxUSE_LIBSDL OFF CACHE BOOL "" FORCE)
 	set(wxUSE_LIBNOTIFY OFF CACHE BOOL "" FORCE)
-	# Spell checking needs gspell on Linux, and macOS has its own, so it is only left out on Linux.
 	if(NOT APPLE)
 		set(wxUSE_SPELLCHECK OFF CACHE BOOL "" FORCE)
-		# Each function and piece of data gets a section of its own, so the linker's --gc-sections,
-		# which Native AOT passes on Linux, can leave out what an application does not use, as
-		# MSVC's /Gy and Apple's -dead_strip do elsewhere.
+		# For the --gc-sections Native AOT passes on Linux.
 		add_compile_options(-ffunction-sections -fdata-sections)
 	else()
 		set(wxUSE_SPELLCHECK ON CACHE BOOL "" FORCE)
@@ -71,9 +53,7 @@ if(UNIX)
 	set(wxUSE_LIBMSPACK OFF CACHE BOOL "" FORCE)
 	set(wxUSE_MEDIACTRL OFF CACHE BOOL "" FORCE)
 	set(wxUSE_GLCANVAS OFF CACHE BOOL "" FORCE)
-	# wxWidgets would use the system's image and compression libraries where it finds their headers.
-	# Its own copies, as on Windows, keep an application from needing them, and the third-party
-	# notices the same everywhere.
+	# wxWidgets' own copies, so applications don't need the system's.
 	foreach(library ZLIB LIBPNG LIBJPEG LIBTIFF LIBWEBP REGEX EXPAT)
 		set(wxUSE_${library} builtin CACHE STRING "" FORCE)
 	endforeach()
@@ -81,12 +61,8 @@ endif()
 
 add_subdirectory(../wxWidgets wx EXCLUDE_FROM_ALL)
 
-# The generated shim has a file for each class, so a statically linked application only loads the
-# wxWidgets code of the classes it uses. They all include every header, so they share one
-# precompiled header.
 file(GLOB WXK_GENERATED CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/generated/*.cpp)
-# The web view's, which the shared library on Linux leaves out, since WebKitGTK would then be
-# needed by every application, and which a library of its own has instead.
+# Left out of the Linux shared library, so only web view users need WebKitGTK.
 file(GLOB WXK_WEBVIEW CONFIGURE_DEPENDS ${CMAKE_CURRENT_SOURCE_DIR}/generated/WebView*.cpp)
 list(APPEND WXK_WEBVIEW ${CMAKE_CURRENT_SOURCE_DIR}/src/webview.cpp)
 list(REMOVE_ITEM WXK_GENERATED ${WXK_WEBVIEW})
@@ -145,14 +121,12 @@ set(WXK_SOURCES
 	src/window.cpp
 )
 
-# The preferences window makes an SF Symbol's icon with AppKit on macOS.
+# Uses AppKit for an SF Symbol icon on macOS.
 if(APPLE)
 	set_source_files_properties(src/preferences.cpp PROPERTIES COMPILE_OPTIONS "-xobjective-c++" SKIP_PRECOMPILE_HEADERS ON)
 endif()
 
-# The static library and the shared one are built from the same sources, and end up as
-# wxkitnative.lib and wxkitnative.dll in directories of their own. The name is not wxkit because
-# Windows file names ignore case, and wxkit.dll would collide with the managed WxKit.dll.
+# Not wxkit: Windows ignores case, so wxkit.dll would collide with WxKit.dll.
 add_library(wxkitnative_static STATIC ${WXK_SOURCES} ${WXK_WEBVIEW})
 target_include_directories(wxkitnative_static PUBLIC include)
 target_link_libraries(wxkitnative_static PUBLIC wx::webview wx::xrc wx::stc wx::core wx::base)
@@ -202,8 +176,7 @@ else()
 endif()
 
 if(WIN32)
-	# wxMSW loads its cursors and bitmaps from the module it runs in. The shared library carries them
-	# itself. A Native AOT application gets them as a .res file to link, which this object library makes.
+	# wxMSW loads its cursors and bitmaps from the module it runs in.
 	target_sources(wxkitnative PRIVATE src/wxkit.rc)
 	add_library(wxkit_resources OBJECT src/wxkit.rc)
 	target_link_libraries(wxkit_resources PRIVATE wx::core)

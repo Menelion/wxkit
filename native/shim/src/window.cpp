@@ -5,7 +5,7 @@
 using wxk::Guard;
 using wxk::Unwrap;
 
-// The widths ListColumnWidth names.
+// .NET's ListColumnWidth uses these values.
 static_assert(wxLIST_AUTOSIZE == -1 && wxLIST_AUTOSIZE_USEHEADER == -2);
 
 // Can't throw: it reads a member.

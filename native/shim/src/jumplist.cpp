@@ -23,9 +23,7 @@ wxTaskBarJumpListItem* MakeItem(const wxk_JumpListItem& item, const char16_t* te
 WXK_FUNCTION(uint8_t) wxk_JumpList_Set(const char16_t* text, const wxk_JumpListItem* items, size_t itemCount, const int32_t* categoryTitles, size_t categoryCount, uint32_t flags) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t {
 #ifdef __WXMSW__
-		// The list is the system's, which replacing it commits, so the object is only for the call.
-		// wxWidgets commits the whole list when a task or its title changes, but not when the known
-		// categories are shown, so they come first, and setting the tasks' title commits it last.
+		// wxWidgets commits only on task or title changes, so this SetTitle comes last to commit all.
 		wxTaskBarJumpList list;
 		list.ShowRecentCategory((flags & WXK_JUMP_LIST_SHOW_RECENT) != 0);
 		list.ShowFrequentCategory((flags & WXK_JUMP_LIST_SHOW_FREQUENT) != 0);

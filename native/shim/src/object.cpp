@@ -6,9 +6,7 @@
 
 namespace {
 
-// wxTrackable notifies its nodes from its own destructor, which runs after wxEvtHandler's. By
-// then the handler's bound functors are gone, so .NET hears about the object last, after every
-// event it will ever get, including the window's own destroy event.
+// Runs after wxEvtHandler's destructor, so .NET hears of it after every event, even the destroy event.
 class Tracker final : public wxTrackerNode {
 public:
 	Tracker(wxk_Callback onDestroy, void* userdata) : _onDestroy(onDestroy), _userdata(userdata) {}
@@ -26,15 +24,13 @@ private:
 };
 
 #ifdef __WXMSW__
-// Makes a progress dialog forget its parent as the parent is destroyed. wxMSW's native one keeps
-// the parent, but isn't one of its children, which are destroyed with it, so destroying the dialog
-// afterwards would use the parent once it is freed.
+// wxMSW's native progress dialog keeps its parent but isn't destroyed with it.
 class ProgressParent final : public wxTrackerNode {
 public:
 	explicit ProgressParent(wxProgressDialog* dialog) : _dialog(dialog) {}
 
 	void OnObjectDestroy() override {
-		// SetTopParent is protected, and a derived class can name it.
+		// SetTopParent is protected.
 		struct Access : wxProgressDialog {
 			static void Forget(wxProgressDialog& dialog) { (dialog.*(&Access::SetTopParent))(nullptr); }
 		};

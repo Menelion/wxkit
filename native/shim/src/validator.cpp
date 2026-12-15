@@ -4,11 +4,7 @@
 
 namespace {
 
-// What a managed validator's native copies share: the callbacks into .NET, and a weak handle to
-// the managed object. Only the clones a window holds call into .NET, so they keep it alive: the
-// first one asks .NET for a strong handle, and the last one to go lets it go. The original, which
-// the managed object owns, does not, so the managed object can still be collected when no window
-// uses it.
+// Clones, which windows hold, keep the .NET object alive; the original doesn't, so it can be collected.
 struct ValidatorState {
 	wxk_ValidateCallback validate;
 	wxk_TransferCallback toWindow;
@@ -21,7 +17,6 @@ struct ValidatorState {
 	ValidatorState(wxk_ValidateCallback validate, wxk_TransferCallback toWindow, wxk_TransferCallback fromWindow, wxk_Callback retain, wxk_Callback release, wxk_Callback onFree, void* userdata)
 		: validate(validate), toWindow(toWindow), fromWindow(fromWindow), retain(retain), release(release), onFree(onFree), userdata(userdata) {}
 
-	// Only the last copy's owner may tell .NET the state is gone, so the state itself is never copied.
 	ValidatorState(const ValidatorState&) = delete;
 	ValidatorState& operator=(const ValidatorState&) = delete;
 
@@ -74,6 +69,6 @@ WXK_FUNCTION(wxk_Object*) wxk_ManagedValidator_new(wxk_ValidateCallback validate
 }
 
 WXK_FUNCTION(void) wxk_Window_SetValidator(wxk_Window* window, wxk_Object* validator) noexcept {
-	// A window takes a clone of the validator. wxDefaultValidator clones to nothing, which removes it.
+	// wxDefaultValidator clones to nothing, which removes the validator.
 	wxk::Guard([&] { wxk::Unwrap(window)->SetValidator(validator != nullptr ? *static_cast<const wxValidator*>(wxk::Unwrap(validator)) : wxDefaultValidator); });
 }

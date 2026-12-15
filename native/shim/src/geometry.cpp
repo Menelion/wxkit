@@ -6,8 +6,6 @@
 
 namespace {
 
-// wxWidgets' geometry, the names and values each platform keeps, as "name=value" lines. A value
-// is a number, or text, such as a Wayland session's ID, with no line break.
 class LineStore final : public wxTopLevelWindow::GeometryStore {
 public:
 	std::map<wxString, wxString> values;

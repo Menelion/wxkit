@@ -11,8 +11,7 @@
 
 namespace {
 
-// wxGTK's wxBitmap::SaveFile saves through gdk-pixbuf first, which needs no wxWidgets handler, in
-// the format it names each of these types by, and through an image's handler when gdk-pixbuf can't.
+// wxGTK's wxBitmap::SaveFile tries gdk-pixbuf before any wxWidgets handler.
 bool CanSaveThroughPixbuf(wxBitmapType type) {
 	const char* name = nullptr;
 	switch (type) {
@@ -30,7 +29,6 @@ bool CanSaveThroughPixbuf(wxBitmapType type) {
 		case wxBITMAP_TYPE_XPM: name = "xpm"; break;
 		default: return false;
 	}
-	// gdk-pixbuf reads more formats than it writes, and skips a module the system disabled.
 	GSList* formats = gdk_pixbuf_get_formats();
 	bool writable = false;
 	for (unsigned int i = 0, count = g_slist_length(formats); i < count && !writable; i++) {
@@ -46,9 +44,6 @@ bool CanSaveThroughPixbuf(wxBitmapType type) {
 } // namespace
 #endif
 
-// Images read from and written to memory, which .NET's streams go through. Both keep wxWidgets
-// from logging a failure, which would show the user an error dialog, since the caller is told.
-
 WXK_FUNCTION(uint8_t) wxk_Image_LoadData(wxk_Object* image, const uint8_t* data, size_t length, int32_t type, int32_t index) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t {
 		wxLogNull quiet;
@@ -57,8 +52,6 @@ WXK_FUNCTION(uint8_t) wxk_Image_LoadData(wxk_Object* image, const uint8_t* data,
 	});
 }
 
-// Hands out the image in a format, which the caller frees with wxk_Bytes_Free, or null when it
-// cannot be saved in it.
 WXK_FUNCTION(uint8_t*) wxk_Image_SaveData(wxk_Object* image, int32_t type, size_t* size) noexcept {
 	*size = 0;
 	return wxk::Guard<uint8_t*>(nullptr, [&]() -> uint8_t* {
@@ -73,18 +66,13 @@ WXK_FUNCTION(uint8_t*) wxk_Image_SaveData(wxk_Object* image, int32_t type, size_
 	});
 }
 
-// Turns wxWidgets' logging on or off, for loading a file the caller is told the failure of, and
-// returns whether it was on. A failure wxWidgets logs shows the user an error dialog, on Linux and
-// macOS when the event loop is next idle, or as the application exits.
 WXK_FUNCTION(uint8_t) wxk_Log_Enable(uint8_t enable) noexcept {
 	return wxk::Guard<uint8_t>(1, [&]() -> uint8_t { return wxLog::EnableLogging(enable != 0) ? 1 : 0; });
 }
 
 namespace {
 
-// wxWidgets has no one call for a bitmap's handle: wxMSW's is GetHBITMAP, wxOSX's is too, which
-// gives the CGContextRef the pixels are in, and wxGTK's is GetPixbuf. An empty bitmap has none,
-// and wxOSX and wxGTK assert on one.
+// wxOSX's GetHBITMAP gives a CGContextRef. wxOSX and wxGTK assert on an empty bitmap.
 void* BitmapHandle(const wxBitmap& bitmap) {
 	if (!bitmap.IsOk()) return nullptr;
 #if defined(__WXMSW__) || defined(__WXOSX__)
@@ -102,7 +90,6 @@ WXK_FUNCTION(void*) wxk_Bitmap_GetHandle(wxk_Object* bitmap) noexcept {
 	return wxk::Guard<void*>(nullptr, [&] { return BitmapHandle(*static_cast<wxBitmap*>(wxk::Unwrap(bitmap))); });
 }
 
-// wxMSW's wxIcon is a GDI object of its own, and every other port's is a wxBitmap.
 WXK_FUNCTION(void*) wxk_Icon_GetHandle(wxk_Object* icon) noexcept {
 	return wxk::Guard<void*>(nullptr, [&]() -> void* {
 		const wxIcon& value = *static_cast<wxIcon*>(wxk::Unwrap(icon));
@@ -114,9 +101,7 @@ WXK_FUNCTION(void*) wxk_Icon_GetHandle(wxk_Object* icon) noexcept {
 	});
 }
 
-// Whether an image can be saved as a type, or as a MIME type when one is given. wxWidgets opens
-// the file before it looks for the format's handler, so saving one without it leaves an empty
-// file, or empties the one that was there, so the caller asks first.
+// wxWidgets empties the file before it finds a handler, so callers ask first.
 WXK_FUNCTION(uint8_t) wxk_Image_CanSave(int32_t type, const char16_t* mimeType, size_t mimeTypeLength) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t {
 		if (mimeType != nullptr) return wxImage::FindHandlerMime(wxk::FromUtf16(mimeType, mimeTypeLength)) != nullptr ? 1 : 0;
@@ -124,8 +109,6 @@ WXK_FUNCTION(uint8_t) wxk_Image_CanSave(int32_t type, const char16_t* mimeType, 
 	});
 }
 
-// A bitmap saves through a handler of its own, which wxMSW and wxOSX have for a few types, or on
-// GTK through gdk-pixbuf, or else through an image's.
 WXK_FUNCTION(uint8_t) wxk_Bitmap_CanSave(int32_t type) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t {
 		auto bitmapType = static_cast<wxBitmapType>(type);

@@ -6,8 +6,7 @@
 
 namespace {
 
-// KeyModifiers' Alt, Control, Shift, and macOS's raw Control, which the managed side checks are all a
-// shortcut has. Only macOS tells the raw Control key from Control, which is its Command key.
+// KeyModifiers' values in .NET.
 constexpr int32_t Alt = 0x1;
 constexpr int32_t Control = 0x2;
 constexpr int32_t Shift = 0x4;
@@ -33,10 +32,7 @@ int32_t FromFlags(int flags) {
 	return modifiers;
 }
 
-// Notes whether wxWidgets logged anything, which it does, and only does, when it reads past a word
-// it doesn't know, such as the "Crtl" of "Crtl+O", which it takes as "O". Nothing it logs is shown.
-// It logs with wxLogDebug, which a native library built with debug level 0 leaves out, so such a
-// library reads "Crtl+O" as "O".
+// wxWidgets logs, with wxLogDebug, only when it skips an unknown word, reading "Crtl+O" as "O".
 class Listener final : public wxLog {
 public:
 	Listener() : _previous(wxLog::SetActiveTarget(this)), _level(wxLog::GetLogLevel()), _enabled(wxLog::EnableLogging(true)) {

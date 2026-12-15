@@ -1,8 +1,3 @@
-# Runs WxKit's tests on Linux against a shared library built, wxWidgets and the shim alike, with
-# AddressSanitizer and UndefinedBehaviorSanitizer, which report memory errors, such as a read after
-# a free, and undefined behavior, such as a cast to a class an object isn't, as the tests run. It
-# fails on any report, even when every test passes. What they find in wxWidgets, WxKit fixes with a
-# patch in native/patches. Run it under a display, such as with xvfb-run.
 param(
 	[string]$Runtime = "linux-x64"
 )
@@ -17,15 +12,12 @@ $log = Join-Path $root "artifacts/sanitizers.log"
 # The build's compile commands are also what scripts/check-tidy.ps1 reads.
 cmake -S (Join-Path $root "native/shim") -B $build -G Ninja "-DCMAKE_BUILD_TYPE=Release" "-DWXKIT_SANITIZE=ON" "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
 if ($LASTEXITCODE -ne 0) { throw "Configuring the sanitized build failed." }
-# The tests use the shared library built with the web view, as on Linux they always do.
 cmake --build $build --target wxkitnative_webview
 if ($LASTEXITCODE -ne 0) { throw "Building the sanitized library failed." }
 $shared = Join-Path $native "$Runtime/shared/webview"
 Remove-Item -Recurse -Force $native -ErrorAction SilentlyContinue
 New-Item -ItemType Directory -Force $shared | Out-Null
 Copy-Item (Join-Path $build "shared/webview/libwxkitnative.so") $shared
-# wxWidgets' own catalogs, which the translation tests embed, compiled as scripts/build-native.ps1
-# compiles them. Without msgfmt, those tests skip, but CI has it.
 $catalogs = Get-ChildItem (Join-Path $root "native/wxWidgets/locale") -Filter *.po
 if (-not (Get-Command msgfmt -ErrorAction SilentlyContinue)) {
 	if ($env:CI) { throw "msgfmt, from GNU gettext, is not installed, so wxWidgets' catalogs cannot be compiled." }
@@ -39,15 +31,12 @@ foreach ($catalog in $catalogs) {
 	if ($LASTEXITCODE -ne 0) { throw "Compiling $($catalog.Name) failed." }
 }
 
-# The tests are built first, without the sanitizers' runtime, which .NET's own build tools would
-# otherwise run under too.
+# Built before LD_PRELOAD is set, so .NET's build tools don't run under the sanitizers.
 dotnet build (Join-Path $root "tests/WxKit.Tests") -c Release "-p:WxKitNativeRoot=$native"
 if ($LASTEXITCODE -ne 0) { throw "Building the tests failed." }
 
-# .NET isn't built with the sanitizers, so their runtime is loaded first. CoreCLR handles SIGSEGV
-# itself, for null references, and allocates with malloc and frees with delete in places, which
-# AddressSanitizer would otherwise report as WxKit's.
-# The runtime is the one the library was linked with, as ldd finds it.
+# .NET isn't built with the sanitizers, so their runtime is preloaded. CoreCLR handles SIGSEGV
+# itself, and mixes malloc with delete, which these options allow for.
 $runtime = ldd (Join-Path $shared "libwxkitnative.so") | Select-String "libasan\S*\s+=>\s+(\S+)" | ForEach-Object { $_.Matches[0].Groups[1].Value } | Select-Object -First 1
 if (-not $runtime) { throw "The sanitized library doesn't link AddressSanitizer's runtime." }
 $env:LD_PRELOAD = $runtime

@@ -6,8 +6,6 @@ using System.Runtime.InteropServices;
 namespace WxKit.Interop;
 
 internal static unsafe partial class WxKitNative {
-	// The application
-
 	[LibraryImport(Library, EntryPoint = "wxk_App_Run")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int AppRun(delegate* unmanaged[Cdecl]<void*, byte> onInit, void* userdata);
@@ -48,8 +46,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* AppGetName(int kind);
 
-	// Windows' jump list, of the application's taskbar button
-
 	[LibraryImport(Library, EntryPoint = "wxk_JumpList_Set")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte JumpListSet(char* text, WxkJumpListItem* items, nuint itemCount, int* categoryTitles, nuint categoryCount, uint flags);
@@ -86,8 +82,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* VersionGetString();
 
-	// Objects and events
-
 	[LibraryImport(Library, EntryPoint = "wxk_EvtHandler_Track")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte EvtHandlerTrack(WxkEvtHandler* handler, delegate* unmanaged[Cdecl]<void*, void> onDestroy, void* userdata);
@@ -123,8 +117,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_DropFilesEvent_GetFiles")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkStringArray* DropFilesEventGetFiles(WxkEvent* @event);
-
-	// Text, lists, and bytes
 
 	[LibraryImport(Library, EntryPoint = "wxk_String_Free")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -181,8 +173,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_Bytes_Free")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void BytesFree(byte* bytes);
-
-	// Variants
 
 	[LibraryImport(Library, EntryPoint = "wxk_Variant_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -251,8 +241,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_VariantList_Free")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void VariantListFree(WxkVariantList* list);
-
-	// Windows and controls
 
 	[LibraryImport(Library, EntryPoint = "wxk_Window_GetHandle")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -434,8 +422,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void DataViewItemsAdd(WxkDataViewItems* items, nint item);
 
-	// Accessibility
-
 	[LibraryImport(Library, EntryPoint = "wxk_Window_GiveAccessible")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte WindowGiveAccessible(WxkWindow* window, WxkAccessible* accessible);
@@ -468,8 +454,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkSizer* DialogCreateStdDialogButtonSizer(WxkWindow* dialog, long flags);
 
-	// Live regions
-
 	[LibraryImport(Library, EntryPoint = "wxk_LiveRegion_Prepare")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte LiveRegionPrepare(WxkWindow* window);
@@ -477,8 +461,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_LiveRegion_Announce")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte LiveRegionAnnounce(WxkWindow* window, char* message, nuint messageLength, int priority);
-
-	// What screen readers learn of a window
 
 	[LibraryImport(Library, EntryPoint = "wxk_AccessibilityInfo_Get")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -571,8 +553,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_Clipboard_Flush")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ClipboardFlush();
-
-	// Drag and drop
 
 	[LibraryImport(Library, EntryPoint = "wxk_DropTarget_SetCallbacks")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -738,8 +718,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkObject* SoundFromData(byte* data, nuint length);
 
-	// Web views
-
 	[LibraryImport(Library, EntryPoint = "wxk_WebView_IsAvailable")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte WebViewIsAvailable();
@@ -767,8 +745,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_WebViewEvent_GetRequest")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial long WebViewEventGetRequest(WxkEvent* @event);
-
-	// Translations
 
 	[LibraryImport(Library, EntryPoint = "wxk_TranslationsLoader_SetCallbacks")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -845,8 +821,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_LanguageInfo_Find")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte LanguageInfoFind(char* locale, nuint localeLength, WxkLanguageInfo* info);
-
-	// The About box
 
 	[LibraryImport(Library, EntryPoint = "wxk_AboutBox_Show")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

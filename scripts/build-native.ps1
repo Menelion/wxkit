@@ -1,12 +1,3 @@
-# Builds wxWidgets and WxKit's shim for each runtime. One CMake build per runtime makes both kinds
-# of output, sharing one static build of wxWidgets:
-#   static: the shim's static library, every wxWidgets library it needs, and on Windows wxkit.res,
-#           for Native AOT to link into the application, with a WxKit.Native.targets naming each of them.
-#   shared: wxkitnative.dll or libwxkitnative.so, with wxWidgets linked into it, for everything else.
-#   locale: wxWidgets' own translations, as locale/<language>/wxstd.mo, compiled with GNU gettext's
-#           msgfmt, which the WxKit package carries one copy of, since they are the same for every runtime.
-# A Windows runtime builds on Windows, for any architecture, a Linux runtime on Linux, for the
-# machine's own, and a macOS runtime on macOS, for either, since Apple's clang builds for both.
 param(
 	[string[]]$Runtimes = @($IsLinux ? "linux-x64" : $IsMacOS ? "osx-arm64" : "win-x64")
 )
@@ -17,14 +8,10 @@ $wxWidgets = Join-Path $root "native/wxWidgets"
 $windowsArchitectures = @{ "win-x64" = "x64"; "win-arm64" = "ARM64"; "win-x86" = "Win32" }
 $linuxArchitectures = @{ "linux-x64" = "x86_64"; "linux-arm64" = "aarch64" }
 $macArchitectures = @{ "osx-arm64" = "arm64"; "osx-x64" = "x86_64" }
-# The WebView2 SDK keeps a loader for each architecture in a folder of its own.
 $webView2Architectures = @{ "win-x64" = "x64"; "win-arm64" = "arm64"; "win-x86" = "x86" }
-# The oldest macOS the libraries run on, which is no newer than any .NET application needs.
+# No newer than .NET itself requires.
 $macDeploymentTarget = "12.0"
-# GNU ld reads each static library once, in order, so each comes before the ones it uses: the
-# shim, wxWidgets's core, its base, and then the libraries they build in.
-# The styled text control is wxWidgets's layer over Scintilla and Lexilla, so it comes before them.
-# XRC uses HTML, for its HTML window, and the XML library, which is base's, with expat.
+# GNU ld reads each static library once, in order, so each comes before the ones it uses.
 $linuxLinkOrder = @("wxkitnative", "webview", "xrc", "html", "stc", "scintilla", "lexilla", "core", "xml", "base", "tiff", "jpeg", "png", "webpdemux", "webp", "sharpyuv", "regex", "expat", "zlib")
 $windowsLibraries = @("kernel32.lib", "user32.lib", "gdi32.lib", "gdiplus.lib", "msimg32.lib", "comdlg32.lib", "winspool.lib", "winmm.lib", "shell32.lib", "shlwapi.lib", "comctl32.lib", "ole32.lib", "oleaut32.lib", "uuid.lib", "rpcrt4.lib", "advapi32.lib", "version.lib", "ws2_32.lib", "wininet.lib", "oleacc.lib", "uxtheme.lib", "imm32.lib", "dwmapi.lib", "usp10.lib")
 
@@ -32,8 +19,6 @@ function Invoke-Checked([string]$description) {
 	if ($LASTEXITCODE -ne 0) { throw "$description failed." }
 }
 
-# A build without msgfmt still works, with wxWidgets' text in English, but CI's has to have them,
-# since the package takes them from it.
 function Build-Catalogs([string]$output) {
 	$catalogs = Join-Path $output "locale"
 	Remove-Item -Recurse -Force $catalogs -ErrorAction SilentlyContinue
@@ -59,8 +44,6 @@ function Get-VisualStudio {
 }
 
 function Get-WindowsCMake($studio) {
-	# Visual Studio's C++ tools install a CMake of their own, which is only on PATH in a developer
-	# shell, so it is used when no other CMake is.
 	$command = Get-Command cmake -ErrorAction SilentlyContinue
 	if ($command) { return $command.Source }
 	$bundled = Join-Path $studio.installationPath "Common7/IDE/CommonExtensions/Microsoft/CMake/CMake/bin/cmake.exe"
@@ -69,18 +52,15 @@ function Get-WindowsCMake($studio) {
 }
 
 function Get-WindowsGenerator($studio) {
-	# CMake falls back to Ninja on some setups, which cannot take -A, so the newest Visual Studio
-	# with the C++ tools is named explicitly.
+	# Named explicitly: CMake can fall back to Ninja, which can't take -A.
 	$years = @{ "16" = "2019"; "17" = "2022"; "18" = "2026" }
 	$major = $studio.installationVersion.Split(".")[0]
 	if (-not $years.ContainsKey($major)) { throw "Visual Studio $major is not one this script knows the CMake generator for." }
 	return "Visual Studio $major $($years[$major])"
 }
 
-# The web view's system libraries, such as WebKitGTK, are linked only into an application that sets
-# WxKitWebView, so the others' build machines need none of them.
 function Write-Targets([string]$directory, [string[]]$items, [string[]]$webViewItems = @()) {
-	# The flag tells WxKit's targets and the native package's, which can each import this, that one has.
+	# WxKit's targets and the native package's can both import this, so it marks itself imported.
 	$lines = @("<Project>", "", "`t<PropertyGroup>", "`t`t<_WxKitLinkTargetsImported>true</_WxKitLinkTargetsImported>", "`t</PropertyGroup>", "", "`t<ItemGroup>") + ($items | ForEach-Object { "`t`t$_" }) + @("`t</ItemGroup>")
 	if ($webViewItems.Count -gt 0) {
 		$lines += @("", "`t<ItemGroup Condition=`"'`$(WxKitWebView)' == 'true'`">") + ($webViewItems | ForEach-Object { "`t`t$_" }) + @("`t</ItemGroup>")
@@ -89,8 +69,6 @@ function Write-Targets([string]$directory, [string[]]$items, [string[]]$webViewI
 	Set-Content -Path (Join-Path $directory "WxKit.Native.targets") -Value $lines -Encoding utf8NoBOM
 }
 
-# wxWidgets keeps its bundled libraries, such as zlib and libpng, in submodules of its own, which
-# are fetched when one is missing or, after moving to another wxWidgets, not the commit it names.
 if (git -C $wxWidgets submodule status --recursive | Where-Object { $_ -match "^[-+]" }) {
 	git -C $wxWidgets submodule update --init --recursive --depth 1
 	Invoke-Checked "Fetching the wxWidgets submodules"
@@ -103,8 +81,6 @@ function Get-LinkRank([string]$name) {
 	throw "$name is a library the link order does not place."
 }
 
-# The libraries a shared library needs, by their sonames, but the dynamic loader, which the linker
-# brings in itself.
 function Get-Needed([string]$library) {
 	readelf -d $library | Select-String "\(NEEDED\)\s+Shared library: \[(.+)\]" | ForEach-Object { $_.Matches[0].Groups[1].Value } | Where-Object { $_ -notlike "ld-linux*" }
 }
@@ -132,9 +108,7 @@ function Build-Linux([string]$runtime) {
 	Copy-Item $library $shared
 	$webView = Join-Path $build "shared/webview/libwxkitnative.so"
 	Copy-Item $webView (Join-Path $shared "webview")
-	# The system libraries are the ones the shared library needs, named by their sonames, such as
-	# libgtk-3.so.0, so an application's build machine needs GTK, but not its development packages.
-	# The ones only the web view's library needs, such as WebKitGTK's, are its own.
+	# By soname, so build machines need GTK but not its development packages.
 	$needed = @(Get-Needed $library)
 	if ($needed.Count -eq 0) { throw "readelf found no libraries the shared library needs." }
 	$webViewNeeded = @(Get-Needed $webView | Where-Object { $_ -notin $needed })
@@ -164,8 +138,6 @@ function Build-Mac([string]$runtime) {
 	foreach ($library in $libraries) { Copy-Item $library.FullName $static }
 	$library = Join-Path $build "shared/libwxkitnative.dylib"
 	Copy-Item $library $shared
-	# The system libraries are the frameworks and libraries the shared library loads, such as AppKit
-	# and libc++. A framework is one argument for clang to pass to the linker, as -Wl,-framework,AppKit.
 	$loads = @(otool -L $library | Select-Object -Skip 1 | ForEach-Object { ($_.Trim() -split " ")[0] })
 	$system = foreach ($load in $loads) {
 		if ($load -match "^/System/Library/Frameworks/([^/]+)\.framework/") { "-Wl,-framework,$($Matches[1])" }
@@ -173,7 +145,6 @@ function Build-Mac([string]$runtime) {
 		elseif ($load -match "^/usr/lib/lib(.+?)(\.[0-9A-Z]+)*\.dylib$" -and $Matches[1] -notin @("System", "objc")) { "-l$($Matches[1])" }
 	}
 	if (-not ($system -contains "-Wl,-framework,Cocoa" -or $system -contains "-Wl,-framework,AppKit")) { throw "otool found no Cocoa or AppKit among the libraries the shared library loads." }
-	# WebKit is part of macOS, but an application that has no web view need not load it.
 	$webKit = "-Wl,-framework,WebKit"
 	if (-not ($system -contains $webKit)) { throw "otool found no WebKit among the libraries the shared library loads." }
 	$items = @($libraries | Sort-Object { Get-LinkRank $_.Name } | ForEach-Object { "<NativeLibrary Include=`"`$(MSBuildThisFileDirectory)$($_.Name)`" />" })
@@ -183,7 +154,6 @@ function Build-Mac([string]$runtime) {
 	Write-Host "Built $runtime into $output"
 }
 
-# WxKit's fixes to wxWidgets, until the release it pins has them.
 & (Join-Path $PSScriptRoot "patch-wxwidgets.ps1")
 
 $studio = $null
@@ -212,26 +182,22 @@ foreach ($runtime in $Runtimes) {
 	$shared = Join-Path $output "shared"
 	Remove-Item -Recurse -Force $static, $shared -ErrorAction SilentlyContinue
 	New-Item -ItemType Directory -Force $static, $shared | Out-Null
-	# wxWidgets puts its libraries in a directory named after the compiler and architecture, such as vc_x64_lib.
 	$libraries = @(Get-ChildItem (Join-Path $build "wx/lib") -Recurse -Filter *.lib | Where-Object { $_.Directory.Name -like "vc*_lib" })
 	if ($libraries.Count -eq 0) { throw "The build did not produce any wxWidgets libraries." }
 	$libraries += Get-Item (Join-Path $build "static/wxkitnative.lib")
 	$resources = Get-ChildItem (Join-Path $build "wxkit_resources.dir") -Recurse -Filter wxkit.res | Select-Object -First 1
 	if (-not $resources) { throw "The build did not produce wxkit.res." }
-	# Edge's loader, from the WebView2 SDK wxWidgets downloaded, for this architecture.
 	$loader = Get-ChildItem (Join-Path $build "wx") -Recurse -Filter WebView2LoaderStatic.lib | Where-Object { $_.Directory.Name -eq $webView2Architectures[$runtime] } | Select-Object -First 1
 	if (-not $loader) { throw "The build has no WebView2LoaderStatic.lib for $runtime." }
 	$libraries += $loader
-	# The loader's license and notices, which the native package carries.
 	$sdk = $loader.Directory.Parent.Parent.Parent.FullName
 	$licenses = Join-Path $output "licenses/webview2"
 	New-Item -ItemType Directory -Force $licenses | Out-Null
 	foreach ($file in "LICENSE.txt", "NOTICE.txt") { Copy-Item (Join-Path $sdk $file) $licenses }
 	foreach ($library in $libraries) { Copy-Item $library.FullName $static }
 	Copy-Item $resources.FullName $static
-	# A CMake build of wxWidgets does not name the Windows libraries it uses in its objects, so they
-	# are listed here. They are all part of Windows, and a library nothing uses costs nothing. The
-	# web view names its loader in its objects, which the linker looks for on its path.
+	# wxWidgets' CMake build doesn't name the Windows libraries in its objects. The web view's
+	# loader is named, and found through /LIBPATH.
 	$items = @($libraries | Sort-Object Name | ForEach-Object { "<NativeLibrary Include=`"`$(MSBuildThisFileDirectory)$($_.Name)`" />" })
 	$items += '<NativeLibrary Include="' + ($windowsLibraries -join ";") + '" />'
 	$items += '<LinkerArg Include="/LIBPATH:&quot;$(MSBuildThisFileDirectory.TrimEnd(''\''))&quot;" />'

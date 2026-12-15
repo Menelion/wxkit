@@ -1,8 +1,4 @@
-# Regenerates WxKit's bindings from the wxWidgets interface headers. Doxygen reads the headers
-# and writes XML, which the generator reads. Both run only here: the generated files are checked
-# in, so a normal build needs neither.
 param(
-	# Only write the Doxygen XML, without running the generator.
 	[switch]$XmlOnly
 )
 $ErrorActionPreference = "Stop"
@@ -11,11 +7,10 @@ $wxWidgets = Join-Path $root "native/wxWidgets"
 $tools = Join-Path $root "artifacts/tools"
 $output = Join-Path $root "artifacts/doxygen"
 
-# wxWidgets's own documentation is built with this release, so its XML is what the headers are written for.
+# The release wxWidgets builds its own documentation with.
 $doxygenVersion = "1.15.0"
 $doxygenArchives = @{
 	"windows" = @{ Name = "doxygen-$doxygenVersion.windows.x64.bin.zip"; Sha256 = "44658b9cc5c91749e6e3cc426ba63e2550b4a4a7619065acd77029aa234719c6" }
-	# An x64 build, which Apple silicon runs with Rosetta.
 	"macos" = @{ Name = "Doxygen-$doxygenVersion.dmg"; Sha256 = "b7630eaa0d97bb50b0333929ef5dc1c18f9e38faf1e22dca3166189a9718faf0" }
 }
 
@@ -34,7 +29,6 @@ function Get-Doxygen {
 	if ($IsWindows) {
 		Expand-Archive $download -DestinationPath $directory -Force
 	} else {
-		# The disk image holds an app, whose executable needs nothing else in it.
 		$mount = Join-Path $tools "doxygen-mount"
 		hdiutil attach -nobrowse -readonly -mountpoint $mount $download | Out-Null
 		if ($LASTEXITCODE -ne 0) { throw "hdiutil couldn't open $($archive.Name)." }
@@ -50,9 +44,7 @@ function Get-Doxygen {
 }
 
 function Invoke-Doxygen([string]$doxygen) {
-	# wxWidgets's Doxyfile takes its settings from the environment, and writes into its own source
-	# tree. A configuration of WxKit's own includes it, and changes only what WxKit needs: XML of
-	# the interface headers alone, written under artifacts.
+	# wxWidgets' Doxyfile reads its settings from the environment and writes into its source tree.
 	$doxyfileDirectory = Join-Path $wxWidgets "docs/doxygen"
 	Remove-Item -Recurse -Force $output -ErrorAction SilentlyContinue
 	New-Item -ItemType Directory -Force $output | Out-Null

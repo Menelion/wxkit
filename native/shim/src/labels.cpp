@@ -3,12 +3,7 @@
 #include <wx/stattext.h>
 #include <cstddef>
 
-// A label names the control after it, as Windows has screen readers read it. wxGTK makes the
-// label the control's mnemonic label when it next goes idle, which gives the control a labelled-by
-// relation, but it gives a control made of more than one widget to the outer one: a list box's or
-// a multi-line text box's scrolled window, or a slider's box. The widget that gets the focus, the
-// list, the text, or the scale, then has none, and Orca reads it without its label. This adds the
-// relation to the widget that gets the focus.
+// wxGTK labels a multi-widget control's outer widget, so Orca reads the focused one without it.
 
 #ifdef __WXGTK__
 
@@ -16,14 +11,13 @@
 
 namespace {
 
-// GLib's GList, a node of a linked list.
+// GLib's GList layout.
 struct ListNode {
 	void* data;
 	ListNode* next;
 	ListNode* previous;
 };
 
-// The widget, or the first one inside it, that can take the focus.
 void* Focusable(void* widget) {
 	if (gtk_widget_get_can_focus(widget)) return widget;
 	if (!g_type_check_instance_is_a(widget, gtk_container_get_type())) return nullptr;
@@ -34,7 +28,6 @@ void* Focusable(void* widget) {
 	return found;
 }
 
-// The accessible object Orca reads for a window: that of the widget inside it that gets the focus.
 void* Accessible(wxWindow* window) {
 	GtkWidget* connect = window->GetConnectWidget();
 	void* inner = connect == nullptr ? nullptr : Focusable(connect);
@@ -64,7 +57,7 @@ WXK_FUNCTION(void) wxk_Window_LinkLabel(wxk_Window* window, wxk_Window* labelWin
 		wxWindow* label = static_cast<wxWindow*>(wxk::Unwrap(labelWindow));
 		GtkWidget* connect = control->GetConnectWidget();
 		void* inner = connect == nullptr ? nullptr : Focusable(connect);
-		// wxGTK's own mnemonic names a control whose outer widget gets the focus, such as an entry.
+		// wxGTK's own mnemonic covers a control whose outer widget takes the focus.
 		if (inner == nullptr || inner == control->GetHandle()) return;
 		void* target = gtk_widget_get_accessible(inner);
 		void* source = gtk_widget_get_accessible(label->GetHandle());
@@ -80,8 +73,6 @@ WXK_FUNCTION(void) wxk_Window_LinkLabel(wxk_Window* window, wxk_Window* labelWin
 #include <objc/message.h>
 #include <objc/runtime.h>
 
-// In accessinfo.cpp: the element VoiceOver reads for a window, whether it has a title, and the
-// record of a name WxKit gives it, which AccessibilityInfo reads back.
 void* wxkMacAccessibleElement(wxWindow* window);
 bool wxkMacHasTitle(void* element);
 wxString wxkMacRecordedName(void* element);
@@ -89,16 +80,13 @@ void wxkMacRecordName(void* element, const void* name);
 
 namespace wxk {
 
-// Only the name WxKit gave the element: AppKit names an icon button by its image, such as
-// "remove", which its tooltip says better.
+// Only WxKit's own name: AppKit names an icon button by its image.
 wxString AccessibleName(wxWindow* window) {
 	void* element = wxkMacAccessibleElement(window);
 	return element == nullptr ? wxString() : wxkMacRecordedName(element);
 }
 
-// The description, which NSAccessibility calls the label, set on the element VoiceOver reads, as
-// the title element is: through the property, and the override the accessibility server reads for
-// a cell, which VoiceOver gets the name from.
+// Both the property and the override, which VoiceOver reads for a cell.
 void SetPlatformAccessibleName(wxWindow* window, const wxString& name) {
 	void* element = wxkMacAccessibleElement(window);
 	if (element == nullptr) return;
@@ -114,11 +102,7 @@ void SetPlatformAccessibleName(wxWindow* window, const wxString& name) {
 
 }
 
-// VoiceOver names an element by its title element, which nothing sets for a label before a
-// control, so a text field or a list after a label is read without it. The label is made the
-// title element of a control that has no title of its own, such as a button's, on the element
-// VoiceOver reads, which for a cell-based control is its cell: through NSAccessibility's property,
-// and the attribute override the older API reads, since the two aren't bridged for cells.
+// Both NSAccessibility's property and the older API's override, which aren't bridged for cells.
 WXK_FUNCTION(void) wxk_Window_LinkLabel(wxk_Window* window, wxk_Window* labelWindow) noexcept {
 	wxk::Guard([window, labelWindow] {
 		wxWindow* control = static_cast<wxWindow*>(wxk::Unwrap(window));
@@ -136,16 +120,11 @@ WXK_FUNCTION(void) wxk_Window_LinkLabel(wxk_Window* window, wxk_Window* labelWin
 
 #else
 
-// Windows names a control by the label before it itself.
+// Windows does this itself.
 WXK_FUNCTION(void) wxk_Window_LinkLabel(wxk_Window*, wxk_Window*) noexcept {
 }
 
 #endif
-
-// A window's name for screen readers. wxWidgets' wxAccessible, which SetAccessibleName sets the
-// name through, is Microsoft Active Accessibility's, so on Linux and macOS the name is set on the
-// object ATK or NSAccessibility gives screen readers instead. A button that shows only an icon
-// is named by its tooltip, as Windows names it itself.
 
 #if defined(__WXGTK__) || defined(__WXOSX__)
 
@@ -166,8 +145,6 @@ WXK_FUNCTION(void) wxk_Window_SetAccessibleName(wxk_Window* window, const char16
 	wxk::Guard([&] { wxk::SetPlatformAccessibleName(wxk::Unwrap(window), wxk::FromUtf16(name, nameLength)); });
 }
 
-// A tooltip names an icon button that has no name, or the one its old tooltip gave it, so a name
-// set with SetAccessibleName stays.
 WXK_FUNCTION(void) wxk_Window_SetToolTip(wxk_Window* window, const char16_t* text, size_t textLength) noexcept {
 	wxk::Guard([&] {
 		wxWindow* control = wxk::Unwrap(window);
@@ -180,8 +157,6 @@ WXK_FUNCTION(void) wxk_Window_SetToolTip(wxk_Window* window, const char16_t* tex
 	});
 }
 
-// When WxKit wraps a window, the icon buttons wxWidgets made inside it, such as an editable list
-// box's, are named by their tooltips.
 WXK_FUNCTION(void) wxk_Window_NameIconButtons(wxk_Window* window) noexcept {
 	wxk::Guard([&] { NameIconButtons(wxk::Unwrap(window)); });
 }

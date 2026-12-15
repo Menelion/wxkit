@@ -5,7 +5,7 @@
 WXK_FUNCTION(wxk_Window*) wxk_PrintPreview_Show(wxk_Object* printout, wxk_Object* printoutForPrinting, wxk_Object* data, wxk_Window* parent, const char16_t* title, size_t titleLength, wxk_Size size) noexcept {
 	return wxk::Guard<wxk_Window*>(nullptr, [&]() -> wxk_Window* {
 		auto* preview = new wxPrintPreview(static_cast<wxPrintout*>(wxk::Unwrap(printout)), printoutForPrinting != nullptr ? static_cast<wxPrintout*>(wxk::Unwrap(printoutForPrinting)) : nullptr, data != nullptr ? static_cast<wxPrintDialogData*>(wxk::Unwrap(data)) : nullptr);
-		// A preview that is not ready, as when there is no printer, deletes its printouts with it.
+		// Deleting the preview deletes its printouts too.
 		if (!preview->IsOk()) {
 			delete preview;
 			return nullptr;

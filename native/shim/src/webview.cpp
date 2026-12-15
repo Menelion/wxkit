@@ -1,10 +1,6 @@
 #include "shim.h"
 #include <wx/webview.h>
 
-// The web view's members that generated code can't give .NET: creating it with a configuration,
-// which says where its data goes, and pages and scripts. The shared library on Linux leaves this
-// file out, and the web view's own library has it.
-
 WXK_FUNCTION(uint8_t) wxk_WebView_IsAvailable(void) noexcept {
 	return wxk::Guard<uint8_t>(0, [] { return wxWebView::IsBackendAvailable(wxWebViewBackendDefault) ? uint8_t(1) : uint8_t(0); });
 }
@@ -35,8 +31,6 @@ WXK_FUNCTION(void) wxk_WebView_SetPage(wxk_Window* self, const char16_t* html, s
 	wxk::Guard([&] { static_cast<wxWebView*>(wxk::Unwrap(self))->SetPage(wxk::FromUtf16(html, htmlLength), wxk::FromUtf16(baseUrl, baseUrlLength)); });
 }
 
-// The script's result comes in a wxEVT_WEBVIEW_SCRIPT_RESULT event, whose client data is the
-// number given here, which .NET matches to the task that waits for it.
 WXK_FUNCTION(void) wxk_WebView_RunScriptAsync(wxk_Window* self, const char16_t* script, size_t scriptLength, int64_t request) noexcept {
 	wxk::Guard([&] { static_cast<wxWebView*>(wxk::Unwrap(self))->RunScriptAsync(wxk::FromUtf16(script, scriptLength), reinterpret_cast<void*>(static_cast<intptr_t>(request))); });
 }

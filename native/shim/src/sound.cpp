@@ -15,17 +15,11 @@
 #include <vector>
 #endif
 
-// Sounds loaded from a file or from bytes. Both keep wxWidgets from logging a failure, which would
-// show the user an error dialog, since the caller is told.
 namespace {
 
 #ifdef __WXMSW__
-// wxMSW plays a sound from memory out of the sound's own copy of the bytes, which goes when the
-// sound is deleted, though Windows goes on reading it as it plays, as when the garbage collector
-// frees a sound nothing refers to any more. So a sound made from bytes plays a copy of its own,
-// which the last sound played keeps alive until another plays, so that it goes on playing once
-// deleted, as it does on the other platforms. It is the only copy: the wxSound itself is left
-// empty, since only DoPlay, which plays this one, would read its own.
+// wxMSW frees its bytes when the sound is deleted, though Windows may still be playing them,
+// so this keeps its own copy alive until another sound plays.
 class DataSound final : public wxSound {
 public:
 	DataSound(const uint8_t* data, size_t length) : _data(std::make_shared<const std::vector<uint8_t>>(data, data + length)) {}
@@ -35,8 +29,7 @@ protected:
 		// Windows only loops a sound it plays asynchronously.
 		DWORD options = SND_MEMORY | SND_NODEFAULT | ((flags & (wxSOUND_ASYNC | wxSOUND_LOOP)) != 0 ? SND_ASYNC : SND_SYNC);
 		if ((flags & wxSOUND_LOOP) != 0) options |= SND_LOOP;
-		// Never freed, since Windows may still be reading the bytes as the process ends. The
-		// bytes played before are kept until PlaySound has stopped them.
+		// Never freed: Windows may still read the bytes at exit. previous lives until PlaySound stops it.
 		static auto* playing = new std::shared_ptr<const std::vector<uint8_t>>();
 		std::shared_ptr<const std::vector<uint8_t>> previous = std::exchange(*playing, _data);
 		return ::PlaySound(reinterpret_cast<LPCTSTR>(_data->data()), nullptr, options) != FALSE;

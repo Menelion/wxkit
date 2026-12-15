@@ -4,8 +4,7 @@
 
 namespace {
 
-// A taskbar icon whose menu is the one .NET gives it. wxWidgets shows the menu GetPopupMenu
-// returns, and leaves it, so the managed side keeps and frees it.
+// wxWidgets doesn't delete the menu GetPopupMenu returns; .NET owns it.
 class ManagedTaskBarIcon final : public wxTaskBarIcon {
 public:
 	explicit ManagedTaskBarIcon(wxTaskBarIconType type) : wxTaskBarIcon(type) {}
@@ -23,7 +22,6 @@ ManagedTaskBarIcon* IconOf(wxk_EvtHandler* icon) {
 }
 
 WXK_FUNCTION(wxk_EvtHandler*) wxk_ManagedTaskBarIcon_new(int32_t type) noexcept {
-	// A negative type is the platform's default, whose value differs between platforms.
 	const wxTaskBarIconType iconType = type < 0 ? wxTBI_DEFAULT_TYPE : static_cast<wxTaskBarIconType>(type);
 	return wxk::Guard<wxk_EvtHandler*>(nullptr, [&]() -> wxk_EvtHandler* { return wxk::Wrap(static_cast<wxEvtHandler*>(new ManagedTaskBarIcon(iconType))); });
 }

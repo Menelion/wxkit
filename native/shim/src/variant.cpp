@@ -4,9 +4,6 @@
 
 #include <limits>
 
-// A wxVariant holds one of the types .NET knows, and anything else reads as text. Bitmaps, icons,
-// and icon texts are objects WxKit binds, which cross as heap copies.
-
 WXK_FUNCTION(wxk_Variant*) wxk_Variant_new(void) noexcept {
 	return wxk::Guard<wxk_Variant*>(nullptr, [] { return wxk::Wrap(new wxVariant()); });
 }
@@ -28,8 +25,7 @@ WXK_FUNCTION(void) wxk_Variant_SetBool(wxk_Variant* variant, uint8_t value) noex
 	wxk::Guard([&] { *wxk::Unwrap(variant) = value != 0; });
 }
 
-// A long is 32 bits on Windows, so a number that doesn't fit one goes in as a wxLongLong, which
-// renderers show as text all the same. Others stay a long, the type the numeric renderers read.
+// Numeric renderers read only long, which is 32 bits on Windows.
 WXK_FUNCTION(void) wxk_Variant_SetLong(wxk_Variant* variant, int64_t value) noexcept {
 	wxk::Guard([&] {
 		if constexpr (sizeof(long) < sizeof(int64_t)) {
@@ -102,7 +98,6 @@ WXK_FUNCTION(double) wxk_Variant_GetDouble(const wxk_Variant* variant) noexcept 
 	return wxk::Guard<double>(0, [&] { return wxk::Unwrap(const_cast<wxk_Variant*>(variant))->GetDouble(); });
 }
 
-// A heap copy of the bitmap, icon, or icon text the variant holds, which the caller owns.
 WXK_FUNCTION(wxk_Object*) wxk_Variant_GetObject(const wxk_Variant* variant) noexcept {
 	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* {
 		const wxVariant& value = *wxk::Unwrap(const_cast<wxk_Variant*>(variant));

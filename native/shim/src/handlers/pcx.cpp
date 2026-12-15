@@ -1,4 +1,4 @@
-// Each format is in a file of its own, so a statically linked application only links the formats it adds.
+// One format per file, so static linking pulls in only the formats added.
 #include "../shim.h"
 
 #include <wx/imagpcx.h>

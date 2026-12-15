@@ -20,8 +20,7 @@
 
 namespace {
 
-// Whether the application takes calls to run later. .NET posts from any thread, including its
-// finalizer's, and the application is deleted once it exits, so a post and the exit take turns.
+// .NET posts from any thread, and the app is deleted once it exits, so posts and exit take turns.
 std::mutex callsGate;
 bool takesCalls = false;
 
@@ -30,13 +29,9 @@ void TakeCalls(bool take) {
 	takesCalls = take;
 }
 
-// Where a failed wxWidgets assertion goes: .NET's Application.AssertFailed, once it registers.
 std::atomic<wxk_AssertCallback> assertCallback{nullptr};
 thread_local bool inAssert = false;
 
-// Replaces wxWidgets' handler, which would show a dialog, for assertions on any thread, before the
-// application runs too. One that fails while another is reported, such as in .NET's handler, is
-// left out rather than recursing.
 void OnAssert(const wxString& file, int line, const wxString& function, const wxString& condition, const wxString& message) {
 	if (inAssert) return;
 	inAssert = true;
@@ -54,16 +49,15 @@ void OnAssert(const wxString& file, int line, const wxString& function, const wx
 	inAssert = false;
 }
 
-// Installed when the library loads, so that no assertion ever shows wxWidgets' dialog.
+// At load, so no assertion ever shows wxWidgets' dialog.
 const struct AssertHandlerInstaller {
 	AssertHandlerInstaller() {
 		wxSetAssertHandler(OnAssert);
 	}
 } assertHandlerInstaller;
 
-// Where macOS's requests of the application go: .NET's Application, once it registers.
 wxk_AppRequestCallback requestCallback = nullptr;
-// Whether macOS puts windows in tabs, which wxWidgets turns off as the application launches.
+// wxWidgets turns macOS's window tabbing off at launch.
 bool automaticTabbing = false;
 
 #ifdef __WXOSX__
@@ -76,9 +70,6 @@ bool Request(int32_t kind, const wxArrayString& items) {
 }
 #endif
 
-// The application's names, as .NET sets them, which may be before it runs: its name, the name it
-// shows, its vendor's, and the name its vendor shows. An empty one is wxWidgets' default, which
-// setting it to empty goes back to.
 wxString names[5];
 
 void ApplyName(int32_t kind) {
@@ -90,9 +81,7 @@ void ApplyName(int32_t kind) {
 		if (kind == WXK_APP_NAME) wxTheApp->SetAppName(name);
 		else wxTheApp->SetClassName(name);
 #ifdef __WXGTK__
-		// X11 names a window's class after GTK's program name, which the shim gives GTK no command
-		// line to take, so it is the application's ID, or else its name. wxWidgets gives Wayland
-		// the ID itself.
+		// X11 takes the window class from GTK's program name, which gets no command line here.
 		g_set_prgname((names[WXK_APP_ID].empty() ? wxTheApp->GetAppName() : names[WXK_APP_ID]).utf8_str());
 #endif
 		break;
@@ -113,15 +102,11 @@ void ApplyName(int32_t kind) {
 	}
 }
 
-// The direction the application gives what has no window to take it from, such as a new frame or
-// a message box with no parent, or wxLayout_Default to follow the UI locale.
 wxLayoutDirection layoutDirection = wxLayout_Default;
 #ifdef __WXGTK__
-// GTK's own default, from its translations, which wxLayout_Default goes back to.
 int gtkDirection = 0;
 
-// GTK lays out a window it makes, such as a message box, in its default direction. It is set
-// once GTK has started.
+// GTK's own windows, such as message boxes, follow its default direction.
 void ApplyGtkDirection() {
 	if (gtkDirection == 0) gtkDirection = gtk_widget_get_default_direction();
 	gtk_widget_set_default_direction(layoutDirection == wxLayout_RightToLeft ? 2 : layoutDirection == wxLayout_LeftToRight ? 1 : gtkDirection);
@@ -186,10 +171,8 @@ private:
 };
 
 #ifdef __WXMSW__
-// wxWidgets registers its window classes as the executable's, whose name screen readers know an
-// application by, and keep its settings under. Its own resources, such as its cursors, are in the
-// executable when it is linked into the application, but otherwise in wxkitnative.dll, so their
-// module is looked up from an address in this file either way.
+// Window classes are the executable's, which screen readers know an app by. Resources are in
+// whichever module holds this code.
 HINSTANCE ThisModule() {
 	HMODULE module = nullptr;
 	::GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS | GET_MODULE_HANDLE_EX_FLAG_UNCHANGED_REFCOUNT, reinterpret_cast<LPCWSTR>(&ThisModule), &module);
@@ -198,17 +181,12 @@ HINSTANCE ThisModule() {
 #endif
 
 #ifdef __WXGTK__
-// GLib before 2.74 watches child processes with a SIGCHLD handler of its own. It installs it over
-// whatever handler there was, and sets SIGCHLD back to its default once it watches no child.
-// .NET learns that its own children exit from SIGCHLD, and installs its handler only once, so
-// after a web view's helper processes are watched and let go, .NET never sees another child exit
-// (#25). One watch kept for the whole process keeps GLib from ever setting the default back. It
-// is made before .NET starts a process, which is when .NET installs its handler, so .NET's goes
-// over GLib's and calls it. GLib 2.74 and later watch with a pidfd, and leave SIGCHLD alone.
+// GLib before 2.74 resets SIGCHLD to its default once it watches no child, and .NET installs
+// its handler only once (#25). One watch kept for the process, made before .NET starts any
+// process, prevents that.
 void KeepGLibFromResettingSigChld() {
 	if (glib_check_version(2, 74, 0) == nullptr) return;
-	// The watch is of a child that has exited, which GLib reaps as it starts watching, so it never
-	// waits for it, or warns that something else reaped it.
+	// An exited child, which GLib reaps as it starts watching, so it never waits for it.
 	const pid_t child = fork();
 	if (child < 0) return;
 	if (child == 0) _exit(0);

@@ -5,8 +5,7 @@
 
 namespace {
 
-// Which of wxk_TextStyle's fields, and the face name and tabs passed beside it, are set. Its colors
-// say so themselves.
+// The bits of wxk_TextStyle.set, as .NET sets them.
 constexpr uint32_t FaceName = 0x1;
 constexpr uint32_t FontSize = 0x2;
 constexpr uint32_t FontWeight = 0x4;
@@ -39,18 +38,14 @@ wxTextAttr FromStyle(const wxk_TextStyle& style, const char16_t* faceName, size_
 	return attr;
 }
 
-// Every port makes a whole font of a style with any part of one, as wxTextAttr::GetFont does, which
-// takes the parts the style lacks from the standard font, so making a word bold would also change
-// its face and size to the standard font's. The parts the style lacks come from the control's
-// default style, or else its own font, instead.
+// wxWidgets fills a partial font from the standard font, so the control's fills it instead.
 wxTextAttr WithWholeFont(wxTextCtrl* control, const wxTextAttr& attr) {
 	if (!attr.HasFont()) return attr;
 	wxTextAttr font;
 	font.SetFont(control->GetFont());
 	wxTextAttr defaults = control->GetDefaultStyle();
 	defaults.SetFlags(defaults.GetFlags() & wxTEXT_ATTR_FONT);
-	// Apply copies each attribute the other has, where Merge would make a whole font of its font's
-	// parts, the same trouble again.
+	// Not Merge, which would make a whole font of the parts again.
 	font.Apply(defaults);
 	wxTextAttr whole = font;
 	whole.Apply(attr);
@@ -71,14 +66,11 @@ WXK_FUNCTION(uint8_t) wxk_TextCtrl_SetDefaultStyle(wxk_Window* control, const wx
 	return wxk::Guard<uint8_t>(0, [&] {
 		auto* text = static_cast<wxTextCtrl*>(wxk::Unwrap(control));
 		wxTextAttr attr = FromStyle(*style, faceName, faceNameLength, tabs, tabCount);
-		// An empty style resets the default one, which wxWidgets otherwise merges the style into.
 		if (!attr.IsDefault()) attr = WithWholeFont(text, attr);
 		return static_cast<uint8_t>(text->SetDefaultStyle(attr) ? 1 : 0);
 	});
 }
 
-// Gives the style a control has at a position, or its default style for a position of -1. The tabs
-// fill as much of the array as there is room for, and tabCount says how many there are.
 WXK_FUNCTION(uint8_t) wxk_TextCtrl_GetStyle(wxk_Window* control, int64_t position, wxk_TextStyle* style, wxk_String** faceName, int32_t* tabs, size_t tabCapacity, size_t* tabCount) noexcept {
 	return wxk::Guard<uint8_t>(0, [&] {
 		auto* text = static_cast<wxTextCtrl*>(wxk::Unwrap(control));

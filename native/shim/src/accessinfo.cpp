@@ -2,15 +2,9 @@
 #include <wx/access.h>
 #include <utility>
 
-// What the platform's screen readers learn of a window: its role, as one of wxAccRole's, and the
-// platform's own, its name, and its states. It asks the platform's accessibility API, as a screen
-// reader would, rather than WxKit, so a test of it shows what NVDA, VoiceOver, or Orca reads:
-// MSAA on Windows, NSAccessibility on macOS, and ATK on Linux.
-
 namespace {
 
-// The roles, numbered as wxAccRole numbers them, and so WxKit's AccessibleRole, which wxWidgets only
-// defines where it builds its accessibility support, on Windows.
+// wxAccRole's values, and so .NET's AccessibleRole. wxWidgets defines wxAccRole only on Windows.
 enum class Role : int32_t {
 	None = 0,
 	Pushbutton = 44,
@@ -44,7 +38,6 @@ struct Found {
 	uint32_t states = 0;
 };
 
-// The states, as bits.
 constexpr uint32_t Enabled = 1;
 constexpr uint32_t Focused = 2;
 constexpr uint32_t Checked = 4;
@@ -56,7 +49,7 @@ constexpr uint32_t Checked = 4;
 #include <oleacc.h>
 #pragma comment(lib, "oleacc.lib")
 
-// wxWidgets' own, in its MSAA code, which the static library links in.
+// Internal to wxWidgets' MSAA code, not in its headers.
 int wxConvertToWindowsRole(wxAccRole role);
 
 namespace {
@@ -108,8 +101,7 @@ bool Describe(wxWindow* window, Found& found) {
 #include <objc/message.h>
 #include <objc/runtime.h>
 
-// AppKit's, declared here, since the shim is C++, not Objective-C: the element a screen reader
-// reads for a view, which for a control is often its cell.
+// AppKit's, declared by hand since this file is C++.
 extern "C" void* NSAccessibilityUnignoredDescendant(void* element);
 
 namespace {
@@ -125,7 +117,6 @@ Object Send(Object target, const char* selector) {
 	return reinterpret_cast<Object (*)(Object, SEL)>(objc_msgSend)(target, sel_registerName(selector));
 }
 
-// An attribute of the accessibility API VoiceOver reads, by its name, such as AXRole.
 Object Attribute(Object element, const char* name) {
 	if (!Responds(element, "accessibilityAttributeValue:")) return nullptr;
 	CFStringRef key = CFStringCreateWithCString(kCFAllocatorDefault, name, kCFStringEncodingUTF8);
@@ -161,8 +152,6 @@ Role FromAXRole(const wxString& role) {
 	return Role::None;
 }
 
-// The element VoiceOver reads for a window: a list box's or a multi-line text box's is the
-// control inside its scroll view, and a control's is often its cell.
 Object Element(wxWindow* window) {
 	Object view = window->GetHandle();
 	if (view == nullptr) return nullptr;
@@ -171,9 +160,8 @@ Object Element(wxWindow* window) {
 	return element != nullptr ? element : view;
 }
 
-// The name WxKit gave an element, which it keeps on the element itself: AppKit applies the
-// override it sets only for screen readers, which ask through the accessibility server, and not
-// to a call made in the application, as this one is.
+// AppKit applies its override only for the accessibility server, not for calls in the
+// application, so WxKit keeps the name on the element too.
 char nameKey;
 
 bool Describe(wxWindow* window, Found& found) {
@@ -181,15 +169,12 @@ bool Describe(wxWindow* window, Found& found) {
 	if (element == nullptr) return false;
 	found.platformRole = Text(Attribute(element, "AXRole"));
 	found.role = FromAXRole(found.platformRole);
-	// VoiceOver names an element by its title, its description, or the element that titles it,
-	// such as the label before a text field.
 	found.name = Text(Attribute(element, "AXTitle"));
 	// A name WxKit gave it overrides AppKit's description, as it does for VoiceOver.
 	if (found.name.empty()) found.name = Text(objc_getAssociatedObject(static_cast<id>(element), &nameKey));
 	if (found.name.empty()) found.name = Text(Attribute(element, "AXDescription"));
 	if (found.name.empty()) found.name = Text(Attribute(Send(element, "accessibilityTitleUIElement"), "AXValue"));
 	if (found.name.empty()) found.name = Text(Attribute(Attribute(element, "AXTitleUIElement"), "AXValue"));
-	// A label's text is its value.
 	if (found.name.empty() && found.role == Role::Statictext) found.name = Text(Attribute(element, "AXValue"));
 	// An element without the attribute, such as a text area, can't be disabled.
 	Object enabled = Attribute(element, "AXEnabled");
@@ -204,7 +189,6 @@ bool Describe(wxWindow* window, Found& found) {
 
 }
 
-// For labels.cpp: the element VoiceOver reads for a window, and its title.
 void* wxkMacAccessibleElement(wxWindow* window) {
 	return Element(window);
 }
@@ -213,7 +197,6 @@ bool wxkMacHasTitle(void* element) {
 	return !Text(Attribute(element, "AXTitle")).empty();
 }
 
-// The name WxKit gave an element, if it gave one.
 wxString wxkMacRecordedName(void* element) {
 	return Text(objc_getAssociatedObject(static_cast<id>(element), &nameKey));
 }
@@ -226,7 +209,7 @@ void wxkMacRecordName(void* element, const void* name) {
 
 #include "gtk.h"
 
-// GLib's GPtrArray, whose first members are its items and their count.
+// GLib's GPtrArray layout.
 struct PointerArray {
 	void** items;
 	unsigned int count;
@@ -263,8 +246,6 @@ wxString Name(void* accessible) {
 	return name == nullptr ? wxString() : wxString::FromUTF8(name);
 }
 
-// The name of the label an object is labelled by, which Orca reads for one without a name of its
-// own, as GTK gives a label's mnemonic widget.
 wxString LabelledBy(void* accessible) {
 	wxString name;
 	void* relations = atk_object_ref_relation_set(accessible);
@@ -277,12 +258,10 @@ wxString LabelledBy(void* accessible) {
 }
 
 bool Describe(wxWindow* window, Found& found) {
-	// The widget a reader reads, such as a multi-line text box's text view inside its scrolled window.
 	void* widget = window->GetConnectWidget();
 	if (widget == nullptr) widget = window->GetHandle();
 	void* accessible = widget == nullptr ? nullptr : gtk_widget_get_accessible(widget);
 	if (accessible == nullptr) return false;
-	// A box around the control, such as a slider's around its scale, which a reader goes into.
 	void* inner = nullptr;
 	if (RoleName(accessible) == "filler") {
 		for (int index = 0; index < atk_object_get_n_accessible_children(accessible) && inner == nullptr; index++) {

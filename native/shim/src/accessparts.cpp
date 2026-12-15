@@ -1,7 +1,6 @@
 #include "shim.h"
 
-// wxWidgets's own helpers for the parts of its generic controls, which it implements for macOS
-// and GTK 3, and which do nothing elsewhere.
+// Private wxWidgets API, implemented only for macOS and GTK 3.
 #include <wx/private/access.h>
 
 WXK_FUNCTION(void) wxk_Window_SetAccessibleParts(wxk_Window* window, const wxk_StringArray* labels, const wxk_Rect* rects) noexcept {

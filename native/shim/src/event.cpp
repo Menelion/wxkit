@@ -4,8 +4,7 @@
 
 namespace {
 
-// wxWidgets copies a bound functor, and deletes the copies when the binding goes away, so the
-// callback's state is shared between them and released once, when the last copy is deleted.
+// wxWidgets copies the functor; the copies share one Binding, freed with the last.
 struct Binding {
 	wxk_EventCallback callback;
 	void* userdata;

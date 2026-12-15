@@ -7,7 +7,7 @@ namespace {
 
 void (*freeHandle)(void* handle) = nullptr;
 
-// What both kinds of item data from .NET hold: the GCHandle of the object, which is freed with it.
+// Holds a .NET GCHandle, freed with the data.
 class ManagedHandle {
 public:
 	explicit ManagedHandle(void* handle) : _handle(handle) {}
@@ -21,13 +21,11 @@ private:
 	void* _handle;
 };
 
-// The data an item container, such as a list box or choice, keeps with an item.
 class ManagedClientData final : public wxClientData, public ManagedHandle {
 public:
 	using ManagedHandle::ManagedHandle;
 };
 
-// The data a tree keeps with an item, which wxTreeCtrl needs to be a wxTreeItemData.
 class ManagedTreeItemData final : public wxTreeItemData, public ManagedHandle {
 public:
 	using ManagedHandle::ManagedHandle;
