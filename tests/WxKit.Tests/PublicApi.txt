@@ -8977,6 +8977,7 @@ class WxKit.TextCtrl : Control
     bool SetDefaultStyle(TextStyle style)
     bool SetMargins(int left, int top = -1)
     bool SetStyle(int start, int end, TextStyle style)
+    bool SetStyles(IEnumerable<TextStyleRange> ranges)
     bool TryGetColumnAndLine(int position, out int column, out int line)
     event EventHandler<CommandEventArgs>? MaxLengthReached
     event EventHandler<CommandEventArgs>? TextChanged
@@ -9097,6 +9098,18 @@ sealed record WxKit.TextStyle : IEquatable<TextStyle>
     static bool op_Equality(TextStyle? left, TextStyle? right)
     static bool op_Inequality(TextStyle? left, TextStyle? right)
     string? FaceName { get; init; }
+readonly record struct WxKit.TextStyleRange : IEquatable<TextStyleRange>
+    TextStyle Style { get; init; }
+    TextStyleRange(int Start, int End, TextStyle Style)
+    bool Equals(TextStyleRange other)
+    int End { get; init; }
+    int Start { get; init; }
+    override bool Equals(object obj)
+    override int GetHashCode()
+    override string ToString()
+    static bool op_Equality(TextStyleRange left, TextStyleRange right)
+    static bool op_Inequality(TextStyleRange left, TextStyleRange right)
+    void Deconstruct(out int Start, out int End, out TextStyle Style)
 enum WxKit.TextUnderline : int
     Double = 2
     None = 0

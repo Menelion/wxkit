@@ -373,6 +373,15 @@ typedef struct wxk_TextStyle {
 WXK_FUNCTION(uint8_t) wxk_TextCtrl_SetStyle(wxk_Window* control, int64_t start, int64_t end, const wxk_TextStyle* style, const char16_t* faceName, size_t faceNameLength, const int32_t* tabs, size_t tabCount) WXK_NOEXCEPT;
 // An empty style resets the default style.
 WXK_FUNCTION(uint8_t) wxk_TextCtrl_SetDefaultStyle(wxk_Window* control, const wxk_TextStyle* style, const char16_t* faceName, size_t faceNameLength, const int32_t* tabs, size_t tabCount) WXK_NOEXCEPT;
+// A range for SetStyles, and the index of its style.
+typedef struct wxk_TextStyleRange {
+	int64_t start;
+	int64_t end;
+	uint32_t style;
+} wxk_TextStyleRange;
+// Styles ranges out of the undo history and the modified flag. faceNames holds each style's face
+// name in turn, faceNameLengths[i] long, and tabs each style's tabs, tabCounts[i] of them.
+WXK_FUNCTION(uint8_t) wxk_TextCtrl_SetStyles(wxk_Window* control, const wxk_TextStyleRange* ranges, size_t rangeCount, const wxk_TextStyle* styles, size_t styleCount, const char16_t* faceNames, const size_t* faceNameLengths, const int32_t* tabs, const size_t* tabCounts) WXK_NOEXCEPT;
 // Position -1 gives the default style. Fills up to tabCapacity tabs; tabCount gets how many.
 WXK_FUNCTION(uint8_t) wxk_TextCtrl_GetStyle(wxk_Window* control, int64_t position, wxk_TextStyle* style, wxk_String** faceName, int32_t* tabs, size_t tabCapacity, size_t* tabCount) WXK_NOEXCEPT;
 
