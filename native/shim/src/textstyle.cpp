@@ -1,7 +1,6 @@
 #include "shim.h"
 
 #include <wx/textctrl.h>
-#include <wx/wupdlock.h>
 #include <vector>
 
 #ifdef __WXMSW__
@@ -459,8 +458,9 @@ bool SetStyles(wxTextCtrl* control, const wxk_TextStyleRange* ranges, size_t ran
 #ifdef __WXMSW__
 	if (wxCOMPtr<ITextDocument> document = DocumentOf(control)) return TomSetStyles(control, document, ranges, rangeCount, styles);
 #endif
-	// wxWidgets keeps styles out of the undo history and the modified flag on Linux and macOS already.
-	wxWindowUpdateLocker frozen(control);
+	// wxWidgets keeps styles out of the undo history and the modified flag on Linux and macOS
+	// already, and GTK and Cocoa draw them later, all at once. Not frozen: freezing swaps GTK's text
+	// buffer out and back, which loses the selection.
 	bool ok = true;
 	for (size_t index = 0; index < rangeCount; index++) {
 		const wxk_TextStyleRange& run = ranges[index];
