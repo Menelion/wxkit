@@ -38,6 +38,17 @@ internal static partial class Win32 {
 	// EM_LINESCROLL
 	public static void ScrollLinesOf(TextCtrl text, int lines) => SendMessage(text.NativeHandle, 0x00B6, 0, lines);
 
+	// EM_SETSEL, which puts the caret at end, before start when end is less.
+	public static void Select(TextCtrl text, int start, int end) => SendMessage(text.NativeHandle, 0x00B1, start, end);
+
+	public static Point CaretPosition => GetCaretPos(out NativePoint point) != 0 ? new Point(point.X, point.Y) : new Point(-1, -1);
+
+	[StructLayout(LayoutKind.Sequential)]
+	private record struct NativePoint(int X, int Y);
+
+	[LibraryImport("user32.dll", EntryPoint = "GetCaretPos")]
+	private static partial int GetCaretPos(out NativePoint point);
+
 	// WM_MOUSEWHEEL, -WHEEL_DELTA at the window's middle.
 	public static void TurnWheelDown(Window window) {
 		Size size = window.ClientSize;
