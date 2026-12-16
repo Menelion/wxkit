@@ -171,6 +171,17 @@ public class TextStyleTests {
 	});
 
 	[Fact]
+	public Task KeepsLinePositionsAfterAParagraphStyle() => Gui.WithFrame(frame => {
+		string value = string.Join("\n", Enumerable.Range(0, 60).Select(line => $"Line {line}"));
+		TextCtrl text = new(frame, value, size: new Size(300, 120), style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2);
+		frame.Show();
+		int lineFiftyFive = text.PositionFromColumnAndLine(0, 55);
+		int lineFifty = text.PositionFromColumnAndLine(0, 50);
+		Assert.True(text.SetStyle(lineFifty, lineFifty + 7, new TextStyle { Alignment = TextAlignment.Right }));
+		Assert.Equal(lineFiftyFive, text.PositionFromColumnAndLine(0, 55));
+	});
+
+	[Fact]
 	public Task RefusesARangeOutsideTheText() => Gui.WithFrame(frame => {
 		TextCtrl text = RichText(frame, "short");
 		TextStyle bold = new() { FontWeight = FontWeight.Bold };

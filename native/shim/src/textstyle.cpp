@@ -235,6 +235,13 @@ bool SetParaFormat(ITextPara* para, const wxTextAttr& style, bool rightToLeft) {
 	return ok;
 }
 
+// After a paragraph's format changes through TOM, RichEdit lays its lines out again later, and
+// until then gives -1 for the start of a line after it, which wxWidgets' XYToPosition passes on.
+// Selecting, as wxWidgets formats, lays them out at once; counting the lines does too.
+void LayOutLines(wxTextCtrl* control) {
+	::SendMessage(WindowOf(control), EM_GETLINECOUNT, 0, 0);
+}
+
 bool TomSetStyle(wxTextCtrl* control, ITextDocument* document, long start, long end, const wxTextAttr& style) {
 	// An empty range has no characters to style, as on Linux and macOS.
 	if (start == end) return true;
@@ -255,6 +262,7 @@ bool TomSetStyle(wxTextCtrl* control, ITextDocument* document, long start, long 
 	bool ok = true;
 	if (font && FAILED(range->SetFont(font))) ok = false;
 	if (para && FAILED(range->SetPara(para))) ok = false;
+	if (para) LayOutLines(control);
 	return ok;
 }
 
