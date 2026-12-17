@@ -40,10 +40,11 @@ if(UNIX)
 	set(CMAKE_POSITION_INDEPENDENT_CODE ON)
 	# Each would make every application need another system library.
 	set(wxUSE_WEBREQUEST OFF CACHE BOOL "" FORCE)
-	set(wxUSE_SECRETSTORE OFF CACHE BOOL "" FORCE)
 	set(wxUSE_LIBSDL OFF CACHE BOOL "" FORCE)
 	set(wxUSE_LIBNOTIFY OFF CACHE BOOL "" FORCE)
 	if(NOT APPLE)
+		# It would need libsecret, where macOS's needs only its Security framework.
+		set(wxUSE_SECRETSTORE OFF CACHE BOOL "" FORCE)
 		set(wxUSE_SPELLCHECK OFF CACHE BOOL "" FORCE)
 		# For the --gc-sections Native AOT passes on Linux.
 		add_compile_options(-ffunction-sections -fdata-sections)
@@ -73,6 +74,7 @@ set(WXK_SOURCES
 	src/accessinfo.cpp
 	src/accessible.cpp
 	src/accessparts.cpp
+	src/addremove.cpp
 	src/app.cpp
 	src/appearance.cpp
 	src/clientdata.cpp
@@ -85,6 +87,7 @@ set(WXK_SOURCES
 	src/labels.cpp
 	src/handlers/all.cpp
 	src/hyperlink.cpp
+	src/iconbundle.cpp
 	src/accelerators.cpp
 	src/textstyle.cpp
 	src/graphics.cpp
@@ -99,6 +102,7 @@ set(WXK_SOURCES
 	src/liveregion.cpp
 	src/menu.cpp
 	src/translations.cpp
+	src/secretstore.cpp
 	src/xrc.cpp
 	src/handlers/png.cpp
 	src/handlers/jpeg.cpp

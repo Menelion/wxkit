@@ -82,6 +82,58 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int XmlResourceGetId(char* name, nuint nameLength);
 
+	[LibraryImport(Library, EntryPoint = "wxk_IconBundle_FromFile")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* IconBundleFromFile(char* path, nuint pathLength, int type);
+
+	[LibraryImport(Library, EntryPoint = "wxk_IconBundle_GetCount")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial nuint IconBundleGetCount(WxkObject* bundle);
+
+	[LibraryImport(Library, EntryPoint = "wxk_IconBundle_GetIcon")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* IconBundleGetIcon(WxkObject* bundle, nuint index);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_GetIcons")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* TopLevelWindowGetIcons(WxkWindow* window);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_SetIcons")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void TopLevelWindowSetIcons(WxkWindow* window, WxkObject** icons, nuint count);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ArtProvider_GetIconBundle")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* ArtProviderGetIconBundle(char* id, nuint idLength, char* client, nuint clientLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_AddRemoveCtrl_SetCallbacks")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void AddRemoveCtrlSetCallbacks(delegate* unmanaged[Cdecl]<void*, byte, byte> can, delegate* unmanaged[Cdecl]<void*, byte, void> act, delegate* unmanaged[Cdecl]<void*, void> onFree);
+
+	[LibraryImport(Library, EntryPoint = "wxk_AddRemoveCtrl_SetAdaptor")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte AddRemoveCtrlSetAdaptor(WxkWindow* control, WxkWindow* items, void* userdata);
+
+	[LibraryImport(Library, EntryPoint = "wxk_AddRemoveCtrl_SetButtonsToolTips")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void AddRemoveCtrlSetButtonsToolTips(WxkWindow* control, char* add, nuint addLength, char* remove, nuint removeLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_SecretStore_GetUnavailableReason")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkString* SecretStoreGetUnavailableReason();
+
+	[LibraryImport(Library, EntryPoint = "wxk_SecretStore_Save")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SecretStoreSave(char* service, nuint serviceLength, char* user, nuint userLength, char* secret, nuint secretLength, WxkString** error);
+
+	[LibraryImport(Library, EntryPoint = "wxk_SecretStore_Load")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SecretStoreLoad(char* service, nuint serviceLength, WxkString** user, WxkString** secret, WxkString** error);
+
+	[LibraryImport(Library, EntryPoint = "wxk_SecretStore_Delete")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SecretStoreDelete(char* service, nuint serviceLength, WxkString** error);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Version_GetString")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* VersionGetString();

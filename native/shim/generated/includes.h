@@ -5,6 +5,7 @@
 
 #include <wx/access.h>
 #include <wx/activityindicator.h>
+#include <wx/addremovectrl.h>
 #include <wx/anybutton.h>
 #include <wx/appprogress.h>
 #include <wx/artprov.h>
@@ -115,6 +116,7 @@
 #include <wx/timer.h>
 #include <wx/toolbar.h>
 #include <wx/toolbook.h>
+#include <wx/tooltip.h>
 #include <wx/toplevel.h>
 #include <wx/treebook.h>
 #include <wx/treectrl.h>

@@ -263,6 +263,10 @@ class WxKit.ActivityIndicator : Control
     bool IsRunning { get; }
     void Start()
     void Stop()
+class WxKit.AddRemoveCtrl : Panel
+    AddRemoveCtrl(Window parent, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
+    void SetButtonsToolTips(string add, string remove)
+    void SetItemsControl(Window items, Action add, Action remove, Func<bool>? canAdd = null, Func<bool>? canRemove = null)
 [Flags] enum WxKit.Alignment : int
     Bottom = 1024
     Center = 2304
@@ -401,6 +405,7 @@ static class WxKit.ArtId
     const string WxLogo = "wxART_WX_LOGO"
 static class WxKit.ArtProvider
     static Bitmap? GetBitmap(string id, string client = "wxART_OTHER_C", Size? size = null)
+    static IReadOnlyList<Icon> GetIconBundle(string id, string client = "wxART_OTHER_C")
     static Icon? GetIcon(string id, string client = "wxART_OTHER_C", Size? size = null)
     static Icon? GetMessageBoxIcon(MessageIcon icon)
     static Size GetDipSizeHint(string client)
@@ -1744,6 +1749,7 @@ static class WxKit.EventType
     static EventType<CommandEventArgs> ControlTextCopy { get; }
     static EventType<CommandEventArgs> ControlTextCut { get; }
     static EventType<CommandEventArgs> ControlTextPaste { get; }
+    static EventType<CommandEventArgs> Destroying { get; }
     static EventType<CommandEventArgs> ListBoxItemDoubleClicked { get; }
     static EventType<CommandEventArgs> ListBoxSelectionChanged { get; }
     static EventType<CommandEventArgs> MenuItemClick { get; }
@@ -2836,6 +2842,7 @@ class WxKit.Icon : NativeObject
     int Height { get; }
     int Width { get; }
     nint NativeHandle { get; }
+    static IReadOnlyList<Icon> AllFromFile(string fileName, BitmapType? type = null)
     static Icon FromBitmap(Bitmap bitmap)
     static Icon? FromFile(string fileName, BitmapType? type = null, Size? desiredSize = null)
 class WxKit.IdleEventArgs : NativeEventArgs
@@ -4680,6 +4687,12 @@ class WxKit.SearchCtrl : Control
     TabTraversal = 524288
     VerticalScrollBar = -2147483648
     WantsChars = 262144
+static class WxKit.SecretStore
+    static bool Delete(string service)
+    static bool IsAvailable { get; }
+    static bool TryLoad(string service, out string? userName, out string? secret)
+    static string? UnavailableReason { get; }
+    static void Save(string service, string userName, string secret)
 [Flags] enum WxKit.SendSizeEventFlags : int
     None = 0
     Post = 1
@@ -9262,6 +9275,12 @@ sealed class WxKit.ToolBarTool
     string Label { get; }
     string LongHelp { get; set; }
     string ShortHelp { get; set; }
+static class WxKit.ToolTip
+    static void Enable(bool enabled)
+    static void SetAutoPop(TimeSpan duration)
+    static void SetDelay(TimeSpan delay)
+    static void SetMaxWidth(int width)
+    static void SetReshow(TimeSpan delay)
 class WxKit.Toolbook : BookCtrlBase
     Toolbook(Window parent, int id = -1, Point? position = null, Size? size = null, ToolbookStyle style = ToolbookStyle.None)
     ToolbookStyle Style { get; set; }
@@ -9288,6 +9307,7 @@ class WxKit.Toolbook : BookCtrlBase
     WantsChars = 262144
 class WxKit.TopLevelWindow : Window
     ContentProtection ContentProtection { get; set; }
+    IReadOnlyList<Icon> Icons { get; set; }
     Icon? Icon { get; set; }
     Menu? SystemMenu { get; }
     Window? DefaultItem { get; set; }
@@ -9934,6 +9954,7 @@ class WxKit.Window : EvtHandler
     event EventHandler<SystemMetricChangedEventArgs>? SystemMetricChanged
     event EventHandler<TwoFingerTapEventArgs>? TwoFingerTapped
     event EventHandler<ZoomGestureEventArgs>? Pinched
+    event EventHandler? Destroying
     int CharHeight { get; }
     int CharWidth { get; }
     int FromDip(int value)

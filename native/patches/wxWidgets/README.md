@@ -14,6 +14,8 @@ Fixes WxKit applies to the wxWidgets it pins, `v3.4.0`, until a wxWidgets releas
 - `27561-msw-textctrl-setstyle-selection.patch` keeps a backward selection in a wxMSW rich text control whose font is set.
 - `27562-msw-textctrl-align-rich.patch` aligns a wxMSW rich text control without recreating it, which lost its focus, selection, and styles.
 - `27563-msw-native-accessible-name.patch` names a wxMSW control that has an accessible object of its own, such as a rich text control, a hyperlink, or a calendar, through MSAA's dynamic annotation, so the name no longer replaces that object, which lost a rich text control's role and value and the others' children.
+- `27564-msw-richedit-modified.patch` keeps a wxMSW rich text control from reporting itself modified when it's created, or when its font or text color is set, and a wxGTK multi-line one when its font is set.
+- `27566-msw-tooltip-delays.patch` keeps the tooltip autopop and reshow delays wxMSW is given before any window has a tooltip.
 
 To add one, make the fix on a branch of a wxWidgets fork from its `master`, open the pull request, and export the commit with `git format-patch -1 <branch> --stdout --no-signature` to `<pull request number>-<branch>.patch` here, without the author's email. Check that it applies to the pinned wxWidgets with `git -C native/wxWidgets apply --check`, and list it above.
 

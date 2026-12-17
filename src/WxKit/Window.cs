@@ -48,10 +48,58 @@ public unsafe partial class Window {
 	/// dialog that is shown modally is closed, as if canceled, and destroyed once it has. Wraps
 	/// Destroy.
 	/// </summary>
+	/// <remarks>
+	/// Once wxWidgets is destroying the window or its parent, as while <see cref="Destroying"/> is
+	/// raised, it does nothing and returns false: wxWidgets destroys the window anyway, and
+	/// destroying it again would free it twice.
+	/// </remarks>
 	public bool Destroy() {
 		if (this is Dialog dialog && dialog.DestroyOnceClosed()) return true;
+		if (IsBeingDeleted) return false;
 		TakeFromParent();
 		return WxKitNative.WindowDestroy(Native) != 0;
+	}
+
+	private EventHandler? _destroying;
+	private bool _destroyingBound;
+
+	/// <summary>
+	/// Raised once, as wxWidgets begins to destroy the window, while it and its native window,
+	/// <see cref="NativeHandle"/>, still exist: when it is destroyed, or its parent is, as a frame is
+	/// when it closes. A parent raises it before its children, and every window raises it before
+	/// <see cref="EvtHandler.Disposed"/>. Wraps wxEVT_DESTROY, for this window alone, though wxWidgets
+	/// sends a child's on to its parent.
+	/// </summary>
+	/// <remarks>
+	/// A handler is for undoing what the application set on the native window, such as a property
+	/// a native API keeps for the handle, which is too late by <see cref="EvtHandler.Disposed"/>.
+	/// The window can still be read, but it is going: <see cref="Destroy"/> does nothing, and for a
+	/// top-level window, the members of the class derived from <see cref="TopLevelWindow"/> may
+	/// already be gone in wxWidgets, as its destructor has run.
+	/// </remarks>
+	public event EventHandler? Destroying {
+		add {
+			if (value is null) return;
+			if (!_destroyingBound) {
+				AddHandler(EventType.Destroying, StandardId.Any, StandardId.Any, OnDestroyEvent, this);
+				_destroyingBound = true;
+			}
+			_destroying += value;
+		}
+		remove {
+			if (IsDisposed) return;
+			Application.VerifyAccess();
+			_destroying -= value;
+		}
+	}
+
+	private void OnDestroyEvent(object? sender, CommandEventArgs e) {
+		// Left for the window's other handlers and its parent's, as wxWidgets sends it on.
+		e.Skip();
+		if (!ReferenceEquals(e.Source, this)) return;
+		EventHandler? destroying = _destroying;
+		_destroying = null;
+		destroying?.Invoke(this, EventArgs.Empty);
 	}
 
 	// wxWidgets leaves these with a child destroyed on its own, and a frame on Windows with its menu showing.

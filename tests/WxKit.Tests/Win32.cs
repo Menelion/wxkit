@@ -21,6 +21,11 @@ internal static partial class Win32 {
 	// GWLP_HINSTANCE
 	public static nint ModuleOf(Window window) => GetWindowLongPtr(window.NativeHandle, -6);
 
+	public static bool IsWindow(nint window) => IsWindowNative(window) != 0;
+
+	[LibraryImport("user32.dll", EntryPoint = "IsWindow")]
+	private static partial int IsWindowNative(nint window);
+
 	public static nint ExecutableModule => GetModuleHandle(null);
 
 	// WM_KEYDOWN, whose key code for a letter is its upper case.
@@ -52,6 +57,20 @@ internal static partial class Win32 {
 
 	// LB_SETCARETINDEX
 	public static void SetCaretIndexOf(ListBox list, int index) => SendMessage(list.NativeHandle, 0x019E, index, 0);
+
+	// TTM_GETDELAYTIME of each of this thread's tooltip controls: TTDT_INITIAL, TTDT_AUTOPOP, and TTDT_RESHOW.
+	public static IEnumerable<(int Delay, int Duration, int Reshow)> ToolTipDelays() {
+		uint thread = GetCurrentThreadId();
+		for (nint window = FindWindowEx(0, 0, "tooltips_class32", null); window != 0; window = FindWindowEx(0, window, "tooltips_class32", null)) {
+			if (GetWindowThreadProcessId(window, out _) == thread) yield return ((int)SendMessage(window, 0x0415, 3, 0), (int)SendMessage(window, 0x0415, 2, 0), (int)SendMessage(window, 0x0415, 1, 0));
+		}
+	}
+
+	[LibraryImport("kernel32.dll", EntryPoint = "GetCurrentThreadId")]
+	private static partial uint GetCurrentThreadId();
+
+	[LibraryImport("user32.dll", EntryPoint = "GetWindowThreadProcessId")]
+	private static partial uint GetWindowThreadProcessId(nint window, out uint process);
 
 	[LibraryImport("user32.dll", EntryPoint = "FindWindowExW", StringMarshalling = StringMarshalling.Utf16)]
 	private static partial nint FindWindowEx(nint parent, nint after, string? className, string? windowName);

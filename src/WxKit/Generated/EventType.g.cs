@@ -439,6 +439,13 @@ public static unsafe partial class EventType {
 		public static readonly EventType<DateEventArgs> Value = new(WxKitNative.EventTypeDateChanged(), static native => new DateEventArgs((WxkEvent*)native));
 	}
 
+	/// <summary>Wraps wxEVT_DESTROY.</summary>
+	public static EventType<CommandEventArgs> Destroying => DestroyingType.Value;
+
+	private static class DestroyingType {
+		public static readonly EventType<CommandEventArgs> Value = new(WxKitNative.EventTypeDestroy(), static native => new CommandEventArgs((WxkEvent*)native));
+	}
+
 	/// <summary>Wraps wxEVT_INIT_DIALOG.</summary>
 	public static EventType<InitDialogEventArgs> DialogInitializing => DialogInitializingType.Value;
 

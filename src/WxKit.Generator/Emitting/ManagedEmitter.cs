@@ -20,7 +20,7 @@ internal static class ManagedEmitter {
 
 	private static string Class(BoundClass bound) {
 		CodeWriter writer = Start();
-		Summary(writer, $"{Sentence(bound.Source.Brief)}Wraps {bound.CppName}.");
+		Summary(writer, $"{Sentence(bound.Tweak.ClassSummary ?? bound.Source.Brief)}Wraps {bound.CppName}.");
 		string baseList = bound.Base is not null ? " : " + bound.Base.Name : bound.Handle.IsOwned ? " : NativeObject" : string.Empty;
 		writer.Open(bound.Handle == HandleKind.Static ? $"public static unsafe partial class {bound.Name}" : $"public unsafe partial class {bound.Name}{baseList}");
 		bool first = true;

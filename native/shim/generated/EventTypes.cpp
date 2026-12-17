@@ -109,6 +109,10 @@ WXK_FUNCTION(int32_t) wxk_EventType_CursorRequested(void) noexcept {
 	return wxEVT_SET_CURSOR;
 }
 
+WXK_FUNCTION(int32_t) wxk_EventType_Destroy(void) noexcept {
+	return wxEVT_DESTROY;
+}
+
 WXK_FUNCTION(int32_t) wxk_EventType_DisplayChanged(void) noexcept {
 	return wxEVT_DISPLAY_CHANGED;
 }

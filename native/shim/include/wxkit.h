@@ -221,6 +221,28 @@ WXK_FUNCTION(wxk_Object*) wxk_XmlResource_LoadObject(wxk_Window* parent, const c
 WXK_FUNCTION(void) wxk_XmlResource_Forget(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_XmlResource_GetId(const char16_t* name, size_t nameLength) WXK_NOEXCEPT;
 
+// An icon bundle holds an icon in several sizes. The functions that return one return a copy, which
+// wxk_Object_Free frees, and GetIcon returns a copy of an icon in it.
+WXK_FUNCTION(wxk_Object*) wxk_IconBundle_FromFile(const char16_t* path, size_t pathLength, int32_t type) WXK_NOEXCEPT;
+WXK_FUNCTION(size_t) wxk_IconBundle_GetCount(wxk_Object* bundle) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_IconBundle_GetIcon(wxk_Object* bundle, size_t index) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_TopLevelWindow_GetIcons(wxk_Window* window) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_TopLevelWindow_SetIcons(wxk_Window* window, wxk_Object** icons, size_t count) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_ArtProvider_GetIconBundle(const char16_t* id, size_t idLength, const char16_t* client, size_t clientLength) WXK_NOEXCEPT;
+
+// The adaptor's callbacks get its userdata, and add is 1 for the add button and 0 for the remove
+// one. onFree runs when the control deletes the adaptor. SetAdaptor names the buttons Add and Remove.
+WXK_FUNCTION(void) wxk_AddRemoveCtrl_SetCallbacks(uint8_t (*can)(void* userdata, uint8_t add), void (*act)(void* userdata, uint8_t add), void (*onFree)(void* userdata)) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_AddRemoveCtrl_SetAdaptor(wxk_Window* control, wxk_Window* items, void* userdata) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_AddRemoveCtrl_SetButtonsToolTips(wxk_Window* control, const char16_t* add, size_t addLength, const char16_t* remove, size_t removeLength) WXK_NOEXCEPT;
+
+// GetUnavailableReason returns null when the store can be used. Save, Load, and Delete set error to
+// what wxWidgets logged when they fail for a reason other than nothing being saved.
+WXK_FUNCTION(wxk_String*) wxk_SecretStore_GetUnavailableReason(void) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_SecretStore_Save(const char16_t* service, size_t serviceLength, const char16_t* user, size_t userLength, const char16_t* secret, size_t secretLength, wxk_String** error) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_SecretStore_Load(const char16_t* service, size_t serviceLength, wxk_String** user, wxk_String** secret, wxk_String** error) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_SecretStore_Delete(const char16_t* service, size_t serviceLength, wxk_String** error) WXK_NOEXCEPT;
+
 WXK_FUNCTION(wxk_String*) wxk_Version_GetString(void) WXK_NOEXCEPT;
 
 // onDestroy(userdata) runs after the handler's destructor and the release of its bindings.

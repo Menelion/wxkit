@@ -8,6 +8,7 @@ internal static unsafe partial class ObjectRegistry {
 	// The managed class to wrap each wxWidgets class in, for objects WxKit did not create.
 	private static readonly Dictionary<string, Func<nint, EvtHandler>> Factories = new(StringComparer.Ordinal) {
 		["wxActivityIndicator"] = static native => new ActivityIndicator((WxkWindow*)native),
+		["wxAddRemoveCtrl"] = static native => new AddRemoveCtrl((WxkWindow*)native),
 		["wxAnyButton"] = static native => new AnyButton((WxkWindow*)native),
 		["wxBannerWindow"] = static native => new BannerWindow((WxkWindow*)native),
 		["wxBitmapButton"] = static native => new BitmapButton((WxkWindow*)native),

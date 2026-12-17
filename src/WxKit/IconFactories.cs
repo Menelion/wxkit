@@ -21,6 +21,22 @@ public unsafe partial class Icon {
 		return null;
 	}
 
+	/// <summary>
+	/// Loads every icon in a file, such as each size an ICO file holds, and returns none if it could
+	/// not, such as when the file is missing or is not an icon. ICO, CUR, and ANI files can always be
+	/// read, and other formats once their handler is added, such as with <see cref="Image.AddPngHandler"/>.
+	/// </summary>
+	/// <param name="fileName">The file's path.</param>
+	/// <param name="type">The format, or null to tell it from the file.</param>
+	public static IReadOnlyList<Icon> AllFromFile(string fileName, BitmapType? type = null) {
+		ArgumentNullException.ThrowIfNull(fileName);
+		Application.VerifyAccess();
+		WxKitNative.ImageAddIconHandler();
+		WxkObject* bundle;
+		using (QuietLog.Start()) fixed (char* characters = fileName) bundle = WxKitNative.IconBundleFromFile(characters, NativeString.Length(fileName), (int)(type ?? BitmapType.Any));
+		return IconBundle.Take(bundle);
+	}
+
 	/// <summary>Makes an icon from a bitmap, such as one drawn or loaded from a PNG file.</summary>
 	public static Icon FromBitmap(Bitmap bitmap) {
 		ArgumentNullException.ThrowIfNull(bitmap);

@@ -47,6 +47,10 @@ WXK_FUNCTION(void) wxk_ActivityIndicator_Start(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ActivityIndicator_Stop(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ActivityIndicator_IsRunning(wxk_Window* self) WXK_NOEXCEPT;
 
+// wxAddRemoveCtrl
+
+WXK_FUNCTION(wxk_Window*) wxk_AddRemoveCtrl_new(wxk_Window* parent, int32_t id, wxk_Point position, wxk_Size size, int64_t style) WXK_NOEXCEPT;
+
 // wxAnyButton
 
 WXK_FUNCTION(void) wxk_AnyButton_SetBitmap(wxk_Window* self, const wxk_Object* bitmap, int32_t direction) WXK_NOEXCEPT;
@@ -3567,6 +3571,14 @@ WXK_FUNCTION(wxk_Object*) wxk_ToolBarToolBase_GetNormalBitmap(wxk_ToolBarTool* s
 WXK_FUNCTION(wxk_Object*) wxk_ToolBarToolBase_GetDisabledBitmap(wxk_ToolBarTool* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_ToolBarToolBase_GetLabel(wxk_ToolBarTool* self) WXK_NOEXCEPT;
 
+// wxToolTip
+
+WXK_FUNCTION(void) wxk_ToolTip_Enable(uint8_t enabled) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ToolTip_SetAutoPop(int64_t duration) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ToolTip_SetDelay(int64_t delay) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ToolTip_SetMaxWidth(int32_t width) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ToolTip_SetReshow(int64_t delay) WXK_NOEXCEPT;
+
 // wxToolbook
 
 WXK_FUNCTION(wxk_Window*) wxk_Toolbook_new(wxk_Window* parent, int32_t id, wxk_Point position, wxk_Size size, int64_t style) WXK_NOEXCEPT;
@@ -4218,6 +4230,7 @@ WXK_FUNCTION(int32_t) wxk_EventType_DataViewItemExpanding(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_DataViewItemValueChanged(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_DataViewSelectionChanged(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_DateChanged(void) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_EventType_Destroy(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_DirPickerChanged(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_DisplayChanged(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_DpiChanged(void) WXK_NOEXCEPT;
