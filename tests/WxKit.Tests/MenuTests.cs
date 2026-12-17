@@ -71,6 +71,46 @@ public class MenuTests {
 	});
 
 	[Fact]
+	public Task SaysWhatKindAnItemIs() => Gui.WithFrame(frame => {
+		Menu view = new();
+		MenuItem normal = view.Append(StandardId.Any, "&Refresh");
+		MenuItem check = view.Append(StandardId.Any, "&Word wrap", kind: MenuItemKind.Check);
+		MenuItem small = view.Append(StandardId.Any, "&Small", kind: MenuItemKind.Radio);
+		MenuItem large = view.Append(StandardId.Any, "&Large", kind: MenuItemKind.Radio);
+		MenuItem separator = view.AppendSeparator();
+		MenuItem separatorById = view.Append(StandardId.Separator);
+		MenuItem submenu = view.AppendSubMenu(new Menu(), "&Zoom");
+		(MenuItem Item, MenuItemKind Kind, bool IsCheckable, bool IsRadio, bool IsSeparator)[] expected = [
+			(normal, MenuItemKind.Normal, false, false, false),
+			(check, MenuItemKind.Check, true, false, false),
+			(small, MenuItemKind.Radio, true, true, false),
+			(large, MenuItemKind.Radio, true, true, false),
+			(separator, MenuItemKind.Separator, false, false, true),
+			(separatorById, MenuItemKind.Separator, false, false, true),
+			(submenu, MenuItemKind.Normal, false, false, false),
+		];
+		void AssertKinds() {
+			foreach ((MenuItem item, MenuItemKind kind, bool isCheckable, bool isRadio, bool isSeparator) in expected) {
+				Assert.Equal(kind, item.Kind);
+				Assert.Equal(isCheckable, item.IsCheckable);
+				Assert.Equal(isRadio, item.IsRadio);
+				Assert.Equal(isSeparator, item.IsSeparator);
+			}
+		}
+		AssertKinds();
+		MenuBar bar = new();
+		bar.Append(view, "&View");
+		frame.MenuBar = bar;
+		AssertKinds();
+		Assert.Equal(MenuItemKind.Radio, bar.FindItem(large.Id)!.Kind);
+		frame.MenuBar = new MenuBar();
+		Assert.True(view.IsDisposed);
+		Assert.Throws<ObjectDisposedException>(() => check.Kind);
+		Assert.Throws<ObjectDisposedException>(() => check.IsCheckable);
+		Assert.Throws<ObjectDisposedException>(() => small.IsRadio);
+	});
+
+	[Fact]
 	public Task EnablesChecksAndRelabelsItems() => Gui.WithFrame(frame => {
 		Menu menu = new();
 		MenuItem open = menu.Append(StandardId.Any, "&Open	Ctrl+O");
