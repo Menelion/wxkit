@@ -279,6 +279,13 @@ public class BinderTests {
 	}
 
 	[Fact]
+	public void DescribesAClassAsTheTweakSays() {
+		BindingResult result = Bind(static tweaks => tweaks.Class("wxButton").Describe("A button the user presses."));
+		string button = Emitting.ManagedEmitter.Files(result).Single(static file => file.FileName == "Button.g.cs").Text;
+		Assert.Contains("/// <summary>A button the user presses. Wraps wxButton.</summary>", button, StringComparison.Ordinal);
+	}
+
+	[Fact]
 	public void ExportsTheBaseOfAnInternalDirectorOnlyWhenAsked() {
 		static string Shim(Action<ClassTweak> tweak) => Emitting.ShimEmitter.Files(Bind(tweaks => tweak(tweaks.Class("wxButton")))).Single(static file => file.FileName == "Button.cpp").Text;
 		Assert.DoesNotContain("wxk_Button_base_OnCount", Shim(static button => button.InternalDirector("OnCount")), StringComparison.Ordinal);

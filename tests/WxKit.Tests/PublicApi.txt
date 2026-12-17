@@ -9273,6 +9273,12 @@ sealed class WxKit.ToolBarTool
     string Label { get; }
     string LongHelp { get; set; }
     string ShortHelp { get; set; }
+static class WxKit.ToolTip
+    static void Enable(bool enabled)
+    static void SetAutoPop(TimeSpan duration)
+    static void SetDelay(TimeSpan delay)
+    static void SetMaxWidth(int width)
+    static void SetReshow(TimeSpan delay)
 class WxKit.Toolbook : BookCtrlBase
     Toolbook(Window parent, int id = -1, Point? position = null, Size? size = null, ToolbookStyle style = ToolbookStyle.None)
     ToolbookStyle Style { get; set; }

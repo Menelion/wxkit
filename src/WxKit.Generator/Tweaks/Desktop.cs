@@ -37,6 +37,22 @@ internal static class Desktop {
 			.IgnoreOverload("Play", "filename", "const wxString &")
 			.ParameterEnum("Play", "flags", "SoundFlags"));
 		tweaks.Class("wxPowerResource").StaticOnly();
+		tweaks.Class("wxToolTip", tip => tip
+			.StaticOnly()
+			.Describe("Settings for every tooltip of the application, which Window.ToolTipText gives a window. Windows applies them all, macOS only the delay, and GTK none.")
+			.ParameterName("Enable", "flag", "enabled")
+			.Summary("Enable", "Turns every tooltip on or off. Only Windows applies it.")
+			.ParameterMilliseconds("SetDelay", "msecs")
+			.ParameterName("SetDelay", "msecs", "delay")
+			.Summary("SetDelay", "Sets how long the pointer must rest on a window before its tooltip shows. Windows and macOS apply it.")
+			.ParameterMilliseconds("SetAutoPop", "msecs")
+			.ParameterName("SetAutoPop", "msecs", "duration")
+			.Summary("SetAutoPop", "Sets how long a tooltip stays shown. Only Windows applies it.")
+			.ParameterMilliseconds("SetReshow", "msecs")
+			.ParameterName("SetReshow", "msecs", "delay")
+			.Summary("SetReshow", "Sets how long the pointer must rest on another window, while a tooltip shows, before that window's shows. Only Windows applies it.")
+			.Guard("defined(__WXMSW__)", "SetMaxWidth")
+			.Summary("SetMaxWidth", "Sets the width, in pixels, at which the text of tooltips made after it wraps, -1 for none, or 0 for the system's. Only Windows applies it."));
 		tweaks.Functions("Desktop", "wx/utils.h", "wxBell", "wxLaunchDefaultBrowser", "wxLaunchDefaultApplication", "wxGetKeyState", "wxGetMousePosition");
 		tweaks.Functions("BusyCursor", "wx/utils.h", "wxBeginBusyCursor", "wxEndBusyCursor", "wxIsBusy");
 		tweaks.Class("wxDisplay", display => display.Plain().Only("wxDisplay", "GetCount", "GetFromPoint", "GetFromWindow", "GetGeometry", "GetClientArea", "GetName", "IsPrimary", "GetScaleFactor"));

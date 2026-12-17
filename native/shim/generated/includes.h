@@ -116,6 +116,7 @@
 #include <wx/timer.h>
 #include <wx/toolbar.h>
 #include <wx/toolbook.h>
+#include <wx/tooltip.h>
 #include <wx/toplevel.h>
 #include <wx/treebook.h>
 #include <wx/treectrl.h>

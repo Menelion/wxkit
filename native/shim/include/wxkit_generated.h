@@ -3571,6 +3571,14 @@ WXK_FUNCTION(wxk_Object*) wxk_ToolBarToolBase_GetNormalBitmap(wxk_ToolBarTool* s
 WXK_FUNCTION(wxk_Object*) wxk_ToolBarToolBase_GetDisabledBitmap(wxk_ToolBarTool* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_ToolBarToolBase_GetLabel(wxk_ToolBarTool* self) WXK_NOEXCEPT;
 
+// wxToolTip
+
+WXK_FUNCTION(void) wxk_ToolTip_Enable(uint8_t enabled) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ToolTip_SetAutoPop(int64_t duration) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ToolTip_SetDelay(int64_t delay) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ToolTip_SetMaxWidth(int32_t width) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ToolTip_SetReshow(int64_t delay) WXK_NOEXCEPT;
+
 // wxToolbook
 
 WXK_FUNCTION(wxk_Window*) wxk_Toolbook_new(wxk_Window* parent, int32_t id, wxk_Point position, wxk_Size size, int64_t style) WXK_NOEXCEPT;

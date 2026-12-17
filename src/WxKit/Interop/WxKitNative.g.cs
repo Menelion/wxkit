@@ -11947,6 +11947,26 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* ToolBarToolBaseGetLabel(WxkToolBarTool* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_ToolTip_Enable")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void ToolTipEnable(byte enabled);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ToolTip_SetAutoPop")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void ToolTipSetAutoPop(long duration);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ToolTip_SetDelay")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void ToolTipSetDelay(long delay);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ToolTip_SetMaxWidth")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void ToolTipSetMaxWidth(int width);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ToolTip_SetReshow")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void ToolTipSetReshow(long delay);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Toolbook_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* ToolbookNew(WxkWindow* parent, int id, Point position, Size size, long style);
