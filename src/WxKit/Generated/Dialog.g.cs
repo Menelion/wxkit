@@ -67,9 +67,6 @@ public unsafe partial class Dialog : TopLevelWindow {
 	/// <summary>Returns true if id is in the array of identifiers to be regarded as the main buttons for the non-scrolling area of a dialog.</summary>
 	public bool IsMainButtonId(int id) => WxKitNative.DialogIsMainButtonId(Native, id) != 0;
 
-	/// <summary>Shows an application-modal dialog.</summary>
-	public int ShowModal() => WxKitNative.DialogShowModal(Native);
-
 	private static WxkWindow* CreateNative(Window? parent, string title, int id, Point? position, Size? size, DialogStyle style) {
 		Application.VerifyAccess();
 		ArgumentNullException.ThrowIfNull(title);

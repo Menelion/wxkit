@@ -7,6 +7,37 @@ namespace WxKit;
 /// it closes.
 /// </remarks>
 public unsafe partial class Dialog : IDisposable {
+	private bool _isShowingModal;
+	private bool _isDestroyedOnceClosed;
+
+	/// <summary>
+	/// Shows the dialog, which the user has to close before going back to the application's other
+	/// windows, and returns what closed it, such as <see cref="StandardId.Ok"/>. Wraps ShowModal.
+	/// </summary>
+	public int ShowModal() {
+		bool wasShowingModal = _isShowingModal;
+		WxkWindow* native = Native;
+		_isShowingModal = true;
+		try {
+			return WxKitNative.DialogShowModal(native);
+		} finally {
+			EndShowingModal(wasShowingModal);
+		}
+	}
+
+	// The event loop in wxWidgets' ShowModal would delete the dialog under it.
+	internal bool DestroyOnceClosed() {
+		if (!_isShowingModal) return false;
+		_isDestroyedOnceClosed = true;
+		if (IsModal) EndModal(StandardId.Cancel);
+		return true;
+	}
+
+	private void EndShowingModal(bool wasShowingModal) {
+		_isShowingModal = wasShowingModal;
+		if (_isDestroyedOnceClosed && !wasShowingModal && !IsDisposed) Destroy();
+	}
+
 	/// <summary>
 	/// Shows the dialog modal to its parent window alone, which on macOS is a sheet, and returns at
 	/// once. The task ends when the dialog closes, with what it returned, such as
@@ -20,7 +51,13 @@ public unsafe partial class Dialog : IDisposable {
 			closed.TrySetResult(e.ReturnCode);
 		};
 		WindowModalClosed += handler;
-		WxKitNative.DialogShowWindowModal(Native);
+		bool wasShowingModal = _isShowingModal;
+		_isShowingModal = true;
+		try {
+			WxKitNative.DialogShowWindowModal(Native);
+		} finally {
+			EndShowingModal(wasShowingModal);
+		}
 		return closed.Task;
 	}
 
@@ -31,7 +68,7 @@ public unsafe partial class Dialog : IDisposable {
 	/// </summary>
 	public StdDialogButtonSizer CreateStdDialogButtonSizer(DialogButtons buttons) => new(WxKitNative.DialogCreateStdDialogButtonSizer(Native, (long)buttons));
 
-	/// <summary>Destroys the dialog, unless wxWidgets already has.</summary>
+	/// <summary>Destroys the dialog, unless wxWidgets already has, as <see cref="Window.Destroy"/> does.</summary>
 	public void Dispose() {
 		if (!IsDisposed) Destroy();
 		GC.SuppressFinalize(this);

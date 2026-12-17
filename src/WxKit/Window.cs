@@ -44,6 +44,13 @@ public unsafe partial class Window {
 	internal WxkWindow* Native => (WxkWindow*)Handle;
 
 	/// <summary>
+	/// Destroys the window, at once, or for a top-level window, once the event loop is idle. A
+	/// dialog that is shown modally is closed, as if canceled, and destroyed once it has. Wraps
+	/// Destroy.
+	/// </summary>
+	public bool Destroy() => this is Dialog dialog && dialog.DestroyOnceClosed() || WxKitNative.WindowDestroy(Native) != 0;
+
+	/// <summary>
 	/// Where the window is and how big, relative to its parent, or to the screen for a top-level
 	/// window. Setting it moves and sizes the window. Wraps GetRect and SetSize.
 	/// </summary>

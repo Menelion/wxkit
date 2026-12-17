@@ -166,6 +166,29 @@ public class DestroyedObjectTests {
 		Assert.Null(icon.Menu);
 	});
 
+	[Fact]
+	public Task ADialogDestroyedWhileModalCloses() => Gui.WithFrame(async frame => {
+		Dialog dialog = new(frame, "Modal");
+		bool destroyedWhileOpen = true;
+		Application.Post(() => {
+			dialog.Destroy();
+			dialog.Dispose();
+			destroyedWhileOpen = dialog.IsDisposed;
+		});
+		Assert.Equal(StandardId.Cancel, dialog.ShowModal());
+		Assert.False(destroyedWhileOpen);
+		await Gui.WaitUntil(() => dialog.IsDisposed);
+	});
+
+	[Fact]
+	public Task AWindowModalDialogDestroyedWhileOpenCloses() => Gui.WithFrame(async frame => {
+		Assert.SkipWhen(OperatingSystem.IsMacOS(), "Only macOS shows a window modal dialog without waiting for it.");
+		Dialog dialog = new(frame, "Window modal");
+		Application.Post(() => dialog.Destroy());
+		Assert.Equal(StandardId.Cancel, await dialog.ShowWindowModalAsync());
+		await Gui.WaitUntil(() => dialog.IsDisposed);
+	});
+
 	// What was freed is then something else, so using it shows.
 	private static void ReuseMemory(Window parent, int count = 200) {
 		for (int index = 0; index < count; index++) {

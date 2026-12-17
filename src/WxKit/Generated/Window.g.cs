@@ -635,9 +635,6 @@ public unsafe partial class Window : EvtHandler {
 	/// <summary>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.</summary>
 	public Size ConvertPixelsToDialog(Size size) => WxKitNative.WindowConvertPixelsToDialogSize(Native, size);
 
-	/// <summary>Destroys the window safely.</summary>
-	public bool Destroy() => WxKitNative.WindowDestroy(Native) != 0;
-
 	/// <summary>Destroys all children of a window.</summary>
 	public bool DestroyChildren() => WxKitNative.WindowDestroyChildren(Native) != 0;
 

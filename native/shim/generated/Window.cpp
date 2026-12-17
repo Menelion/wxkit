@@ -25,6 +25,10 @@ WXK_FUNCTION(void) wxk_Window_UnsetToolTip(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxWindow*>(wxk::Unwrap(self))->UnsetToolTip(); });
 }
 
+WXK_FUNCTION(uint8_t) wxk_Window_Destroy(wxk_Window* self) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxWindow*>(wxk::Unwrap(self))->Destroy()) ? 1 : 0; });
+}
+
 WXK_FUNCTION(void) wxk_Window_SetSizer(wxk_Window* self, wxk_Sizer* sizer, uint8_t deleteOld) noexcept {
 	wxk::Guard([&] { static_cast<wxWindow*>(wxk::Unwrap(self))->SetSizer(static_cast<wxSizer*>(wxk::Unwrap(sizer)), deleteOld != 0); });
 }
@@ -403,10 +407,6 @@ WXK_FUNCTION(uint8_t) wxk_Window_Validate(wxk_Window* self) noexcept {
 
 WXK_FUNCTION(uint8_t) wxk_Window_Close(wxk_Window* self, uint8_t force) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxWindow*>(wxk::Unwrap(self))->Close(force != 0)) ? 1 : 0; });
-}
-
-WXK_FUNCTION(uint8_t) wxk_Window_Destroy(wxk_Window* self) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxWindow*>(wxk::Unwrap(self))->Destroy()) ? 1 : 0; });
 }
 
 WXK_FUNCTION(void) wxk_Window_DragAcceptFiles(wxk_Window* self, uint8_t accept) noexcept {

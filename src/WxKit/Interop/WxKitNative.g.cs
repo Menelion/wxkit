@@ -2599,6 +2599,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* DialogNew(WxkWindow* parent, int id, char* title, nuint titleLength, Point position, Size size, long style);
 
+	[LibraryImport(Library, EntryPoint = "wxk_Dialog_ShowModal")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int DialogShowModal(WxkWindow* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Dialog_ShowWindowModal")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void DialogShowWindowModal(WxkWindow* self);
@@ -2614,10 +2618,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_Dialog_IsMainButtonId")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte DialogIsMainButtonId(WxkWindow* self, int id);
-
-	[LibraryImport(Library, EntryPoint = "wxk_Dialog_ShowModal")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int DialogShowModal(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Dialog_GetAffirmativeId")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -13063,6 +13063,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void WindowUnsetToolTip(WxkWindow* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_Window_Destroy")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte WindowDestroy(WxkWindow* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Window_SetSizer")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void WindowSetSizer(WxkWindow* self, WxkSizer* sizer, byte deleteOld);
@@ -13442,10 +13446,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_Window_Close")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte WindowClose(WxkWindow* self, byte force);
-
-	[LibraryImport(Library, EntryPoint = "wxk_Window_Destroy")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte WindowDestroy(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Window_DragAcceptFiles")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

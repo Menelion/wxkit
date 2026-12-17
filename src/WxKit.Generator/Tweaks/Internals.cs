@@ -204,7 +204,9 @@ internal static class Internals {
 		tweaks.Class("wxBitmap").Ignore("Create", "CreateScaled").Internal("CreateWithDIPSize", "CreateWithLogicalSize");
 		tweaks.Class("wxImage").Ignore("Create");
 		tweaks.Class("wxListCtrl").Internal("GetItem", "GetColumn");
-		tweaks.Class("wxDialog").Internal("ShowWindowModal");
+		tweaks.Class("wxDialog").Internal("ShowModal", "ShowWindowModal");
+		foreach (string dialog in (string[])["wxColourDialog", "wxDirDialog", "wxFileDialog", "wxFontDialog", "wxMessageDialog", "wxMultiChoiceDialog", "wxRichMessageDialog", "wxSingleChoiceDialog", "wxTextEntryDialog"]) tweaks.Class(dialog).Ignore("ShowModal");
+		tweaks.Class("wxWindow").Internal("Destroy");
 		tweaks.Class("wxDC").Internal("GetDeviceOrigin", "SetDeviceOrigin", "GetLogicalOrigin", "SetLogicalOrigin");
 		tweaks.Class("wxMemoryDC").Property("SelectedBitmap", "GetSelectedBitmap", "SelectObject");
 		tweaks.Class("wxListView").Property("FocusedItem", "GetFocusedItem", "Focus");
