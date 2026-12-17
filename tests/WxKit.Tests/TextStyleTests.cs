@@ -177,6 +177,7 @@ public class TextStyleTests {
 		Assert.Equal(text.PositionToCoords(lineTen).Y, caret.Y);
 		Assert.True(text.SetStyle(lineFifty, lineFifty + 7, new TextStyle { ForegroundColor = Red, Alignment = TextAlignment.Right }));
 		Assert.True(text.SetStyles([new(lineFiftyFive, lineFiftyFive + 4, new TextStyle { ForegroundColor = Blue }), new(lineFiftyFive + 5, lineFiftyFive + 7, new TextStyle { Alignment = TextAlignment.Center })]));
+		Assert.True(text.SetDefaultTabInterval(8));
 		AssertColor(Red, text.GetStyle(lineFifty + 1)!.ForegroundColor);
 		AssertColor(Blue, text.GetStyle(lineFiftyFive + 1)!.ForegroundColor);
 		Assert.Equal(top, Win32.FirstVisibleLine(text));
@@ -283,6 +284,70 @@ public class TextStyleTests {
 		Assert.Throws<ArgumentOutOfRangeException>(() => text.GetStyle(6));
 		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetStyle(0, 2, new TextStyle { FontSize = 0 }));
 		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetStyle(0, 2, new TextStyle { LeftIndent = double.NaN }));
+	});
+
+	[Fact]
+	public Task PutsATabStopEveryIntervalAlongTheWholeLine() => Gui.WithFrame(frame => {
+		Assert.SkipWhen(OperatingSystem.IsMacOS(), "macOS doesn't set a default tab interval yet.");
+		// More tabs than the 32 stops Windows keeps for a paragraph.
+		TextCtrl text = new(frame, $"\tx\n{new string('\t', 40)}y", size: new Size(400, 120), style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.DontWrap);
+		frame.Show();
+		Assert.True(text.SetDefaultTabInterval(5));
+		int lineOne = text.PositionFromColumnAndLine(0, 1);
+		int one = text.PositionToCoords(1).X - text.PositionToCoords(0).X;
+		int forty = text.PositionToCoords(lineOne + 40).X - text.PositionToCoords(lineOne).X;
+		Assert.True(one > 0);
+		Assert.InRange(forty, 39 * one, 41 * one);
+		Assert.True(text.SetDefaultTabInterval(10));
+		int two = text.PositionToCoords(1).X - text.PositionToCoords(0).X;
+		Assert.InRange(two, 2 * one - 2, 2 * one + 2);
+	});
+
+	[Fact]
+	public Task LinesATabUpWithSpacesOfItsWidth() => Gui.WithFrame(frame => {
+		Assert.SkipWhen(OperatingSystem.IsMacOS(), "macOS doesn't set a default tab interval yet.");
+		TextCtrl text = new(frame, size: new Size(400, 120), style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.DontWrap);
+		text.Font = new Font(10, FontFamily.Teletype, FontStyle.Normal, FontWeight.Normal);
+		text.ChangeValue("\t\tx\n        x");
+		frame.Show();
+		double millimeters = text.GetTextExtent("    ").Width * 25.4 / text.Dpi.Width;
+		Assert.True(text.SetDefaultTabInterval(millimeters));
+		int lineOne = text.PositionFromColumnAndLine(0, 1);
+		Assert.InRange(text.PositionToCoords(2).X, text.PositionToCoords(lineOne + 8).X - 1, text.PositionToCoords(lineOne + 8).X + 1);
+	});
+
+	[Fact]
+	public Task KeepsATabIntervalOutOfTheUndoHistoryAndTheModifiedFlag() => Gui.WithFrame(frame => {
+		Assert.SkipWhen(OperatingSystem.IsMacOS(), "macOS doesn't set a default tab interval yet.");
+		TextCtrl text = RichText(frame, "");
+		text.ChangeValue("some\ttabbed\ttext");
+		frame.Show();
+		text.EmptyUndoBuffer();
+		text.DiscardEdits();
+		text.SetSelection(5, 11);
+		int changes = 0;
+		text.TextChanged += (_, _) => changes++;
+		Assert.True(text.SetDefaultTabInterval(20));
+		Assert.False(text.CanUndo);
+		Assert.False(text.IsModified);
+		Assert.Equal(0, changes);
+		Assert.Equal(5, text.SelectionStart);
+		Assert.Equal(6, text.SelectionLength);
+		Assert.Equal("some\ttabbed\ttext", text.Value);
+		text.MarkDirty();
+		Assert.True(text.SetDefaultTabInterval(10));
+		Assert.True(text.IsModified);
+	});
+
+	[Fact]
+	public Task RefusesATabIntervalThatIsNotMoreThanZero() => Gui.WithFrame(frame => {
+		TextCtrl text = RichText(frame, "a\tb");
+		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetDefaultTabInterval(0));
+		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetDefaultTabInterval(-5));
+		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetDefaultTabInterval(double.NaN));
+		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetDefaultTabInterval(double.PositiveInfinity));
+		Assert.Equal(!OperatingSystem.IsMacOS(), text.SetDefaultTabInterval(10));
+		Assert.False(new TextCtrl(frame, "a\tb").SetDefaultTabInterval(10));
 	});
 
 	[Fact]

@@ -343,6 +343,33 @@ public unsafe partial class TextCtrl {
 		}
 	}
 
+	/// <summary>
+	/// Puts a tab stop every <paramref name="millimeters"/> along every line of the text, however far
+	/// right it goes, for a tab width that holds throughout, as a code editor needs. A paragraph's own
+	/// <see cref="TextStyle.Tabs"/> can't stand in for it, since Windows keeps at most 32 of them.
+	/// Returns false when the control can't set it.
+	/// </summary>
+	/// <remarks>
+	/// <para>
+	/// Only a multi-line control sets it, and on Windows only one made with <see cref="TextCtrlStyle.Rich2"/>.
+	/// It goes into neither the undo history nor <see cref="IsModified"/>, the selection and the scroll
+	/// position stay as they are, and <see cref="TextChanged"/> isn't raised.
+	/// </para>
+	/// <para>
+	/// On Windows, a paragraph with tabs of its own has those first, and these after its last. On
+	/// Linux, such a paragraph has only its own, the last distance between them repeated. A
+	/// millimeter is measured as the font's points are, so a width measured in the control's font,
+	/// such as four spaces' with <see cref="Window.GetTextExtent"/>, is that width in pixels times
+	/// 25.4 over <see cref="Window.Dpi"/>. macOS doesn't set it yet, and returns false.
+	/// </para>
+	/// </remarks>
+	/// <exception cref="ArgumentOutOfRangeException"><paramref name="millimeters"/> isn't a finite number more than 0.</exception>
+	public bool SetDefaultTabInterval(double millimeters) {
+		WxkWindow* native = Native;
+		if (!double.IsFinite(millimeters) || millimeters <= 0) throw new ArgumentOutOfRangeException(nameof(millimeters), millimeters, "A tab interval must be a finite number of millimeters, more than 0.");
+		return WxKitNative.TextCtrlSetDefaultTabInterval(native, millimeters) != 0;
+	}
+
 	private static TextStyle? ReadStyle(WxkWindow* native, int position) {
 		WxkTextStyle style;
 		WxkString* face;

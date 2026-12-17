@@ -8975,6 +8975,7 @@ class WxKit.TextCtrl : Control
     bool LoadFile(string fileName, TextFileType fileType = TextFileType.Any)
     bool SaveFile(string fileName = "", TextFileType fileType = TextFileType.Any)
     bool SetDefaultStyle(TextStyle style)
+    bool SetDefaultTabInterval(double millimeters)
     bool SetMargins(int left, int top = -1)
     bool SetStyle(int start, int end, TextStyle style)
     bool SetStyles(IEnumerable<TextStyleRange> ranges)
