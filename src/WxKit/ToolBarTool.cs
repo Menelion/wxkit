@@ -78,6 +78,17 @@ public sealed unsafe partial class ToolBarTool {
 }
 
 public unsafe partial class ToolBar {
+	/// <summary>
+	/// Sets the menu a drop-down tool opens, which the toolbar then owns, in place of one it had,
+	/// which is destroyed. Returns whether it could. Wraps SetDropdownMenu.
+	/// </summary>
+	public bool SetDropdownMenu(int id, Menu menu) {
+		ArgumentNullException.ThrowIfNull(menu);
+		if (WxKitNative.ToolBarSetDropdownMenu(Native, id, menu.Unowned) == 0) return false;
+		menu.SetBelongsToWindow();
+		return true;
+	}
+
 	private Dictionary<nint, ToolBarTool>? _tools;
 
 	/// <summary>Deletes the first tool with the id, which is then destroyed. Returns false when there is none.</summary>

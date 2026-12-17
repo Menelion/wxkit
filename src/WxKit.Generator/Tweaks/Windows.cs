@@ -102,7 +102,7 @@ internal static class Windows {
 			.ParameterEnum("CreateStatusBar", "style", "StatusBarStyle"));
 		tweaks.Class("wxPanel");
 		tweaks.Class("wxMenuBar", menuBar => menuBar
-			.Internal("FindItem")
+			.Internal("FindItem", "Append", "Insert", "Replace")
 			.Ignore("IsChecked", "Check", "IsEnabled", "Enable", "GetLabel", "SetLabel", "GetHelpString", "SetHelpString"));
 		tweaks.TemplateInstance("wxScrolled", "wxScrolledWindow", "wxPanel");
 		tweaks.Class("wxScrolledWindow", scrolled => scrolled

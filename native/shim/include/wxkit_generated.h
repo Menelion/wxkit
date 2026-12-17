@@ -1715,8 +1715,10 @@ WXK_FUNCTION(uint8_t) wxk_Menu_IsAttached(wxk_Menu* self) WXK_NOEXCEPT;
 // wxMenuBar
 
 WXK_FUNCTION(wxk_Window*) wxk_MenuBar_new(int64_t style) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_MenuItem*) wxk_MenuBar_FindItem(wxk_Window* self, int32_t id) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_MenuBar_Append(wxk_Window* self, wxk_Menu* menu, const char16_t* title, size_t titleLength) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_MenuItem*) wxk_MenuBar_FindItem(wxk_Window* self, int32_t id) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_MenuBar_Insert(wxk_Window* self, size_t position, wxk_Menu* menu, const char16_t* title, size_t titleLength) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Menu*) wxk_MenuBar_Replace(wxk_Window* self, size_t position, wxk_Menu* menu, const char16_t* title, size_t titleLength) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_MenuBar_IsEnabledTop(wxk_Window* self, size_t position) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_MenuBar_EnableTop(wxk_Window* self, size_t position, uint8_t enable) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_MenuBar_FindMenu(wxk_Window* self, const char16_t* title, size_t titleLength) WXK_NOEXCEPT;
@@ -1724,9 +1726,7 @@ WXK_FUNCTION(int32_t) wxk_MenuBar_FindMenuItem(wxk_Window* self, const char16_t*
 WXK_FUNCTION(wxk_Menu*) wxk_MenuBar_GetMenu(wxk_Window* self, size_t menuIndex) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_MenuBar_GetMenuLabel(wxk_Window* self, size_t position) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_MenuBar_GetMenuLabelText(wxk_Window* self, size_t position) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_MenuBar_Insert(wxk_Window* self, size_t position, wxk_Menu* menu, const char16_t* title, size_t titleLength) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Menu*) wxk_MenuBar_Remove(wxk_Window* self, size_t position) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_Menu*) wxk_MenuBar_Replace(wxk_Window* self, size_t position, wxk_Menu* menu, const char16_t* title, size_t titleLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_MenuBar_SetMenuLabel(wxk_Window* self, size_t position, const char16_t* label, size_t labelLength) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Window*) wxk_MenuBar_MacGetCommonMenuBar(void) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_MenuBar_MacSetCommonMenuBar(wxk_Window* menuBar) WXK_NOEXCEPT;
@@ -3511,6 +3511,7 @@ WXK_FUNCTION(uint8_t) wxk_ToolBar_GetToolEnabled(wxk_Window* self, int32_t toolI
 WXK_FUNCTION(wxk_String*) wxk_ToolBar_GetToolLongHelp(wxk_Window* self, int32_t toolId) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_ToolBar_GetToolShortHelp(wxk_Window* self, int32_t toolId) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ToolBar_GetToolState(wxk_Window* self, int32_t toolId) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_ToolBar_SetDropdownMenu(wxk_Window* self, int32_t id, wxk_Menu* menu) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ToolBar_SetToolLongHelp(wxk_Window* self, int32_t toolId, const char16_t* helpString, size_t helpStringLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ToolBar_SetToolShortHelp(wxk_Window* self, int32_t toolId, const char16_t* helpString, size_t helpStringLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ToolBar_ToggleTool(wxk_Window* self, int32_t toolId, uint8_t toggle) WXK_NOEXCEPT;
@@ -3530,7 +3531,6 @@ WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_InsertControl(wxk_Window* self, size_
 WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_InsertSeparator(wxk_Window* self, size_t position) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_InsertStretchableSpace(wxk_Window* self, size_t position) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ToolBar_Realize(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ToolBar_SetDropdownMenu(wxk_Window* self, int32_t id, wxk_Menu* menu) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ToolBar_SetToolDisabledBitmap(wxk_Window* self, int32_t id, const wxk_Object* bitmap) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ToolBar_SetToolNormalBitmap(wxk_Window* self, int32_t id, const wxk_Object* bitmap) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_ToolBar_GetMargins(wxk_Window* self) WXK_NOEXCEPT;

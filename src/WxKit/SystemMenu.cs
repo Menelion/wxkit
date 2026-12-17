@@ -19,7 +19,13 @@ public unsafe partial class TopLevelWindow {
 	/// }
 	/// </code>
 	/// </example>
-	public Menu? SystemMenu => ObjectRegistry.Wrap<Menu>(WxKitNative.TopLevelWindowMSWGetSystemMenu(Native));
+	public Menu? SystemMenu {
+		get {
+			Menu? menu = ObjectRegistry.Wrap<Menu>(WxKitNative.TopLevelWindowMSWGetSystemMenu(Native));
+			menu?.SetBelongsToWindow();
+			return menu;
+		}
+	}
 
 	/// <summary>
 	/// An id for an item of a <see cref="SystemMenu"/>: the <paramref name="number"/>th multiple of

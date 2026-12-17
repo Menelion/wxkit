@@ -5535,13 +5535,21 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* MenuBarNew(long style);
 
+	[LibraryImport(Library, EntryPoint = "wxk_MenuBar_Append")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte MenuBarAppend(WxkWindow* self, WxkMenu* menu, char* title, nuint titleLength);
+
 	[LibraryImport(Library, EntryPoint = "wxk_MenuBar_FindItem")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkMenuItem* MenuBarFindItem(WxkWindow* self, int id);
 
-	[LibraryImport(Library, EntryPoint = "wxk_MenuBar_Append")]
+	[LibraryImport(Library, EntryPoint = "wxk_MenuBar_Insert")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte MenuBarAppend(WxkWindow* self, WxkMenu* menu, char* title, nuint titleLength);
+	public static partial byte MenuBarInsert(WxkWindow* self, nuint position, WxkMenu* menu, char* title, nuint titleLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_MenuBar_Replace")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkMenu* MenuBarReplace(WxkWindow* self, nuint position, WxkMenu* menu, char* title, nuint titleLength);
 
 	[LibraryImport(Library, EntryPoint = "wxk_MenuBar_IsEnabledTop")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -5571,17 +5579,9 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* MenuBarGetMenuLabelText(WxkWindow* self, nuint position);
 
-	[LibraryImport(Library, EntryPoint = "wxk_MenuBar_Insert")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte MenuBarInsert(WxkWindow* self, nuint position, WxkMenu* menu, char* title, nuint titleLength);
-
 	[LibraryImport(Library, EntryPoint = "wxk_MenuBar_Remove")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkMenu* MenuBarRemove(WxkWindow* self, nuint position);
-
-	[LibraryImport(Library, EntryPoint = "wxk_MenuBar_Replace")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkMenu* MenuBarReplace(WxkWindow* self, nuint position, WxkMenu* menu, char* title, nuint titleLength);
 
 	[LibraryImport(Library, EntryPoint = "wxk_MenuBar_SetMenuLabel")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -11747,6 +11747,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ToolBarGetToolState(WxkWindow* self, int toolId);
 
+	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_SetDropdownMenu")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte ToolBarSetDropdownMenu(WxkWindow* self, int id, WxkMenu* menu);
+
 	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_SetToolLongHelp")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void ToolBarSetToolLongHelp(WxkWindow* self, int toolId, char* helpString, nuint helpStringLength);
@@ -11822,10 +11826,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_Realize")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ToolBarRealize(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_SetDropdownMenu")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ToolBarSetDropdownMenu(WxkWindow* self, int id, WxkMenu* menu);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_SetToolDisabledBitmap")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

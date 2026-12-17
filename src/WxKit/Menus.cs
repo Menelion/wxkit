@@ -5,11 +5,13 @@ namespace WxKit;
 /// <summary>
 /// A menu, on a menu bar or inside another menu, or shown on its own by
 /// <see cref="Window.PopupMenu(Menu, Point?)"/>. Wraps wxMenu. A menu bar or a menu owns a menu
-/// appended to it, and destroys it. A menu on neither is the application's, to dispose.
+/// appended to it, and destroys it, as a toolbar does a menu one of its tools drops down, so a
+/// menu can only be on one of them. A menu on none is the application's, to dispose.
 /// </summary>
 public sealed unsafe class Menu : EvtHandler, IDisposable {
 	// Never pruned: only a FileHistory removes items, and MenuItem checks for that.
 	private readonly Dictionary<nint, MenuItem> _items = [];
+	private bool _belongsToWindow;
 
 	/// <summary>Creates an empty menu, to append items to.</summary>
 	public Menu() : base(Create()) {
@@ -42,9 +44,12 @@ public sealed unsafe class Menu : EvtHandler, IDisposable {
 		ArgumentNullException.ThrowIfNull(submenu);
 		ArgumentNullException.ThrowIfNull(text);
 		ArgumentNullException.ThrowIfNull(help);
+		for (Menu? menu = this; menu is not null; menu = ObjectRegistry.Wrap<Menu>(WxKitNative.MenuGetParent(menu.Native))) {
+			if (menu == submenu) throw new ArgumentException("A menu cannot contain itself.", nameof(submenu));
+		}
 		fixed (char* itemText = text)
 		fixed (char* helpText = help) {
-			return Item(WxKitNative.MenuAppendSubMenu(Native, submenu.Native, itemText, NativeString.Length(text), helpText, NativeString.Length(help)));
+			return Item(WxKitNative.MenuAppendSubMenu(Native, submenu.Unowned, itemText, NativeString.Length(text), helpText, NativeString.Length(help)));
 		}
 	}
 
@@ -91,14 +96,22 @@ public sealed unsafe class Menu : EvtHandler, IDisposable {
 
 	private MenuItem ItemOf(WxkMenuItem* native) => (ObjectRegistry.Wrap<Menu>(WxKitNative.MenuItemGetMenu(native)) ?? this).Item(native);
 
+	private bool IsOwned => _belongsToWindow || WxKitNative.MenuIsAttached(Native) != 0 || WxKitNative.MenuGetParent(Native) is not null;
+
+	// For what is about to own the menu: wxWidgets would let two own it, and destroy it twice.
+	internal WxkMenu* Unowned => !IsOwned ? Native : throw new InvalidOperationException("The menu already belongs to a menu bar, another menu, or a window.");
+
+	// A toolbar and a window's system menu don't show in the native menu.
+	internal void SetBelongsToWindow() => _belongsToWindow = true;
+
 	/// <summary>
-	/// Frees the menu, if it is on no menu bar and in no menu, such as one made to pop up. A menu
-	/// that is on one stays, since its owner destroys it.
+	/// Frees the menu, if nothing owns it, such as one made to pop up. A menu on a menu bar, in
+	/// another menu, or a window's own stays, since its owner destroys it.
 	/// </summary>
 	public void Dispose() {
 		if (IsDisposed) return;
 		Application.VerifyAccess();
-		if (WxKitNative.MenuIsAttached(Native) != 0 || WxKitNative.MenuGetParent(Native) is not null) return;
+		if (IsOwned) return;
 		WxKitNative.ObjectFree((WxkObject*)Native);
 	}
 
@@ -183,6 +196,30 @@ public sealed unsafe class MenuItem {
 }
 
 public unsafe partial class MenuBar {
+	/// <summary>Adds a menu after the others, which the menu bar then owns. Wraps Append.</summary>
+	public bool Append(Menu menu, string title) {
+		ArgumentNullException.ThrowIfNull(menu);
+		ArgumentNullException.ThrowIfNull(title);
+		fixed (char* text = title) return WxKitNative.MenuBarAppend(Native, menu.Unowned, text, NativeString.Length(title)) != 0;
+	}
+
+	/// <summary>Adds a menu at <paramref name="position"/>, which the menu bar then owns. Wraps Insert.</summary>
+	public bool Insert(int position, Menu menu, string title) {
+		ArgumentNullException.ThrowIfNull(menu);
+		ArgumentNullException.ThrowIfNull(title);
+		fixed (char* text = title) return WxKitNative.MenuBarInsert(Native, checked((nuint)position), menu.Unowned, text, NativeString.Length(title)) != 0;
+	}
+
+	/// <summary>
+	/// Puts a menu in place of the one at <paramref name="position"/>, and returns the replaced one,
+	/// which is then the application's, to dispose. Wraps Replace.
+	/// </summary>
+	public Menu? Replace(int position, Menu menu, string title) {
+		ArgumentNullException.ThrowIfNull(menu);
+		ArgumentNullException.ThrowIfNull(title);
+		fixed (char* text = title) return ObjectRegistry.Wrap<Menu>(WxKitNative.MenuBarReplace(Native, checked((nuint)position), menu.Unowned, text, NativeString.Length(title)));
+	}
+
 	/// <summary>The item with an id, in any of the menu bar's menus, or null when there is none. Wraps FindItem.</summary>
 	public MenuItem? FindItem(int id) {
 		WxkMenuItem* found = WxKitNative.MenuBarFindItem(Native, id);

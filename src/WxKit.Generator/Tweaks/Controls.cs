@@ -115,7 +115,7 @@ internal static class Controls {
 		tweaks.Class("wxToolBar", toolBar => toolBar
 			.IgnoreEvent("EVT_MENU")
 			.Ignore("OnLeftClick", "OnMouseEnter")
-			.Internal("DeleteTool", "DeleteToolByPos", "ClearTools")
+			.Internal("DeleteTool", "DeleteToolByPos", "ClearTools", "SetDropdownMenu")
 			.Internal("GetToolEnabled", "EnableTool", "GetToolState", "ToggleTool", "GetToolShortHelp", "SetToolShortHelp", "GetToolLongHelp", "SetToolLongHelp")
 			.Ignore("CreateTool", "CreateSeparator", "RemoveTool", "GetToolClientData", "SetToolClientData")
 			.Rename("GetToolByPos", "GetToolByPosition")

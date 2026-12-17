@@ -38,15 +38,6 @@ public unsafe partial class MenuBar : Window {
 	/// <summary>Returns the Apple menu.</summary>
 	public Menu? OsxAppleMenu => ObjectRegistry.Wrap<Menu>(WxKitNative.MenuBarOSXGetAppleMenu(Native));
 
-	/// <summary>Adds the item to the end of the menu bar.</summary>
-	public bool Append(Menu menu, string title) {
-		ArgumentNullException.ThrowIfNull(menu);
-		ArgumentNullException.ThrowIfNull(title);
-		fixed (char* titleText = title) {
-			return WxKitNative.MenuBarAppend(Native, (WxkMenu*)menu.Native, titleText, NativeString.Length(title)) != 0;
-		}
-	}
-
 	/// <summary>Enables or disables a whole menu.</summary>
 	public void EnableTop(int position, bool enable) => WxKitNative.MenuBarEnableTop(Native, checked((nuint)position), enable ? (byte)1 : (byte)0);
 
@@ -77,29 +68,11 @@ public unsafe partial class MenuBar : Window {
 	/// <summary>Returns the label of a top-level menu.</summary>
 	public string GetMenuLabelText(int position) => NativeString.Take(WxKitNative.MenuBarGetMenuLabelText(Native, checked((nuint)position)));
 
-	/// <summary>Inserts the menu at the given position into the menu bar.</summary>
-	public bool Insert(int position, Menu menu, string title) {
-		ArgumentNullException.ThrowIfNull(menu);
-		ArgumentNullException.ThrowIfNull(title);
-		fixed (char* titleText = title) {
-			return WxKitNative.MenuBarInsert(Native, checked((nuint)position), (WxkMenu*)menu.Native, titleText, NativeString.Length(title)) != 0;
-		}
-	}
-
 	/// <summary>Returns true if the menu with the given index is enabled.</summary>
 	public bool IsEnabledTop(int position) => WxKitNative.MenuBarIsEnabledTop(Native, checked((nuint)position)) != 0;
 
 	/// <summary>Removes the menu from the menu bar and returns the menu object - the caller is responsible for deleting it.</summary>
 	public Menu? Remove(int position) => ObjectRegistry.Wrap<Menu>(WxKitNative.MenuBarRemove(Native, checked((nuint)position)));
-
-	/// <summary>Replaces the menu at the given position with another one.</summary>
-	public Menu? Replace(int position, Menu menu, string title) {
-		ArgumentNullException.ThrowIfNull(menu);
-		ArgumentNullException.ThrowIfNull(title);
-		fixed (char* titleText = title) {
-			return ObjectRegistry.Wrap<Menu>(WxKitNative.MenuBarReplace(Native, checked((nuint)position), (WxkMenu*)menu.Native, titleText, NativeString.Length(title)));
-		}
-	}
 
 	/// <summary>Sets the label of a top-level menu.</summary>
 	public void SetMenuLabel(int position, string label) {

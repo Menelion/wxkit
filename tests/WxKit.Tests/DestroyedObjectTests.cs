@@ -4,6 +4,9 @@ namespace WxKit.Tests;
 
 // Objects one side destroys while the other still uses them, most of which crashed the process.
 public class DestroyedObjectTests {
+	// wxITEM_DROPDOWN, which only XRC makes.
+	private const MenuItemKind DropDown = (MenuItemKind)3;
+
 	[Fact]
 	public Task AHandlerCanDestroyItsWindowAndSkip() => Gui.WithFrame(frame => {
 		Panel panel = new(frame);
@@ -71,6 +74,68 @@ public class DestroyedObjectTests {
 			Assert.Throws<ObjectDisposedException>(() => items[2].Label);
 		}
 		recent.Dispose();
+	});
+
+	[Fact]
+	public Task AMenuHasOneOwner() => Gui.WithFrame(frame => {
+		Menu menu = new();
+		menu.Append(StandardId.Any, "Item");
+		MenuBar bar = new();
+		MenuBar other = new();
+		Menu parent = new();
+		Assert.True(bar.Append(menu, "Menu"));
+		Assert.Throws<InvalidOperationException>(() => other.Append(menu, "Menu"));
+		Assert.Throws<InvalidOperationException>(() => other.Insert(0, menu, "Menu"));
+		Assert.Throws<InvalidOperationException>(() => parent.AppendSubMenu(menu, "Menu"));
+		Assert.Same(menu, bar.Remove(0));
+		parent.AppendSubMenu(menu, "Menu");
+		Assert.Throws<InvalidOperationException>(() => bar.Append(menu, "Menu"));
+		Assert.Throws<ArgumentException>(() => menu.AppendSubMenu(parent, "Cycle"));
+		Assert.Throws<ArgumentException>(() => parent.AppendSubMenu(parent, "Itself"));
+		parent.Dispose();
+		Assert.True(menu.IsDisposed);
+		bar.Destroy();
+		other.Destroy();
+	});
+
+	[Fact]
+	public Task AMenuBarHasOneFrame() => Gui.WithFrame(async frame => {
+		Frame second = new(null, "Second");
+		MenuBar bar = new();
+		bar.Append(new Menu(), "Menu");
+		frame.MenuBar = bar;
+		Assert.Throws<InvalidOperationException>(() => second.MenuBar = bar);
+		second.Destroy();
+		await Gui.WaitUntil(() => second.IsDisposed);
+		Assert.False(bar.IsDisposed);
+		Assert.Same(bar, frame.MenuBar);
+	});
+
+	[Fact]
+	public Task AToolBarOwnsADropDownMenu() => Gui.WithFrame(frame => {
+		using Bitmap picture = new(16, 16);
+		ToolBar toolBar = new(frame);
+		toolBar.AddTool(StandardId.Open, "Open", picture, kind: DropDown);
+		Menu menu = new();
+		menu.Append(StandardId.Any, "Item");
+		Assert.True(toolBar.SetDropdownMenu(StandardId.Open, menu));
+		menu.Dispose();
+		Assert.False(menu.IsDisposed);
+		Assert.Throws<InvalidOperationException>(() => toolBar.SetDropdownMenu(StandardId.Open, menu));
+		toolBar.Destroy();
+		Assert.True(menu.IsDisposed);
+	});
+
+	[Fact]
+	public Task AWindowOwnsItsSystemMenu() => Gui.Run(async () => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows has system menus.");
+		Frame frame = new(null, "System menu");
+		Menu menu = frame.SystemMenu!;
+		menu.Dispose();
+		Assert.False(menu.IsDisposed);
+		frame.Destroy();
+		await Gui.WaitUntil(() => frame.IsDisposed);
+		Assert.True(menu.IsDisposed);
 	});
 
 	// What was freed is then something else, so using it shows.

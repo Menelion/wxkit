@@ -8,12 +8,20 @@ WXK_FUNCTION(wxk_Window*) wxk_MenuBar_new(int64_t style) noexcept {
 	});
 }
 
+WXK_FUNCTION(uint8_t) wxk_MenuBar_Append(wxk_Window* self, wxk_Menu* menu, const char16_t* title, size_t titleLength) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxMenuBar*>(wxk::Unwrap(self))->Append(static_cast<wxMenu*>(wxk::Unwrap(menu)), wxk::FromUtf16(title, titleLength))) ? 1 : 0; });
+}
+
 WXK_FUNCTION(wxk_MenuItem*) wxk_MenuBar_FindItem(wxk_Window* self, int32_t id) noexcept {
 	return wxk::Guard<wxk_MenuItem*>(nullptr, [&]() -> wxk_MenuItem* { return wxk::Wrap(static_cast<wxMenuItem*>(static_cast<wxMenuBar*>(wxk::Unwrap(self))->FindItem(static_cast<int>(id)))); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_MenuBar_Append(wxk_Window* self, wxk_Menu* menu, const char16_t* title, size_t titleLength) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxMenuBar*>(wxk::Unwrap(self))->Append(static_cast<wxMenu*>(wxk::Unwrap(menu)), wxk::FromUtf16(title, titleLength))) ? 1 : 0; });
+WXK_FUNCTION(uint8_t) wxk_MenuBar_Insert(wxk_Window* self, size_t position, wxk_Menu* menu, const char16_t* title, size_t titleLength) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxMenuBar*>(wxk::Unwrap(self))->Insert(position, static_cast<wxMenu*>(wxk::Unwrap(menu)), wxk::FromUtf16(title, titleLength))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(wxk_Menu*) wxk_MenuBar_Replace(wxk_Window* self, size_t position, wxk_Menu* menu, const char16_t* title, size_t titleLength) noexcept {
+	return wxk::Guard<wxk_Menu*>(nullptr, [&]() -> wxk_Menu* { return wxk::Wrap(static_cast<wxMenu*>(static_cast<wxMenuBar*>(wxk::Unwrap(self))->Replace(position, static_cast<wxMenu*>(wxk::Unwrap(menu)), wxk::FromUtf16(title, titleLength)))); });
 }
 
 WXK_FUNCTION(uint8_t) wxk_MenuBar_IsEnabledTop(wxk_Window* self, size_t position) noexcept {
@@ -44,16 +52,8 @@ WXK_FUNCTION(wxk_String*) wxk_MenuBar_GetMenuLabelText(wxk_Window* self, size_t 
 	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxMenuBar*>(wxk::Unwrap(self))->GetMenuLabelText(position)); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_MenuBar_Insert(wxk_Window* self, size_t position, wxk_Menu* menu, const char16_t* title, size_t titleLength) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxMenuBar*>(wxk::Unwrap(self))->Insert(position, static_cast<wxMenu*>(wxk::Unwrap(menu)), wxk::FromUtf16(title, titleLength))) ? 1 : 0; });
-}
-
 WXK_FUNCTION(wxk_Menu*) wxk_MenuBar_Remove(wxk_Window* self, size_t position) noexcept {
 	return wxk::Guard<wxk_Menu*>(nullptr, [&]() -> wxk_Menu* { return wxk::Wrap(static_cast<wxMenu*>(static_cast<wxMenuBar*>(wxk::Unwrap(self))->Remove(position))); });
-}
-
-WXK_FUNCTION(wxk_Menu*) wxk_MenuBar_Replace(wxk_Window* self, size_t position, wxk_Menu* menu, const char16_t* title, size_t titleLength) noexcept {
-	return wxk::Guard<wxk_Menu*>(nullptr, [&]() -> wxk_Menu* { return wxk::Wrap(static_cast<wxMenu*>(static_cast<wxMenuBar*>(wxk::Unwrap(self))->Replace(position, static_cast<wxMenu*>(wxk::Unwrap(menu)), wxk::FromUtf16(title, titleLength)))); });
 }
 
 WXK_FUNCTION(void) wxk_MenuBar_SetMenuLabel(wxk_Window* self, size_t position, const char16_t* label, size_t labelLength) noexcept {

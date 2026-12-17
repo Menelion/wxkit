@@ -104,6 +104,7 @@ public unsafe partial class Frame {
 			WxkWindow* native = Native;
 			MenuBar? replaced = MenuBar;
 			if (ReferenceEquals(value, replaced)) return;
+			if (value is { IsAttached: true }) throw new InvalidOperationException("The menu bar already belongs to another frame.");
 			WxKitNative.FrameSetMenuBar(native, NativeOf(value));
 			_menuBar = value;
 			// wxWidgets only detaches the replaced menu bar, so destroy it.

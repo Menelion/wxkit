@@ -182,12 +182,6 @@ public unsafe partial class ToolBar : Control {
 	/// <summary>This function should be called after you have added tools.</summary>
 	public bool Realize() => WxKitNative.ToolBarRealize(Native) != 0;
 
-	/// <summary>Sets the dropdown menu for the tool given by its id.</summary>
-	public bool SetDropdownMenu(int id, Menu menu) {
-		ArgumentNullException.ThrowIfNull(menu);
-		return WxKitNative.ToolBarSetDropdownMenu(Native, id, (WxkMenu*)menu.Native) != 0;
-	}
-
 	/// <summary>Sets the bitmap to be used by the tool with the given ID when the tool is in a disabled state.</summary>
 	public void SetToolDisabledBitmap(int id, Bitmap bitmap) {
 		ArgumentNullException.ThrowIfNull(bitmap);

@@ -44,6 +44,10 @@ WXK_FUNCTION(uint8_t) wxk_ToolBar_GetToolState(wxk_Window* self, int32_t toolId)
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxToolBar*>(wxk::Unwrap(self))->GetToolState(static_cast<int>(toolId))) ? 1 : 0; });
 }
 
+WXK_FUNCTION(uint8_t) wxk_ToolBar_SetDropdownMenu(wxk_Window* self, int32_t id, wxk_Menu* menu) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxToolBar*>(wxk::Unwrap(self))->SetDropdownMenu(static_cast<int>(id), static_cast<wxMenu*>(wxk::Unwrap(menu)))) ? 1 : 0; });
+}
+
 WXK_FUNCTION(void) wxk_ToolBar_SetToolLongHelp(wxk_Window* self, int32_t toolId, const char16_t* helpString, size_t helpStringLength) noexcept {
 	wxk::Guard([&] { static_cast<wxToolBar*>(wxk::Unwrap(self))->SetToolLongHelp(static_cast<int>(toolId), wxk::FromUtf16(helpString, helpStringLength)); });
 }
@@ -118,10 +122,6 @@ WXK_FUNCTION(wxk_ToolBarTool*) wxk_ToolBar_InsertStretchableSpace(wxk_Window* se
 
 WXK_FUNCTION(uint8_t) wxk_ToolBar_Realize(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxToolBar*>(wxk::Unwrap(self))->Realize()) ? 1 : 0; });
-}
-
-WXK_FUNCTION(uint8_t) wxk_ToolBar_SetDropdownMenu(wxk_Window* self, int32_t id, wxk_Menu* menu) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxToolBar*>(wxk::Unwrap(self))->SetDropdownMenu(static_cast<int>(id), static_cast<wxMenu*>(wxk::Unwrap(menu)))) ? 1 : 0; });
 }
 
 WXK_FUNCTION(void) wxk_ToolBar_SetToolDisabledBitmap(wxk_Window* self, int32_t id, const wxk_Object* bitmap) noexcept {
