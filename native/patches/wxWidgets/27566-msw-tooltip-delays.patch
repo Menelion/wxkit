@@ -1,0 +1,30 @@
+Subject: [PATCH] Don't lose wxMSW tooltip delays set before any tooltip exists
+
+SetAutoPop() and SetReshow() sent their message to the tooltip control without creating it first, as Enable() and SetDelay() do, so calling them before any window had a tooltip, as at startup, did nothing.
+---
+ src/msw/tooltip.cpp | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/src/msw/tooltip.cpp b/src/msw/tooltip.cpp
+index 66f0b0908a..c2f9712897 100644
+--- a/src/msw/tooltip.cpp
++++ b/src/msw/tooltip.cpp
+@@ -262,12 +262,18 @@ void wxToolTip::SetDelay(long milliseconds)
+ 
+ void wxToolTip::SetAutoPop(long milliseconds)
+ {
++    // Make sure the tooltip has been created
++    (void) GetToolTipCtrl();
++
+     SendTooltipMessageToAll(ms_hwndTT, TTM_SETDELAYTIME,
+                             TTDT_AUTOPOP, milliseconds);
+ }
+ 
+ void wxToolTip::SetReshow(long milliseconds)
+ {
++    // Make sure the tooltip has been created
++    (void) GetToolTipCtrl();
++
+     SendTooltipMessageToAll(ms_hwndTT, TTM_SETDELAYTIME,
+                             TTDT_RESHOW, milliseconds);
+ }
