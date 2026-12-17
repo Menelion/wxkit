@@ -25,3 +25,14 @@ WXK_FUNCTION(wxk_MenuItem*) wxk_Menu_FindItemByLabel(wxk_Menu* menu, const char1
 		return wxk::Wrap(FindItemByLabel(*static_cast<wxMenu*>(wxk::Unwrap(menu)), text));
 	});
 }
+
+// By address, so item can have been deleted, and by id, in case another is there now.
+WXK_FUNCTION(uint8_t) wxk_Menu_HasItem(wxk_Menu* menu, const wxk_MenuItem* item, int32_t id) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t {
+		const wxMenuItemList& items = static_cast<wxMenu*>(wxk::Unwrap(menu))->GetMenuItems();
+		for (wxMenuItemList::compatibility_iterator node = items.GetFirst(); node; node = node->GetNext()) {
+			if (reinterpret_cast<const wxk_MenuItem*>(node->GetData()) == item) return node->GetData()->GetId() == id ? 1 : 0;
+		}
+		return 0;
+	});
+}

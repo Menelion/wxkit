@@ -55,6 +55,24 @@ public class DestroyedObjectTests {
 		later.Dispose();
 	});
 
+	[Fact]
+	public Task AnItemAFileHistoryRemovesIsDestroyed() => Gui.WithFrame(frame => {
+		using FileHistory history = new(1);
+		Menu recent = new();
+		recent.Append(StandardId.Open);
+		history.UseMenu(recent);
+		for (int count = 0; count < 50; count++) {
+			history.AddFileToHistory($"/a/{count}.txt");
+			MenuItem[] items = [.. recent.Items];
+			Assert.Equal([StandardId.Open, StandardId.Separator, StandardId.File1], items.Select(item => item.Id));
+			history.RemoveFileFromHistory(0);
+			ReuseMemory(frame, 2);
+			Assert.Throws<ObjectDisposedException>(() => items[1].IsSeparator);
+			Assert.Throws<ObjectDisposedException>(() => items[2].Label);
+		}
+		recent.Dispose();
+	});
+
 	// What was freed is then something else, so using it shows.
 	private static void ReuseMemory(Window parent, int count = 200) {
 		for (int index = 0; index < count; index++) {

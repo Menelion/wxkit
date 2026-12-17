@@ -8,7 +8,7 @@ namespace WxKit;
 /// appended to it, and destroys it. A menu on neither is the application's, to dispose.
 /// </summary>
 public sealed unsafe class Menu : EvtHandler, IDisposable {
-	// Never pruned: nothing removes an item from its menu.
+	// Never pruned: only a FileHistory removes items, and MenuItem checks for that.
 	private readonly Dictionary<nint, MenuItem> _items = [];
 
 	/// <summary>Creates an empty menu, to append items to.</summary>
@@ -85,7 +85,7 @@ public sealed unsafe class Menu : EvtHandler, IDisposable {
 
 	internal MenuItem Item(WxkMenuItem* native) {
 		if (native is null) throw new InvalidOperationException("wxWidgets could not add the menu item.");
-		if (!_items.TryGetValue((nint)native, out MenuItem? item)) _items[(nint)native] = item = new MenuItem(this, native);
+		if (!_items.TryGetValue((nint)native, out MenuItem? item) || item.Id != WxKitNative.MenuItemGetId(native)) _items[(nint)native] = item = new MenuItem(this, native);
 		return item;
 	}
 
@@ -110,7 +110,8 @@ public sealed unsafe class Menu : EvtHandler, IDisposable {
 
 /// <summary>
 /// An item on a menu. Wraps wxMenuItem. Its menu owns it, and destroys it with itself, after which
-/// its members throw <see cref="ObjectDisposedException"/>.
+/// its members throw <see cref="ObjectDisposedException"/>, as they do once a
+/// <see cref="FileHistory"/> has removed it.
 /// </summary>
 public sealed unsafe class MenuItem {
 	private readonly Menu _menu;
@@ -122,11 +123,11 @@ public sealed unsafe class MenuItem {
 		Id = WxKitNative.MenuItemGetId(native);
 	}
 
-	// Items are only deleted with their menu.
 	private WxkMenuItem* Native {
 		get {
 			Application.VerifyAccess();
-			return !_menu.IsDisposed ? _native : throw new ObjectDisposedException(nameof(MenuItem), "wxWidgets has destroyed this item, along with its menu.");
+			if (_menu.IsDisposed) throw new ObjectDisposedException(nameof(MenuItem), "wxWidgets has destroyed this item, along with its menu.");
+			return WxKitNative.MenuHasItem(_menu.Native, _native, Id) != 0 ? _native : throw new ObjectDisposedException(nameof(MenuItem), "wxWidgets has removed this item from its menu, and destroyed it.");
 		}
 	}
 
