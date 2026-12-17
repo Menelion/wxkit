@@ -210,3 +210,34 @@ public static unsafe class PrintPreview {
 		}
 	}
 }
+
+// Each runs the event loop, which would free it in the middle if it were collected.
+public unsafe partial class Printer {
+	/// <summary>Starts the printing process.</summary>
+	public bool Print(Window parent, Printout printout, bool prompt = true) {
+		ArgumentNullException.ThrowIfNull(parent);
+		ArgumentNullException.ThrowIfNull(printout);
+		bool printed = WxKitNative.PrinterPrint(Native, parent.Native, printout.Native, prompt ? (byte)1 : (byte)0) != 0;
+		GC.KeepAlive(printout);
+		GC.KeepAlive(this);
+		return printed;
+	}
+}
+
+public unsafe partial class PrintDialog {
+	/// <summary>Shows the dialog, returning wxID_OK if the user pressed OK, and wxID_CANCEL otherwise.</summary>
+	public int ShowModal() {
+		int result = WxKitNative.PrintDialogShowModal(Native);
+		GC.KeepAlive(this);
+		return result;
+	}
+}
+
+public unsafe partial class PageSetupDialog {
+	/// <summary>Shows the dialog, returning wxID_OK if the user pressed OK, and wxID_CANCEL otherwise.</summary>
+	public int ShowModal() {
+		int result = WxKitNative.PageSetupDialogShowModal(Native);
+		GC.KeepAlive(this);
+		return result;
+	}
+}

@@ -23,9 +23,6 @@ public unsafe partial class PrintDialog : NativeObject {
 	/// <summary>Returns the print dialog data associated with the print dialog.</summary>
 	public PrintDialogData? PrintDialogData => global::WxKit.PrintDialogData.Take(WxKitNative.PrintDialogGetPrintDialogData(Native));
 
-	/// <summary>Shows the dialog, returning wxID_OK if the user pressed OK, and wxID_CANCEL otherwise.</summary>
-	public int ShowModal() => WxKitNative.PrintDialogShowModal(Native);
-
 	private static WxkObject* CreateNative(Window parent, PrintDialogData? data) {
 		Application.VerifyAccess();
 		ArgumentNullException.ThrowIfNull(parent);

@@ -1,3 +1,5 @@
+using System.Runtime.CompilerServices;
+
 namespace WxKit.Tests;
 
 public class PrintingTests {
@@ -71,5 +73,40 @@ public class PrintingTests {
 			dc.DrawText($"Page {page} of {count}", new Point(10, 10));
 			return true;
 		}
+	}
+
+	[Fact]
+	public Task KeepsAPrinterWhileItPrints() => Gui.WithFrame(frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Printing without a dialog still shows one elsewhere.");
+		using EmptyDocument document = new();
+		Print(document, frame);
+		Assert.SkipWhen(document.WasPrinterKept is null, "There is no printer.");
+		Assert.True(document.WasPrinterKept);
+		Assert.All(Gui.TakeAssertions(), assertion => Assert.Contains("Invalid page range", assertion.Message));
+	});
+
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static void Print(EmptyDocument document, Frame frame) => Assert.False(MakePrinter(document).Print(frame, document, prompt: false));
+
+	[MethodImpl(MethodImplOptions.NoInlining)]
+	private static Printer MakePrinter(EmptyDocument document) {
+		Printer printer = new();
+		document.Printer = new WeakReference(printer);
+		return printer;
+	}
+
+	private sealed class EmptyDocument : Printout {
+		public WeakReference? Printer { get; set; }
+
+		public bool? WasPrinterKept { get; private set; }
+
+		protected override void OnPreparePrinting() {
+			GC.Collect();
+			WasPrinterKept = Printer!.IsAlive;
+		}
+
+		protected override PageRange GetPageInfo() => new(0, 0, 0, 0);
+
+		protected override bool OnPrintPage(int page, DC dc) => false;
 	}
 }

@@ -27,13 +27,6 @@ public unsafe partial class Printer : NativeObject {
 	/// <summary>Returns the print data associated with the printer object.</summary>
 	public PrintDialogData? PrintDialogData => global::WxKit.PrintDialogData.Take(WxKitNative.PrinterGetPrintDialogData(Native));
 
-	/// <summary>Starts the printing process.</summary>
-	public bool Print(Window parent, Printout printout, bool prompt = true) {
-		ArgumentNullException.ThrowIfNull(parent);
-		ArgumentNullException.ThrowIfNull(printout);
-		return WxKitNative.PrinterPrint(Native, (WxkWindow*)parent.Native, printout.Native, prompt ? (byte)1 : (byte)0) != 0;
-	}
-
 	/// <summary>Default error-reporting function.</summary>
 	public void ReportError(Window parent, Printout printout, string message) {
 		ArgumentNullException.ThrowIfNull(parent);

@@ -16,9 +16,6 @@ public unsafe partial class PageSetupDialog : NativeObject {
 	/// <summary>Returns the wxPageSetupDialogData object associated with the dialog.</summary>
 	public PageSetupDialogData? PageSetupData => global::WxKit.PageSetupDialogData.Take(WxKitNative.PageSetupDialogGetPageSetupData(Native));
 
-	/// <summary>Shows the dialog, returning wxID_OK if the user pressed OK, and wxID_CANCEL otherwise.</summary>
-	public int ShowModal() => WxKitNative.PageSetupDialogShowModal(Native);
-
 	private static WxkObject* CreateNative(Window parent, PageSetupDialogData? data) {
 		Application.VerifyAccess();
 		ArgumentNullException.ThrowIfNull(parent);
