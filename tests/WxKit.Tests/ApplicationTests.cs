@@ -122,7 +122,10 @@ public class ApplicationTests {
 	public Task ForgetsTheTranslationsWxWidgetsDeletes() => Scenario("translations", "True, then True");
 
 	[Fact]
-	public Task MakesXrcObjectsInALaterRun() => Scenario("xrc", "first, then second");
+	public Task MakesXrcObjectsInALaterRun() {
+		Assert.SkipWhen(OperatingSystem.IsMacOS(), "wxWidgets starts only once in a process on macOS.");
+		return Scenario("xrc", "first, then second");
+	}
 
 	[Fact]
 	public Task ExitsAsAProgressDialogCloses() => Scenario("progress", "0");
