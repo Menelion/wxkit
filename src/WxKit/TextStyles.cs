@@ -1,3 +1,5 @@
+using System.Runtime.InteropServices;
+using System.Text;
 using WxKit.Interop;
 
 namespace WxKit;
@@ -211,6 +213,15 @@ public sealed record TextStyle {
 	}
 }
 
+/// <summary>
+/// A range of a <see cref="TextCtrl"/>'s text, from <paramref name="Start"/> up to
+/// <paramref name="End"/>, and the style to give it, for <see cref="TextCtrl.SetStyles"/>.
+/// </summary>
+/// <param name="Start">The position of the range's first character.</param>
+/// <param name="End">The position after the range's last character.</param>
+/// <param name="Style">The style to give the range.</param>
+public readonly record struct TextStyleRange(int Start, int End, TextStyle Style);
+
 public unsafe partial class TextCtrl {
 	/// <summary>
 	/// Gives the text from <paramref name="start"/> up to <paramref name="end"/> a style, changing
@@ -237,6 +248,60 @@ public unsafe partial class TextCtrl {
 		fixed (char* faceName = face)
 		fixed (int* stops = tabs) {
 			return WxKitNative.TextCtrlSetStyle(native, start, end, &attributes, faceName, NativeString.Length(face), stops, (nuint)tabs.Length) != 0;
+		}
+	}
+
+	/// <summary>
+	/// Gives each of many ranges a style, as <see cref="SetStyle"/> gives one, for styling the
+	/// application does rather than the user, such as coloring syntax or incoming messages. The
+	/// styles go into neither the undo history nor <see cref="IsModified"/>, and the control is drawn
+	/// once, when they're all set, which is faster than calling <see cref="SetStyle"/> for each range.
+	/// A style several ranges share is sent to the control once. Returns false when the control
+	/// can't style its text, as <see cref="SetStyle"/> says.
+	/// </summary>
+	/// <remarks>
+	/// The selection and the scroll position stay as they are, and <see cref="TextChanged"/> isn't
+	/// raised. Later ranges are styled over earlier ones where they overlap.
+	/// </remarks>
+	/// <exception cref="ArgumentNullException"><paramref name="ranges"/>, or a range's style, is null.</exception>
+	/// <exception cref="ArgumentOutOfRangeException">
+	/// A range isn't within the text, from 0 to <see cref="LastPosition"/>, or ends before it starts,
+	/// or a style is one <see cref="SetStyle"/> refuses. Nothing is styled then.
+	/// </exception>
+	public bool SetStyles(IEnumerable<TextStyleRange> ranges) {
+		ArgumentNullException.ThrowIfNull(ranges);
+		WxkWindow* native = Native;
+		int last = LastPosition;
+		List<WxkTextStyleRange> runs = [];
+		Dictionary<TextStyle, uint> indexes = [];
+		List<WxkTextStyle> styles = [];
+		StringBuilder faceNames = new();
+		List<nuint> faceNameLengths = [];
+		List<int> tabs = [];
+		List<nuint> tabCounts = [];
+		foreach (TextStyleRange range in ranges) {
+			if (range.Style is null) throw new ArgumentNullException(nameof(ranges), "A range has no style.");
+			if (range.Start < 0 || range.End > last || range.End < range.Start) throw new ArgumentOutOfRangeException(nameof(ranges), range, $"A range must be within the text, from 0 to {last}, and can't end before it starts.");
+			if (!indexes.TryGetValue(range.Style, out uint index)) {
+				index = (uint)styles.Count;
+				styles.Add(range.Style.ToNative(out int[] stops));
+				indexes.Add(range.Style, index);
+				string face = range.Style.FaceName ?? "";
+				faceNames.Append(face);
+				faceNameLengths.Add(NativeString.Length(face));
+				tabs.AddRange(stops);
+				tabCounts.Add((nuint)stops.Length);
+			}
+			runs.Add(new WxkTextStyleRange(range.Start, range.End, index));
+		}
+		string faces = faceNames.ToString();
+		fixed (WxkTextStyleRange* nativeRuns = CollectionsMarshal.AsSpan(runs))
+		fixed (WxkTextStyle* nativeStyles = CollectionsMarshal.AsSpan(styles))
+		fixed (char* nativeFaces = faces)
+		fixed (nuint* nativeFaceLengths = CollectionsMarshal.AsSpan(faceNameLengths))
+		fixed (int* nativeTabs = CollectionsMarshal.AsSpan(tabs))
+		fixed (nuint* nativeTabCounts = CollectionsMarshal.AsSpan(tabCounts)) {
+			return WxKitNative.TextCtrlSetStyles(native, nativeRuns, (nuint)runs.Count, nativeStyles, (nuint)styles.Count, nativeFaces, nativeFaceLengths, nativeTabs, nativeTabCounts) != 0;
 		}
 	}
 

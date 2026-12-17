@@ -118,6 +118,9 @@ internal struct WxkTextStyle {
 	public int RightIndent;
 }
 
+/// <summary>A range of a text control and the index of its style, as the shim's wxk_TextStyleRange lays it out.</summary>
+internal readonly record struct WxkTextStyleRange(long Start, long End, uint Style);
+
 /// <summary>An item of a jump list, as the shim's wxk_JumpListItem lays it out, its strings as offsets and lengths into one text.</summary>
 internal struct WxkJumpListItem {
 	public int Category;

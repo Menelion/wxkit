@@ -235,6 +235,31 @@ bool SetParaFormat(ITextPara* para, const wxTextAttr& style, bool rightToLeft) {
 	return ok;
 }
 
+// A style's formats, made once for any number of ranges; either is null when the style sets none of it.
+struct Formats {
+	wxCOMPtr<ITextFont> font;
+	wxCOMPtr<ITextPara> para;
+};
+
+bool MakeFormats(ITextRange* range, const wxTextAttr& style, bool rightToLeft, Formats& formats) {
+	if (style.HasFont() || style.HasFontUnderlined() || style.HasTextColour() || style.HasBackgroundColour()) {
+		formats.font = BlankFormat<ITextFont>([&](ITextFont** live) { return range->GetFont(live); });
+		if (!formats.font || !SetCharFormat(formats.font, style)) return false;
+	}
+	if (style.HasAlignment() || style.HasLeftIndent() || style.HasRightIndent() || style.HasTabs() || rightToLeft) {
+		formats.para = BlankFormat<ITextPara>([&](ITextPara** live) { return range->GetPara(live); });
+		if (!formats.para || !SetParaFormat(formats.para, style, rightToLeft)) return false;
+	}
+	return true;
+}
+
+bool ApplyFormats(ITextRange* range, const Formats& formats) {
+	bool ok = true;
+	if (formats.font && FAILED(range->SetFont(formats.font))) ok = false;
+	if (formats.para && FAILED(range->SetPara(formats.para))) ok = false;
+	return ok;
+}
+
 // After a paragraph's format changes through TOM, RichEdit lays its lines out again later, and
 // until then gives -1 for the start of a line after it, which wxWidgets' XYToPosition passes on.
 // Selecting, as wxWidgets formats, lays them out at once; counting the lines does too.
@@ -242,27 +267,74 @@ void LayOutLines(wxTextCtrl* control) {
 	::SendMessage(WindowOf(control), EM_GETLINECOUNT, 0, 0);
 }
 
+bool IsRightToLeft(wxTextCtrl* control) {
+	return control->GetLayoutDirection() == wxLayout_RightToLeft;
+}
+
 bool TomSetStyle(wxTextCtrl* control, ITextDocument* document, long start, long end, const wxTextAttr& style) {
 	// An empty range has no characters to style, as on Linux and macOS.
 	if (start == end) return true;
 	wxCOMPtr<ITextRange> range;
-	if (FAILED(document->Range(start, end, &range))) return false;
-	wxCOMPtr<ITextFont> font;
-	if (style.HasFont() || style.HasFontUnderlined() || style.HasTextColour() || style.HasBackgroundColour()) {
-		font = BlankFormat<ITextFont>([&](ITextFont** live) { return range->GetFont(live); });
-		if (!font || !SetCharFormat(font, style)) return false;
-	}
-	const bool rightToLeft = control->GetLayoutDirection() == wxLayout_RightToLeft;
-	wxCOMPtr<ITextPara> para;
-	if (style.HasAlignment() || style.HasLeftIndent() || style.HasRightIndent() || style.HasTabs() || rightToLeft) {
-		para = BlankFormat<ITextPara>([&](ITextPara** live) { return range->GetPara(live); });
-		if (!para || !SetParaFormat(para, style, rightToLeft)) return false;
-	}
+	Formats formats;
+	if (FAILED(document->Range(start, end, &range)) || !MakeFormats(range, style, IsRightToLeft(control), formats)) return false;
 	ChangesUnannounced unannounced(WindowOf(control));
+	const bool ok = ApplyFormats(range, formats);
+	if (formats.para) LayOutLines(control);
+	return ok;
+}
+
+// While it lives, formatting goes into neither the undo history nor the modified flag, and the
+// control isn't drawn until it ends.
+class Unrecorded {
+public:
+	Unrecorded(ITextDocument* document, HWND window) : _document(document), _window(window) {
+		long count = 0;
+		_document->Freeze(&count);
+		_document->Undo(tomSuspend, &count);
+		_modified = ::SendMessage(_window, EM_GETMODIFY, 0, 0) != 0;
+	}
+
+	~Unrecorded() {
+		::SendMessage(_window, EM_SETMODIFY, _modified ? TRUE : FALSE, 0);
+		long count = 0;
+		_document->Undo(tomResume, &count);
+		_document->Unfreeze(&count);
+	}
+
+	Unrecorded(const Unrecorded&) = delete;
+	Unrecorded& operator=(const Unrecorded&) = delete;
+
+private:
+	ITextDocument* _document;
+	HWND _window;
+	bool _modified = false;
+};
+
+// One range moves from run to run rather than one made for each, which takes several times as long
+// with many runs.
+bool TomSetStyles(wxTextCtrl* control, ITextDocument* document, const wxk_TextStyleRange* ranges, size_t rangeCount, const std::vector<wxTextAttr>& styles) {
+	wxCOMPtr<ITextRange> range;
+	if (FAILED(document->Range(0, 0, &range))) return false;
+	const bool rightToLeft = IsRightToLeft(control);
+	std::vector<Formats> formats(styles.size());
+	for (size_t index = 0; index < styles.size(); index++) {
+		if (!MakeFormats(range, styles[index], rightToLeft, formats[index])) return false;
+	}
+	const HWND window = WindowOf(control);
 	bool ok = true;
-	if (font && FAILED(range->SetFont(font))) ok = false;
-	if (para && FAILED(range->SetPara(para))) ok = false;
-	if (para) LayOutLines(control);
+	bool paragraphs = false;
+	{
+		Unrecorded unrecorded(document, window);
+		ChangesUnannounced unannounced(window);
+		for (size_t index = 0; index < rangeCount; index++) {
+			const wxk_TextStyleRange& run = ranges[index];
+			if (run.start == run.end) continue;
+			if (FAILED(range->SetRange(static_cast<long>(run.start), static_cast<long>(run.end))) || !ApplyFormats(range, formats[run.style])) ok = false;
+			if (formats[run.style].para) paragraphs = true;
+		}
+	}
+	// Not while the document is frozen, which puts laying out off again.
+	if (paragraphs) LayOutLines(control);
 	return ok;
 }
 
@@ -382,6 +454,21 @@ bool SetStyle(wxTextCtrl* control, long start, long end, const wxTextAttr& style
 	return control->SetStyle(start, end, style);
 }
 
+bool SetStyles(wxTextCtrl* control, const wxk_TextStyleRange* ranges, size_t rangeCount, const std::vector<wxTextAttr>& styles) {
+#ifdef __WXMSW__
+	if (wxCOMPtr<ITextDocument> document = DocumentOf(control)) return TomSetStyles(control, document, ranges, rangeCount, styles);
+#endif
+	// wxWidgets keeps styles out of the undo history and the modified flag on Linux and macOS
+	// already, and GTK and Cocoa draw them later, all at once. Not frozen: freezing swaps GTK's text
+	// buffer out and back, which loses the selection.
+	bool ok = true;
+	for (size_t index = 0; index < rangeCount; index++) {
+		const wxk_TextStyleRange& run = ranges[index];
+		if (!control->SetStyle(static_cast<long>(run.start), static_cast<long>(run.end), styles[run.style])) ok = false;
+	}
+	return ok;
+}
+
 bool GetStyle(wxTextCtrl* control, long position, wxTextAttr& style) {
 #ifdef __WXMSW__
 	if (wxCOMPtr<ITextDocument> document = DocumentOf(control)) return TomGetStyle(control, document, position, style);
@@ -396,6 +483,20 @@ WXK_FUNCTION(uint8_t) wxk_TextCtrl_SetStyle(wxk_Window* control, int64_t start, 
 		auto* text = static_cast<wxTextCtrl*>(wxk::Unwrap(control));
 		const wxTextAttr attr = WithWholeFont(text, FromStyle(*style, faceName, faceNameLength, tabs, tabCount));
 		return static_cast<uint8_t>(SetStyle(text, static_cast<long>(start), static_cast<long>(end), attr) ? 1 : 0);
+	});
+}
+
+WXK_FUNCTION(uint8_t) wxk_TextCtrl_SetStyles(wxk_Window* control, const wxk_TextStyleRange* ranges, size_t rangeCount, const wxk_TextStyle* styles, size_t styleCount, const char16_t* faceNames, const size_t* faceNameLengths, const int32_t* tabs, const size_t* tabCounts) noexcept {
+	return wxk::Guard<uint8_t>(0, [&] {
+		auto* text = static_cast<wxTextCtrl*>(wxk::Unwrap(control));
+		std::vector<wxTextAttr> attrs;
+		attrs.reserve(styleCount);
+		for (size_t index = 0; index < styleCount; index++) {
+			attrs.push_back(WithWholeFont(text, FromStyle(styles[index], faceNames, faceNameLengths[index], tabs, tabCounts[index])));
+			faceNames += faceNameLengths[index];
+			tabs += tabCounts[index];
+		}
+		return static_cast<uint8_t>(SetStyles(text, ranges, rangeCount, attrs) ? 1 : 0);
 	});
 }
 
