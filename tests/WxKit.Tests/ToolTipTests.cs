@@ -4,10 +4,10 @@ public class ToolTipTests {
 	[Fact]
 	public Task SetsTheDelaysOfEveryTooltipOnWindows() => Gui.WithFrame(frame => {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows applies every setting.");
-		_ = new Button(frame, label: "Save") { ToolTipText = "Saves the file." };
-		ToolTip.SetDelay(TimeSpan.FromMilliseconds(123));
 		ToolTip.SetAutoPop(TimeSpan.FromSeconds(9));
 		ToolTip.SetReshow(TimeSpan.FromMilliseconds(45));
+		_ = new Button(frame, label: "Save") { ToolTipText = "Saves the file." };
+		ToolTip.SetDelay(TimeSpan.FromMilliseconds(123));
 		try {
 			Assert.Contains((123, 9000, 45), Win32.ToolTipDelays());
 		} finally {

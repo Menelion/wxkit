@@ -237,6 +237,27 @@ public class SideEffectTests {
 		Assert.Equal((lineTen, lineTwelve - lineTen, text.PositionToCoords(lineTen).Y, top), (text.SelectionStart, text.SelectionLength, Win32.CaretPosition.Y, Win32.FirstVisibleLine(text)));
 	});
 
+	[Theory]
+	[InlineData(TextCtrlStyle.None, "")]
+	[InlineData(TextCtrlStyle.MultiLine, "some text")]
+	[InlineData(TextCtrlStyle.Rich, "")]
+	[InlineData(TextCtrlStyle.Rich2, "some text")]
+	[InlineData(TextCtrlStyle.MultiLine | TextCtrlStyle.Rich, "")]
+	[InlineData(TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2, "")]
+	[InlineData(TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2, "some text")]
+	public Task ANewTextCtrlIsUnmodifiedAndStaysSoWhenItsFontOrColorsChange(TextCtrlStyle style, string value) => Gui.WithFrame(frame => {
+		TextCtrl text = new(frame, value, style: style);
+		Assert.False(text.IsModified);
+		text.Font = text.Font!.WithBold();
+		text.ForegroundColor = new Color(0, 0, 200);
+		text.BackgroundColor = new Color(255, 255, 220);
+		Assert.False(text.IsModified);
+		text.MarkDirty();
+		text.Font = text.Font!.WithLargerSize();
+		text.ForegroundColor = new Color(200, 0, 0);
+		Assert.True(text.IsModified);
+	});
+
 	[Fact]
 	public Task RenamingTheFocusedItemOfAMultipleSelectionListBoxKeepsItsFocusOnWindows() => Gui.WithFrame(frame => {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Checks wxMSW's ListBox.SetString.");
