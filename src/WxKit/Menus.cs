@@ -9,7 +9,7 @@ namespace WxKit;
 /// menu can only be on one of them. A menu on none is the application's, to dispose.
 /// </summary>
 public sealed unsafe partial class Menu : EvtHandler, IDisposable {
-	// Never pruned: only a FileHistory removes items, and MenuItem checks for that.
+	// Delete and Destroy take out the items they free. A FileHistory removes items too, which MenuItem checks for.
 	private readonly Dictionary<nint, MenuItem> _items = [];
 	private bool _belongsToWindow;
 	private bool _isClosing;
@@ -42,16 +42,91 @@ public sealed unsafe partial class Menu : EvtHandler, IDisposable {
 
 	/// <summary>Adds a submenu, which this menu then owns, as an item that opens it.</summary>
 	public MenuItem AppendSubMenu(Menu submenu, string text, string help = "") {
-		ArgumentNullException.ThrowIfNull(submenu);
 		ArgumentNullException.ThrowIfNull(text);
 		ArgumentNullException.ThrowIfNull(help);
+		WxkMenu* unowned = SubMenuToAdd(submenu);
+		fixed (char* itemText = text)
+		fixed (char* helpText = help) {
+			return Item(WxKitNative.MenuAppendSubMenu(Native, unowned, itemText, NativeString.Length(text), helpText, NativeString.Length(help)));
+		}
+	}
+
+	/// <summary>
+	/// Adds an item before the one at <paramref name="position"/>, or after the others when it is
+	/// <see cref="ItemCount"/>, as <see cref="Append"/> adds one after them. Wraps Insert.
+	/// </summary>
+	public MenuItem Insert(int position, int id, string text = "", string help = "", MenuItemKind kind = MenuItemKind.Normal) {
+		ArgumentNullException.ThrowIfNull(text);
+		ArgumentNullException.ThrowIfNull(help);
+		nuint at = PositionToInsert(position);
+		fixed (char* itemText = text)
+		fixed (char* helpText = help) {
+			return Item(WxKitNative.MenuInsertSizeTIntStringStringMenuItemKind(Native, at, id, itemText, NativeString.Length(text), helpText, NativeString.Length(help), (int)kind));
+		}
+	}
+
+	/// <summary>Adds a line before the item at <paramref name="position"/>, or after the others when it is <see cref="ItemCount"/>. Wraps InsertSeparator.</summary>
+	public MenuItem InsertSeparator(int position) => Item(WxKitNative.MenuInsertSeparator(Native, PositionToInsert(position)));
+
+	/// <summary>
+	/// Adds a submenu, which this menu then owns, as an item before the one at
+	/// <paramref name="position"/>, or after the others when it is <see cref="ItemCount"/>. Wraps Insert.
+	/// </summary>
+	public MenuItem InsertSubMenu(int position, Menu submenu, string text, string help = "") {
+		ArgumentNullException.ThrowIfNull(text);
+		ArgumentNullException.ThrowIfNull(help);
+		nuint at = PositionToInsert(position);
+		WxkMenu* unowned = SubMenuToAdd(submenu);
+		fixed (char* itemText = text)
+		fixed (char* helpText = help) {
+			return Item(WxKitNative.MenuInsertSizeTIntStringMenuString(Native, at, StandardId.Any, itemText, NativeString.Length(text), unowned, helpText, NativeString.Length(help)));
+		}
+	}
+
+	/// <summary>Adds an item before the others, as <see cref="Insert"/> does at position 0.</summary>
+	public MenuItem Prepend(int id, string text = "", string help = "", MenuItemKind kind = MenuItemKind.Normal) => Insert(0, id, text, help, kind);
+
+	/// <summary>Adds a line before the other items.</summary>
+	public MenuItem PrependSeparator() => InsertSeparator(0);
+
+	/// <summary>
+	/// Takes an item of this menu off it and frees it, with its keyboard shortcut. Its members then
+	/// throw <see cref="ObjectDisposedException"/>, and its <see cref="MenuItem.Click"/> handlers are
+	/// let go of. An item that opens a submenu leaves the submenu, which is then the application's, to
+	/// add to another menu or to dispose; <see cref="Destroy"/> frees the submenu too. Wraps Delete.
+	/// </summary>
+	public void Delete(MenuItem item) => Free(item, destroySubMenu: false);
+
+	/// <summary>
+	/// Takes an item of this menu off it and frees it, with its keyboard shortcut, as
+	/// <see cref="Delete"/> does, and with the submenu it opens, if any. Wraps Destroy.
+	/// </summary>
+	public void Destroy(MenuItem item) => Free(item, destroySubMenu: true);
+
+	private void Free(MenuItem item, bool destroySubMenu) {
+		ArgumentNullException.ThrowIfNull(item);
+		WxkMenuItem* native = item.LiveNative;
+		if (item.Menu != this) throw new ArgumentException("The item is on another menu.", nameof(item));
+		byte freed = destroySubMenu ? WxKitNative.MenuDestroy(Native, native) : WxKitNative.MenuDelete(Native, native);
+		if (freed == 0) throw new InvalidOperationException("wxWidgets could not delete the menu item.");
+		// Another item can be given the same id, or even the same address.
+		RemoveHandlersFrom(item);
+		_items.Remove((nint)native);
+		item.MarkFreed();
+	}
+
+	private nuint PositionToInsert(int position) {
+		ArgumentOutOfRangeException.ThrowIfNegative(position);
+		ArgumentOutOfRangeException.ThrowIfGreaterThan(position, ItemCount);
+		return (nuint)position;
+	}
+
+	private WxkMenu* SubMenuToAdd(Menu submenu) {
+		ArgumentNullException.ThrowIfNull(submenu);
 		for (Menu? menu = this; menu is not null; menu = ObjectRegistry.Wrap<Menu>(WxKitNative.MenuGetParent(menu.Native))) {
 			if (menu == submenu) throw new ArgumentException("A menu cannot contain itself.", nameof(submenu));
 		}
-		fixed (char* itemText = text)
-		fixed (char* helpText = help) {
-			return Item(WxKitNative.MenuAppendSubMenu(Native, submenu.Unowned, itemText, NativeString.Length(text), helpText, NativeString.Length(help)));
-		}
+		return submenu.Unowned;
 	}
 
 	/// <summary>How many items the menu has, separators and submenus included, but not the items of its submenus.</summary>
@@ -142,12 +217,14 @@ public sealed partial class Menu {
 
 /// <summary>
 /// An item on a menu. Wraps wxMenuItem. Its menu owns it, and destroys it with itself, after which
-/// its members throw <see cref="ObjectDisposedException"/>, as they do once a
+/// its members throw <see cref="ObjectDisposedException"/>, as they do once
+/// <see cref="Menu.Delete"/> or <see cref="Menu.Destroy"/> has freed it, or a
 /// <see cref="FileHistory"/> has removed it.
 /// </summary>
 public sealed unsafe class MenuItem {
 	private readonly Menu _menu;
 	private readonly WxkMenuItem* _native;
+	private bool _isFreed;
 
 	internal MenuItem(Menu menu, WxkMenuItem* native) {
 		_menu = menu;
@@ -158,10 +235,15 @@ public sealed unsafe class MenuItem {
 	private WxkMenuItem* Native {
 		get {
 			Application.VerifyAccess();
+			if (_isFreed) throw new ObjectDisposedException(nameof(MenuItem), "The item has been deleted from its menu.");
 			if (_menu.IsDisposed) throw new ObjectDisposedException(nameof(MenuItem), "wxWidgets has destroyed this item, along with its menu.");
 			return WxKitNative.MenuHasItem(_menu.Native, _native, Id) != 0 ? _native : throw new ObjectDisposedException(nameof(MenuItem), "wxWidgets has removed this item from its menu, and destroyed it.");
 		}
 	}
+
+	internal WxkMenuItem* LiveNative => Native;
+
+	internal void MarkFreed() => _isFreed = true;
 
 	/// <summary>The menu the item is on.</summary>
 	public Menu Menu => _menu;
