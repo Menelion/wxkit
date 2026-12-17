@@ -3,6 +3,7 @@
 Fixes WxKit applies to the wxWidgets it pins, `v3.4.0`, until a wxWidgets release it moves to has them. `scripts/patch-wxwidgets.ps1` applies them, which `scripts/build-native.ps1`, `scripts/test-sanitizers.ps1`, and CI run first. Each named after a pull request to wxWidgets is also that pull request.
 
 - `27534-msw-resource-instance.patch` lets wxMSW load its resources from a module other than `wxGetInstance()`. Its windows then belong to the application's executable, whose name screen readers know the application by, while its cursors and icons come from `wxkitnative.dll`.
+- `msw-progress-dialog-wait.patch` keeps wxMSW's progress dialog from blocking the GUI thread as it closes, and from crashing when it closes as the application exits. It isn't a pull request yet.
 
 To add one, make the fix on a branch of a wxWidgets fork from its `master`, open the pull request, and export the commit with `git format-patch -1 <branch> --stdout --no-signature` to `<pull request number>-<branch>.patch` here, without the author's email. Check that it applies to the pinned wxWidgets with `git -C native/wxWidgets apply --check`, and list it above.
 

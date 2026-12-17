@@ -124,6 +124,9 @@ public class ApplicationTests {
 	[Fact]
 	public Task MakesXrcObjectsInALaterRun() => Scenario("xrc", "first, then second");
 
+	[Fact]
+	public Task ExitsAsAProgressDialogCloses() => Scenario("progress", "0");
+
 	// In a process of its own, since this one's application is already running.
 	private static async Task Scenario(string name, string expected) => Assert.Equal((10, expected), await SingleInstanceTests.RunAnotherProcess("run", name));
 
@@ -139,6 +142,14 @@ public class ApplicationTests {
 			Application.Post(() => dialog.EndModal(StandardId.Ok));
 			dialog.ShowModal();
 		})).Message,
+		"progress" => Application.Run(() => {
+			Frame frame = new(null, "Never seen");
+			frame.Show();
+			Application.Post(() => {
+				new ProgressDialog("Copying", "Starting", 100, frame).Dispose();
+				Application.Exit();
+			});
+		}).ToString(),
 		"translations" => RunWithTranslations(),
 		"xrc" => $"{RunWithXrc("first")}, then {RunWithXrc("second")}",
 		_ => throw new ArgumentException(name)

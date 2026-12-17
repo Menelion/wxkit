@@ -82,4 +82,12 @@ public class AsyncTests {
 		Assert.Equal("failed", error.Message);
 		Assert.Empty(Gui.TakeUnhandled());
 	});
+
+	[Fact]
+	public Task RunsPostedWorkWhileAProgressDialogCloses() => Gui.WithFrame(async frame => {
+		for (int round = 0; round < 10; round++) {
+			new ProgressDialog("Copying", "Starting", 100, frame).Dispose();
+			await Task.Delay(20, TestContext.Current.CancellationToken);
+		}
+	});
 }
