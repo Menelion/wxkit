@@ -92,9 +92,12 @@ public partial class AccessibilityInfoTests {
 	});
 
 	[Fact]
-	public Task NamesARichTextControlAndKeepsItText() => Gui.WithFrame(frame => {
+	public Task NamesARichTextControlAndKeepsItsText() => Gui.WithFrame(frame => {
 		TextCtrl code = new(frame, "abc", style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2);
+		TextCtrl plain = new(frame, style: TextCtrlStyle.MultiLine);
 		frame.Show();
+		// Annotation has no effect on Windows 11 once a web view has been created in the process, as WebViewTests may have done.
+		Assert.SkipWhen(OperatingSystem.IsWindows() && !Msaa.AnnotationNames(plain, "Plain"), "MSAA's dynamic annotation, which names RichEdit's own object, has no effect in this process.");
 		code.SetAccessibleName("Code");
 		Expect(code, AccessibleRole.Text, "Code");
 		// RichEdit's own accessible object, which gives the text, is still the one screen readers read.

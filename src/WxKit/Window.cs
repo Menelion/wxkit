@@ -74,7 +74,10 @@ public unsafe partial class Window {
 	/// Names the window for screen readers, in place of the name the platform gives it, such as
 	/// for a button that shows only an icon. Wraps SetAccessibleName, which wxWidgets only
 	/// implements on Windows, so on Linux and macOS WxKit sets the name through ATK and
-	/// NSAccessibility.
+	/// NSAccessibility. On Windows 11, once a <see cref="WebView"/> has been created in the
+	/// process, a control with an accessible object of its own, such as a rich
+	/// <see cref="TextCtrl"/>, keeps its role and text but isn't named, since the MSAA dynamic
+	/// annotation that names it has no effect from then on.
 	/// </summary>
 	public void SetAccessibleName(string name) {
 		ArgumentNullException.ThrowIfNull(name);
