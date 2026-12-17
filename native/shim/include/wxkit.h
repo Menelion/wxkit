@@ -297,8 +297,6 @@ WXK_FUNCTION(wxk_Object*) wxk_ManagedValidator_new(wxk_ValidateCallback validate
 // Null removes the window's validator.
 WXK_FUNCTION(void) wxk_Window_SetValidator(wxk_Window* window, wxk_Object* validator) WXK_NOEXCEPT;
 
-WXK_FUNCTION(wxk_Window*) wxk_ToolBarTool_GetToolBar(wxk_ToolBarTool* tool) WXK_NOEXCEPT;
-
 // Null when there is none.
 WXK_FUNCTION(wxk_MenuItem*) wxk_Menu_FindItemByLabel(wxk_Menu* menu, const char16_t* label, size_t labelLength) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Menu_HasItem(wxk_Menu* menu, const wxk_MenuItem* item, int32_t id) WXK_NOEXCEPT;

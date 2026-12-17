@@ -3546,6 +3546,7 @@ WXK_FUNCTION(size_t) wxk_ToolBar_GetToolsCount(wxk_Window* self) WXK_NOEXCEPT;
 
 // wxToolBarToolBase
 
+WXK_FUNCTION(wxk_Window*) wxk_ToolBarToolBase_GetToolBar(wxk_ToolBarTool* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ToolBarToolBase_GetId(wxk_ToolBarTool* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Window*) wxk_ToolBarToolBase_GetControl(wxk_ToolBarTool* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ToolBarToolBase_IsButton(wxk_ToolBarTool* self) WXK_NOEXCEPT;

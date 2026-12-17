@@ -123,7 +123,10 @@ internal static class Controls {
 		tweaks.Class("wxToolBarToolBase", tool => tool
 			.Named("ToolBarTool")
 			.NoConstructors()
-			.Only("GetId", "GetControl", "GetKind", "GetLabel", "GetNormalBitmap", "GetDisabledBitmap", "IsButton", "IsControl", "IsSeparator", "IsStretchableSpace", "CanBeToggled"));
+			.Only("GetId", "GetControl", "GetKind", "GetLabel", "GetNormalBitmap", "GetDisabledBitmap", "IsButton", "IsControl", "IsSeparator", "IsStretchableSpace", "CanBeToggled", "GetToolBar")
+			.Internal("GetToolBar"));
+		// On macOS it can be a wxButtonToolBar, which isn't a wxToolBar.
+		tweaks.Class("wxToolbook").Ignore("GetToolBar");
 		tweaks.Class("wxDatePickerCtrl", picker => picker
 			.ParameterName("wxDatePickerCtrl", "dt", "date")
 			.ParameterName("SetRange", "dt1", "earliest")

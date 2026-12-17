@@ -11875,6 +11875,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial nuint ToolBarGetToolsCount(WxkWindow* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_ToolBarToolBase_GetToolBar")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkWindow* ToolBarToolBaseGetToolBar(WxkToolBarTool* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_ToolBarToolBase_GetId")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int ToolBarToolBaseGetId(WxkToolBarTool* self);

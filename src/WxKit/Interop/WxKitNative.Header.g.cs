@@ -262,10 +262,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void WindowSetValidator(WxkWindow* window, WxkObject* validator);
 
-	[LibraryImport(Library, EntryPoint = "wxk_ToolBarTool_GetToolBar")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkWindow* ToolBarToolGetToolBar(WxkToolBarTool* tool);
-
 	[LibraryImport(Library, EntryPoint = "wxk_Menu_FindItemByLabel")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkMenuItem* MenuFindItemByLabel(WxkMenu* menu, char* label, nuint labelLength);

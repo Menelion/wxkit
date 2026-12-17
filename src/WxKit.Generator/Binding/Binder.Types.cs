@@ -29,6 +29,7 @@ internal sealed partial class Binder {
 	}
 
 	private Conversion? MapType(CppType type, BoundClass owner, string member, string? parameter, bool isReturn) {
+		if (type.Name == "wxToolBarBase") type = type with { Name = "wxToolBar" };
 		bool isHandwrittenDirector = owner.Tweak.IsDirectorInternal && owner.Tweak.DirectorMembers.Contains(member);
 		if (!isReturn && isHandwrittenDirector && CallbackOutFor(type, owner) is Conversion given) return given;
 		if (!isReturn && _classes.TryGetValue(type.Name, out BoundClass? owned) && owned.Handle == HandleKind.Owned && (type.IsReference || type.Pointers == 1)) return new OwnedConversion(owned, type.IsReference);

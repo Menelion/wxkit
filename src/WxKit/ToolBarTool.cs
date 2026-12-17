@@ -70,7 +70,7 @@ public sealed unsafe partial class ToolBarTool {
 
 	internal static ToolBarTool? Wrap(WxkToolBarTool* native) {
 		if (native is null) return null;
-		ToolBar toolBar = ObjectRegistry.Wrap<ToolBar>(WxKitNative.ToolBarToolGetToolBar(native)) ?? throw new InvalidOperationException("The tool is not on a toolbar WxKit knows.");
+		ToolBar toolBar = ObjectRegistry.Wrap<ToolBar>(WxKitNative.ToolBarToolBaseGetToolBar(native)) ?? throw new InvalidOperationException("The tool is not on a toolbar WxKit knows.");
 		return toolBar.ToolFor(native);
 	}
 

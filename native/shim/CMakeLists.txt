@@ -115,7 +115,6 @@ set(WXK_SOURCES
 	src/sound.cpp
 	src/string.cpp
 	src/taskbar.cpp
-	src/toolbar.cpp
 	src/validator.cpp
 	src/variant.cpp
 	src/window.cpp
