@@ -16,6 +16,7 @@ public unsafe partial class Application {
 	private static readonly List<Action> WhenRunning = [];
 	private static readonly Lock WhenRunningGate = new();
 	private ExceptionDispatchInfo? _failure;
+	private bool _isExiting;
 
 	static Application() {
 		WxKitNative.AppSetAssertCallback(&OnAssertFailed);
@@ -85,10 +86,12 @@ public unsafe partial class Application {
 
 	/// <summary>
 	/// Ends the event loop once it has finished the event it is handling, so <see cref="Run()"/>
-	/// returns, even if top-level windows are still open. Must be called on the GUI thread.
+	/// returns, even if top-level windows are still open. During start-up, it ends as soon as it
+	/// starts. Must be called on the GUI thread.
 	/// </summary>
 	public static void Exit() {
 		VerifyAccess();
+		Current!._isExiting = true;
 		WxKitNative.AppExitMainLoop();
 	}
 
@@ -209,7 +212,10 @@ public unsafe partial class Application {
 			WhenRunning.Clear();
 		}
 		try {
-			return application.OnInit() ? (byte)1 : (byte)0;
+			if (!application.OnInit() || application._failure is not null) return 0;
+			// The main loop wasn't running yet for Exit to end.
+			if (application._isExiting) TryPost(WxKitNative.AppExitMainLoop);
+			return 1;
 		} catch (Exception error) {
 			application._failure = ExceptionDispatchInfo.Capture(error);
 			return 0;

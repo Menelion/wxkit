@@ -112,6 +112,10 @@ public class SingleInstanceTests {
 				Console.Out.Write($"{translations.GetBestTranslation("WxKit.Tests")}\n{Translations.Translate(original)}");
 				return Delivered;
 			}
+			if (args is ["run", string scenario]) {
+				Console.Out.Write(ApplicationTests.RunScenario(scenario));
+				return Delivered;
+			}
 			if (args is ["check", string name, string folder]) {
 				using SingleInstanceChecker checker = new(name, folder.Length == 0 ? null : folder);
 				return checker.IsAnotherRunning ? Running : NotRunning;

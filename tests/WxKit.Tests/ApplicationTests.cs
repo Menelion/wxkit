@@ -111,4 +111,28 @@ public class ApplicationTests {
 			Assert.Equal("posted", error.Message);
 		});
 	}
+
+	[Fact]
+	public Task EndsWhenStartUpExits() => Scenario("exit", "0");
+
+	[Fact]
+	public Task EndsWhenADialogsHandlerThrowsDuringStartUp() => Scenario("throw", "Thrown in a dialog");
+
+	// In a process of its own, since this one's application is already running.
+	private static async Task Scenario(string name, string expected) => Assert.Equal((10, expected), await SingleInstanceTests.RunAnotherProcess("run", name));
+
+	internal static string RunScenario(string name) => name switch {
+		"exit" => Application.Run(() => {
+			new Frame(null, "Never seen").Show();
+			Application.Exit();
+		}).ToString(),
+		"throw" => Assert.Throws<InvalidOperationException>(() => Application.Run(() => {
+			new Frame(null, "Never seen").Show();
+			using Dialog dialog = new(null, "Throws");
+			Application.Post(() => throw new InvalidOperationException("Thrown in a dialog"));
+			Application.Post(() => dialog.EndModal(StandardId.Ok));
+			dialog.ShowModal();
+		})).Message,
+		_ => throw new ArgumentException(name)
+	};
 }
