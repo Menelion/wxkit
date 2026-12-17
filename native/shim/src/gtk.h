@@ -40,6 +40,13 @@ char* gdk_pixbuf_format_get_name(GdkPixbufFormat* format);
 int gdk_pixbuf_format_is_writable(GdkPixbufFormat* format);
 int gdk_pixbuf_format_is_disabled(GdkPixbufFormat* format);
 
+void* gtk_widget_get_screen(void* widget);
+double gdk_screen_get_resolution(void* screen);
+void gtk_text_view_set_tabs(void* view, void* tabs);
+void* pango_tab_array_new(int initialSize, int positionsInPixels);
+void pango_tab_array_set_tab(void* tabs, int index, int alignment, int location);
+void pango_tab_array_free(void* tabs);
+
 int atk_object_get_role(void* accessible);
 const char* atk_role_get_name(int role);
 const char* atk_object_get_name(void* accessible);

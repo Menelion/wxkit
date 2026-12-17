@@ -16,6 +16,10 @@
 
 	#include <charconv>
 	#include <string_view>
+#elif defined(__WXGTK__)
+	#include <wx/math.h>
+
+	#include "gtk.h"
 #endif
 
 namespace {
@@ -455,6 +459,31 @@ bool SetStyles(wxTextCtrl* control, const wxk_TextStyleRange* ranges, size_t ran
 	return ok;
 }
 
+bool SetDefaultTabInterval(wxTextCtrl* control, double millimeters) {
+	if (!control->IsMultiLine()) return false;
+#if defined(__WXMSW__)
+	// No undo record, modified flag, EN_CHANGE or selection, and RichEdit lays out and draws again itself.
+	wxCOMPtr<ITextDocument> document = DocumentOf(control);
+	return document && SUCCEEDED(document->SetDefaultTabStop(static_cast<float>(millimeters * 72.0 / 25.4)));
+#elif defined(__WXGTK__)
+	// Pango repeats a lone stop's distance across the line. In pixels at the resolution GTK sizes fonts
+	// by, so the interval keeps to the text's points.
+	void* view = control->GetConnectWidget();
+	double resolution = gdk_screen_get_resolution(gtk_widget_get_screen(view));
+	if (resolution <= 0) resolution = 96;
+	const int pixels = wxRound(millimeters / 25.4 * resolution);
+	if (pixels <= 0) return false;
+	void* tabs = pango_tab_array_new(1, 1);
+	pango_tab_array_set_tab(tabs, 0, 0, pixels);
+	gtk_text_view_set_tabs(view, tabs);
+	pango_tab_array_free(tabs);
+	return true;
+#else
+	wxUnusedVar(millimeters);
+	return false;
+#endif
+}
+
 bool GetStyle(wxTextCtrl* control, long position, wxTextAttr& style) {
 #ifdef __WXMSW__
 	if (wxCOMPtr<ITextDocument> document = DocumentOf(control)) return TomGetStyle(control, document, position, style);
@@ -492,6 +521,13 @@ WXK_FUNCTION(uint8_t) wxk_TextCtrl_SetDefaultStyle(wxk_Window* control, const wx
 		wxTextAttr attr = FromStyle(*style, faceName, faceNameLength, tabs, tabCount);
 		if (!attr.IsDefault()) attr = WithWholeFont(text, attr);
 		return static_cast<uint8_t>(text->SetDefaultStyle(attr) ? 1 : 0);
+	});
+}
+
+WXK_FUNCTION(uint8_t) wxk_TextCtrl_SetDefaultTabInterval(wxk_Window* control, double millimeters) noexcept {
+	return wxk::Guard<uint8_t>(0, [&] {
+		auto* text = static_cast<wxTextCtrl*>(wxk::Unwrap(control));
+		return static_cast<uint8_t>(SetDefaultTabInterval(text, millimeters) ? 1 : 0);
 	});
 }
 

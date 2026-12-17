@@ -406,6 +406,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte TextCtrlSetStyles(WxkWindow* control, WxkTextStyleRange* ranges, nuint rangeCount, WxkTextStyle* styles, nuint styleCount, char* faceNames, nuint* faceNameLengths, int* tabs, nuint* tabCounts);
 
+	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_SetDefaultTabInterval")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte TextCtrlSetDefaultTabInterval(WxkWindow* control, double millimeters);
+
 	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_GetStyle")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte TextCtrlGetStyle(WxkWindow* control, long position, WxkTextStyle* style, WxkString** faceName, int* tabs, nuint tabCapacity, nuint* tabCount);
