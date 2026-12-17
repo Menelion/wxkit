@@ -2783,6 +2783,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* EditableListBoxGetEditButton(WxkWindow* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_Event_GetEventObject")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* EventGetEventObject(WxkEvent* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Event_ResumePropagation")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void EventResumePropagation(WxkEvent* self, int propagationLevel);
@@ -2798,10 +2802,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_Event_StopPropagation")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int EventStopPropagation(WxkEvent* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_Event_GetEventObject")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkObject* EventGetEventObject(WxkEvent* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Event_GetId")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

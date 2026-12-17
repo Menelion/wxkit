@@ -114,7 +114,7 @@ public abstract unsafe class EvtHandler {
 		(int, int, int) key = (type.Value, id, lastId);
 		_slots ??= [];
 		if (!_slots.TryGetValue(key, out EventSlot? slot)) {
-			slot = new EventSlot<TEventArgs>(type);
+			slot = new EventSlot<TEventArgs>(type, this);
 			GCHandle handle = GCHandle.Alloc(slot);
 			if (WxKitNative.EvtHandlerBind(native, key.Item1, id, lastId, &Dispatch, (void*)GCHandle.ToIntPtr(handle), &Release) == 0) {
 				handle.Free();
@@ -165,7 +165,7 @@ public abstract unsafe class EvtHandler {
 		public abstract void Dispatch(WxkEvent* native);
 	}
 
-	private sealed class EventSlot<TEventArgs>(EventType<TEventArgs> type) : EventSlot where TEventArgs : NativeEventArgs {
+	private sealed class EventSlot<TEventArgs>(EventType<TEventArgs> type, EvtHandler receiver) : EventSlot where TEventArgs : NativeEventArgs {
 		private (object Sender, EventHandler<TEventArgs> Handler)[] _handlers = [];
 
 		public void Add(object sender, EventHandler<TEventArgs> handler) => _handlers = [.. _handlers, (sender, handler)];
@@ -190,7 +190,7 @@ public abstract unsafe class EvtHandler {
 				e.OnHandled();
 			} finally {
 				e.OnFinished();
-				e.Invalidate();
+				e.Invalidate(receiver);
 			}
 		}
 	}

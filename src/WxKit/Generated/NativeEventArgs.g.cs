@@ -6,9 +6,6 @@ namespace WxKit;
 
 /// <summary>An event is a structure holding information about an event passed to a callback or member function. Wraps wxEvent.</summary>
 public unsafe partial class NativeEventArgs {
-	/// <summary>Returns the object (usually a window) associated with the event, if any.</summary>
-	public EvtHandler? EventObject => ObjectRegistry.Wrap<EvtHandler>(WxKitNative.EventGetEventObject(Handle));
-
 	/// <summary>Returns the identifier associated with this event, such as a button command id.</summary>
 	public int Id => WxKitNative.EventGetId(Handle);
 

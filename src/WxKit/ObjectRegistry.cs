@@ -18,7 +18,7 @@ internal static unsafe partial class ObjectRegistry {
 		}
 	}
 
-	private static EvtHandler? Find(void* native) => native is not null && Handlers.TryGetValue((nint)native, out EvtHandler? handler) ? handler : null;
+	internal static EvtHandler? Find(void* native) => native is not null && Handlers.TryGetValue((nint)native, out EvtHandler? handler) ? handler : null;
 
 	internal static T? Wrap<T>(void* native) where T : EvtHandler {
 		if (native is null) return null;

@@ -889,11 +889,11 @@ WXK_FUNCTION(wxk_Window*) wxk_EditableListBox_GetEditButton(wxk_Window* self) WX
 
 // wxEvent
 
+WXK_FUNCTION(wxk_Object*) wxk_Event_GetEventObject(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Event_ResumePropagation(wxk_Event* self, int32_t propagationLevel) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Event_ShouldPropagate(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Event_Skip(wxk_Event* self, uint8_t skip) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_Event_StopPropagation(wxk_Event* self) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_Object*) wxk_Event_GetEventObject(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_Event_GetId(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Event_GetSkipped(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int64_t) wxk_Event_GetTimestamp(wxk_Event* self) WXK_NOEXCEPT;

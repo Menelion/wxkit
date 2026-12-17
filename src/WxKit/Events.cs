@@ -10,8 +10,24 @@ namespace WxKit;
 /// </remarks>
 public unsafe partial class NativeEventArgs : EventArgs {
 	private WxkEvent* _native;
+	private readonly EvtHandler? _source;
 
-	internal NativeEventArgs(WxkEvent* native) => _native = native;
+	internal NativeEventArgs(WxkEvent* native) {
+		_native = native;
+		_source = ObjectRegistry.Find(WxKitNative.EventGetEventObject(native));
+	}
+
+	/// <summary>
+	/// The object, usually a window, the event is from, or null when it is from none, or a handler
+	/// has destroyed it. Wraps GetEventObject.
+	/// </summary>
+	public EvtHandler? EventObject {
+		get {
+			WxkEvent* native = Handle;
+			if (_source is not null) return _source.IsDisposed ? null : _source;
+			return ObjectRegistry.Wrap<EvtHandler>(WxKitNative.EventGetEventObject(native));
+		}
+	}
 
 	private protected WxkEvent* Handle {
 		get {
@@ -26,7 +42,11 @@ public unsafe partial class NativeEventArgs : EventArgs {
 	internal virtual void OnFinished() {
 	}
 
-	internal void Invalidate() => _native = null;
+	// wxWidgets would go on handling a skipped event in the destroyed object.
+	internal void Invalidate(EvtHandler receiver) {
+		if ((receiver.IsDisposed || _source is { IsDisposed: true }) && IsSkipped) Skip(false);
+		_native = null;
+	}
 }
 
 /// <remarks>
@@ -47,7 +67,7 @@ public unsafe partial class PaintEventArgs {
 
 	// Windows resends an unpainted paint event forever, so make a paint DC if the handler didn't.
 	internal override void OnHandled() {
-		if (_dc is null && !IsSkipped) _ = DC;
+		if (_dc is null && !IsSkipped && EventObject is Window) _ = DC;
 	}
 
 	internal override void OnFinished() {

@@ -3,7 +3,7 @@ namespace WxKit.Generator.Tweaks;
 internal static class Events {
 	public static void Apply(Binding.Tweaks tweaks) {
 		// EventArgs would clash with System.EventArgs, its base.
-		tweaks.Class("wxEvent", e => e.Named("NativeEventArgs").NoConstructors().Rename("GetSkipped", "IsSkipped"));
+		tweaks.Class("wxEvent", e => e.Named("NativeEventArgs").NoConstructors().Rename("GetSkipped", "IsSkipped").Internal("GetEventObject"));
 		// An event doesn't delete the item data it is given.
 		tweaks.Class("wxCommandEvent").Ignore("SetClientObject").Property("ItemData", "GetClientObject");
 		tweaks.Class("wxCommandEvent").Rename("GetInt", "Value").Rename("GetString", "Text").Ignore("GetExtraLong");
