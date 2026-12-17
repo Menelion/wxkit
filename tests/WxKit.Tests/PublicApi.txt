@@ -1744,6 +1744,7 @@ static class WxKit.EventType
     static EventType<CommandEventArgs> ControlTextCopy { get; }
     static EventType<CommandEventArgs> ControlTextCut { get; }
     static EventType<CommandEventArgs> ControlTextPaste { get; }
+    static EventType<CommandEventArgs> Destroying { get; }
     static EventType<CommandEventArgs> ListBoxItemDoubleClicked { get; }
     static EventType<CommandEventArgs> ListBoxSelectionChanged { get; }
     static EventType<CommandEventArgs> MenuItemClick { get; }
@@ -9934,6 +9935,7 @@ class WxKit.Window : EvtHandler
     event EventHandler<SystemMetricChangedEventArgs>? SystemMetricChanged
     event EventHandler<TwoFingerTapEventArgs>? TwoFingerTapped
     event EventHandler<ZoomGestureEventArgs>? Pinched
+    event EventHandler? Destroying
     int CharHeight { get; }
     int CharWidth { get; }
     int FromDip(int value)

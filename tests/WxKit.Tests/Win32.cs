@@ -21,6 +21,11 @@ internal static partial class Win32 {
 	// GWLP_HINSTANCE
 	public static nint ModuleOf(Window window) => GetWindowLongPtr(window.NativeHandle, -6);
 
+	public static bool IsWindow(nint window) => IsWindowNative(window) != 0;
+
+	[LibraryImport("user32.dll", EntryPoint = "IsWindow")]
+	private static partial int IsWindowNative(nint window);
+
 	public static nint ExecutableModule => GetModuleHandle(null);
 
 	// WM_KEYDOWN, whose key code for a letter is its upper case.
