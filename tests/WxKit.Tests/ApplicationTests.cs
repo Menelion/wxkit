@@ -130,6 +130,32 @@ public class ApplicationTests {
 		});
 	}
 
+	// wxMSW raised none until a native message came, which nothing here brings.
+	[Fact]
+	public async Task RaisesIdleAfterEachActionPostedFromAnotherThread() {
+		CancellationToken cancellation = TestContext.Current.CancellationToken;
+		int idles = 0;
+		Frame frame = await Gui.Run(() => {
+			Frame shown = new(null, "Idle after posts");
+			shown.Idle += (_, _) => Interlocked.Increment(ref idles);
+			shown.ShowWithoutActivating();
+			return shown;
+		});
+		try {
+			await Task.Delay(200, cancellation);
+			for (int post = 1; post <= 3; post++) {
+				TaskCompletionSource<int> ran = new(TaskCreationOptions.RunContinuationsAsynchronously);
+				Application.Post(() => ran.SetResult(Volatile.Read(ref idles)));
+				int before = await ran.Task.WaitAsync(Gui.Timeout, cancellation);
+				DateTime deadline = DateTime.UtcNow + TimeSpan.FromSeconds(2);
+				while (Volatile.Read(ref idles) == before && DateTime.UtcNow < deadline) await Task.Delay(10, cancellation);
+				Assert.True(Volatile.Read(ref idles) > before, $"No idle event followed posted action {post}.");
+			}
+		} finally {
+			await Gui.Run(() => frame.Destroy());
+		}
+	}
+
 	[Fact]
 	public Task EndsWhenStartUpExits() => Scenario("exit", "0");
 
