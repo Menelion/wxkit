@@ -189,6 +189,17 @@ public class DestroyedObjectTests {
 		await Gui.WaitUntil(() => dialog.IsDisposed);
 	});
 
+	[Fact]
+	public Task ABusyInfoOutlivesItsParent() => Gui.WithFrame(frame => {
+		Panel panel = new(frame);
+		BusyInfo busy = new("Loading", panel);
+		panel.Destroy();
+		ReuseMemory(frame);
+		busy.Update("Still loading");
+		busy.Dispose();
+		Assert.Throws<ObjectDisposedException>(() => busy.Update("Done"));
+	});
+
 	// What was freed is then something else, so using it shows.
 	private static void ReuseMemory(Window parent, int count = 200) {
 		for (int index = 0; index < count; index++) {
