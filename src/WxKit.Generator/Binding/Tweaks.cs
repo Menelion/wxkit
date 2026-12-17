@@ -341,6 +341,14 @@ internal sealed class ClassTweak(string name) {
 		return Director(members);
 	}
 
+	/// <summary>Internal directors whose own member hand-written code can still call, as a model's Compare falls back to wxWidgets' comparison.</summary>
+	public HashSet<string> InternalDirectorBases { get; } = new(StringComparer.Ordinal);
+
+	public ClassTweak InternalDirectorWithBase(params string[] members) {
+		InternalDirectorBases.UnionWith(members);
+		return InternalDirector(members);
+	}
+
 	/// <summary>Directors that call the class's own member first, and .NET only if it succeeds, as wxPrintout's OnBeginDocument starts the document.</summary>
 	public HashSet<string> DirectorsAfterBase { get; } = new(StringComparer.Ordinal);
 

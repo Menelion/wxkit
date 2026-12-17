@@ -141,10 +141,43 @@ public abstract unsafe class DataViewTreeModel : DataViewModel {
 	/// <summary>Whether a container shows values in every column, rather than only in the first.</summary>
 	protected virtual bool HasContainerColumns(DataViewItem item) => false;
 
+	/// <summary>
+	/// Compares two items to sort them by a column: negative when <paramref name="item1"/> goes
+	/// above <paramref name="item2"/> in ascending order, positive when it goes below, and the
+	/// reverse when <paramref name="ascending"/> is false. The column is -1 when no column sorts the
+	/// items and <see cref="HasDefaultCompare"/> is true. The default compares the items' values in
+	/// the column, as text, numbers, dates, or toggles, and then the items themselves, so no two are
+	/// equal.
+	/// </summary>
+	protected virtual int Compare(DataViewItem item1, DataViewItem item2, int column, bool ascending) => WxKitNative.DataViewModelBaseCompare(Native, item1.Value, item2.Value, unchecked((uint)column), ascending ? (byte)1 : (byte)0);
+
+	/// <summary>Whether the control sorts the items with <see cref="Compare(DataViewItem, DataViewItem, int, bool)"/>, with a column of -1, when no column sorts them.</summary>
+	protected virtual bool HasDefaultCompare => false;
+
 	internal static void SetCallbacks() {
 		if (_callbacksSet) return;
 		_callbacksSet = true;
-		WxKitNative.DataViewModelSetDirectors(&CallGetValue, &CallSetValue, &CallGetParent, &CallIsContainer, &CallGetChildren, &CallIsEnabled, &CallHasContainerColumns);
+		WxKitNative.DataViewModelSetDirectors(&CallGetValue, &CallSetValue, &CallGetParent, &CallIsContainer, &CallGetChildren, &CallIsEnabled, &CallHasContainerColumns, &CallHasDefaultCompare, &CallCompare);
+	}
+
+	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
+	private static byte CallHasDefaultCompare(WxkDataViewModel* self, void* userdata) {
+		try {
+			return Of<DataViewTreeModel>(userdata) is DataViewTreeModel model && model.HasDefaultCompare ? (byte)1 : (byte)0;
+		} catch (Exception error) {
+			Application.ReportException(error);
+			return 0;
+		}
+	}
+
+	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
+	private static int CallCompare(WxkDataViewModel* self, void* userdata, nint item1, nint item2, uint column, byte ascending) {
+		try {
+			return Of<DataViewTreeModel>(userdata) is DataViewTreeModel model ? model.Compare(new DataViewItem(item1), new DataViewItem(item2), unchecked((int)column), ascending != 0) : 0;
+		} catch (Exception error) {
+			Application.ReportException(error);
+			return 0;
+		}
 	}
 
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
@@ -329,6 +362,19 @@ public abstract class DataViewTreeModel<T> : DataViewTreeModel where T : class {
 	/// <summary>Whether a container shows values in every column, rather than only in the first.</summary>
 	protected virtual bool HasContainerColumns(T item) => false;
 
+	/// <summary>
+	/// Compares two objects to sort them by a column: negative when <paramref name="item1"/> goes
+	/// above <paramref name="item2"/> in ascending order, positive when it goes below, and the
+	/// reverse when <paramref name="ascending"/> is false. The column is -1 when no column sorts the
+	/// objects and <see cref="DataViewTreeModel.HasDefaultCompare"/> is true. The default compares
+	/// the objects' values in the column, as text, numbers, dates, or toggles, and then the items
+	/// themselves, so no two are equal.
+	/// </summary>
+	protected virtual int Compare(T item1, T item2, int column, bool ascending) => base.Compare(ItemOf(item1), ItemOf(item2), column, ascending);
+
+	/// <inheritdoc/>
+	protected sealed override int Compare(DataViewItem item1, DataViewItem item2, int column, bool ascending) => ObjectOf(item1) is T first && ObjectOf(item2) is T second ? Compare(first, second, column, ascending) : base.Compare(item1, item2, column, ascending);
+
 	/// <inheritdoc/>
 	protected sealed override object? GetValue(DataViewItem item, int column) => ObjectOf(item) is T found ? GetValue(found, column) : null;
 
@@ -381,6 +427,12 @@ public abstract class DataViewTreeModel<T> : DataViewTreeModel where T : class {
 /// A list whose rows the model produces as the control shows them, so it can have millions. It
 /// only keeps how many rows there are. Wraps wxDataViewVirtualListModel.
 /// </summary>
+/// <remarks>
+/// The control shows the rows in the model's order, even when a column sorts them, which only shows
+/// the column's sort arrow. To sort the rows, handle <see cref="DataViewCtrl.ColumnSorted"/>: put
+/// the rows in the order <see cref="DataViewCtrl.SortingColumn"/> and its
+/// <see cref="DataViewColumn.IsSortOrderAscending"/> ask for, and call <see cref="Reset"/>.
+/// </remarks>
 public abstract unsafe class DataViewVirtualListModel : DataViewModel {
 	private static bool _callbacksSet;
 
@@ -430,7 +482,19 @@ public abstract unsafe class DataViewVirtualListModel : DataViewModel {
 	internal static void SetCallbacks() {
 		if (_callbacksSet) return;
 		_callbacksSet = true;
-		WxKitNative.DataViewVirtualListModelSetDirectors(&CallGetValue, &CallSetValue, &CallIsEnabled);
+		WxKitNative.DataViewVirtualListModelSetDirectors(&CallGetValue, &CallSetValue, &CallIsEnabled, &CallCompare);
+	}
+
+	// wxOSX's virtual list is its index list, which sorts the rows by their text, where the other
+	// ports leave them in the model's order.
+	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
+	private static int CallCompare(WxkDataViewModel* self, void* userdata, nint item1, nint item2, uint column, byte ascending) {
+		try {
+			return Of<DataViewVirtualListModel>(userdata) is DataViewVirtualListModel model ? model.GetRow(new DataViewItem(item1)).CompareTo(model.GetRow(new DataViewItem(item2))) : 0;
+		} catch (Exception error) {
+			Application.ReportException(error);
+			return 0;
+		}
 	}
 
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]

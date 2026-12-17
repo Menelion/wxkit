@@ -14,7 +14,7 @@ These classes have directors:
 - `wxTreeCtrl`, whose `OnCompareItems` gives the order `SortChildren` sorts in. Its director is a class of its own to wxWidgets, from the `DirectorClassInfo` tweak, since wxMSW only asks `OnCompareItems` of a class that isn't `wxTreeCtrl` itself.
 - `wxPrintout`, whose page and document members `Printout` overrides.
 - `wxAccessible`, whose sixteen questions `Accessible` answers, only on wxMSW.
-- `wxDataViewModel` and `wxDataViewVirtualListModel`, whose values, hierarchy, and rows `DataViewTreeModel` and `DataViewVirtualListModel` give.
+- `wxDataViewModel` and `wxDataViewVirtualListModel`, whose values, hierarchy, rows, and order `DataViewTreeModel` and `DataViewVirtualListModel` give. A virtual list compares its rows by their numbers, since wxOSX's is an index list, which sorts them by their text where the other ports leave them in the model's order.
 
 ## Finding the managed object
 
@@ -26,7 +26,7 @@ A generated class, such as `ListCtrl`, makes a `DirectorTarget` for each object 
 
 A `Director` tweak generates the managed side too: a `protected virtual` method for each member, which defaults to the wxWidgets implementation through an export such as `wxk_ListCtrl_base_OnGetItemText`, and the `UnmanagedCallersOnly` callbacks that call it. The director always calls into .NET, which costs one transition but needs no reflection to see which members a class overrides.
 
-An `InternalDirector` tweak generates only the C++ and the imports, and hand-written C# gives the callbacks, as `Printout`, `Accessible`, and the data view models do. Their managed classes are written by hand, so their public API, such as `Accessible.GetName` returning null for "no answer", can be what suits .NET rather than what wxWidgets' signature says. Such a director has no export of the wxWidgets implementation, since the hand-written class has its own defaults. Generating these classes' managed side as well was considered and isn't planned: each callback has its own rules, such as the accessible object's statuses and which arguments a model may write, and what they share is only a try and catch.
+An `InternalDirector` tweak generates only the C++ and the imports, and hand-written C# gives the callbacks, as `Printout`, `Accessible`, and the data view models do. Their managed classes are written by hand, so their public API, such as `Accessible.GetName` returning null for "no answer", can be what suits .NET rather than what wxWidgets' signature says. Such a director has no export of the wxWidgets implementation, since the hand-written class has its own defaults, unless an `InternalDirectorWithBase` tweak asks for one, as the tree model's `Compare` falls back to wxWidgets' comparison of the values. Generating these classes' managed side as well was considered and isn't planned: each callback has its own rules, such as the accessible object's statuses and which arguments a model may write, and what they share is only a try and catch.
 
 ## What a callback can take and give
 

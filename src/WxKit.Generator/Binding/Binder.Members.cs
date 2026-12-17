@@ -87,7 +87,7 @@ internal sealed partial class Binder {
 			bool beforeBase = bound.Tweak.DirectorsBeforeBase.Contains(name);
 			if (afterBase && function.Returns is not (VoidConversion or BoolConversion)) throw new InvalidOperationException($"{bound.CppName}::{name} can only call .NET after its own member when it returns nothing or a bool.");
 			if (beforeBase && function.Returns is not VoidConversion) throw new InvalidOperationException($"{bound.CppName}::{name} can only call .NET before its own member when it returns nothing.");
-			function.HasBaseExport = !member.IsPureVirtual && !afterBase && !beforeBase && !bound.Tweak.IsDirectorInternal;
+			function.HasBaseExport = !member.IsPureVirtual && !afterBase && !beforeBase && (!bound.Tweak.IsDirectorInternal || bound.Tweak.InternalDirectorBases.Contains(name));
 			function.ExportName = "base_" + name;
 			function.ManagedParameters = function.Parameters;
 			function.IsDirectorBase = true;

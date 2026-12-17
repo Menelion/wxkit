@@ -34,6 +34,7 @@ public class BinderTests {
 					Overridable("OnGetNamed", "bool", Parameter("const wxString &", "name")),
 					Overridable("OnGetText", "bool", Parameter("long", "index"), Parameter("wxString *", "text"), Parameter("long *", "flags")),
 					Overridable("OnFill", "unsigned int", Parameter("wxVariant &", "value"), Parameter("unsigned int", "column")),
+					Overridable("OnCount", "int", Parameter("long", "index")),
 					Function("Press"),
 					Function("GetNote", "wxString"),
 					Function("SetNote", "void", Parameter("int", "number")),
@@ -275,6 +276,13 @@ public class BinderTests {
 		Assert.Contains("/// <summary>The choices.</summary>", button, StringComparison.Ordinal);
 		Assert.Contains("public IReadOnlyList<string> Choices => ", button, StringComparison.Ordinal);
 		Assert.DoesNotContain("EnumerateChoices", button, StringComparison.Ordinal);
+	}
+
+	[Fact]
+	public void ExportsTheBaseOfAnInternalDirectorOnlyWhenAsked() {
+		static string Shim(Action<ClassTweak> tweak) => Emitting.ShimEmitter.Files(Bind(tweaks => tweak(tweaks.Class("wxButton")))).Single(static file => file.FileName == "Button.cpp").Text;
+		Assert.DoesNotContain("wxk_Button_base_OnCount", Shim(static button => button.InternalDirector("OnCount")), StringComparison.Ordinal);
+		Assert.Contains("wxk_Button_base_OnCount", Shim(static button => button.InternalDirectorWithBase("OnCount")), StringComparison.Ordinal);
 	}
 
 	[Fact]

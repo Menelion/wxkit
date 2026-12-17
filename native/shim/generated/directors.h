@@ -36,11 +36,22 @@ extern uint8_t (*DataViewModel_IsContainer)(wxk_DataViewModel* self, void* userd
 extern uint32_t (*DataViewModel_GetChildren)(wxk_DataViewModel* self, void* userdata, void* item, wxk_DataViewItems* children);
 extern uint8_t (*DataViewModel_IsEnabled)(wxk_DataViewModel* self, void* userdata, void* item, uint32_t col);
 extern uint8_t (*DataViewModel_HasContainerColumns)(wxk_DataViewModel* self, void* userdata, void* item);
+extern uint8_t (*DataViewModel_HasDefaultCompare)(wxk_DataViewModel* self, void* userdata);
+extern int32_t (*DataViewModel_Compare)(wxk_DataViewModel* self, void* userdata, void* item1, void* item2, uint32_t column, uint8_t ascending);
+
+// What wxDataViewModel's own members do, which each director made from it gives.
+struct DataViewModelBase {
+	virtual int BaseCompare(const wxDataViewItem & item1, const wxDataViewItem & item2, unsigned int column, bool ascending) const = 0;
+
+	protected:
+	~DataViewModelBase() = default;
+};
 
 // wxDataViewVirtualListModel's overridable members call into .NET through these, once it sets them.
 extern void (*DataViewVirtualListModel_GetValueByRow)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, uint32_t row, uint32_t col);
 extern uint8_t (*DataViewVirtualListModel_SetValueByRow)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, uint32_t row, uint32_t col);
 extern uint8_t (*DataViewVirtualListModel_IsEnabledByRow)(wxk_DataViewModel* self, void* userdata, uint32_t row, uint32_t col);
+extern int32_t (*DataViewVirtualListModel_Compare)(wxk_DataViewModel* self, void* userdata, void* item1, void* item2, uint32_t column, uint8_t ascending);
 
 // wxListCtrl's overridable members call into .NET through these, once it sets them.
 extern wxk_String* (*ListCtrl_OnGetItemText)(wxk_Window* self, void* userdata, int32_t item, int32_t column);

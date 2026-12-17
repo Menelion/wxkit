@@ -10,12 +10,22 @@ uint8_t (*DataViewModel_IsContainer)(wxk_DataViewModel* self, void* userdata, vo
 uint32_t (*DataViewModel_GetChildren)(wxk_DataViewModel* self, void* userdata, void* item, wxk_DataViewItems* children) = nullptr;
 uint8_t (*DataViewModel_IsEnabled)(wxk_DataViewModel* self, void* userdata, void* item, uint32_t col) = nullptr;
 uint8_t (*DataViewModel_HasContainerColumns)(wxk_DataViewModel* self, void* userdata, void* item) = nullptr;
+uint8_t (*DataViewModel_HasDefaultCompare)(wxk_DataViewModel* self, void* userdata) = nullptr;
+int32_t (*DataViewModel_Compare)(wxk_DataViewModel* self, void* userdata, void* item1, void* item2, uint32_t column, uint8_t ascending) = nullptr;
 
 } // namespace wxk::directors
 
 namespace {
 
-struct DataViewModelDirector final : wxDataViewModel {
+struct DataViewModelAccess {
+	static int Compare(const wxDataViewModel* self, const wxDataViewItem & item1, const wxDataViewItem & item2, unsigned int column, bool ascending) {
+		auto* base = dynamic_cast<const wxk::directors::DataViewModelBase*>(self);
+		if (base == nullptr) throw std::logic_error("Only a wxDataViewModel WxKit made can call its own Compare.");
+		return base->BaseCompare(item1, item2, column, ascending);
+	}
+};
+
+struct DataViewModelDirector final : wxDataViewModel, wxk::directors::DataViewModelBase {
 	template <typename... Arguments>
 	explicit DataViewModelDirector(void* userdata, Arguments&&... arguments) : wxDataViewModel(std::forward<Arguments>(arguments)...), _userdata(userdata) {}
 
@@ -24,6 +34,10 @@ struct DataViewModelDirector final : wxDataViewModel {
 
 	~DataViewModelDirector() override {
 		if (_userdata != nullptr && wxk::directors::onFree != nullptr) wxk::directors::onFree(_userdata);
+	}
+
+	int BaseCompare(const wxDataViewItem & item1, const wxDataViewItem & item2, unsigned int column, bool ascending) const override {
+		return wxDataViewModel::Compare(item1, item2, column, ascending);
 	}
 
 	void GetValue(wxVariant & variant, const wxDataViewItem & item, unsigned int col) const override {
@@ -61,11 +75,25 @@ struct DataViewModelDirector final : wxDataViewModel {
 		return wxk::directors::DataViewModel_HasContainerColumns(wxk::Wrap(static_cast<wxDataViewModel*>(const_cast<DataViewModelDirector*>(this))), _userdata, static_cast<void*>((item).GetID())) != 0;
 	}
 
+	bool HasDefaultCompare() const override {
+		if (wxk::directors::DataViewModel_HasDefaultCompare == nullptr) return wxDataViewModel::HasDefaultCompare();
+		return wxk::directors::DataViewModel_HasDefaultCompare(wxk::Wrap(static_cast<wxDataViewModel*>(const_cast<DataViewModelDirector*>(this))), _userdata) != 0;
+	}
+
+	int Compare(const wxDataViewItem & item1, const wxDataViewItem & item2, unsigned int column, bool ascending) const override {
+		if (wxk::directors::DataViewModel_Compare == nullptr) return wxDataViewModel::Compare(item1, item2, column, ascending);
+		return static_cast<int>(wxk::directors::DataViewModel_Compare(wxk::Wrap(static_cast<wxDataViewModel*>(const_cast<DataViewModelDirector*>(this))), _userdata, static_cast<void*>((item1).GetID()), static_cast<void*>((item2).GetID()), static_cast<uint32_t>(column), (ascending) ? 1 : 0));
+	}
+
 	private:
 	void* _userdata;
 };
 
 } // namespace
+
+WXK_FUNCTION(int32_t) wxk_DataViewModel_base_Compare(wxk_DataViewModel* self, void* item1, void* item2, uint32_t column, uint8_t ascending) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(DataViewModelAccess::Compare(static_cast<wxDataViewModel*>(wxk::Unwrap(self)), wxDataViewItem(item1), wxDataViewItem(item2), column, ascending != 0)); });
+}
 
 WXK_FUNCTION(wxk_DataViewModel*) wxk_DataViewModel_new(void* userdata) noexcept {
 	return wxk::Guard<wxk_DataViewModel*>(nullptr, [&] {
@@ -102,7 +130,7 @@ WXK_FUNCTION(void) wxk_DataViewModel_DecRef(wxk_DataViewModel* self) noexcept {
 	wxk::Guard([&] { static_cast<wxRefCounter*>(static_cast<wxDataViewModel*>(wxk::Unwrap(self)))->DecRef(); });
 }
 
-WXK_FUNCTION(void) wxk_DataViewModel_SetDirectors(void (*getValue)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, void* item, uint32_t col), uint8_t (*setValue)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, void* item, uint32_t col), void* (*getParent)(wxk_DataViewModel* self, void* userdata, void* item), uint8_t (*isContainer)(wxk_DataViewModel* self, void* userdata, void* item), uint32_t (*getChildren)(wxk_DataViewModel* self, void* userdata, void* item, wxk_DataViewItems* children), uint8_t (*isEnabled)(wxk_DataViewModel* self, void* userdata, void* item, uint32_t col), uint8_t (*hasContainerColumns)(wxk_DataViewModel* self, void* userdata, void* item)) noexcept {
+WXK_FUNCTION(void) wxk_DataViewModel_SetDirectors(void (*getValue)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, void* item, uint32_t col), uint8_t (*setValue)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, void* item, uint32_t col), void* (*getParent)(wxk_DataViewModel* self, void* userdata, void* item), uint8_t (*isContainer)(wxk_DataViewModel* self, void* userdata, void* item), uint32_t (*getChildren)(wxk_DataViewModel* self, void* userdata, void* item, wxk_DataViewItems* children), uint8_t (*isEnabled)(wxk_DataViewModel* self, void* userdata, void* item, uint32_t col), uint8_t (*hasContainerColumns)(wxk_DataViewModel* self, void* userdata, void* item), uint8_t (*hasDefaultCompare)(wxk_DataViewModel* self, void* userdata), int32_t (*compare)(wxk_DataViewModel* self, void* userdata, void* item1, void* item2, uint32_t column, uint8_t ascending)) noexcept {
 	wxk::directors::DataViewModel_GetValue = getValue;
 	wxk::directors::DataViewModel_SetValue = setValue;
 	wxk::directors::DataViewModel_GetParent = getParent;
@@ -110,4 +138,6 @@ WXK_FUNCTION(void) wxk_DataViewModel_SetDirectors(void (*getValue)(wxk_DataViewM
 	wxk::directors::DataViewModel_GetChildren = getChildren;
 	wxk::directors::DataViewModel_IsEnabled = isEnabled;
 	wxk::directors::DataViewModel_HasContainerColumns = hasContainerColumns;
+	wxk::directors::DataViewModel_HasDefaultCompare = hasDefaultCompare;
+	wxk::directors::DataViewModel_Compare = compare;
 }

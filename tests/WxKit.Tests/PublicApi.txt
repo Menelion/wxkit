@@ -1411,8 +1411,10 @@ abstract class WxKit.DataViewTreeModel : DataViewModel
     protected abstract bool IsContainer(DataViewItem item)
     protected abstract object? GetValue(DataViewItem item, int column)
     protected virtual bool HasContainerColumns(DataViewItem item)
+    protected virtual bool HasDefaultCompare { get; }
     protected virtual bool IsEnabled(DataViewItem item, int column)
     protected virtual bool SetValue(object? value, DataViewItem item, int column)
+    protected virtual int Compare(DataViewItem item1, DataViewItem item2, int column, bool ascending)
 abstract class WxKit.DataViewTreeModel`1<T> : DataViewTreeModel
     DataViewItem ItemOf(T? item)
     T? ObjectOf(DataViewItem item)
@@ -1432,10 +1434,12 @@ abstract class WxKit.DataViewTreeModel`1<T> : DataViewTreeModel
     protected sealed override bool IsContainer(DataViewItem item)
     protected sealed override bool IsEnabled(DataViewItem item, int column)
     protected sealed override bool SetValue(object? value, DataViewItem item, int column)
+    protected sealed override int Compare(DataViewItem item1, DataViewItem item2, int column, bool ascending)
     protected sealed override object? GetValue(DataViewItem item, int column)
     protected virtual bool HasContainerColumns(T item)
     protected virtual bool IsEnabled(T item, int column)
     protected virtual bool SetValue(object? value, T item, int column)
+    protected virtual int Compare(T item1, T item2, int column, bool ascending)
 abstract class WxKit.DataViewVirtualListModel : DataViewModel
     DataViewItem GetItem(int row)
     int Count { get; }

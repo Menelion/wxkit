@@ -2387,6 +2387,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial uint DataViewListCtrlGetItemCount(WxkWindow* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_DataViewModel_base_Compare")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int DataViewModelBaseCompare(WxkDataViewModel* self, nint item1, nint item2, uint column, byte ascending);
+
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewModel_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkDataViewModel* DataViewModelNew(void* userdata);
@@ -2421,7 +2425,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewModel_SetDirectors")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void DataViewModelSetDirectors(delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, WxkVariant*, nint, uint, void> getValue, delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, WxkVariant*, nint, uint, byte> setValue, delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, nint, nint> getParent, delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, nint, byte> isContainer, delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, nint, WxkDataViewItems*, uint> getChildren, delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, nint, uint, byte> isEnabled, delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, nint, byte> hasContainerColumns);
+	public static partial void DataViewModelSetDirectors(delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, WxkVariant*, nint, uint, void> getValue, delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, WxkVariant*, nint, uint, byte> setValue, delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, nint, nint> getParent, delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, nint, byte> isContainer, delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, nint, WxkDataViewItems*, uint> getChildren, delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, nint, uint, byte> isEnabled, delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, nint, byte> hasContainerColumns, delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, byte> hasDefaultCompare, delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, nint, nint, uint, byte, int> compare);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewTreeCtrl_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -2569,7 +2573,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewVirtualListModel_SetDirectors")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void DataViewVirtualListModelSetDirectors(delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, WxkVariant*, uint, uint, void> getValueByRow, delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, WxkVariant*, uint, uint, byte> setValueByRow, delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, uint, uint, byte> isEnabledByRow);
+	public static partial void DataViewVirtualListModelSetDirectors(delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, WxkVariant*, uint, uint, void> getValueByRow, delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, WxkVariant*, uint, uint, byte> setValueByRow, delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, uint, uint, byte> isEnabledByRow, delegate* unmanaged[Cdecl]<WxkDataViewModel*, void*, nint, nint, uint, byte, int> compare);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DateEvent_GetDate")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

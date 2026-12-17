@@ -140,6 +140,54 @@ public class DataViewTests {
 		Assert.Equal(10, model.Count);
 	});
 
+	private static List<string> Shown<T>(DataViewCtrl view, DataViewTreeModel<T> model, IEnumerable<T> items) where T : class => [.. items.OrderBy(item => view.GetItemRect(model.ItemOf(item)).Y).Select(static item => item.ToString() ?? "")];
+
+	private static (DataViewCtrl View, DataViewColumn Column) SortableView(Frame frame, DataViewModel model) {
+		DataViewCtrl view = new(frame);
+		DataViewColumn column = view.AppendTextColumn("Name", 0, flags: DataViewColumnFlags.Resizable | DataViewColumnFlags.Sortable)!;
+		view.Model = model;
+		frame.Show();
+		return (view, column);
+	}
+
+	[Fact]
+	public Task SortsATreeModelAsItsCompareSays() => Gui.WithFrame(async frame => {
+		List<string> names = ["Zebra", "", "apple", "Mango"];
+		Names model = new(names, blanksLast: true);
+		(DataViewCtrl view, DataViewColumn column) = SortableView(frame, model);
+		column.IsSortOrderAscending = true;
+		model.Resort();
+		await Gui.WaitUntil(() => model.Compared > 0, Gui.Timeout);
+		Assert.Equal(["apple", "Mango", "Zebra", ""], Shown(view, model, names));
+		column.IsSortOrderAscending = false;
+		model.Resort();
+		await Gui.WaitUntil(() => Shown(view, model, names)[0] == "Zebra", Gui.Timeout);
+		Assert.Equal(["Zebra", "Mango", "apple", ""], Shown(view, model, names));
+	});
+
+	[Fact]
+	public Task SortsATreeModelByItsTextByDefault() => Gui.WithFrame(async frame => {
+		List<string> names = ["Zebra", "", "apple", "Mango"];
+		Names model = new(names, blanksLast: false);
+		(DataViewCtrl view, DataViewColumn column) = SortableView(frame, model);
+		column.IsSortOrderAscending = true;
+		model.Resort();
+		await Gui.WaitUntil(() => model.Compared > 0, Gui.Timeout);
+		Assert.Equal(["", "Mango", "Zebra", "apple"], Shown(view, model, names));
+	});
+
+	[Fact]
+	public Task KeepsAVirtualListInTheModelsOrderWhenAColumnSortsIt() => Gui.WithFrame(async frame => {
+		string[] rows = ["Zebra", "", "apple", "Mango"];
+		Rows model = new(rows);
+		(DataViewCtrl view, DataViewColumn column) = SortableView(frame, model);
+		column.IsSortOrderAscending = false;
+		model.Resort();
+		await Task.Delay(100);
+		Assert.Same(column, view.SortingColumn);
+		Assert.Equal([0, 1, 2, 3], Enumerable.Range(0, rows.Length).OrderBy(row => view.GetItemRect(model.GetItem(row)).Y));
+	});
+
 	[Fact]
 	public Task ExpandsATreeModel() => Gui.WithFrame(frame => {
 		DataViewCtrl view = new(frame);
@@ -246,6 +294,30 @@ public class DataViewTests {
 		}
 
 		protected override object? GetValue(int row, int column) => column == 0 ? row.ToString(System.Globalization.CultureInfo.InvariantCulture) : (row * (long)row).ToString(System.Globalization.CultureInfo.InvariantCulture);
+	}
+
+	private sealed class Rows(string[] rows) : DataViewVirtualListModel(rows.Length) {
+		protected override object? GetValue(int row, int column) => rows[row];
+	}
+
+	private sealed class Names(List<string> names, bool blanksLast) : DataViewTreeModel<string> {
+		public int Compared { get; private set; }
+
+		protected override object? GetValue(string item, int column) => item;
+
+		protected override string? GetParent(string item) => null;
+
+		protected override bool IsContainer(string item) => false;
+
+		protected override IEnumerable<string> GetChildren(string? item) => item is null ? names : [];
+
+		protected override int Compare(string item1, string item2, int column, bool ascending) {
+			Compared++;
+			if (!blanksLast) return base.Compare(item1, item2, column, ascending);
+			if ((item1.Length == 0) != (item2.Length == 0)) return item1.Length == 0 ? 1 : -1;
+			int order = StringComparer.OrdinalIgnoreCase.Compare(item1, item2);
+			return ascending ? order : -order;
+		}
 	}
 
 	private sealed record Folder(string Name, List<Folder> Children);

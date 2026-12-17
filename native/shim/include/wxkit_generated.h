@@ -757,6 +757,7 @@ WXK_FUNCTION(uint32_t) wxk_DataViewListCtrl_GetItemCount(wxk_Window* self) WXK_N
 
 // wxDataViewModel
 
+WXK_FUNCTION(int32_t) wxk_DataViewModel_base_Compare(wxk_DataViewModel* self, void* item1, void* item2, uint32_t column, uint8_t ascending) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_DataViewModel*) wxk_DataViewModel_new(void* userdata) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_DataViewModel_Cleared(wxk_DataViewModel* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_DataViewModel_ItemAdded(wxk_DataViewModel* self, void* parent, void* item) WXK_NOEXCEPT;
@@ -765,7 +766,7 @@ WXK_FUNCTION(uint8_t) wxk_DataViewModel_ItemDeleted(wxk_DataViewModel* self, voi
 WXK_FUNCTION(void) wxk_DataViewModel_Resort(wxk_DataViewModel* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_DataViewModel_ValueChanged(wxk_DataViewModel* self, void* item, uint32_t column) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_DataViewModel_DecRef(wxk_DataViewModel* self) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_DataViewModel_SetDirectors(void (*getValue)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, void* item, uint32_t col), uint8_t (*setValue)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, void* item, uint32_t col), void* (*getParent)(wxk_DataViewModel* self, void* userdata, void* item), uint8_t (*isContainer)(wxk_DataViewModel* self, void* userdata, void* item), uint32_t (*getChildren)(wxk_DataViewModel* self, void* userdata, void* item, wxk_DataViewItems* children), uint8_t (*isEnabled)(wxk_DataViewModel* self, void* userdata, void* item, uint32_t col), uint8_t (*hasContainerColumns)(wxk_DataViewModel* self, void* userdata, void* item)) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_DataViewModel_SetDirectors(void (*getValue)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, void* item, uint32_t col), uint8_t (*setValue)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, void* item, uint32_t col), void* (*getParent)(wxk_DataViewModel* self, void* userdata, void* item), uint8_t (*isContainer)(wxk_DataViewModel* self, void* userdata, void* item), uint32_t (*getChildren)(wxk_DataViewModel* self, void* userdata, void* item, wxk_DataViewItems* children), uint8_t (*isEnabled)(wxk_DataViewModel* self, void* userdata, void* item, uint32_t col), uint8_t (*hasContainerColumns)(wxk_DataViewModel* self, void* userdata, void* item), uint8_t (*hasDefaultCompare)(wxk_DataViewModel* self, void* userdata), int32_t (*compare)(wxk_DataViewModel* self, void* userdata, void* item1, void* item2, uint32_t column, uint8_t ascending)) WXK_NOEXCEPT;
 
 // wxDataViewTreeCtrl
 
@@ -808,7 +809,7 @@ WXK_FUNCTION(void) wxk_DataViewVirtualListModel_RowPrepended(wxk_DataViewModel* 
 WXK_FUNCTION(void) wxk_DataViewVirtualListModel_RowValueChanged(wxk_DataViewModel* self, uint32_t row, uint32_t column) WXK_NOEXCEPT;
 WXK_FUNCTION(uint32_t) wxk_DataViewVirtualListModel_GetCount(wxk_DataViewModel* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint32_t) wxk_DataViewVirtualListModel_GetRow(wxk_DataViewModel* self, void* item) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_DataViewVirtualListModel_SetDirectors(void (*getValueByRow)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, uint32_t row, uint32_t col), uint8_t (*setValueByRow)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, uint32_t row, uint32_t col), uint8_t (*isEnabledByRow)(wxk_DataViewModel* self, void* userdata, uint32_t row, uint32_t col)) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_DataViewVirtualListModel_SetDirectors(void (*getValueByRow)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, uint32_t row, uint32_t col), uint8_t (*setValueByRow)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, uint32_t row, uint32_t col), uint8_t (*isEnabledByRow)(wxk_DataViewModel* self, void* userdata, uint32_t row, uint32_t col), int32_t (*compare)(wxk_DataViewModel* self, void* userdata, void* item1, void* item2, uint32_t column, uint8_t ascending)) WXK_NOEXCEPT;
 
 // wxDateEvent
 
