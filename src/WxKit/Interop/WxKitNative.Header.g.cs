@@ -82,6 +82,22 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int XmlResourceGetId(char* name, nuint nameLength);
 
+	[LibraryImport(Library, EntryPoint = "wxk_SecretStore_GetUnavailableReason")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkString* SecretStoreGetUnavailableReason();
+
+	[LibraryImport(Library, EntryPoint = "wxk_SecretStore_Save")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SecretStoreSave(char* service, nuint serviceLength, char* user, nuint userLength, char* secret, nuint secretLength, WxkString** error);
+
+	[LibraryImport(Library, EntryPoint = "wxk_SecretStore_Load")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SecretStoreLoad(char* service, nuint serviceLength, WxkString** user, WxkString** secret, WxkString** error);
+
+	[LibraryImport(Library, EntryPoint = "wxk_SecretStore_Delete")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SecretStoreDelete(char* service, nuint serviceLength, WxkString** error);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Version_GetString")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* VersionGetString();

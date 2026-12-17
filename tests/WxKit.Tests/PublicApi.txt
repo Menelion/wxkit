@@ -4681,6 +4681,12 @@ class WxKit.SearchCtrl : Control
     TabTraversal = 524288
     VerticalScrollBar = -2147483648
     WantsChars = 262144
+static class WxKit.SecretStore
+    static bool Delete(string service)
+    static bool IsAvailable { get; }
+    static bool TryLoad(string service, out string? userName, out string? secret)
+    static string? UnavailableReason { get; }
+    static void Save(string service, string userName, string secret)
 [Flags] enum WxKit.SendSizeEventFlags : int
     None = 0
     Post = 1

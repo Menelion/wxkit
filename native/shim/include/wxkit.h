@@ -221,6 +221,13 @@ WXK_FUNCTION(wxk_Object*) wxk_XmlResource_LoadObject(wxk_Window* parent, const c
 WXK_FUNCTION(void) wxk_XmlResource_Forget(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_XmlResource_GetId(const char16_t* name, size_t nameLength) WXK_NOEXCEPT;
 
+// GetUnavailableReason returns null when the store can be used. Save, Load, and Delete set error to
+// what wxWidgets logged when they fail for a reason other than nothing being saved.
+WXK_FUNCTION(wxk_String*) wxk_SecretStore_GetUnavailableReason(void) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_SecretStore_Save(const char16_t* service, size_t serviceLength, const char16_t* user, size_t userLength, const char16_t* secret, size_t secretLength, wxk_String** error) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_SecretStore_Load(const char16_t* service, size_t serviceLength, wxk_String** user, wxk_String** secret, wxk_String** error) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_SecretStore_Delete(const char16_t* service, size_t serviceLength, wxk_String** error) WXK_NOEXCEPT;
+
 WXK_FUNCTION(wxk_String*) wxk_Version_GetString(void) WXK_NOEXCEPT;
 
 // onDestroy(userdata) runs after the handler's destructor and the release of its bindings.
