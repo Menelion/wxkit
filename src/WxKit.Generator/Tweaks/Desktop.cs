@@ -43,7 +43,7 @@ internal static class Desktop {
 		tweaks.Class("wxUIActionSimulator", simulator => simulator.Plain().Only("wxUIActionSimulator", "MouseMove", "MouseDown", "MouseUp", "MouseClick", "MouseDblClick", "KeyDown", "KeyUp", "Char", "Text", "Select"));
 		tweaks.Class("wxSingleInstanceChecker", checker => checker.Plain().Only("wxSingleInstanceChecker", "Create", "IsAnotherRunning"));
 		tweaks.Class("wxWindowDisabler").Plain();
-		tweaks.Class("wxFileHistory", history => history.Owned().ParameterName("RemoveFileFromHistory", "i", "index"));
+		tweaks.Class("wxFileHistory", history => history.Owned().ParameterName("RemoveFileFromHistory", "i", "index").Internal("UseMenu", "RemoveMenu"));
 		tweaks.ConstantEnum("SplashScreenFlags", "wxSPLASH_", isFlags: true, excludePrefixes: ["wxSPLASH_NO_"]);
 		tweaks.Class("wxSplashScreen", splash => splash
 			.ParameterEnum("wxSplashScreen", "splashStyle", "SplashScreenFlags")

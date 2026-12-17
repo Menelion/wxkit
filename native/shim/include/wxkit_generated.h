@@ -951,13 +951,13 @@ WXK_FUNCTION(wxk_String*) wxk_FileDirPickerEvent_GetPath(wxk_Event* self) WXK_NO
 // wxFileHistory
 
 WXK_FUNCTION(wxk_Object*) wxk_FileHistory_new(size_t maxFiles, int32_t idBase) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_FileHistory_RemoveMenu(wxk_Object* self, wxk_Menu* menu) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_FileHistory_UseMenu(wxk_Object* self, wxk_Menu* menu) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_FileHistory_AddFileToHistory(wxk_Object* self, const char16_t* fileName, size_t fileNameLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_FileHistory_AddFilesToMenu_Default(wxk_Object* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_FileHistory_AddFilesToMenu_Menu(wxk_Object* self, wxk_Menu* menu) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_FileHistory_GetHistoryFile(wxk_Object* self, size_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_FileHistory_RemoveFileFromHistory(wxk_Object* self, size_t index) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_FileHistory_RemoveMenu(wxk_Object* self, wxk_Menu* menu) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_FileHistory_UseMenu(wxk_Object* self, wxk_Menu* menu) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_FileHistory_GetBaseId(wxk_Object* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_FileHistory_SetBaseId(wxk_Object* self, int32_t baseId) WXK_NOEXCEPT;
 WXK_FUNCTION(size_t) wxk_FileHistory_GetCount(wxk_Object* self) WXK_NOEXCEPT;

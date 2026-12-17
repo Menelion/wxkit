@@ -2971,6 +2971,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkObject* FileHistoryNew(nuint maxFiles, int idBase);
 
+	[LibraryImport(Library, EntryPoint = "wxk_FileHistory_RemoveMenu")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void FileHistoryRemoveMenu(WxkObject* self, WxkMenu* menu);
+
+	[LibraryImport(Library, EntryPoint = "wxk_FileHistory_UseMenu")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void FileHistoryUseMenu(WxkObject* self, WxkMenu* menu);
+
 	[LibraryImport(Library, EntryPoint = "wxk_FileHistory_AddFileToHistory")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void FileHistoryAddFileToHistory(WxkObject* self, char* fileName, nuint fileNameLength);
@@ -2990,14 +2998,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_FileHistory_RemoveFileFromHistory")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void FileHistoryRemoveFileFromHistory(WxkObject* self, nuint index);
-
-	[LibraryImport(Library, EntryPoint = "wxk_FileHistory_RemoveMenu")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void FileHistoryRemoveMenu(WxkObject* self, WxkMenu* menu);
-
-	[LibraryImport(Library, EntryPoint = "wxk_FileHistory_UseMenu")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void FileHistoryUseMenu(WxkObject* self, WxkMenu* menu);
 
 	[LibraryImport(Library, EntryPoint = "wxk_FileHistory_GetBaseId")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

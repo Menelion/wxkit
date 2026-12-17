@@ -8,6 +8,14 @@ WXK_FUNCTION(wxk_Object*) wxk_FileHistory_new(size_t maxFiles, int32_t idBase) n
 	});
 }
 
+WXK_FUNCTION(void) wxk_FileHistory_RemoveMenu(wxk_Object* self, wxk_Menu* menu) noexcept {
+	wxk::Guard([&] { static_cast<wxFileHistory*>(wxk::Unwrap(self))->RemoveMenu(static_cast<wxMenu*>(wxk::Unwrap(menu))); });
+}
+
+WXK_FUNCTION(void) wxk_FileHistory_UseMenu(wxk_Object* self, wxk_Menu* menu) noexcept {
+	wxk::Guard([&] { static_cast<wxFileHistory*>(wxk::Unwrap(self))->UseMenu(static_cast<wxMenu*>(wxk::Unwrap(menu))); });
+}
+
 WXK_FUNCTION(void) wxk_FileHistory_AddFileToHistory(wxk_Object* self, const char16_t* fileName, size_t fileNameLength) noexcept {
 	wxk::Guard([&] { static_cast<wxFileHistory*>(wxk::Unwrap(self))->AddFileToHistory(wxk::FromUtf16(fileName, fileNameLength)); });
 }
@@ -26,14 +34,6 @@ WXK_FUNCTION(wxk_String*) wxk_FileHistory_GetHistoryFile(wxk_Object* self, size_
 
 WXK_FUNCTION(void) wxk_FileHistory_RemoveFileFromHistory(wxk_Object* self, size_t index) noexcept {
 	wxk::Guard([&] { static_cast<wxFileHistory*>(wxk::Unwrap(self))->RemoveFileFromHistory(index); });
-}
-
-WXK_FUNCTION(void) wxk_FileHistory_RemoveMenu(wxk_Object* self, wxk_Menu* menu) noexcept {
-	wxk::Guard([&] { static_cast<wxFileHistory*>(wxk::Unwrap(self))->RemoveMenu(static_cast<wxMenu*>(wxk::Unwrap(menu))); });
-}
-
-WXK_FUNCTION(void) wxk_FileHistory_UseMenu(wxk_Object* self, wxk_Menu* menu) noexcept {
-	wxk::Guard([&] { static_cast<wxFileHistory*>(wxk::Unwrap(self))->UseMenu(static_cast<wxMenu*>(wxk::Unwrap(menu))); });
 }
 
 WXK_FUNCTION(int32_t) wxk_FileHistory_GetBaseId(wxk_Object* self) noexcept {

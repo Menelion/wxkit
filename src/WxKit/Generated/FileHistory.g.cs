@@ -54,18 +54,6 @@ public unsafe partial class FileHistory : NativeObject {
 	/// <summary>Removes the specified file from the history.</summary>
 	public void RemoveFileFromHistory(int index) => WxKitNative.FileHistoryRemoveFileFromHistory(Native, checked((nuint)index));
 
-	/// <summary>Removes this menu from the list of those managed by this object.</summary>
-	public void RemoveMenu(Menu menu) {
-		ArgumentNullException.ThrowIfNull(menu);
-		WxKitNative.FileHistoryRemoveMenu(Native, (WxkMenu*)menu.Native);
-	}
-
-	/// <summary>Adds this menu to the list of those menus that are managed by this file history object.</summary>
-	public void UseMenu(Menu menu) {
-		ArgumentNullException.ThrowIfNull(menu);
-		WxKitNative.FileHistoryUseMenu(Native, (WxkMenu*)menu.Native);
-	}
-
 	private static WxkObject* CreateNative(int maxFiles, int idBase) {
 		Application.VerifyAccess();
 		return WxKitNative.FileHistoryNew(checked((nuint)maxFiles), idBase);
