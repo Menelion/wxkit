@@ -8,10 +8,11 @@ namespace WxKit;
 /// appended to it, and destroys it, as a toolbar does a menu one of its tools drops down, so a
 /// menu can only be on one of them. A menu on none is the application's, to dispose.
 /// </summary>
-public sealed unsafe class Menu : EvtHandler, IDisposable {
+public sealed unsafe partial class Menu : EvtHandler, IDisposable {
 	// Never pruned: only a FileHistory removes items, and MenuItem checks for that.
 	private readonly Dictionary<nint, MenuItem> _items = [];
 	private bool _belongsToWindow;
+	private bool _isClosing;
 
 	/// <summary>Creates an empty menu, to append items to.</summary>
 	public Menu() : base(Create()) {
@@ -106,18 +107,36 @@ public sealed unsafe class Menu : EvtHandler, IDisposable {
 
 	/// <summary>
 	/// Frees the menu, if nothing owns it, such as one made to pop up. A menu on a menu bar, in
-	/// another menu, or a window's own stays, since its owner destroys it.
+	/// another menu, or a window's own stays, since its owner destroys it. A menu that is popped up,
+	/// as it is while a handler of its items runs, is freed once it has closed.
 	/// </summary>
 	public void Dispose() {
 		if (IsDisposed) return;
 		Application.VerifyAccess();
-		if (IsOwned) return;
+		if (IsOwned || _isClosing) return;
+		if (IsPoppingUp()) {
+			DisposeOnceClosed();
+			return;
+		}
 		WxKitNative.ObjectFree((WxkObject*)Native);
 	}
+
+	private bool IsPoppingUp() => WxKitNative.MenuIsPoppingUp(Native) != 0;
 
 	private static WxkEvtHandler* Create() {
 		Application.VerifyAccess();
 		return (WxkEvtHandler*)WxKitNative.MenuNewDefault();
+	}
+}
+
+// Apart, as an unsafe class can't await.
+public sealed partial class Menu {
+	// wxWidgets tells no one that it is done with the menu, which is after the handlers run.
+	private async void DisposeOnceClosed() {
+		_isClosing = true;
+		while (!IsDisposed && IsPoppingUp()) await Task.Delay(10);
+		_isClosing = false;
+		Dispose();
 	}
 }
 

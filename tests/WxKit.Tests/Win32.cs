@@ -5,6 +5,11 @@ namespace WxKit.Tests;
 internal static partial class Win32 {
 	private const uint WmCommand = 0x0111;
 
+	public static void CloseMenu() => _ = EndMenu();
+
+	[LibraryImport("user32.dll", EntryPoint = "EndMenu")]
+	private static partial int EndMenu();
+
 	// BM_CLICK needs the active window, so this sends the BN_CLICKED a click makes instead.
 	public static void Click(Button button) => SendMessage(button.Parent!.NativeHandle, WmCommand, button.Id & 0xFFFF, button.NativeHandle);
 

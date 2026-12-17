@@ -138,6 +138,25 @@ public class DestroyedObjectTests {
 		Assert.True(menu.IsDisposed);
 	});
 
+	[Fact]
+	[SupportedOSPlatform("windows")]
+	public Task AMenuDisposedWhileItPopsUpIsFreedAfterwards() => Gui.WithFrame(async frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Closes the menu with a Windows function.");
+		frame.Show();
+		Menu menu = new();
+		menu.Append(StandardId.Any, "Item");
+		bool disposedWhileOpen = true;
+		Application.Post(() => {
+			menu.Dispose();
+			disposedWhileOpen = menu.IsDisposed;
+			ReuseMemory(frame);
+			Win32.CloseMenu();
+		});
+		frame.PopupMenu(menu, new Point(1, 1));
+		Assert.False(disposedWhileOpen);
+		await Gui.WaitUntil(() => menu.IsDisposed);
+	});
+
 	// What was freed is then something else, so using it shows.
 	private static void ReuseMemory(Window parent, int count = 200) {
 		for (int index = 0; index < count; index++) {

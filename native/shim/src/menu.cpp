@@ -2,6 +2,9 @@
 
 #include <wx/menu.h>
 
+// What wxWindow::PopupMenu is showing, which no header declares.
+extern wxMenu* wxCurrentPopupMenu;
+
 namespace {
 
 // Unlike wxMenu::FindItem, gives the item rather than its id, which items can share.
@@ -35,4 +38,9 @@ WXK_FUNCTION(uint8_t) wxk_Menu_HasItem(wxk_Menu* menu, const wxk_MenuItem* item,
 		}
 		return 0;
 	});
+}
+
+// Not by the menu's invoking window, which the macOS Dock icon never clears.
+WXK_FUNCTION(uint8_t) wxk_Menu_IsPoppingUp(wxk_Menu* menu) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return wxk::Unwrap(menu) == wxCurrentPopupMenu ? 1 : 0; });
 }
