@@ -13,13 +13,10 @@ internal static partial class Win32 {
 	// BM_CLICK needs the active window, so this sends the BN_CLICKED a click makes instead.
 	public static void Click(Button button) => SendMessage(button.Parent!.NativeHandle, WmCommand, button.Id & 0xFFFF, button.NativeHandle);
 
-	public static void ChooseMenuItem(Frame frame, MenuItem item) => SendMessage(frame.NativeHandle, WmCommand, item.Id & 0xFFFF, 0);
-
 	// WM_SYSCOMMAND
 	public static void ChooseSystemMenuItem(TopLevelWindow window, MenuItem item) => SendMessage(window.NativeHandle, 0x0112, item.Id & 0xFFFF, 0);
 
-	// WM_COMMAND
-	public static void ChooseMenuItem(TopLevelWindow window, MenuItem item) => SendMessage(window.NativeHandle, 0x0111, item.Id & 0xFFFF, 0);
+	public static void ChooseMenuItem(TopLevelWindow window, MenuItem item) => SendMessage(window.NativeHandle, WmCommand, item.Id & 0xFFFF, 0);
 
 	// GWLP_HINSTANCE
 	public static nint ModuleOf(Window window) => GetWindowLongPtr(window.NativeHandle, -6);
