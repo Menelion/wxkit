@@ -5151,7 +5151,7 @@ class WxKit.StaticBitmap : Control
     Bitmap? Bitmap { get; set; }
     Icon? Icon { get; set; }
     ScaleMode ScaleMode { get; set; }
-    StaticBitmap(Window parent, Bitmap bitmap, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
+    StaticBitmap(Window parent, Bitmap? bitmap, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
 class WxKit.StaticBox : Control
     StaticBox(Window parent, Window label, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
     StaticBox(Window parent, string label, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)

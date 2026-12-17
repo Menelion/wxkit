@@ -7,7 +7,7 @@ namespace WxKit;
 /// <summary>A static bitmap control displays a bitmap. Wraps wxStaticBitmap.</summary>
 public unsafe partial class StaticBitmap : Control {
 	/// <summary>Constructor, creating and showing a static bitmap control.</summary>
-	public StaticBitmap(Window parent, Bitmap bitmap, int id = StandardId.Any, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None) : this(CreateNative(parent, bitmap, id, position, size, style)) {
+	public StaticBitmap(Window parent, Bitmap? bitmap, int id = StandardId.Any, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None) : this(CreateNative(parent, bitmap, id, position, size, style)) {
 	}
 
 	internal StaticBitmap(WxkWindow* native) : base(native) {
@@ -31,10 +31,9 @@ public unsafe partial class StaticBitmap : Control {
 		set => WxKitNative.StaticBitmapSetScaleMode(Native, (int)value);
 	}
 
-	private static WxkWindow* CreateNative(Window parent, Bitmap bitmap, int id, Point? position, Size? size, WindowStyle style) {
+	private static WxkWindow* CreateNative(Window parent, Bitmap? bitmap, int id, Point? position, Size? size, WindowStyle style) {
 		Application.VerifyAccess();
 		ArgumentNullException.ThrowIfNull(parent);
-		ArgumentNullException.ThrowIfNull(bitmap);
-		return WxKitNative.StaticBitmapNew((WxkWindow*)parent.Native, id, bitmap.Native, position ?? global::WxKit.Point.Default, size ?? global::WxKit.Size.Default, (long)style);
+		return WxKitNative.StaticBitmapNew((WxkWindow*)parent.Native, id, bitmap is null ? null : bitmap.Native, position ?? global::WxKit.Point.Default, size ?? global::WxKit.Size.Default, (long)style);
 	}
 }

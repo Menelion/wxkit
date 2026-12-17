@@ -86,7 +86,7 @@ internal static class Controls {
 		tweaks.Class("wxFileDirPickerEvent", e => e.Ignore("SetPath"));
 		tweaks.Class("wxFontPickerEvent", e => e.Ignore("SetFont"));
 		tweaks.Class("wxBitmapButton", button => button.Event("EVT_BUTTON", "Click").Ignore("CreateCloseButton"));
-		tweaks.Class("wxStaticBitmap", bitmap => bitmap.ParameterName("wxStaticBitmap", "label", "bitmap"));
+		tweaks.Class("wxStaticBitmap", bitmap => bitmap.ParameterName("wxStaticBitmap", "label", "bitmap").NullableParameter("wxStaticBitmap", "label"));
 		tweaks.Class("wxTreebook", book => book.ParameterName("AddSubPage", "bSelect", "select").ParameterName("InsertSubPage", "bSelect", "select"));
 		tweaks.Class("wxInfoBar", bar => bar
 			.ParameterName("AddButton", "btnid", "buttonId")

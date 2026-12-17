@@ -81,6 +81,16 @@ public class MoreControlTests {
 	});
 
 	[Fact]
+	public Task ShowsNoBitmapUntilGivenOne() => Gui.WithFrame(frame => {
+		StaticBitmap bitmap = new(frame, null);
+		using (Bitmap? none = bitmap.Bitmap) Assert.False(none?.IsOk ?? false);
+		using Bitmap picture = new(32, 24);
+		bitmap.Bitmap = picture;
+		using Bitmap? shown = bitmap.Bitmap;
+		Assert.Equal(new Size(32, 24), shown?.DipSize);
+	});
+
+	[Fact]
 	public Task AddsPagesToEachBook() => Gui.WithFrame(frame => {
 		foreach (BookCtrlBase book in (BookCtrlBase[])[new Listbook(frame), new Choicebook(frame), new Simplebook(frame), new Treebook(frame)]) {
 			Assert.True(book.AddPage(new Panel(book), "First"));
