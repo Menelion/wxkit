@@ -18,6 +18,8 @@ internal static partial class Naming {
 		{ "Scrollbars", "ScrollBars" },
 		{ "Filename", "FileName" },
 		{ "Filenames", "FileNames" },
+		{ "Facename", "FaceName" },
+		{ "Facenames", "FaceNames" },
 		{ "Autoscroll", "AutoScroll" },
 		{ "Prev", "Previous" },
 		{ "Cols", "Columns" },

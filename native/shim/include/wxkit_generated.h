@@ -1088,6 +1088,13 @@ WXK_FUNCTION(wxk_Window*) wxk_FontDialog_new_Window(wxk_Window* parent) WXK_NOEX
 WXK_FUNCTION(wxk_Window*) wxk_FontDialog_new_WindowFontData(wxk_Window* parent, const wxk_Object* data) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Object*) wxk_FontDialog_GetFontData(wxk_Window* self) WXK_NOEXCEPT;
 
+// wxFontEnumerator
+
+WXK_FUNCTION(wxk_StringArray*) wxk_FontEnumerator_GetEncodings(const char16_t* faceName, size_t faceNameLength) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_StringArray*) wxk_FontEnumerator_GetFacenames(int32_t encoding, uint8_t fixedWidthOnly) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_FontEnumerator_IsValidFacename(const char16_t* faceName, size_t faceNameLength) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_FontEnumerator_InvalidateCache(void) WXK_NOEXCEPT;
+
 // wxFontPickerCtrl
 
 WXK_FUNCTION(wxk_Window*) wxk_FontPickerCtrl_new(wxk_Window* parent, int32_t id, const wxk_Object* font, wxk_Point position, wxk_Size size, int64_t style) WXK_NOEXCEPT;

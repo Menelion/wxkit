@@ -2342,6 +2342,11 @@ enum WxKit.FontEncoding : int
     Utf7 = 42
     Utf8 = 43
     Vietnamese = 39
+static class WxKit.FontEnumerator
+    static bool IsValidFaceName(string faceName)
+    static string[] GetEncodings(string faceName = "")
+    static string[] GetFaceNames(FontEncoding encoding = FontEncoding.System, bool fixedWidthOnly = false)
+    static void InvalidateCache()
 enum WxKit.FontFamily : int
     Decorative = 71
     Default = 70
