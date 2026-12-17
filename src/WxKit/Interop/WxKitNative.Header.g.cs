@@ -74,6 +74,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkObject* XmlResourceLoadObject(WxkWindow* parent, char* name, nuint nameLength, WxkString** error);
 
+	[LibraryImport(Library, EntryPoint = "wxk_XmlResource_Forget")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void XmlResourceForget();
+
 	[LibraryImport(Library, EntryPoint = "wxk_XmlResource_GetId")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int XmlResourceGetId(char* name, nuint nameLength);

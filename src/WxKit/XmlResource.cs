@@ -90,7 +90,10 @@ public static unsafe partial class XmlResource {
 		fixed (char* nameText = name) return WxKitNative.XmlResourceGetId(nameText, NativeString.Length(name));
 	}
 
-	internal static void Forget() => Loaded.Clear();
+	internal static void Forget() {
+		Loaded.Clear();
+		WxKitNative.XmlResourceForget();
+	}
 
 	[GeneratedRegex("""^(?<start>\s*<\?xml[^?]*?encoding\s*=\s*["'])[^"']*(?<end>["'])""")]
 	private static partial Regex DeclaredEncoding();

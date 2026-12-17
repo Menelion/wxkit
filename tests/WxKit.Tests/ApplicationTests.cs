@@ -121,6 +121,9 @@ public class ApplicationTests {
 	[Fact]
 	public Task ForgetsTheTranslationsWxWidgetsDeletes() => Scenario("translations", "True, then True");
 
+	[Fact]
+	public Task MakesXrcObjectsInALaterRun() => Scenario("xrc", "first, then second");
+
 	// In a process of its own, since this one's application is already running.
 	private static async Task Scenario(string name, string expected) => Assert.Equal((10, expected), await SingleInstanceTests.RunAnotherProcess("run", name));
 
@@ -137,6 +140,7 @@ public class ApplicationTests {
 			dialog.ShowModal();
 		})).Message,
 		"translations" => RunWithTranslations(),
+		"xrc" => $"{RunWithXrc("first")}, then {RunWithXrc("second")}",
 		_ => throw new ArgumentException(name)
 	};
 
@@ -151,5 +155,16 @@ public class ApplicationTests {
 		bool forgotten = Translations.Current is null;
 		translations!.Dispose();
 		return $"{forgotten}, then {Translations.Translate("Untranslated") == "Untranslated"}";
+	}
+
+	private static string RunWithXrc(string name) {
+		string made = "nothing";
+		Application.Run(() => {
+			XmlResource.Load("run", $"""<resource><object class="wxFrame" name="{name}"/></resource>""");
+			Frame frame = XmlResource.Create<Frame>(name);
+			made = frame.Name;
+			Application.Post(Application.Exit);
+		});
+		return made;
 	}
 }
