@@ -86,6 +86,24 @@ public class ApplicationTests {
 	}
 
 	[Fact]
+	public async Task RunsActionsPostedWithTryPostOnTheGuiThread() {
+		TaskCompletionSource<bool> ran = new(TaskCreationOptions.RunContinuationsAsynchronously);
+		Assert.True(Application.TryPost(() => ran.SetResult(Application.IsGuiThread)));
+		Assert.True(await ran.Task.WaitAsync(Gui.Timeout, TestContext.Current.CancellationToken));
+		Assert.Throws<ArgumentNullException>(() => Application.TryPost(null!));
+	}
+
+	[Fact]
+	public async Task VerifiesAccessOnlyOnTheGuiThread() {
+		InvalidOperationException error = Assert.Throws<InvalidOperationException>(Application.VerifyAccess);
+		Assert.Contains("GUI thread", error.Message);
+		await Gui.Run(Application.VerifyAccess);
+	}
+
+	[Fact]
+	public Task PostsOnlyWhileTheApplicationRuns() => Scenario("stopped", "before: False, True, True; running: True; after: False, True, True");
+
+	[Fact]
 	public async Task RefusesWindowsFromOtherThreads() {
 		Frame frame = await Gui.Run(() => new Frame(null, "Other thread"));
 		try {
@@ -153,10 +171,28 @@ public class ApplicationTests {
 				Application.Exit();
 			});
 		}).ToString(),
+		"stopped" => RunAndStop(),
 		"translations" => RunWithTranslations(),
 		"xrc" => $"{RunWithXrc("first")}, then {RunWithXrc("second")}",
 		_ => throw new ArgumentException(name)
 	};
+
+	// Whether TryPost posts, Post throws, and VerifyAccess throws, before, during, and after a run.
+	private static string RunAndStop() {
+		static string Outside() {
+			bool posted = Application.TryPost(() => { });
+			bool postThrows = Record.Exception(() => Application.Post(() => { })) is InvalidOperationException;
+			bool verifyThrows = Record.Exception(Application.VerifyAccess) is InvalidOperationException;
+			return $"{posted}, {postThrows}, {verifyThrows}";
+		}
+		string before = Outside();
+		bool running = false;
+		Application.Run(() => {
+			_ = new Frame(null, "Never seen");
+			running = Application.TryPost(Application.Exit);
+		});
+		return $"before: {before}; running: {running}; after: {Outside()}";
+	}
 
 	private static string RunWithTranslations() {
 		Translations? translations = null;

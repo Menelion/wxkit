@@ -308,6 +308,7 @@ class WxKit.Application
     static bool AutomaticWindowTabbing { get; set; }
     static bool IsGuiThread { get; }
     static bool SetAppearance(Appearance appearance)
+    static bool TryPost(Action action)
     static event EventHandler<ApplicationExceptionEventArgs>? UnhandledException
     static event EventHandler<AssertFailedEventArgs>? AssertFailed
     static event EventHandler<FilesRequestedEventArgs>? OpenFilesRequested
@@ -324,6 +325,7 @@ class WxKit.Application
     static string WxWidgetsVersion { get; }
     static void Exit()
     static void Post(Action action)
+    static void VerifyAccess()
 sealed class WxKit.ApplicationExceptionEventArgs : EventArgs
     ApplicationExceptionEventArgs(Exception exception)
     Exception Exception { get; }

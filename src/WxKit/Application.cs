@@ -111,7 +111,18 @@ public unsafe partial class Application {
 	/// <summary>Creates the first windows. Returning false ends the application without running the event loop.</summary>
 	protected virtual bool OnInit() => true;
 
-	internal static bool TryPost(Action action) => TryPostWork(action);
+	/// <summary>
+	/// Runs <paramref name="action"/> on the GUI thread once the event loop gets to it, as
+	/// <see cref="Post"/> does, but returns false rather than throwing when no application is
+	/// running: before <see cref="Run()"/> starts it, or once it has ended. Code that posts from
+	/// another thread at any time, such as in answer to a system notification that can come as the
+	/// application ends, needn't catch <see cref="InvalidOperationException"/>. Safe to call from any thread.
+	/// </summary>
+	/// <returns>Whether the action was posted.</returns>
+	public static bool TryPost(Action action) {
+		ArgumentNullException.ThrowIfNull(action);
+		return TryPostWork(action);
+	}
 
 	private static bool TryPostWork(object work) {
 		GCHandle handle = GCHandle.Alloc(work);
@@ -132,7 +143,14 @@ public unsafe partial class Application {
 		VerifyAccess();
 	}
 
-	internal static void VerifyAccess() {
+	/// <summary>
+	/// Throws <see cref="InvalidOperationException"/> unless the calling thread is the GUI thread,
+	/// as every member of a WxKit object does, so code of its own that has to run there, such as a
+	/// library's, can check the same way, with the same message. <see cref="IsGuiThread"/> asks
+	/// without throwing.
+	/// </summary>
+	/// <exception cref="InvalidOperationException">The calling thread isn't the GUI thread, or no application is running.</exception>
+	public static void VerifyAccess() {
 		if (_guiThreadId == Environment.CurrentManagedThreadId) return;
 		throw new InvalidOperationException(_guiThreadId == 0
 			? "WxKit objects can only be used while Application.Run is running."
