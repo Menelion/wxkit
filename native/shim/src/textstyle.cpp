@@ -269,8 +269,11 @@ bool TomSetStyle(wxTextCtrl* control, ITextDocument* document, long start, long 
 	wxCOMPtr<ITextRange> range;
 	Formats formats;
 	if (FAILED(document->Range(start, end, &range)) || !MakeFormats(range, style, IsRightToLeft(control), formats)) return false;
-	ChangesUnannounced unannounced(WindowOf(control));
+	const HWND window = WindowOf(control);
+	const bool modified = ::SendMessage(window, EM_GETMODIFY, 0, 0) != 0;
+	ChangesUnannounced unannounced(window);
 	const bool ok = ApplyFormats(range, formats);
+	::SendMessage(window, EM_SETMODIFY, modified ? TRUE : FALSE, 0);
 	if (formats.para) LayOutLines(control);
 	return ok;
 }

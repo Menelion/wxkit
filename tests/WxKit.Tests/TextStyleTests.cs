@@ -127,6 +127,17 @@ public class TextStyleTests {
 	});
 
 	[Fact]
+	public Task LeavesTheModifiedFlagAsItWasForAStyle() => Gui.WithFrame(frame => {
+		TextCtrl text = RichText(frame, "some styled text");
+		text.DiscardEdits();
+		Assert.True(text.SetStyle(0, 4, new TextStyle { ForegroundColor = Red, Alignment = TextAlignment.Center }));
+		Assert.False(text.IsModified);
+		text.MarkDirty();
+		Assert.True(text.SetStyle(5, 11, new TextStyle { FontWeight = FontWeight.Bold }));
+		Assert.True(text.IsModified);
+	});
+
+	[Fact]
 	public Task UndoesAStyleInOneStepOnWindows() => Gui.WithFrame(frame => {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows' rich text control keeps styles in its undo history.");
 		TextCtrl text = RichText(frame, "plain bold plain");

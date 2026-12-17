@@ -233,8 +233,8 @@ public unsafe partial class TextCtrl {
 	/// <remarks>
 	/// Only a multi-line control styles its text, and on Windows only one made with
 	/// <see cref="TextCtrlStyle.Rich2"/>, as in <c>new TextCtrl(frame, style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2)</c>.
-	/// The selection and the scroll position stay as they are, and <see cref="TextChanged"/> isn't
-	/// raised. On Windows, <see cref="Undo"/> takes the style away again.
+	/// The selection, the scroll position and <see cref="IsModified"/> stay as they are, and
+	/// <see cref="TextChanged"/> isn't raised. On Windows, <see cref="Undo"/> takes the style away again.
 	/// </remarks>
 	/// <exception cref="ArgumentOutOfRangeException">The range isn't within the text, from 0 to <see cref="LastPosition"/>, or ends before it starts.</exception>
 	public bool SetStyle(int start, int end, TextStyle style) {
