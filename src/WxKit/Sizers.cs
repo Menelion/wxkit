@@ -58,24 +58,6 @@ public abstract unsafe class Sizer {
 		return sizer.Native;
 	}
 
-	internal bool IsOf(StaticBox box) => this is StaticBoxSizer sizer && sizer.StaticBox == box;
-
-	internal bool RemoveSizerOf(StaticBox box) {
-		if (_children is null) return false;
-		foreach (Sizer child in _children) {
-			if (!child.IsOf(box)) {
-				if (child.RemoveSizerOf(box)) return true;
-				continue;
-			}
-			box.DestroyChildren();
-			WxKitNative.SizerRemoveSizer(Native, child.Native);
-			child.MarkDestroyed();
-			_children.Remove(child);
-			return true;
-		}
-		return false;
-	}
-
 	internal void MarkDestroyed() {
 		_native = null;
 		if (_children is not null) {

@@ -27,7 +27,3 @@ WXK_FUNCTION(wxk_BusyInfo*) wxk_BusyInfo_NewWithFlags(wxk_Window* parent, const 
 		return reinterpret_cast<wxk_BusyInfo*>(new wxBusyInfo(flags));
 	});
 }
-
-WXK_FUNCTION(wxk_Window*) wxk_BusyInfo_GetNewWindow() noexcept {
-	return wxk::Guard<wxk_Window*>(nullptr, [] { return wxk::Wrap(wxTopLevelWindows.GetLast()->GetData()); });
-}

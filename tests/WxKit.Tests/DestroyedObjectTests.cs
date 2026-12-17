@@ -244,7 +244,7 @@ public class DestroyedObjectTests {
 	});
 
 	[Fact]
-	public Task ADestroyedStaticBoxTakesItsSizer() => Gui.WithFrame(frame => {
+	public Task AStaticBoxSizerOutlivesItsBox() => Gui.WithFrame(frame => {
 		BoxSizer column = new(Orientation.Vertical);
 		StaticBoxSizer group = new(Orientation.Vertical, frame, "Group");
 		Button inside = new(group.StaticBox, "Inside");
@@ -258,15 +258,18 @@ public class DestroyedObjectTests {
 		ReuseMemory(frame);
 		Assert.True(box.IsDisposed);
 		Assert.True(inside.IsDisposed);
-		Assert.True(group.IsDisposed);
+		Assert.False(group.IsDisposed);
 		frame.Layout();
 		Assert.Equal(0, below.Position.Y);
+		Button added = new(frame, "Added");
+		group.Add(added);
+		frame.Layout();
+		Assert.Equal(added.Size.Height, below.Position.Y);
 
 		StaticBoxSizer whole = new(Orientation.Vertical, frame, "Whole");
 		frame.Sizer = whole;
 		whole.StaticBox.Destroy();
-		Assert.Null(frame.Sizer);
-		Assert.True(whole.IsDisposed);
+		Assert.Same(whole, frame.Sizer);
 		frame.Layout();
 	});
 

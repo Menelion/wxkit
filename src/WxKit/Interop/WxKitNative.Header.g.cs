@@ -310,10 +310,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkBusyInfo* BusyInfoNewWithFlags(WxkWindow* parent, char* title, nuint titleLength, char* label, nuint labelLength, WxkObject* icon, WxkColor foreground, WxkColor background, int alpha);
 
-	[LibraryImport(Library, EntryPoint = "wxk_BusyInfo_GetNewWindow")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkWindow* BusyInfoGetNewWindow();
-
 	[LibraryImport(Library, EntryPoint = "wxk_PreferencesPage_SetCallbacks")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void PreferencesPageSetCallbacks(WxkPreferencesPageCallbacks* callbacks);

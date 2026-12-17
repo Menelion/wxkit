@@ -1,0 +1,59 @@
+Subject: [PATCH] Reset wxFrame menu bar pointer when it is destroyed
+
+wxFrameBase::RemoveChild() already did this for the status bar and toolbar.
+---
+ src/common/framecmn.cpp     |  7 +++++++
+ tests/toplevel/toplevel.cpp | 18 ++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+
+diff --git a/src/common/framecmn.cpp b/src/common/framecmn.cpp
+index 5a518b05e5..b990b4ad4a 100644
+--- a/src/common/framecmn.cpp
++++ b/src/common/framecmn.cpp
+@@ -268,6 +268,13 @@ wxPoint wxFrameBase::GetClientAreaOrigin() const
+ 
+ void wxFrameBase::RemoveChild(wxWindowBase *child)
+ {
++#if wxUSE_MENUBAR
++    if ( child == m_frameMenuBar )
++    {
++        m_frameMenuBar = nullptr;
++    }
++#endif // wxUSE_MENUBAR
++
+ #if wxUSE_STATUSBAR
+     if ( child == m_frameStatusBar )
+     {
+diff --git a/tests/toplevel/toplevel.cpp b/tests/toplevel/toplevel.cpp
+index a69015d6f9..8897b65114 100644
+--- a/tests/toplevel/toplevel.cpp
++++ b/tests/toplevel/toplevel.cpp
+@@ -17,6 +17,7 @@
+     #include "wx/app.h"
+     #include "wx/dialog.h"
+     #include "wx/frame.h"
++    #include "wx/menu.h"
+     #include "wx/textctrl.h"
+     #include "wx/toplevel.h"
+ #endif // WX_PRECOMP
+@@ -115,3 +116,20 @@ TEST_CASE("wxTopLevel::ShowEvent", "[tlw][show][event]")
+ 
+     CHECK( countShow.WaitEvent() );
+ }
++
++#if wxUSE_MENUBAR
++
++TEST_CASE("wxFrame::DestroyMenuBar", "[frame][menubar]")
++{
++    wxFrame* const frame = new wxFrame(nullptr, wxID_ANY, "Test frame");
++    DestroyOnScopeExit destroy(frame);
++
++    wxMenuBar* const menuBar = new wxMenuBar;
++    menuBar->Append(new wxMenu, "&Test");
++    frame->SetMenuBar(menuBar);
++
++    menuBar->Destroy();
++    CHECK( !frame->GetMenuBar() );
++}
++
++#endif // wxUSE_MENUBAR

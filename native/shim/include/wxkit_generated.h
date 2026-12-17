@@ -2392,8 +2392,6 @@ WXK_FUNCTION(void) wxk_Sizer_Add_SizerIntIntInt(wxk_Sizer* self, wxk_Sizer* size
 WXK_FUNCTION(void) wxk_Sizer_Add_IntIntIntIntInt(wxk_Sizer* self, int32_t width, int32_t height, int32_t proportion, int32_t flag, int32_t border) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Sizer_AddSpacer(wxk_Sizer* self, int32_t size) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Sizer_AddStretchSpacer(wxk_Sizer* self, int32_t prop) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_Sizer_Remove_Sizer(wxk_Sizer* self, wxk_Sizer* sizer) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_Sizer_Remove_Int(wxk_Sizer* self, int32_t index) WXK_NOEXCEPT;
 
 // wxSizerFlags
 

@@ -319,8 +319,6 @@ WXK_FUNCTION(void) wxk_AppProgressIndicator_Pulse(wxk_AppProgressIndicator* indi
 WXK_FUNCTION(void) wxk_RichToolTip_ShowForRect(wxk_RichToolTip* tip, wxk_Window* window, wxk_Rect rect) WXK_NOEXCEPT;
 // An empty title, a null icon, unset colors, and a negative alpha are left out.
 WXK_FUNCTION(wxk_BusyInfo*) wxk_BusyInfo_NewWithFlags(wxk_Window* parent, const char16_t* title, size_t titleLength, const char16_t* label, size_t labelLength, const wxk_Object* icon, wxk_Colour foreground, wxk_Colour background, int32_t alpha) WXK_NOEXCEPT;
-// The window of the wxBusyInfo made last, until another top-level window is made.
-WXK_FUNCTION(wxk_Window*) wxk_BusyInfo_GetNewWindow(void) WXK_NOEXCEPT;
 
 typedef struct wxk_PreferencesEditor wxk_PreferencesEditor;
 

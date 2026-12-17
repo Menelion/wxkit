@@ -1,0 +1,97 @@
+Subject: [PATCH] Fix wxBusyInfo outliving its parent window
+
+The info frame is destroyed with its parent, but wxBusyInfo still used it.
+---
+ include/wx/generic/busyinfo.h |  7 +++----
+ src/generic/busyinfo.cpp      |  9 +++++++++
+ tests/misc/guifuncs.cpp       | 15 +++++++++++++++
+ 3 files changed, 27 insertions(+), 4 deletions(-)
+
+diff --git a/include/wx/generic/busyinfo.h b/include/wx/generic/busyinfo.h
+index c4a1ff3ea0..b70c992e2c 100644
+--- a/include/wx/generic/busyinfo.h
++++ b/include/wx/generic/busyinfo.h
+@@ -13,10 +13,9 @@
+ 
+ #if wxUSE_BUSYINFO
+ 
+-#include "wx/object.h"
++#include "wx/frame.h"
++#include "wx/weakref.h"
+ 
+-class WXDLLIMPEXP_FWD_CORE wxFrame;
+-class WXDLLIMPEXP_FWD_CORE wxWindow;
+ class WXDLLIMPEXP_FWD_CORE wxControl;
+ 
+ //--------------------------------------------------------------------------------
+@@ -46,7 +45,7 @@ public:
+ private:
+     void Init(const wxBusyInfoFlags& flags);
+ 
+-    wxFrame *m_InfoFrame;
++    wxWeakRef<wxFrame> m_InfoFrame;
+     wxControl *m_text;
+ 
+     wxDECLARE_NO_COPY_CLASS(wxBusyInfo);
+diff --git a/src/generic/busyinfo.cpp b/src/generic/busyinfo.cpp
+index 2309e3e6c5..566bd7ccb0 100644
+--- a/src/generic/busyinfo.cpp
++++ b/src/generic/busyinfo.cpp
+@@ -133,6 +133,9 @@ void wxBusyInfo::Init(const wxBusyInfoFlags& flags)
+ 
+ void wxBusyInfo::UpdateText(const wxString& str)
+ {
++    if ( !m_InfoFrame )
++        return;
++
+ #if wxUSE_MARKUP
+     m_text->SetLabelMarkup(str);
+ #else // !wxUSE_MARKUP
+@@ -142,11 +145,17 @@ void wxBusyInfo::UpdateText(const wxString& str)
+ 
+ void wxBusyInfo::UpdateLabel(const wxString& str)
+ {
++    if ( !m_InfoFrame )
++        return;
++
+     m_text->SetLabelText(str);
+ }
+ 
+ wxBusyInfo::~wxBusyInfo()
+ {
++    if ( !m_InfoFrame )
++        return;
++
+     m_InfoFrame->Show(false);
+     m_InfoFrame->Close();
+ }
+diff --git a/tests/misc/guifuncs.cpp b/tests/misc/guifuncs.cpp
+index 35fc0a8330..d92c337030 100644
+--- a/tests/misc/guifuncs.cpp
++++ b/tests/misc/guifuncs.cpp
+@@ -21,6 +21,7 @@
+ #endif // !PCH
+ 
+ #include "wx/app.h"
++#include "wx/busyinfo.h"
+ #include "wx/button.h"
+ #include "wx/clipbrd.h"
+ #include "wx/dataobj.h"
+@@ -678,3 +679,17 @@ TEST_CASE("wxWindow::Dump", "[window]")
+     CHECK_THAT( s, Catch::Contains("wxButton") );
+     CHECK_THAT( s, Catch::Contains("bloordyblop") );
+ }
++
++#if wxUSE_BUSYINFO
++
++TEST_CASE("GUI::BusyInfoParentDestroyed", "[guifuncs][busyinfo]")
++{
++    wxWindow* const parent = new wxPanel(wxTheApp->GetTopWindow());
++    wxBusyInfo info("Busy", parent);
++    parent->Destroy();
++
++    info.UpdateText("Still busy");
++    info.UpdateLabel("Still busy");
++}
++
++#endif // wxUSE_BUSYINFO

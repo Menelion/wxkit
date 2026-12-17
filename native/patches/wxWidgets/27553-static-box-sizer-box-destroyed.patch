@@ -1,0 +1,104 @@
+Subject: [PATCH] Fix using wxStaticBoxSizer after its box is destroyed
+
+Detach() resets the box pointer, but it was dereferenced unconditionally elsewhere.
+---
+ src/common/sizer.cpp      | 17 +++++++++++++++--
+ tests/sizers/boxsizer.cpp | 27 +++++++++++++++++++++++++++
+ 2 files changed, 42 insertions(+), 2 deletions(-)
+
+diff --git a/src/common/sizer.cpp b/src/common/sizer.cpp
+index 35b60ac302..9d5d6a751f 100644
+--- a/src/common/sizer.cpp
++++ b/src/common/sizer.cpp
+@@ -2931,7 +2931,7 @@ bool wxStaticBoxSizer::CheckForNonBoxChildren(wxSizer* sizer) const
+ 
+ bool wxStaticBoxSizer::CheckIfNonBoxChild(wxWindow* win) const
+ {
+-    if ( m_staticBox->IsDescendant(win) )
++    if ( !m_staticBox || m_staticBox->IsDescendant(win) )
+         return false;
+ 
+     // Warn if the window is not a child of the static box, which it really
+@@ -2962,6 +2962,12 @@ wxSizerItem* wxStaticBoxSizer::DoInsert(size_t index, wxSizerItem* item)
+ 
+ void wxStaticBoxSizer::RepositionChildren(const wxSize& minSize)
+ {
++    if ( !m_staticBox )
++    {
++        wxBoxSizer::RepositionChildren(minSize);
++        return;
++    }
++
+     int top_border, other_border;
+     m_staticBox->GetBordersForSizer(&top_border, &other_border);
+ 
+@@ -3042,6 +3048,9 @@ void wxStaticBoxSizer::RepositionChildren(const wxSize& minSize)
+ 
+ wxSize wxStaticBoxSizer::CalcMin()
+ {
++    if ( !m_staticBox )
++        return wxBoxSizer::CalcMin();
++
+     int top_border, other_border;
+     m_staticBox->GetBordersForSizer(&top_border, &other_border);
+ 
+@@ -3061,12 +3070,16 @@ wxSize wxStaticBoxSizer::CalcMin()
+ 
+ void wxStaticBoxSizer::ShowItems( bool show )
+ {
+-    m_staticBox->Show( show );
++    if ( m_staticBox )
++        m_staticBox->Show( show );
+     wxBoxSizer::ShowItems( show );
+ }
+ 
+ bool wxStaticBoxSizer::AreAnyItemsShown() const
+ {
++    if ( !m_staticBox )
++        return wxBoxSizer::AreAnyItemsShown();
++
+     // We don't need to check the status of our child items: if the box is
+     // shown, this sizer should be considered shown even if all its elements
+     // are hidden (or, more prosaically, there are no elements at all). And,
+diff --git a/tests/sizers/boxsizer.cpp b/tests/sizers/boxsizer.cpp
+index ad90dfecc0..864f3d406c 100644
+--- a/tests/sizers/boxsizer.cpp
++++ b/tests/sizers/boxsizer.cpp
+@@ -17,6 +17,7 @@
+     #include "wx/app.h"
+     #include "wx/sizer.h"
+     #include "wx/listbox.h"
++    #include "wx/statbox.h"
+ #endif // WX_PRECOMP
+ 
+ #include "asserthelper.h"
+@@ -553,3 +554,29 @@ TEST_CASE("Sizer::CombineFlags", "[sizer]")
+ 
+     wxUnusedVar(n);
+ }
++
++#if wxUSE_STATBOX
++
++TEST_CASE_METHOD(BoxSizerTestCase, "StaticBoxSizer::DestroyBox", "[sizer]")
++{
++    wxStaticBoxSizer* const
++        boxSizer = new wxStaticBoxSizer(wxVERTICAL, m_win.get(), "Box");
++    boxSizer->Add(new wxWindow(boxSizer->GetStaticBox(), wxID_ANY));
++    m_sizer->Add(boxSizer);
++    m_win->Layout();
++
++    boxSizer->GetStaticBox()->Destroy();
++    CHECK( !boxSizer->GetStaticBox() );
++
++    wxWindow* const child = new wxWindow(m_win.get(), wxID_ANY,
++                                         wxDefaultPosition, wxSize(10, 10));
++    boxSizer->Add(child);
++    m_win->Layout();
++    CHECK( child->GetPosition() == wxPoint(0, 0) );
++
++    m_sizer->Show(boxSizer, false);
++    CHECK( !child->IsShown() );
++    CHECK( !boxSizer->AreAnyItemsShown() );
++}
++
++#endif // wxUSE_STATBOX

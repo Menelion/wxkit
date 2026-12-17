@@ -4,6 +4,9 @@ Fixes WxKit applies to the wxWidgets it pins, `v3.4.0`, until a wxWidgets releas
 
 - `27534-msw-resource-instance.patch` lets wxMSW load its resources from a module other than `wxGetInstance()`. Its windows then belong to the application's executable, whose name screen readers know the application by, while its cursors and icons come from `wxkitnative.dll`.
 - `27550-msw-progress-dialog-wait.patch` keeps wxMSW's progress dialog from blocking the GUI thread as it closes, and from crashing when it closes as the application exits.
+- `27551-busyinfo-parent-destroyed.patch` lets a busy info outlive its parent window, which destroys the window it shows.
+- `27552-frame-menubar-destroyed.patch` makes a frame forget its menu bar once that is destroyed.
+- `27553-static-box-sizer-box-destroyed.patch` makes a static box sizer lay out as a box sizer once its box is destroyed.
 
 To add one, make the fix on a branch of a wxWidgets fork from its `master`, open the pull request, and export the commit with `git format-patch -1 <branch> --stdout --no-signature` to `<pull request number>-<branch>.patch` here, without the author's email. Check that it applies to the pinned wxWidgets with `git -C native/wxWidgets apply --check`, and list it above.
 

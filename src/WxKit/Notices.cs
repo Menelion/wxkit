@@ -97,7 +97,6 @@ public sealed unsafe class RichToolTip {
 /// </remarks>
 public sealed unsafe class BusyInfo : IDisposable {
 	private WxkBusyInfo* _native;
-	private readonly Window? _window;
 
 	/// <summary>
 	/// Shows the text, centered on the parent, or on the screen without one, with a title above it,
@@ -119,7 +118,6 @@ public sealed unsafe class BusyInfo : IDisposable {
 			_native = WxKitNative.BusyInfoNewWithFlags(parent is null ? null : parent.Native, heading, NativeString.Length(title), label, NativeString.Length(text), icon is null ? null : icon.Native, Color.ToNative(foregroundColor), Color.ToNative(backgroundColor), opacity ?? -1);
 		}
 		if (_native is null) throw new InvalidOperationException("wxWidgets could not show the busy information.");
-		_window = ObjectRegistry.Wrap<Window>(WxKitNative.BusyInfoGetNewWindow());
 	}
 
 	/// <summary>Changes the text, which is shown at once, unless the parent has been destroyed, and the window with it. Wraps UpdateLabel.</summary>
@@ -127,7 +125,6 @@ public sealed unsafe class BusyInfo : IDisposable {
 		ArgumentNullException.ThrowIfNull(text);
 		ObjectDisposedException.ThrowIf(_native is null, this);
 		Application.VerifyAccess();
-		if (_window is { IsDisposed: true }) return;
 		fixed (char* label = text) WxKitNative.BusyInfoUpdateLabel(_native, label, NativeString.Length(text));
 	}
 
@@ -135,8 +132,7 @@ public sealed unsafe class BusyInfo : IDisposable {
 	public void Dispose() {
 		if (_native is null) return;
 		Application.VerifyAccess();
-		// wxBusyInfo's destructor uses its window, so once that is gone, its few bytes are left.
-		if (_window is not { IsDisposed: true }) WxKitNative.BusyInfoDelete(_native);
+		WxKitNative.BusyInfoDelete(_native);
 		_native = null;
 	}
 }

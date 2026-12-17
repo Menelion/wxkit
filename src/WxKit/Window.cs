@@ -45,31 +45,16 @@ public unsafe partial class Window {
 
 	/// <summary>
 	/// Destroys the window, at once, or for a top-level window, once the event loop is idle. A
-	/// dialog that is shown modally is closed, as if canceled, and destroyed once it has. The box
-	/// of a <see cref="StaticBoxSizer"/> takes the sizer with it. Wraps Destroy.
+	/// dialog that is shown modally is closed, as if canceled, and destroyed once it has. Wraps
+	/// Destroy.
 	/// </summary>
 	public bool Destroy() {
 		if (this is Dialog dialog && dialog.DestroyOnceClosed()) return true;
-		if (this is StaticBox box && DestroyWithSizer(box)) return true;
 		TakeFromParent();
 		return WxKitNative.WindowDestroy(Native) != 0;
 	}
 
-	// A StaticBoxSizer can't lay out without its box, which it destroys itself.
-	private static bool DestroyWithSizer(StaticBox box) {
-		for (Window? window = box.Parent; window is not null; window = window.Parent) {
-			if (window._sizer is not Sizer sizer) continue;
-			if (sizer.IsOf(box)) {
-				box.DestroyChildren();
-				window.Sizer = null;
-				return true;
-			}
-			if (sizer.RemoveSizerOf(box)) return true;
-		}
-		return false;
-	}
-
-	// wxWidgets leaves these pointing at a child destroyed on its own.
+	// wxWidgets leaves these with a child destroyed on its own, and a frame on Windows with its menu showing.
 	private void TakeFromParent() {
 		if (this is MenuBar { Frame: Frame frame }) WxKitNative.FrameSetMenuBar(frame.Native, null);
 		else if (Parent is BookCtrlBase book && book.FindPage(this) is int page and >= 0) book.RemovePage(page);
