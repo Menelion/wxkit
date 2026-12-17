@@ -46,6 +46,19 @@ internal static partial class Win32 {
 	// EM_SETSEL, which puts the caret at end, before start when end is less.
 	public static void Select(TextCtrl text, int start, int end) => SendMessage(text.NativeHandle, 0x00B1, start, end);
 
+	public static void SelectIn(nint edit, int start, int end) => SendMessage(edit, 0x00B1, start, end);
+
+	public static nint EditOf(ComboBox combo) => FindWindowEx(combo.NativeHandle, 0, "Edit", null);
+
+	// LB_GETCARETINDEX
+	public static int CaretIndexOf(ListBox list) => (int)SendMessage(list.NativeHandle, 0x019F, 0, 0);
+
+	// LB_SETCARETINDEX
+	public static void SetCaretIndexOf(ListBox list, int index) => SendMessage(list.NativeHandle, 0x019E, index, 0);
+
+	[LibraryImport("user32.dll", EntryPoint = "FindWindowExW", StringMarshalling = StringMarshalling.Utf16)]
+	private static partial nint FindWindowEx(nint parent, nint after, string? className, string? windowName);
+
 	public static Point CaretPosition => GetCaretPos(out NativePoint point) != 0 ? new Point(point.X, point.Y) : new Point(-1, -1);
 
 	[StructLayout(LayoutKind.Sequential)]

@@ -1,0 +1,67 @@
+Subject: [PATCH] Don't move focus from outside wxNotebook when its page
+ changes
+
+wxMSW gave focus to the new page whenever the tab control didn't have it, even when it was in another control outside the notebook, and wxGTK always did. Only move it when it was inside the notebook, as the comment in wxMSW intended.
+---
+ src/gtk/notebook.cpp |  6 +++++-
+ src/msw/notebook.cpp | 16 ++++++++++------
+ 2 files changed, 15 insertions(+), 7 deletions(-)
+
+diff --git a/src/gtk/notebook.cpp b/src/gtk/notebook.cpp
+index 1a3897d300..0ded522178 100644
+--- a/src/gtk/notebook.cpp
++++ b/src/gtk/notebook.cpp
+@@ -236,6 +236,10 @@ int wxNotebook::DoSetSelection( size_t page, int flags )
+ 
+     int selOld = GetSelection();
+ 
++    // Only move the focus to the new page if it was inside the notebook.
++    wxWindow* const focus = FindFocus();
++    const bool focusInPage = focus && focus != this && IsDescendant(focus);
++
+     if ( !(flags & SetSelection_SendEvent) )
+     {
+         g_signal_handlers_block_by_func(m_widget, (void*)switch_page, this);
+@@ -251,7 +255,7 @@ int wxNotebook::DoSetSelection( size_t page, int flags )
+     m_selection = page;
+ 
+     wxNotebookPage *client = GetPage(page);
+-    if ( client )
++    if ( client && focusInPage )
+         client->SetFocus();
+ 
+     return selOld;
+diff --git a/src/msw/notebook.cpp b/src/msw/notebook.cpp
+index 944f94a26e..b73eeedba2 100644
+--- a/src/msw/notebook.cpp
++++ b/src/msw/notebook.cpp
+@@ -321,6 +321,10 @@ int wxNotebook::SetSelection(size_t nPage)
+ 
+ void wxNotebook::UpdateSelection(int selNew)
+ {
++    // Check this before hiding the old page, which may take the focus away.
++    wxWindow* const focus = FindFocus();
++    const bool focusInPage = focus && focus != this && IsDescendant(focus);
++
+     if ( m_selection != wxNOT_FOUND )
+         m_pages[m_selection]->Show(false);
+ 
+@@ -335,12 +339,12 @@ void wxNotebook::UpdateSelection(int selNew)
+         // notebook itself is not currently shown.
+         if ( ::IsWindowVisible(GetHwnd()) )
+         {
+-            // And second, don't give focus away if the tab control itself has
+-            // it, as this is how the native property sheets behave: if you
+-            // explicitly click on the tab label giving it focus, it will
+-            // remain after switching to another page. But if the focus was
+-            // inside the notebook page, it switches to the new page.
+-            if ( !HasFocus() )
++            // And second, only give focus to the new page if it was inside
++            // the notebook page, as this is how the native property sheets
++            // behave: if you explicitly click on the tab label giving it
++            // focus, it will remain after switching to another page, and
++            // focus elsewhere in the window stays where it is.
++            if ( focusInPage )
+                 pPage->SetFocus();
+         }
+     }

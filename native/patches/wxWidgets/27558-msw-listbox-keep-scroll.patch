@@ -1,0 +1,52 @@
+Subject: [PATCH] Keep wxListBox scrolled as it was when an item is renamed or
+ deleted in wxMSW
+
+SetString() deletes the item and inserts it again, which scrolled the list to its caret item, to the top when nothing was selected, and moved the caret of a multiple selection list box. Delete() scrolled the same way. Restore the first visible item, and the caret, afterwards.
+---
+ src/msw/listbox.cpp | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/src/msw/listbox.cpp b/src/msw/listbox.cpp
+index 985983d338..8f69ca7f70 100644
+--- a/src/msw/listbox.cpp
++++ b/src/msw/listbox.cpp
+@@ -292,9 +292,15 @@ void wxListBox::DoDeleteOneItem(unsigned int n)
+     }
+ #endif // wxUSE_OWNER_DRAWN
+ 
++    // Deleting an item scrolls the caret item into view, so keep the items
++    // that were shown.
++    const int top = (int)SendMessage(GetHwnd(), LB_GETTOPINDEX, 0, 0);
++
+     SendMessage(GetHwnd(), LB_DELETESTRING, n, 0);
+     m_noItems--;
+ 
++    SendMessage(GetHwnd(), LB_SETTOPINDEX, (int)n < top ? top - 1 : top, 0);
++
+     MSWOnItemsChanged();
+ 
+     UpdateOldSelections();
+@@ -519,8 +525,11 @@ void wxListBox::SetString(unsigned int n, const wxString& s)
+     if ( s == GetString(n) )
+         return;
+ 
+-    // remember the state of the item
++    // remember the state of the item, and of the list, which deleting and
++    // inserting the item scrolls and moves the caret of
+     bool wasSelected = IsSelected(n);
++    const int top = (int)SendMessage(GetHwnd(), LB_GETTOPINDEX, 0, 0);
++    const int caret = (int)SendMessage(GetHwnd(), LB_GETCARETINDEX, 0, 0);
+ 
+     void *oldData = nullptr;
+     wxClientData *oldObjData = nullptr;
+@@ -548,6 +557,10 @@ void wxListBox::SetString(unsigned int n, const wxString& s)
+     if ( wasSelected )
+         Select(n);
+ 
++    if ( HasMultipleSelection() && caret != LB_ERR )
++        SendMessage(GetHwnd(), LB_SETCARETINDEX, caret, FALSE);
++    SendMessage(GetHwnd(), LB_SETTOPINDEX, top, 0);
++
+     MSWOnItemsChanged();
+ }
+ 

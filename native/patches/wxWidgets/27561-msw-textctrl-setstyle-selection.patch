@@ -1,0 +1,30 @@
+Subject: [PATCH] Keep a backward selection when setting a wxMSW rich
+ wxTextCtrl's font
+
+SetFont() styles the whole text with SetStyle(-1, -1), which formats it without selecting anything, but SetStyle() restored the selection anyway, which made a backward selection forward and scrolled to its end. Only restore it when formatting changed it.
+---
+ src/msw/textctrl.cpp | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/src/msw/textctrl.cpp b/src/msw/textctrl.cpp
+index 90009348d3..59da6b00f2 100644
+--- a/src/msw/textctrl.cpp
++++ b/src/msw/textctrl.cpp
+@@ -3671,11 +3671,13 @@ bool wxTextCtrl::SetStyle(long start, long end, const wxTextAttr& style)
+     if ( !MSWSetParaFormat(style, start, end) )
+         ok = false;
+ 
+-    if ( start != startOld || end != endOld )
+-    {
+-        // restore the original selection
++    // restore the original selection if formatting changed it, which it
++    // doesn't when it formats the whole text, as SetFont() does: restoring it
++    // anyhow would make a backward selection forward and scroll to its end
++    long startNew, endNew;
++    GetSelection(&startNew, &endNew);
++    if ( startNew != startOld || endNew != endOld )
+         DoSetSelection(startOld, endOld, SetSel_NoScroll);
+-    }
+ 
+     return ok;
+ }

@@ -7,6 +7,12 @@ Fixes WxKit applies to the wxWidgets it pins, `v3.4.0`, until a wxWidgets releas
 - `27551-busyinfo-parent-destroyed.patch` lets a busy info outlive its parent window, which destroys the window it shows.
 - `27552-frame-menubar-destroyed.patch` makes a frame forget its menu bar once that is destroyed.
 - `27553-static-box-sizer-box-destroyed.patch` makes a static box sizer lay out as a box sizer once its box is destroyed.
+- `27557-msw-notebook-focus.patch` keeps wxMSW and wxGTK from moving the focus into a notebook's page when the page changes, unless the focus was in the notebook.
+- `27558-msw-listbox-keep-scroll.patch` keeps a wxMSW list box scrolled as it was, and its caret where it was, when an item is renamed or deleted.
+- `27559-msw-choice-dismiss-focus.patch` keeps wxMSW from moving the focus to a combo box or choice whose closed list is dismissed.
+- `27560-msw-textctrl-same-long-value.patch` keeps the insertion point and the scroll position of a wxMSW text control set to the long text it has.
+- `27561-msw-textctrl-setstyle-selection.patch` keeps a backward selection in a wxMSW rich text control whose font is set.
+- `27562-msw-textctrl-align-rich.patch` aligns a wxMSW rich text control without recreating it, which lost its focus, selection, and styles.
 
 To add one, make the fix on a branch of a wxWidgets fork from its `master`, open the pull request, and export the commit with `git format-patch -1 <branch> --stdout --no-signature` to `<pull request number>-<branch>.patch` here, without the author's email. Check that it applies to the pinned wxWidgets with `git -C native/wxWidgets apply --check`, and list it above.
 

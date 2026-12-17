@@ -1,0 +1,28 @@
+Subject: [PATCH] Keep the insertion point when setting the same long value in
+ wxMSW wxTextCtrl
+
+DoSetValue() set text longer than 1024 characters without comparing it with the current text, which moved the insertion point to the start and scrolled to it, unlike for shorter text.
+---
+ src/msw/textctrl.cpp | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/src/msw/textctrl.cpp b/src/msw/textctrl.cpp
+index 90009348d3..95bd40af41 100644
+--- a/src/msw/textctrl.cpp
++++ b/src/msw/textctrl.cpp
+@@ -1092,11 +1092,10 @@ wxString wxTextCtrl::GetRange(long from, long to) const
+ 
+ void wxTextCtrl::DoSetValue(const wxString& value, int flags)
+ {
+-    // if the text is long enough, it's faster to just set it instead of first
+-    // comparing it with the old one (chances are that it will be different
+-    // anyhow, this comparison is there to avoid flicker for small single-line
+-    // edit controls mostly)
+-    if ( (value.length() > 0x400) || (value != DoGetValue()) )
++    // comparing the text is much faster than setting it, and setting the same
++    // text would move the insertion point and scroll, which it doesn't do for
++    // the same text
++    if ( value != DoGetValue() )
+     {
+         DoWriteText(value, flags /* doesn't include SelectionOnly here */);
+ 
