@@ -69,9 +69,22 @@ function Write-Targets([string]$directory, [string[]]$items, [string[]]$webViewI
 	Set-Content -Path (Join-Path $directory "WxKit.Native.targets") -Value $lines -Encoding utf8NoBOM
 }
 
-if (git -C $wxWidgets submodule status --recursive | Where-Object { $_ -match "^[-+]" }) {
-	git -C $wxWidgets submodule update --init --recursive --depth 1
-	Invoke-Checked "Fetching the wxWidgets submodules"
+function Reset-Output([string]$output, [string[]]$extra = @()) {
+	$static = Join-Path $output "static"
+	$shared = Join-Path $output "shared"
+	Remove-Item -Recurse -Force $static, $shared -ErrorAction SilentlyContinue
+	New-Item -ItemType Directory -Force (@($static, $shared) + $extra) | Out-Null
+}
+
+function Copy-Libraries([object[]]$libraries, [string]$shim, [string]$static) {
+	if ($libraries.Count -eq 0) { throw "The build did not produce any wxWidgets libraries." }
+	$libraries += Get-Item $shim
+	foreach ($library in $libraries) { Copy-Item $library.FullName $static }
+	return $libraries
+}
+
+function Format-Libraries([object[]]$libraries) {
+	$libraries | ForEach-Object { "<NativeLibrary Include=`"`$(MSBuildThisFileDirectory)$($_.Name)`" />" }
 }
 
 function Get-LinkRank([string]$name) {
@@ -85,12 +98,10 @@ function Get-Needed([string]$library) {
 	readelf -d $library | Select-String "\(NEEDED\)\s+Shared library: \[(.+)\]" | ForEach-Object { $_.Matches[0].Groups[1].Value } | Where-Object { $_ -notlike "ld-linux*" }
 }
 
-function Build-Linux([string]$runtime) {
+function Build-Linux([string]$runtime, [string]$build, [string]$output) {
 	if (-not $IsLinux) { throw "$runtime builds on Linux." }
 	$machine = (uname -m)
 	if ($machine -ne $linuxArchitectures[$runtime]) { throw "$runtime builds on a $($linuxArchitectures[$runtime]) machine, and this one is $machine." }
-	$build = Join-Path $root "artifacts/native-build/$runtime"
-	$output = Join-Path $root "artifacts/native/$runtime"
 	# The compile commands are what scripts/check-tidy.ps1 reads.
 	cmake -S $source -B $build -G Ninja "-DCMAKE_BUILD_TYPE=Release" "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
 	Invoke-Checked "Configuring $runtime"
@@ -98,12 +109,8 @@ function Build-Linux([string]$runtime) {
 	Invoke-Checked "Building $runtime"
 	$static = Join-Path $output "static"
 	$shared = Join-Path $output "shared"
-	Remove-Item -Recurse -Force $static, $shared -ErrorAction SilentlyContinue
-	New-Item -ItemType Directory -Force $static, $shared, (Join-Path $shared "webview") | Out-Null
-	$libraries = @(Get-ChildItem (Join-Path $build "wx/lib") -Filter *.a)
-	if ($libraries.Count -eq 0) { throw "The build did not produce any wxWidgets libraries." }
-	$libraries += Get-Item (Join-Path $build "static/libwxkitnative.a")
-	foreach ($library in $libraries) { Copy-Item $library.FullName $static }
+	Reset-Output $output (Join-Path $shared "webview")
+	$libraries = @(Copy-Libraries @(Get-ChildItem (Join-Path $build "wx/lib") -Filter *.a) (Join-Path $build "static/libwxkitnative.a") $static)
 	$library = Join-Path $build "shared/libwxkitnative.so"
 	Copy-Item $library $shared
 	$webView = Join-Path $build "shared/webview/libwxkitnative.so"
@@ -113,31 +120,22 @@ function Build-Linux([string]$runtime) {
 	if ($needed.Count -eq 0) { throw "readelf found no libraries the shared library needs." }
 	$webViewNeeded = @(Get-Needed $webView | Where-Object { $_ -notin $needed })
 	if (-not ($webViewNeeded | Where-Object { $_ -like "libwebkit2gtk*" })) { throw "readelf found no WebKitGTK among the libraries the web view's shared library needs." }
-	$items = @($libraries | Sort-Object { Get-LinkRank $_.Name } | ForEach-Object { "<NativeLibrary Include=`"`$(MSBuildThisFileDirectory)$($_.Name)`" />" })
+	$items = @(Format-Libraries ($libraries | Sort-Object { Get-LinkRank $_.Name }))
 	$items += $needed | ForEach-Object { "<NativeLibrary Include=`"-l:$_`" />" }
 	Write-Targets $static $items ($webViewNeeded | ForEach-Object { "<NativeLibrary Include=`"-l:$_`" />" })
-	Build-Catalogs $output
-	Write-Host "Built $runtime into $output"
 }
 
-function Build-Mac([string]$runtime) {
+function Build-Mac([string]$runtime, [string]$build, [string]$output) {
 	if (-not $IsMacOS) { throw "$runtime builds on macOS." }
-	$build = Join-Path $root "artifacts/native-build/$runtime"
-	$output = Join-Path $root "artifacts/native/$runtime"
 	cmake -S $source -B $build -G Ninja "-DCMAKE_BUILD_TYPE=Release" "-DCMAKE_OSX_ARCHITECTURES=$($macArchitectures[$runtime])" "-DCMAKE_OSX_DEPLOYMENT_TARGET=$macDeploymentTarget"
 	Invoke-Checked "Configuring $runtime"
 	cmake --build $build --target wxkitnative_static wxkitnative
 	Invoke-Checked "Building $runtime"
 	$static = Join-Path $output "static"
-	$shared = Join-Path $output "shared"
-	Remove-Item -Recurse -Force $static, $shared -ErrorAction SilentlyContinue
-	New-Item -ItemType Directory -Force $static, $shared | Out-Null
-	$libraries = @(Get-ChildItem (Join-Path $build "wx/lib") -Filter *.a)
-	if ($libraries.Count -eq 0) { throw "The build did not produce any wxWidgets libraries." }
-	$libraries += Get-Item (Join-Path $build "static/libwxkitnative.a")
-	foreach ($library in $libraries) { Copy-Item $library.FullName $static }
+	Reset-Output $output
+	$libraries = @(Copy-Libraries @(Get-ChildItem (Join-Path $build "wx/lib") -Filter *.a) (Join-Path $build "static/libwxkitnative.a") $static)
 	$library = Join-Path $build "shared/libwxkitnative.dylib"
-	Copy-Item $library $shared
+	Copy-Item $library (Join-Path $output "shared")
 	$loads = @(otool -L $library | Select-Object -Skip 1 | ForEach-Object { ($_.Trim() -split " ")[0] })
 	$system = foreach ($load in $loads) {
 		if ($load -match "^/System/Library/Frameworks/([^/]+)\.framework/") { "-Wl,-framework,$($Matches[1])" }
@@ -147,58 +145,34 @@ function Build-Mac([string]$runtime) {
 	if (-not ($system -contains "-Wl,-framework,Cocoa" -or $system -contains "-Wl,-framework,AppKit")) { throw "otool found no Cocoa or AppKit among the libraries the shared library loads." }
 	$webKit = "-Wl,-framework,WebKit"
 	if (-not ($system -contains $webKit)) { throw "otool found no WebKit among the libraries the shared library loads." }
-	$items = @($libraries | Sort-Object { Get-LinkRank $_.Name } | ForEach-Object { "<NativeLibrary Include=`"`$(MSBuildThisFileDirectory)$($_.Name)`" />" })
+	$items = @(Format-Libraries ($libraries | Sort-Object { Get-LinkRank $_.Name }))
 	$items += $system | Select-Object -Unique | Where-Object { $_ -ne $webKit } | ForEach-Object { "<NativeLibrary Include=`"$_`" />" }
 	Write-Targets $static $items @("<NativeLibrary Include=`"$webKit`" />")
-	Build-Catalogs $output
-	Write-Host "Built $runtime into $output"
 }
 
-& (Join-Path $PSScriptRoot "patch-wxwidgets.ps1")
-
-$studio = $null
-foreach ($runtime in $Runtimes) {
-	if ($linuxArchitectures.ContainsKey($runtime)) {
-		Build-Linux $runtime
-		continue
-	}
-	if ($macArchitectures.ContainsKey($runtime)) {
-		Build-Mac $runtime
-		continue
-	}
-	if (-not $windowsArchitectures.ContainsKey($runtime)) { throw "$runtime is not a runtime this script can build yet." }
-	if (-not $studio) {
-		$studio = Get-VisualStudio
-		$generator = Get-WindowsGenerator $studio
-		$cmake = Get-WindowsCMake $studio
-	}
-	$build = Join-Path $root "artifacts/native-build/$runtime"
-	$output = Join-Path $root "artifacts/native/$runtime"
+function Build-Windows([string]$runtime, [string]$build, [string]$output) {
 	& $cmake -S $source -B $build -G $generator -A $windowsArchitectures[$runtime] "-DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded"
 	Invoke-Checked "Configuring $runtime"
 	& $cmake --build $build --config Release --parallel --target wxkitnative_static wxkitnative wxkit_resources
 	Invoke-Checked "Building $runtime"
 	$static = Join-Path $output "static"
 	$shared = Join-Path $output "shared"
-	Remove-Item -Recurse -Force $static, $shared -ErrorAction SilentlyContinue
-	New-Item -ItemType Directory -Force $static, $shared | Out-Null
-	$libraries = @(Get-ChildItem (Join-Path $build "wx/lib") -Recurse -Filter *.lib | Where-Object { $_.Directory.Name -like "vc*_lib" })
-	if ($libraries.Count -eq 0) { throw "The build did not produce any wxWidgets libraries." }
-	$libraries += Get-Item (Join-Path $build "static/wxkitnative.lib")
+	Reset-Output $output
+	$libraries = @(Copy-Libraries @(Get-ChildItem (Join-Path $build "wx/lib") -Recurse -Filter *.lib | Where-Object { $_.Directory.Name -like "vc*_lib" }) (Join-Path $build "static/wxkitnative.lib") $static)
 	$resources = Get-ChildItem (Join-Path $build "wxkit_resources.dir") -Recurse -Filter wxkit.res | Select-Object -First 1
 	if (-not $resources) { throw "The build did not produce wxkit.res." }
 	$loader = Get-ChildItem (Join-Path $build "wx") -Recurse -Filter WebView2LoaderStatic.lib | Where-Object { $_.Directory.Name -eq $webView2Architectures[$runtime] } | Select-Object -First 1
 	if (-not $loader) { throw "The build has no WebView2LoaderStatic.lib for $runtime." }
+	Copy-Item $loader.FullName $static
 	$libraries += $loader
 	$sdk = $loader.Directory.Parent.Parent.Parent.FullName
 	$licenses = Join-Path $output "licenses/webview2"
 	New-Item -ItemType Directory -Force $licenses | Out-Null
 	foreach ($file in "LICENSE.txt", "NOTICE.txt") { Copy-Item (Join-Path $sdk $file) $licenses }
-	foreach ($library in $libraries) { Copy-Item $library.FullName $static }
 	Copy-Item $resources.FullName $static
 	# wxWidgets' CMake build doesn't name the Windows libraries in its objects. The web view's
 	# loader is named, and found through /LIBPATH.
-	$items = @($libraries | Sort-Object Name | ForEach-Object { "<NativeLibrary Include=`"`$(MSBuildThisFileDirectory)$($_.Name)`" />" })
+	$items = @(Format-Libraries ($libraries | Sort-Object Name))
 	$items += '<NativeLibrary Include="' + ($windowsLibraries -join ";") + '" />'
 	$items += '<LinkerArg Include="/LIBPATH:&quot;$(MSBuildThisFileDirectory.TrimEnd(''\''))&quot;" />'
 	$items += '<WxKitResource Include="$(MSBuildThisFileDirectory)wxkit.res" />'
@@ -206,6 +180,25 @@ foreach ($runtime in $Runtimes) {
 	Copy-Item (Join-Path $build "shared/wxkitnative.dll") $shared
 	$symbols = Join-Path $build "shared/wxkitnative.pdb"
 	if (Test-Path $symbols) { Copy-Item $symbols $shared }
+}
+
+if (git -C $wxWidgets submodule status --recursive | Where-Object { $_ -match "^[-+]" }) {
+	git -C $wxWidgets submodule update --init --recursive --depth 1
+	Invoke-Checked "Fetching the wxWidgets submodules"
+}
+& (Join-Path $PSScriptRoot "patch-wxwidgets.ps1")
+if ($Runtimes | Where-Object { $windowsArchitectures.ContainsKey($_) }) {
+	$studio = Get-VisualStudio
+	$generator = Get-WindowsGenerator $studio
+	$cmake = Get-WindowsCMake $studio
+}
+foreach ($runtime in $Runtimes) {
+	$build = Join-Path $root "artifacts/native-build/$runtime"
+	$output = Join-Path $root "artifacts/native/$runtime"
+	if ($linuxArchitectures.ContainsKey($runtime)) { Build-Linux $runtime $build $output }
+	elseif ($macArchitectures.ContainsKey($runtime)) { Build-Mac $runtime $build $output }
+	elseif ($windowsArchitectures.ContainsKey($runtime)) { Build-Windows $runtime $build $output }
+	else { throw "$runtime is not a runtime this script can build yet." }
 	Build-Catalogs $output
 	Write-Host "Built $runtime into $output"
 }
