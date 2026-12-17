@@ -6,7 +6,7 @@ namespace WxKit;
 
 /// <summary>This class represents the print and print setup common dialogs. Wraps wxPrintDialog.</summary>
 public unsafe partial class PrintDialog : NativeObject {
-	/// <summary>Constructor.</summary>
+	/// <summary>Creates a print dialog that starts with the settings of data, such as the printer and the paper.</summary>
 	public PrintDialog(Window parent, PrintDialogData? data = null) : this(CreateNative(parent, data)) {
 	}
 

@@ -6,8 +6,8 @@ namespace WxKit;
 
 /// <summary>wxFontEnumerator enumerates either all available fonts on the system or only the ones with given attributes - either only fixed-width (suited for use in programs such as terminal emulators and the like) or the fonts available in the given encoding). Wraps wxFontEnumerator.</summary>
 public static unsafe partial class FontEnumerator {
-	/// <summary>Return array of strings containing all encodings found by EnumerateEncodings().</summary>
-	public static string[] GetEncodings(string faceName = "") {
+	/// <summary>The encodings a face, or every face, is available in.</summary>
+	public static IReadOnlyList<string> GetEncodings(string faceName = "") {
 		Application.VerifyAccess();
 		ArgumentNullException.ThrowIfNull(faceName);
 		fixed (char* faceNameText = faceName) {
@@ -15,8 +15,8 @@ public static unsafe partial class FontEnumerator {
 		}
 	}
 
-	/// <summary>Return array of strings containing all facenames found by EnumerateFacenames().</summary>
-	public static string[] GetFaceNames(FontEncoding encoding = FontEncoding.System, bool fixedWidthOnly = false) {
+	/// <summary>The installed font faces, only those available in an encoding or of fixed width when those are given.</summary>
+	public static IReadOnlyList<string> GetFaceNames(FontEncoding encoding = FontEncoding.System, bool fixedWidthOnly = false) {
 		Application.VerifyAccess();
 		return NativeStringArray.Take(WxKitNative.FontEnumeratorGetFacenames((int)encoding, fixedWidthOnly ? (byte)1 : (byte)0));
 	}

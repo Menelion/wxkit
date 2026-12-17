@@ -15,7 +15,9 @@ internal static class Drawing {
 		tweaks.Class("wxFontEnumerator", enumerator => enumerator
 			.StaticOnly()
 			.ParameterName("GetEncodings", "facename", "faceName")
-			.ParameterName("IsValidFacename", "facename", "faceName"));
+			.ParameterName("IsValidFacename", "facename", "faceName")
+			.Summary("GetEncodings", "The encodings a face, or every face, is available in.")
+			.Summary("GetFacenames", "The installed font faces, only those available in an encoding or of fixed width when those are given."));
 		// SetAlpha without an array leaves the new alpha uninitialized, where InitAlpha makes it opaque.
 		tweaks.Class("wxImage").Rename("GetImageExtWildcard", "ImageExtensionWildcard").IgnoreOverload("SetAlpha", "alpha", "unsigned char *");
 		// wxMSW's wxIcon has no ConvertToDisabled, though the documentation gives it one.

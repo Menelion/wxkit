@@ -39,6 +39,7 @@ public class BinderTests {
 					Function("SetNote", "void", Parameter("int", "number")),
 					Function("SetNote", "void", Parameter("const wxString &", "text")),
 					Function("SetColumnWidth", "void", Parameter("int", "width", "wxCOL_WIDTH_AUTOSIZE")),
+					Function("GetChoices", "wxArrayString") with { Brief = "Returns the choices found by EnumerateChoices()." },
 				],
 				[new DoxygenStyle("wxBU_LEFT", "Left-justifies the label."), new DoxygenStyle("wxBU_TOP", "Aligns the label to the top.")],
 				[new DoxygenEvent("EVT_BUTTON", "wxEVT_BUTTON", "wxCommandEvent", "Clicked.")]),
@@ -265,6 +266,15 @@ public class BinderTests {
 		Assert.Null(Bound(result, "wxButton").Base);
 		BindingResult usual = Bind();
 		Assert.Same(Bound(usual, "wxWindow"), Bound(usual, "wxButton").Base);
+	}
+
+	[Fact]
+	public void ReturnsAStringListDescribedAsTheTweaksSay() {
+		BindingResult result = Bind(static tweaks => tweaks.Class("wxButton").Summary("GetChoices", "The choices."));
+		string button = Emitting.ManagedEmitter.Files(result).Single(static file => file.FileName == "Button.g.cs").Text;
+		Assert.Contains("/// <summary>The choices.</summary>", button, StringComparison.Ordinal);
+		Assert.Contains("public IReadOnlyList<string> Choices => ", button, StringComparison.Ordinal);
+		Assert.DoesNotContain("EnumerateChoices", button, StringComparison.Ordinal);
 	}
 
 	[Fact]

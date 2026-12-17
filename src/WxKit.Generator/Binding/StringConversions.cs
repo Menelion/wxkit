@@ -165,7 +165,7 @@ internal sealed class StringArrayConversion : Conversion {
 
 	public override string ManagedType(bool nullable) => nullable ? "IEnumerable<string>?" : "IEnumerable<string>";
 
-	public override string ManagedReturnType(bool nullable) => "string[]";
+	public override string ManagedReturnType(bool nullable) => "IReadOnlyList<string>";
 
 	public override string? Check(string name, bool nullable) => nullable ? null : $"ArgumentNullException.ThrowIfNull({name});";
 

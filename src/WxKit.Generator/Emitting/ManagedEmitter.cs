@@ -331,7 +331,7 @@ internal static class ManagedEmitter {
 		return writer.ToString();
 	}
 
-	private static string Brief(BoundClass bound, BoundFunction function) => function.Source.Brief.Length > 0 ? function.Source.Brief : bound.Tweak.Summaries.GetValueOrDefault(function.Source.Name, string.Empty);
+	private static string Brief(BoundClass bound, BoundFunction function) => bound.Tweak.Summaries.GetValueOrDefault(function.Source.Name, function.Source.Brief);
 
 	private static void Summary(CodeWriter writer, string text, bool escape = true) {
 		if (text.Length == 0) return;

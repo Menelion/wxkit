@@ -52,7 +52,7 @@ public class FindAndFontTests {
 
 	[Fact]
 	public Task ListsTheInstalledFaces() => Gui.Run(() => {
-		string[] faces = FontEnumerator.GetFaceNames();
+		IReadOnlyList<string> faces = FontEnumerator.GetFaceNames();
 		Assert.NotEmpty(faces);
 		Assert.All(faces.Take(20), face => Assert.True(FontEnumerator.IsValidFaceName(face), $"{face} is listed but not valid."));
 		Assert.False(FontEnumerator.IsValidFaceName("No Such Face 5b8e1c"));
@@ -62,9 +62,9 @@ public class FindAndFontTests {
 	[Fact]
 	public Task ListsOnlyFixedWidthFacesWhenAsked() => Gui.Run(() => {
 		HashSet<string> all = new(FontEnumerator.GetFaceNames(), StringComparer.OrdinalIgnoreCase);
-		string[] fixedWidth = FontEnumerator.GetFaceNames(fixedWidthOnly: true);
+		IReadOnlyList<string> fixedWidth = FontEnumerator.GetFaceNames(fixedWidthOnly: true);
 		Assert.NotEmpty(fixedWidth);
-		Assert.True(fixedWidth.Length < all.Count);
+		Assert.True(fixedWidth.Count < all.Count);
 		Assert.All(fixedWidth, face => Assert.Contains(face, all));
 	});
 

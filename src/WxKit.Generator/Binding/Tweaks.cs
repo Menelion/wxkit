@@ -194,7 +194,7 @@ internal sealed class ClassTweak(string name) {
 
 	public HashSet<(string Member, string Parameter)> Milliseconds { get; } = [];
 
-	/// <summary>Summaries for members the interface headers don't describe, by their C++ names, a constructor's being the class's.</summary>
+	/// <summary>Summaries for members, in place of the interface headers', by their C++ names, a constructor's being the class's.</summary>
 	public Dictionary<string, string> Summaries { get; } = new(StringComparer.Ordinal);
 
 	/// <summary>The text parameters and returns that are addresses, which are Uris.</summary>
@@ -553,7 +553,7 @@ internal sealed class ClassTweak(string name) {
 		return this;
 	}
 
-	/// <summary>Describes a member the interface headers don't, or its overloads they don't, as a property's getter names the property. A member they describe keeps their description.</summary>
+	/// <summary>Describes a member, or all its overloads, in place of the interface headers' description, as a property's getter names the property.</summary>
 	public ClassTweak Summary(string member, string text) {
 		Summaries.Add(member, text);
 		return this;
