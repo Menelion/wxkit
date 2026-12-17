@@ -221,6 +221,12 @@ WXK_FUNCTION(wxk_Object*) wxk_XmlResource_LoadObject(wxk_Window* parent, const c
 WXK_FUNCTION(void) wxk_XmlResource_Forget(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_XmlResource_GetId(const char16_t* name, size_t nameLength) WXK_NOEXCEPT;
 
+// The adaptor's callbacks get its userdata, and add is 1 for the add button and 0 for the remove
+// one. onFree runs when the control deletes the adaptor. SetAdaptor names the buttons Add and Remove.
+WXK_FUNCTION(void) wxk_AddRemoveCtrl_SetCallbacks(uint8_t (*can)(void* userdata, uint8_t add), void (*act)(void* userdata, uint8_t add), void (*onFree)(void* userdata)) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_AddRemoveCtrl_SetAdaptor(wxk_Window* control, wxk_Window* items, void* userdata) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_AddRemoveCtrl_SetButtonsToolTips(wxk_Window* control, const char16_t* add, size_t addLength, const char16_t* remove, size_t removeLength) WXK_NOEXCEPT;
+
 // GetUnavailableReason returns null when the store can be used. Save, Load, and Delete set error to
 // what wxWidgets logged when they fail for a reason other than nothing being saved.
 WXK_FUNCTION(wxk_String*) wxk_SecretStore_GetUnavailableReason(void) WXK_NOEXCEPT;

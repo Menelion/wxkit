@@ -263,6 +263,10 @@ class WxKit.ActivityIndicator : Control
     bool IsRunning { get; }
     void Start()
     void Stop()
+class WxKit.AddRemoveCtrl : Panel
+    AddRemoveCtrl(Window parent, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
+    void SetButtonsToolTips(string add, string remove)
+    void SetItemsControl(Window items, Action add, Action remove, Func<bool>? canAdd = null, Func<bool>? canRemove = null)
 [Flags] enum WxKit.Alignment : int
     Bottom = 1024
     Center = 2304

@@ -47,6 +47,10 @@ WXK_FUNCTION(void) wxk_ActivityIndicator_Start(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ActivityIndicator_Stop(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ActivityIndicator_IsRunning(wxk_Window* self) WXK_NOEXCEPT;
 
+// wxAddRemoveCtrl
+
+WXK_FUNCTION(wxk_Window*) wxk_AddRemoveCtrl_new(wxk_Window* parent, int32_t id, wxk_Point position, wxk_Size size, int64_t style) WXK_NOEXCEPT;
+
 // wxAnyButton
 
 WXK_FUNCTION(void) wxk_AnyButton_SetBitmap(wxk_Window* self, const wxk_Object* bitmap, int32_t direction) WXK_NOEXCEPT;

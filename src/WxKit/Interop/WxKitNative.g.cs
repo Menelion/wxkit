@@ -95,6 +95,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ActivityIndicatorIsRunning(WxkWindow* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_AddRemoveCtrl_new")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkWindow* AddRemoveCtrlNew(WxkWindow* parent, int id, Point position, Size size, long style);
+
 	[LibraryImport(Library, EntryPoint = "wxk_AnyButton_SetBitmap")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void AnyButtonSetBitmap(WxkWindow* self, WxkObject* bitmap, int direction);

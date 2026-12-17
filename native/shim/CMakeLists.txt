@@ -74,6 +74,7 @@ set(WXK_SOURCES
 	src/accessinfo.cpp
 	src/accessible.cpp
 	src/accessparts.cpp
+	src/addremove.cpp
 	src/app.cpp
 	src/appearance.cpp
 	src/clientdata.cpp

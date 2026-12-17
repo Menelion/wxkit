@@ -5,6 +5,7 @@
 
 #include <wx/access.h>
 #include <wx/activityindicator.h>
+#include <wx/addremovectrl.h>
 #include <wx/anybutton.h>
 #include <wx/appprogress.h>
 #include <wx/artprov.h>

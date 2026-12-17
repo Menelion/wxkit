@@ -82,6 +82,18 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int XmlResourceGetId(char* name, nuint nameLength);
 
+	[LibraryImport(Library, EntryPoint = "wxk_AddRemoveCtrl_SetCallbacks")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void AddRemoveCtrlSetCallbacks(delegate* unmanaged[Cdecl]<void*, byte, byte> can, delegate* unmanaged[Cdecl]<void*, byte, void> act, delegate* unmanaged[Cdecl]<void*, void> onFree);
+
+	[LibraryImport(Library, EntryPoint = "wxk_AddRemoveCtrl_SetAdaptor")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte AddRemoveCtrlSetAdaptor(WxkWindow* control, WxkWindow* items, void* userdata);
+
+	[LibraryImport(Library, EntryPoint = "wxk_AddRemoveCtrl_SetButtonsToolTips")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void AddRemoveCtrlSetButtonsToolTips(WxkWindow* control, char* add, nuint addLength, char* remove, nuint removeLength);
+
 	[LibraryImport(Library, EntryPoint = "wxk_SecretStore_GetUnavailableReason")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* SecretStoreGetUnavailableReason();
