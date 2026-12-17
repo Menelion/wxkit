@@ -3407,6 +3407,22 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkObject* FontDialogGetFontData(WxkWindow* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_FontEnumerator_GetEncodings")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkStringArray* FontEnumeratorGetEncodings(char* faceName, nuint faceNameLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_FontEnumerator_GetFacenames")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkStringArray* FontEnumeratorGetFacenames(int encoding, byte fixedWidthOnly);
+
+	[LibraryImport(Library, EntryPoint = "wxk_FontEnumerator_IsValidFacename")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte FontEnumeratorIsValidFacename(char* faceName, nuint faceNameLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_FontEnumerator_InvalidateCache")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void FontEnumeratorInvalidateCache();
+
 	[LibraryImport(Library, EntryPoint = "wxk_FontPickerCtrl_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* FontPickerCtrlNew(WxkWindow* parent, int id, WxkObject* font, Point position, Size size, long style);

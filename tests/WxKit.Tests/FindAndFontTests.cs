@@ -50,6 +50,24 @@ public class FindAndFontTests {
 		Assert.True(given.ChooseFull);
 	});
 
+	[Fact]
+	public Task ListsTheInstalledFaces() => Gui.Run(() => {
+		string[] faces = FontEnumerator.GetFaceNames();
+		Assert.NotEmpty(faces);
+		Assert.All(faces.Take(20), face => Assert.True(FontEnumerator.IsValidFaceName(face), $"{face} is listed but not valid."));
+		Assert.False(FontEnumerator.IsValidFaceName("No Such Face 5b8e1c"));
+		Assert.False(FontEnumerator.IsValidFaceName(""));
+	});
+
+	[Fact]
+	public Task ListsOnlyFixedWidthFacesWhenAsked() => Gui.Run(() => {
+		HashSet<string> all = new(FontEnumerator.GetFaceNames(), StringComparer.OrdinalIgnoreCase);
+		string[] fixedWidth = FontEnumerator.GetFaceNames(fixedWidthOnly: true);
+		Assert.NotEmpty(fixedWidth);
+		Assert.True(fixedWidth.Length < all.Count);
+		Assert.All(fixedWidth, face => Assert.Contains(face, all));
+	});
+
 	// Only the dialog holds the data it is given here.
 	private static FindReplaceDialog CreateDialog(Frame frame) => new(frame, new FindReplaceData { FindString = "needle" }, "Find", FindReplaceDialogStyle.ReplaceDialog);
 }

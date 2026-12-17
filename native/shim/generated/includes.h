@@ -54,6 +54,7 @@
 #include <wx/font.h>
 #include <wx/fontdata.h>
 #include <wx/fontdlg.h>
+#include <wx/fontenum.h>
 #include <wx/fontpicker.h>
 #include <wx/frame.h>
 #include <wx/gauge.h>
