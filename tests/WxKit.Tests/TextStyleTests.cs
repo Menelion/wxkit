@@ -392,6 +392,96 @@ public class TextStyleTests {
 		Assert.False(new TextCtrl(frame, "a\tb").SetDefaultTabInterval(10));
 	});
 
+	// "bold" in bold, as rich text, as a word processor puts it on the clipboard along with its plain text.
+	private static readonly DataFormat RichTextFormat = DataFormat.Named("Rich Text Format");
+	private static readonly byte[] BoldRichText = System.Text.Encoding.ASCII.GetBytes(@"{\rtf1\ansi\b bold\b0}");
+
+	// Flushed, so that a reader such as Windows' clipboard history gets every format at once, rather
+	// than keeping the clipboard open while it asks this thread, busy with the test, to render one.
+	private static void Copy(ClipboardContent content) {
+		Assert.True(Clipboard.SetContent(content));
+		Assert.True(Clipboard.Flush());
+	}
+
+	private static void CopyBoldText() {
+		ClipboardContent content = new() { Text = "bold" };
+		content.Add(RichTextFormat, BoldRichText);
+		Copy(content);
+	}
+
+	// A paste or a drop finds nothing while another application has the clipboard open.
+	private static async Task WaitForTheClipboard() {
+		try {
+			await Gui.WaitUntil(() => Win32.ClipboardIsFree, TimeSpan.FromSeconds(2));
+		} catch (TimeoutException) {
+			Assert.Skip("Another application kept the clipboard open.");
+		}
+	}
+
+	private static TextCtrl PlainOnly(Frame frame) {
+		TextCtrl text = RichText(frame, "");
+		text.AcceptOnlyPlainText(true);
+		return text;
+	}
+
+	private static async Task<TextCtrl> Paste(TextCtrl text) {
+		await WaitForTheClipboard();
+		text.Paste();
+		return text;
+	}
+
+	private static async Task<int> Drop(TextCtrl text) {
+		await WaitForTheClipboard();
+		return Win32.DropClipboardOn(text);
+	}
+
+	[Fact]
+	public Task PastesOnlyPlainTextWhenAskedOnWindows() => Gui.WithFrame(async frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows pastes rich text into a rich control here.");
+		CopyBoldText();
+		TextCtrl rich = await Paste(RichText(frame, ""));
+		Assert.Equal("bold", rich.Value);
+		Assert.Equal(FontWeight.Bold, rich.GetStyle(1)!.FontWeight);
+		TextCtrl plain = await Paste(PlainOnly(frame));
+		Assert.Equal("bold", plain.Value);
+		Assert.NotEqual(FontWeight.Bold, plain.GetStyle(1)!.FontWeight);
+	});
+
+	[Fact]
+	public Task DropsOnlyPlainTextWhenAskedOnWindows() => Gui.WithFrame(async frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Drops through RichEdit's OLE drop target.");
+		frame.Show();
+		CopyBoldText();
+		TextCtrl rich = RichText(frame, "");
+		Assert.NotEqual(0, await Drop(rich));
+		Assert.Equal("bold", rich.Value);
+		Assert.Equal(FontWeight.Bold, rich.GetStyle(1)!.FontWeight);
+		TextCtrl plain = PlainOnly(frame);
+		Assert.NotEqual(0, await Drop(plain));
+		Assert.Equal("bold", plain.Value);
+		Assert.NotEqual(FontWeight.Bold, plain.GetStyle(1)!.FontWeight);
+		TextCtrl again = PlainOnly(frame);
+		again.AcceptOnlyPlainText(false);
+		Assert.NotEqual(0, await Drop(again));
+		Assert.Equal("bold", again.Value);
+		Assert.Equal(FontWeight.Bold, again.GetStyle(1)!.FontWeight);
+	});
+
+	[Fact]
+	public Task RefusesADropWithNoPlainTextWhenAskedOnWindows() => Gui.WithFrame(async frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Drops through RichEdit's OLE drop target.");
+		frame.Show();
+		ClipboardContent content = new();
+		content.Add(RichTextFormat, BoldRichText);
+		Copy(content);
+		TextCtrl rich = RichText(frame, "");
+		Assert.NotEqual(0, await Drop(rich));
+		Assert.Equal("bold", rich.Value);
+		TextCtrl plain = PlainOnly(frame);
+		Assert.Equal(0, await Drop(plain));
+		Assert.Equal("", plain.Value);
+	});
+
 	[Fact]
 	public void ComparesStylesByTheirTabs() {
 		Assert.Equal(new TextStyle { Tabs = [10, 20] }, new TextStyle { Tabs = new List<double> { 10, 20 } });

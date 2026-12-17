@@ -172,4 +172,46 @@ internal static partial class Win32 {
 
 	[LibraryImport("user32.dll", EntryPoint = "SendMessageW")]
 	private static partial nint SendMessage(nint window, uint message, nint wParam, ref NativeRect lParam);
+
+	// The system's drag loop is modal and needs the mouse, so this drops what the clipboard holds as
+	// the end of a drag from another application does, through the IDropTarget a rich text control
+	// registers with OLE, which OLE keeps in a window property Windows doesn't document. It returns
+	// the drop's effect, DROPEFFECT_NONE (0) when the control refuses the data.
+	public static unsafe int DropClipboardOn(TextCtrl text) {
+		nint target = GetProp(text.NativeHandle, "OleDropTargetInterface");
+		if (target == 0) throw new InvalidOperationException("The control has no OLE drop target.");
+		Marshal.ThrowExceptionForHR(OleGetClipboard(out nint data));
+		try {
+			// IDropTarget's methods after IUnknown's three: DragEnter, DragOver, DragLeave, Drop.
+			void** methods = *(void***)target;
+			var dragEnter = (delegate* unmanaged[Stdcall]<nint, nint, uint, long, uint*, int>)methods[3];
+			var dragLeave = (delegate* unmanaged[Stdcall]<nint, int>)methods[5];
+			var drop = (delegate* unmanaged[Stdcall]<nint, nint, uint, long, uint*, int>)methods[6];
+			Point at = text.ClientToScreen(new Point(5, 5));
+			long point = ((long)at.Y << 32) | (uint)at.X;
+			// MK_LBUTTON, DROPEFFECT_COPY
+			uint effect = 1;
+			Marshal.ThrowExceptionForHR(dragEnter(target, data, 1, point, &effect));
+			if (effect == 0) {
+				Marshal.ThrowExceptionForHR(dragLeave(target));
+				return 0;
+			}
+			effect = 1;
+			Marshal.ThrowExceptionForHR(drop(target, data, 1, point, &effect));
+			return (int)effect;
+		} finally {
+			Marshal.Release(data);
+		}
+	}
+
+	public static bool ClipboardIsFree => GetOpenClipboardWindow() == 0;
+
+	[LibraryImport("user32.dll", EntryPoint = "GetOpenClipboardWindow")]
+	private static partial nint GetOpenClipboardWindow();
+
+	[LibraryImport("user32.dll", EntryPoint = "GetPropW", StringMarshalling = StringMarshalling.Utf16)]
+	private static partial nint GetProp(nint window, string name);
+
+	[LibraryImport("ole32.dll", EntryPoint = "OleGetClipboard")]
+	private static partial int OleGetClipboard(out nint data);
 }

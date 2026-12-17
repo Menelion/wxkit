@@ -372,6 +372,22 @@ public unsafe partial class TextCtrl {
 		return WxKitNative.TextCtrlSetDefaultTabInterval(native, millimeters) != 0;
 	}
 
+	/// <summary>
+	/// Makes the control insert only the plain text of what is pasted or dropped into it, which then
+	/// takes the style of the text around it, as typed text does, or, with <paramref name="only"/>
+	/// false, the richest format again, such as rich text with its fonts and colors. Data with no
+	/// text, such as a picture, is refused. Wraps AcceptOnlyPlainText.
+	/// </summary>
+	/// <remarks>
+	/// For a control whose text the application styles itself, such as a code editor coloring its
+	/// syntax. It covers every paste, from <see cref="Paste"/>, the keyboard, or the context menu, and
+	/// every drop, text dragged within the control included. On Windows, only a control made with
+	/// <see cref="TextCtrlStyle.Rich"/> or <see cref="TextCtrlStyle.Rich2"/> takes rich text in, so
+	/// this does nothing for any other. It does nothing on Linux either, where what is pasted or
+	/// dropped comes in as plain text already, nor on macOS yet, where a rich control takes rich text in.
+	/// </remarks>
+	public void AcceptOnlyPlainText(bool only) => WxKitNative.TextCtrlAcceptOnlyPlainText(Native, only ? (byte)1 : (byte)0);
+
 	private static TextStyle? ReadStyle(WxkWindow* native, int position) {
 		WxkTextStyle style;
 		WxkString* face;

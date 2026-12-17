@@ -9091,6 +9091,7 @@ class WxKit.TextCtrl : Control
     string RtfValue { get; set; }
     string SelectedText { get; }
     string Value { get; set; }
+    void AcceptOnlyPlainText(bool only)
     void AppendText(string text)
     void ChangeValue(string value)
     void Clear()

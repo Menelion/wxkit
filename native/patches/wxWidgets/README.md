@@ -19,6 +19,7 @@ Fixes WxKit applies to the wxWidgets it pins, `v3.4.0`, until a wxWidgets releas
 - `27566-msw-tooltip-delays.patch` keeps the tooltip autopop and reshow delays wxMSW is given before any window has a tooltip.
 - `27567-msw-richedit-wrap.patch` turns the wrapping of a wxMSW rich text control on and off when `wxTE_DONTWRAP` changes, without recreating it. Its test is put after 27565's, which it would otherwise conflict with.
 - `27569-msw-richedit-getrange.patch` makes `GetRange()` of a wxMSW rich text control read only the range, rather than allocating room for the whole text and going through all of it for its length.
+- `27570-msw-richedit-plain-drop.patch` adds `wxTextCtrl::AcceptOnlyPlainText()`, which makes a wxMSW rich text control insert only the plain text of what is pasted or dropped into it, and refuse data with no text. It leaves out the pull request's documentation in `interface/wx/textctrl.h`: the generator reads that header, and CI runs it on wxWidgets unpatched, so `TextCtrl.AcceptOnlyPlainText` is written by hand.
 
 To add one, make the fix on a branch of a wxWidgets fork from its `master`, open the pull request, and export the commit with `git format-patch -1 <branch> --stdout --no-signature` to `<pull request number>-<branch>.patch` here, without the author's email. Check that it applies to the pinned wxWidgets with `git -C native/wxWidgets apply --check`, and list it above.
 

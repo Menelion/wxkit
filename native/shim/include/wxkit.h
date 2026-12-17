@@ -413,6 +413,9 @@ WXK_FUNCTION(uint8_t) wxk_TextCtrl_SetStyles(wxk_Window* control, const wxk_Text
 WXK_FUNCTION(uint8_t) wxk_TextCtrl_SetDefaultTabInterval(wxk_Window* control, double millimeters) WXK_NOEXCEPT;
 // Position -1 gives the default style. Fills up to tabCapacity tabs; tabCount gets how many.
 WXK_FUNCTION(uint8_t) wxk_TextCtrl_GetStyle(wxk_Window* control, int64_t position, wxk_TextStyle* style, wxk_String** faceName, int32_t* tabs, size_t tabCapacity, size_t* tabCount) WXK_NOEXCEPT;
+// Makes pastes and drops insert only plain text, or the richest format again. Does nothing where
+// the platform has no rich text to refuse.
+WXK_FUNCTION(void) wxk_TextCtrl_AcceptOnlyPlainText(wxk_Window* control, uint8_t only) WXK_NOEXCEPT;
 
 WXK_FUNCTION(wxk_Window*) wxk_HyperlinkCtrl_Create(wxk_Window* parent, int32_t id, const char16_t* label, size_t labelLength, const char16_t* url, size_t urlLength, wxk_Point position, wxk_Size size, int64_t style) WXK_NOEXCEPT;
 
