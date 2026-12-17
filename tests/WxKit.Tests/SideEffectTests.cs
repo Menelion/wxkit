@@ -379,4 +379,26 @@ public class SideEffectTests {
 			text.Destroy();
 		}
 	});
+
+	[Fact]
+	public Task TurningWordWrapOnAndOffKeepsARichTextCtrlOnWindows() => Gui.WithFrame(frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows counts the lines wrapping makes.");
+		string line = string.Concat(Enumerable.Repeat("word ", 20));
+		string value = string.Join("\n", Enumerable.Range(0, 50).Select(number => $"{number} {line}"));
+		TextCtrl text = new(frame, value, size: new Size(200, 100), style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.DontWrap);
+		text.EmptyUndoBuffer();
+		text.DiscardEdits();
+		text.SetSelection(10, 20);
+		int changes = 0;
+		text.TextChanged += (_, _) => changes++;
+		nint handle = text.NativeHandle;
+		Assert.Equal(50, text.LineCount);
+		text.Style &= ~TextCtrlStyle.DontWrap;
+		Assert.True(text.LineCount > 50, $"{text.LineCount} lines");
+		Assert.Equal((value, 10, 10, false, false, 0, handle), (text.Value, text.SelectionStart, text.SelectionLength, text.IsModified, text.CanUndo, changes, text.NativeHandle));
+		text.MarkDirty();
+		text.Style |= TextCtrlStyle.DontWrap;
+		Assert.Equal(50, text.LineCount);
+		Assert.Equal((value, 10, 10, true, false, 0, handle), (text.Value, text.SelectionStart, text.SelectionLength, text.IsModified, text.CanUndo, changes, text.NativeHandle));
+	});
 }

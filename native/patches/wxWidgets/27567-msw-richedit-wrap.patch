@@ -1,0 +1,204 @@
+Subject: [PATCH] Allow changing wrapping of rich text controls in wxMSW
+
+Rich edit controls ignore changes to WS_HSCROLL and ES_AUTOHSCROLL after
+their creation, so toggling wxTE_DONTWRAP with SetWindowStyleFlag() had
+no effect on the wrapping of their lines, while the horizontal scrollbar
+of a wxTE_RICH2 control, created with ES_DISABLENOSCROLL, came back
+disabled when the control updated it.
+
+Use EM_SETTARGETDEVICE to wrap the lines at the window edge or not at
+all instead, and EM_SHOWSCROLLBAR to show or hide the horizontal
+scrollbar. The control keeps its text, the selection, the text at the
+top, the undo history and the modified flag, and sends no EN_CHANGE.
+
+Add a unit test checking the number of lines, the scrollbar and the rest
+after changing the wrapping both ways, and update the documentation,
+which said that the wrapping styles couldn't be changed under MSW.
+---
+ interface/wx/textctrl.h         |   5 +-
+ src/msw/textctrl.cpp            |  18 +++++
+ tests/controls/textctrltest.cpp | 126 ++++++++++++++++++++++++++++++++
+ 3 files changed, 147 insertions(+), 2 deletions(-)
+
+diff --git a/interface/wx/textctrl.h b/interface/wx/textctrl.h
+index 929d46995b..186312e887 100644
+--- a/interface/wx/textctrl.h
++++ b/interface/wx/textctrl.h
+@@ -1398,8 +1398,9 @@ class WXDLLIMPEXP_CORE wxTextProofOptions
+     Note that alignment styles (wxTE_LEFT, wxTE_CENTRE and wxTE_RIGHT) can be
+     changed dynamically after control creation on wxMSW, wxGTK and wxOSX.
+     wxTE_READONLY, wxTE_PASSWORD and wrapping styles can be dynamically changed
+-    under wxGTK but not wxMSW. The other styles can be only set during control
+-    creation.
++    under wxGTK but not wxMSW, except for the wrapping styles of multiline
++    controls with wxTE_RICH or wxTE_RICH2, which can be changed under wxMSW
++    too. The other styles can be only set during control creation.
+ 
+ 
+     @section textctrl_text_format wxTextCtrl Text Format
+diff --git a/src/msw/textctrl.cpp b/src/msw/textctrl.cpp
+index 215b2d0114..db11295bb7 100644
+--- a/src/msw/textctrl.cpp
++++ b/src/msw/textctrl.cpp
+@@ -1003,6 +1003,24 @@ void wxTextCtrl::SetWindowStyleFlag(long style)
+         ::SendMessage(GetHwnd(), EM_SETOPTIONS, set ? ECOOP_OR : ECOOP_AND,
+                       set ? ECO_NOHIDESEL : ~ECO_NOHIDESEL);
+     }
++
++    // rich edit controls also ignore changes to WS_HSCROLL and ES_AUTOHSCROLL
++    // after their creation, but wrap their lines at the width of the target
++    // device, which can be changed at any time without losing anything
++    if ( IsRich() && IsMultiLine() &&
++            ((style & wxTE_DONTWRAP) != (GetWindowStyle() & wxTE_DONTWRAP)) )
++    {
++        const bool wrap = !(style & wxTE_DONTWRAP);
++
++        // no target device and width 0 wrap the lines at the window edge,
++        // while width 1 doesn't wrap them at all; the control keeps the same
++        // text at the top and the selection as they were
++        ::SendMessage(GetHwnd(), EM_SETTARGETDEVICE, 0, wrap ? 0 : 1);
++
++        // the control also keeps showing the horizontal scrollbar, disabled,
++        // because of ES_DISABLENOSCROLL used for wxTE_RICH2, unless told not to
++        ::SendMessage(GetHwnd(), EM_SHOWSCROLLBAR, SB_HORZ, !wrap);
++    }
+ #endif // wxUSE_RICHEDIT
+ 
+     wxControl::SetWindowStyleFlag(style);
+diff --git a/tests/controls/textctrltest.cpp b/tests/controls/textctrltest.cpp
+index 45b2a5b8dd..4d0ae22536 100644
+--- a/tests/controls/textctrltest.cpp
++++ b/tests/controls/textctrltest.cpp
+@@ -1997,6 +1997,132 @@ TEST_CASE("wxTextCtrl::RichWithHint", "[wxTextCtrl][hint][rich]")
+     CHECK( text->GetValue() == "" );
+ }
+ 
++#if defined(__WXMSW__) && !defined(__WXUNIVERSAL__)
++
++// Rich edit controls don't wrap their text according to WS_HSCROLL and
++// ES_AUTOHSCROLL changed after their creation, check that wxTE_DONTWRAP can
++// still be changed for them.
++TEST_CASE("wxTextCtrl::ChangeWrap", "[wxTextCtrl][wrap][rich]")
++{
++    long richStyle = 0;
++
++    SECTION("Rich")
++    {
++        richStyle = wxTE_RICH;
++    }
++
++    SECTION("Rich2")
++    {
++        richStyle = wxTE_RICH2;
++    }
++
++    wxString line;
++    for ( int n = 0; n < 20; ++n )
++        line += "word ";
++
++    wxString value;
++    for ( int n = 0; n < 50; ++n )
++        value << n << ' ' << line << '\n';
++
++    const auto hasHScroll = [](wxTextCtrl* text)
++    {
++        return (::GetWindowLong(GetHwndOf(text), GWL_STYLE) & WS_HSCROLL) != 0;
++    };
++
++    // Returns the position of the first character shown.
++    const auto firstVisible = [](wxTextCtrl* text)
++    {
++        const HWND hwnd = GetHwndOf(text);
++        const LRESULT line = ::SendMessage(hwnd, EM_GETFIRSTVISIBLELINE, 0, 0);
++        return static_cast<long>(::SendMessage(hwnd, EM_LINEINDEX, line, 0));
++    };
++
++    // Returns the position of the start of the line containing pos.
++    const auto lineStart = [](wxTextCtrl* text, long pos)
++    {
++        const HWND hwnd = GetHwndOf(text);
++        const LRESULT line = ::SendMessage(hwnd, EM_LINEFROMCHAR, pos, 0);
++        return static_cast<long>(::SendMessage(hwnd, EM_LINEINDEX, line, 0));
++    };
++
++    auto text = make_unique<wxTextCtrl>
++                (
++                    wxTheApp->GetTopWindow(), wxID_ANY, value,
++                    wxDefaultPosition, wxSize(200, 100),
++                    wxTE_MULTILINE | wxTE_DONTWRAP | richStyle
++                );
++
++    const int unwrappedLines = text->GetNumberOfLines();
++    CHECK( unwrappedLines == 51 );
++    CHECK( hasHScroll(text.get()) );
++
++    text->EmptyUndoBuffer();
++    text->DiscardEdits();
++    text->ShowPosition(text->XYToPosition(0, 30));
++    text->SetSelection(text->XYToPosition(3, 30), text->XYToPosition(8, 30));
++    const long top = firstVisible(text.get());
++    long from, to;
++    text->GetSelection(&from, &to);
++
++    EventCounter updated(text.get(), wxEVT_TEXT);
++
++    text->SetWindowStyleFlag(text->GetWindowStyleFlag() & ~wxTE_DONTWRAP);
++
++    CHECK( text->GetNumberOfLines() > unwrappedLines );
++    CHECK( !hasHScroll(text.get()) );
++    CHECK( firstVisible(text.get()) == top );
++    CHECK( text->GetValue() == value );
++    CHECK( !text->IsModified() );
++    CHECK( !text->CanUndo() );
++    CHECK( updated.GetCount() == 0 );
++
++    long fromAfter, toAfter;
++    text->GetSelection(&fromAfter, &toAfter);
++    CHECK( fromAfter == from );
++    CHECK( toAfter == to );
++
++    // Check that the scrollbar doesn't come back when the control updates it.
++    text->SetSize(wxSize(150, 120));
++    text->ShowPosition(text->GetLastPosition());
++    text->Update();
++    CHECK( !hasHScroll(text.get()) );
++
++    text->ShowPosition(text->XYToPosition(0, 100));
++    const long topWrapped = firstVisible(text.get());
++    text->MarkDirty();
++
++    text->SetWindowStyleFlag(text->GetWindowStyleFlag() | wxTE_DONTWRAP);
++
++    CHECK( text->GetNumberOfLines() == unwrappedLines );
++    CHECK( hasHScroll(text.get()) );
++    CHECK( firstVisible(text.get()) == lineStart(text.get(), topWrapped) );
++    CHECK( text->GetValue() == value );
++    CHECK( text->IsModified() );
++    CHECK( !text->CanUndo() );
++    CHECK( updated.GetCount() == 0 );
++
++    // Check that a control created with wrapping can stop wrapping too and
++    // scrolls horizontally then.
++    auto wrapped = make_unique<wxTextCtrl>
++                   (
++                       wxTheApp->GetTopWindow(), wxID_ANY, value,
++                       wxDefaultPosition, wxSize(200, 100),
++                       wxTE_MULTILINE | richStyle
++                   );
++    CHECK( wrapped->GetNumberOfLines() > unwrappedLines );
++    CHECK( !hasHScroll(wrapped.get()) );
++
++    wrapped->SetWindowStyleFlag(wrapped->GetWindowStyleFlag() | wxTE_DONTWRAP);
++
++    CHECK( wrapped->GetNumberOfLines() == unwrappedLines );
++    CHECK( hasHScroll(wrapped.get()) );
++
++    ::SendMessage(GetHwndOf(wrapped.get()), WM_HSCROLL, SB_PAGERIGHT, 0);
++    CHECK( ::GetScrollPos(GetHwndOf(wrapped.get()), SB_HORZ) > 0 );
++}
++
++#endif // __WXMSW__ && !__WXUNIVERSAL__
++
+ #endif // wxUSE_RICHEDIT
+ 
+ #endif //wxUSE_TEXTCTRL

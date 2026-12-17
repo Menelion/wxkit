@@ -14,6 +14,7 @@ Fixes WxKit applies to the wxWidgets it pins, `v3.4.0`, until a wxWidgets releas
 - `27561-msw-textctrl-setstyle-selection.patch` keeps a backward selection in a wxMSW rich text control whose font is set.
 - `27562-msw-textctrl-align-rich.patch` aligns a wxMSW rich text control without recreating it, which lost its focus, selection, and styles.
 - `27565-msw-richedit-text-limit.patch` keeps a wxMSW multi-line text control from losing the character typed when it holds 32,767 characters.
+- `27567-msw-richedit-wrap.patch` turns the wrapping of a wxMSW rich text control on and off when `wxTE_DONTWRAP` changes, without recreating it. Its test is put after 27565's, which it would otherwise conflict with.
 
 To add one, make the fix on a branch of a wxWidgets fork from its `master`, open the pull request, and export the commit with `git format-patch -1 <branch> --stdout --no-signature` to `<pull request number>-<branch>.patch` here, without the author's email. Check that it applies to the pinned wxWidgets with `git -C native/wxWidgets apply --check`, and list it above.
 
