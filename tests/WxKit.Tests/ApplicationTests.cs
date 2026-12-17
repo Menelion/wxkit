@@ -118,6 +118,9 @@ public class ApplicationTests {
 	[Fact]
 	public Task EndsWhenADialogsHandlerThrowsDuringStartUp() => Scenario("throw", "Thrown in a dialog");
 
+	[Fact]
+	public Task ForgetsTheTranslationsWxWidgetsDeletes() => Scenario("translations", "True, then True");
+
 	// In a process of its own, since this one's application is already running.
 	private static async Task Scenario(string name, string expected) => Assert.Equal((10, expected), await SingleInstanceTests.RunAnotherProcess("run", name));
 
@@ -133,6 +136,20 @@ public class ApplicationTests {
 			Application.Post(() => dialog.EndModal(StandardId.Ok));
 			dialog.ShowModal();
 		})).Message,
+		"translations" => RunWithTranslations(),
 		_ => throw new ArgumentException(name)
 	};
+
+	private static string RunWithTranslations() {
+		Translations? translations = null;
+		Application.Run(() => {
+			translations = Translations.Use("WxKit.Tests", "fr");
+			Application.Exit();
+			Application.Post(Application.Exit);
+			_ = new Frame(null, "Never seen");
+		});
+		bool forgotten = Translations.Current is null;
+		translations!.Dispose();
+		return $"{forgotten}, then {Translations.Translate("Untranslated") == "Untranslated"}";
+	}
 }

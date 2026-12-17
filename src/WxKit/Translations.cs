@@ -112,6 +112,14 @@ public sealed unsafe class Translations : IDisposable {
 		}
 	}
 
+	// wxWidgets deletes the current translations as the application ends.
+	internal static void Forget() {
+		lock (Gate) {
+			_current?._native = null;
+			_current = null;
+		}
+	}
+
 	private WxkTranslations* Native => _native is not null ? _native : throw new ObjectDisposedException(nameof(Translations));
 
 	/// <summary>

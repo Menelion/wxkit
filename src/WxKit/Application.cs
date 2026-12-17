@@ -191,6 +191,7 @@ public unsafe partial class Application {
 			ObjectRegistry.Clear();
 			GuiThreadRelease.Reset();
 			XmlResource.Forget();
+			Translations.Forget();
 			self.Free();
 			SynchronizationContext.SetSynchronizationContext(previousContext);
 			_guiThreadId = 0;
