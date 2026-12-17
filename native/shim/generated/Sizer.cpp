@@ -21,3 +21,71 @@ WXK_FUNCTION(void) wxk_Sizer_AddStretchSpacer(wxk_Sizer* self, int32_t prop) noe
 	wxk::Guard([&] { static_cast<wxSizer*>(wxk::Unwrap(self))->AddStretchSpacer(static_cast<int>(prop)); });
 }
 
+WXK_FUNCTION(void) wxk_Sizer_Clear(wxk_Sizer* self, uint8_t deleteWindows) noexcept {
+	wxk::Guard([&] { static_cast<wxSizer*>(wxk::Unwrap(self))->Clear(deleteWindows != 0); });
+}
+
+WXK_FUNCTION(uint8_t) wxk_Sizer_Detach_Window(wxk_Sizer* self, wxk_Window* window) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxSizer*>(wxk::Unwrap(self))->Detach(static_cast<wxWindow*>(wxk::Unwrap(window)))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_Sizer_Detach_Sizer(wxk_Sizer* self, wxk_Sizer* sizer) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxSizer*>(wxk::Unwrap(self))->Detach(static_cast<wxSizer*>(wxk::Unwrap(sizer)))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_Sizer_Detach_Int(wxk_Sizer* self, int32_t index) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxSizer*>(wxk::Unwrap(self))->Detach(static_cast<int>(index))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(wxk_Window*) wxk_Sizer_GetContainingWindow(wxk_Sizer* self) noexcept {
+	return wxk::Guard<wxk_Window*>(nullptr, [&]() -> wxk_Window* { return wxk::Wrap(static_cast<wxWindow*>(static_cast<wxSizer*>(wxk::Unwrap(self))->GetContainingWindow())); });
+}
+
+WXK_FUNCTION(void) wxk_Sizer_SetContainingWindow(wxk_Sizer* self, wxk_Window* window) noexcept {
+	wxk::Guard([&] { static_cast<wxSizer*>(wxk::Unwrap(self))->SetContainingWindow(static_cast<wxWindow*>(wxk::Unwrap(window))); });
+}
+
+WXK_FUNCTION(size_t) wxk_Sizer_GetItemCount(wxk_Sizer* self) noexcept {
+	return wxk::Guard<size_t>(0, [&]() -> size_t { return static_cast<size_t>(static_cast<wxSizer*>(wxk::Unwrap(self))->GetItemCount()); });
+}
+
+WXK_FUNCTION(uint8_t) wxk_Sizer_IsShown_Window(wxk_Sizer* self, wxk_Window* window) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxSizer*>(wxk::Unwrap(self))->IsShown(static_cast<wxWindow*>(wxk::Unwrap(window)))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_Sizer_IsShown_Sizer(wxk_Sizer* self, wxk_Sizer* sizer) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxSizer*>(wxk::Unwrap(self))->IsShown(static_cast<wxSizer*>(wxk::Unwrap(sizer)))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_Sizer_IsShown_SizeT(wxk_Sizer* self, size_t index) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxSizer*>(wxk::Unwrap(self))->IsShown(index)) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_Sizer_Remove_Sizer(wxk_Sizer* self, wxk_Sizer* sizer) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxSizer*>(wxk::Unwrap(self))->Remove(static_cast<wxSizer*>(wxk::Unwrap(sizer)))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_Sizer_Remove_Int(wxk_Sizer* self, int32_t index) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxSizer*>(wxk::Unwrap(self))->Remove(static_cast<int>(index))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_Sizer_Replace_WindowWindowBool(wxk_Sizer* self, wxk_Window* oldwin, wxk_Window* newwin, uint8_t recursive) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxSizer*>(wxk::Unwrap(self))->Replace(static_cast<wxWindow*>(wxk::Unwrap(oldwin)), static_cast<wxWindow*>(wxk::Unwrap(newwin)), recursive != 0)) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_Sizer_Replace_SizerSizerBool(wxk_Sizer* self, wxk_Sizer* oldsz, wxk_Sizer* newsz, uint8_t recursive) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxSizer*>(wxk::Unwrap(self))->Replace(static_cast<wxSizer*>(wxk::Unwrap(oldsz)), static_cast<wxSizer*>(wxk::Unwrap(newsz)), recursive != 0)) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_Sizer_Show_WindowBoolBool(wxk_Sizer* self, wxk_Window* window, uint8_t show, uint8_t recursive) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxSizer*>(wxk::Unwrap(self))->Show(static_cast<wxWindow*>(wxk::Unwrap(window)), show != 0, recursive != 0)) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_Sizer_Show_SizerBoolBool(wxk_Sizer* self, wxk_Sizer* sizer, uint8_t show, uint8_t recursive) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxSizer*>(wxk::Unwrap(self))->Show(static_cast<wxSizer*>(wxk::Unwrap(sizer)), show != 0, recursive != 0)) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_Sizer_Show_SizeTBool(wxk_Sizer* self, size_t index, uint8_t show) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxSizer*>(wxk::Unwrap(self))->Show(index, show != 0)) ? 1 : 0; });
+}
+

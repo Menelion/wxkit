@@ -4796,12 +4796,30 @@ class WxKit.SizeEventArgs : NativeEventArgs
     NoAdjustments = 8
     UseExisting = 0
 abstract class WxKit.Sizer
+    bool Detach(Sizer sizer)
+    bool Detach(Window window)
+    bool Hide(Sizer sizer, bool recursive = false)
+    bool Hide(Window window, bool recursive = false)
     bool IsDisposed { get; }
+    bool IsShown(Sizer sizer)
+    bool IsShown(Window window)
+    bool IsShown(int index)
+    bool Remove(Sizer sizer)
+    bool Replace(Sizer oldSizer, Sizer newSizer, bool recursive = false)
+    bool Replace(Window oldWindow, Window newWindow, bool recursive = false)
+    bool Show(Sizer sizer, bool show = true, bool recursive = false)
+    bool Show(Window window, bool show = true, bool recursive = false)
+    int ItemCount { get; }
     protected override void Finalize()
     void Add(Sizer sizer, SizerFlags flags = default)
     void Add(Window window, SizerFlags flags = default)
     void AddSpacer(int size)
     void AddStretchSpacer(int proportion = 1)
+    void Clear(bool destroyWindows = false)
+    void Detach(int index)
+    void Hide(int index)
+    void Remove(int index)
+    void Show(int index, bool show = true)
 readonly struct WxKit.SizerFlags
     SizerFlags Border(Direction direction = Direction.All)
     SizerFlags Border(Direction direction, int pixels)

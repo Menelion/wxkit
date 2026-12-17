@@ -522,6 +522,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkSizer* DialogCreateStdDialogButtonSizer(WxkWindow* dialog, long flags);
 
+	[LibraryImport(Library, EntryPoint = "wxk_Window_GetContainingSizer")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkSizer* WindowGetContainingSizer(WxkWindow* window);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Sizer_GetItemSizer")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkSizer* SizerGetItemSizer(WxkSizer* sizer, nuint index);
+
 	[LibraryImport(Library, EntryPoint = "wxk_LiveRegion_Prepare")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte LiveRegionPrepare(WxkWindow* window);
