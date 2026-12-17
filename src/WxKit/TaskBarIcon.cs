@@ -16,12 +16,13 @@ public sealed unsafe partial class TaskBarIcon : IDisposable {
 
 	/// <summary>
 	/// The menu shown when the icon is right-clicked, or on macOS clicked, or null for none. The
-	/// icon keeps it, and it can be changed while the icon shows.
+	/// icon doesn't own it, and it can be changed while the icon shows. It is null again once the
+	/// menu is disposed.
 	/// </summary>
 	public Menu? Menu {
 		get {
 			_ = NativeHandler;
-			return _menu;
+			return _menu is { IsDisposed: false } ? _menu : null;
 		}
 		set {
 			WxKitNative.ManagedTaskBarIconSetMenu(NativeHandler, value is null ? null : value.Native);

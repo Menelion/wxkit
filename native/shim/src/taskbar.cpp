@@ -1,6 +1,8 @@
 #include "shim.h"
 
+#include <wx/menu.h>
 #include <wx/taskbar.h>
+#include <wx/weakref.h>
 
 namespace {
 
@@ -9,7 +11,7 @@ class ManagedTaskBarIcon final : public wxTaskBarIcon {
 public:
 	explicit ManagedTaskBarIcon(wxTaskBarIconType type) : wxTaskBarIcon(type) {}
 
-	wxMenu* menu = nullptr;
+	wxWeakRef<wxMenu> menu;
 
 protected:
 	wxMenu* GetPopupMenu() override { return menu; }

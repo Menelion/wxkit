@@ -157,6 +157,15 @@ public class DestroyedObjectTests {
 		await Gui.WaitUntil(() => menu.IsDisposed);
 	});
 
+	[Fact]
+	public Task ATaskBarIconForgetsADestroyedMenu() => Gui.WithFrame(frame => {
+		using TaskBarIcon icon = new();
+		Menu menu = new();
+		icon.Menu = menu;
+		menu.Dispose();
+		Assert.Null(icon.Menu);
+	});
+
 	// What was freed is then something else, so using it shows.
 	private static void ReuseMemory(Window parent, int count = 200) {
 		for (int index = 0; index < count; index++) {
