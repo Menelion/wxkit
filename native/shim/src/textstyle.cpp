@@ -282,7 +282,7 @@ bool ApplyFormats(ITextRange* range, const Formats& formats) {
 	return ok;
 }
 
-// Diagnostics for CI only.
+// Diagnostics for CI only, to see why TOM refuses.
 void DiagnoseRefusal(const char* where, wxTextCtrl* control, ITextDocument* document, ITextRange* range, long start, long end, const Formats& formats) {
 	const HWND window = WindowOf(control);
 	std::fprintf(stderr, "DIAG %s: style ES_READONLY %d, EM_GETOPTIONS 0x%lx, rich version %d\n", where,
