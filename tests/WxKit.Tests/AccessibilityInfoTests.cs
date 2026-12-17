@@ -91,6 +91,16 @@ public partial class AccessibilityInfoTests {
 		Expect(labeled, AccessibleRole.PushButton, "Save");
 	});
 
+	[Fact]
+	public Task NamesARichTextControlAndKeepsItText() => Gui.WithFrame(frame => {
+		TextCtrl code = new(frame, "abc", style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2);
+		frame.Show();
+		code.SetAccessibleName("Code");
+		Expect(code, AccessibleRole.Text, "Code");
+		// RichEdit's own accessible object, which gives the text, is still the one screen readers read.
+		if (OperatingSystem.IsWindows()) Assert.StartsWith("abc", Msaa.Of(code).GetValue(0), StringComparison.Ordinal);
+	});
+
 	private static bool IsInFront(Frame frame) => !OperatingSystem.IsWindows() || GetForegroundWindow() == frame.NativeHandle;
 
 	[System.Runtime.InteropServices.LibraryImport("user32.dll")]
