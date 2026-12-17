@@ -7631,6 +7631,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void SizerAddStretchSpacer(WxkSizer* self, int prop);
 
+	[LibraryImport(Library, EntryPoint = "wxk_Sizer_Remove_Sizer")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SizerRemoveSizer(WxkSizer* self, WxkSizer* sizer);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Sizer_Remove_Int")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SizerRemoveInt(WxkSizer* self, int index);
+
 	[LibraryImport(Library, EntryPoint = "wxk_SizerFlags_GetDefaultBorder")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int SizerFlagsGetDefaultBorder();

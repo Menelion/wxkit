@@ -243,6 +243,33 @@ public class DestroyedObjectTests {
 		frame.Size = new Size(300, 200);
 	});
 
+	[Fact]
+	public Task ADestroyedStaticBoxTakesItsSizer() => Gui.WithFrame(frame => {
+		BoxSizer column = new(Orientation.Vertical);
+		StaticBoxSizer group = new(Orientation.Vertical, frame, "Group");
+		Button inside = new(group.StaticBox, "Inside");
+		Button below = new(frame, "Below");
+		group.Add(inside);
+		column.Add(group);
+		column.Add(below);
+		frame.Sizer = column;
+		StaticBox box = group.StaticBox;
+		box.Destroy();
+		ReuseMemory(frame);
+		Assert.True(box.IsDisposed);
+		Assert.True(inside.IsDisposed);
+		Assert.True(group.IsDisposed);
+		frame.Layout();
+		Assert.Equal(0, below.Position.Y);
+
+		StaticBoxSizer whole = new(Orientation.Vertical, frame, "Whole");
+		frame.Sizer = whole;
+		whole.StaticBox.Destroy();
+		Assert.Null(frame.Sizer);
+		Assert.True(whole.IsDisposed);
+		frame.Layout();
+	});
+
 	// What was freed is then something else, so using it shows.
 	private static void ReuseMemory(Window parent, int count = 200) {
 		for (int index = 0; index < count; index++) {

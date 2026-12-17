@@ -21,3 +21,11 @@ WXK_FUNCTION(void) wxk_Sizer_AddStretchSpacer(wxk_Sizer* self, int32_t prop) noe
 	wxk::Guard([&] { static_cast<wxSizer*>(wxk::Unwrap(self))->AddStretchSpacer(static_cast<int>(prop)); });
 }
 
+WXK_FUNCTION(uint8_t) wxk_Sizer_Remove_Sizer(wxk_Sizer* self, wxk_Sizer* sizer) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxSizer*>(wxk::Unwrap(self))->Remove(static_cast<wxSizer*>(wxk::Unwrap(sizer)))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_Sizer_Remove_Int(wxk_Sizer* self, int32_t index) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxSizer*>(wxk::Unwrap(self))->Remove(static_cast<int>(index))) ? 1 : 0; });
+}
+

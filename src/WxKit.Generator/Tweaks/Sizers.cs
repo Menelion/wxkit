@@ -3,7 +3,7 @@ namespace WxKit.Generator.Tweaks;
 internal static class Sizers {
 	public static void Apply(Binding.Tweaks tweaks) {
 		// Written by hand, since WxKit tracks which window or sizer owns each sizer.
-		tweaks.Class("wxSizer").Handwritten().Internal("Add", "AddSpacer", "AddStretchSpacer").DiscardUnboundReturns();
+		tweaks.Class("wxSizer").Handwritten().Internal("Add", "AddSpacer", "AddStretchSpacer", "Remove").DiscardUnboundReturns();
 		tweaks.Class("wxSizerFlags", flags => flags.StaticOnly().InteropOnly().Only("GetDefaultBorder"));
 		tweaks.Class("wxBoxSizer", sizer => sizer
 			.ParameterEnum("wxBoxSizer", "orient", "Orientation")
