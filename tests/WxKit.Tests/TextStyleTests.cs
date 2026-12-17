@@ -79,6 +79,109 @@ public class TextStyleTests {
 	});
 
 	[Fact]
+	public Task KeepsWhatAStyleDoesNotSetAcrossARange() => Gui.WithFrame(frame => {
+		TextCtrl text = RichText(frame, "red blue");
+		Assert.True(text.SetStyle(0, 3, new TextStyle { ForegroundColor = Red }));
+		Assert.True(text.SetStyle(4, 8, new TextStyle { ForegroundColor = Blue }));
+		Assert.True(text.SetStyle(0, 8, new TextStyle { FontStyle = FontStyle.Italic }));
+		TextStyle red = text.GetStyle(1)!;
+		TextStyle blue = text.GetStyle(5)!;
+		AssertColor(Red, red.ForegroundColor);
+		AssertColor(Blue, blue.ForegroundColor);
+		Assert.Equal(FontStyle.Italic, red.FontStyle);
+		Assert.Equal(FontStyle.Italic, blue.FontStyle);
+	});
+
+	[Fact]
+	public Task ReadsTheCharacterAtTheInsertionPoint() => Gui.WithFrame(frame => {
+		TextCtrl text = RichText(frame, "redplain");
+		Assert.True(text.SetStyle(0, 3, new TextStyle { ForegroundColor = Red }));
+		text.SetSelection(3, 3);
+		Assert.Equal(text.GetStyle(5)!.ForegroundColor, text.GetStyle(3)!.ForegroundColor);
+		AssertColor(Red, text.GetStyle(2)!.ForegroundColor);
+		Assert.Equal(3, text.InsertionPoint);
+	});
+
+	[Fact]
+	public Task LeavesTheSelectionAsItWas() => Gui.WithFrame(frame => {
+		TextCtrl text = RichText(frame, "one two three four");
+		frame.Show();
+		text.SetSelection(4, 13);
+		Assert.True(text.SetStyle(0, 3, new TextStyle { ForegroundColor = Red }));
+		Assert.True(text.SetStyle(14, 18, new TextStyle { FontWeight = FontWeight.Bold, Alignment = TextAlignment.Center }));
+		Assert.NotNull(text.GetStyle(16));
+		Assert.Equal(4, text.SelectionStart);
+		Assert.Equal(9, text.SelectionLength);
+	});
+
+	[Fact]
+	public Task RaisesNoTextChangedForAStyle() => Gui.WithFrame(frame => {
+		TextCtrl text = RichText(frame, "some styled text");
+		int changes = 0;
+		text.TextChanged += (_, _) => changes++;
+		Assert.True(text.SetStyle(5, 11, new TextStyle { ForegroundColor = Red, FontWeight = FontWeight.Bold, Alignment = TextAlignment.Center }));
+		Assert.Equal(0, changes);
+		text.Value = "other text";
+		Assert.NotEqual(0, changes);
+	});
+
+	[Fact]
+	public Task UndoesAStyleInOneStepOnWindows() => Gui.WithFrame(frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows' rich text control keeps styles in its undo history.");
+		TextCtrl text = RichText(frame, "plain bold plain");
+		text.EmptyUndoBuffer();
+		Assert.True(text.SetStyle(6, 10, new TextStyle { FontWeight = FontWeight.Bold, ForegroundColor = Red }));
+		Assert.True(text.CanUndo);
+		text.Undo();
+		TextStyle undone = text.GetStyle(7)!;
+		Assert.NotEqual(FontWeight.Bold, undone.FontWeight);
+		Assert.NotEqual(Red, undone.ForegroundColor);
+		Assert.False(text.CanUndo);
+		Assert.Equal("plain bold plain", text.Value);
+	});
+
+	[Fact]
+	public Task LeavesAFocusedControlScrolledAndSelectedAsItWasOnWindows() => Gui.WithFrame(async frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows styles through the selection, which this checks is left alone.");
+		string value = string.Join("\n", Enumerable.Range(0, 60).Select(line => $"Line {line}"));
+		TextCtrl text = new(frame, value, size: new Size(300, 120), style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2);
+		frame.Show();
+		frame.Raise();
+		text.SetFocus();
+		// Windows gives the focus only to the window in front, which a CI runner's may not be.
+		try {
+			await Gui.WaitUntil(() => frame.IsActive && Window.FindFocus() == text, TimeSpan.FromSeconds(5));
+		} catch (TimeoutException) {
+			Assert.Skip("The system did not give the test window the focus.");
+		}
+		int lineTen = text.PositionFromColumnAndLine(0, 10);
+		int lineTwelve = text.PositionFromColumnAndLine(0, 12);
+		// Backward, so the caret is on line 10, as after Shift+Up.
+		Win32.Select(text, lineTwelve, lineTen);
+		int top = Win32.FirstVisibleLine(text);
+		Point caret = Win32.CaretPosition;
+		Assert.Equal(text.PositionToCoords(lineTen).Y, caret.Y);
+		int lineFifty = text.PositionFromColumnAndLine(0, 50);
+		Assert.True(text.SetStyle(lineFifty, lineFifty + 7, new TextStyle { ForegroundColor = Red, Alignment = TextAlignment.Right }));
+		AssertColor(Red, text.GetStyle(lineFifty + 1)!.ForegroundColor);
+		Assert.Equal(top, Win32.FirstVisibleLine(text));
+		Assert.Equal(caret, Win32.CaretPosition);
+		Assert.Equal(lineTen, text.SelectionStart);
+		Assert.Equal(lineTwelve - lineTen, text.SelectionLength);
+	});
+
+	[Fact]
+	public Task KeepsLinePositionsAfterAParagraphStyle() => Gui.WithFrame(frame => {
+		string value = string.Join("\n", Enumerable.Range(0, 60).Select(line => $"Line {line}"));
+		TextCtrl text = new(frame, value, size: new Size(300, 120), style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2);
+		frame.Show();
+		int lineFiftyFive = text.PositionFromColumnAndLine(0, 55);
+		int lineFifty = text.PositionFromColumnAndLine(0, 50);
+		Assert.True(text.SetStyle(lineFifty, lineFifty + 7, new TextStyle { Alignment = TextAlignment.Right }));
+		Assert.Equal(lineFiftyFive, text.PositionFromColumnAndLine(0, 55));
+	});
+
+	[Fact]
 	public Task RefusesARangeOutsideTheText() => Gui.WithFrame(frame => {
 		TextCtrl text = RichText(frame, "short");
 		TextStyle bold = new() { FontWeight = FontWeight.Bold };

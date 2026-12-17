@@ -3,6 +3,21 @@
 #include <wx/textctrl.h>
 #include <vector>
 
+#ifdef __WXMSW__
+	#include <wx/fontutil.h>
+	#include <wx/math.h>
+	#include <wx/msw/wrapwin.h>
+	#include <wx/msw/ole/oleutils.h>
+	#include <wx/msw/private/comptr.h>
+
+	#include <richedit.h>
+	#include <richole.h>
+	#include <tom.h>
+
+	#include <charconv>
+	#include <string_view>
+#endif
+
 namespace {
 
 // The bits of wxk_TextStyle.set, as .NET sets them.
@@ -51,13 +66,336 @@ wxTextAttr WithWholeFont(wxTextCtrl* control, const wxTextAttr& attr) {
 	return font;
 }
 
+#ifdef __WXMSW__
+
+// On Windows, styles are set and read through RichEdit's Text Object Model rather than wxWidgets,
+// which sets and reads the selection's: selecting a range scrolls a focused control to it and
+// leaves it scrolled, flips a backward selection, raises for screen readers what moving the caret
+// raises, and, empty at a position, reads the format for typing there rather than the character's.
+// What follows does what wxWidgets' MSWSetCharFormat, MSWSetParaFormat and GetStyle do, through a
+// range instead of the selection.
+
+// An underline's color, by its index: 0 is the text's color, and 1 to 16 are
+// ITextDocument2::GetEffectColor's, as wxWidgets maps them.
+const wxColour UnderlineColors[] = {
+	wxNullColour,
+	wxColour(0, 0, 0),
+	wxColour(0, 0, 255),
+	wxColour(0, 255, 255),
+	wxColour(0, 255, 0),
+	wxColour(255, 0, 255),
+	wxColour(255, 0, 0),
+	wxColour(255, 255, 0),
+	wxColour(255, 255, 255),
+	wxColour(0, 0, 128),
+	wxColour(0, 128, 128),
+	wxColour(0, 128, 0),
+	wxColour(128, 0, 128),
+	wxColour(128, 0, 0),
+	wxColour(128, 128, 0),
+	wxColour(128, 128, 128),
+	wxColour(192, 192, 192),
+};
+
+// ITextFont::SetUnderline takes the color's index above the type; GetUnderline gives the type alone.
+constexpr long UnderlineTypeMask = 0xFF;
+constexpr int UnderlineColorShift = 8;
+
+HWND WindowOf(wxTextCtrl* control) {
+	return static_cast<HWND>(control->GetHWND());
+}
+
+// Null for a control that isn't a RichEdit 2.0 or later one, which wxWidgets then styles itself.
+wxCOMPtr<ITextDocument> DocumentOf(wxTextCtrl* control) {
+	wxCOMPtr<ITextDocument> document;
+	if (control->GetRichVersion() < 2) return document;
+	IRichEditOle* richEdit = nullptr;
+	if (::SendMessage(WindowOf(control), EM_GETOLEINTERFACE, 0, reinterpret_cast<LPARAM>(&richEdit)) == 0 || richEdit == nullptr) return document;
+	richEdit->QueryInterface(IID_PPV_ARGS(&document));
+	richEdit->Release();
+	return document;
+}
+
+// RichEdit sends EN_CHANGE for a change of format, which wxWidgets would raise as TextChanged;
+// wxWidgets raises none for one on Linux or macOS.
+class ChangesUnannounced {
+public:
+	explicit ChangesUnannounced(HWND window) : _window(window), _mask(::SendMessage(window, EM_GETEVENTMASK, 0, 0)) {
+		::SendMessage(_window, EM_SETEVENTMASK, 0, _mask & ~static_cast<LRESULT>(ENM_CHANGE));
+	}
+
+	~ChangesUnannounced() { ::SendMessage(_window, EM_SETEVENTMASK, 0, _mask); }
+
+	ChangesUnannounced(const ChangesUnannounced&) = delete;
+	ChangesUnannounced& operator=(const ChangesUnannounced&) = delete;
+
+private:
+	HWND _window;
+	LRESULT _mask;
+};
+
+long TomBool(bool value) {
+	return value ? tomTrue : tomFalse;
+}
+
+int TenthsToTwips(int tenths) {
+	return static_cast<int>(static_cast<double>(tenths) * mm2twips / 10.0);
+}
+
+int TwipsToTenths(int twips) {
+	return wxRound(static_cast<double>(twips) * twips2mm * 10.0);
+}
+
+float TwipsToPoints(int twips) {
+	return static_cast<float>(twips) / 20.0f;
+}
+
+int PointsToTwips(float points) {
+	return wxRound(static_cast<double>(points) * 20.0);
+}
+
+// A copy of the range's format with every property undefined, so only what's set on it is applied,
+// and all of it at once, as one step in the undo history.
+template <typename T, typename Get>
+wxCOMPtr<T> BlankFormat(Get get) {
+	wxCOMPtr<T> live;
+	wxCOMPtr<T> blank;
+	if (FAILED(get(&live)) || FAILED(live->GetDuplicate(&blank)) || FAILED(blank->Reset(tomUndefined))) return wxCOMPtr<T>();
+	return blank;
+}
+
+bool SetCharFormat(ITextFont* font, const wxTextAttr& style) {
+	bool ok = true;
+	auto set = [&ok](HRESULT result) { ok = ok && SUCCEEDED(result); };
+	if (style.HasFont()) {
+		const wxFont whole = style.GetFont();
+		const LOGFONT& logFont = whole.GetNativeFontInfo()->lf;
+		set(font->SetName(wxBasicString(wxString(logFont.lfFaceName))));
+		set(font->SetSize(static_cast<float>(whole.GetFractionalPointSize())));
+		set(font->SetItalic(TomBool(logFont.lfItalic != 0)));
+		set(font->SetBold(TomBool(logFont.lfWeight == FW_BOLD)));
+		set(font->SetUnderline(logFont.lfUnderline != 0 ? tomSingle : tomNone));
+		set(font->SetStrikeThrough(TomBool(logFont.lfStrikeOut != 0)));
+	}
+	if (style.HasFontUnderlined()) {
+		long underline = tomNone;
+		switch (style.GetUnderlineType()) {
+			case wxTEXT_ATTR_UNDERLINE_SOLID: underline = tomSingle; break;
+			case wxTEXT_ATTR_UNDERLINE_DOUBLE: underline = tomDouble; break;
+			case wxTEXT_ATTR_UNDERLINE_SPECIAL: underline = tomWave; break;
+			default: break;
+		}
+		const wxColour& color = style.GetUnderlineColour();
+		for (size_t index = 0; index < WXSIZEOF(UnderlineColors); index++) {
+			if (color == UnderlineColors[index]) {
+				underline |= static_cast<long>(index) << UnderlineColorShift;
+				break;
+			}
+		}
+		set(font->SetUnderline(underline));
+	}
+	if (style.HasTextColour()) set(font->SetForeColor(static_cast<long>(style.GetTextColour().GetRGB())));
+	if (style.HasBackgroundColour()) set(font->SetBackColor(static_cast<long>(style.GetBackgroundColour().GetRGB())));
+	return ok;
+}
+
+bool SetParaFormat(ITextPara* para, const wxTextAttr& style, bool rightToLeft) {
+	bool ok = true;
+	auto set = [&ok](HRESULT result) { ok = ok && SUCCEEDED(result); };
+	if (style.HasAlignment()) {
+		long alignment = tomAlignLeft;
+		switch (style.GetAlignment()) {
+			case wxTEXT_ALIGNMENT_RIGHT: alignment = tomAlignRight; break;
+			case wxTEXT_ALIGNMENT_CENTRE: alignment = tomAlignCenter; break;
+			case wxTEXT_ALIGNMENT_JUSTIFIED: alignment = tomAlignJustify; break;
+			default: break;
+		}
+		set(para->SetAlignment(alignment));
+	}
+	// TOM's left indent is the other lines', and its first line's is from there.
+	if (style.HasLeftIndent()) {
+		const int start = TenthsToTwips(static_cast<int>(style.GetLeftIndent()));
+		const int offset = TenthsToTwips(static_cast<int>(style.GetLeftSubIndent()));
+		const float right = style.HasRightIndent() ? TwipsToPoints(TenthsToTwips(static_cast<int>(style.GetRightIndent()))) : static_cast<float>(tomUndefined);
+		set(para->SetIndents(TwipsToPoints(-offset), TwipsToPoints(start + offset), right));
+	} else if (style.HasRightIndent()) {
+		set(para->SetRightIndent(TwipsToPoints(TenthsToTwips(static_cast<int>(style.GetRightIndent())))));
+	}
+	if (style.HasTabs()) {
+		set(para->ClearAllTabs());
+		const wxArrayInt& tabs = style.GetTabs();
+		for (size_t index = 0; index < tabs.size() && index < MAX_TAB_STOPS; index++) set(para->AddTab(TwipsToPoints(TenthsToTwips(tabs[index])), tomAlignLeft, tomSpaces));
+	}
+	// wxWidgets makes every paragraph it styles right to left in a right-to-left control.
+	if (rightToLeft) {
+		wxCOMPtr<ITextPara2> para2;
+		set(para->QueryInterface(IID_PPV_ARGS(&para2)));
+		if (para2) set(para2->SetEffects(tomParaEffectRTL, tomParaEffectRTL));
+	}
+	return ok;
+}
+
+// After a paragraph's format changes through TOM, RichEdit lays its lines out again later, and
+// until then gives -1 for the start of a line after it, which wxWidgets' XYToPosition passes on.
+// Selecting, as wxWidgets formats, lays them out at once; counting the lines does too.
+void LayOutLines(wxTextCtrl* control) {
+	::SendMessage(WindowOf(control), EM_GETLINECOUNT, 0, 0);
+}
+
+bool TomSetStyle(wxTextCtrl* control, ITextDocument* document, long start, long end, const wxTextAttr& style) {
+	// An empty range has no characters to style, as on Linux and macOS.
+	if (start == end) return true;
+	wxCOMPtr<ITextRange> range;
+	if (FAILED(document->Range(start, end, &range))) return false;
+	wxCOMPtr<ITextFont> font;
+	if (style.HasFont() || style.HasFontUnderlined() || style.HasTextColour() || style.HasBackgroundColour()) {
+		font = BlankFormat<ITextFont>([&](ITextFont** live) { return range->GetFont(live); });
+		if (!font || !SetCharFormat(font, style)) return false;
+	}
+	const bool rightToLeft = control->GetLayoutDirection() == wxLayout_RightToLeft;
+	wxCOMPtr<ITextPara> para;
+	if (style.HasAlignment() || style.HasLeftIndent() || style.HasRightIndent() || style.HasTabs() || rightToLeft) {
+		para = BlankFormat<ITextPara>([&](ITextPara** live) { return range->GetPara(live); });
+		if (!para || !SetParaFormat(para, style, rightToLeft)) return false;
+	}
+	ChangesUnannounced unannounced(WindowOf(control));
+	bool ok = true;
+	if (font && FAILED(range->SetFont(font))) ok = false;
+	if (para && FAILED(range->SetPara(para))) ok = false;
+	if (para) LayOutLines(control);
+	return ok;
+}
+
+// The number right after a control word, as \red255, or -1 when no such control word has one.
+int NumberAfter(std::string_view rtf, std::string_view word) {
+	for (size_t at = rtf.find(word); at != std::string_view::npos; at = rtf.find(word, at + 1)) {
+		const char* begin = rtf.data() + at + word.size();
+		int number = 0;
+		const auto [end, error] = std::from_chars(begin, rtf.data() + rtf.size(), number);
+		if (error == std::errc() && end != begin) return number;
+	}
+	return -1;
+}
+
+// TOM gives an underline's type but not its color, which the range's RTF has: \ulcN names the Nth
+// entry of its color table, counted from 0.
+wxColour UnderlineColorOf(ITextRange* range) {
+	wxCOMPtr<ITextRange2> range2;
+	wxBasicString text;
+	if (FAILED(range->QueryInterface(IID_PPV_ARGS(&range2))) || FAILED(range2->GetText2(tomConvertRTF, text.ByRef())) || !text) return wxNullColour;
+	// The RTF's bytes, not UTF-16.
+	const std::string_view rtf(reinterpret_cast<const char*>(static_cast<BSTR>(text)), SysStringByteLen(text));
+	const int index = NumberAfter(rtf, "\\ulc");
+	constexpr std::string_view tableWord = "{\\colortbl";
+	const size_t table = rtf.find(tableWord);
+	if (index <= 0 || table == std::string_view::npos) return wxNullColour;
+	std::string_view entries = rtf.substr(table + tableWord.size());
+	entries = entries.substr(0, entries.find('}'));
+	for (int entry = 0; entry < index; entry++) {
+		const size_t end = entries.find(';');
+		if (end == std::string_view::npos) return wxNullColour;
+		entries.remove_prefix(end + 1);
+	}
+	entries = entries.substr(0, entries.find(';'));
+	const int red = NumberAfter(entries, "\\red");
+	const int green = NumberAfter(entries, "\\green");
+	const int blue = NumberAfter(entries, "\\blue");
+	if (red < 0 || green < 0 || blue < 0) return wxNullColour;
+	return wxColour(static_cast<unsigned char>(red), static_cast<unsigned char>(green), static_cast<unsigned char>(blue));
+}
+
+bool TomGetStyle(wxTextCtrl* control, ITextDocument* document, long position, wxTextAttr& style) {
+	wxCOMPtr<ITextRange> range;
+	wxCOMPtr<ITextFont> font;
+	wxCOMPtr<ITextPara> para;
+	if (FAILED(document->Range(position, position + 1, &range)) || FAILED(range->GetFont(&font)) || FAILED(range->GetPara(&para))) return false;
+	wxBasicString name;
+	float size = 0;
+	long italic = tomFalse;
+	long bold = tomFalse;
+	long underline = tomNone;
+	long strikethrough = tomFalse;
+	long foreground = 0;
+	long background = 0;
+	float firstIndent = 0;
+	float leftIndent = 0;
+	float rightIndent = 0;
+	long alignment = tomAlignLeft;
+	long tabCount = 0;
+	if (FAILED(font->GetName(name.ByRef())) || FAILED(font->GetSize(&size)) || FAILED(font->GetItalic(&italic)) || FAILED(font->GetBold(&bold))
+		|| FAILED(font->GetUnderline(&underline)) || FAILED(font->GetStrikeThrough(&strikethrough)) || FAILED(font->GetForeColor(&foreground))
+		|| FAILED(font->GetBackColor(&background)) || FAILED(para->GetFirstLineIndent(&firstIndent)) || FAILED(para->GetLeftIndent(&leftIndent))
+		|| FAILED(para->GetRightIndent(&rightIndent)) || FAILED(para->GetAlignment(&alignment)) || FAILED(para->GetTabCount(&tabCount))) {
+		return false;
+	}
+
+	LOGFONT logFont{};
+	logFont.lfCharSet = DEFAULT_CHARSET;
+	if (name) wxStrlcpy(logFont.lfFaceName, static_cast<const wchar_t*>(name), WXSIZEOF(logFont.lfFaceName));
+	logFont.lfItalic = italic == tomTrue ? TRUE : FALSE;
+	logFont.lfStrikeOut = strikethrough == tomTrue ? TRUE : FALSE;
+	logFont.lfUnderline = (underline & UnderlineTypeMask) != tomNone ? TRUE : FALSE;
+	logFont.lfWeight = bold == tomTrue ? FW_BOLD : FW_NORMAL;
+	wxFont whole(wxNativeFontInfo(logFont, control));
+	whole.SetFractionalPointSize(size);
+	if (whole.IsOk()) style.SetFont(whole);
+	// The system's color for automatic text, as EM_GETCHARFORMAT reports it.
+	style.SetTextColour(foreground == tomAutoColor ? wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOWTEXT) : wxColour(static_cast<unsigned long>(foreground)));
+	if (background != tomAutoColor) style.SetBackgroundColour(wxColour(static_cast<unsigned long>(background)));
+
+	wxTextAttrUnderlineType underlineType = wxTEXT_ATTR_UNDERLINE_NONE;
+	switch (underline & UnderlineTypeMask) {
+		case tomSingle: underlineType = wxTEXT_ATTR_UNDERLINE_SOLID; break;
+		case tomDouble: underlineType = wxTEXT_ATTR_UNDERLINE_DOUBLE; break;
+		case tomWave: underlineType = wxTEXT_ATTR_UNDERLINE_SPECIAL; break;
+		default: break;
+	}
+	if (underlineType != wxTEXT_ATTR_UNDERLINE_NONE) style.SetFontUnderlined(underlineType, UnderlineColorOf(range));
+
+	const int first = PointsToTwips(firstIndent);
+	style.SetLeftIndent(TwipsToTenths(PointsToTwips(leftIndent) + first), TwipsToTenths(-first));
+	style.SetRightIndent(TwipsToTenths(PointsToTwips(rightIndent)));
+	switch (alignment) {
+		case tomAlignCenter: style.SetAlignment(wxTEXT_ALIGNMENT_CENTRE); break;
+		case tomAlignRight: style.SetAlignment(wxTEXT_ALIGNMENT_RIGHT); break;
+		case tomAlignJustify: style.SetAlignment(wxTEXT_ALIGNMENT_JUSTIFIED); break;
+		default: style.SetAlignment(wxTEXT_ALIGNMENT_LEFT); break;
+	}
+	wxArrayInt tabs;
+	for (long index = 0; index < tabCount; index++) {
+		float tab = 0;
+		long tabAlignment = 0;
+		long leader = 0;
+		if (FAILED(para->GetTab(index, &tab, &tabAlignment, &leader))) return false;
+		tabs.Add(TwipsToTenths(PointsToTwips(tab)));
+	}
+	style.SetTabs(tabs);
+	return true;
+}
+
+#endif
+
+bool SetStyle(wxTextCtrl* control, long start, long end, const wxTextAttr& style) {
+#ifdef __WXMSW__
+	if (wxCOMPtr<ITextDocument> document = DocumentOf(control)) return TomSetStyle(control, document, start, end, style);
+#endif
+	return control->SetStyle(start, end, style);
+}
+
+bool GetStyle(wxTextCtrl* control, long position, wxTextAttr& style) {
+#ifdef __WXMSW__
+	if (wxCOMPtr<ITextDocument> document = DocumentOf(control)) return TomGetStyle(control, document, position, style);
+#endif
+	return control->GetStyle(position, style);
+}
+
 }
 
 WXK_FUNCTION(uint8_t) wxk_TextCtrl_SetStyle(wxk_Window* control, int64_t start, int64_t end, const wxk_TextStyle* style, const char16_t* faceName, size_t faceNameLength, const int32_t* tabs, size_t tabCount) noexcept {
 	return wxk::Guard<uint8_t>(0, [&] {
 		auto* text = static_cast<wxTextCtrl*>(wxk::Unwrap(control));
 		const wxTextAttr attr = WithWholeFont(text, FromStyle(*style, faceName, faceNameLength, tabs, tabCount));
-		return static_cast<uint8_t>(text->SetStyle(static_cast<long>(start), static_cast<long>(end), attr) ? 1 : 0);
+		return static_cast<uint8_t>(SetStyle(text, static_cast<long>(start), static_cast<long>(end), attr) ? 1 : 0);
 	});
 }
 
@@ -75,7 +413,7 @@ WXK_FUNCTION(uint8_t) wxk_TextCtrl_GetStyle(wxk_Window* control, int64_t positio
 		auto* text = static_cast<wxTextCtrl*>(wxk::Unwrap(control));
 		wxTextAttr attr;
 		if (position < 0) attr = text->GetDefaultStyle();
-		else if (!text->GetStyle(static_cast<long>(position), attr)) return static_cast<uint8_t>(0);
+		else if (!GetStyle(text, static_cast<long>(position), attr)) return static_cast<uint8_t>(0);
 		*style = wxk_TextStyle{};
 		*faceName = nullptr;
 		*tabCount = 0;
