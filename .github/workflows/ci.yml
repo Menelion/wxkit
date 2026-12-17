@@ -1,10 +1,13 @@
 name: CI
 
+# GitHub doesn't filter a tag's push by path, so a release always runs.
 on:
   push:
     branches: [master]
     tags: ["v*"]
+    paths-ignore: ["docs/**", "README.md"]
   pull_request:
+    paths-ignore: ["docs/**", "README.md"]
 
 # On master, runs finish: a cold wxWidgets build outlasts the gap between pushes, and its cache
 # is saved only at the end.
@@ -144,18 +147,60 @@ jobs:
           if ($IsLinux) { xvfb-run -a dotnet test --project tests/WxKit.FSharp.Tests -c Release } else { dotnet test --project tests/WxKit.FSharp.Tests -c Release }
           exit $LASTEXITCODE
 
-      - name: Test Native AOT
-        shell: pwsh
-        run: |
-          if ($IsLinux) { xvfb-run -a pwsh ./scripts/test-aot.ps1 -Runtime ${{ matrix.runtime }} } else { ./scripts/test-aot.ps1 -Runtime ${{ matrix.runtime }} }
-          exit $LASTEXITCODE
-
       - name: Upload the native build
         uses: actions/upload-artifact@v4
         with:
           name: native-${{ matrix.runtime }}
           path: artifacts/native
           retention-days: 1
+
+  # A job of its own, so packing doesn't wait for it.
+  aot:
+    name: Test Native AOT (${{ matrix.runtime }})
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runtime: win-x64
+            runner: windows-2022
+          - runtime: win-arm64
+            runner: windows-11-arm
+          - runtime: linux-x64
+            runner: ubuntu-22.04
+          - runtime: linux-arm64
+            runner: ubuntu-22.04-arm
+          - runtime: osx-arm64
+            runner: macos-15
+          - runtime: osx-x64
+            runner: macos-15-intel
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Install GTK 3, WebKitGTK, Native AOT's tools, and Xvfb
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libgtk-3-0 libwebkit2gtk-4.1-0 clang zlib1g-dev xvfb
+          sudo rm -f /usr/share/dbus-1/services/org.freedesktop.portal.Desktop.service
+
+      - name: Download the native build
+        uses: actions/download-artifact@v4
+        with:
+          name: native-${{ matrix.runtime }}
+          path: artifacts/native
+
+      - name: Test Native AOT
+        shell: pwsh
+        run: |
+          if ($IsLinux) { xvfb-run -a pwsh ./scripts/test-aot.ps1 -Runtime ${{ matrix.runtime }} } else { ./scripts/test-aot.ps1 -Runtime ${{ matrix.runtime }} }
+          exit $LASTEXITCODE
 
   sanitizers:
     name: Test with sanitizers and clang-tidy (linux-x64)
@@ -308,7 +353,7 @@ jobs:
 
   publish:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [test-packages, sanitizers]
+    needs: [test-packages, aot, sanitizers]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment: nuget

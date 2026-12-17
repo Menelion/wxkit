@@ -115,9 +115,10 @@ WxKit is MIT licensed. wxWidgets uses the wxWindows Library Licence, the LGPL wi
 
 ## Continuous integration
 
-`.github/workflows/ci.yml` runs on pushes to `master`, on pull requests, and on `v*` tags. A newer run for a pull request cancels an older one, and runs on `master` wait for each other. Its jobs are:
+`.github/workflows/ci.yml` runs on pushes to `master`, on pull requests, and on `v*` tags, except for a push or pull request that changes only `docs` or `README.md`. A newer run for a pull request cancels an older one, and runs on `master` wait for each other. Its jobs are:
 
-- `build`, once per runtime on its own system and architecture: `win-x64` on `windows-2022`, `win-arm64` on `windows-11-arm`, `linux-x64` on `ubuntu-22.04`, `linux-arm64` on `ubuntu-22.04-arm`, `osx-arm64` on `macos-15`, and `osx-x64` on `macos-15-intel`. It tests the build tasks, builds and caches the native build, runs the tests, under `xvfb-run` on Linux, runs `scripts/test-aot.ps1`, and uploads the native build. On `win-x64` it also tests the generator, checks that the generated bindings are current, and checks formatting.
+- `build`, once per runtime on its own system and architecture: `win-x64` on `windows-2022`, `win-arm64` on `windows-11-arm`, `linux-x64` on `ubuntu-22.04`, `linux-arm64` on `ubuntu-22.04-arm`, `osx-arm64` on `macos-15`, and `osx-x64` on `macos-15-intel`. It tests the build tasks, builds and caches the native build, runs the tests, under `xvfb-run` on Linux, and uploads the native build. On `win-x64` it also tests the generator, checks that the generated bindings are current, and checks formatting.
+- `aot` runs `scripts/test-aot.ps1` on each runtime's machine with that runtime's native build, beside `pack` rather than before it. On Linux it installs GTK, WebKitGTK, and Native AOT's tools.
 - `pack` gathers every native build and packs the packages, which it keeps as a run artifact for a week.
 - `test-packages` runs `scripts/test-package.ps1` on each runtime's machine. On Linux it installs GTK and Native AOT's tools, but not GTK's development files.
 - `publish`, only on a tag, releases as described above.
