@@ -71,10 +71,28 @@ public partial class ZzDiagnosticTests {
 		return new string(name, 0, length);
 	}
 
-	[Fact]
-	public Task ReportsNativeAccessibleNameDetails() => Gui.WithFrame(async frame => {
+	[LibraryImport("uiautomationcore.dll")]
+	[return: MarshalAs(UnmanagedType.Bool)]
+	private static partial bool UiaClientsAreListening();
 
+	[Fact]
+	public Task ReportsNativeAccessibleNameDetails() => Gui.WithFrame(frame => Report(frame, "plain"));
+
+	[Fact]
+	public Task ReportsNativeAccessibleNameDetailsAfterAWebView() => Gui.WithFrame(async frame => {
+		Frame other = new(null, "Web");
+		WebView view = new(other);
+		TaskCompletionSource loaded = new(TaskCreationOptions.RunContinuationsAsynchronously);
+		view.Loaded += (_, _) => loaded.TrySetResult();
+		other.Show();
+		view.NavigateToString("<html><body>Page</body></html>");
+		await loaded.Task.WaitAsync(TimeSpan.FromSeconds(30));
+		await Report(frame, "after a web view");
+	}, TimeSpan.FromMinutes(1));
+
+	private static async Task Report(Frame frame, string title) {
 		StringBuilder report = new();
+		report.AppendLine($"--- {title}: UIAutomationCore {ModuleVersion("UIAutomationCore.dll")}, clients listening {UiaClientsAreListening()}");
 		report.AppendLine($"OS {Environment.OSVersion} {RuntimeInformation.OSDescription} {RuntimeInformation.ProcessArchitecture}");
 		Panel panel = new(frame);
 		TextCtrl named = new(panel, "abc", style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2);
@@ -116,6 +134,7 @@ public partial class ZzDiagnosticTests {
 		nint plainDirectHandle = plainDirect.NativeHandle;
 		string other = await Task.Run(() => $"named {Describe(namedHandle)}; direct {Describe(directHandle)}; plain direct {Describe(plainDirectHandle)}");
 		report.AppendLine($"from another thread: {other}");
+		report.AppendLine($"at the end: UIAutomationCore {ModuleVersion("UIAutomationCore.dll")}, clients listening {UiaClientsAreListening()}");
 		Assert.Fail(report.ToString());
-	});
+	}
 }
