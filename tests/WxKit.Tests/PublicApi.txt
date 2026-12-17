@@ -405,6 +405,7 @@ static class WxKit.ArtId
     const string WxLogo = "wxART_WX_LOGO"
 static class WxKit.ArtProvider
     static Bitmap? GetBitmap(string id, string client = "wxART_OTHER_C", Size? size = null)
+    static IReadOnlyList<Icon> GetIconBundle(string id, string client = "wxART_OTHER_C")
     static Icon? GetIcon(string id, string client = "wxART_OTHER_C", Size? size = null)
     static Icon? GetMessageBoxIcon(MessageIcon icon)
     static Size GetDipSizeHint(string client)
@@ -2841,6 +2842,7 @@ class WxKit.Icon : NativeObject
     int Height { get; }
     int Width { get; }
     nint NativeHandle { get; }
+    static IReadOnlyList<Icon> AllFromFile(string fileName, BitmapType? type = null)
     static Icon FromBitmap(Bitmap bitmap)
     static Icon? FromFile(string fileName, BitmapType? type = null, Size? desiredSize = null)
 class WxKit.IdleEventArgs : NativeEventArgs
@@ -9305,6 +9307,7 @@ class WxKit.Toolbook : BookCtrlBase
     WantsChars = 262144
 class WxKit.TopLevelWindow : Window
     ContentProtection ContentProtection { get; set; }
+    IReadOnlyList<Icon> Icons { get; set; }
     Icon? Icon { get; set; }
     Menu? SystemMenu { get; }
     Window? DefaultItem { get; set; }

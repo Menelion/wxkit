@@ -82,6 +82,30 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int XmlResourceGetId(char* name, nuint nameLength);
 
+	[LibraryImport(Library, EntryPoint = "wxk_IconBundle_FromFile")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* IconBundleFromFile(char* path, nuint pathLength, int type);
+
+	[LibraryImport(Library, EntryPoint = "wxk_IconBundle_GetCount")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial nuint IconBundleGetCount(WxkObject* bundle);
+
+	[LibraryImport(Library, EntryPoint = "wxk_IconBundle_GetIcon")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* IconBundleGetIcon(WxkObject* bundle, nuint index);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_GetIcons")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* TopLevelWindowGetIcons(WxkWindow* window);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_SetIcons")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void TopLevelWindowSetIcons(WxkWindow* window, WxkObject** icons, nuint count);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ArtProvider_GetIconBundle")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* ArtProviderGetIconBundle(char* id, nuint idLength, char* client, nuint clientLength);
+
 	[LibraryImport(Library, EntryPoint = "wxk_AddRemoveCtrl_SetCallbacks")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void AddRemoveCtrlSetCallbacks(delegate* unmanaged[Cdecl]<void*, byte, byte> can, delegate* unmanaged[Cdecl]<void*, byte, void> act, delegate* unmanaged[Cdecl]<void*, void> onFree);

@@ -87,6 +87,7 @@ set(WXK_SOURCES
 	src/labels.cpp
 	src/handlers/all.cpp
 	src/hyperlink.cpp
+	src/iconbundle.cpp
 	src/accelerators.cpp
 	src/textstyle.cpp
 	src/graphics.cpp
