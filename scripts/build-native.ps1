@@ -87,6 +87,13 @@ function Format-Libraries([object[]]$libraries) {
 	$libraries | ForEach-Object { "<NativeLibrary Include=`"`$(MSBuildThisFileDirectory)$($_.Name)`" />" }
 }
 
+# A build folder kept from an older wxWidgets still has its libraries.
+function Get-UnixLibraries([string]$build) {
+	$header = Get-Content (Join-Path $wxWidgets "include/wx/version.h") -Raw
+	if ($header -notmatch "wxMAJOR_VERSION\s+(\d+)[\s\S]*wxMINOR_VERSION\s+(\d+)") { throw "wxWidgets' version.h has no version." }
+	Get-ChildItem (Join-Path $build "wx/lib") -Filter "*-$($Matches[1]).$($Matches[2]).a"
+}
+
 function Get-LinkRank([string]$name) {
 	for ($index = 0; $index -lt $linuxLinkOrder.Count; $index++) {
 		if ($name -like "*$($linuxLinkOrder[$index])*") { return $index }
@@ -110,7 +117,7 @@ function Build-Linux([string]$runtime, [string]$build, [string]$output) {
 	$static = Join-Path $output "static"
 	$shared = Join-Path $output "shared"
 	Reset-Output $output (Join-Path $shared "webview")
-	$libraries = @(Copy-Libraries @(Get-ChildItem (Join-Path $build "wx/lib") -Filter *.a) (Join-Path $build "static/libwxkitnative.a") $static)
+	$libraries = @(Copy-Libraries @(Get-UnixLibraries $build) (Join-Path $build "static/libwxkitnative.a") $static)
 	$library = Join-Path $build "shared/libwxkitnative.so"
 	Copy-Item $library $shared
 	$webView = Join-Path $build "shared/webview/libwxkitnative.so"
@@ -133,7 +140,7 @@ function Build-Mac([string]$runtime, [string]$build, [string]$output) {
 	Invoke-Checked "Building $runtime"
 	$static = Join-Path $output "static"
 	Reset-Output $output
-	$libraries = @(Copy-Libraries @(Get-ChildItem (Join-Path $build "wx/lib") -Filter *.a) (Join-Path $build "static/libwxkitnative.a") $static)
+	$libraries = @(Copy-Libraries @(Get-UnixLibraries $build) (Join-Path $build "static/libwxkitnative.a") $static)
 	$library = Join-Path $build "shared/libwxkitnative.dylib"
 	Copy-Item $library (Join-Path $output "shared")
 	$loads = @(otool -L $library | Select-Object -Skip 1 | ForEach-Object { ($_.Trim() -split " ")[0] })
