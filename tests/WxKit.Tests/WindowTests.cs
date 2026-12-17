@@ -118,6 +118,74 @@ public class WindowTests {
 	});
 
 	[Fact]
+	public Task RaisesDestroyingOnceWhileTheNativeWindowExists() => Gui.WithFrame(frame => {
+		Panel panel = new(frame);
+		nint handle = panel.NativeHandle;
+		List<string> raised = [];
+		panel.Destroying += (sender, _) => {
+			Assert.Same(panel, sender);
+			Assert.False(panel.IsDisposed);
+			Assert.Equal(handle, panel.NativeHandle);
+			if (OperatingSystem.IsWindows()) Assert.True(Win32.IsWindow(handle));
+			raised.Add("Destroying");
+		};
+		panel.Disposed += (_, _) => raised.Add("Disposed");
+		EventHandler removed = (_, _) => raised.Add("removed");
+		panel.Destroying += removed;
+		panel.Destroying -= removed;
+		Assert.True(panel.Destroy());
+		Assert.Equal(["Destroying", "Disposed"], raised);
+		if (OperatingSystem.IsWindows()) Assert.False(Win32.IsWindow(handle));
+	});
+
+	[Fact]
+	public Task RaisesDestroyingOnceForEachWindowDestroyedWithItsParent() => Gui.Run(async () => {
+		Frame frame = new(null, "Destroying");
+		Panel panel = new(frame);
+		Button button = new(panel, "&Go");
+		nint buttonHandle = button.NativeHandle;
+		List<(object? Sender, bool HasWindow)> raised = [];
+		bool HasWindow(Window window, nint handle) => !window.IsDisposed && window.NativeHandle == handle && (!OperatingSystem.IsWindows() || Win32.IsWindow(handle));
+		nint frameHandle = frame.NativeHandle;
+		nint panelHandle = panel.NativeHandle;
+		frame.Destroying += (sender, _) => raised.Add((sender, HasWindow(frame, frameHandle)));
+		panel.Destroying += (sender, _) => raised.Add((sender, HasWindow(panel, panelHandle)));
+		button.Destroying += (sender, _) => raised.Add((sender, HasWindow(button, buttonHandle)));
+		frame.Destroy();
+		await Gui.WaitUntil(() => frame.IsDisposed);
+		Assert.Equal([(frame, true), (panel, true), (button, true)], raised);
+	});
+
+	[Fact]
+	public Task DoesNothingWhenDestroyedWhileDestroying() => Gui.WithFrame(frame => {
+		Panel panel = new(frame);
+		Button button = new(panel, "&Go");
+		bool? destroyedAgain = null;
+		bool? childDestroyed = null;
+		panel.Destroying += (_, _) => {
+			destroyedAgain = panel.Destroy();
+			childDestroyed = button.Destroy();
+		};
+		Assert.True(panel.Destroy());
+		Assert.False(destroyedAgain);
+		Assert.False(childDestroyed);
+		Assert.True(panel.IsDisposed);
+		Assert.True(button.IsDisposed);
+	});
+
+	[Fact]
+	public Task ReportsAnExceptionFromADestroyingHandler() => Gui.WithFrame(frame => {
+		Gui.TakeUnhandled();
+		Button button = new(frame, "&Go");
+		int disposed = 0;
+		button.Destroying += (_, _) => throw new InvalidOperationException("from Destroying");
+		button.Disposed += (_, _) => disposed++;
+		Assert.True(button.Destroy());
+		Assert.Contains(Gui.TakeUnhandled(), static error => error.Message == "from Destroying");
+		Assert.Equal(1, disposed);
+	});
+
+	[Fact]
 	public Task ReportsAnExceptionFromADisposedHandler() => Gui.Run(() => {
 		Gui.TakeUnhandled();
 		Frame frame = new(null, "Throws");

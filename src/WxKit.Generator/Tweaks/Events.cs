@@ -86,6 +86,9 @@ internal static class Events {
 		tweaks.EventType("wxEVT_TIMER", "wxTimerEvent");
 		tweaks.HandwrittenEvent("wxEVT_MENU", "wxMenuItem", "Click");
 		tweaks.HandwrittenEvent("wxEVT_TIMER", "wxTimer", "Tick");
+		// No class's event table lists it, and Window raises it only for itself, though it propagates as a command event.
+		tweaks.EventType("wxEVT_DESTROY", "wxCommandEvent");
+		tweaks.HandwrittenEvent("wxEVT_DESTROY", "wxWindow", "Destroying");
 		tweaks.Class("wxTimerEvent", e => e.ParameterMilliseconds("GetInterval", "return"));
 		tweaks.Class("wxUpdateUIEvent", e => e.ParameterMilliseconds("GetUpdateInterval", "return").ParameterMilliseconds("SetUpdateInterval", "updateInterval"));
 		tweaks.Class("wxWindow", window => window.ParameterMilliseconds("ShowWithEffect", "timeout").ParameterMilliseconds("HideWithEffect", "timeout"));

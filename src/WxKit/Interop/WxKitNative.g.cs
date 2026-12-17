@@ -14279,6 +14279,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int EventTypeDateChanged();
 
+	[LibraryImport(Library, EntryPoint = "wxk_EventType_Destroy")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int EventTypeDestroy();
+
 	[LibraryImport(Library, EntryPoint = "wxk_EventType_DirPickerChanged")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int EventTypeDirPickerChanged();

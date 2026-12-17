@@ -17,6 +17,9 @@ public unsafe partial class NativeEventArgs : EventArgs {
 		_source = ObjectRegistry.Find(WxKitNative.EventGetEventObject(native));
 	}
 
+	// The object the event is from, if WxKit wrapped it before the event, without wrapping one.
+	internal EvtHandler? Source => _source;
+
 	/// <summary>
 	/// The object, usually a window, the event is from, or null when it is from none, or a handler
 	/// has destroyed it. Wraps GetEventObject.

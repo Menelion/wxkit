@@ -40,7 +40,8 @@ public abstract unsafe class EvtHandler {
 	/// destroying the windows around it, children before their parent, so it shouldn't use other
 	/// windows. Top-level windows still open when the application ends are destroyed as it ends,
 	/// and raise it then. Other objects wxWidgets never destroyed, such as a menu on no menu bar,
-	/// don't raise it.
+	/// don't raise it. To undo something on a window's native window, which is gone by then, use
+	/// <see cref="Window.Destroying"/>.
 	/// </remarks>
 	public event EventHandler? Disposed;
 
