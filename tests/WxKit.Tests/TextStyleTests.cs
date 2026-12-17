@@ -262,6 +262,48 @@ public class TextStyleTests {
 	});
 
 	[Fact]
+	public Task StylesAReadOnlyControlAndLeavesItReadOnly() => Gui.WithFrame(frame => {
+		TextCtrl text = new(frame, "one two three four", style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.ReadOnly);
+		text.EmptyUndoBuffer();
+		text.DiscardEdits();
+		text.SetSelection(2, 5);
+		int changes = 0;
+		text.TextChanged += (_, _) => changes++;
+		Assert.True(text.SetStyles([new(4, 7, new TextStyle { FontWeight = FontWeight.Bold, ForegroundColor = Blue }), new(8, 13, new TextStyle { Alignment = TextAlignment.Center })]));
+		Assert.False(text.CanUndo);
+		Assert.True(text.SetStyle(0, 3, new TextStyle { ForegroundColor = Red }));
+		AssertColor(Red, text.GetStyle(1)!.ForegroundColor);
+		TextStyle bold = text.GetStyle(5)!;
+		Assert.Equal(FontWeight.Bold, bold.FontWeight);
+		AssertColor(Blue, bold.ForegroundColor);
+		Assert.False(text.IsEditable);
+		Assert.False(text.IsModified);
+		Assert.Equal(0, changes);
+		Assert.Equal(2, text.SelectionStart);
+		Assert.Equal(3, text.SelectionLength);
+		Assert.Equal("one two three four", text.Value);
+		if (OperatingSystem.IsWindows()) {
+			// What RichEdit itself takes for read-only, not only the style IsEditable reads.
+			text.SetInsertionPointEnd();
+			Win32.TypeCharacter(text, 'x');
+			Assert.Equal("one two three four", text.Value);
+		}
+	});
+
+	[Fact]
+	public Task StylesAReadOnlySingleLineControlOnWindows() => Gui.WithFrame(frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows styles a single-line control.");
+		TextCtrl text = new(frame, "one two", style: TextCtrlStyle.Rich2 | TextCtrlStyle.ReadOnly);
+		text.DiscardEdits();
+		Assert.True(text.SetStyle(0, 3, new TextStyle { ForegroundColor = Red }));
+		Assert.True(text.SetStyles([new(4, 7, new TextStyle { ForegroundColor = Blue })]));
+		AssertColor(Red, text.GetStyle(1)!.ForegroundColor);
+		AssertColor(Blue, text.GetStyle(5)!.ForegroundColor);
+		Assert.False(text.IsEditable);
+		Assert.False(text.IsModified);
+	});
+
+	[Fact]
 	public Task RefusesManyRangesBeforeStylingAny() => Gui.WithFrame(frame => {
 		TextCtrl text = RichText(frame, "short");
 		TextStyle red = new() { ForegroundColor = Red };
