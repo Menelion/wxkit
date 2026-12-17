@@ -88,7 +88,7 @@
 		<Exec Command="&quot;$(WxKitMsgfmt)&quot; --version" IgnoreExitCode="true" IgnoreStandardErrorWarningFormat="true" StandardOutputImportance="low" StandardErrorImportance="low" EchoOff="true">
 			<Output TaskParameter="ExitCode" PropertyName="_WxKitMsgfmtExitCode" />
 		</Exec>
-		<Warning Condition="'$(_WxKitMsgfmtExitCode)' != '0'" Text="msgfmt, from GNU gettext, is not installed, so the catalogs in $(WxKitPoDirectory) are not compiled, and the application's text stays in English. Install gettext: on Windows, winget install mlocati.GetText, on macOS, brew install gettext, and on Linux, the distribution's gettext package. Or set WxKitMsgfmt to msgfmt's path." />
+		<Warning Condition="'$(_WxKitMsgfmtExitCode)' != '0'" Text="msgfmt, from GNU gettext, is not installed, so the application's catalogs are not compiled, and the application's text stays in English. Install gettext: on Windows, winget install mlocati.GetText, on macOS, brew install gettext, and on Linux, the distribution's gettext package. Or set WxKitMsgfmt to msgfmt's path." />
 		<ItemGroup Condition="'$(_WxKitMsgfmtExitCode)' != '0'">
 			<_WxKitCatalog Remove="@(_WxKitCatalog)" Condition="!Exists('%(Compiled)')" />
 		</ItemGroup>
