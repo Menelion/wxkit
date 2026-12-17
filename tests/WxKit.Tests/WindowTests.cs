@@ -157,6 +157,24 @@ public class WindowTests {
 	});
 
 	[Fact]
+	public Task RaisesDestroyingOnlyForTheWindowItself() => Gui.WithFrame(frame => {
+		Panel panel = new(frame);
+		Button button = new(panel, "&Go");
+		int panelDestroying = 0;
+		List<EvtHandler?> propagated = [];
+		panel.Destroying += (_, _) => panelDestroying++;
+		panel.Bind(EventType.Destroying, (_, e) => {
+			propagated.Add(e.EventObject);
+			e.Skip();
+		});
+		Assert.True(button.Destroy());
+		Assert.Equal([button], propagated);
+		Assert.Equal(0, panelDestroying);
+		Assert.True(panel.Destroy());
+		Assert.Equal(1, panelDestroying);
+	});
+
+	[Fact]
 	public Task DoesNothingWhenDestroyedWhileDestroying() => Gui.WithFrame(frame => {
 		Panel panel = new(frame);
 		Button button = new(panel, "&Go");
