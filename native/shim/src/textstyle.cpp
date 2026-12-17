@@ -2,6 +2,7 @@
 
 #include <wx/textctrl.h>
 #include <vector>
+#include <cstdio>
 
 #ifdef __WXMSW__
 	#include <wx/fontutil.h>
@@ -281,6 +282,59 @@ bool ApplyFormats(ITextRange* range, const Formats& formats) {
 	return ok;
 }
 
+// Diagnostics for CI only.
+void DiagnoseRefusal(const char* where, wxTextCtrl* control, ITextDocument* document, ITextRange* range, long start, long end, const Formats& formats) {
+	const HWND window = WindowOf(control);
+	std::fprintf(stderr, "DIAG %s: style ES_READONLY %d, EM_GETOPTIONS 0x%lx, rich version %d\n", where,
+		(::GetWindowLongPtr(window, GWL_STYLE) & ES_READONLY) != 0 ? 1 : 0, static_cast<unsigned long>(::SendMessage(window, EM_GETOPTIONS, 0, 0)), control->GetRichVersion());
+	wchar_t className[64] = {};
+	::GetClassNameW(window, className, 64);
+	std::fprintf(stderr, "DIAG class %ls, msftedit %p, riched20 %p\n", className, static_cast<void*>(::GetModuleHandleW(L"msftedit.dll")), static_cast<void*>(::GetModuleHandleW(L"riched20.dll")));
+	long canEdit = 0;
+	HRESULT hr = range->CanEdit(&canEdit);
+	std::fprintf(stderr, "DIAG range CanEdit hr 0x%08lx value %ld\n", static_cast<unsigned long>(hr), canEdit);
+	if (formats.font) {
+		hr = range->SetFont(formats.font);
+		std::fprintf(stderr, "DIAG same range SetFont again 0x%08lx\n", static_cast<unsigned long>(hr));
+		wxCOMPtr<ITextRange> fresh;
+		hr = document->Range(start, end, &fresh);
+		long freshCanEdit = 0;
+		if (SUCCEEDED(hr)) fresh->CanEdit(&freshCanEdit);
+		std::fprintf(stderr, "DIAG fresh range hr 0x%08lx CanEdit %ld SetFont 0x%08lx\n", static_cast<unsigned long>(hr), freshCanEdit,
+			SUCCEEDED(hr) ? static_cast<unsigned long>(fresh->SetFont(formats.font)) : 0ul);
+		wxCOMPtr<ITextDocument> freshDocument = DocumentOf(control);
+		wxCOMPtr<ITextRange> fromFresh;
+		if (freshDocument && SUCCEEDED(freshDocument->Range(start, end, &fromFresh))) {
+			std::fprintf(stderr, "DIAG fresh document same %d SetFont 0x%08lx\n", freshDocument.get() == document ? 1 : 0, static_cast<unsigned long>(fromFresh->SetFont(formats.font)));
+		}
+		::SendMessage(window, EM_SETOPTIONS, ECOOP_AND, static_cast<LPARAM>(~static_cast<LPARAM>(ECO_READONLY)));
+		std::fprintf(stderr, "DIAG after EM_SETOPTIONS AND ~ECO_READONLY: options 0x%lx SetFont 0x%08lx\n", static_cast<unsigned long>(::SendMessage(window, EM_GETOPTIONS, 0, 0)),
+			static_cast<unsigned long>(range->SetFont(formats.font)));
+		long protectedValue = 0;
+		wxCOMPtr<ITextFont> live;
+		if (SUCCEEDED(range->GetFont(&live))) live->GetProtected(&protectedValue);
+		std::fprintf(stderr, "DIAG protected %ld\n", protectedValue);
+		wxCOMPtr<ITextDocument2> document2;
+		if (SUCCEEDED(document->QueryInterface(IID_PPV_ARGS(&document2)))) {
+			long value = 0;
+			HRESULT got = document2->GetProperty(tomCanCopy, &value);
+			std::fprintf(stderr, "DIAG ITextDocument2 present, tomCanCopy hr 0x%08lx %ld\n", static_cast<unsigned long>(got), value);
+		}
+		CHARFORMAT2 format = {};
+		format.cbSize = sizeof(format);
+		format.dwMask = CFM_COLOR;
+		format.crTextColor = RGB(1, 2, 3);
+		CHARRANGE saved = {};
+		::SendMessage(window, EM_EXGETSEL, 0, reinterpret_cast<LPARAM>(&saved));
+		CHARRANGE wanted = { start, end };
+		::SendMessage(window, EM_EXSETSEL, 0, reinterpret_cast<LPARAM>(&wanted));
+		const LRESULT set = ::SendMessage(window, EM_SETCHARFORMAT, SCF_SELECTION, reinterpret_cast<LPARAM>(&format));
+		::SendMessage(window, EM_EXSETSEL, 0, reinterpret_cast<LPARAM>(&saved));
+		std::fprintf(stderr, "DIAG EM_SETCHARFORMAT on the selection: %ld\n", static_cast<long>(set));
+	}
+	std::fflush(stderr);
+}
+
 // RichEdit lays lines out late after a TOM paragraph change, giving -1 for their starts until then.
 void LayOutLines(wxTextCtrl* control) {
 	::SendMessage(WindowOf(control), EM_GETLINECOUNT, 0, 0);
@@ -300,6 +354,7 @@ bool TomSetStyle(wxTextCtrl* control, ITextDocument* document, long start, long 
 	ChangesUnannounced unannounced(window);
 	Writable writable(window);
 	const bool ok = ApplyFormats(range, formats);
+	if (!ok) DiagnoseRefusal("SetStyle", control, document, range, start, end, formats);
 	::SendMessage(window, EM_SETMODIFY, modified ? TRUE : FALSE, 0);
 	if (formats.para) LayOutLines(control);
 	return ok;
@@ -349,7 +404,10 @@ bool TomSetStyles(wxTextCtrl* control, ITextDocument* document, const wxk_TextSt
 		for (size_t index = 0; index < rangeCount; index++) {
 			const wxk_TextStyleRange& run = ranges[index];
 			if (run.start == run.end) continue;
-			if (FAILED(range->SetRange(static_cast<long>(run.start), static_cast<long>(run.end))) || !ApplyFormats(range, formats[run.style])) ok = false;
+			if (FAILED(range->SetRange(static_cast<long>(run.start), static_cast<long>(run.end))) || !ApplyFormats(range, formats[run.style])) {
+				if (ok) DiagnoseRefusal("SetStyles", control, document, range, static_cast<long>(run.start), static_cast<long>(run.end), formats[run.style]);
+				ok = false;
+			}
 			if (formats[run.style].para) paragraphs = true;
 		}
 	}
