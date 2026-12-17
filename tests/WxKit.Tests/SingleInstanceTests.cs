@@ -145,7 +145,8 @@ public class SingleInstanceTests {
 		using Process process = Process.Start(start)!;
 		Task<string> errors = process.StandardError.ReadToEndAsync();
 		Task<string> output = process.StandardOutput.ReadToEndAsync();
-		await process.WaitForExitAsync().WaitAsync(Gui.Timeout);
+		// GTK can wait 25 seconds at start-up for a desktop service that doesn't answer.
+		await process.WaitForExitAsync().WaitAsync(TimeSpan.FromMinutes(1));
 		Assert.True(process.ExitCode != Failed, await errors);
 		return (process.ExitCode, await output);
 	}
