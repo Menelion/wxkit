@@ -68,12 +68,8 @@ wxTextAttr WithWholeFont(wxTextCtrl* control, const wxTextAttr& attr) {
 
 #ifdef __WXMSW__
 
-// On Windows, styles are set and read through RichEdit's Text Object Model rather than wxWidgets,
-// which sets and reads the selection's: selecting a range scrolls a focused control to it and
-// leaves it scrolled, flips a backward selection, raises for screen readers what moving the caret
-// raises, and, empty at a position, reads the format for typing there rather than the character's.
-// What follows does what wxWidgets' MSWSetCharFormat, MSWSetParaFormat and GetStyle do, through a
-// range instead of the selection.
+// wxWidgets styles through the selection, which scrolls a focused control and moves the caret, so
+// this does what its MSWSetCharFormat, MSWSetParaFormat and GetStyle do through a TOM range instead.
 
 // An underline's color, by its index: 0 is the text's color, and 1 to 16 are
 // ITextDocument2::GetEffectColor's, as wxWidgets maps them.
@@ -235,7 +231,6 @@ bool SetParaFormat(ITextPara* para, const wxTextAttr& style, bool rightToLeft) {
 	return ok;
 }
 
-// A style's formats, made once for any number of ranges; either is null when the style sets none of it.
 struct Formats {
 	wxCOMPtr<ITextFont> font;
 	wxCOMPtr<ITextPara> para;
@@ -260,9 +255,7 @@ bool ApplyFormats(ITextRange* range, const Formats& formats) {
 	return ok;
 }
 
-// After a paragraph's format changes through TOM, RichEdit lays its lines out again later, and
-// until then gives -1 for the start of a line after it, which wxWidgets' XYToPosition passes on.
-// Selecting, as wxWidgets formats, lays them out at once; counting the lines does too.
+// RichEdit lays lines out late after a TOM paragraph change, giving -1 for their starts until then.
 void LayOutLines(wxTextCtrl* control) {
 	::SendMessage(WindowOf(control), EM_GETLINECOUNT, 0, 0);
 }
@@ -272,7 +265,6 @@ bool IsRightToLeft(wxTextCtrl* control) {
 }
 
 bool TomSetStyle(wxTextCtrl* control, ITextDocument* document, long start, long end, const wxTextAttr& style) {
-	// An empty range has no characters to style, as on Linux and macOS.
 	if (start == end) return true;
 	wxCOMPtr<ITextRange> range;
 	Formats formats;
@@ -283,8 +275,6 @@ bool TomSetStyle(wxTextCtrl* control, ITextDocument* document, long start, long 
 	return ok;
 }
 
-// While it lives, formatting goes into neither the undo history nor the modified flag, and the
-// control isn't drawn until it ends.
 class Unrecorded {
 public:
 	Unrecorded(ITextDocument* document, HWND window) : _document(document), _window(window) {
@@ -310,8 +300,7 @@ private:
 	bool _modified = false;
 };
 
-// One range moves from run to run rather than one made for each, which takes several times as long
-// with many runs.
+// One range moved from run to run, since making one for each is several times slower.
 bool TomSetStyles(wxTextCtrl* control, ITextDocument* document, const wxk_TextStyleRange* ranges, size_t rangeCount, const std::vector<wxTextAttr>& styles) {
 	wxCOMPtr<ITextRange> range;
 	if (FAILED(document->Range(0, 0, &range))) return false;
@@ -338,7 +327,6 @@ bool TomSetStyles(wxTextCtrl* control, ITextDocument* document, const wxk_TextSt
 	return ok;
 }
 
-// The number right after a control word, as \red255, or -1 when no such control word has one.
 int NumberAfter(std::string_view rtf, std::string_view word) {
 	for (size_t at = rtf.find(word); at != std::string_view::npos; at = rtf.find(word, at + 1)) {
 		const char* begin = rtf.data() + at + word.size();
@@ -400,7 +388,6 @@ bool TomGetStyle(wxTextCtrl* control, ITextDocument* document, long position, wx
 		|| FAILED(para->GetRightIndent(&rightIndent)) || FAILED(para->GetAlignment(&alignment)) || FAILED(para->GetTabCount(&tabCount))) {
 		return false;
 	}
-
 	LOGFONT logFont{};
 	logFont.lfCharSet = DEFAULT_CHARSET;
 	if (name) wxStrlcpy(logFont.lfFaceName, static_cast<const wchar_t*>(name), WXSIZEOF(logFont.lfFaceName));
@@ -414,7 +401,6 @@ bool TomGetStyle(wxTextCtrl* control, ITextDocument* document, long position, wx
 	// The system's color for automatic text, as EM_GETCHARFORMAT reports it.
 	style.SetTextColour(foreground == tomAutoColor ? wxSystemSettings::GetColour(wxSYS_COLOUR_WINDOWTEXT) : wxColour(static_cast<unsigned long>(foreground)));
 	if (background != tomAutoColor) style.SetBackgroundColour(wxColour(static_cast<unsigned long>(background)));
-
 	wxTextAttrUnderlineType underlineType = wxTEXT_ATTR_UNDERLINE_NONE;
 	switch (underline & UnderlineTypeMask) {
 		case tomSingle: underlineType = wxTEXT_ATTR_UNDERLINE_SOLID; break;
@@ -423,7 +409,6 @@ bool TomGetStyle(wxTextCtrl* control, ITextDocument* document, long position, wx
 		default: break;
 	}
 	if (underlineType != wxTEXT_ATTR_UNDERLINE_NONE) style.SetFontUnderlined(underlineType, UnderlineColorOf(range));
-
 	const int first = PointsToTwips(firstIndent);
 	style.SetLeftIndent(TwipsToTenths(PointsToTwips(leftIndent) + first), TwipsToTenths(-first));
 	style.SetRightIndent(TwipsToTenths(PointsToTwips(rightIndent)));
@@ -458,9 +443,7 @@ bool SetStyles(wxTextCtrl* control, const wxk_TextStyleRange* ranges, size_t ran
 #ifdef __WXMSW__
 	if (wxCOMPtr<ITextDocument> document = DocumentOf(control)) return TomSetStyles(control, document, ranges, rangeCount, styles);
 #endif
-	// wxWidgets keeps styles out of the undo history and the modified flag on Linux and macOS
-	// already, and GTK and Cocoa draw them later, all at once. Not frozen: freezing swaps GTK's text
-	// buffer out and back, which loses the selection.
+	// Not frozen: wxGTK's freeze swaps the text buffer out and back, which loses the selection.
 	bool ok = true;
 	for (size_t index = 0; index < rangeCount; index++) {
 		const wxk_TextStyleRange& run = ranges[index];
