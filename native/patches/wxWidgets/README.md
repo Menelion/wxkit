@@ -15,6 +15,7 @@ Fixes WxKit applies to the wxWidgets it pins, `v3.4.0`, until a wxWidgets releas
 - `27562-msw-textctrl-align-rich.patch` aligns a wxMSW rich text control without recreating it, which lost its focus, selection, and styles.
 - `27564-msw-richedit-modified.patch` keeps a wxMSW rich text control from reporting itself modified when it's created, or when its font or text color is set, and a wxGTK multi-line one when its font is set.
 - `27566-msw-tooltip-delays.patch` keeps the tooltip autopop and reshow delays wxMSW is given before any window has a tooltip.
+- `27569-msw-richedit-getrange.patch` makes `GetRange()` of a wxMSW rich text control read only the range, rather than allocating room for the whole text and going through all of it for its length.
 
 To add one, make the fix on a branch of a wxWidgets fork from its `master`, open the pull request, and export the commit with `git format-patch -1 <branch> --stdout --no-signature` to `<pull request number>-<branch>.patch` here, without the author's email. Check that it applies to the pinned wxWidgets with `git -C native/wxWidgets apply --check`, and list it above.
 
