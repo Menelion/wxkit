@@ -14,13 +14,8 @@ $restored = Join-Path $test "packages"
 $package = Get-ChildItem $packages -Filter "WxKit.*.nupkg" | Where-Object { $_.Name -notlike "WxKit.Native.*" -and $_.Name -notlike "WxKit.Templates.*" } | Select-Object -First 1
 if (-not $package) { throw "There is no WxKit package in $packages. Run scripts/pack.ps1 first." }
 $version = $package.Name.Substring("WxKit.".Length, $package.Name.Length - "WxKit.".Length - ".nupkg".Length)
-
-if ($IsWindows) {
-	$installer = Join-Path ${env:ProgramFiles(x86)} "Microsoft Visual Studio/Installer"
-	if ((Test-Path $installer) -and -not ($env:PATH -split ";" -contains $installer)) {
-		$env:PATH = "$installer;$env:PATH"
-	}
-}
+. (Join-Path $PSScriptRoot "test-helpers.ps1")
+Add-VisualStudioInstaller
 
 # Empty Directory.Build files shut the project off from the repository's build.
 Remove-Item -Recurse -Force $test -ErrorAction SilentlyContinue
@@ -53,32 +48,17 @@ if ($LASTEXITCODE -ne 0) { throw "Building the template's project failed." }
 Copy-Item (Join-Path $root "samples/csharp/Hello/Program.cs") $project -Force
 (Get-Item (Join-Path $project "Program.cs")).LastWriteTime = Get-Date
 
-function Test-Executable([string]$Path, [string]$What) {
-	$process = Start-Process $Path -ArgumentList "--smoke" -PassThru
-	if (-not $process.WaitForExit(30000)) {
-		Stop-Process -Id $process.Id
-		throw "$What did not exit within 30 seconds."
-	}
-	if ($process.ExitCode -ne 0) { throw "$What exited with $($process.ExitCode)." }
-}
-
 dotnet build $project -c Release -nologo
 if ($LASTEXITCODE -ne 0) { throw "Building the package test failed." }
 $built = Get-ChildItem (Join-Path $project "bin/Release/net11.0") -Recurse -Filter "PackageTest$($IsWindows ? '.exe' : '')" | Where-Object { $_.Directory.Name -ne "publish" } | Select-Object -First 1
 if (-not $built) { throw "The package test's build has no executable." }
-Test-Executable $built.FullName "The package test, run as it is,"
+Test-Smoke $built.FullName "The package test, run as it is,"
 
 $published = Join-Path $project "published"
 dotnet publish $project -c Release -r $Runtime -o $published -nologo "-p:PublishAot=true"
 if ($LASTEXITCODE -ne 0) { throw "Publishing the package test with Native AOT failed." }
-$extras = Get-ChildItem $published -File | Where-Object { $_.Name -like "*wxkitnative*" }
-if ($extras) { throw "The published package test still ships $($extras.Name -join ', ') beside it." }
-$executable = Join-Path $published "PackageTest$($IsWindows ? '.exe' : '')"
-if ($IsMacOS) {
-	$executable = Join-Path $published "PackageTest.app/Contents/MacOS/PackageTest"
-	if (-not (Test-Path $executable)) { throw "The published package test has no app bundle." }
-}
-Test-Executable $executable "The package test, published with Native AOT,"
+$executable = Get-PublishedExecutable $published "PackageTest" "The published package test"
+Test-Smoke $executable "The published package test"
 $size = [math]::Round((Get-Item $executable).Length / 1MB, 1)
 
 $fsharp = Join-Path $test "fsharp"
@@ -92,7 +72,6 @@ Copy-Item (Join-Path $root "samples/fsharp/Hello/Program.fs") $fsharp -Force
 $fsharpPublished = Join-Path $fsharp "published"
 dotnet publish $fsharp -c Release -r $Runtime -o $fsharpPublished -nologo
 if ($LASTEXITCODE -ne 0) { throw "Publishing the F# package test with Native AOT failed." }
-$fsharpExecutable = Join-Path $fsharpPublished "PackageTestFSharp$($IsWindows ? '.exe' : '')"
-if ($IsMacOS) { $fsharpExecutable = Join-Path $fsharpPublished "PackageTestFSharp.app/Contents/MacOS/PackageTestFSharp" }
-Test-Executable $fsharpExecutable "The F# package test, published with Native AOT,"
+$fsharpExecutable = Get-PublishedExecutable $fsharpPublished "PackageTestFSharp" "The published F# package test"
+Test-Smoke $fsharpExecutable "The published F# package test"
 Write-Host "WxKit $version restored from its packages, ran, and published with Native AOT for $Runtime as $size MB, and so did its F# template with WxKit.FSharp."
