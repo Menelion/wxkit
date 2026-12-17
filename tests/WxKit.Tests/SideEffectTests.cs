@@ -361,4 +361,22 @@ public class SideEffectTests {
 		Assert.Equal(1, book.Selection);
 		Assert.Equal(outside, Window.FindFocus());
 	});
+
+	[Fact]
+	public Task TakesEveryCharacterTypedPastTheDefaultLimitOnWindows() => Gui.WithFrame(frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows' text controls take 32,767 typed characters by default.");
+		foreach (TextCtrlStyle style in new[] { TextCtrlStyle.MultiLine, TextCtrlStyle.MultiLine | TextCtrlStyle.Rich, TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 }) {
+			// Words rather than one long one, which Windows takes seconds to wrap.
+			TextCtrl text = new(frame, string.Concat(Enumerable.Repeat("word ", 6554))[..32767], style: style);
+			int limits = 0;
+			text.MaxLengthReached += (_, _) => limits++;
+			text.SetInsertionPointEnd();
+			Win32.TypeCharacter(text, 'x');
+			Win32.TypeCharacter(text, 'y');
+			Assert.Equal(32769, text.LastPosition);
+			Assert.Equal("xy", text.GetRange(32767, 32769));
+			Assert.Equal(0, limits);
+			text.Destroy();
+		}
+	});
 }
