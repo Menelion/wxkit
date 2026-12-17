@@ -48,7 +48,18 @@ public unsafe partial class Window {
 	/// dialog that is shown modally is closed, as if canceled, and destroyed once it has. Wraps
 	/// Destroy.
 	/// </summary>
-	public bool Destroy() => this is Dialog dialog && dialog.DestroyOnceClosed() || WxKitNative.WindowDestroy(Native) != 0;
+	public bool Destroy() {
+		if (this is Dialog dialog && dialog.DestroyOnceClosed()) return true;
+		TakeFromParent();
+		return WxKitNative.WindowDestroy(Native) != 0;
+	}
+
+	// wxWidgets leaves these pointing at a child destroyed on its own.
+	private void TakeFromParent() {
+		if (this is MenuBar { Frame: Frame frame }) WxKitNative.FrameSetMenuBar(frame.Native, null);
+		else if (Parent is BookCtrlBase book && book.FindPage(this) is int page and >= 0) book.RemovePage(page);
+		else if (Parent is SplitterWindow splitter && (this == splitter.Window1 || this == splitter.Window2) && !splitter.Unsplit(this)) WxKitNative.SplitterWindowInitialize(splitter.Native, null);
+	}
 
 	/// <summary>
 	/// Where the window is and how big, relative to its parent, or to the screen for a top-level

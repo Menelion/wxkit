@@ -200,6 +200,49 @@ public class DestroyedObjectTests {
 		Assert.Throws<ObjectDisposedException>(() => busy.Update("Done"));
 	});
 
+	[Fact]
+	public Task ABookLetsGoOfADestroyedPage() => Gui.WithFrame(frame => {
+		Notebook book = new(frame);
+		Panel first = new(book);
+		Panel second = new(book);
+		book.AddPage(first, "First", true);
+		book.AddPage(second, "Second");
+		first.Destroy();
+		ReuseMemory(frame);
+		Assert.Equal(1, book.PageCount);
+		Assert.Same(second, book.GetPage(0));
+		book.Selection = 0;
+		second.Destroy();
+		Assert.Equal(0, book.PageCount);
+	});
+
+	[Fact]
+	public Task ASplitterLetsGoOfADestroyedPane() => Gui.WithFrame(frame => {
+		SplitterWindow splitter = new(frame);
+		Panel first = new(splitter);
+		Panel second = new(splitter);
+		splitter.SplitVertically(first, second);
+		first.Destroy();
+		ReuseMemory(frame);
+		Assert.Same(second, splitter.Window1);
+		Assert.Null(splitter.Window2);
+		second.Destroy();
+		ReuseMemory(frame);
+		Assert.Null(splitter.Window1);
+		splitter.Size = new Size(300, 200);
+	});
+
+	[Fact]
+	public Task AFrameLetsGoOfADestroyedMenuBar() => Gui.WithFrame(frame => {
+		MenuBar bar = new();
+		bar.Append(new Menu(), "Menu");
+		frame.MenuBar = bar;
+		bar.Destroy();
+		ReuseMemory(frame);
+		Assert.Null(frame.MenuBar);
+		frame.Size = new Size(300, 200);
+	});
+
 	// What was freed is then something else, so using it shows.
 	private static void ReuseMemory(Window parent, int count = 200) {
 		for (int index = 0; index < count; index++) {
