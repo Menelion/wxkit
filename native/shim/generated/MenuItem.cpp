@@ -13,6 +13,10 @@ WXK_FUNCTION(wxk_String*) wxk_MenuItem_GetItemLabel(wxk_MenuItem* self) noexcept
 	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxMenuItem*>(wxk::Unwrap(self))->GetItemLabel()); });
 }
 
+WXK_FUNCTION(int32_t) wxk_MenuItem_GetKind(wxk_MenuItem* self) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxMenuItem*>(wxk::Unwrap(self))->GetKind()); });
+}
+
 WXK_FUNCTION(wxk_Menu*) wxk_MenuItem_GetMenu(wxk_MenuItem* self) noexcept {
 	return wxk::Guard<wxk_Menu*>(nullptr, [&]() -> wxk_Menu* { return wxk::Wrap(static_cast<wxMenu*>(static_cast<wxMenuItem*>(wxk::Unwrap(self))->GetMenu())); });
 }
@@ -21,12 +25,20 @@ WXK_FUNCTION(wxk_Menu*) wxk_MenuItem_GetSubMenu(wxk_MenuItem* self) noexcept {
 	return wxk::Guard<wxk_Menu*>(nullptr, [&]() -> wxk_Menu* { return wxk::Wrap(static_cast<wxMenu*>(static_cast<wxMenuItem*>(wxk::Unwrap(self))->GetSubMenu())); });
 }
 
+WXK_FUNCTION(uint8_t) wxk_MenuItem_IsCheckable(wxk_MenuItem* self) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxMenuItem*>(wxk::Unwrap(self))->IsCheckable()) ? 1 : 0; });
+}
+
 WXK_FUNCTION(uint8_t) wxk_MenuItem_IsChecked(wxk_MenuItem* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxMenuItem*>(wxk::Unwrap(self))->IsChecked()) ? 1 : 0; });
 }
 
 WXK_FUNCTION(uint8_t) wxk_MenuItem_IsEnabled(wxk_MenuItem* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxMenuItem*>(wxk::Unwrap(self))->IsEnabled()) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_MenuItem_IsRadio(wxk_MenuItem* self) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxMenuItem*>(wxk::Unwrap(self))->IsRadio()) ? 1 : 0; });
 }
 
 WXK_FUNCTION(uint8_t) wxk_MenuItem_IsSeparator(wxk_MenuItem* self) noexcept {
