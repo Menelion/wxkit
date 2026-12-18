@@ -60,13 +60,14 @@ internal static class Lists {
 			.Ignore("GetRenderer", "SetFlag", "ClearFlag", "ToggleFlag", "ChangeFlag", "HasFlag")
 			.ParameterEnum("SetFlags", "flags", "wxDataViewColumnFlags")
 			.ParameterEnum("GetFlags", "return", "wxDataViewColumnFlags"));
-		// Deleting columns is hand-written, to mark their objects destroyed.
+		// Deleting columns is hand-written, to mark their objects destroyed, and DeleteColumn's shim
+		// deletes the column the generic control only drops.
 		tweaks.Class("wxDataViewCtrl", view => view
 			.ParameterName("GetSelections", "sel", "selections")
 			.ParameterName("SetSelections", "sel", "selections")
 			.DiscardUnboundReturns()
-			.Internal("AssociateModel", "DeleteColumn", "ClearColumns")
-			.Ignore("GetModel", "AppendColumn", "PrependColumn", "InsertColumn", "GetSortingColumns")
+			.Internal("AssociateModel", "ClearColumns")
+			.Ignore("GetModel", "AppendColumn", "PrependColumn", "InsertColumn", "GetSortingColumns", "DeleteColumn")
 			.ParameterEnum("AppendTextColumn", "flags", "wxDataViewColumnFlags")
 			.ParameterEnum("AppendToggleColumn", "flags", "wxDataViewColumnFlags")
 			.ParameterEnum("AppendProgressColumn", "flags", "wxDataViewColumnFlags")

@@ -70,6 +70,18 @@ public class DataViewTests {
 	});
 
 	[Fact]
+	public Task ForgetsADeletedExpanderColumn() => Gui.WithFrame(frame => {
+		Assert.SkipWhen(OperatingSystem.IsMacOS(), "AppKit doesn't remove the outline's column, which the expander column is.");
+		DataViewCtrl view = new(frame);
+		view.AppendTextColumn("Name", 0);
+		DataViewColumn size = view.AppendTextColumn("Size", 1)!;
+		view.ExpanderColumn = size;
+		Assert.True(view.DeleteColumn(size));
+		Assert.NotSame(size, view.ExpanderColumn);
+		Assert.Equal(1, view.ColumnCount);
+	});
+
+	[Fact]
 	public Task MarksItsColumnsDestroyed() => Gui.WithFrame(frame => {
 		DataViewListCtrl list = new(frame);
 		DataViewColumn task = list.AppendTextColumn("Task")!;

@@ -646,7 +646,6 @@ WXK_FUNCTION(uint8_t) wxk_DataViewColumn_IsSortKey(wxk_DataViewColumn* self) WXK
 WXK_FUNCTION(wxk_Window*) wxk_DataViewCtrl_new(wxk_Window* parent, int32_t id, wxk_Point position, wxk_Size size, int64_t style) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_DataViewCtrl_AssociateModel(wxk_Window* self, wxk_DataViewModel* model) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_DataViewCtrl_ClearColumns(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_DataViewCtrl_DeleteColumn(wxk_Window* self, wxk_DataViewColumn* column) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_DataViewColumn*) wxk_DataViewCtrl_AppendBitmapColumn_StringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(wxk_Window* self, const char16_t* label, size_t labelLength, uint32_t modelColumn, int32_t mode, int32_t width, int32_t alignment, int32_t flags) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_DataViewColumn*) wxk_DataViewCtrl_AppendBitmapColumn_BitmapUIntDataViewCellModeIntAlignmentDataViewColumnFlags(wxk_Window* self, const wxk_Object* label, uint32_t modelColumn, int32_t mode, int32_t width, int32_t alignment, int32_t flags) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_DataViewColumn*) wxk_DataViewCtrl_PrependBitmapColumn_StringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(wxk_Window* self, const char16_t* label, size_t labelLength, uint32_t modelColumn, int32_t mode, int32_t width, int32_t alignment, int32_t flags) WXK_NOEXCEPT;

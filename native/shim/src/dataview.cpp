@@ -16,3 +16,18 @@ WXK_FUNCTION(void) wxk_DataViewItemAttr_Set(wxk_DataViewItemAttr* attr, wxk_Colo
 		set->SetStrikethrough(strikethrough != 0);
 	});
 }
+
+WXK_FUNCTION(uint8_t) wxk_DataViewCtrl_DeleteColumn(wxk_Window* view, wxk_DataViewColumn* column) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t {
+		auto* control = static_cast<wxDataViewCtrl*>(wxk::Unwrap(view));
+		wxDataViewColumn* deleted = wxk::Unwrap(column);
+		if (!control->DeleteColumn(deleted)) return 0;
+		// The control would otherwise keep the deleted column as its expander.
+		if (control->GetExpanderColumn() == deleted) control->SetExpanderColumn(nullptr);
+#ifdef wxHAS_GENERIC_DATAVIEWCTRL
+		// The generic control drops the column without deleting it, where wxGTK and wxOSX delete it.
+		delete deleted;
+#endif
+		return 1;
+	});
+}

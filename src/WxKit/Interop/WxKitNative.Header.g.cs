@@ -522,6 +522,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void DataViewItemsAdd(WxkDataViewItems* items, nint item);
 
+	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_DeleteColumn")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte DataViewCtrlDeleteColumn(WxkWindow* view, WxkDataViewColumn* column);
+
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewItemAttr_Set")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void DataViewItemAttrSet(WxkDataViewItemAttr* attr, WxkColor foreground, WxkColor background, byte bold, byte italic, byte strikethrough);

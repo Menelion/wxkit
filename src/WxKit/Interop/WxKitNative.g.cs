@@ -1979,10 +1979,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte DataViewCtrlClearColumns(WxkWindow* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_DeleteColumn")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte DataViewCtrlDeleteColumn(WxkWindow* self, WxkDataViewColumn* column);
-
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_AppendBitmapColumn_StringUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkDataViewColumn* DataViewCtrlAppendBitmapColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int alignment, int flags);

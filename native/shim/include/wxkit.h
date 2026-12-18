@@ -459,6 +459,8 @@ WXK_FUNCTION(uint8_t) wxk_ManagedRenderer_GetStyle(wxk_Object* renderer, wxk_Col
 WXK_FUNCTION(wxk_Numbers*) wxk_TreeCtrl_GetChildren(wxk_Window* tree, wxk_ItemId item) WXK_NOEXCEPT;
 
 WXK_FUNCTION(void) wxk_DataViewItems_Add(wxk_DataViewItems* items, wxk_ItemId item) WXK_NOEXCEPT;
+// Deletes the column, as wxDataViewCtrl::DeleteColumn does on every port, and clears it as the expander.
+WXK_FUNCTION(uint8_t) wxk_DataViewCtrl_DeleteColumn(wxk_Window* view, wxk_DataViewColumn* column) WXK_NOEXCEPT;
 // A colour that isn't valid leaves the control's own.
 WXK_FUNCTION(void) wxk_DataViewItemAttr_Set(wxk_DataViewItemAttr* attr, wxk_Colour foreground, wxk_Colour background, uint8_t bold, uint8_t italic, uint8_t strikethrough) WXK_NOEXCEPT;
 
