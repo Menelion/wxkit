@@ -32,10 +32,17 @@ public abstract unsafe class Sizer {
 		}
 	}
 
-	/// <summary>Adds a window, laid out as <paramref name="flags"/> say, after the items already there.</summary>
+	/// <summary>
+	/// Adds a window, laid out as <paramref name="flags"/> say, after the items already there.
+	/// A window can be an item of one sizer at a time, so one in another sizer is refused with
+	/// <see cref="InvalidOperationException"/>: <see cref="Detach(Window)"/> it first.
+	/// </summary>
 	public void Add(Window window, SizerFlags flags = default) {
 		ArgumentNullException.ThrowIfNull(window);
-		WxKitNative.SizerAddWindowIntIntInt(Native, window.Native, flags.ProportionValue, flags.FlagsValue, Border(flags));
+		WxkSizer* native = Native;
+		WxkWindow* item = window.Native;
+		if (WxKitNative.WindowGetContainingSizer(item) is not null) throw new InvalidOperationException("The window is already in a sizer. Detach it from that one first.");
+		WxKitNative.SizerAddWindowIntIntInt(native, item, flags.ProportionValue, flags.FlagsValue, Border(flags));
 	}
 
 	/// <summary>Adds a sizer inside this one, which then owns it.</summary>
@@ -47,15 +54,254 @@ public abstract unsafe class Sizer {
 	/// <summary>Adds empty space that grows to take up room, in proportion to the other items.</summary>
 	public void AddStretchSpacer(int proportion = 1) => WxKitNative.SizerAddStretchSpacer(Native, proportion);
 
+	/// <summary>How many items the sizer has, counting windows, sizers, and spacers, but not the items of the sizers inside it. Wraps GetItemCount.</summary>
+	public int ItemCount => checked((int)WxKitNative.SizerGetItemCount(Native));
+
+	/// <summary>
+	/// Shows or hides a window that is an item of the sizer, or with <paramref name="recursive"/>,
+	/// of a sizer inside it, and returns false if it is none. A hidden item takes no room, and
+	/// neither does its border, once the window the sizer lays out is laid out again with
+	/// <see cref="Window.Layout"/>. Wraps Show.
+	/// </summary>
+	public bool Show(Window window, bool show = true, bool recursive = false) {
+		ArgumentNullException.ThrowIfNull(window);
+		return WxKitNative.SizerShowWindowBoolBool(Native, window.Native, show ? (byte)1 : (byte)0, recursive ? (byte)1 : (byte)0) != 0;
+	}
+
+	/// <summary>
+	/// Shows or hides every item of a sizer that is an item of this one, or with
+	/// <paramref name="recursive"/>, of a sizer inside it, and returns false if it is none. Its
+	/// spacers are hidden too, which hiding its windows leaves, so a hidden sizer takes no room
+	/// once <see cref="Window.Layout"/> lays the window out again. Wraps Show.
+	/// </summary>
+	public bool Show(Sizer sizer, bool show = true, bool recursive = false) {
+		ArgumentNullException.ThrowIfNull(sizer);
+		return WxKitNative.SizerShowSizerBoolBool(Native, sizer.Native, show ? (byte)1 : (byte)0, recursive ? (byte)1 : (byte)0) != 0;
+	}
+
+	/// <summary>
+	/// Shows or hides the item at <paramref name="index"/>, a window, a sizer, or a spacer. The
+	/// index is from 0 to <see cref="ItemCount"/> - 1, or it throws
+	/// <see cref="ArgumentOutOfRangeException"/>. Call <see cref="Window.Layout"/> afterwards, as
+	/// for a window. Wraps Show.
+	/// </summary>
+	public void Show(int index, bool show = true) {
+		WxkSizer* native = CheckIndex(index);
+		WxKitNative.SizerShowSizeTBool(native, (nuint)index, show ? (byte)1 : (byte)0);
+	}
+
+	/// <summary>Hides a window as <see cref="Show(Window, bool, bool)"/> does, and returns false if it is no item. Wraps Hide.</summary>
+	public bool Hide(Window window, bool recursive = false) => Show(window, false, recursive);
+
+	/// <summary>Hides a sizer's items as <see cref="Show(Sizer, bool, bool)"/> does, and returns false if it is no item. Wraps Hide.</summary>
+	public bool Hide(Sizer sizer, bool recursive = false) => Show(sizer, false, recursive);
+
+	/// <summary>Hides the item at <paramref name="index"/>, as <see cref="Show(int, bool)"/> does. Wraps Hide.</summary>
+	public void Hide(int index) => Show(index, false);
+
+	/// <summary>
+	/// Whether a window that is an item of the sizer, not of a sizer inside it, is shown. A window
+	/// that isn't one is refused with <see cref="ArgumentException"/>. Wraps IsShown.
+	/// </summary>
+	public bool IsShown(Window window) {
+		ArgumentNullException.ThrowIfNull(window);
+		WxkSizer* native = Native;
+		WxkWindow* item = window.Native;
+		if (WxKitNative.WindowGetContainingSizer(item) != native) throw new ArgumentException("The window is not an item of this sizer.", nameof(window));
+		return WxKitNative.SizerIsShownWindow(native, item) != 0;
+	}
+
+	/// <summary>
+	/// Whether a sizer that is an item of this one, not of a sizer inside it, is shown, which it is
+	/// while any of its items is. A sizer that isn't one is refused with
+	/// <see cref="ArgumentException"/>. Wraps IsShown.
+	/// </summary>
+	public bool IsShown(Sizer sizer) {
+		WxkSizer* native = Native;
+		WxkSizer* item = Child(sizer);
+		return WxKitNative.SizerIsShownSizer(native, item) != 0;
+	}
+
+	/// <summary>
+	/// Whether the item at <paramref name="index"/> is shown, which a sizer is while any of its
+	/// items is. The index is from 0 to <see cref="ItemCount"/> - 1, or it throws
+	/// <see cref="ArgumentOutOfRangeException"/>. Wraps IsShown.
+	/// </summary>
+	public bool IsShown(int index) => WxKitNative.SizerIsShownSizeT(CheckIndex(index), (nuint)index) != 0;
+
+	/// <summary>
+	/// Takes a window out of the sizer without destroying it, and returns false if it isn't an item
+	/// of the sizer itself. The window stays a child of its parent, where it was, and can be added
+	/// to this sizer or another one again. Wraps Detach.
+	/// </summary>
+	public bool Detach(Window window) {
+		ArgumentNullException.ThrowIfNull(window);
+		return WxKitNative.SizerDetachWindow(Native, window.Native) != 0;
+	}
+
+	/// <summary>
+	/// Takes a sizer out of this one without destroying it, and returns false if it isn't an item
+	/// of this sizer itself. The sizer then belongs to no one, as a new one does, and can be added
+	/// to a sizer or set on a window again, and its items go with it. Wraps Detach.
+	/// </summary>
+	public bool Detach(Sizer sizer) {
+		ArgumentNullException.ThrowIfNull(sizer);
+		WxkSizer* native = Native;
+		WxkSizer* item = sizer.Native;
+		if (!ReferenceEquals(sizer._owner, this) || WxKitNative.SizerDetachSizer(native, item) == 0) return false;
+		Release(sizer);
+		return true;
+	}
+
+	/// <summary>
+	/// Takes the item at <paramref name="index"/> out of the sizer: a window or a sizer without
+	/// destroying it, as <see cref="Detach(Window)"/> and <see cref="Detach(Sizer)"/> do, and a
+	/// spacer. The index is from 0 to <see cref="ItemCount"/> - 1, or it throws
+	/// <see cref="ArgumentOutOfRangeException"/>. Wraps Detach.
+	/// </summary>
+	public void Detach(int index) {
+		WxkSizer* native = CheckIndex(index);
+		Sizer? sizer = ChildAt(index);
+		WxKitNative.SizerDetachInt(native, index);
+		if (sizer is not null) Release(sizer);
+	}
+
+	/// <summary>
+	/// Takes a sizer out of this one and destroys it, with the sizers inside it, and returns false
+	/// if it isn't an item of this sizer itself. Its windows are not destroyed: they stay children
+	/// of their parent, in no sizer. Wraps Remove.
+	/// </summary>
+	public bool Remove(Sizer sizer) {
+		ArgumentNullException.ThrowIfNull(sizer);
+		WxkSizer* native = Native;
+		WxkSizer* item = sizer.Native;
+		if (!ReferenceEquals(sizer._owner, this) || WxKitNative.SizerRemoveSizer(native, item) == 0) return false;
+		Forget(sizer);
+		return true;
+	}
+
+	/// <summary>
+	/// Takes the item at <paramref name="index"/> out of the sizer and destroys it if it is a sizer
+	/// or a spacer, as <see cref="Remove(Sizer)"/> does. A window is taken out but not destroyed,
+	/// as <see cref="Detach(Window)"/> does. The index is from 0 to <see cref="ItemCount"/> - 1, or
+	/// it throws <see cref="ArgumentOutOfRangeException"/>. Wraps Remove.
+	/// </summary>
+	public void Remove(int index) {
+		WxkSizer* native = CheckIndex(index);
+		Sizer? sizer = ChildAt(index);
+		WxKitNative.SizerRemoveInt(native, index);
+		if (sizer is not null) Forget(sizer);
+	}
+
+	/// <summary>
+	/// Puts <paramref name="newWindow"/> where <paramref name="oldWindow"/> is, in this sizer or,
+	/// with <paramref name="recursive"/>, in a sizer inside it, laid out the same way, and returns
+	/// false if the old window is in neither. The old window is taken out without being destroyed,
+	/// as <see cref="Detach(Window)"/> does. A new window that is in a sizer already is refused with
+	/// <see cref="InvalidOperationException"/>. Wraps Replace.
+	/// </summary>
+	public bool Replace(Window oldWindow, Window newWindow, bool recursive = false) {
+		ArgumentNullException.ThrowIfNull(oldWindow);
+		ArgumentNullException.ThrowIfNull(newWindow);
+		WxkSizer* native = Native;
+		WxkWindow* old = oldWindow.Native;
+		WxkWindow* replacement = newWindow.Native;
+		if (WxKitNative.WindowGetContainingSizer(replacement) is not null) throw new InvalidOperationException("The new window is already in a sizer. Detach it from that one first.");
+		return WxKitNative.SizerReplaceWindowWindowBool(native, old, replacement, recursive ? (byte)1 : (byte)0) != 0;
+	}
+
+	/// <summary>
+	/// Puts <paramref name="newSizer"/> where <paramref name="oldSizer"/> is, in this sizer or, with
+	/// <paramref name="recursive"/>, in a sizer inside it, laid out the same way, and returns false
+	/// if the old sizer is in neither. The old sizer is destroyed, as <see cref="Remove(Sizer)"/>
+	/// does, and the new one belongs to the sizer the old one was in. A new sizer that already
+	/// belongs to a window or a sizer is refused with <see cref="InvalidOperationException"/>, and
+	/// one this sizer is in with <see cref="ArgumentException"/>. Wraps Replace.
+	/// </summary>
+	public bool Replace(Sizer oldSizer, Sizer newSizer, bool recursive = false) {
+		ArgumentNullException.ThrowIfNull(oldSizer);
+		ArgumentNullException.ThrowIfNull(newSizer);
+		_ = Native;
+		WxkSizer* old = oldSizer.Native;
+		_ = newSizer.Native;
+		if (oldSizer._owner is not Sizer owner || !(ReferenceEquals(owner, this) || (recursive && owner.IsWithin(this)))) return false;
+		WxkSizer* ownerNative = owner.Native;
+		WxkSizer* replacement = owner.Adopt(newSizer);
+		if (WxKitNative.SizerReplaceSizerSizerBool(ownerNative, old, replacement, 0) == 0) {
+			owner.Release(newSizer);
+			return false;
+		}
+		// wxWidgets gives the new sizer the item, but not the window it lays out, as Add does.
+		WxKitNative.SizerSetContainingWindow(replacement, WxKitNative.SizerGetContainingWindow(ownerNative));
+		owner.Forget(oldSizer);
+		return true;
+	}
+
+	/// <summary>
+	/// Takes every item out of the sizer, destroying the sizers and spacers. Windows are destroyed
+	/// with <paramref name="destroyWindows"/>, those of the sizers inside it included, and are
+	/// otherwise left as <see cref="Detach(Window)"/> leaves them. Wraps Clear.
+	/// </summary>
+	public void Clear(bool destroyWindows = false) {
+		WxKitNative.SizerClear(Native, destroyWindows ? (byte)1 : (byte)0);
+		if (_children is null) return;
+		foreach (Sizer child in _children) child.MarkDestroyed();
+		_children = null;
+	}
+
 	private protected static int Border(SizerFlags flags) => flags.BorderValue < 0 ? WxKitNative.SizerFlagsGetDefaultBorder() : flags.BorderValue;
 
 	private protected WxkSizer* Adopt(Sizer sizer) {
 		ArgumentNullException.ThrowIfNull(sizer);
 		_ = Native;
-		if (ReferenceEquals(sizer, this)) throw new ArgumentException("A sizer cannot contain itself.", nameof(sizer));
+		if (ReferenceEquals(sizer, this) || IsWithin(sizer)) throw new ArgumentException("A sizer cannot contain itself, or a sizer it is in.", nameof(sizer));
 		sizer.Claim(this);
 		(_children ??= []).Add(sizer);
 		return sizer.Native;
+	}
+
+	// Whether the sizer is inside ancestor, at any depth.
+	private bool IsWithin(Sizer ancestor) {
+		for (object? owner = _owner; owner is Sizer sizer; owner = sizer._owner) {
+			if (ReferenceEquals(sizer, ancestor)) return true;
+		}
+		return false;
+	}
+
+	private WxkSizer* CheckIndex(int index) {
+		WxkSizer* native = Native;
+		ArgumentOutOfRangeException.ThrowIfNegative(index);
+		ArgumentOutOfRangeException.ThrowIfGreaterThanOrEqual(index, checked((int)WxKitNative.SizerGetItemCount(native)));
+		return native;
+	}
+
+	private WxkSizer* Child(Sizer sizer) {
+		ArgumentNullException.ThrowIfNull(sizer);
+		WxkSizer* item = sizer.Native;
+		if (!ReferenceEquals(sizer._owner, this)) throw new ArgumentException("The sizer is not an item of this sizer.", nameof(sizer));
+		return item;
+	}
+
+	// The sizer of the item at index, if it is one WxKit made.
+	private Sizer? ChildAt(int index) {
+		WxkSizer* item = WxKitNative.SizerGetItemSizer(Native, (nuint)index);
+		if (item is null || _children is null) return null;
+		foreach (Sizer child in _children) {
+			if (child._native == item) return child;
+		}
+		return null;
+	}
+
+	// The sizer is out of this one, and belongs to no one.
+	private void Release(Sizer child) {
+		_children?.Remove(child);
+		child._owner = null;
+	}
+
+	// wxWidgets destroyed the sizer, as an item of this one.
+	private void Forget(Sizer child) {
+		_children?.Remove(child);
+		child.MarkDestroyed();
 	}
 
 	internal void MarkDestroyed() {
