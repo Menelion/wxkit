@@ -103,6 +103,66 @@ public class ApplicationTests {
 	[Fact]
 	public Task PostsOnlyWhileTheApplicationRuns() => Scenario("stopped", "before: False, True, True; running: True; after: False, True, True");
 
+	// The answer's bits: 1 vetoes, and 2 leaves out wxWidgets' own handler.
+	[Fact]
+	public Task RaisesTheSessionEventsWithTheirAnswers() => Gui.Run(() => {
+		Assert.Equal(0, Application.HandleSession(0, true, false));
+		Assert.Equal(0, Application.HandleSession(1, false, false));
+		List<string> seen = [];
+		bool veto = false;
+		bool handled = false;
+		bool takeBack = false;
+		EventHandler<SessionEndingEventArgs> ending = (sender, e) => {
+			seen.Add($"ending {e.CanVeto} {e.IsLoggingOff} {sender == Application.Current}");
+			if (veto) e.Veto();
+			e.Handled = handled;
+		};
+		EventHandler<SessionEndingEventArgs> second = (_, e) => {
+			if (takeBack) e.Veto(false);
+			seen.Add($"vetoed {e.IsVetoed}");
+		};
+		EventHandler<SessionEndedEventArgs> ended = (sender, e) => seen.Add($"ended {e.IsLoggingOff} {sender == Application.Current}");
+		Application.SessionEnding += ending;
+		Application.SessionEnding += second;
+		Application.SessionEnded += ended;
+		try {
+			Assert.Equal(0, Application.HandleSession(0, true, true));
+			veto = true;
+			Assert.Equal(1, Application.HandleSession(0, true, false));
+			handled = true;
+			Assert.Equal(3, Application.HandleSession(0, true, false));
+			takeBack = true;
+			Assert.Equal(2, Application.HandleSession(0, true, false));
+			Assert.Equal(0, Application.HandleSession(1, false, true));
+			Assert.Equal(["ending True True True", "vetoed False", "ending True False True", "vetoed True", "ending True False True", "vetoed True", "ending True False True", "vetoed False", "ended True True"], seen);
+			// Veto throws when the session can't be kept from ending, and the exception is reported.
+			seen.Clear();
+			takeBack = false;
+			Assert.Equal(0, Application.HandleSession(0, false, false));
+			Assert.Equal(["ending False False True"], seen);
+			Assert.IsType<InvalidOperationException>(Assert.Single(Gui.TakeUnhandled()));
+		} finally {
+			Application.SessionEnding -= ending;
+			Application.SessionEnding -= second;
+			Application.SessionEnded -= ended;
+		}
+		Assert.Equal(0, Application.HandleSession(0, true, false));
+	});
+
+	// In a process of its own, since wxWidgets' answer would close this one's windows, and it remembers the session's state.
+	[Fact]
+	public Task RaisesSessionEndingForTheWindowsMessageOnWindows() {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Windows asks each top-level window whether the session may end; macOS asks the application.");
+		return Scenario("session-ending", "vetoed: False, True True True True, 0; handled: True, True; left alone: False, closed 1 times, could veto True; not subscribed: False, closed 2 times; ended 0 times");
+	}
+
+	// wxWidgets ends the process from WM_ENDSESSION's handler, with the exit code OnExit gives.
+	[Fact]
+	public async Task RaisesSessionEndedAndEndsTheProcessOnWindows() {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Windows tells each top-level window that the session ends; macOS tells the application.");
+		Assert.Equal((0, "ended: True True True"), await SingleInstanceTests.RunAnotherProcess("run", "session-ended"));
+	}
+
 	[Fact]
 	public async Task RefusesWindowsFromOtherThreads() {
 		Frame frame = await Gui.Run(() => new Frame(null, "Other thread"));
@@ -198,6 +258,8 @@ public class ApplicationTests {
 			});
 		}).ToString(),
 		"stopped" => RunAndStop(),
+		"session-ending" => RunSessionEnding(),
+		"session-ended" => RunSessionEnded(),
 		"translations" => RunWithTranslations(),
 		"xrc" => $"{RunWithXrc("first")}, then {RunWithXrc("second")}",
 		_ => throw new ArgumentException(name)
@@ -218,6 +280,64 @@ public class ApplicationTests {
 			running = Application.TryPost(Application.Exit);
 		});
 		return $"before: {before}; running: {running}; after: {Outside()}";
+	}
+
+	// Each WM_QUERYENDSESSION is followed by WM_ENDSESSION saying the session goes on, as Windows
+	// sends it, which has wxWidgets ask again next time.
+	private static string RunSessionEnding() {
+		string result = "nothing";
+		Application.Run(() => {
+			Frame frame = new(null, "Never shown");
+			int closings = 0;
+			bool couldVeto = false;
+			frame.Closing += (_, e) => {
+				closings++;
+				couldVeto = e.CanVeto;
+				e.Veto();
+			};
+			int endings = 0;
+			Application.SessionEnded += (_, _) => endings++;
+			string asked = string.Empty;
+			Action<SessionEndingEventArgs> answer = _ => { };
+			EventHandler<SessionEndingEventArgs> ending = (sender, e) => {
+				asked = $"{e.CanVeto} {e.IsLoggingOff} {Application.IsGuiThread} {sender == Application.Current}";
+				answer(e);
+			};
+			bool Ask(bool loggingOff) {
+				bool mayEnd = Win32.QueryEndSession(frame, loggingOff);
+				Win32.EndSession(frame, false, loggingOff);
+				return mayEnd;
+			}
+			Application.Post(() => {
+				Application.SessionEnding += ending;
+				answer = e => e.Veto();
+				string vetoed = $"{Ask(true)}, {asked}, {closings}";
+				answer = e => e.Handled = true;
+				string handled = $"{Ask(false)}, {closings == 0}";
+				answer = _ => { };
+				string leftAlone = $"{Ask(false)}, closed {closings} times, could veto {couldVeto}";
+				Application.SessionEnding -= ending;
+				string notSubscribed = $"{Ask(false)}, closed {closings} times";
+				result = $"vetoed: {vetoed}; handled: {handled}; left alone: {leftAlone}; not subscribed: {notSubscribed}; ended {endings} times";
+				frame.Destroy();
+				Application.Exit();
+			});
+		});
+		return result;
+	}
+
+	// wxWidgets ends the process in WM_ENDSESSION's handler, so what comes after is never written.
+	private static string RunSessionEnded() {
+		Application.Run(() => {
+			Frame frame = new(null, "Never shown");
+			Application.SessionEnded += (sender, e) => Console.Out.Write($"ended: {e.IsLoggingOff} {Application.IsGuiThread} {sender == Application.Current}");
+			Application.Post(() => {
+				Win32.EndSession(frame, true, true);
+				Console.Out.Write("; went on");
+				Application.Exit();
+			});
+		});
+		return "; Run returned";
 	}
 
 	private static string RunWithTranslations() {

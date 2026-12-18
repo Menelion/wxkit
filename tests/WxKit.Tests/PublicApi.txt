@@ -318,6 +318,8 @@ class WxKit.Application
     static event EventHandler<FilesRequestedEventArgs>? OpenFilesRequested
     static event EventHandler<FilesRequestedEventArgs>? PrintFilesRequested
     static event EventHandler<HandledEventArgs>? Reopened
+    static event EventHandler<SessionEndedEventArgs>? SessionEnded
+    static event EventHandler<SessionEndingEventArgs>? SessionEnding
     static event EventHandler<UrlRequestedEventArgs>? OpenUrlRequested
     static event EventHandler? NewDocumentRequested
     static int Run(Action onInit)
@@ -4747,6 +4749,14 @@ static class WxKit.SecretStore
 [Flags] enum WxKit.SendSizeEventFlags : int
     None = 0
     Post = 1
+sealed class WxKit.SessionEndedEventArgs : EventArgs
+    bool IsLoggingOff { get; }
+sealed class WxKit.SessionEndingEventArgs : EventArgs
+    bool CanVeto { get; }
+    bool Handled { get; set; }
+    bool IsLoggingOff { get; }
+    bool IsVetoed { get; }
+    void Veto(bool veto = true)
 class WxKit.SetCursorEventArgs : NativeEventArgs
     Cursor? Cursor { get; set; }
     Point Position { get; }

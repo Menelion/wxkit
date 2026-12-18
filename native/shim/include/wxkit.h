@@ -178,6 +178,16 @@ typedef uint8_t (*wxk_AppRequestCallback)(int32_t kind, wxk_String** items, int3
 WXK_FUNCTION(void) wxk_App_SetRequestCallback(wxk_AppRequestCallback callback) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_App_SetAutomaticTabbing(uint8_t enable) WXK_NOEXCEPT;
 
+#define WXK_APP_SESSION_QUERY_END 0
+#define WXK_APP_SESSION_END 1
+#define WXK_APP_SESSION_VETO 1
+#define WXK_APP_SESSION_HANDLED 2
+// For wxEVT_QUERY_END_SESSION and wxEVT_END_SESSION, which wxWidgets sends to the application
+// object. Returns WXK_APP_SESSION_VETO, WXK_APP_SESSION_HANDLED, both, or 0 to leave the event
+// to wxWidgets' own handler.
+typedef uint8_t (*wxk_AppSessionCallback)(int32_t kind, uint8_t canVeto, uint8_t loggingOff);
+WXK_FUNCTION(void) wxk_App_SetSessionCallback(wxk_AppSessionCallback callback) WXK_NOEXCEPT;
+
 #define WXK_APP_NAME 0
 #define WXK_APP_DISPLAY_NAME 1
 #define WXK_APP_VENDOR_NAME 2

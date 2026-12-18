@@ -38,6 +38,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void AppSetAutomaticTabbing(byte enable);
 
+	[LibraryImport(Library, EntryPoint = "wxk_App_SetSessionCallback")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void AppSetSessionCallback(delegate* unmanaged[Cdecl]<int, byte, byte, byte> callback);
+
 	[LibraryImport(Library, EntryPoint = "wxk_App_SetName")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void AppSetName(int kind, char* name, nuint nameLength);
