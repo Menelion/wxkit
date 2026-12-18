@@ -132,6 +132,12 @@ public abstract unsafe class EvtHandler {
 		if (_slots is not null && _slots.TryGetValue((type.Value, id, lastId), out EventSlot? slot)) ((EventSlot<TEventArgs>)slot).Remove(sender ?? this, handler);
 	}
 
+	// For an object whose handlers are bound here, such as a menu item, once it is gone.
+	internal void RemoveHandlersFrom(object sender) {
+		if (_slots is null) return;
+		foreach (EventSlot slot in _slots.Values) slot.RemoveAll(sender);
+	}
+
 	internal void OnNativeDestroyed(bool raise = true) {
 		_native = null;
 		_slots = null;
@@ -164,6 +170,8 @@ public abstract unsafe class EvtHandler {
 
 	private abstract class EventSlot {
 		public abstract void Dispatch(WxkEvent* native);
+
+		public abstract void RemoveAll(object sender);
 	}
 
 	private sealed class EventSlot<TEventArgs>(EventType<TEventArgs> type, EvtHandler receiver) : EventSlot where TEventArgs : NativeEventArgs {
@@ -178,6 +186,8 @@ public abstract unsafe class EvtHandler {
 				return;
 			}
 		}
+
+		public override void RemoveAll(object sender) => _handlers = Array.FindAll(_handlers, entry => entry.Sender != sender);
 
 		public override void Dispatch(WxkEvent* native) {
 			(object Sender, EventHandler<TEventArgs> Handler)[] handlers = _handlers;

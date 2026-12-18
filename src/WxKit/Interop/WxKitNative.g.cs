@@ -5535,6 +5535,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkMenuItem* MenuAppendSubMenu(WxkMenu* self, WxkMenu* submenu, char* text, nuint textLength, char* help, nuint helpLength);
 
+	[LibraryImport(Library, EntryPoint = "wxk_Menu_Delete")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte MenuDelete(WxkMenu* self, WxkMenuItem* item);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Menu_Destroy")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte MenuDestroy(WxkMenu* self, WxkMenuItem* item);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Menu_FindItem")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkMenuItem* MenuFindItem(WxkMenu* self, int id);
@@ -5546,6 +5554,18 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_Menu_GetMenuItemCount")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial nuint MenuGetMenuItemCount(WxkMenu* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Menu_Insert_SizeTIntStringStringMenuItemKind")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkMenuItem* MenuInsertSizeTIntStringStringMenuItemKind(WxkMenu* self, nuint position, int id, char* item, nuint itemLength, char* helpString, nuint helpStringLength, int kind);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Menu_Insert_SizeTIntStringMenuString")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkMenuItem* MenuInsertSizeTIntStringMenuString(WxkMenu* self, nuint position, int id, char* text, nuint textLength, WxkMenu* submenu, char* help, nuint helpLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Menu_InsertSeparator")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkMenuItem* MenuInsertSeparator(WxkMenu* self, nuint position);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Menu_GetParent")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

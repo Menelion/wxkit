@@ -4,9 +4,13 @@ internal static class Windows {
 	public static void Apply(Binding.Tweaks tweaks) {
 		// Hand-written, since they track ownership or need the shim's own helpers.
 		tweaks.Class("wxEvtHandler").Handwritten();
-		tweaks.Class("wxMenu").Handwritten().Wrappable().Internal("wxMenu", "Append", "AppendSeparator", "AppendSubMenu", "GetParent", "IsAttached", "GetMenuItemCount", "FindItemByPosition", "FindItem")
-			// Items can share an id, so the shim's own FindItem gives the item.
-			.IgnoreOverload("FindItem", "itemString", "const wxString &");
+		tweaks.Class("wxMenu").Handwritten().Wrappable().Internal("wxMenu", "Append", "AppendSeparator", "AppendSubMenu", "Insert", "InsertSeparator", "Delete", "Destroy", "GetParent", "IsAttached", "GetMenuItemCount", "FindItemByPosition", "FindItem")
+			// Items can share an id, so the shim's own FindItem gives the item, and an item is deleted by itself.
+			.IgnoreOverload("FindItem", "itemString", "const wxString &")
+			.IgnoreOverload("Delete", "id", "int")
+			.IgnoreOverload("Destroy", "id", "int")
+			// Nothing gives an item that isn't on a menu.
+			.IgnoreOverload("Insert", "menuItem", "wxMenuItem *");
 		tweaks.Class("wxMenuItem").Handwritten().Internal("GetId", "Enable", "IsEnabled", "Check", "IsChecked", "GetItemLabel", "SetItemLabel", "GetHelp", "SetHelp", "GetKind", "IsCheckable", "IsRadio", "IsSeparator", "GetSubMenu", "GetMenu");
 		const string scrolling = " The event's Orientation says which scroll bar. Which scrolling sends it depends on the platform. On Windows, a native control that scrolls itself, such as a multi-line TextCtrl, sends it only when its scroll bar is used, by the user or by ScrollLines and ScrollPages, not when the keyboard, the mouse wheel, ShowPosition, or the control's own messages scroll it, and a handler must call Skip for the control to scroll. On Linux, a multi-line TextCtrl never sends it, however it scrolls, and a ScrolledWindow's scroll bar sends the line, page, and thumb events as it moves, as the user uses it, the mouse wheel turns, or ScrollLines or ScrollPages scroll it, but not for Scroll. A handler that doesn't call Skip keeps a ScrolledWindow from scrolling, though on Linux its scroll bar moves anyway. On macOS, a multi-line TextCtrl doesn't send it for ScrollLines, ScrollPages, or AppendText, and a ScrolledWindow doesn't for ScrollLines.";
 		static string Keyboard(string keys) => $" A ScrolledWindow sends it itself, on every platform, as {keys} scrolls it, with a Position of 0.";

@@ -3590,9 +3590,16 @@ sealed class WxKit.Menu : EvtHandler, IDisposable
     MenuItem Append(int id, string text = "", string help = "", MenuItemKind kind = MenuItemKind.Normal)
     MenuItem AppendSeparator()
     MenuItem AppendSubMenu(Menu submenu, string text, string help = "")
+    MenuItem Insert(int position, int id, string text = "", string help = "", MenuItemKind kind = MenuItemKind.Normal)
+    MenuItem InsertSeparator(int position)
+    MenuItem InsertSubMenu(int position, Menu submenu, string text, string help = "")
+    MenuItem Prepend(int id, string text = "", string help = "", MenuItemKind kind = MenuItemKind.Normal)
+    MenuItem PrependSeparator()
     MenuItem? FindItem(int id)
     MenuItem? FindItem(string label)
     int ItemCount { get; }
+    void Delete(MenuItem item)
+    void Destroy(MenuItem item)
     void Dispose()
 class WxKit.MenuBar : Window
     Frame? Frame { get; }
