@@ -135,7 +135,6 @@ public class ApplicationTests {
 			Assert.Equal(2, Application.HandleSession(0, true, false));
 			Assert.Equal(0, Application.HandleSession(1, false, true));
 			Assert.Equal(["ending True True True", "vetoed False", "ending True False True", "vetoed True", "ending True False True", "vetoed True", "ending True False True", "vetoed False", "ended True True"], seen);
-			// Veto throws when the session can't be kept from ending, and the exception is reported.
 			seen.Clear();
 			takeBack = false;
 			Assert.Equal(0, Application.HandleSession(0, false, false));

@@ -112,10 +112,10 @@ internal static partial class Win32 {
 	public static void Resume(Window window) => SendMessage(window.NativeHandle, 0x0218, 7, 0);
 
 	// WM_QUERYENDSESSION, to this window alone, with ENDSESSION_LOGOFF when signing out. Returns whether it may end.
-	public static bool QueryEndSession(Window window, bool loggingOff) => SendMessage(window.NativeHandle, 0x0011, 0, loggingOff ? (nint)0x80000000u : 0) != 0;
+	public static bool QueryEndSession(Window window, bool loggingOff) => SendMessage(window.NativeHandle, 0x0011, 0, loggingOff ? unchecked((nint)0x80000000u) : 0) != 0;
 
 	// WM_ENDSESSION, to this window alone, saying whether the session ends.
-	public static void EndSession(Window window, bool ending, bool loggingOff) => SendMessage(window.NativeHandle, 0x0016, ending ? 1 : 0, loggingOff ? (nint)0x80000000u : 0);
+	public static void EndSession(Window window, bool ending, bool loggingOff) => SendMessage(window.NativeHandle, 0x0016, ending ? 1 : 0, loggingOff ? unchecked((nint)0x80000000u) : 0);
 
 	// WM_DISPLAYCHANGE, with the bits per pixel, and the width below the height.
 	public static void ChangeDisplay(Window window, int width, int height) => SendMessage(window.NativeHandle, 0x007E, 32, (nint)(((uint)height << 16) | (uint)width));
@@ -179,10 +179,7 @@ internal static partial class Win32 {
 	[LibraryImport("user32.dll", EntryPoint = "SendMessageW")]
 	private static partial nint SendMessage(nint window, uint message, nint wParam, ref NativeRect lParam);
 
-	// The system's drag loop is modal and needs the mouse, so this drops what the clipboard holds as
-	// the end of a drag from another application does, through the IDropTarget a rich text control
-	// registers with OLE, which OLE keeps in a window property Windows doesn't document. It returns
-	// the drop's effect, DROPEFFECT_NONE (0) when the control refuses the data.
+	// The drag loop is modal and needs the mouse, so this calls the IDropTarget OLE keeps in an undocumented window property.
 	public static unsafe int DropClipboardOn(TextCtrl text) {
 		nint target = GetProp(text.NativeHandle, "OleDropTargetInterface");
 		if (target == 0) throw new InvalidOperationException("The control has no OLE drop target.");

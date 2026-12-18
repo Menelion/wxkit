@@ -194,8 +194,6 @@ public:
 #endif
 
 private:
-	// wxWidgets' own handlers close the windows, or clean up and end the process, unless .NET
-	// vetoes or handles the event.
 	void OnSession(wxCloseEvent& event) {
 		if (sessionCallback == nullptr) {
 			event.Skip();

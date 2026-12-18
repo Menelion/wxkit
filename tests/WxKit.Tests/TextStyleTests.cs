@@ -392,7 +392,6 @@ public class TextStyleTests {
 		Assert.False(new TextCtrl(frame, "a\tb").SetDefaultTabInterval(10));
 	});
 
-	// "bold" in bold, as rich text, as a word processor puts it on the clipboard along with its plain text.
 	private static readonly DataFormat RichTextFormat = DataFormat.Named("Rich Text Format");
 	private static readonly byte[] BoldRichText = System.Text.Encoding.ASCII.GetBytes(@"{\rtf1\ansi\b bold\b0}");
 
@@ -409,7 +408,6 @@ public class TextStyleTests {
 		Copy(content);
 	}
 
-	// A paste or a drop finds nothing while another application has the clipboard open.
 	private static async Task WaitForTheClipboard() {
 		try {
 			await Gui.WaitUntil(() => Win32.ClipboardIsFree, TimeSpan.FromSeconds(2));

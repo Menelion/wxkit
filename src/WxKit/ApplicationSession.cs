@@ -62,7 +62,6 @@ public unsafe partial class Application {
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
 	private static byte OnSession(int kind, byte canVeto, byte loggingOff) => HandleSession(kind, canVeto != 0, loggingOff != 0);
 
-	// The flags tell the shim whether to veto, and whether to leave out wxWidgets' own handler.
 	internal static byte HandleSession(int kind, bool canVeto, bool loggingOff) {
 		if (kind == QueryEndSessionKind) {
 			SessionEndingEventArgs ending = new(canVeto, loggingOff);
