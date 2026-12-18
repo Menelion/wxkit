@@ -15,6 +15,7 @@ Fixes WxKit applies to the wxWidgets it pins, `v3.4.0`, until a wxWidgets releas
 - `27562-msw-textctrl-align-rich.patch` aligns a wxMSW rich text control without recreating it, which lost its focus, selection, and styles.
 - `27563-msw-native-accessible-name.patch` names a wxMSW control that has an accessible object of its own, such as a rich text control, a hyperlink, or a calendar, through MSAA's dynamic annotation, so the name no longer replaces that object, which lost a rich text control's role and value and the others' children.
 - `27564-msw-richedit-modified.patch` keeps a wxMSW rich text control from reporting itself modified when it's created, or when its font or text color is set, and a wxGTK multi-line one when its font is set.
+- `27565-msw-richedit-text-limit.patch` keeps a wxMSW multi-line text control from losing the character typed when it holds 32,767 characters.
 - `27566-msw-tooltip-delays.patch` keeps the tooltip autopop and reshow delays wxMSW is given before any window has a tooltip.
 - `27569-msw-richedit-getrange.patch` makes `GetRange()` of a wxMSW rich text control read only the range, rather than allocating room for the whole text and going through all of it for its length.
 
