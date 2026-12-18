@@ -3,8 +3,7 @@ $root = Split-Path $PSScriptRoot -Parent
 $wxWidgets = Join-Path $root "native/wxWidgets"
 $patches = Get-ChildItem (Join-Path $root "native/patches/wxWidgets") -Filter *.patch | Sort-Object Name
 # Copies of the patches applied, as a patch may not reverse on its own once a later one changes the lines next to it.
-$applied = git -C $wxWidgets rev-parse --path-format=absolute --git-path wxkit-patches
-if ($LASTEXITCODE -ne 0) { throw "native/wxWidgets is not a git checkout." }
+$applied = Join-Path $wxWidgets ".wxkit-patches"
 if (Test-Path $applied) {
 	$copies = Get-ChildItem $applied -Filter *.patch | Sort-Object Name
 	$want = $patches | ForEach-Object { "$($_.Name) $((Get-FileHash $_.FullName).Hash)" }
