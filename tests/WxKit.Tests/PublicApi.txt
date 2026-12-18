@@ -9381,6 +9381,7 @@ class WxKit.TreeCtrl : Control
     Color? GetItemBackgroundColor(TreeItemId item)
     Color? GetItemTextColor(TreeItemId item)
     Font? GetItemFont(TreeItemId item)
+    IReadOnlyList<TreeItemId> GetChildren(TreeItemId item)
     IReadOnlyList<TreeItemId> Selections { get; }
     TextCtrl? EditControl { get; }
     TextCtrl? EditLabel(TreeItemId item)
