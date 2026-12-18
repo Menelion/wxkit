@@ -5659,6 +5659,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* MenuItemGetItemLabel(WxkMenuItem* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_MenuItem_GetKind")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int MenuItemGetKind(WxkMenuItem* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_MenuItem_GetMenu")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkMenu* MenuItemGetMenu(WxkMenuItem* self);
@@ -5667,6 +5671,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkMenu* MenuItemGetSubMenu(WxkMenuItem* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_MenuItem_IsCheckable")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte MenuItemIsCheckable(WxkMenuItem* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_MenuItem_IsChecked")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte MenuItemIsChecked(WxkMenuItem* self);
@@ -5674,6 +5682,10 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_MenuItem_IsEnabled")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte MenuItemIsEnabled(WxkMenuItem* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_MenuItem_IsRadio")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte MenuItemIsRadio(WxkMenuItem* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_MenuItem_IsSeparator")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
