@@ -22,8 +22,15 @@ WXK_FUNCTION(uint8_t) wxk_DataViewCtrl_DeleteColumn(wxk_Window* view, wxk_DataVi
 		auto* control = static_cast<wxDataViewCtrl*>(wxk::Unwrap(view));
 		wxDataViewColumn* deleted = wxk::Unwrap(column);
 		if (!control->DeleteColumn(deleted)) return 0;
-		// The control would otherwise keep the deleted column as its expander.
-		if (control->GetExpanderColumn() == deleted) control->SetExpanderColumn(nullptr);
+		// The control would otherwise keep the deleted column as its expander, so the first column,
+		// which is the default, takes its place. wxGTK can't take none, so with no column left it
+		// keeps the deleted one, which only GetExpanderColumn gives.
+		if (control->GetExpanderColumn() == deleted) {
+			if (control->GetColumnCount() > 0) control->SetExpanderColumn(control->GetColumn(0));
+#ifndef __WXGTK__
+			else control->SetExpanderColumn(nullptr);
+#endif
+		}
 #ifdef wxHAS_GENERIC_DATAVIEWCTRL
 		// The generic control drops the column without deleting it, where wxGTK and wxOSX delete it.
 		delete deleted;
