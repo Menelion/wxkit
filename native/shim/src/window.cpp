@@ -37,3 +37,15 @@ WXK_FUNCTION(wxk_Sizer*) wxk_Dialog_CreateStdDialogButtonSizer(wxk_Window* dialo
 		return wxk::Wrap(created);
 	});
 }
+
+// Can't throw: it reads a member.
+WXK_FUNCTION(wxk_Sizer*) wxk_Window_GetContainingSizer(wxk_Window* window) noexcept {
+	return wxk::Wrap(Unwrap(window)->GetContainingSizer());
+}
+
+WXK_FUNCTION(wxk_Sizer*) wxk_Sizer_GetItemSizer(wxk_Sizer* sizer, size_t index) noexcept {
+	return Guard<wxk_Sizer*>(nullptr, [&] {
+		wxSizerItem* item = Unwrap(sizer)->GetItem(index);
+		return wxk::Wrap(item != nullptr ? item->GetSizer() : nullptr);
+	});
+}
