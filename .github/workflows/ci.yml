@@ -123,6 +123,13 @@ jobs:
         shell: bash
         run: find native/shim -type f -exec touch -t 200001010000 {} +
 
+      # A build restored from another key's shim sources can keep its objects: MSBuild once linked
+      # wxkitnative.dll from master's, without the branch's change. The shim builds in a minute.
+      - name: Discard the shim's objects from other sources
+        if: steps.native-cache.outputs.cache-hit != 'true' && steps.native-cache.outputs.cache-matched-key != ''
+        shell: bash
+        run: find artifacts/native-build/${{ matrix.runtime }} -maxdepth 2 -type d -name 'wxkit*.dir' -prune -exec rm -rf {} +
+
       - name: Build wxWidgets and the shim
         shell: pwsh
         run: ./scripts/build-native.ps1 -Runtimes ${{ matrix.runtime }}
@@ -245,6 +252,11 @@ jobs:
       - name: Date the shim's sources
         if: steps.sanitize-cache.outputs.cache-hit == 'true'
         run: find native/shim -type f -exec touch -t 200001010000 {} +
+
+      - name: Discard the shim's objects from other sources
+        if: steps.sanitize-cache.outputs.cache-hit != 'true' && steps.sanitize-cache.outputs.cache-matched-key != ''
+        shell: bash
+        run: find artifacts/native-build/linux-x64-sanitize -maxdepth 2 -type d -name 'wxkit*.dir' -prune -exec rm -rf {} +
 
       - name: Test with sanitizers
         shell: pwsh

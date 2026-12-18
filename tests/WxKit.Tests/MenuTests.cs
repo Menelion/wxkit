@@ -228,6 +228,124 @@ public class MenuTests {
 	});
 
 	[Fact]
+	public Task InsertsAndPrependsItems() => Gui.WithFrame(frame => {
+		Menu window = new();
+		MenuItem second = window.Append(StandardId.Any, "&2 two.txt");
+		MenuItem first = window.Insert(0, StandardId.Any, "&1 one.txt", "Shows one.txt");
+		MenuItem last = window.Insert(2, StandardId.Any, "&3 three.txt", kind: MenuItemKind.Radio);
+		MenuItem line = window.InsertSeparator(0);
+		MenuItem tile = window.Prepend(StandardId.Any, "&Tile");
+		MenuItem top = window.PrependSeparator();
+		Menu layouts = new();
+		layouts.Append(StandardId.Any, "&Two columns");
+		MenuItem submenu = window.InsertSubMenu(2, layouts, "&Layouts");
+		Assert.Equal([top, tile, submenu, line, first, second, last], window.Items);
+		Assert.Equal("&1 one.txt", first.Label);
+		Assert.Equal("Shows one.txt", first.Help);
+		Assert.True(line.IsSeparator && top.IsSeparator);
+		Assert.Same(layouts, submenu.SubMenu);
+		Assert.Same(window, submenu.Menu);
+		Assert.Throws<ArgumentOutOfRangeException>(() => window.Insert(-1, StandardId.Any, "&Before"));
+		Assert.Throws<ArgumentOutOfRangeException>(() => window.Insert(window.ItemCount + 1, StandardId.Any, "&After"));
+		Assert.Throws<ArgumentOutOfRangeException>(() => window.InsertSeparator(window.ItemCount + 1));
+		Assert.Throws<InvalidOperationException>(() => window.InsertSubMenu(0, layouts, "&Again"));
+		Assert.Throws<ArgumentException>(() => layouts.InsertSubMenu(0, window, "&Itself"));
+		MenuBar bar = new();
+		bar.Append(window, "&Files");
+		frame.MenuBar = bar;
+		MenuItem appended = window.Insert(window.ItemCount, StandardId.Any, "&4 four.txt");
+		Assert.Same(appended, window.Items[^1]);
+		Assert.Same(appended, bar.FindItem(appended.Id));
+	});
+
+	[Fact]
+	public Task DeletesAndDestroysItems() => Gui.WithFrame(frame => {
+		Menu window = new();
+		MenuItem one = window.Append(StandardId.Any, "&1 one.txt");
+		MenuItem two = window.Append(StandardId.Any, "&2 two.txt");
+		Menu kept = new();
+		kept.Append(StandardId.Any, "&Kept");
+		MenuItem keptItem = window.AppendSubMenu(kept, "&Kept");
+		Menu dropped = new();
+		dropped.Append(StandardId.Any, "&Dropped");
+		MenuItem droppedItem = window.AppendSubMenu(dropped, "&Dropped");
+		MenuBar bar = new();
+		bar.Append(window, "&Files");
+		frame.MenuBar = bar;
+		int disposed = 0;
+		dropped.Disposed += (_, _) => disposed++;
+		window.Delete(one);
+		Assert.Equal([two, keptItem, droppedItem], window.Items);
+		Assert.Null(window.FindItem(one.Id));
+		Assert.Null(bar.FindItem(one.Id));
+		Assert.Throws<ObjectDisposedException>(() => one.Label);
+		Assert.Throws<ObjectDisposedException>(() => window.Delete(one));
+		Assert.Throws<ArgumentException>(() => kept.Delete(two));
+		Assert.Throws<ArgumentNullException>(() => window.Delete(null!));
+		// Delete leaves the submenu, which is then the application's.
+		window.Delete(keptItem);
+		Assert.False(kept.IsDisposed);
+		Menu other = new();
+		other.AppendSubMenu(kept, "&Kept");
+		other.Dispose();
+		Assert.True(kept.IsDisposed);
+		// Destroy frees the submenu with the item.
+		window.Destroy(droppedItem);
+		Assert.True(dropped.IsDisposed);
+		Assert.Equal(1, disposed);
+		Assert.Equal([two], window.Items);
+		MenuItem again = window.Append(StandardId.Any, "&3 three.txt");
+		Assert.Equal([two, again], window.Items);
+	});
+
+	[Fact]
+	public Task LetsGoOfADeletedItemsClickHandlers() => Gui.WithFrame(frame => {
+		if (!OperatingSystem.IsWindows()) return;
+		Menu window = new();
+		MenuItem old = window.Append(6300, "&1 one.txt");
+		int oldClicks = 0;
+		old.Click += (_, _) => oldClicks++;
+		MenuBar bar = new();
+		bar.Append(window, "&Files");
+		frame.MenuBar = bar;
+		Win32.ChooseMenuItem(frame, old);
+		Assert.Equal(1, oldClicks);
+		window.Delete(old);
+		// An application that numbers its items gives the next one the same id.
+		MenuItem next = window.Append(6300, "&1 two.txt");
+		int nextClicks = 0;
+		next.Click += (_, _) => nextClicks++;
+		Win32.ChooseMenuItem(frame, next);
+		Assert.Equal((1, 1), (oldClicks, nextClicks));
+	});
+
+	[Fact]
+	public Task StopsAnsweringTheShortcutOfADeletedItemOnWindows() => Gui.WithFrame(async frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Posts the key to wxMSW's message loop; InputTests simulates it everywhere.");
+		const int F5 = 0x74;
+		const int F6 = 0x75;
+		Menu menu = new();
+		int marked = 0;
+		int kept = 0;
+		MenuItem mark = menu.Append(StandardId.Any, "&Mark\tF5");
+		// On the frame, which the command reaches whether or not the item is still there to handle it.
+		frame.Bind(EventType.MenuItemClick, mark.Id, (_, _) => marked++);
+		MenuBar bar = new();
+		bar.Append(menu, "&Edit");
+		frame.MenuBar = bar;
+		TextCtrl text = new(frame);
+		Win32.PostKeyDown(text, F5);
+		await Gui.WaitUntil(() => marked == 1);
+		menu.Delete(mark);
+		menu.Insert(0, StandardId.Any, "&Keep\tF6").Click += (_, _) => kept++;
+		Win32.PostKeyDown(text, F5);
+		Win32.PostKeyDown(text, F6);
+		// Once the inserted item's key has arrived, the deleted one's, posted before it, has been handled.
+		await Gui.WaitUntil(() => kept == 1);
+		Assert.Equal(1, marked);
+	});
+
+	[Fact]
 	public Task GivesTheMenuBarToItsFrame() => Gui.Run(async () => {
 		Frame frame = new(null, "Menus");
 		Menu menu = new();

@@ -31,6 +31,11 @@ internal static partial class Win32 {
 	// WM_KEYDOWN, whose key code for a letter is its upper case.
 	public static void PressKey(Window window, char key) => SendMessage(window.NativeHandle, 0x0100, key, 0);
 
+	// WM_KEYDOWN through the message queue, where wxWidgets gives a frame's accelerators a key before its window.
+	public static void PostKeyDown(Window window, int virtualKey) {
+		if (PostMessage(window.NativeHandle, 0x0100, virtualKey, 1) == 0) throw new InvalidOperationException("PostMessage failed.");
+	}
+
 	// WM_CHAR, as a typed character reaches the control.
 	public static void TypeCharacter(Window window, char character) => SendMessage(window.NativeHandle, 0x0102, character, 1);
 
@@ -124,6 +129,9 @@ internal static partial class Win32 {
 
 	[LibraryImport("user32.dll", EntryPoint = "SendMessageW")]
 	private static partial nint SendMessage(nint window, uint message, nint wParam, nint lParam);
+
+	[LibraryImport("user32.dll", EntryPoint = "PostMessageW")]
+	private static partial int PostMessage(nint window, uint message, nint wParam, nint lParam);
 
 	[LibraryImport("user32.dll", EntryPoint = "GetWindowLongPtrW")]
 	private static partial nint GetWindowLongPtr(nint window, int index);

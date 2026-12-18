@@ -38,6 +38,14 @@ WXK_FUNCTION(wxk_MenuItem*) wxk_Menu_AppendSubMenu(wxk_Menu* self, wxk_Menu* sub
 	return wxk::Guard<wxk_MenuItem*>(nullptr, [&]() -> wxk_MenuItem* { return wxk::Wrap(static_cast<wxMenuItem*>(static_cast<wxMenu*>(wxk::Unwrap(self))->AppendSubMenu(static_cast<wxMenu*>(wxk::Unwrap(submenu)), wxk::FromUtf16(text, textLength), wxk::FromUtf16(help, helpLength)))); });
 }
 
+WXK_FUNCTION(uint8_t) wxk_Menu_Delete(wxk_Menu* self, wxk_MenuItem* item) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxMenu*>(wxk::Unwrap(self))->Delete(static_cast<wxMenuItem*>(wxk::Unwrap(item)))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_Menu_Destroy(wxk_Menu* self, wxk_MenuItem* item) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxMenu*>(wxk::Unwrap(self))->Destroy(static_cast<wxMenuItem*>(wxk::Unwrap(item)))) ? 1 : 0; });
+}
+
 WXK_FUNCTION(wxk_MenuItem*) wxk_Menu_FindItem(wxk_Menu* self, int32_t id) noexcept {
 	return wxk::Guard<wxk_MenuItem*>(nullptr, [&]() -> wxk_MenuItem* { return wxk::Wrap(static_cast<wxMenuItem*>(static_cast<wxMenu*>(wxk::Unwrap(self))->FindItem(static_cast<int>(id)))); });
 }
@@ -48,6 +56,18 @@ WXK_FUNCTION(wxk_MenuItem*) wxk_Menu_FindItemByPosition(wxk_Menu* self, size_t p
 
 WXK_FUNCTION(size_t) wxk_Menu_GetMenuItemCount(wxk_Menu* self) noexcept {
 	return wxk::Guard<size_t>(0, [&]() -> size_t { return static_cast<size_t>(static_cast<wxMenu*>(wxk::Unwrap(self))->GetMenuItemCount()); });
+}
+
+WXK_FUNCTION(wxk_MenuItem*) wxk_Menu_Insert_SizeTIntStringStringMenuItemKind(wxk_Menu* self, size_t position, int32_t id, const char16_t* item, size_t itemLength, const char16_t* helpString, size_t helpStringLength, int32_t kind) noexcept {
+	return wxk::Guard<wxk_MenuItem*>(nullptr, [&]() -> wxk_MenuItem* { return wxk::Wrap(static_cast<wxMenuItem*>(static_cast<wxMenu*>(wxk::Unwrap(self))->Insert(position, static_cast<int>(id), wxk::FromUtf16(item, itemLength), wxk::FromUtf16(helpString, helpStringLength), static_cast<wxItemKind>(kind)))); });
+}
+
+WXK_FUNCTION(wxk_MenuItem*) wxk_Menu_Insert_SizeTIntStringMenuString(wxk_Menu* self, size_t position, int32_t id, const char16_t* text, size_t textLength, wxk_Menu* submenu, const char16_t* help, size_t helpLength) noexcept {
+	return wxk::Guard<wxk_MenuItem*>(nullptr, [&]() -> wxk_MenuItem* { return wxk::Wrap(static_cast<wxMenuItem*>(static_cast<wxMenu*>(wxk::Unwrap(self))->Insert(position, static_cast<int>(id), wxk::FromUtf16(text, textLength), static_cast<wxMenu*>(wxk::Unwrap(submenu)), wxk::FromUtf16(help, helpLength)))); });
+}
+
+WXK_FUNCTION(wxk_MenuItem*) wxk_Menu_InsertSeparator(wxk_Menu* self, size_t position) noexcept {
+	return wxk::Guard<wxk_MenuItem*>(nullptr, [&]() -> wxk_MenuItem* { return wxk::Wrap(static_cast<wxMenuItem*>(static_cast<wxMenu*>(wxk::Unwrap(self))->InsertSeparator(position))); });
 }
 
 WXK_FUNCTION(wxk_Menu*) wxk_Menu_GetParent(wxk_Menu* self) noexcept {

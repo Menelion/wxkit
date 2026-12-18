@@ -68,6 +68,35 @@ public partial class InputTests {
 	});
 
 	[Fact]
+	public Task StopsAnsweringTheShortcutOfADeletedMenuItem() => Gui.WithFrame(async frame => {
+		Menu menu = new();
+		int marked = 0;
+		int kept = 0;
+		MenuItem mark = menu.Append(6110, "&Mark\tCtrl+M");
+		// On the frame, which the command reaches whether or not the item is still there to handle it.
+		frame.Bind(EventType.MenuItemClick, 6110, (_, _) => marked++);
+		MenuBar menuBar = new();
+		menuBar.Append(menu, "&Edit");
+		frame.MenuBar = menuBar;
+		menu.Delete(mark);
+		menu.Insert(0, 6111, "&Keep\tCtrl+K").Click += (_, _) => kept++;
+		TextCtrl text = new(frame);
+		bool typed = false;
+		text.KeyDown += (_, e) => {
+			typed |= e.KeyCode == KeyCode.Right && e.Modifiers.HasFlag(KeyModifiers.Control);
+			e.Skip();
+		};
+		await Activate(frame, text);
+		Assert.True(UIActionSimulator.Char(KeyCode.Right, KeyModifiers.Control));
+		await Probe(() => typed);
+		Assert.True(UIActionSimulator.Char((KeyCode)'M', KeyModifiers.Control));
+		// The inserted item's shortcut comes after, so once it has arrived, Ctrl+M has been handled.
+		Assert.True(UIActionSimulator.Char((KeyCode)'K', KeyModifiers.Control));
+		await Gui.WaitUntil(() => kept == 1, Wait);
+		Assert.Equal(0, marked);
+	});
+
+	[Fact]
 	public Task SendsAnAcceleratorsMenuEvent() => Gui.WithFrame(async frame => {
 		int chosen = 0;
 		frame.Bind(EventType.MenuItemClick, 6200, (_, _) => chosen++);
