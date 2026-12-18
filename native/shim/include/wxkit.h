@@ -433,6 +433,28 @@ typedef void (*wxk_CompletionsCallback)(void* userdata, wxk_String* prefix, wxk_
 // completer, and calls onFree with userdata once it deletes it, even when this returns 0.
 WXK_FUNCTION(uint8_t) wxk_TextEntry_AutoCompleteWith(wxk_Window* entry, wxk_CompletionsCallback complete, wxk_Callback onFree, void* userdata) WXK_NOEXCEPT;
 
+// A wxDataViewCustomRenderer whose members call these with the userdata of its column, given to
+// wxk_DataViewCtrl_AddCustomColumn. Set them once, before adding a column.
+typedef uint8_t (*wxk_RenderCallback)(void* userdata, wxk_Object* dc, wxk_Rect cell, int32_t state);
+typedef wxk_Size (*wxk_RendererSizeCallback)(void* userdata);
+typedef wxk_String* (*wxk_RendererDescribeCallback)(void* userdata);
+// mouse is relative to the cell, and only set when byMouse is 1.
+typedef uint8_t (*wxk_RendererActivateCallback)(void* userdata, wxk_Rect cell, void* item, uint32_t column, uint8_t byMouse, wxk_Point mouse);
+typedef uint8_t (*wxk_RendererHasEditorCallback)(void* userdata);
+typedef wxk_Window* (*wxk_RendererCreateEditorCallback)(void* userdata, wxk_Window* parent, wxk_Rect cell, wxk_Variant* value);
+typedef uint8_t (*wxk_RendererEditorValueCallback)(void* userdata, wxk_Window* editor, wxk_Variant* value);
+WXK_FUNCTION(void) wxk_ManagedRenderer_SetCallbacks(wxk_RenderCallback render, wxk_RendererSizeCallback size, wxk_RendererDescribeCallback describe, wxk_RendererActivateCallback activate, wxk_RendererHasEditorCallback hasEditor, wxk_RendererCreateEditorCallback createEditor, wxk_RendererEditorValueCallback editorValue, wxk_Callback onFree) WXK_NOEXCEPT;
+// A renderer onFree gets userdata for once it's deleted. Hand it to wxk_DataViewCtrl_AddCustomColumn.
+WXK_FUNCTION(wxk_Object*) wxk_ManagedRenderer_new(void* userdata, int32_t mode) WXK_NOEXCEPT;
+// Appends, or prepends, a column whose cells renderer draws. The column owns the renderer, and this
+// deletes it when it returns null.
+WXK_FUNCTION(wxk_DataViewColumn*) wxk_DataViewCtrl_AddCustomColumn(wxk_Window* view, uint8_t prepend, const char16_t* label, size_t labelLength, wxk_Object* renderer, int32_t modelColumn, int32_t width, int32_t align, int32_t flags) WXK_NOEXCEPT;
+// Copies the value of the cell the renderer was last given.
+WXK_FUNCTION(void) wxk_ManagedRenderer_GetValue(wxk_Object* renderer, wxk_Variant* value) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ManagedRenderer_RenderText(wxk_Object* renderer, const char16_t* text, size_t textLength, int32_t xOffset, wxk_Rect cell, wxk_Object* dc, int32_t state) WXK_NOEXCEPT;
+// The style the model gave the cell, or 0 for none.
+WXK_FUNCTION(uint8_t) wxk_ManagedRenderer_GetStyle(wxk_Object* renderer, wxk_Colour* foreground, wxk_Colour* background, uint8_t* bold, uint8_t* italic, uint8_t* strikethrough) WXK_NOEXCEPT;
+
 // The item's children in order, through GetFirstChild and GetNextChild, whose cookie stays here.
 WXK_FUNCTION(wxk_Numbers*) wxk_TreeCtrl_GetChildren(wxk_Window* tree, wxk_ItemId item) WXK_NOEXCEPT;
 

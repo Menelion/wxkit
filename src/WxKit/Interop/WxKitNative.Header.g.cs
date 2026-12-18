@@ -490,6 +490,30 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte TextEntryAutoCompleteWith(WxkWindow* entry, delegate* unmanaged[Cdecl]<void*, WxkString*, WxkStringArray*, void> complete, delegate* unmanaged[Cdecl]<void*, void> onFree, void* userdata);
 
+	[LibraryImport(Library, EntryPoint = "wxk_ManagedRenderer_SetCallbacks")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void ManagedRendererSetCallbacks(delegate* unmanaged[Cdecl]<void*, WxkObject*, Rect, int, byte> render, delegate* unmanaged[Cdecl]<void*, Size> size, delegate* unmanaged[Cdecl]<void*, WxkString*> describe, delegate* unmanaged[Cdecl]<void*, Rect, void*, uint, byte, Point, byte> activate, delegate* unmanaged[Cdecl]<void*, byte> hasEditor, delegate* unmanaged[Cdecl]<void*, WxkWindow*, Rect, WxkVariant*, WxkWindow*> createEditor, delegate* unmanaged[Cdecl]<void*, WxkWindow*, WxkVariant*, byte> editorValue, delegate* unmanaged[Cdecl]<void*, void> onFree);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ManagedRenderer_new")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* ManagedRendererNew(void* userdata, int mode);
+
+	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_AddCustomColumn")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkDataViewColumn* DataViewCtrlAddCustomColumn(WxkWindow* view, byte prepend, char* label, nuint labelLength, WxkObject* renderer, int modelColumn, int width, int align, int flags);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ManagedRenderer_GetValue")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void ManagedRendererGetValue(WxkObject* renderer, WxkVariant* value);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ManagedRenderer_RenderText")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void ManagedRendererRenderText(WxkObject* renderer, char* text, nuint textLength, int xOffset, Rect cell, WxkObject* dc, int state);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ManagedRenderer_GetStyle")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte ManagedRendererGetStyle(WxkObject* renderer, WxkColor* foreground, WxkColor* background, byte* bold, byte* italic, byte* strikethrough);
+
 	[LibraryImport(Library, EntryPoint = "wxk_TreeCtrl_GetChildren")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkNumbers* TreeCtrlGetChildren(WxkWindow* tree, nint item);

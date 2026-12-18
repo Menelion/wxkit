@@ -34,6 +34,14 @@ internal static unsafe partial class Cocoa {
 		}
 	}
 
+	// The text VoiceOver reads for a cell of a data view's outline view, which is its value's description.
+	public static string? CellDescriptionOf(nint scrollView, long column, long row) {
+		nint outline = Send(scrollView, Selector("documentView"));
+		nint cell = SendColumnRow(outline, Selector("preparedCellAtColumn:row:"), column, row);
+		nint description = Send(Send(cell, Selector("objectValue")), Selector("description"));
+		return Marshal.PtrToStringUTF8(Send(description, Selector("UTF8String")));
+	}
+
 	private static bool FindApplicationMenuItem(string titleStart, out nint menu, out long index) {
 		menu = 0;
 		index = -1;
@@ -64,6 +72,9 @@ internal static unsafe partial class Cocoa {
 
 	[LibraryImport(ObjC, EntryPoint = "objc_msgSend")]
 	private static partial long SendLong(nint receiver, nint selector);
+
+	[LibraryImport(ObjC, EntryPoint = "objc_msgSend")]
+	private static partial nint SendColumnRow(nint receiver, nint selector, long column, long row);
 
 	[LibraryImport(ObjC, EntryPoint = "objc_msgSend")]
 	private static partial nint SendObject(nint receiver, nint selector, nint argument);

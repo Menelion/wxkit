@@ -103,6 +103,7 @@ set(WXK_SOURCES
 	src/menu.cpp
 	src/translations.cpp
 	src/completer.cpp
+	src/renderer.cpp
 	src/tree.cpp
 	src/secretstore.cpp
 	src/xrc.cpp

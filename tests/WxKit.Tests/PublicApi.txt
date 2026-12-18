@@ -1199,6 +1199,12 @@ enum WxKit.DataViewCellMode : int
     Activatable = 1
     Editable = 2
     Inert = 0
+[Flags] enum WxKit.DataViewCellRenderState : int
+    Disabled = 4
+    Focused = 8
+    Hot = 2
+    None = 0
+    Selected = 1
 sealed record WxKit.DataViewCellStyle : IEquatable<DataViewCellStyle>
     Color? BackgroundColor { get; init; }
     Color? ForegroundColor { get; init; }
@@ -1240,6 +1246,7 @@ sealed class WxKit.DataViewColumn
 class WxKit.DataViewCtrl : Control
     DataViewColumn? AppendBitmapColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
     DataViewColumn? AppendBitmapColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? AppendColumn(string label, DataViewCustomRenderer renderer, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
     DataViewColumn? AppendDateColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
     DataViewColumn? AppendDateColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
     DataViewColumn? AppendIconTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
@@ -1255,6 +1262,7 @@ class WxKit.DataViewCtrl : Control
     DataViewColumn? GetColumn(int position)
     DataViewColumn? PrependBitmapColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
     DataViewColumn? PrependBitmapColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn? PrependColumn(string label, DataViewCustomRenderer renderer, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
     DataViewColumn? PrependDateColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
     DataViewColumn? PrependDateColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
     DataViewColumn? PrependIconTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
@@ -1338,6 +1346,19 @@ class WxKit.DataViewCtrl : Control
     VerticalRules = 8
     VerticalScrollBar = -2147483648
     WantsChars = 262144
+abstract class WxKit.DataViewCustomRenderer
+    bool IsInColumn { get; }
+    protected DataViewCellStyle? CellStyle { get; }
+    protected DataViewCustomRenderer()
+    protected abstract Size GetSize()
+    protected abstract void Render(DC dc, Rect cell, DataViewCellRenderState state)
+    protected object? Value { get; }
+    protected virtual Control? CreateEditor(Window parent, Rect cell, object? value)
+    protected virtual bool ActivateCell(DataViewItem item, int column, Rect cell, Point? mousePosition)
+    protected virtual bool HasEditor { get; }
+    protected virtual bool TryGetEditorValue(Control editor, out object? value)
+    protected virtual string GetAccessibleDescription()
+    protected void RenderText(DC dc, string text, Rect cell, DataViewCellRenderState state, int xOffset = 0)
 class WxKit.DataViewEventArgs : NotifyEventArgs
     DataViewColumn? DataViewColumn { get; }
     DataViewItem Item { get; }
