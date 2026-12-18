@@ -1,5 +1,4 @@
 using System.Buffers.Binary;
-using System.Collections.Concurrent;
 using System.IO.Pipes;
 using System.Net.Sockets;
 using System.Runtime.InteropServices;
@@ -62,11 +61,19 @@ public sealed unsafe class SingleInstanceChecker : IDisposable {
 /// <remarks>
 /// <para>
 /// Call <see cref="Claim"/> at the start of Main, before <see cref="Application.Run(Action)"/>, with
-/// what this copy was started with. When another copy is running, it gets the message, and Claim
-/// returns null, so this copy can exit. Otherwise this copy is the first, and Claim returns the
-/// <see cref="SingleInstance"/> that hears the copies started after it. Subscribe to
-/// <see cref="MessageReceived"/> before Run, or in its start-up action. Messages that come before
-/// the application runs, or before there's a handler, wait for both.
+/// what this copy was started with. When another copy is running, Claim hands it the message, and
+/// returns null once that copy's GUI thread has taken it, so this copy can exit. Otherwise this copy
+/// is the first, and Claim returns the <see cref="SingleInstance"/> that hears the copies started
+/// after it. Subscribe to <see cref="MessageReceived"/> before Run, or in its start-up action.
+/// </para>
+/// <para>
+/// The first copy takes a message only when <see cref="MessageReceived"/> has a handler to raise, and
+/// until then the copy that sent it waits, so a message is never taken by a copy that can no longer
+/// act on it. Once <see cref="Application.Run(Action)"/> has returned, or once it is disposed, the
+/// first copy refuses messages, and the copy that sent one waits for it to let go of the name and
+/// becomes the first itself: its Claim returns a <see cref="SingleInstance"/>, so it runs on its own.
+/// Remove the handler once the application can no longer act on a message, such as when the window
+/// it opens files in closes, and messages wait and are then refused in the same way.
 /// </para>
 /// <para>
 /// The copies talk over a named pipe on Windows, and a Unix socket on Linux and macOS, in a folder
@@ -76,24 +83,37 @@ public sealed unsafe class SingleInstanceChecker : IDisposable {
 /// </para>
 /// </remarks>
 public sealed partial class SingleInstance : IDisposable {
-	// doorbell's wire format: little-endian 32-bit lengths and counts, UTF-8 strings.
+	// doorbell's wire format: little-endian 32-bit lengths and counts, UTF-8 strings, and a byte for
+	// the answer, 1 when the message was taken, 0 when it was refused.
 	internal const int MaxMessageBytes = 1 << 20;
-	private static readonly TimeSpan AnswerTimeout = TimeSpan.FromSeconds(5);
+	// How long the first copy keeps a message, from when the sender reaches it, for its GUI thread to
+	// take it, before it refuses it, and the sender tries again.
+	private static readonly TimeSpan HoldTimeout = TimeSpan.FromSeconds(5);
+	// Well past the hold, so a message is never taken after the sender has stopped waiting for the answer.
+	private static readonly TimeSpan AnswerTimeout = HoldTimeout + TimeSpan.FromSeconds(5);
+	// How long Claim keeps trying to hand a message over to a copy that refuses it or can't be reached.
+	private static readonly TimeSpan ClaimTimeout = TimeSpan.FromSeconds(15);
 	private static readonly TimeSpan ConnectTimeout = TimeSpan.FromSeconds(3);
+	private static readonly TimeSpan RetryDelay = TimeSpan.FromMilliseconds(100);
 	private readonly SingleInstanceChecker _checker;
 	private readonly CancellationTokenSource _closing = new();
-	private readonly ConcurrentQueue<IReadOnlyList<string>> _pending = new();
+	private readonly Queue<Delivery> _pending = new();
 	private readonly Lock _gate = new();
-	private readonly NamedPipeServerStream? _pipe;
+	private readonly string? _pipeName;
 	private readonly Socket? _socket;
 	private readonly string? _socketPath;
+	private NamedPipeServerStream? _listening;
+	private bool _refusing;
+	private int _refusals;
 	private EventHandler<SingleInstanceMessageEventArgs>? _messageReceived;
 
-	private SingleInstance(SingleInstanceChecker checker, NamedPipeServerStream? pipe, Socket? socket, string? socketPath) {
+	private SingleInstance(SingleInstanceChecker checker, string? pipeName, NamedPipeServerStream? pipe, Socket? socket, string? socketPath) {
 		_checker = checker;
-		_pipe = pipe;
+		_pipeName = pipeName;
+		_listening = pipe;
 		_socket = socket;
 		_socketPath = socketPath;
+		Application.Ended += RefuseWaiting;
 		// Read now: Dispose can dispose the source before the task starts.
 		CancellationToken closing = _closing.Token;
 		_ = Task.Run(() => ListenAsync(closing));
@@ -103,6 +123,12 @@ public sealed partial class SingleInstance : IDisposable {
 	/// A message from a copy started later, on the GUI thread. An empty one usually means it was
 	/// started with nothing to open, so bring the window to the front.
 	/// </summary>
+	/// <remarks>
+	/// The copy that sent the message waits until a handler takes it, and its
+	/// <see cref="Claim"/> returns null just before the handler is raised. Without a handler, it
+	/// waits a few seconds at a time and tries again, for up to 15 seconds; once
+	/// <see cref="Application.Run(Action)"/> returns, the messages still waiting are refused.
+	/// </remarks>
 	public event EventHandler<SingleInstanceMessageEventArgs>? MessageReceived {
 		add {
 			lock (_gate) _messageReceived += value;
@@ -112,6 +138,15 @@ public sealed partial class SingleInstance : IDisposable {
 			lock (_gate) _messageReceived -= value;
 		}
 	}
+
+	// For tests: the messages waiting for the GUI thread, and how many were refused.
+	internal int WaitingCount {
+		get {
+			lock (_gate) return _pending.Count(static delivery => delivery.IsWaiting);
+		}
+	}
+
+	internal int Refusals => Volatile.Read(ref _refusals);
 
 	/// <summary>
 	/// Finds out whether another copy of the application is running, and if one is, hands it a message.
@@ -124,9 +159,19 @@ public sealed partial class SingleInstance : IDisposable {
 	/// What this copy was started with, such as its arguments. Turn relative paths into full ones,
 	/// since the first copy can be running in another folder.
 	/// </param>
-	/// <returns>This copy's <see cref="SingleInstance"/> when it is the first, or null when another copy has the message.</returns>
+	/// <returns>
+	/// Null when another copy took the message, which it does on its GUI thread, just before it raises
+	/// <see cref="MessageReceived"/>, so this copy can exit. Otherwise this copy's
+	/// <see cref="SingleInstance"/>, since it is the first: either no other copy was running, or the
+	/// one that was refused the message, as it does once it is ending, and then let go of the name.
+	/// </returns>
 	/// <exception cref="ArgumentException">The name has other characters, or the message is over 1 MB.</exception>
-	/// <exception cref="IOException">Another copy is running, but did not answer in a few seconds.</exception>
+	/// <exception cref="IOException">
+	/// Another copy is running, but did not take the message, or could not be reached, for 15 seconds,
+	/// as when it is still starting, has no handler for <see cref="MessageReceived"/>, or its GUI thread
+	/// is busy, or it did not answer at all. The message was not handed over, unless the other copy
+	/// stopped answering after it took it, and this copy is not the first; tell the user, or exit.
+	/// </exception>
 	public static SingleInstance? Claim(string name, IEnumerable<string> message) {
 		ArgumentException.ThrowIfNullOrEmpty(name);
 		if (!name.All(static character => char.IsAsciiLetterOrDigit(character) || character is '.' or '-' or '_')) throw new ArgumentException("The name can only have letters, digits, periods, hyphens, and underscores.", nameof(name));
@@ -134,29 +179,41 @@ public sealed partial class SingleInstance : IDisposable {
 		string user = string.Concat(Environment.UserName.Select(static character => char.IsAsciiLetterOrDigit(character) || character is '.' or '-' or '_' ? character : '_'));
 		string id = $"{name}-{user}";
 		string? folder = OperatingSystem.IsWindows() ? null : PrivateFolder();
-		// Retry when the other copy exits between being found and being reached.
-		for (int attempt = 0; attempt < 3; attempt++) {
+		DateTime deadline = DateTime.UtcNow + ClaimTimeout;
+		bool refused = false;
+		// Try again when the other copy refuses the message, or exits between being found and being reached.
+		while (true) {
 			SingleInstanceChecker checker = new(id, folder);
 			if (!checker.IsAnotherRunning) {
 				try {
-					return OperatingSystem.IsWindows() ? new SingleInstance(checker, CreatePipe(id), null, null) : CreateSocket(checker, SocketPath(folder!, name));
+					return OperatingSystem.IsWindows() ? new SingleInstance(checker, id, CreatePipe(id, true), null, null) : CreateSocket(checker, SocketPath(folder!, name));
 				} catch {
 					checker.Dispose();
 					throw;
 				}
 			}
 			checker.Dispose();
-			bool delivered = OperatingSystem.IsWindows() ? DeliverToPipe(id, frame) : DeliverToSocket(SocketPath(folder!, name), frame);
-			if (delivered) return null;
+			HandOver handOver = OperatingSystem.IsWindows() ? DeliverToPipe(id, frame) : DeliverToSocket(SocketPath(folder!, name), frame);
+			if (handOver == HandOver.Taken) return null;
+			refused |= handOver == HandOver.Refused;
+			if (DateTime.UtcNow >= deadline) throw new IOException(refused ? $"Another copy of {name} is running, but did not take the message." : $"Another copy of {name} is running, but could not be reached.");
+			// A copy that is ending refuses at once, so give it a moment to let go of the name.
+			Thread.Sleep(RetryDelay);
 		}
-		throw new IOException($"Another copy of {name} is running, but could not be reached.");
 	}
 
-	/// <summary>Stops hearing other copies, and lets the next copy to start be the first.</summary>
+	/// <summary>
+	/// Refuses the messages still waiting, stops hearing other copies, and lets the next copy to start be the first.
+	/// </summary>
 	public void Dispose() {
 		if (_closing.IsCancellationRequested) return;
+		Application.Ended -= RefuseWaiting;
+		RefuseWaiting();
 		_closing.Cancel();
-		_pipe?.Dispose();
+		// The listener puts up a new instance only while not canceled, under the lock.
+		NamedPipeServerStream? listening;
+		lock (_gate) listening = _listening;
+		listening?.Dispose();
 		_socket?.Dispose();
 		if (_socketPath is not null) {
 			try {
@@ -209,11 +266,13 @@ public sealed partial class SingleInstance : IDisposable {
 		return bytes.IsEmpty ? parts : null;
 	}
 
-	// Only one pipe of a name can exist, so retry while an exiting copy still holds it.
-	private static NamedPipeServerStream CreatePipe(string id) {
+	// The first instance of the pipe fails while an exiting copy still holds one, so it retries. The
+	// others let senders reach the copy while earlier ones wait for its answer.
+	private static NamedPipeServerStream CreatePipe(string id, bool first) {
+		PipeOptions options = PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly | (first ? PipeOptions.FirstPipeInstance : PipeOptions.None);
 		for (int attempt = 0; ; attempt++) {
 			try {
-				return new NamedPipeServerStream(id, PipeDirection.InOut, 1, PipeTransmissionMode.Byte, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
+				return new NamedPipeServerStream(id, PipeDirection.InOut, NamedPipeServerStream.MaxAllowedServerInstances, PipeTransmissionMode.Byte, options);
 			} catch (Exception error) when (error is IOException or UnauthorizedAccessException && attempt < 20) {
 				Thread.Sleep(100);
 			}
@@ -227,7 +286,7 @@ public sealed partial class SingleInstance : IDisposable {
 		try {
 			socket.Bind(new UnixDomainSocketEndPoint(path));
 			socket.Listen();
-			return new SingleInstance(checker, null, socket, path);
+			return new SingleInstance(checker, null, null, socket, path);
 		} catch {
 			socket.Dispose();
 			throw;
@@ -255,24 +314,21 @@ public sealed partial class SingleInstance : IDisposable {
 		return folder;
 	}
 
-	private static bool DeliverToPipe(string id, byte[] frame) {
+	private static HandOver DeliverToPipe(string id, byte[] frame) {
 		// Windows only lets the foreground process raise a window, so pass that on to the first copy.
 		if (OperatingSystem.IsWindows()) _ = AllowSetForegroundWindow(-1);
 		using NamedPipeClientStream pipe = new(".", id, PipeDirection.InOut, PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly);
 		try {
 			pipe.Connect(ConnectTimeout);
-		} catch (TimeoutException) {
-			return false;
+		} catch (Exception error) when (error is TimeoutException or IOException) {
+			return HandOver.Unreachable;
 		}
-		Send(pipe, frame);
-		return true;
+		return Send(pipe, frame);
 	}
 
-	private static bool DeliverToSocket(string path, byte[] frame) {
+	private static HandOver DeliverToSocket(string path, byte[] frame) {
 		using NetworkStream? stream = Connect(path);
-		if (stream is null) return false;
-		Send(stream, frame);
-		return true;
+		return stream is null ? HandOver.Unreachable : Send(stream, frame);
 	}
 
 	// The stream owns the socket once made; until then it's disposed here.
@@ -297,13 +353,16 @@ public sealed partial class SingleInstance : IDisposable {
 		}
 	}
 
-	private static void Send(Stream stream, byte[] frame) {
+	// A connection closed without an answer is a refusal: the other copy answers before anything
+	// else once it takes a message, and closes it unanswered only if it ends, or the message was broken.
+	private static HandOver Send(Stream stream, byte[] frame) {
 		using CancellationTokenSource timeout = new(AnswerTimeout);
 		try {
-			Task<int> answer = SendAsync(stream, frame, timeout.Token);
-			if (answer.GetAwaiter().GetResult() != 1) throw new IOException("Another copy is running, but did not take the message.");
+			return SendAsync(stream, frame, timeout.Token).GetAwaiter().GetResult() == 1 ? HandOver.Taken : HandOver.Refused;
 		} catch (OperationCanceledException) {
 			throw new IOException("Another copy is running, but did not answer in time.");
+		} catch (IOException) {
+			return HandOver.Refused;
 		}
 	}
 
@@ -314,20 +373,15 @@ public sealed partial class SingleInstance : IDisposable {
 		return await stream.ReadAsync(answer, token).ConfigureAwait(false) == 1 ? answer[0] : 0;
 	}
 
+	// Each sender is served on its own, so one waiting for its answer doesn't hold up the others.
 	private async Task ListenAsync(CancellationToken closing) {
 		while (!closing.IsCancellationRequested) {
 			try {
-				if (_pipe is not null) {
-					await _pipe.WaitForConnectionAsync(closing).ConfigureAwait(false);
-					try {
-						await ReceiveAsync(_pipe, closing).ConfigureAwait(false);
-					} finally {
-						if (_pipe.IsConnected) _pipe.Disconnect();
-					}
+				if (_pipeName is not null) {
+					if (await AcceptPipeAsync(closing).ConfigureAwait(false) is NamedPipeServerStream pipe) _ = ServeAsync(pipe, closing);
 				} else {
 					Socket connection = await _socket!.AcceptAsync(closing).ConfigureAwait(false);
-					await using NetworkStream stream = new(connection, true);
-					await ReceiveAsync(stream, closing).ConfigureAwait(false);
+					_ = ServeAsync(new NetworkStream(connection, true), closing);
 				}
 			} catch (OperationCanceledException) when (closing.IsCancellationRequested) {
 				return;
@@ -339,36 +393,128 @@ public sealed partial class SingleInstance : IDisposable {
 		}
 	}
 
-	// The timeout keeps a silent connection from holding up the rest.
+	// Waits for a sender, and puts up another instance of the pipe for the next one. Returns null
+	// when there could be no other, after serving the sender on this one, which then waits again.
+	private async Task<NamedPipeServerStream?> AcceptPipeAsync(CancellationToken closing) {
+		NamedPipeServerStream pipe;
+		lock (_gate) pipe = _listening!;
+		try {
+			await pipe.WaitForConnectionAsync(closing).ConfigureAwait(false);
+		} catch (IOException) {
+			// A sender that went before it was accepted leaves the pipe to be reset.
+			try {
+				pipe.Disconnect();
+			} catch (Exception error) when (error is IOException or InvalidOperationException) {
+			}
+			throw;
+		}
+		NamedPipeServerStream next;
+		try {
+			next = CreatePipe(_pipeName!, false);
+		} catch (Exception error) when (error is IOException or UnauthorizedAccessException) {
+			try {
+				await ReceiveAsync(pipe, closing).ConfigureAwait(false);
+			} finally {
+				if (pipe.IsConnected) pipe.Disconnect();
+			}
+			return null;
+		}
+		lock (_gate) {
+			if (closing.IsCancellationRequested) {
+				next.Dispose();
+				pipe.Dispose();
+				return null;
+			}
+			_listening = next;
+		}
+		return pipe;
+	}
+
+	private async Task ServeAsync(Stream stream, CancellationToken closing) {
+		try {
+			await ReceiveAsync(stream, closing).ConfigureAwait(false);
+		} catch (Exception error) when (error is IOException or OperationCanceledException or ObjectDisposedException or InvalidOperationException) {
+			// A broken or silent sender is let go of.
+		} finally {
+			await stream.DisposeAsync().ConfigureAwait(false);
+		}
+	}
+
+	// The hold keeps a message no handler takes, or a silent sender, from waiting longer than the
+	// sender does for its answer.
 	private async Task ReceiveAsync(Stream stream, CancellationToken closing) {
-		using CancellationTokenSource timeout = CancellationTokenSource.CreateLinkedTokenSource(closing);
-		timeout.CancelAfter(AnswerTimeout);
+		using CancellationTokenSource hold = CancellationTokenSource.CreateLinkedTokenSource(closing);
+		hold.CancelAfter(HoldTimeout);
 		byte[] header = new byte[4];
-		await stream.ReadExactlyAsync(header, timeout.Token).ConfigureAwait(false);
+		await stream.ReadExactlyAsync(header, hold.Token).ConfigureAwait(false);
 		int length = BinaryPrimitives.ReadInt32LittleEndian(header);
 		if (length < 4 || length > MaxMessageBytes) return;
 		byte[] body = new byte[length];
-		await stream.ReadExactlyAsync(body, timeout.Token).ConfigureAwait(false);
+		await stream.ReadExactlyAsync(body, hold.Token).ConfigureAwait(false);
 		if (Decode(body) is not List<string> message) return;
-		await stream.WriteAsync(new byte[] { 1 }, timeout.Token).ConfigureAwait(false);
-		await stream.FlushAsync(timeout.Token).ConfigureAwait(false);
-		_pending.Enqueue(message);
-		RaisePendingLater();
+		Delivery delivery = new(message, stream);
+		bool refusing;
+		lock (_gate) {
+			refusing = _refusing;
+			if (!refusing) _pending.Enqueue(delivery);
+		}
+		if (refusing) Refuse(delivery);
+		else RaisePendingLater();
+		try {
+			await delivery.Answered.Task.WaitAsync(hold.Token).ConfigureAwait(false);
+		} catch (OperationCanceledException) {
+			Refuse(delivery);
+		}
+		// Taken on the GUI thread as the hold ran out, it's still being answered there.
+		await delivery.Answered.Task.ConfigureAwait(false);
+		// Disconnecting would throw away an answer the sender hasn't read yet.
+		if (OperatingSystem.IsWindows() && stream is PipeStream pipe) {
+			try {
+				pipe.WaitForPipeDrain();
+			} catch (IOException) {
+			}
+		}
+	}
+
+	// Once the application has ended, or this is disposed, nothing can take a message.
+	private void RefuseWaiting() {
+		Delivery[] waiting;
+		lock (_gate) {
+			_refusing = true;
+			waiting = [.. _pending];
+			_pending.Clear();
+		}
+		foreach (Delivery delivery in waiting) Refuse(delivery);
+	}
+
+	private void Refuse(Delivery delivery) {
+		if (delivery.TryRefuse()) Interlocked.Increment(ref _refusals);
 	}
 
 	private void RaisePendingLater() {
 		lock (_gate) {
-			if (_messageReceived is null || _pending.IsEmpty) return;
+			if (_messageReceived is null || _pending.Count == 0) return;
 		}
 		Application.PostWhenRunning(RaisePending);
 	}
 
+	// A message is taken, and its sender told so, only here, with a handler to raise it on.
 	private void RaisePending() {
 		while (true) {
 			EventHandler<SingleInstanceMessageEventArgs>? handler;
-			lock (_gate) handler = _messageReceived;
-			if (handler is null || !_pending.TryDequeue(out IReadOnlyList<string>? message)) return;
-			handler(this, new SingleInstanceMessageEventArgs(message));
+			Delivery? delivery;
+			lock (_gate) {
+				handler = _messageReceived;
+				if (handler is null || !_pending.TryDequeue(out delivery)) return;
+			}
+			if (!delivery.TryTake()) continue;
+			try {
+				handler(this, new SingleInstanceMessageEventArgs(delivery.Message));
+			} catch {
+				// The rest wait for a later call, rather than for another message.
+				RaisePendingLater();
+				throw;
+			}
 		}
 	}
 
@@ -376,6 +522,54 @@ public sealed partial class SingleInstance : IDisposable {
 	[SupportedOSPlatform("windows")]
 	[return: MarshalAs(UnmanagedType.Bool)]
 	private static partial bool AllowSetForegroundWindow(int processId);
+
+	// What came of handing a message to another copy.
+	private enum HandOver {
+		Taken,
+		Refused,
+		Unreachable
+	}
+
+	// A message and the connection its answer goes back on. Whoever takes or refuses it first answers,
+	// and the other does nothing.
+	private sealed class Delivery(IReadOnlyList<string> message, Stream stream) {
+		private const int Waiting = 0;
+		private const int Taken = 1;
+		private const int Refused = 2;
+		private int _state;
+
+		public IReadOnlyList<string> Message { get; } = message;
+
+		// Set once the answer is written.
+		public TaskCompletionSource Answered { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+		public bool IsWaiting => Volatile.Read(ref _state) == Waiting;
+
+		// On the GUI thread, which writes the answer itself, so it reaches the sender even if the
+		// application ends right after.
+		public bool TryTake() {
+			if (Interlocked.CompareExchange(ref _state, Taken, Waiting) != Waiting) return false;
+			Answer(1);
+			return true;
+		}
+
+		public bool TryRefuse() {
+			if (Interlocked.CompareExchange(ref _state, Refused, Waiting) != Waiting) return false;
+			Answer(0);
+			return true;
+		}
+
+		private void Answer(byte answer) {
+			try {
+				stream.Write([answer]);
+				stream.Flush();
+			} catch (Exception error) when (error is IOException or ObjectDisposedException or InvalidOperationException) {
+				// The sender is gone, and takes a closed connection for a refusal.
+			} finally {
+				Answered.TrySetResult();
+			}
+		}
+	}
 }
 
 /// <summary>What a copy of the application started later was started with.</summary>
