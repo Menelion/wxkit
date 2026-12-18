@@ -151,9 +151,9 @@ public class ApplicationTests {
 
 	// In a process of its own, since wxWidgets' answer would close this one's windows, and it remembers the session's state.
 	[Fact]
-	public Task RaisesSessionEndingForTheWindowsMessageOnWindows() {
+	public async Task RaisesSessionEndingForTheWindowsMessageOnWindows() {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Windows asks each top-level window whether the session may end; macOS asks the application.");
-		return Scenario("session-ending", "vetoed: False, True True True True, 0; handled: True, True; left alone: False, closed 1 times, could veto True; not subscribed: False, closed 2 times; ended 0 times");
+		await Scenario("session-ending", "vetoed: False, True True True True, 0; handled: True, True; left alone: False, closed 1 times, could veto True; not subscribed: False, closed 2 times; ended 0 times");
 	}
 
 	// wxWidgets ends the process from WM_ENDSESSION's handler, with the exit code OnExit gives.
