@@ -330,6 +330,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte MenuIsPoppingUp(WxkMenu* menu);
 
+	[LibraryImport(Library, EntryPoint = "wxk_MenuBar_GetAutoWindowMenu")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte MenuBarGetAutoWindowMenu();
+
+	[LibraryImport(Library, EntryPoint = "wxk_MenuBar_SetAutoWindowMenu")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void MenuBarSetAutoWindowMenu(byte enable);
+
 	[LibraryImport(Library, EntryPoint = "wxk_CredentialEntryDialog_GetUserName")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* CredentialEntryDialogGetUserName(WxkWindow* dialog);

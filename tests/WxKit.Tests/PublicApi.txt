@@ -3656,6 +3656,7 @@ class WxKit.MenuBar : Window
     int FindMenuItem(string menuString, string itemString)
     int MenuCount { get; }
     static MenuBar? MacCommonMenuBar { get; set; }
+    static bool AutoWindowMenu { get; set; }
     string GetMenuLabel(int position)
     string GetMenuLabelText(int position)
     void EnableTop(int position, bool enable)

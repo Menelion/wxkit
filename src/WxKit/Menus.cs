@@ -330,6 +330,27 @@ public unsafe partial class MenuBar {
 		fixed (char* text = title) return ObjectRegistry.Wrap<Menu>(WxKitNative.MenuBarReplace(Native, checked((nuint)position), menu.Unowned, text, NativeString.Length(title)));
 	}
 
+	/// <summary>
+	/// Whether macOS gets its Window menu, with Minimize, Zoom, and Bring All to Front, in the menu
+	/// titled Window, or in one added before Help. Wraps SetAutoWindowMenu.
+	/// </summary>
+	/// <remarks>
+	/// True by default on macOS, where the menu titled Window is then only a placeholder: the items an
+	/// application appends to it are removed when the menu bar is put on a frame, though the menu
+	/// still lists them. Set it to false before then for a Window menu of the application's own.
+	/// Always false on Linux and Windows, which have no Window menu, where setting it does nothing.
+	/// </remarks>
+	public static bool AutoWindowMenu {
+		get {
+			Application.VerifyAccess();
+			return WxKitNative.MenuBarGetAutoWindowMenu() != 0;
+		}
+		set {
+			Application.VerifyAccess();
+			WxKitNative.MenuBarSetAutoWindowMenu(value ? (byte)1 : (byte)0);
+		}
+	}
+
 	/// <summary>The item with an id, in any of the menu bar's menus, or null when there is none. Wraps FindItem.</summary>
 	public MenuItem? FindItem(int id) {
 		WxkMenuItem* found = WxKitNative.MenuBarFindItem(Native, id);

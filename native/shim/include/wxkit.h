@@ -336,6 +336,9 @@ WXK_FUNCTION(void) wxk_Window_SetValidator(wxk_Window* window, wxk_Object* valid
 WXK_FUNCTION(wxk_MenuItem*) wxk_Menu_FindItemByLabel(wxk_Menu* menu, const char16_t* label, size_t labelLength) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Menu_HasItem(wxk_Menu* menu, const wxk_MenuItem* item, int32_t id) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Menu_IsPoppingUp(wxk_Menu* menu) WXK_NOEXCEPT;
+// Only macOS has a Window menu: elsewhere it reads false and setting it does nothing.
+WXK_FUNCTION(uint8_t) wxk_MenuBar_GetAutoWindowMenu(void) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_MenuBar_SetAutoWindowMenu(uint8_t enable) WXK_NOEXCEPT;
 
 WXK_FUNCTION(wxk_String*) wxk_CredentialEntryDialog_GetUserName(wxk_Window* dialog) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_CredentialEntryDialog_SetUserName(wxk_Window* dialog, const char16_t* user, size_t userLength) WXK_NOEXCEPT;

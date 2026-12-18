@@ -387,6 +387,41 @@ public class MenuTests {
 		Assert.Equal(["about", "preferences", "exit"], clicked);
 		Assert.Empty(onFrame);
 	});
+
+	[Fact]
+	public Task KeepsAWindowMenusItemsWithoutTheAutomaticOneOnMacOS() => Gui.WithFrame(async frame => {
+		Assert.SkipUnless(OperatingSystem.IsMacOS(), "Only macOS has a Window menu.");
+		Assert.True(MenuBar.AutoWindowMenu);
+		MenuBar.AutoWindowMenu = false;
+		try {
+			Assert.False(MenuBar.AutoWindowMenu);
+			Menu window = new();
+			window.Append(StandardId.Any, "&1 one.txt");
+			window.Append(StandardId.Any, "&2 two.txt");
+			MenuBar bar = new();
+			bar.Append(window, "&Window");
+			frame.MenuBar = bar;
+			frame.Show();
+			frame.Raise();
+			DateTime deadline = DateTime.UtcNow + TimeSpan.FromSeconds(2);
+			List<string>? titles;
+			while ((titles = Cocoa.MenuItemTitles("Window")) is null) {
+				Assert.SkipWhen(DateTime.UtcNow > deadline, "macOS installs a frame's menu bar only once the frame is active, which the runner's isn't.");
+				await Task.Delay(10);
+			}
+			Assert.Equal(["1 one.txt", "2 two.txt"], titles);
+		} finally {
+			MenuBar.AutoWindowMenu = true;
+		}
+	});
+
+	[Fact]
+	public Task HasNoWindowMenuOffMacOS() => Gui.Run(() => {
+		Assert.SkipWhen(OperatingSystem.IsMacOS(), "macOS has a Window menu.");
+		Assert.False(MenuBar.AutoWindowMenu);
+		MenuBar.AutoWindowMenu = true;
+		Assert.False(MenuBar.AutoWindowMenu);
+	});
 }
 
 public class TimerTests {

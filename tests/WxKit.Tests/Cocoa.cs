@@ -7,6 +7,26 @@ internal static unsafe partial class Cocoa {
 
 	public static bool HasApplicationMenuItem(string titleStart) => FindApplicationMenuItem(titleStart, out _, out _);
 
+	// The item titles of the installed menu bar's menu with this title, or null when it has none.
+	public static List<string>? MenuItemTitles(string menuTitle) {
+		nint application = Send(GetClass("NSApplication"), Selector("sharedApplication"));
+		nint mainMenu = Send(application, Selector("mainMenu"));
+		if (mainMenu == 0) return null;
+		long count = SendLong(mainMenu, Selector("numberOfItems"));
+		for (long at = 0; at < count; at++) {
+			nint top = SendIndex(mainMenu, Selector("itemAtIndex:"), at);
+			nint menu = Send(top, Selector("submenu"));
+			if (menu == 0 || TitleOf(top) != menuTitle) continue;
+			long items = SendLong(menu, Selector("numberOfItems"));
+			List<string> titles = [];
+			for (long index = 0; index < items; index++) titles.Add(TitleOf(SendIndex(menu, Selector("itemAtIndex:"), index)) ?? "");
+			return titles;
+		}
+		return null;
+	}
+
+	private static string? TitleOf(nint item) => Marshal.PtrToStringUTF8(Send(Send(item, Selector("title")), Selector("UTF8String")));
+
 	// Chooses the item of the application menu, the first of the installed menu bar, whose title
 	// starts with titleStart, as the user would. Returns false when there is none.
 	public static bool ChooseApplicationMenuItem(string titleStart) {

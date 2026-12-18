@@ -44,3 +44,19 @@ WXK_FUNCTION(uint8_t) wxk_Menu_HasItem(wxk_Menu* menu, const wxk_MenuItem* item,
 WXK_FUNCTION(uint8_t) wxk_Menu_IsPoppingUp(wxk_Menu* menu) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return wxk::Unwrap(menu) == wxCurrentPopupMenu ? 1 : 0; });
 }
+
+WXK_FUNCTION(uint8_t) wxk_MenuBar_GetAutoWindowMenu(void) noexcept {
+#ifdef __WXOSX__
+	return wxk::Guard<uint8_t>(0, []() -> uint8_t { return wxMenuBar::GetAutoWindowMenu() ? 1 : 0; });
+#else
+	return 0;
+#endif
+}
+
+WXK_FUNCTION(void) wxk_MenuBar_SetAutoWindowMenu(uint8_t enable) noexcept {
+#ifdef __WXOSX__
+	wxk::Guard([&] { wxMenuBar::SetAutoWindowMenu(enable != 0); });
+#else
+	(void)enable;
+#endif
+}
