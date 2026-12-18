@@ -1,0 +1,304 @@
+Subject: [PATCH] Add wxTextCtrl::AcceptOnlyPlainText() for pastes and drops in
+ wxMSW
+
+A rich text control under MSW inserts the richest format available when
+text is pasted or dropped into it, e.g. RTF with its fonts and colors.
+An application formatting the text itself, such as a code editor
+highlighting the syntax, can paste plain text by handling
+wxEVT_TEXT_PASTE, but has no way to do it for the dropped text, other
+than replacing wxWidgets IRichEditOleCallback with its own, which also
+loses the context menu provided by it.
+
+Add AcceptOnlyPlainText() which makes the control use CF_UNICODETEXT
+(or CF_TEXT) for both pastes and drops, by choosing it in the callback
+QueryAcceptData(), and refuse data without any text. It does nothing in
+the other ports.
+
+Add unit tests dropping data with both RTF and plain text on rich
+controls through their own IDropTarget and pasting it.
+---
+ include/wx/msw/textctrl.h       |  10 ++
+ include/wx/textctrl.h           |   3 +
+ src/msw/textctrl.cpp            |  27 ++++-
+ tests/controls/textctrltest.cpp | 169 ++++++++++++++++++++++++++++++++
+ 4 files changed, 208 insertions(+), 1 deletion(-)
+
+diff --git a/include/wx/msw/textctrl.h b/include/wx/msw/textctrl.h
+index cf110fc299..81ae5b352b 100644
+--- a/include/wx/msw/textctrl.h
++++ b/include/wx/msw/textctrl.h
+@@ -66,6 +66,10 @@ public:
+     virtual bool CanRedo() const override;
+ #if wxUSE_RICHEDIT
+     virtual void EmptyUndoBuffer() override;
++    virtual void AcceptOnlyPlainText(bool only) override
++    {
++        m_acceptOnlyPlainText = only;
++    }
+ #endif // wxUSE_RICHEDIT
+ 
+     virtual void SetInsertionPointEnd() override;
+@@ -138,6 +142,9 @@ public:
+     int GetRichVersion() const { return m_verRichEdit; }
+     bool IsRich() const { return m_verRichEdit != 0; }
+ 
++    // whether AcceptOnlyPlainText() was called to accept only plain text
++    bool MSWAcceptsOnlyPlainText() const { return m_acceptOnlyPlainText; }
++
+     // rich edit controls are not compatible with normal ones and we must set
+     // the colours and font for them otherwise
+     virtual bool SetBackgroundColour(const wxColour& colour) override;
+@@ -284,6 +291,9 @@ protected:
+     // Rich text controls need temporary scaling when they are created on a
+     // display with non-system DPI.
+     float m_richDPIscale;
++
++    // true if only plain text should be inserted on paste or drop
++    bool m_acceptOnlyPlainText;
+ #endif // wxUSE_RICHEDIT
+ 
+     // number of EN_UPDATE events sent by Windows when we change the controls
+diff --git a/include/wx/textctrl.h b/include/wx/textctrl.h
+index 459db29a6b..ac879ebc54 100644
+--- a/include/wx/textctrl.h
++++ b/include/wx/textctrl.h
+@@ -716,6 +716,9 @@ public:
+ 
+     virtual void EmptyUndoBuffer() { }
+ 
++    // insert only plain text when text is pasted or dropped into the control
++    virtual void AcceptOnlyPlainText(bool WXUNUSED(only)) { }
++
+ 
+     // styles handling
+     // ---------------
+diff --git a/src/msw/textctrl.cpp b/src/msw/textctrl.cpp
+index 90009348d3..4267339e29 100644
+--- a/src/msw/textctrl.cpp
++++ b/src/msw/textctrl.cpp
+@@ -264,7 +264,31 @@ public:
+     wxSTDMETHODIMP GetDragDropEffect(BOOL WXUNUSED(drag), DWORD WXUNUSED(grfKeyState), LPDWORD WXUNUSED(effect)) override { return E_NOTIMPL; }
+     wxSTDMETHODIMP GetInPlaceContext(LPOLEINPLACEFRAME* WXUNUSED(frame), LPOLEINPLACEUIWINDOW* WXUNUSED(doc), LPOLEINPLACEFRAMEINFO WXUNUSED(frameInfo)) override { return E_NOTIMPL; }
+     wxSTDMETHODIMP GetNewStorage(LPSTORAGE *WXUNUSED(stg)) override { return E_NOTIMPL; }
+-    wxSTDMETHODIMP QueryAcceptData(LPDATAOBJECT WXUNUSED(dataobj), CLIPFORMAT* WXUNUSED(format), DWORD WXUNUSED(reco), BOOL WXUNUSED(really), HGLOBAL WXUNUSED(hMetaPict)) override { return E_NOTIMPL; }
++
++    wxSTDMETHODIMP QueryAcceptData(LPDATAOBJECT dataobj, CLIPFORMAT* format, DWORD WXUNUSED(reco), BOOL WXUNUSED(really), HGLOBAL WXUNUSED(hMetaPict)) override
++    {
++        // This is called for both pastes and drops, before the control
++        // chooses the format to insert. By default, let it choose the richest
++        // one, e.g. RTF with its fonts and colors.
++        if ( !m_textCtrl->MSWAcceptsOnlyPlainText() || !dataobj || !format )
++            return E_NOTIMPL;
++
++        // Otherwise make it use plain text, so that the inserted text takes
++        // the format around it, and refuse data without any text, e.g. files.
++        static const CLIPFORMAT plainFormats[] = { CF_UNICODETEXT, CF_TEXT };
++        for ( CLIPFORMAT cf : plainFormats )
++        {
++            FORMATETC formatEtc = { cf, nullptr, DVASPECT_CONTENT, -1, TYMED_HGLOBAL };
++            if ( dataobj->QueryGetData(&formatEtc) == S_OK )
++            {
++                *format = cf;
++                return S_OK;
++            }
++        }
++
++        return DV_E_FORMATETC;
++    }
++
+     wxSTDMETHODIMP QueryInsertObject(LPCLSID WXUNUSED(clsid), LPSTORAGE WXUNUSED(stg), LONG WXUNUSED(cp)) override { return E_NOTIMPL; }
+     wxSTDMETHODIMP ShowContainerUI(BOOL WXUNUSED(show)) override { return E_NOTIMPL; }
+ 
+@@ -418,6 +442,7 @@ void wxTextCtrl::Init()
+ #if wxUSE_RICHEDIT
+     m_verRichEdit = 0;
+     m_richDPIscale = 1;
++    m_acceptOnlyPlainText = false;
+ #endif // wxUSE_RICHEDIT
+ 
+ #if wxUSE_INKEDIT && wxUSE_RICHEDIT
+diff --git a/tests/controls/textctrltest.cpp b/tests/controls/textctrltest.cpp
+index c7db15ae88..9c05f7b423 100644
+--- a/tests/controls/textctrltest.cpp
++++ b/tests/controls/textctrltest.cpp
+@@ -52,6 +52,14 @@ static const int TEXT_HEIGHT = 200;
+     #endif
+ #endif
+ 
++#if defined(__WXMSW__) && wxUSE_RICHEDIT && wxUSE_DRAG_AND_DROP
++    #define wxHAS_TEXT_DROP_TEST
++
++    #include "wx/dataobj.h"
++    #include "wx/msw/private.h"
++    #include "wx/msw/ole/oleutils.h"
++#endif
++
+ // ----------------------------------------------------------------------------
+ // test class
+ // ----------------------------------------------------------------------------
+@@ -1934,4 +1942,165 @@ TEST_CASE("wxTextCtrl::RichWithHint", "[wxTextCtrl][hint][rich]")
+ 
+ #endif // wxUSE_RICHEDIT
+ 
++#ifdef wxHAS_TEXT_DROP_TEST
++
++namespace
++{
++
++// Create the data offered by e.g. a word processor for "bold" in bold red: both
++// RTF and plain text, with RTF preferred.
++wxDataObject* CreateRichTextData()
++{
++    static const char rtf[] =
++        R"({\rtf1\ansi{\colortbl;\red255\green0\blue0;}\b\cf1 bold\cf0\b0})";
++
++    auto* const rtfData = new wxCustomDataObject(wxDataFormat("Rich Text Format"));
++    rtfData->SetData(strlen(rtf), rtf);
++
++    auto* const data = new wxDataObjectComposite();
++    data->Add(rtfData, true /* preferred */);
++    data->Add(new wxTextDataObject("bold"));
++    return data;
++}
++
++// Drop the data on the control as if it were dragged there from another
++// application and return true if the control accepted it.
++bool DropOnText(wxTextCtrl* text, const wxDataObject& data)
++{
++    // The drop target registered by the rich edit control for itself with
++    // RegisterDragDrop() is stored by OLE in this window property.
++    IDropTarget* const target = static_cast<IDropTarget*>(
++        ::GetProp(GetHwndOf(text), wxT("OleDropTargetInterface")));
++    REQUIRE( target );
++
++    const wxPoint pos = text->ClientToScreen(wxPoint(5, 5));
++    const POINTL pt = { pos.x, pos.y };
++    IDataObject* const dataObj = data.GetInterface();
++
++    DWORD effect = DROPEFFECT_COPY;
++    REQUIRE( target->DragEnter(dataObj, MK_LBUTTON, pt, &effect) == S_OK );
++    if ( effect == DROPEFFECT_NONE )
++    {
++        target->DragLeave();
++        return false;
++    }
++
++    effect = DROPEFFECT_COPY;
++    REQUIRE( target->Drop(dataObj, MK_LBUTTON, pt, &effect) == S_OK );
++    return effect != DROPEFFECT_NONE;
++}
++
++bool IsBoldRed(wxTextCtrl* text, long pos)
++{
++    wxTextAttr attr;
++    REQUIRE( text->GetStyle(pos, attr) );
++    return attr.GetFontWeight() == wxFONTWEIGHT_BOLD &&
++            attr.GetTextColour() == *wxRED;
++}
++
++// Create a rich text control for the tests below, which only accepts plain text
++// if requested.
++std::unique_ptr<wxTextCtrl> CreateRichText(long richStyle, bool onlyPlain)
++{
++    std::unique_ptr<wxTextCtrl> text(new wxTextCtrl(wxTheApp->GetTopWindow(),
++                                                    wxID_ANY, "",
++                                                    wxDefaultPosition,
++                                                    wxSize(400, 200),
++                                                    wxTE_MULTILINE | richStyle));
++    text->Update();
++
++    if ( onlyPlain )
++        text->AcceptOnlyPlainText(true);
++
++    return text;
++}
++
++} // anonymous namespace
++
++// Note that a new control is used for each check below, as deleting the bold
++// red text would leave the control using its format for the next insertion.
++
++TEST_CASE("wxTextCtrl::AcceptOnlyPlainText::Drop", "[wxTextCtrl][rich][dnd]")
++{
++    long richStyle = 0;
++
++    SECTION("Rich")
++    {
++        richStyle = wxTE_RICH;
++    }
++
++    SECTION("Rich2")
++    {
++        richStyle = wxTE_RICH2;
++    }
++
++    if ( !richStyle )
++        return;
++
++    std::unique_ptr<wxDataObject> data(CreateRichTextData());
++
++    // By default, the dropped text keeps its RTF formatting.
++    auto text = CreateRichText(richStyle, false);
++    CHECK( DropOnText(text.get(), *data) );
++    CHECK( text->GetValue() == "bold" );
++    CHECK( IsBoldRed(text.get(), 1) );
++
++    // But only its text is inserted when only plain text is accepted.
++    text = CreateRichText(richStyle, true);
++    CHECK( DropOnText(text.get(), *data) );
++    CHECK( text->GetValue() == "bold" );
++    CHECK_FALSE( IsBoldRed(text.get(), 1) );
++
++    // And data without any text, e.g. an image, is refused.
++    wxBitmapDataObject image(wxBitmap(16, 16));
++    CHECK_FALSE( DropOnText(text.get(), image) );
++    CHECK( text->GetValue() == "bold" );
++
++    // Check that the default behavior can be restored.
++    text = CreateRichText(richStyle, true);
++    text->AcceptOnlyPlainText(false);
++    CHECK( DropOnText(text.get(), *data) );
++    CHECK( IsBoldRed(text.get(), 1) );
++}
++
++#if wxUSE_CLIPBOARD
++
++TEST_CASE("wxTextCtrl::AcceptOnlyPlainText::Paste", "[wxTextCtrl][rich][clipboard][paste]")
++{
++    long richStyle = 0;
++
++    SECTION("Rich")
++    {
++        richStyle = wxTE_RICH;
++    }
++
++    SECTION("Rich2")
++    {
++        richStyle = wxTE_RICH2;
++    }
++
++    if ( !richStyle )
++        return;
++
++    {
++        wxClipboardLocker lock;
++        REQUIRE( wxTheClipboard->IsOpened() );
++        REQUIRE( wxTheClipboard->SetData(CreateRichTextData()) );
++    }
++
++    auto text = CreateRichText(richStyle, false);
++    text->Paste();
++    CHECK( text->GetValue() == "bold" );
++    CHECK( IsBoldRed(text.get(), 1) );
++
++    text = CreateRichText(richStyle, true);
++    text->Paste();
++    CHECK( text->GetValue() == "bold" );
++    CHECK_FALSE( IsBoldRed(text.get(), 1) );
++}
++
++#endif // wxUSE_CLIPBOARD
++
++#endif // wxHAS_TEXT_DROP_TEST
++
+ #endif //wxUSE_TEXTCTRL

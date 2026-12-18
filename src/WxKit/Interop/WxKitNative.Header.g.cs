@@ -466,6 +466,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte TextCtrlGetStyle(WxkWindow* control, long position, WxkTextStyle* style, WxkString** faceName, int* tabs, nuint tabCapacity, nuint* tabCount);
 
+	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_AcceptOnlyPlainText")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void TextCtrlAcceptOnlyPlainText(WxkWindow* control, byte only);
+
 	[LibraryImport(Library, EntryPoint = "wxk_HyperlinkCtrl_Create")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* HyperlinkCtrlCreate(WxkWindow* parent, int id, char* label, nuint labelLength, char* url, nuint urlLength, Point position, Size size, long style);

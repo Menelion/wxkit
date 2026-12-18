@@ -613,3 +613,7 @@ WXK_FUNCTION(uint8_t) wxk_TextCtrl_GetStyle(wxk_Window* control, int64_t positio
 		return static_cast<uint8_t>(1);
 	});
 }
+
+WXK_FUNCTION(void) wxk_TextCtrl_AcceptOnlyPlainText(wxk_Window* control, uint8_t only) noexcept {
+	wxk::Guard([&] { static_cast<wxTextCtrl*>(wxk::Unwrap(control))->AcceptOnlyPlainText(only != 0); });
+}
