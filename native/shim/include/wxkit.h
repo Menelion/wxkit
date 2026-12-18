@@ -423,6 +423,8 @@ WXK_FUNCTION(wxk_Window*) wxk_PrintPreview_Show(wxk_Object* printout, wxk_Object
 WXK_FUNCTION(void) wxk_ClientData_SetFree(void (*free)(void* handle)) WXK_NOEXCEPT;
 // A null handle removes the data. The old data is deleted.
 WXK_FUNCTION(void) wxk_TreeCtrl_SetItemData(wxk_Window* tree, wxk_ItemId item, void* handle) WXK_NOEXCEPT;
+// The item's children in order, through GetFirstChild and GetNextChild, whose cookie stays here.
+WXK_FUNCTION(wxk_Numbers*) wxk_TreeCtrl_GetChildren(wxk_Window* tree, wxk_ItemId item) WXK_NOEXCEPT;
 
 WXK_FUNCTION(void) wxk_DataViewItems_Add(wxk_DataViewItems* items, wxk_ItemId item) WXK_NOEXCEPT;
 

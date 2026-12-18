@@ -44,10 +44,12 @@ internal static class Lists {
 		tweaks.Class("wxListEvent", e => e.ParameterEnum("GetMask", "return", "ListItemMask"));
 		// SetItemData is hand-written, since wxTreeCtrl doesn't delete the data it replaces. wxMSW
 		// only calls OnCompareItems on a class derived from wxTreeCtrl, so the director is one.
+		// GetFirstChild and GetNextChild share a cookie, which can't cross, so the hand-written
+		// GetChildren calls them in the shim.
 		tweaks.Class("wxTreeCtrl", tree => tree
 			.Director("OnCompareItems")
 			.DirectorClassInfo()
-			.Ignore("SetItemData", "OnCompareItems")
+			.Ignore("SetItemData", "OnCompareItems", "GetFirstChild", "GetNextChild")
 			.ParameterName("GetSelections", "selection", "selections")
 			.Rename("GetBoundingRect", "TryGetBoundingRect"));
 		tweaks.Class("wxTreeEvent");

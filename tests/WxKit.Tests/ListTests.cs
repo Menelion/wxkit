@@ -68,6 +68,39 @@ public class ListTests {
 	});
 
 	[Fact]
+	public Task ListsATreeItemsChildren() => Gui.WithFrame(frame => {
+		TreeCtrl tree = new(frame);
+		TreeItemId root = tree.AddRoot("Library");
+		TreeItemId fiction = tree.AppendItem(root, "Fiction");
+		TreeItemId novel = tree.AppendItem(fiction, "A novel");
+		TreeItemId poetry = tree.AppendItem(root, "Poetry");
+		TreeItemId art = tree.PrependItem(root, "Art");
+		TreeItemId history = tree.InsertItem(root, fiction, "History");
+		Assert.Equal([art, fiction, history, poetry], tree.GetChildren(root));
+		Assert.Equal([novel], tree.GetChildren(fiction));
+		Assert.Empty(tree.GetChildren(novel));
+		Assert.Equal(tree.GetChildrenCount(root, recursively: false), tree.GetChildren(root).Count);
+		// The list is taken at once, so the loop can delete the items it goes through.
+		foreach (TreeItemId child in tree.GetChildren(root)) {
+			if (child != fiction) tree.DeleteItem(child);
+		}
+		Assert.Equal([fiction], tree.GetChildren(root));
+		tree.DeleteChildren(root);
+		Assert.Empty(tree.GetChildren(root));
+	});
+
+	[Fact]
+	public Task ListsTheChildrenOfAHiddenRoot() => Gui.WithFrame(frame => {
+		TreeCtrl tree = new(frame, style: TreeCtrlStyle.HideRoot | TreeCtrlStyle.HasButtons | TreeCtrlStyle.LinesAtRoot);
+		TreeItemId root = tree.AddRoot("Folder");
+		TreeItemId source = tree.AppendItem(root, "src");
+		TreeItemId readme = tree.AppendItem(root, "README.md");
+		TreeItemId program = tree.AppendItem(source, "Program.cs");
+		Assert.Equal([source, readme], tree.GetChildren(root));
+		Assert.Equal([program], tree.GetChildren(source));
+	});
+
+	[Fact]
 	public Task SortsATreesItems() => Gui.WithFrame(frame => {
 		static string[] Sorted(TreeCtrl tree) {
 			TreeItemId root = tree.AddRoot("Library");

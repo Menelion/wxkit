@@ -134,6 +134,28 @@ private:
 	LRESULT _mask;
 };
 
+// TOM refuses to change the format of a read-only control's text, with E_ACCESSDENIED, though
+// EM_SETCHARFORMAT, which wxWidgets styles through, changes it, so the control is made editable while
+// it's styled. EM_SETREADONLY raises no WinEvent, and RichEdit's UI Automation provider raises no
+// property change for it, so a screen reader hears nothing of it.
+class Writable {
+public:
+	explicit Writable(HWND window) : _window(window), _readOnly((::GetWindowLongPtr(window, GWL_STYLE) & ES_READONLY) != 0) {
+		if (_readOnly) ::SendMessage(_window, EM_SETREADONLY, FALSE, 0);
+	}
+
+	~Writable() {
+		if (_readOnly) ::SendMessage(_window, EM_SETREADONLY, TRUE, 0);
+	}
+
+	Writable(const Writable&) = delete;
+	Writable& operator=(const Writable&) = delete;
+
+private:
+	HWND _window;
+	bool _readOnly;
+};
+
 long TomBool(bool value) {
 	return value ? tomTrue : tomFalse;
 }
@@ -276,6 +298,7 @@ bool TomSetStyle(wxTextCtrl* control, ITextDocument* document, long start, long 
 	const HWND window = WindowOf(control);
 	const bool modified = ::SendMessage(window, EM_GETMODIFY, 0, 0) != 0;
 	ChangesUnannounced unannounced(window);
+	Writable writable(window);
 	const bool ok = ApplyFormats(range, formats);
 	::SendMessage(window, EM_SETMODIFY, modified ? TRUE : FALSE, 0);
 	if (formats.para) LayOutLines(control);
@@ -322,6 +345,7 @@ bool TomSetStyles(wxTextCtrl* control, ITextDocument* document, const wxk_TextSt
 	{
 		Unrecorded unrecorded(document, window);
 		ChangesUnannounced unannounced(window);
+		Writable writable(window);
 		for (size_t index = 0; index < rangeCount; index++) {
 			const wxk_TextStyleRange& run = ranges[index];
 			if (run.start == run.end) continue;

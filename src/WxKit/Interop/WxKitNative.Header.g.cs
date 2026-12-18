@@ -486,6 +486,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void TreeCtrlSetItemData(WxkWindow* tree, nint item, void* handle);
 
+	[LibraryImport(Library, EntryPoint = "wxk_TreeCtrl_GetChildren")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkNumbers* TreeCtrlGetChildren(WxkWindow* tree, nint item);
+
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewItems_Add")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void DataViewItemsAdd(WxkDataViewItems* items, nint item);
