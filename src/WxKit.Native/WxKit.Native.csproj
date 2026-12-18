@@ -36,12 +36,13 @@
 		<None Include="$(_WxKitSources)/src/png/LICENSE" Pack="true" PackagePath="licenses/libpng/" />
 		<None Include="$(_WxKitSources)/src/jpeg/README" Pack="true" PackagePath="licenses/libjpeg/" />
 		<None Include="$(_WxKitSources)/src/tiff/LICENSE.md" Pack="true" PackagePath="licenses/libtiff/" />
+		<None Include="$(_WxKitSources)/src/expat/expat/COPYING" Pack="true" PackagePath="licenses/expat/" />
 		<None Include="$(_WxKitSources)/3rdparty/pcre/LICENCE.md" Pack="true" PackagePath="licenses/pcre2/" />
 		<None Include="$(_WxKitSources)/3rdparty/libwebp/COPYING" Pack="true" PackagePath="licenses/libwebp/" />
 		<None Include="$(_WxKitSources)/3rdparty/nanosvg/LICENSE.txt" Pack="true" PackagePath="licenses/nanosvg/" />
 		<None Include="$(_WxKitSources)/src/stc/scintilla/License.txt" Pack="true" PackagePath="licenses/scintilla/" />
 		<None Include="$(_WxKitSources)/src/stc/lexilla/License.txt" Pack="true" PackagePath="licenses/lexilla/" />
-		<None Include="$(_WxKitNativeBuild)/licenses/**/*" Pack="true" PackagePath="licenses/%(RecursiveDir)" />
+		<None Include="$(_WxKitNativeBuild)/licenses/**/*" Pack="true" PackagePath="licenses/" />
 	</ItemGroup>
 
 	<Target Name="_WxKitCheckNativeBuild" BeforeTargets="GenerateNuspec">

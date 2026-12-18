@@ -34,6 +34,12 @@ The native packages, such as `WxKit.Native.win-x64`, also contain wxWidgets and 
 - Website: https://libtiff.gitlab.io/libtiff/
 - License: the libtiff license, in `licenses/libtiff/LICENSE.md`.
 
+## Expat
+
+- Version: 2.10.0.
+- Website: https://libexpat.github.io
+- License: the MIT license, in `licenses/expat/COPYING`.
+
 ## PCRE2
 
 - Version: 10.49.
