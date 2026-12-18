@@ -251,7 +251,7 @@ public class MenuTests {
 		Assert.Throws<InvalidOperationException>(() => window.InsertSubMenu(0, layouts, "&Again"));
 		Assert.Throws<ArgumentException>(() => layouts.InsertSubMenu(0, window, "&Itself"));
 		MenuBar bar = new();
-		bar.Append(window, "&Window");
+		bar.Append(window, "&Files");
 		frame.MenuBar = bar;
 		MenuItem appended = window.Insert(window.ItemCount, StandardId.Any, "&4 four.txt");
 		Assert.Same(appended, window.Items[^1]);
@@ -270,7 +270,7 @@ public class MenuTests {
 		dropped.Append(StandardId.Any, "&Dropped");
 		MenuItem droppedItem = window.AppendSubMenu(dropped, "&Dropped");
 		MenuBar bar = new();
-		bar.Append(window, "&Window");
+		bar.Append(window, "&Files");
 		frame.MenuBar = bar;
 		int disposed = 0;
 		dropped.Disposed += (_, _) => disposed++;
@@ -306,7 +306,7 @@ public class MenuTests {
 		int oldClicks = 0;
 		old.Click += (_, _) => oldClicks++;
 		MenuBar bar = new();
-		bar.Append(window, "&Window");
+		bar.Append(window, "&Files");
 		frame.MenuBar = bar;
 		Win32.ChooseMenuItem(frame, old);
 		Assert.Equal(1, oldClicks);
