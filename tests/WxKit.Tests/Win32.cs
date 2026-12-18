@@ -111,6 +111,12 @@ internal static partial class Win32 {
 
 	public static void Resume(Window window) => SendMessage(window.NativeHandle, 0x0218, 7, 0);
 
+	// WM_QUERYENDSESSION, to this window alone, with ENDSESSION_LOGOFF when signing out. Returns whether it may end.
+	public static bool QueryEndSession(Window window, bool loggingOff) => SendMessage(window.NativeHandle, 0x0011, 0, loggingOff ? (nint)0x80000000u : 0) != 0;
+
+	// WM_ENDSESSION, to this window alone, saying whether the session ends.
+	public static void EndSession(Window window, bool ending, bool loggingOff) => SendMessage(window.NativeHandle, 0x0016, ending ? 1 : 0, loggingOff ? (nint)0x80000000u : 0);
+
 	// WM_DISPLAYCHANGE, with the bits per pixel, and the width below the height.
 	public static void ChangeDisplay(Window window, int width, int height) => SendMessage(window.NativeHandle, 0x007E, 32, (nint)(((uint)height << 16) | (uint)width));
 

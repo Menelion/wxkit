@@ -58,6 +58,7 @@ const struct AssertHandlerInstaller {
 } assertHandlerInstaller;
 
 wxk_AppRequestCallback requestCallback = nullptr;
+wxk_AppSessionCallback sessionCallback = nullptr;
 // wxWidgets turns macOS's window tabbing off at launch.
 bool automaticTabbing = false;
 
@@ -133,7 +134,11 @@ void ApplyGtkDirection() {
 
 class App final : public wxApp {
 public:
-	App(wxk_AppInitCallback onInit, void* userdata) : _onInit(onInit), _userdata(userdata) {}
+	App(wxk_AppInitCallback onInit, void* userdata) : _onInit(onInit), _userdata(userdata) {
+		// Bound handlers come before wxApp's event table, whose handlers this skips to.
+		Bind(wxEVT_QUERY_END_SESSION, &App::OnSession, this);
+		Bind(wxEVT_END_SESSION, &App::OnSession, this);
+	}
 
 	// wxApp::OnInit parses the command line, which belongs to .NET, so it is not called.
 	bool OnInit() override {
@@ -189,6 +194,22 @@ public:
 #endif
 
 private:
+	// wxWidgets' own handlers close the windows, or clean up and end the process, unless .NET
+	// vetoes or handles the event.
+	void OnSession(wxCloseEvent& event) {
+		if (sessionCallback == nullptr) {
+			event.Skip();
+			return;
+		}
+		const int32_t kind = event.GetEventType() == wxEVT_QUERY_END_SESSION ? WXK_APP_SESSION_QUERY_END : WXK_APP_SESSION_END;
+		const uint8_t answer = sessionCallback(kind, event.CanVeto() ? 1 : 0, event.GetLoggingOff() ? 1 : 0);
+		if ((answer & WXK_APP_SESSION_VETO) != 0 && event.CanVeto()) {
+			event.Veto();
+			return;
+		}
+		if ((answer & WXK_APP_SESSION_HANDLED) == 0) event.Skip();
+	}
+
 	wxk_AppInitCallback _onInit;
 	void* _userdata;
 };
@@ -287,6 +308,11 @@ WXK_FUNCTION(wxk_String*) wxk_Version_GetString(void) noexcept {
 
 WXK_FUNCTION(void) wxk_App_SetRequestCallback(wxk_AppRequestCallback callback) noexcept {
 	requestCallback = callback;
+}
+
+// Can't throw: storing a pointer.
+WXK_FUNCTION(void) wxk_App_SetSessionCallback(wxk_AppSessionCallback callback) noexcept {
+	sessionCallback = callback;
 }
 
 WXK_FUNCTION(void) wxk_App_SetAutomaticTabbing(uint8_t enable) noexcept {

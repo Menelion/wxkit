@@ -21,6 +21,7 @@ public unsafe partial class Application {
 	static Application() {
 		WxKitNative.AppSetAssertCallback(&OnAssertFailed);
 		WxKitNative.AppSetRequestCallback(&OnRequest);
+		WxKitNative.AppSetSessionCallback(&OnSession);
 	}
 
 	/// <summary>
