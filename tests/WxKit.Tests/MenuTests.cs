@@ -241,6 +241,34 @@ public class MenuTests {
 		Assert.True(bar.IsDisposed);
 		Assert.True(menu.IsDisposed);
 	});
+
+	[Fact]
+	public Task RaisesClickForItemsInTheApplicationMenuOnMacOS() => Gui.WithFrame(async frame => {
+		Assert.SkipUnless(OperatingSystem.IsMacOS(), "Only macOS moves About, Preferences, and Exit to the application menu.");
+		List<string> clicked = [];
+		List<string> onFrame = [];
+		Menu file = new();
+		file.Append(StandardId.Preferences, "&Settings...\tCtrl+,").Click += (_, _) => clicked.Add("preferences");
+		file.Append(StandardId.About, "&About WxKit Tests").Click += (_, _) => clicked.Add("about");
+		file.Append(StandardId.Exit).Click += (_, _) => clicked.Add("exit");
+		MenuBar bar = new();
+		bar.Append(file, "&File");
+		frame.MenuBar = bar;
+		// Without the item's handler, wxOSX would end the main loop on Exit.
+		frame.Bind(EventType.MenuItemClick, StandardId.Exit, (_, _) => onFrame.Add("exit"));
+		frame.Show();
+		frame.Raise();
+		DateTime deadline = DateTime.UtcNow + TimeSpan.FromSeconds(2);
+		while (!Cocoa.HasApplicationMenuItem("About WxKit Tests")) {
+			Assert.SkipWhen(DateTime.UtcNow > deadline, "macOS installs a frame's menu bar only once the frame is active, which the runner's isn't.");
+			await Task.Delay(10);
+		}
+		Assert.True(Cocoa.ChooseApplicationMenuItem("About WxKit Tests"));
+		Assert.True(Cocoa.ChooseApplicationMenuItem("Settings"));
+		Assert.True(Cocoa.ChooseApplicationMenuItem("Quit"));
+		Assert.Equal(["about", "preferences", "exit"], clicked);
+		Assert.Empty(onFrame);
+	});
 }
 
 public class TimerTests {
