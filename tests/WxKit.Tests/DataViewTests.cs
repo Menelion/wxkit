@@ -282,6 +282,82 @@ public class DataViewTests {
 		Assert.IsType<InvalidOperationException>(Assert.Single(Gui.TakeUnhandled()));
 	});
 
+	[Fact]
+	public Task AsksAVirtualListForEachCellsStyle() => Gui.WithFrame(async frame => {
+		StyledRows model = new(3);
+		DataViewCtrl view = new(frame, size: new Size(300, 200));
+		view.AppendTextColumn("Name", 0);
+		view.AppendTextColumn("Size", 1);
+		view.Model = model;
+		frame.Show();
+		view.Refresh();
+		view.Update();
+		await Gui.WaitUntil(() => model.Asked.Count >= 6);
+		Assert.Superset(new HashSet<(int, int)> { (0, 0), (0, 1), (1, 0), (1, 1), (2, 0), (2, 1) }, model.Asked);
+	});
+
+	[Fact]
+	public Task AsksATreeModelForEachCellsStyle() => Gui.WithFrame(async frame => {
+		StyledNames model = new(["Zebra", "apple", "Mango"]);
+		DataViewCtrl view = new(frame, size: new Size(300, 200));
+		view.AppendTextColumn("Name", 0);
+		view.AppendTextColumn("Length", 1);
+		view.Model = model;
+		frame.Show();
+		view.Refresh();
+		view.Update();
+		await Gui.WaitUntil(() => model.Asked.Count >= 6);
+		Assert.Superset(new HashSet<(string, int)> { ("Zebra", 0), ("Zebra", 1), ("apple", 0), ("apple", 1), ("Mango", 0), ("Mango", 1) }, model.Asked);
+	});
+
+	[Fact]
+	public Task ReportsAnExceptionInGetCellStyle() => Gui.WithFrame(async frame => {
+		StyledRows model = new(1) { Throws = true };
+		DataViewCtrl view = new(frame, size: new Size(300, 200));
+		view.AppendTextColumn("Name", 0);
+		view.Model = model;
+		frame.Show();
+		view.Refresh();
+		view.Update();
+		await Gui.WaitUntil(() => model.Asked.Count > 0);
+		Exception[] reported = Gui.TakeUnhandled();
+		Assert.NotEmpty(reported);
+		Assert.All(reported, static error => Assert.IsType<InvalidOperationException>(error));
+	});
+
+	private static readonly DataViewCellStyle Highlighted = new() { ForegroundColor = new Color(200, 0, 0), BackgroundColor = new Color(255, 255, 160), IsBold = true, IsItalic = true, IsStrikethrough = true };
+
+	private sealed class StyledRows(int count) : DataViewVirtualListModel(count) {
+		public HashSet<(int Row, int Column)> Asked { get; } = [];
+
+		public bool Throws { get; init; }
+
+		protected override object? GetValue(int row, int column) => $"{row}:{column}";
+
+		protected override DataViewCellStyle? GetCellStyle(int row, int column) {
+			Asked.Add((row, column));
+			if (Throws) throw new InvalidOperationException("No style.");
+			return row == 1 ? Highlighted : null;
+		}
+	}
+
+	private sealed class StyledNames(List<string> names) : DataViewTreeModel<string> {
+		public HashSet<(string Item, int Column)> Asked { get; } = [];
+
+		protected override object? GetValue(string item, int column) => column == 0 ? item : item.Length.ToString(System.Globalization.CultureInfo.InvariantCulture);
+
+		protected override string? GetParent(string item) => null;
+
+		protected override bool IsContainer(string item) => false;
+
+		protected override IEnumerable<string> GetChildren(string? item) => item is null ? names : [];
+
+		protected override DataViewCellStyle? GetCellStyle(string item, int column) {
+			Asked.Add((item, column));
+			return item == "apple" ? Highlighted with { IsStrikethrough = false } : null;
+		}
+	}
+
 	private sealed class Throwing : DataViewVirtualListModel {
 		public Throwing() : base(1) {
 		}

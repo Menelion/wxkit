@@ -494,6 +494,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void DataViewItemsAdd(WxkDataViewItems* items, nint item);
 
+	[LibraryImport(Library, EntryPoint = "wxk_DataViewItemAttr_Set")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void DataViewItemAttrSet(WxkDataViewItemAttr* attr, WxkColor foreground, WxkColor background, byte bold, byte italic, byte strikethrough);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Window_GiveAccessible")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte WindowGiveAccessible(WxkWindow* window, WxkAccessible* accessible);

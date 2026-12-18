@@ -6,6 +6,7 @@ namespace wxk::directors {
 void (*DataViewVirtualListModel_GetValueByRow)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, uint32_t row, uint32_t col) = nullptr;
 uint8_t (*DataViewVirtualListModel_SetValueByRow)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, uint32_t row, uint32_t col) = nullptr;
 uint8_t (*DataViewVirtualListModel_IsEnabledByRow)(wxk_DataViewModel* self, void* userdata, uint32_t row, uint32_t col) = nullptr;
+uint8_t (*DataViewVirtualListModel_GetAttrByRow)(wxk_DataViewModel* self, void* userdata, uint32_t row, uint32_t col, wxk_DataViewItemAttr* attr) = nullptr;
 int32_t (*DataViewVirtualListModel_Compare)(wxk_DataViewModel* self, void* userdata, void* item1, void* item2, uint32_t column, uint8_t ascending) = nullptr;
 
 } // namespace wxk::directors
@@ -36,6 +37,11 @@ struct DataViewVirtualListModelDirector final : wxDataViewVirtualListModel {
 	bool IsEnabledByRow(unsigned int row, unsigned int col) const override {
 		if (wxk::directors::DataViewVirtualListModel_IsEnabledByRow == nullptr) return wxDataViewVirtualListModel::IsEnabledByRow(row, col);
 		return wxk::directors::DataViewVirtualListModel_IsEnabledByRow(wxk::Wrap(static_cast<wxDataViewModel*>(const_cast<DataViewVirtualListModelDirector*>(this))), _userdata, static_cast<uint32_t>(row), static_cast<uint32_t>(col)) != 0;
+	}
+
+	bool GetAttrByRow(unsigned int row, unsigned int col, wxDataViewItemAttr & attr) const override {
+		if (wxk::directors::DataViewVirtualListModel_GetAttrByRow == nullptr) return wxDataViewVirtualListModel::GetAttrByRow(row, col, attr);
+		return wxk::directors::DataViewVirtualListModel_GetAttrByRow(wxk::Wrap(static_cast<wxDataViewModel*>(const_cast<DataViewVirtualListModelDirector*>(this))), _userdata, static_cast<uint32_t>(row), static_cast<uint32_t>(col), reinterpret_cast<wxk_DataViewItemAttr*>(&attr)) != 0;
 	}
 
 	int Compare(const wxDataViewItem & item1, const wxDataViewItem & item2, unsigned int column, bool ascending) const override {
@@ -96,9 +102,10 @@ WXK_FUNCTION(uint32_t) wxk_DataViewVirtualListModel_GetRow(wxk_DataViewModel* se
 	return wxk::Guard<uint32_t>(0, [&]() -> uint32_t { return static_cast<uint32_t>(static_cast<wxDataViewListModel*>(static_cast<wxDataViewVirtualListModel*>(wxk::Unwrap(self)))->GetRow(wxDataViewItem(item))); });
 }
 
-WXK_FUNCTION(void) wxk_DataViewVirtualListModel_SetDirectors(void (*getValueByRow)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, uint32_t row, uint32_t col), uint8_t (*setValueByRow)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, uint32_t row, uint32_t col), uint8_t (*isEnabledByRow)(wxk_DataViewModel* self, void* userdata, uint32_t row, uint32_t col), int32_t (*compare)(wxk_DataViewModel* self, void* userdata, void* item1, void* item2, uint32_t column, uint8_t ascending)) noexcept {
+WXK_FUNCTION(void) wxk_DataViewVirtualListModel_SetDirectors(void (*getValueByRow)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, uint32_t row, uint32_t col), uint8_t (*setValueByRow)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, uint32_t row, uint32_t col), uint8_t (*isEnabledByRow)(wxk_DataViewModel* self, void* userdata, uint32_t row, uint32_t col), uint8_t (*getAttrByRow)(wxk_DataViewModel* self, void* userdata, uint32_t row, uint32_t col, wxk_DataViewItemAttr* attr), int32_t (*compare)(wxk_DataViewModel* self, void* userdata, void* item1, void* item2, uint32_t column, uint8_t ascending)) noexcept {
 	wxk::directors::DataViewVirtualListModel_GetValueByRow = getValueByRow;
 	wxk::directors::DataViewVirtualListModel_SetValueByRow = setValueByRow;
 	wxk::directors::DataViewVirtualListModel_IsEnabledByRow = isEnabledByRow;
+	wxk::directors::DataViewVirtualListModel_GetAttrByRow = getAttrByRow;
 	wxk::directors::DataViewVirtualListModel_Compare = compare;
 }

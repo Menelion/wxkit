@@ -73,6 +73,9 @@ typedef struct wxk_DataViewModel wxk_DataViewModel;
 
 typedef struct wxk_DataViewItems wxk_DataViewItems;
 
+// The wxDataViewItemAttr a model fills in with a cell's look.
+typedef struct wxk_DataViewItemAttr wxk_DataViewItemAttr;
+
 typedef struct wxk_ClipboardContent wxk_ClipboardContent;
 
 typedef enum wxk_ClipboardFormat {
@@ -427,6 +430,8 @@ WXK_FUNCTION(void) wxk_TreeCtrl_SetItemData(wxk_Window* tree, wxk_ItemId item, v
 WXK_FUNCTION(wxk_Numbers*) wxk_TreeCtrl_GetChildren(wxk_Window* tree, wxk_ItemId item) WXK_NOEXCEPT;
 
 WXK_FUNCTION(void) wxk_DataViewItems_Add(wxk_DataViewItems* items, wxk_ItemId item) WXK_NOEXCEPT;
+// A colour that isn't valid leaves the control's own.
+WXK_FUNCTION(void) wxk_DataViewItemAttr_Set(wxk_DataViewItemAttr* attr, wxk_Colour foreground, wxk_Colour background, uint8_t bold, uint8_t italic, uint8_t strikethrough) WXK_NOEXCEPT;
 
 // Takes ownership. Null restores the standard one. Returns 0 without MSAA or on failure.
 WXK_FUNCTION(uint8_t) wxk_Window_GiveAccessible(wxk_Window* window, wxk_Accessible* accessible) WXK_NOEXCEPT;

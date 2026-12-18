@@ -100,7 +100,7 @@ internal static class Lists {
 			.Plain()
 			.InheritUnboundBases()
 			.Internal("wxDataViewModel", "DecRef", "ItemAdded", "ItemDeleted", "ItemChanged", "ValueChanged", "Cleared", "Resort")
-			.InternalDirector("GetValue", "SetValue", "GetParent", "IsContainer", "GetChildren", "IsEnabled", "HasContainerColumns", "HasDefaultCompare")
+			.InternalDirector("GetValue", "SetValue", "GetParent", "IsContainer", "GetChildren", "IsEnabled", "GetAttr", "HasContainerColumns", "HasDefaultCompare")
 			.InternalDirectorWithBase("Compare"));
 		tweaks.Class("wxDataViewVirtualListModel", model => model
 			.Handwritten()
@@ -108,7 +108,7 @@ internal static class Lists {
 			.NoBase()
 			.InheritUnboundBases()
 			.Internal("wxDataViewVirtualListModel", "Reset", "RowAppended", "RowPrepended", "RowInserted", "RowDeleted", "RowChanged", "RowValueChanged", "GetCount", "GetItem", "GetRow")
-			.InternalDirector("GetValueByRow", "SetValueByRow", "IsEnabledByRow", "Compare"));
+			.InternalDirector("GetValueByRow", "SetValueByRow", "IsEnabledByRow", "GetAttrByRow", "Compare"));
 		foreach (string control in (string[])["wxTreeListCtrl", "wxTreeListEvent", "wxGenericDirCtrl", "wxFileCtrl", "wxFileCtrlEvent", "wxEditableListBox"]) {
 			tweaks.Class(control);
 		}

@@ -14,6 +14,37 @@ public readonly record struct DataViewItem(nint Value) {
 }
 
 /// <summary>
+/// How a cell of a <see cref="DataViewCtrl"/> looks, as its model's GetCellStyle gives it. A color
+/// left null keeps the control's own. Wraps wxDataViewItemAttr.
+/// </summary>
+/// <remarks>
+/// macOS ignores <see cref="IsStrikethrough"/>, as wxWidgets documents. A model that gives the same
+/// style to many cells can return one instance.
+/// </remarks>
+public sealed record DataViewCellStyle {
+	/// <summary>The text's color.</summary>
+	public Color? ForegroundColor { get; init; }
+
+	/// <summary>The cell's background color.</summary>
+	public Color? BackgroundColor { get; init; }
+
+	/// <summary>Whether the text is bold.</summary>
+	public bool IsBold { get; init; }
+
+	/// <summary>Whether the text is italic.</summary>
+	public bool IsItalic { get; init; }
+
+	/// <summary>Whether the text is struck through.</summary>
+	public bool IsStrikethrough { get; init; }
+
+	internal static unsafe byte Apply(DataViewCellStyle? style, WxkDataViewItemAttr* attr) {
+		if (style is null) return 0;
+		WxKitNative.DataViewItemAttrSet(attr, Color.ToNative(style.ForegroundColor), Color.ToNative(style.BackgroundColor), style.IsBold ? (byte)1 : (byte)0, style.IsItalic ? (byte)1 : (byte)0, style.IsStrikethrough ? (byte)1 : (byte)0);
+		return 1;
+	}
+}
+
+/// <summary>
 /// What a <see cref="DataViewCtrl"/> shows: its items, their values in each column, and, for a tree,
 /// their hierarchy. Wraps wxDataViewModel. Derive from <see cref="DataViewTreeModel{T}"/>,
 /// <see cref="DataViewTreeModel"/>, or <see cref="DataViewVirtualListModel"/>.
@@ -138,6 +169,9 @@ public abstract unsafe class DataViewTreeModel : DataViewModel {
 	/// <summary>Whether the item's value in a column can be used, such as edited or toggled.</summary>
 	protected virtual bool IsEnabled(DataViewItem item, int column) => true;
 
+	/// <summary>How the item's cell in a column looks, or null for the control's own look. Wraps GetAttr.</summary>
+	protected virtual DataViewCellStyle? GetCellStyle(DataViewItem item, int column) => null;
+
 	/// <summary>Whether a container shows values in every column, rather than only in the first.</summary>
 	protected virtual bool HasContainerColumns(DataViewItem item) => false;
 
@@ -157,7 +191,7 @@ public abstract unsafe class DataViewTreeModel : DataViewModel {
 	internal static void SetCallbacks() {
 		if (_callbacksSet) return;
 		_callbacksSet = true;
-		WxKitNative.DataViewModelSetDirectors(&CallGetValue, &CallSetValue, &CallGetParent, &CallIsContainer, &CallGetChildren, &CallIsEnabled, &CallHasContainerColumns, &CallHasDefaultCompare, &CallCompare);
+		WxKitNative.DataViewModelSetDirectors(&CallGetValue, &CallSetValue, &CallGetParent, &CallIsContainer, &CallGetChildren, &CallIsEnabled, &CallGetCellStyle, &CallHasContainerColumns, &CallHasDefaultCompare, &CallCompare);
 	}
 
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
@@ -242,6 +276,16 @@ public abstract unsafe class DataViewTreeModel : DataViewModel {
 		} catch (Exception error) {
 			Application.ReportException(error);
 			return 1;
+		}
+	}
+
+	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
+	private static byte CallGetCellStyle(WxkDataViewModel* self, void* userdata, nint item, uint column, WxkDataViewItemAttr* attr) {
+		try {
+			return Of<DataViewTreeModel>(userdata) is DataViewTreeModel model ? DataViewCellStyle.Apply(model.GetCellStyle(new DataViewItem(item), (int)column), attr) : (byte)0;
+		} catch (Exception error) {
+			Application.ReportException(error);
+			return 0;
 		}
 	}
 
@@ -359,6 +403,9 @@ public abstract class DataViewTreeModel<T> : DataViewTreeModel where T : class {
 	/// <summary>Whether the object's value in a column can be used, such as edited or toggled.</summary>
 	protected virtual bool IsEnabled(T item, int column) => true;
 
+	/// <summary>How the object's cell in a column looks, or null for the control's own look. Wraps GetAttr.</summary>
+	protected virtual DataViewCellStyle? GetCellStyle(T item, int column) => null;
+
 	/// <summary>Whether a container shows values in every column, rather than only in the first.</summary>
 	protected virtual bool HasContainerColumns(T item) => false;
 
@@ -420,6 +467,9 @@ public abstract class DataViewTreeModel<T> : DataViewTreeModel where T : class {
 	protected sealed override bool IsEnabled(DataViewItem item, int column) => ObjectOf(item) is not T found || IsEnabled(found, column);
 
 	/// <inheritdoc/>
+	protected sealed override DataViewCellStyle? GetCellStyle(DataViewItem item, int column) => ObjectOf(item) is T found ? GetCellStyle(found, column) : null;
+
+	/// <inheritdoc/>
 	protected sealed override bool HasContainerColumns(DataViewItem item) => ObjectOf(item) is T found && HasContainerColumns(found);
 }
 
@@ -479,10 +529,13 @@ public abstract unsafe class DataViewVirtualListModel : DataViewModel {
 	/// <summary>Whether the row's value in a column can be used, such as edited or toggled.</summary>
 	protected virtual bool IsEnabled(int row, int column) => true;
 
+	/// <summary>How the row's cell in a column looks, or null for the control's own look. Wraps GetAttrByRow.</summary>
+	protected virtual DataViewCellStyle? GetCellStyle(int row, int column) => null;
+
 	internal static void SetCallbacks() {
 		if (_callbacksSet) return;
 		_callbacksSet = true;
-		WxKitNative.DataViewVirtualListModelSetDirectors(&CallGetValue, &CallSetValue, &CallIsEnabled, &CallCompare);
+		WxKitNative.DataViewVirtualListModelSetDirectors(&CallGetValue, &CallSetValue, &CallIsEnabled, &CallGetCellStyle, &CallCompare);
 	}
 
 	// wxOSX's virtual list is its index list, which sorts the rows by their text, where the other
@@ -523,6 +576,16 @@ public abstract unsafe class DataViewVirtualListModel : DataViewModel {
 		} catch (Exception error) {
 			Application.ReportException(error);
 			return 1;
+		}
+	}
+
+	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
+	private static byte CallGetCellStyle(WxkDataViewModel* self, void* userdata, uint row, uint column, WxkDataViewItemAttr* attr) {
+		try {
+			return Of<DataViewVirtualListModel>(userdata) is DataViewVirtualListModel model ? DataViewCellStyle.Apply(model.GetCellStyle((int)row, (int)column), attr) : (byte)0;
+		} catch (Exception error) {
+			Application.ReportException(error);
+			return 0;
 		}
 	}
 }

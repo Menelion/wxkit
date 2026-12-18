@@ -162,6 +162,9 @@ internal struct WxkDataViewModel;
 /// <summary>The wxDataViewItemArray a model fills with an item's children.</summary>
 internal struct WxkDataViewItems;
 
+/// <summary>The wxDataViewItemAttr a model fills in with a cell's look.</summary>
+internal struct WxkDataViewItemAttr;
+
 /// <summary>The types of value a wxVariant crosses with, as the shim numbers them.</summary>
 internal enum WxkVariantType {
 	Null = 0,

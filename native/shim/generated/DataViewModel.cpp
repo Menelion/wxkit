@@ -9,6 +9,7 @@ void* (*DataViewModel_GetParent)(wxk_DataViewModel* self, void* userdata, void* 
 uint8_t (*DataViewModel_IsContainer)(wxk_DataViewModel* self, void* userdata, void* item) = nullptr;
 uint32_t (*DataViewModel_GetChildren)(wxk_DataViewModel* self, void* userdata, void* item, wxk_DataViewItems* children) = nullptr;
 uint8_t (*DataViewModel_IsEnabled)(wxk_DataViewModel* self, void* userdata, void* item, uint32_t col) = nullptr;
+uint8_t (*DataViewModel_GetAttr)(wxk_DataViewModel* self, void* userdata, void* item, uint32_t col, wxk_DataViewItemAttr* attr) = nullptr;
 uint8_t (*DataViewModel_HasContainerColumns)(wxk_DataViewModel* self, void* userdata, void* item) = nullptr;
 uint8_t (*DataViewModel_HasDefaultCompare)(wxk_DataViewModel* self, void* userdata) = nullptr;
 int32_t (*DataViewModel_Compare)(wxk_DataViewModel* self, void* userdata, void* item1, void* item2, uint32_t column, uint8_t ascending) = nullptr;
@@ -68,6 +69,11 @@ struct DataViewModelDirector final : wxDataViewModel, wxk::directors::DataViewMo
 	bool IsEnabled(const wxDataViewItem & item, unsigned int col) const override {
 		if (wxk::directors::DataViewModel_IsEnabled == nullptr) return wxDataViewModel::IsEnabled(item, col);
 		return wxk::directors::DataViewModel_IsEnabled(wxk::Wrap(static_cast<wxDataViewModel*>(const_cast<DataViewModelDirector*>(this))), _userdata, static_cast<void*>((item).GetID()), static_cast<uint32_t>(col)) != 0;
+	}
+
+	bool GetAttr(const wxDataViewItem & item, unsigned int col, wxDataViewItemAttr & attr) const override {
+		if (wxk::directors::DataViewModel_GetAttr == nullptr) return wxDataViewModel::GetAttr(item, col, attr);
+		return wxk::directors::DataViewModel_GetAttr(wxk::Wrap(static_cast<wxDataViewModel*>(const_cast<DataViewModelDirector*>(this))), _userdata, static_cast<void*>((item).GetID()), static_cast<uint32_t>(col), reinterpret_cast<wxk_DataViewItemAttr*>(&attr)) != 0;
 	}
 
 	bool HasContainerColumns(const wxDataViewItem & item) const override {
@@ -130,13 +136,14 @@ WXK_FUNCTION(void) wxk_DataViewModel_DecRef(wxk_DataViewModel* self) noexcept {
 	wxk::Guard([&] { static_cast<wxRefCounter*>(static_cast<wxDataViewModel*>(wxk::Unwrap(self)))->DecRef(); });
 }
 
-WXK_FUNCTION(void) wxk_DataViewModel_SetDirectors(void (*getValue)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, void* item, uint32_t col), uint8_t (*setValue)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, void* item, uint32_t col), void* (*getParent)(wxk_DataViewModel* self, void* userdata, void* item), uint8_t (*isContainer)(wxk_DataViewModel* self, void* userdata, void* item), uint32_t (*getChildren)(wxk_DataViewModel* self, void* userdata, void* item, wxk_DataViewItems* children), uint8_t (*isEnabled)(wxk_DataViewModel* self, void* userdata, void* item, uint32_t col), uint8_t (*hasContainerColumns)(wxk_DataViewModel* self, void* userdata, void* item), uint8_t (*hasDefaultCompare)(wxk_DataViewModel* self, void* userdata), int32_t (*compare)(wxk_DataViewModel* self, void* userdata, void* item1, void* item2, uint32_t column, uint8_t ascending)) noexcept {
+WXK_FUNCTION(void) wxk_DataViewModel_SetDirectors(void (*getValue)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, void* item, uint32_t col), uint8_t (*setValue)(wxk_DataViewModel* self, void* userdata, wxk_Variant* variant, void* item, uint32_t col), void* (*getParent)(wxk_DataViewModel* self, void* userdata, void* item), uint8_t (*isContainer)(wxk_DataViewModel* self, void* userdata, void* item), uint32_t (*getChildren)(wxk_DataViewModel* self, void* userdata, void* item, wxk_DataViewItems* children), uint8_t (*isEnabled)(wxk_DataViewModel* self, void* userdata, void* item, uint32_t col), uint8_t (*getAttr)(wxk_DataViewModel* self, void* userdata, void* item, uint32_t col, wxk_DataViewItemAttr* attr), uint8_t (*hasContainerColumns)(wxk_DataViewModel* self, void* userdata, void* item), uint8_t (*hasDefaultCompare)(wxk_DataViewModel* self, void* userdata), int32_t (*compare)(wxk_DataViewModel* self, void* userdata, void* item1, void* item2, uint32_t column, uint8_t ascending)) noexcept {
 	wxk::directors::DataViewModel_GetValue = getValue;
 	wxk::directors::DataViewModel_SetValue = setValue;
 	wxk::directors::DataViewModel_GetParent = getParent;
 	wxk::directors::DataViewModel_IsContainer = isContainer;
 	wxk::directors::DataViewModel_GetChildren = getChildren;
 	wxk::directors::DataViewModel_IsEnabled = isEnabled;
+	wxk::directors::DataViewModel_GetAttr = getAttr;
 	wxk::directors::DataViewModel_HasContainerColumns = hasContainerColumns;
 	wxk::directors::DataViewModel_HasDefaultCompare = hasDefaultCompare;
 	wxk::directors::DataViewModel_Compare = compare;

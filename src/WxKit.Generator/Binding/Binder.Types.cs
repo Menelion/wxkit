@@ -8,6 +8,7 @@ internal sealed partial class Binder {
 	private Conversion? CallbackOutFor(CppType type, BoundClass owner) {
 		if (type is { Name: "wxVariant", IsReference: true, Pointers: 0 }) return new CallbackLentConversion("wxk_Variant*", "WxkVariant*", type.IsConst ? "wxk::Wrap(const_cast<wxVariant*>(&{0}))" : "wxk::Wrap(&{0})");
 		if (type is { Name: "wxDataViewItemArray", IsReference: true, IsConst: false, Pointers: 0 }) return new CallbackLentConversion("wxk_DataViewItems*", "WxkDataViewItems*", "reinterpret_cast<wxk_DataViewItems*>(&{0})");
+		if (type is { Name: "wxDataViewItemAttr", IsReference: true, IsConst: false, Pointers: 0 }) return new CallbackLentConversion("wxk_DataViewItemAttr*", "WxkDataViewItemAttr*", "reinterpret_cast<wxk_DataViewItemAttr*>(&{0})");
 		if (type.IsConst) return null;
 		if (type.IsReference && type.Pointers == 0) return type.Name == "wxRect" ? new CallbackOutConversion("wxRect", "wxk_Rect", "Rect", byReference: true) : null;
 		if (type.IsReference) return null;

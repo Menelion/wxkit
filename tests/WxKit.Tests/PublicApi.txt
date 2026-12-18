@@ -1198,6 +1198,19 @@ enum WxKit.DataViewCellMode : int
     Activatable = 1
     Editable = 2
     Inert = 0
+sealed record WxKit.DataViewCellStyle : IEquatable<DataViewCellStyle>
+    Color? BackgroundColor { get; init; }
+    Color? ForegroundColor { get; init; }
+    DataViewCellStyle()
+    bool Equals(DataViewCellStyle? other)
+    bool IsBold { get; init; }
+    bool IsItalic { get; init; }
+    bool IsStrikethrough { get; init; }
+    override bool Equals(object? obj)
+    override int GetHashCode()
+    override string ToString()
+    static bool op_Equality(DataViewCellStyle? left, DataViewCellStyle? right)
+    static bool op_Inequality(DataViewCellStyle? left, DataViewCellStyle? right)
 sealed class WxKit.DataViewColumn
     Alignment Alignment { get; set; }
     Bitmap? Bitmap { get; set; }
@@ -1415,6 +1428,7 @@ abstract class WxKit.DataViewTreeModel : DataViewModel
     protected abstract IEnumerable<DataViewItem> GetChildren(DataViewItem item)
     protected abstract bool IsContainer(DataViewItem item)
     protected abstract object? GetValue(DataViewItem item, int column)
+    protected virtual DataViewCellStyle? GetCellStyle(DataViewItem item, int column)
     protected virtual bool HasContainerColumns(DataViewItem item)
     protected virtual bool HasDefaultCompare { get; }
     protected virtual bool IsEnabled(DataViewItem item, int column)
@@ -1433,6 +1447,7 @@ abstract class WxKit.DataViewTreeModel`1<T> : DataViewTreeModel
     protected abstract T? GetParent(T item)
     protected abstract bool IsContainer(T item)
     protected abstract object? GetValue(T item, int column)
+    protected sealed override DataViewCellStyle? GetCellStyle(DataViewItem item, int column)
     protected sealed override DataViewItem GetParent(DataViewItem item)
     protected sealed override IEnumerable<DataViewItem> GetChildren(DataViewItem item)
     protected sealed override bool HasContainerColumns(DataViewItem item)
@@ -1441,6 +1456,7 @@ abstract class WxKit.DataViewTreeModel`1<T> : DataViewTreeModel
     protected sealed override bool SetValue(object? value, DataViewItem item, int column)
     protected sealed override int Compare(DataViewItem item1, DataViewItem item2, int column, bool ascending)
     protected sealed override object? GetValue(DataViewItem item, int column)
+    protected virtual DataViewCellStyle? GetCellStyle(T item, int column)
     protected virtual bool HasContainerColumns(T item)
     protected virtual bool IsEnabled(T item, int column)
     protected virtual bool SetValue(object? value, T item, int column)
@@ -1451,6 +1467,7 @@ abstract class WxKit.DataViewVirtualListModel : DataViewModel
     int GetRow(DataViewItem item)
     protected DataViewVirtualListModel(int count)
     protected abstract object? GetValue(int row, int column)
+    protected virtual DataViewCellStyle? GetCellStyle(int row, int column)
     protected virtual bool IsEnabled(int row, int column)
     protected virtual bool SetValue(object? value, int row, int column)
     void NotifyRowAppended()
