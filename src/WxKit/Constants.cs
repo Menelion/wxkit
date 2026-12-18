@@ -52,6 +52,8 @@ public enum Direction {
 
 /// <summary>What kind of item a menu item is.</summary>
 public enum MenuItemKind {
+	/// <summary>A line between items, which can't be chosen, as <see cref="Menu.AppendSeparator"/> adds.</summary>
+	Separator = -1,
 	/// <summary>An ordinary item, which does something when chosen.</summary>
 	Normal = 0,
 	/// <summary>An item with a check mark, which choosing it turns on or off.</summary>

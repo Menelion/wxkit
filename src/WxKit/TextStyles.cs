@@ -235,6 +235,7 @@ public unsafe partial class TextCtrl {
 	/// <see cref="TextCtrlStyle.Rich2"/>, as in <c>new TextCtrl(frame, style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2)</c>.
 	/// The selection, the scroll position and <see cref="IsModified"/> stay as they are, and
 	/// <see cref="TextChanged"/> isn't raised. On Windows, <see cref="Undo"/> takes the style away again.
+	/// A read-only control is styled as well, and stays read-only.
 	/// </remarks>
 	/// <exception cref="ArgumentOutOfRangeException">The range isn't within the text, from 0 to <see cref="LastPosition"/>, or ends before it starts.</exception>
 	public bool SetStyle(int start, int end, TextStyle style) {
@@ -261,7 +262,8 @@ public unsafe partial class TextCtrl {
 	/// </summary>
 	/// <remarks>
 	/// The selection and the scroll position stay as they are, and <see cref="TextChanged"/> isn't
-	/// raised. Later ranges are styled over earlier ones where they overlap.
+	/// raised. A read-only control is styled as well, and stays read-only. Later ranges are styled
+	/// over earlier ones where they overlap.
 	/// </remarks>
 	/// <exception cref="ArgumentNullException"><paramref name="ranges"/>, or a range's style, is null.</exception>
 	/// <exception cref="ArgumentOutOfRangeException">

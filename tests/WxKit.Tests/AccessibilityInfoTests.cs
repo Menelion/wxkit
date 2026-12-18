@@ -91,6 +91,19 @@ public partial class AccessibilityInfoTests {
 		Expect(labeled, AccessibleRole.PushButton, "Save");
 	});
 
+	[Fact]
+	public Task NamesARichTextControlAndKeepsItsText() => Gui.WithFrame(frame => {
+		TextCtrl code = new(frame, "abc", style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2);
+		TextCtrl plain = new(frame, style: TextCtrlStyle.MultiLine);
+		frame.Show();
+		// Annotation has no effect on Windows 11 once a web view has been created in the process, as WebViewTests may have done.
+		Assert.SkipWhen(OperatingSystem.IsWindows() && !Msaa.AnnotationNames(plain, "Plain"), "MSAA's dynamic annotation, which names RichEdit's own object, has no effect in this process.");
+		code.SetAccessibleName("Code");
+		Expect(code, AccessibleRole.Text, "Code");
+		// RichEdit's own accessible object, which gives the text, is still the one screen readers read.
+		if (OperatingSystem.IsWindows()) Assert.StartsWith("abc", Msaa.Of(code).GetValue(0), StringComparison.Ordinal);
+	});
+
 	private static bool IsInFront(Frame frame) => !OperatingSystem.IsWindows() || GetForegroundWindow() == frame.NativeHandle;
 
 	[System.Runtime.InteropServices.LibraryImport("user32.dll")]
