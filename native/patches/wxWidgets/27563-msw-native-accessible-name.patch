@@ -1,0 +1,291 @@
+Subject: [PATCH] Keep native accessible objects in wxMSW SetAccessibleName()
+
+SetAccessibleName() installed a plain wxAccessible for the native
+controls, relying on CreateStdAccessibleObject() for everything but the
+name. This works for the controls for which the system provides a proxy
+object, but some controls, e.g. rich edit, SysLink and month calendar
+ones, implement IAccessible themselves, and for them the standard object
+is just a generic client window one, so naming such a control replaced
+its accessible object: a rich text control lost its "editable text" role
+and its value, and the other ones their children.
+
+Use MSAA dynamic annotation to only change the name of the native
+controls which answer WM_GETOBJECT themselves instead, leaving their
+accessible object unchanged, and remove the annotation when the window
+is destroyed. Nothing changes for the other windows, including those
+having a custom wxAccessible.
+
+Add a unit test checking that a rich text control keeps its role and
+value when it is named.
+
+Closes #27501.
+---
+ include/wx/msw/private/accessible.h |  12 +++
+ src/common/wincmn.cpp               |  16 ++++
+ src/msw/ole/access.cpp              | 114 ++++++++++++++++++++++++++++
+ src/msw/window.cpp                  |   6 ++
+ tests/controls/windowtest.cpp       |  41 ++++++++++
+ 5 files changed, 189 insertions(+)
+
+diff --git a/include/wx/msw/private/accessible.h b/include/wx/msw/private/accessible.h
+index 13c9977a62..d42d662aac 100644
+--- a/include/wx/msw/private/accessible.h
++++ b/include/wx/msw/private/accessible.h
+@@ -86,6 +86,18 @@ protected:
+     virtual long MSWGetCheckedState(TControl* ctrl) const = 0;
+ };
+ 
++// Some native controls, notably rich edit ones, have their own accessible
++// object, which would be replaced by the one created by wxAccessible. This
++// function sets the name of such a control using MSAA dynamic annotation
++// instead, which keeps the native object, and does nothing and returns false
++// if the control doesn't have its own accessible object. Passing an empty
++// name removes the name set before.
++bool wxMSWSetNativeAccessibleName(wxWindow* win, const wxString& name);
++
++// Removes the name set by wxMSWSetNativeAccessibleName(), if any: must be
++// called before destroying the window.
++void wxMSWClearNativeAccessibleName(WXHWND hwnd);
++
+ #endif // wxUSE_ACCESSIBILITY
+ 
+ #endif // _WX_PRIVATE_ACCESSIBLE_H_
+diff --git a/src/common/wincmn.cpp b/src/common/wincmn.cpp
+index d4ca841a24..5d69a74c20 100644
+--- a/src/common/wincmn.cpp
++++ b/src/common/wincmn.cpp
+@@ -52,6 +52,10 @@
+ 
+ #if wxUSE_ACCESSIBILITY
+     #include "wx/access.h"
++
++    #ifdef __WXMSW__
++        #include "wx/msw/private/accessible.h"
++    #endif
+ #endif
+ 
+ #if wxUSE_HELP
+@@ -3422,6 +3426,18 @@ void wxWindowBase::SetAccessibleName(const wxString& name)
+     wxAccessible* accessible = GetOrCreateAccessible();
+     if ( !accessible )
+     {
++#ifdef __WXMSW__
++        // Except that wxAccessible replaces the accessible object of the
++        // controls providing their own, such as rich edit controls, instead
++        // of leaving everything else to it, so just change their name.
++        if ( wxMSWSetNativeAccessibleName(self, name) )
++        {
++            wxAccessible::NotifyEvent(wxACC_EVENT_OBJECT_NAMECHANGE, self,
++                                      wxOBJID_CLIENT, wxACC_SELF);
++            return;
++        }
++#endif // __WXMSW__
++
+         accessible = new wxAccessible(self);
+         SetAccessible(accessible);
+     }
+diff --git a/src/msw/ole/access.cpp b/src/msw/ole/access.cpp
+index e150f18c9c..e6dc2b377f 100644
+--- a/src/msw/ole/access.cpp
++++ b/src/msw/ole/access.cpp
+@@ -34,6 +34,11 @@
+ #include <oleacc.h>
+ 
+ #include "wx/msw/ole/oleutils.h"
++#include "wx/msw/private.h"
++#include "wx/msw/private/accessible.h"
++#include "wx/msw/private/comptr.h"
++
++#include <unordered_set>
+ 
+ #ifndef OBJID_CLIENT
+ #define OBJID_CLIENT 0xFFFFFFFC
+@@ -2114,5 +2119,114 @@ wxAccSelectionFlags wxConvertFromWindowsSelFlag(int sel)
+     return (wxAccSelectionFlags) wxsel;
+ }
+ 
++// ----------------------------------------------------------------------------
++// Naming native accessible objects
++// ----------------------------------------------------------------------------
++
++namespace
++{
++
++// These GUIDs are defined here to avoid depending on the import libraries
++// providing them.
++const CLSID wxCLSID_AccPropServices =
++    { 0xb5f8350b, 0x0548, 0x48b1,
++      { 0xa6, 0xee, 0x88, 0xbd, 0x00, 0xb4, 0xa5, 0xe7 } };
++const IID wxIID_IAccPropServices =
++    { 0x6e26e776, 0x04f0, 0x495d,
++      { 0x80, 0xe4, 0x33, 0x30, 0x35, 0x2e, 0x31, 0x69 } };
++const GUID wxPROPID_ACC_NAME =
++    { 0x608d3df8, 0x8128, 0x4aa7,
++      { 0xa4, 0x28, 0xf5, 0x5e, 0x49, 0x26, 0x72, 0x91 } };
++
++// The windows named by wxMSWSetNativeAccessibleName().
++std::unordered_set<WXHWND> gs_annotatedWindows;
++
++wxCOMPtr<IAccPropServices> wxCreateAccPropServices()
++{
++    wxCOMPtr<IAccPropServices> services;
++    const HRESULT hr = ::CoCreateInstance(wxCLSID_AccPropServices, nullptr,
++                                          CLSCTX_INPROC_SERVER,
++                                          wxIID_IAccPropServices,
++                                          reinterpret_cast<void**>(&services));
++    if ( FAILED(hr) )
++    {
++        wxLogApiError(wxS("CoCreateInstance(CLSID_AccPropServices)"), hr);
++        return wxCOMPtr<IAccPropServices>();
++    }
++
++    return services;
++}
++
++// Returns true if the native control answers WM_GETOBJECT itself, i.e. has
++// its own accessible object and doesn't rely on the system proxies used by
++// CreateStdAccessibleObject().
++bool wxHasNativeAccessible(HWND hwnd)
++{
++    const LRESULT res = ::SendMessage(hwnd, WM_GETOBJECT, 0,
++                                      static_cast<LPARAM>(OBJID_CLIENT));
++    if ( res <= 0 )
++        return false;
++
++    // The object must be retrieved to be released, even if we don't use it.
++    wxCOMPtr<IAccessible> accessible;
++    return SUCCEEDED(::ObjectFromLresult(res, IID_IAccessible, 0,
++                                         reinterpret_cast<void**>(&accessible)));
++}
++
++} // anonymous namespace
++
++bool wxMSWSetNativeAccessibleName(wxWindow* win, const wxString& name)
++{
++    const HWND hwnd = GetHwndOf(win);
++    if ( !hwnd )
++        return false;
++
++    const bool annotated = gs_annotatedWindows.count(hwnd) != 0;
++    if ( !annotated && !wxHasNativeAccessible(hwnd) )
++        return false;
++
++    // Don't fall back to wxAccessible below even if we fail to set the name:
++    // the control is still more usable with its own accessible object.
++    if ( name.empty() )
++    {
++        if ( annotated )
++            wxMSWClearNativeAccessibleName(hwnd);
++
++        return true;
++    }
++
++    wxCOMPtr<IAccPropServices> services = wxCreateAccPropServices();
++    if ( !services )
++        return true;
++
++    const HRESULT hr = services->SetHwndPropStr(hwnd,
++                                                static_cast<DWORD>(OBJID_CLIENT),
++                                                CHILDID_SELF,
++                                                wxPROPID_ACC_NAME,
++                                                name.wc_str());
++    if ( FAILED(hr) )
++    {
++        wxLogApiError(wxS("IAccPropServices::SetHwndPropStr"), hr);
++        return true;
++    }
++
++    gs_annotatedWindows.insert(hwnd);
++
++    return true;
++}
++
++void wxMSWClearNativeAccessibleName(WXHWND hwnd)
++{
++    if ( !gs_annotatedWindows.erase(hwnd) )
++        return;
++
++    wxCOMPtr<IAccPropServices> services = wxCreateAccPropServices();
++    if ( services )
++    {
++        services->ClearHwndProps(static_cast<HWND>(hwnd),
++                                 static_cast<DWORD>(OBJID_CLIENT),
++                                 CHILDID_SELF, &wxPROPID_ACC_NAME, 1);
++    }
++}
+ 
+ #endif  // wxUSE_OLE && wxUSE_ACCESSIBILITY
+diff --git a/src/msw/window.cpp b/src/msw/window.cpp
+index ef52d14096..365e5e8a32 100644
+--- a/src/msw/window.cpp
++++ b/src/msw/window.cpp
+@@ -75,6 +75,7 @@
+ #endif
+ 
+ #include "wx/msw/private.h"
++#include "wx/msw/private/accessible.h"
+ #include "wx/msw/private/darkmode.h"
+ #include "wx/msw/private/imm.h"
+ #include "wx/msw/private/keyboard.h"
+@@ -440,6 +441,11 @@ wxWindowMSW::~wxWindowMSW()
+ 
+     if ( m_hWnd )
+     {
++#if wxUSE_ACCESSIBILITY
++        // Remove the name possibly set by SetAccessibleName().
++        wxMSWClearNativeAccessibleName(m_hWnd);
++#endif // wxUSE_ACCESSIBILITY
++
+         // Don't destroy the window when shutting down, this is unnecessary and
+         // can result in other messages being generated and possibly resulting
+         // in WM_ENDSESSION reentrancy.
+diff --git a/tests/controls/windowtest.cpp b/tests/controls/windowtest.cpp
+index 39a2748957..9430608362 100644
+--- a/tests/controls/windowtest.cpp
++++ b/tests/controls/windowtest.cpp
+@@ -1066,4 +1066,45 @@ TEST_CASE("Window::AccessibleName", "[window][accessibility]")
+     acc->Release();
+ }
+ 
++TEST_CASE("Window::AccessibleNameRichText", "[window][accessibility]")
++{
++    // Rich edit controls have their own accessible object, which must still
++    // be used, with the given name, after SetAccessibleName().
++    auto text = make_unique<wxTextCtrl>(wxTheApp->GetTopWindow(), wxID_ANY,
++                                        "abc", wxDefaultPosition, wxDefaultSize,
++                                        wxTE_MULTILINE | wxTE_RICH2);
++    text->SetAccessibleName("Name");
++
++    IAccessible* acc = nullptr;
++    REQUIRE( ::AccessibleObjectFromWindow(GetHwndOf(text.get()),
++                                          static_cast<DWORD>(OBJID_CLIENT),
++                                          IID_IAccessible,
++                                          reinterpret_cast<void**>(&acc)) == S_OK );
++
++    VARIANT self;
++    self.vt = VT_I4;
++    self.lVal = CHILDID_SELF;
++
++    VARIANT role;
++    ::VariantInit(&role);
++    CHECK( acc->get_accRole(self, &role) == S_OK );
++    CHECK( role.vt == VT_I4 );
++    CHECK( role.lVal == ROLE_SYSTEM_TEXT );
++
++    wxBasicString name;
++    CHECK( acc->get_accName(self, name.ByRef()) == S_OK );
++    CHECK( wxString(name) == "Name" );
++
++    wxBasicString value;
++    CHECK( acc->get_accValue(self, value.ByRef()) == S_OK );
++    CHECK( wxString(value).StartsWith("abc") );
++
++    text->SetAccessibleName(wxString());
++    wxBasicString defaultName;
++    acc->get_accName(self, defaultName.ByRef());
++    CHECK( wxString(defaultName) != "Name" );
++
++    acc->Release();
++}
++
+ #endif // __WXMSW__ && wxUSE_ACCESSIBILITY

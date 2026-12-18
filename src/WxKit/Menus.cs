@@ -251,6 +251,15 @@ public sealed unsafe class MenuItem {
 	/// <summary>The item's id, which wxWidgets picks when the item was added with <see cref="StandardId.Any"/>.</summary>
 	public int Id { get; }
 
+	/// <summary>What kind of item it is: normal, check, or radio, or a separator. Wraps GetKind.</summary>
+	public MenuItemKind Kind => (MenuItemKind)WxKitNative.MenuItemGetKind(Native);
+
+	/// <summary>Whether the item can be checked, which a check or radio item can. Wraps IsCheckable.</summary>
+	public bool IsCheckable => WxKitNative.MenuItemIsCheckable(Native) != 0;
+
+	/// <summary>Whether the item is a radio item, one of a group of which one is checked. Wraps IsRadio.</summary>
+	public bool IsRadio => WxKitNative.MenuItemIsRadio(Native) != 0;
+
 	/// <summary>Whether the item is a line between items, which can't be chosen.</summary>
 	public bool IsSeparator => WxKitNative.MenuItemIsSeparator(Native) != 0;
 

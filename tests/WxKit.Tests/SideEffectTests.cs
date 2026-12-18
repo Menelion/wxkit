@@ -1,3 +1,5 @@
+using System.Diagnostics;
+
 namespace WxKit.Tests;
 
 public class SideEffectTests {
@@ -115,6 +117,51 @@ public class SideEffectTests {
 		Assert.Equal(lineTen, text.SelectionStart);
 		Assert.Equal(lineTwelve - lineTen, text.SelectionLength);
 	});
+
+	[Fact]
+	public Task GetRangeReadsTheStartTheMiddleAndTheEndAcrossLineBreaks() => Gui.WithFrame(frame => {
+		foreach (TextCtrlStyle style in new[] { TextCtrlStyle.None, TextCtrlStyle.Rich, TextCtrlStyle.Rich2 }) {
+			TextCtrl text = new(frame, "first line\nsecond line\nthird", style: TextCtrlStyle.MultiLine | TextCtrlStyle.DontWrap | style);
+			int second = text.PositionFromColumnAndLine(0, 1);
+			int third = text.PositionFromColumnAndLine(0, 2);
+			int last = text.LastPosition;
+			Assert.Equal("first", text.GetRange(0, 5));
+			Assert.Equal("line\nsecond", text.GetRange(6, second + 6));
+			Assert.Equal("second", text.GetRange(second, second + 6));
+			Assert.Equal("line\n", text.GetRange(second + 7, third));
+			Assert.Equal("third", text.GetRange(third, last));
+			Assert.Equal("first line\nsecond line\nthird", text.GetRange(0, last));
+			Assert.Equal("", text.GetRange(last, last));
+			text.Destroy();
+		}
+	});
+
+	[Fact]
+	public Task GetRangeReadsOnlyTheRangeOfALongRichTextOnWindows() => Gui.WithFrame(frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "Checks wxMSW's GetRange, which read the whole of a rich text.");
+		// Two million characters on short lines, which Windows lays out faster than long ones.
+		string value = string.Concat(Enumerable.Repeat("abcdefghij klmnopqrst uvwxyz0123 456789\n", 50_000));
+		foreach (TextCtrlStyle style in new[] { TextCtrlStyle.Rich, TextCtrlStyle.Rich2 }) {
+			TextCtrl text = new(frame, value, style: TextCtrlStyle.MultiLine | TextCtrlStyle.DontWrap | style);
+			int middle = text.LastPosition / 2;
+			TimeSpan range = Fastest(() => Assert.Equal(value.Substring(middle, 100), text.GetRange(middle, middle + 100)));
+			TimeSpan whole = Fastest(() => Assert.Equal(value.Length, text.Value.Length));
+			// It took a sixth of the time reading the whole text takes, and now takes a few hundredths of a millisecond.
+			Assert.True(range * 50 < whole, $"{style}: 100 characters took {range.TotalMilliseconds} ms, the whole text {whole.TotalMilliseconds} ms.");
+			text.Destroy();
+		}
+	});
+
+	private static TimeSpan Fastest(Action action) {
+		TimeSpan fastest = TimeSpan.MaxValue;
+		for (int run = 0; run < 10; run++) {
+			long start = Stopwatch.GetTimestamp();
+			action();
+			TimeSpan elapsed = Stopwatch.GetElapsedTime(start);
+			if (elapsed < fastest) fastest = elapsed;
+		}
+		return fastest;
+	}
 
 	[Fact]
 	public Task ResizingAComboBoxKeepsABackwardSelectionInItsTextOnWindows() => Gui.WithFrame(async frame => {

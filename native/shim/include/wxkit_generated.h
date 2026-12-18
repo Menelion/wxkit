@@ -1763,10 +1763,13 @@ WXK_FUNCTION(uint8_t) wxk_MenuEvent_IsPopup(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_MenuItem_GetHelp(wxk_MenuItem* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_MenuItem_GetId(wxk_MenuItem* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_MenuItem_GetItemLabel(wxk_MenuItem* self) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_MenuItem_GetKind(wxk_MenuItem* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Menu*) wxk_MenuItem_GetMenu(wxk_MenuItem* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Menu*) wxk_MenuItem_GetSubMenu(wxk_MenuItem* self) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_MenuItem_IsCheckable(wxk_MenuItem* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_MenuItem_IsChecked(wxk_MenuItem* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_MenuItem_IsEnabled(wxk_MenuItem* self) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_MenuItem_IsRadio(wxk_MenuItem* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_MenuItem_IsSeparator(wxk_MenuItem* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_MenuItem_SetHelp(wxk_MenuItem* self, const char16_t* helpString, size_t helpStringLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_MenuItem_SetItemLabel(wxk_MenuItem* self, const char16_t* label, size_t labelLength) WXK_NOEXCEPT;
@@ -2409,6 +2412,23 @@ WXK_FUNCTION(void) wxk_Sizer_Add_SizerIntIntInt(wxk_Sizer* self, wxk_Sizer* size
 WXK_FUNCTION(void) wxk_Sizer_Add_IntIntIntIntInt(wxk_Sizer* self, int32_t width, int32_t height, int32_t proportion, int32_t flag, int32_t border) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Sizer_AddSpacer(wxk_Sizer* self, int32_t size) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Sizer_AddStretchSpacer(wxk_Sizer* self, int32_t prop) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_Sizer_Clear(wxk_Sizer* self, uint8_t deleteWindows) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_Sizer_Detach_Window(wxk_Sizer* self, wxk_Window* window) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_Sizer_Detach_Sizer(wxk_Sizer* self, wxk_Sizer* sizer) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_Sizer_Detach_Int(wxk_Sizer* self, int32_t index) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Window*) wxk_Sizer_GetContainingWindow(wxk_Sizer* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_Sizer_SetContainingWindow(wxk_Sizer* self, wxk_Window* window) WXK_NOEXCEPT;
+WXK_FUNCTION(size_t) wxk_Sizer_GetItemCount(wxk_Sizer* self) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_Sizer_IsShown_Window(wxk_Sizer* self, wxk_Window* window) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_Sizer_IsShown_Sizer(wxk_Sizer* self, wxk_Sizer* sizer) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_Sizer_IsShown_SizeT(wxk_Sizer* self, size_t index) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_Sizer_Remove_Sizer(wxk_Sizer* self, wxk_Sizer* sizer) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_Sizer_Remove_Int(wxk_Sizer* self, int32_t index) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_Sizer_Replace_WindowWindowBool(wxk_Sizer* self, wxk_Window* oldwin, wxk_Window* newwin, uint8_t recursive) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_Sizer_Replace_SizerSizerBool(wxk_Sizer* self, wxk_Sizer* oldsz, wxk_Sizer* newsz, uint8_t recursive) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_Sizer_Show_WindowBoolBool(wxk_Sizer* self, wxk_Window* window, uint8_t show, uint8_t recursive) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_Sizer_Show_SizerBoolBool(wxk_Sizer* self, wxk_Sizer* sizer, uint8_t show, uint8_t recursive) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_Sizer_Show_SizeTBool(wxk_Sizer* self, size_t index, uint8_t show) WXK_NOEXCEPT;
 
 // wxSizerFlags
 

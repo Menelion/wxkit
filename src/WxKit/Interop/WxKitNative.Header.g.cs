@@ -486,6 +486,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void TreeCtrlSetItemData(WxkWindow* tree, nint item, void* handle);
 
+	[LibraryImport(Library, EntryPoint = "wxk_TreeCtrl_GetChildren")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkNumbers* TreeCtrlGetChildren(WxkWindow* tree, nint item);
+
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewItems_Add")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void DataViewItemsAdd(WxkDataViewItems* items, nint item);
@@ -521,6 +525,14 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_Dialog_CreateStdDialogButtonSizer")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkSizer* DialogCreateStdDialogButtonSizer(WxkWindow* dialog, long flags);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Window_GetContainingSizer")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkSizer* WindowGetContainingSizer(WxkWindow* window);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Sizer_GetItemSizer")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkSizer* SizerGetItemSizer(WxkSizer* sizer, nuint index);
 
 	[LibraryImport(Library, EntryPoint = "wxk_LiveRegion_Prepare")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

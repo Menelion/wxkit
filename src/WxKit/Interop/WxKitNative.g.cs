@@ -5679,6 +5679,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* MenuItemGetItemLabel(WxkMenuItem* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_MenuItem_GetKind")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int MenuItemGetKind(WxkMenuItem* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_MenuItem_GetMenu")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkMenu* MenuItemGetMenu(WxkMenuItem* self);
@@ -5687,6 +5691,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkMenu* MenuItemGetSubMenu(WxkMenuItem* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_MenuItem_IsCheckable")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte MenuItemIsCheckable(WxkMenuItem* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_MenuItem_IsChecked")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte MenuItemIsChecked(WxkMenuItem* self);
@@ -5694,6 +5702,10 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_MenuItem_IsEnabled")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte MenuItemIsEnabled(WxkMenuItem* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_MenuItem_IsRadio")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte MenuItemIsRadio(WxkMenuItem* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_MenuItem_IsSeparator")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -7674,6 +7686,74 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_Sizer_AddStretchSpacer")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void SizerAddStretchSpacer(WxkSizer* self, int prop);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Sizer_Clear")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void SizerClear(WxkSizer* self, byte deleteWindows);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Sizer_Detach_Window")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SizerDetachWindow(WxkSizer* self, WxkWindow* window);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Sizer_Detach_Sizer")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SizerDetachSizer(WxkSizer* self, WxkSizer* sizer);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Sizer_Detach_Int")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SizerDetachInt(WxkSizer* self, int index);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Sizer_GetContainingWindow")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkWindow* SizerGetContainingWindow(WxkSizer* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Sizer_SetContainingWindow")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void SizerSetContainingWindow(WxkSizer* self, WxkWindow* window);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Sizer_GetItemCount")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial nuint SizerGetItemCount(WxkSizer* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Sizer_IsShown_Window")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SizerIsShownWindow(WxkSizer* self, WxkWindow* window);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Sizer_IsShown_Sizer")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SizerIsShownSizer(WxkSizer* self, WxkSizer* sizer);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Sizer_IsShown_SizeT")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SizerIsShownSizeT(WxkSizer* self, nuint index);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Sizer_Remove_Sizer")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SizerRemoveSizer(WxkSizer* self, WxkSizer* sizer);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Sizer_Remove_Int")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SizerRemoveInt(WxkSizer* self, int index);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Sizer_Replace_WindowWindowBool")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SizerReplaceWindowWindowBool(WxkSizer* self, WxkWindow* oldwin, WxkWindow* newwin, byte recursive);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Sizer_Replace_SizerSizerBool")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SizerReplaceSizerSizerBool(WxkSizer* self, WxkSizer* oldsz, WxkSizer* newsz, byte recursive);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Sizer_Show_WindowBoolBool")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SizerShowWindowBoolBool(WxkSizer* self, WxkWindow* window, byte show, byte recursive);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Sizer_Show_SizerBoolBool")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SizerShowSizerBoolBool(WxkSizer* self, WxkSizer* sizer, byte show, byte recursive);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Sizer_Show_SizeTBool")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte SizerShowSizeTBool(WxkSizer* self, nuint index, byte show);
 
 	[LibraryImport(Library, EntryPoint = "wxk_SizerFlags_GetDefaultBorder")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

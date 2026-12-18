@@ -3628,8 +3628,11 @@ class WxKit.MenuEventArgs : NativeEventArgs
 sealed class WxKit.MenuItem
     Menu Menu { get; }
     Menu? SubMenu { get; }
+    MenuItemKind Kind { get; }
+    bool IsCheckable { get; }
     bool IsChecked { get; set; }
     bool IsEnabled { get; set; }
+    bool IsRadio { get; }
     bool IsSeparator { get; }
     event EventHandler<CommandEventArgs>? Click
     int Id { get; }
@@ -3639,6 +3642,7 @@ enum WxKit.MenuItemKind : int
     Check = 1
     Normal = 0
     Radio = 2
+    Separator = -1
 static class WxKit.MessageBox
     static int Show(string message, string caption = "Message", MessageDialogStyle style = MessageDialogStyle.Center | MessageDialogStyle.Ok, Window? parent = null)
 class WxKit.MessageDialog : Dialog
@@ -4803,12 +4807,30 @@ class WxKit.SizeEventArgs : NativeEventArgs
     NoAdjustments = 8
     UseExisting = 0
 abstract class WxKit.Sizer
+    bool Detach(Sizer sizer)
+    bool Detach(Window window)
+    bool Hide(Sizer sizer, bool recursive = false)
+    bool Hide(Window window, bool recursive = false)
     bool IsDisposed { get; }
+    bool IsShown(Sizer sizer)
+    bool IsShown(Window window)
+    bool IsShown(int index)
+    bool Remove(Sizer sizer)
+    bool Replace(Sizer oldSizer, Sizer newSizer, bool recursive = false)
+    bool Replace(Window oldWindow, Window newWindow, bool recursive = false)
+    bool Show(Sizer sizer, bool show = true, bool recursive = false)
+    bool Show(Window window, bool show = true, bool recursive = false)
+    int ItemCount { get; }
     protected override void Finalize()
     void Add(Sizer sizer, SizerFlags flags = default)
     void Add(Window window, SizerFlags flags = default)
     void AddSpacer(int size)
     void AddStretchSpacer(int proportion = 1)
+    void Clear(bool destroyWindows = false)
+    void Detach(int index)
+    void Hide(int index)
+    void Remove(int index)
+    void Show(int index, bool show = true)
 readonly struct WxKit.SizerFlags
     SizerFlags Border(Direction direction = Direction.All)
     SizerFlags Border(Direction direction, int pixels)
@@ -9388,6 +9410,7 @@ class WxKit.TreeCtrl : Control
     Color? GetItemBackgroundColor(TreeItemId item)
     Color? GetItemTextColor(TreeItemId item)
     Font? GetItemFont(TreeItemId item)
+    IReadOnlyList<TreeItemId> GetChildren(TreeItemId item)
     IReadOnlyList<TreeItemId> Selections { get; }
     TextCtrl? EditControl { get; }
     TextCtrl? EditLabel(TreeItemId item)

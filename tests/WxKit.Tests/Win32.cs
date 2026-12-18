@@ -36,6 +36,9 @@ internal static partial class Win32 {
 		if (PostMessage(window.NativeHandle, 0x0100, virtualKey, 1) == 0) throw new InvalidOperationException("PostMessage failed.");
 	}
 
+	// WM_CHAR, as a typed character reaches the control.
+	public static void TypeCharacter(Window window, char character) => SendMessage(window.NativeHandle, 0x0102, character, 1);
+
 	// WM_HOTKEY, with the modifiers below the virtual key.
 	public static void PressHotKey(Window window, int id, uint modifiers, int virtualKey) => SendMessage(window.NativeHandle, 0x0312, id, (nint)(((uint)virtualKey << 16) | modifiers));
 

@@ -423,6 +423,8 @@ WXK_FUNCTION(wxk_Window*) wxk_PrintPreview_Show(wxk_Object* printout, wxk_Object
 WXK_FUNCTION(void) wxk_ClientData_SetFree(void (*free)(void* handle)) WXK_NOEXCEPT;
 // A null handle removes the data. The old data is deleted.
 WXK_FUNCTION(void) wxk_TreeCtrl_SetItemData(wxk_Window* tree, wxk_ItemId item, void* handle) WXK_NOEXCEPT;
+// The item's children in order, through GetFirstChild and GetNextChild, whose cookie stays here.
+WXK_FUNCTION(wxk_Numbers*) wxk_TreeCtrl_GetChildren(wxk_Window* tree, wxk_ItemId item) WXK_NOEXCEPT;
 
 WXK_FUNCTION(void) wxk_DataViewItems_Add(wxk_DataViewItems* items, wxk_ItemId item) WXK_NOEXCEPT;
 
@@ -451,6 +453,10 @@ WXK_FUNCTION(void) wxk_Window_SetAccessibleCurrentRow(wxk_Window* window, int64_
 
 // The caller owns the sizer until another sizer takes it.
 WXK_FUNCTION(wxk_Sizer*) wxk_Dialog_CreateStdDialogButtonSizer(wxk_Window* dialog, int64_t flags) WXK_NOEXCEPT;
+// The sizer the window is an item of, or null for none.
+WXK_FUNCTION(wxk_Sizer*) wxk_Window_GetContainingSizer(wxk_Window* window) WXK_NOEXCEPT;
+// The sizer of the item at index, or null for a window, a spacer, or no item there.
+WXK_FUNCTION(wxk_Sizer*) wxk_Sizer_GetItemSizer(wxk_Sizer* sizer, size_t index) WXK_NOEXCEPT;
 
 WXK_FUNCTION(uint8_t) wxk_LiveRegion_Prepare(wxk_Window* window) WXK_NOEXCEPT;
 // priority 0, 1, or 2 is low, medium, or high.

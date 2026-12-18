@@ -9,6 +9,7 @@
 #endif
 #ifdef __WXOSX__
 	#include <pthread.h>
+	#include <wx/menu.h>
 #endif
 #ifdef __WXGTK__
 	#include <cerrno>
@@ -61,6 +62,23 @@ wxk_AppRequestCallback requestCallback = nullptr;
 bool automaticTabbing = false;
 
 #ifdef __WXOSX__
+// wxOSX shows About, Preferences, and Exit in the application menu, as items of the menu bar's own
+// menu with the same ids, and hides the application's. Their commands and their UpdateUI then
+// start at that menu, and never reach the application's, where MenuItem.Click is bound, so this
+// gives them to it first, as they would be on Windows and Linux. Returns -1 if it doesn't take
+// the event.
+int ForwardFromAppleMenu(wxEvent& event) {
+	const wxEventType type = event.GetEventType();
+	if (type != wxEVT_MENU && type != wxEVT_UPDATE_UI) return -1;
+	const int id = event.GetId();
+	if (id != wxApp::s_macAboutMenuItemId && id != wxApp::s_macPreferencesMenuItemId && id != wxApp::s_macExitMenuItemId) return -1;
+	wxMenuBar* bar = wxMenuBar::MacGetInstalledMenuBar();
+	if (bar == nullptr || event.GetEventObject() == nullptr || event.GetEventObject() != bar->OSXGetAppleMenu()) return -1;
+	wxMenu* menu = nullptr;
+	if (bar->FindItem(id, &menu) == nullptr || menu == nullptr) return -1;
+	return menu->ProcessEventLocally(event) ? 1 : -1;
+}
+
 bool Request(int32_t kind, const wxArrayString& items) {
 	if (requestCallback == nullptr) return false;
 	std::vector<wxk_String*> strings;
@@ -139,6 +157,11 @@ public:
 	}
 
 #ifdef __WXOSX__
+	int FilterEvent(wxEvent& event) override {
+		const int forwarded = ForwardFromAppleMenu(event);
+		return forwarded != -1 ? forwarded : wxApp::FilterEvent(event);
+	}
+
 	void OSXOnWillFinishLaunching() override {
 		wxApp::OSXOnWillFinishLaunching();
 		OSXEnableAutomaticTabbing(automaticTabbing);
