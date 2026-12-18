@@ -426,6 +426,13 @@ WXK_FUNCTION(wxk_Window*) wxk_PrintPreview_Show(wxk_Object* printout, wxk_Object
 WXK_FUNCTION(void) wxk_ClientData_SetFree(void (*free)(void* handle)) WXK_NOEXCEPT;
 // A null handle removes the data. The old data is deleted.
 WXK_FUNCTION(void) wxk_TreeCtrl_SetItemData(wxk_Window* tree, wxk_ItemId item, void* handle) WXK_NOEXCEPT;
+// Adds to completions the completions of prefix, which it takes. On Windows, wxWidgets calls it on a
+// worker thread.
+typedef void (*wxk_CompletionsCallback)(void* userdata, wxk_String* prefix, wxk_StringArray* completions);
+// Completes the text of a TextCtrl, ComboBox, or SearchCtrl through complete. The entry owns the
+// completer, and calls onFree with userdata once it deletes it, even when this returns 0.
+WXK_FUNCTION(uint8_t) wxk_TextEntry_AutoCompleteWith(wxk_Window* entry, wxk_CompletionsCallback complete, wxk_Callback onFree, void* userdata) WXK_NOEXCEPT;
+
 // The item's children in order, through GetFirstChild and GetNextChild, whose cookie stays here.
 WXK_FUNCTION(wxk_Numbers*) wxk_TreeCtrl_GetChildren(wxk_Window* tree, wxk_ItemId item) WXK_NOEXCEPT;
 

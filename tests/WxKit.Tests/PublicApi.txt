@@ -932,6 +932,7 @@ class WxKit.ComboBox : Control, IItemContainer
     ComboBoxStyle Style { get; set; }
     IReadOnlyList<string> Strings { get; }
     Size Margins { get; set; }
+    bool AutoComplete(Func<string, IEnumerable<string>> complete)
     bool AutoComplete(IEnumerable<string> choices)
     bool AutoCompleteDirectories()
     bool AutoCompleteFileNames()
@@ -4655,6 +4656,7 @@ class WxKit.SearchCtrl : Control
     SearchCtrl(Window parent, string value = "", int id = -1, Point? position = null, Size? size = null, SearchCtrlStyle style = SearchCtrlStyle.None)
     SearchCtrlStyle Style { get; set; }
     Size Margins { get; set; }
+    bool AutoComplete(Func<string, IEnumerable<string>> complete)
     bool AutoComplete(IEnumerable<string> choices)
     bool AutoCompleteDirectories()
     bool AutoCompleteFileNames()
@@ -9026,6 +9028,7 @@ class WxKit.TextCtrl : Control
     TextCtrlStyle Style { get; set; }
     TextStyle DefaultStyle { get; }
     TextStyle? GetStyle(int position)
+    bool AutoComplete(Func<string, IEnumerable<string>> complete)
     bool AutoComplete(IEnumerable<string> choices)
     bool AutoCompleteDirectories()
     bool AutoCompleteFileNames()

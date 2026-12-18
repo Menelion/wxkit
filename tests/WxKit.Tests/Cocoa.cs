@@ -2,7 +2,7 @@ using System.Runtime.InteropServices;
 
 namespace WxKit.Tests;
 
-internal static partial class Cocoa {
+internal static unsafe partial class Cocoa {
 	private const string ObjC = "/usr/lib/libobjc.A.dylib";
 
 	public static bool HasApplicationMenuItem(string titleStart) => FindApplicationMenuItem(titleStart, out _, out _);
@@ -13,6 +13,25 @@ internal static partial class Cocoa {
 		if (!FindApplicationMenuItem(titleStart, out nint menu, out long index)) return false;
 		SendIndex(menu, Selector("performActionForItemAtIndex:"), index);
 		return true;
+	}
+
+	// Asks a text field for the completions of its text, as its field editor does when the user
+	// presses Escape, and returns them.
+	public static List<string> CompletionsOf(nint field) {
+		nint text = Send(field, Selector("stringValue"));
+		nint editor = Send(Send(GetClass("NSTextView"), Selector("alloc")), Selector("init"));
+		try {
+			SendObject(editor, Selector("setString:"), text);
+			long length = SendLong(text, Selector("length"));
+			long selected = -1;
+			nint matches = SendCompletions(field, Selector("control:textView:completions:forPartialWordRange:indexOfSelectedItem:"), field, editor, 0, new Range(0, length), &selected);
+			List<string> found = [];
+			long count = SendLong(matches, Selector("count"));
+			for (long at = 0; at < count; at++) found.Add(Marshal.PtrToStringUTF8(Send(SendIndex(matches, Selector("objectAtIndex:"), at), Selector("UTF8String"))) ?? "");
+			return found;
+		} finally {
+			Send(editor, Selector("release"));
+		}
 	}
 
 	private static bool FindApplicationMenuItem(string titleStart, out nint menu, out long index) {
@@ -45,6 +64,14 @@ internal static partial class Cocoa {
 
 	[LibraryImport(ObjC, EntryPoint = "objc_msgSend")]
 	private static partial long SendLong(nint receiver, nint selector);
+
+	[LibraryImport(ObjC, EntryPoint = "objc_msgSend")]
+	private static partial nint SendObject(nint receiver, nint selector, nint argument);
+
+	[LibraryImport(ObjC, EntryPoint = "objc_msgSend")]
+	private static unsafe partial nint SendCompletions(nint receiver, nint selector, nint control, nint textView, nint words, Range range, long* index);
+
+	private readonly record struct Range(long Location, long Length);
 
 	[LibraryImport(ObjC, EntryPoint = "objc_msgSend")]
 	private static partial nint SendIndex(nint receiver, nint selector, long index);

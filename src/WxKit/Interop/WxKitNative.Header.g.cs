@@ -486,6 +486,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void TreeCtrlSetItemData(WxkWindow* tree, nint item, void* handle);
 
+	[LibraryImport(Library, EntryPoint = "wxk_TextEntry_AutoCompleteWith")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte TextEntryAutoCompleteWith(WxkWindow* entry, delegate* unmanaged[Cdecl]<void*, WxkString*, WxkStringArray*, void> complete, delegate* unmanaged[Cdecl]<void*, void> onFree, void* userdata);
+
 	[LibraryImport(Library, EntryPoint = "wxk_TreeCtrl_GetChildren")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkNumbers* TreeCtrlGetChildren(WxkWindow* tree, nint item);
