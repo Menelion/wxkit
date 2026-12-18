@@ -125,10 +125,6 @@ WXK_FUNCTION(int32_t) wxk_EventType_DropFiles(void) noexcept {
 	return wxEVT_DROP_FILES;
 }
 
-WXK_FUNCTION(int32_t) wxk_EventType_EndSession(void) noexcept {
-	return wxEVT_END_SESSION;
-}
-
 WXK_FUNCTION(int32_t) wxk_EventType_EnterWindow(void) noexcept {
 	return wxEVT_ENTER_WINDOW;
 }
@@ -300,10 +296,6 @@ WXK_FUNCTION(int32_t) wxk_EventType_Paint(void) noexcept {
 
 WXK_FUNCTION(int32_t) wxk_EventType_PressAndTap(void) noexcept {
 	return wxEVT_PRESS_AND_TAP;
-}
-
-WXK_FUNCTION(int32_t) wxk_EventType_QueryEndSession(void) noexcept {
-	return wxEVT_QUERY_END_SESSION;
 }
 
 WXK_FUNCTION(int32_t) wxk_EventType_RadioBox(void) noexcept {

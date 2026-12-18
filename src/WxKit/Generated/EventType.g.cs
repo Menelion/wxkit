@@ -488,13 +488,6 @@ public static unsafe partial class EventType {
 		public static readonly EventType<DropFilesEventArgs> Value = new(WxKitNative.EventTypeDropFiles(), static native => new DropFilesEventArgs((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_END_SESSION.</summary>
-	public static EventType<CloseEventArgs> EndSession => EndSessionType.Value;
-
-	private static class EndSessionType {
-		public static readonly EventType<CloseEventArgs> Value = new(WxKitNative.EventTypeEndSession(), static native => new CloseEventArgs((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_ERASE_BACKGROUND.</summary>
 	public static EventType<EraseEventArgs> EraseBackground => EraseBackgroundType.Value;
 
@@ -1088,13 +1081,6 @@ public static unsafe partial class EventType {
 
 	private static class PressedAndTappedType {
 		public static readonly EventType<PressAndTapEventArgs> Value = new(WxKitNative.EventTypePressAndTap(), static native => new PressAndTapEventArgs((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_QUERY_END_SESSION.</summary>
-	public static EventType<CloseEventArgs> QueryEndSession => QueryEndSessionType.Value;
-
-	private static class QueryEndSessionType {
-		public static readonly EventType<CloseEventArgs> Value = new(WxKitNative.EventTypeQueryEndSession(), static native => new CloseEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_RADIOBOX.</summary>

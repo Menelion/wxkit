@@ -11,8 +11,7 @@ public unsafe partial class Application {
 	/// <summary>
 	/// Raised on the GUI thread when the user signs out or the system shuts down or restarts,
 	/// before anything ends, so the application can save what it must, or veto. It wraps
-	/// wxEVT_QUERY_END_SESSION, which wxWidgets sends to its application object only, so
-	/// <see cref="EventType.QueryEndSession"/> bound on a window is never raised.
+	/// wxEVT_QUERY_END_SESSION, which wxWidgets sends to its application object only.
 	/// </summary>
 	/// <remarks>
 	/// <para>
@@ -45,8 +44,7 @@ public unsafe partial class Application {
 	/// <summary>
 	/// Raised on the GUI thread when the session is ending, after <see cref="SessionEnding"/>
 	/// if no handler vetoed, as the last chance to save. It wraps wxEVT_END_SESSION, which
-	/// wxWidgets sends to its application object only, so <see cref="EventType.EndSession"/> bound
-	/// on a window is never raised.
+	/// wxWidgets sends to its application object only.
 	/// </summary>
 	/// <remarks>
 	/// The session ends anyway, so a handler shouldn't show windows or ask anything, only save. On

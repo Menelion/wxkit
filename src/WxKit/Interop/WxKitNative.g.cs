@@ -14419,10 +14419,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int EventTypeDropFiles();
 
-	[LibraryImport(Library, EntryPoint = "wxk_EventType_EndSession")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int EventTypeEndSession();
-
 	[LibraryImport(Library, EntryPoint = "wxk_EventType_EnterWindow")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int EventTypeEnterWindow();
@@ -14762,10 +14758,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_EventType_PressAndTap")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int EventTypePressAndTap();
-
-	[LibraryImport(Library, EntryPoint = "wxk_EventType_QueryEndSession")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int EventTypeQueryEndSession();
 
 	[LibraryImport(Library, EntryPoint = "wxk_EventType_RadioBox")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

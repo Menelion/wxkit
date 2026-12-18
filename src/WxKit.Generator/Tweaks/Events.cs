@@ -11,7 +11,7 @@ internal static class Events {
 		tweaks.Class("wxDataViewEvent").HidesInherited("Value");
 		tweaks.Class("wxListEvent").HidesInherited("Text");
 		// Veto is hand-written, to refuse when the close can't be vetoed.
-		tweaks.Class("wxCloseEvent", e => e.Ignore("Veto").Rename("GetVeto", "IsVetoed").Property("IsLoggingOff", "GetLoggingOff"));
+		tweaks.Class("wxCloseEvent", e => e.Ignore("Veto").Rename("GetVeto", "IsVetoed").Property("IsLoggingOff", "GetLoggingOff").IgnoreEvent("EVT_QUERY_END_SESSION", "EVT_END_SESSION"));
 		tweaks.Class("wxActivateEvent").Property("IsActive", "GetActive");
 		tweaks.Class("wxUpdateUIEvent", e => e
 			.Property("IsEnabled", "GetEnabled")

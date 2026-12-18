@@ -1767,8 +1767,6 @@ static class WxKit.EventType
     static EventType<CalendarEventArgs> CalendarCtrlWeekDayClicked { get; }
     static EventType<ChildFocusEventArgs> ChildFocused { get; }
     static EventType<CloseEventArgs> Closing { get; }
-    static EventType<CloseEventArgs> EndSession { get; }
-    static EventType<CloseEventArgs> QueryEndSession { get; }
     static EventType<CollapsiblePaneEventArgs> CollapsiblePaneCollapsedChanged { get; }
     static EventType<ColorDialogEventArgs> ColorDialogColorChanged { get; }
     static EventType<ColorPickerEventArgs> ColorPickerCtrlColorChanged { get; }
