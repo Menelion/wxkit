@@ -53,6 +53,22 @@ internal static partial class Win32 {
 	// EM_LINESCROLL
 	public static void ScrollLinesOf(TextCtrl text, int lines) => SendMessage(text.NativeHandle, 0x00B6, 0, lines);
 
+	// EM_GETLINECOUNT, which has RichEdit lay out every line.
+	public static void LayOutLines(TextCtrl text) => SendMessage(text.NativeHandle, 0x00BA, 0, 0);
+
+	// EM_GETSCROLLPOS, in pixels from the top left of the text.
+	public static Point ScrollPositionOf(TextCtrl text) {
+		NativePoint point = default;
+		SendMessage(text.NativeHandle, 0x04DD, 0, ref point);
+		return new Point(point.X, point.Y);
+	}
+
+	// EM_SETSCROLLPOS, which RichEdit takes to the pixel, part way into a line too.
+	public static void ScrollTo(TextCtrl text, Point position) {
+		NativePoint point = new(position.X, position.Y);
+		SendMessage(text.NativeHandle, 0x04DE, 0, ref point);
+	}
+
 	// EM_SETSEL, which puts the caret at end, before start when end is less.
 	public static void Select(TextCtrl text, int start, int end) => SendMessage(text.NativeHandle, 0x00B1, start, end);
 
@@ -178,6 +194,9 @@ internal static partial class Win32 {
 
 	[LibraryImport("user32.dll", EntryPoint = "SendMessageW")]
 	private static partial nint SendMessage(nint window, uint message, nint wParam, ref NativeRect lParam);
+
+	[LibraryImport("user32.dll", EntryPoint = "SendMessageW")]
+	private static partial nint SendMessage(nint window, uint message, nint wParam, ref NativePoint lParam);
 
 	// The drag loop is modal and needs the mouse, so this calls the IDropTarget OLE keeps in an undocumented window property.
 	public static unsafe int DropClipboardOn(TextCtrl text) {

@@ -156,6 +156,30 @@ private:
 	bool _readOnly;
 };
 
+// RichEdit puts the first visible line at the top when it lays lines out again after a change of
+// format, and so does TOM's Unfreeze, so a text scrolled part way into a line, as dragging the scroll
+// box leaves it, would move up by part of a line each time it's styled. EM_SETSCROLLPOS puts it back
+// without touching the text, the selection or the undo history.
+class Unscrolled {
+public:
+	explicit Unscrolled(HWND window) : _window(window) {
+		::SendMessage(_window, EM_GETSCROLLPOS, 0, reinterpret_cast<LPARAM>(&_position));
+	}
+
+	~Unscrolled() {
+		POINT position{};
+		::SendMessage(_window, EM_GETSCROLLPOS, 0, reinterpret_cast<LPARAM>(&position));
+		if (position.x != _position.x || position.y != _position.y) ::SendMessage(_window, EM_SETSCROLLPOS, 0, reinterpret_cast<LPARAM>(&_position));
+	}
+
+	Unscrolled(const Unscrolled&) = delete;
+	Unscrolled& operator=(const Unscrolled&) = delete;
+
+private:
+	HWND _window;
+	POINT _position{};
+};
+
 long TomBool(bool value) {
 	return value ? tomTrue : tomFalse;
 }
@@ -296,6 +320,7 @@ bool TomSetStyle(wxTextCtrl* control, ITextDocument* document, long start, long 
 	Formats formats;
 	if (FAILED(document->Range(start, end, &range)) || !MakeFormats(range, style, IsRightToLeft(control), formats)) return false;
 	const HWND window = WindowOf(control);
+	Unscrolled unscrolled(window);
 	const bool modified = ::SendMessage(window, EM_GETMODIFY, 0, 0) != 0;
 	ChangesUnannounced unannounced(window);
 	Writable writable(window);
@@ -340,6 +365,7 @@ bool TomSetStyles(wxTextCtrl* control, ITextDocument* document, const wxk_TextSt
 		if (!MakeFormats(range, styles[index], rightToLeft, formats[index])) return false;
 	}
 	const HWND window = WindowOf(control);
+	Unscrolled unscrolled(window);
 	bool ok = true;
 	bool paragraphs = false;
 	{
