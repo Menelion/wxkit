@@ -368,6 +368,7 @@ static_assert(static_cast<long>(wxDD_CHANGE_DIR) == static_cast<long>(256LL), "w
 static_assert(static_cast<long>(wxDD_DEFAULT_STYLE) == static_cast<long>(536877120LL), "wxDD_DEFAULT_STYLE is not 536877120");
 static_assert(static_cast<long>(wxDD_DIR_MUST_EXIST) == static_cast<long>(512LL), "wxDD_DIR_MUST_EXIST is not 512");
 static_assert(static_cast<long>(wxDD_MULTIPLE) == static_cast<long>(1024LL), "wxDD_MULTIPLE is not 1024");
+static_assert(static_cast<long>(wxDD_NO_ADD_TO_RECENT) == static_cast<long>(16384LL), "wxDD_NO_ADD_TO_RECENT is not 16384");
 static_assert(static_cast<long>(wxDD_SHOW_HIDDEN) == static_cast<long>(1LL), "wxDD_SHOW_HIDDEN is not 1");
 static_assert(static_cast<long>(wxDEFAULT_DIALOG_STYLE) == static_cast<long>(536877056LL), "wxDEFAULT_DIALOG_STYLE is not 536877056");
 static_assert(static_cast<long>(wxDEFAULT_FRAME_STYLE) == static_cast<long>(541072960LL), "wxDEFAULT_FRAME_STYLE is not 541072960");
@@ -420,6 +421,7 @@ static_assert(static_cast<long>(wxFD_CHANGE_DIR) == static_cast<long>(128LL), "w
 static_assert(static_cast<long>(wxFD_DEFAULT_STYLE) == static_cast<long>(1LL), "wxFD_DEFAULT_STYLE is not 1");
 static_assert(static_cast<long>(wxFD_FILE_MUST_EXIST) == static_cast<long>(16LL), "wxFD_FILE_MUST_EXIST is not 16");
 static_assert(static_cast<long>(wxFD_MULTIPLE) == static_cast<long>(512LL), "wxFD_MULTIPLE is not 512");
+static_assert(static_cast<long>(wxFD_NO_ADD_TO_RECENT) == static_cast<long>(16384LL), "wxFD_NO_ADD_TO_RECENT is not 16384");
 static_assert(static_cast<long>(wxFD_NO_FOLLOW) == static_cast<long>(8LL), "wxFD_NO_FOLLOW is not 8");
 static_assert(static_cast<long>(wxFD_OPEN) == static_cast<long>(1LL), "wxFD_OPEN is not 1");
 static_assert(static_cast<long>(wxFD_OVERWRITE_PROMPT) == static_cast<long>(4LL), "wxFD_OVERWRITE_PROMPT is not 4");
