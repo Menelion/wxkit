@@ -187,6 +187,52 @@ public class TextStyleTests {
 	});
 
 	[Fact]
+	public Task LeavesATextScrolledPartWayIntoALineAsItWas() => Gui.WithFrame(frame => {
+		string value = string.Join("\n", Enumerable.Range(0, 300).Select(line => $"Line\t{line}"));
+		TextCtrl text = new(frame, value, size: new Size(300, 120), style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.DontWrap);
+		frame.ShowWithoutActivating();
+		text.EmptyUndoBuffer();
+		text.DiscardEdits();
+		text.SetSelection(2, 5);
+		int changes = 0;
+		text.TextChanged += (_, _) => changes++;
+		// Half a line below a line's top, as dragging the scroll box leaves it, at any resolution.
+		Point scrolled = default;
+		if (OperatingSystem.IsWindows()) {
+			Win32.LayOutLines(text);
+			int lineHeight = text.PositionToCoords(value.IndexOf('\n') + 1).Y - text.PositionToCoords(0).Y;
+			Assert.True(lineHeight > 1, $"A line is {lineHeight} pixels high.");
+			scrolled = new Point(0, (10 * lineHeight) + (lineHeight / 2));
+			Win32.ScrollTo(text, scrolled);
+			Assert.Equal(scrolled, Win32.ScrollPositionOf(text));
+		}
+		void AssertScrolledAsItWas() {
+			// Drawn first, in case laying the lines out again while drawing moved it.
+			text.Update();
+			// GTK and Cocoa keep a scroll offset of their own, which styling the text doesn't change.
+			if (OperatingSystem.IsWindows()) Assert.Equal(scrolled, Win32.ScrollPositionOf(text));
+		}
+		Assert.True(text.SetStyles([new(0, text.LastPosition, new TextStyle { ForegroundColor = Red })]));
+		AssertScrolledAsItWas();
+		Assert.False(text.CanUndo);
+		Assert.True(text.SetStyles([new(0, text.LastPosition, new TextStyle { ForegroundColor = Blue, Alignment = TextAlignment.Left })]));
+		AssertScrolledAsItWas();
+		Assert.False(text.CanUndo);
+		Assert.True(text.SetStyle(0, text.LastPosition, new TextStyle { FontWeight = FontWeight.Bold }));
+		AssertScrolledAsItWas();
+		Assert.Equal(!OperatingSystem.IsMacOS(), text.SetDefaultTabInterval(8));
+		AssertScrolledAsItWas();
+		TextStyle styled = text.GetStyle(value.Length - 1)!;
+		AssertColor(Blue, styled.ForegroundColor);
+		Assert.Equal(FontWeight.Bold, styled.FontWeight);
+		Assert.False(text.IsModified);
+		Assert.Equal(0, changes);
+		Assert.Equal(2, text.SelectionStart);
+		Assert.Equal(3, text.SelectionLength);
+		Assert.Equal(value, text.Value);
+	});
+
+	[Fact]
 	public Task KeepsLinePositionsAfterAParagraphStyle() => Gui.WithFrame(frame => {
 		string value = string.Join("\n", Enumerable.Range(0, 60).Select(line => $"Line {line}"));
 		TextCtrl text = new(frame, value, size: new Size(300, 120), style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2);
