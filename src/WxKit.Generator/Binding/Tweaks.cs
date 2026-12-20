@@ -613,14 +613,9 @@ internal sealed class ClassTweak(string name) {
 		return this;
 	}
 
-	/// <summary>
-	/// Styles the class takes that its documentation has no table of, each a constant, the member's
-	/// name, what it does, and the constant's value when only a wxWidgets patch WxKit carries defines
-	/// it, as the generator reads wxWidgets unpatched.
-	/// </summary>
+	/// <summary>Styles the class takes that its documentation has no table of, with a value for a constant only a carried patch defines.</summary>
 	public List<(string Constant, string Name, string Description, long? Value)> AddedStyles { get; } = [];
 
-	/// <param name="value">The constant's value, for one only a patch in native/patches/wxWidgets defines. The shim's checks compare it with the patched headers.</param>
 	public ClassTweak Style(string constant, string name, string description, long? value = null) {
 		AddedStyles.Add((constant, name, description, value));
 		return this;

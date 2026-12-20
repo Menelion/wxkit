@@ -6,7 +6,7 @@ public class FileDialogTests {
 	[Fact]
 	public Task KeepsChosenFilesAndFoldersOutOfRecentDocumentsWhenAskedOnWindows() => Gui.WithFrame(async frame => {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows' dialogs add what is chosen to a list of recent documents.");
-		// Not in the temporary folder, whose files the shell never lists as recent.
+		// The shell never lists files in the temporary folder.
 		string id = Guid.NewGuid().ToString("N");
 		string folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "WxKit.Tests", id);
 		string keptFile = Path.Combine(folder, $"kept-{id}.txt");
@@ -19,7 +19,7 @@ public class FileDialogTests {
 		File.WriteAllText(keptFile, "kept");
 		File.WriteAllText(listedFile, "listed");
 		try {
-			// Those kept out are chosen first: once the others are listed, they would be too.
+			// Kept ones first, so they'd be listed by the time the others are.
 			await Choose(new FileDialog(frame, "Kept file", style: FileDialogStyle.Open | FileDialogStyle.NoAddToRecent), "Kept file", keptFile);
 			await Choose(new DirDialog(frame, "Kept folder", style: DirDialogStyle.Default | DirDialogStyle.NoAddToRecent), "Kept folder", keptFolder);
 			await Choose(new FileDialog(frame, "Listed file", style: FileDialogStyle.Open), "Listed file", listedFile);
@@ -45,7 +45,6 @@ public class FileDialogTests {
 		}
 	}
 
-	// The shell adds the shortcut a moment after the dialog closes.
 	private static async Task<bool> IsListedAsRecent(string path, TimeSpan? wait = null) {
 		DateTime deadline = DateTime.UtcNow + (wait ?? TimeSpan.FromSeconds(10));
 		while (!File.Exists(Shortcut(path))) {

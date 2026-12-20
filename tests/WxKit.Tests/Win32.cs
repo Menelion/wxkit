@@ -218,29 +218,24 @@ internal static partial class Win32 {
 	[LibraryImport("ole32.dll", EntryPoint = "OleGetClipboard")]
 	private static partial int OleGetClipboard(out nint data);
 
-	// Types a path into the name box of the system's file or folder dialog with this title, which
-	// this process shows, and presses its Open or Select Folder button, as a user would. Call it off
-	// the GUI thread, which is in the dialog's modal loop.
 	public static void ChooseInSystemDialog(string title, string path) {
 		DateTime deadline = DateTime.UtcNow + Gui.Timeout;
-		// Changing the name box while the dialog is still setting itself up crashes comdlg32, so this
-		// waits until it shows, and a second more.
+		// Setting the name box while the dialog is still being set up crashes comdlg32.
 		while (!(SystemDialog(title) is nint shown && IsWindowVisible(shown) != 0) && DateTime.UtcNow < deadline) Thread.Sleep(100);
 		Thread.Sleep(1000);
 		while (true) {
 			if (SystemDialog(title) is nint dialog && NameBoxOf(dialog) is nint edit && edit != 0) {
-				// WM_SETTEXT. The dialog may still clear the box as it finishes opening, so the text is
-				// read back before the button is pressed.
+				// WM_SETTEXT, read back since the dialog may still clear it.
 				_ = SendMessageText(edit, 0x000C, 0, path);
 				Thread.Sleep(200);
 				if (TextOf(edit) == path) {
-					// BM_CLICK on IDOK, the Open or Select Folder button.
+					// BM_CLICK on IDOK.
 					if (PostMessage(GetDlgItem(dialog, 1), 0x00F5, 0, 0) == 0) throw new InvalidOperationException("PostMessage failed.");
 					return;
 				}
 			}
 			if (DateTime.UtcNow > deadline) {
-				// IDCANCEL, so ShowModal returns rather than leave the dialog open for the tests after this one.
+				// IDCANCEL, so ShowModal returns.
 				if (SystemDialog(title) is nint open) _ = PostMessage(open, WmCommand, 2, 0);
 				throw new TimeoutException($"The dialog titled \"{title}\" didn't take the path.");
 			}
@@ -255,8 +250,7 @@ internal static partial class Win32 {
 		return null;
 	}
 
-	// The edit control with the ID of a file dialog's name box, 1148, or a folder dialog's, 1152,
-	// which the file dialog keeps inside a combo box.
+	// 1148 is a file dialog's name box, inside a combo box, and 1152 a folder dialog's.
 	private static nint? NameBoxOf(nint dialog) {
 		Queue<nint> windows = new([dialog]);
 		while (windows.TryDequeue(out nint parent)) {
