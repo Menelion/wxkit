@@ -187,6 +187,85 @@ public class TextStyleTests {
 	});
 
 	[Fact]
+	public Task LeavesATextScrolledPartWayIntoALineAsItWas() => Gui.WithFrame(frame => {
+		string value = string.Join("\n", Enumerable.Range(0, 300).Select(line => $"Line\t{line}"));
+		TextCtrl text = new(frame, value, size: new Size(300, 120), style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.DontWrap);
+		frame.ShowWithoutActivating();
+		text.EmptyUndoBuffer();
+		text.DiscardEdits();
+		text.SetSelection(2, 5);
+		int changes = 0;
+		text.TextChanged += (_, _) => changes++;
+		// Half a line below a line's top, as dragging the scroll box leaves it, at any resolution.
+		Point scrolled = default;
+		if (OperatingSystem.IsWindows()) {
+			Win32.LayOutLines(text);
+			int lineHeight = text.PositionToCoords(value.IndexOf('\n') + 1).Y - text.PositionToCoords(0).Y;
+			Assert.True(lineHeight > 1, $"A line is {lineHeight} pixels high.");
+			scrolled = new Point(0, (10 * lineHeight) + (lineHeight / 2));
+			Win32.ScrollTo(text, scrolled);
+			Assert.Equal(scrolled, Win32.ScrollPositionOf(text));
+		}
+		void AssertScrolledAsItWas() {
+			// Drawn first, in case laying the lines out again while drawing moved it.
+			text.Update();
+			// GTK and Cocoa keep a scroll offset of their own, which styling the text doesn't change.
+			if (OperatingSystem.IsWindows()) Assert.Equal(scrolled, Win32.ScrollPositionOf(text));
+		}
+		Assert.True(text.SetStyles([new(0, text.LastPosition, new TextStyle { ForegroundColor = Red })]));
+		AssertScrolledAsItWas();
+		Assert.False(text.CanUndo);
+		Assert.True(text.SetStyles([new(0, text.LastPosition, new TextStyle { ForegroundColor = Blue, Alignment = TextAlignment.Left })]));
+		AssertScrolledAsItWas();
+		Assert.False(text.CanUndo);
+		Assert.True(text.SetStyle(0, text.LastPosition, new TextStyle { FontWeight = FontWeight.Bold }));
+		AssertScrolledAsItWas();
+		Assert.Equal(!OperatingSystem.IsMacOS(), text.SetDefaultTabInterval(8));
+		AssertScrolledAsItWas();
+		TextStyle styled = text.GetStyle(value.Length - 1)!;
+		AssertColor(Blue, styled.ForegroundColor);
+		Assert.Equal(FontWeight.Bold, styled.FontWeight);
+		Assert.False(text.IsModified);
+		Assert.Equal(0, changes);
+		Assert.Equal(2, text.SelectionStart);
+		Assert.Equal(3, text.SelectionLength);
+		Assert.Equal(value, text.Value);
+	});
+
+	// The lines above the view grow taller, as with a larger font: the view keeps the line it started
+	// in, and how far into it, rather than the position in pixels, which would show other lines.
+	[Fact]
+	public Task KeepsTheFirstVisibleLineAsTheLinesAboveItGrowTallerOnWindows() => Gui.WithFrame(frame => {
+		Assert.SkipUnless(OperatingSystem.IsWindows(), "GTK and Cocoa keep a scroll offset of their own, which styling the text doesn't change.");
+		string value = string.Join("\n", Enumerable.Range(0, 300).Select(line => $"Line {line}"));
+		TextCtrl text = new(frame, value, size: new Size(300, 120), style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.DontWrap);
+		frame.ShowWithoutActivating();
+		Win32.LayOutLines(text);
+		int lineTen = text.PositionFromColumnAndLine(0, 10);
+		int lineHeight = text.PositionToCoords(value.IndexOf('\n') + 1).Y - text.PositionToCoords(0).Y;
+		Assert.True(lineHeight > 1, $"A line is {lineHeight} pixels high.");
+		Point scrolled = new(0, (10 * lineHeight) + (lineHeight / 2));
+		Win32.ScrollTo(text, scrolled);
+		Assert.Equal(10, Win32.FirstVisibleLine(text));
+		// Above the view, by how far into the line it starts.
+		int lineTenTop = text.PositionToCoords(lineTen).Y;
+		Assert.True(lineTenTop < 0, $"Line 10 starts {lineTenTop} pixels from the top of the view.");
+		void AssertLineTenWhereItWas(int previous) {
+			text.Update();
+			Assert.True(Win32.ScrollPositionOf(text).Y > previous, "The lines above the view didn't grow taller.");
+			Assert.Equal(10, Win32.FirstVisibleLine(text));
+			Assert.Equal(lineTenTop, text.PositionToCoords(lineTen).Y);
+		}
+		Assert.True(text.SetStyles([new(0, lineTen, new TextStyle { FontSize = 24 })]));
+		AssertLineTenWhereItWas(scrolled.Y);
+		int larger = Win32.ScrollPositionOf(text).Y;
+		Assert.True(text.SetStyle(0, lineTen, new TextStyle { FontSize = 36 }));
+		AssertLineTenWhereItWas(larger);
+		Assert.False(text.IsModified);
+		Assert.Equal(value, text.Value);
+	});
+
+	[Fact]
 	public Task KeepsLinePositionsAfterAParagraphStyle() => Gui.WithFrame(frame => {
 		string value = string.Join("\n", Enumerable.Range(0, 60).Select(line => $"Line {line}"));
 		TextCtrl text = new(frame, value, size: new Size(300, 120), style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2);

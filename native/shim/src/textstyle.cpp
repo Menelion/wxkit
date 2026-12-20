@@ -156,6 +156,63 @@ private:
 	bool _readOnly;
 };
 
+// RichEdit puts the first visible line at the top when it lays lines out again after a change of
+// format, and so does TOM's Unfreeze, so a text scrolled part way into a line, as dragging the scroll
+// box leaves it, would move up by part of a line each time it's styled. This keeps the first visible
+// line, and how far into it the view starts, kept within its new height, rather than the position in
+// pixels, which shows other lines once the lines above change height. EM_SETSCROLLPOS scrolls back
+// without touching the text, the selection or the undo history.
+class Unscrolled {
+public:
+	explicit Unscrolled(HWND window) : _window(window) {
+		::SendMessage(_window, EM_GETSCROLLPOS, 0, reinterpret_cast<LPARAM>(&_position));
+		RECT format{};
+		::SendMessage(_window, EM_GETRECT, 0, reinterpret_cast<LPARAM>(&format));
+		_top = format.top;
+		_line = static_cast<long>(::SendMessage(_window, EM_GETFIRSTVISIBLELINE, 0, 0));
+		LONG lineTop = 0;
+		_known = LineTop(_line, lineTop);
+		_offset = _top - lineTop;
+	}
+
+	~Unscrolled() {
+		POINT position{};
+		::SendMessage(_window, EM_GETSCROLLPOS, 0, reinterpret_cast<LPARAM>(&position));
+		POINT target = _position;
+		LONG lineTop = 0;
+		if (_known && LineTop(_line, lineTop)) {
+			LONG offset = _offset;
+			LONG nextTop = 0;
+			if (LineTop(_line + 1, nextTop) && nextTop > lineTop && offset >= nextTop - lineTop) offset = nextTop - lineTop - 1;
+			if (offset < 0) offset = 0;
+			// Where the line now starts, from the top of the text, plus how far into it the view started.
+			target.y = position.y + (lineTop - _top) + offset;
+		}
+		if (position.x != target.x || position.y != target.y) ::SendMessage(_window, EM_SETSCROLLPOS, 0, reinterpret_cast<LPARAM>(&target));
+	}
+
+	Unscrolled(const Unscrolled&) = delete;
+	Unscrolled& operator=(const Unscrolled&) = delete;
+
+private:
+	// The top of a line, in client coordinates, which are above the view for a line scrolled past.
+	bool LineTop(long line, LONG& top) const {
+		const LRESULT start = ::SendMessage(_window, EM_LINEINDEX, line, 0);
+		if (start < 0) return false;
+		POINTL point{};
+		::SendMessage(_window, EM_POSFROMCHAR, reinterpret_cast<WPARAM>(&point), start);
+		top = point.y;
+		return true;
+	}
+
+	HWND _window;
+	POINT _position{};
+	LONG _top = 0;
+	long _line = 0;
+	LONG _offset = 0;
+	bool _known = false;
+};
+
 long TomBool(bool value) {
 	return value ? tomTrue : tomFalse;
 }
@@ -296,6 +353,7 @@ bool TomSetStyle(wxTextCtrl* control, ITextDocument* document, long start, long 
 	Formats formats;
 	if (FAILED(document->Range(start, end, &range)) || !MakeFormats(range, style, IsRightToLeft(control), formats)) return false;
 	const HWND window = WindowOf(control);
+	Unscrolled unscrolled(window);
 	const bool modified = ::SendMessage(window, EM_GETMODIFY, 0, 0) != 0;
 	ChangesUnannounced unannounced(window);
 	Writable writable(window);
@@ -340,6 +398,7 @@ bool TomSetStyles(wxTextCtrl* control, ITextDocument* document, const wxk_TextSt
 		if (!MakeFormats(range, styles[index], rightToLeft, formats[index])) return false;
 	}
 	const HWND window = WindowOf(control);
+	Unscrolled unscrolled(window);
 	bool ok = true;
 	bool paragraphs = false;
 	{
