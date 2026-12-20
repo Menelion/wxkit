@@ -39,6 +39,7 @@ public class SingleInstanceTests {
 		Assert.True(onGuiThread);
 	});
 
+	// The GUI thread takes a message without a handler, so the second copy exits at once.
 	[Fact]
 	public Task KeepsMessagesUntilThereIsAHandler() => Gui.Run(async () => {
 		string name = UniqueName();
@@ -54,7 +55,62 @@ public class SingleInstanceTests {
 		};
 		await both.Task.WaitAsync(Gui.Timeout);
 		Assert.Equal([["early"], []], messages);
+		Assert.Equal(0, first.Refusals);
 	});
+
+	// Copies started while the GUI thread is busy, as when it opens a large file, all wait at once,
+	// and are told their messages were taken once it's free.
+	[Fact]
+	public Task HearsCopiesStartedWhileTheGuiThreadIsBusy() => Gui.Run(async () => {
+		string name = UniqueName();
+		using SingleInstance? first = SingleInstance.Claim(name, []);
+		Assert.NotNull(first);
+		List<IReadOnlyList<string>> messages = [];
+		first.MessageReceived += (_, e) => messages.Add(e.Message);
+		Task<int> one = RunAnotherCopy("claim", name, "one");
+		Task<int> two = RunAnotherCopy("claim", name, "two");
+		Stopwatch busy = Stopwatch.StartNew();
+		while (first.WaitingCount < 2 && busy.Elapsed < TimeSpan.FromMinutes(1)) Thread.Sleep(10);
+		Assert.Equal(2, first.WaitingCount);
+		Assert.Equal(Delivered, await one);
+		Assert.Equal(Delivered, await two);
+		Assert.Contains(["one"], messages);
+		Assert.Contains(["two"], messages);
+		return true;
+	}, TimeSpan.FromMinutes(2));
+
+	// The first copy's application has ended, as after its last window closed, but it still holds
+	// the name, as while it saves its settings: it refuses the message, and the second copy becomes
+	// the first once it lets go.
+	[Fact]
+	public async Task RefusesMessagesOnceTheApplicationHasEnded() {
+		string name = UniqueName();
+		string signals = Directory.CreateTempSubdirectory("wxkit-ending-").FullName;
+		try {
+			Task<(int ExitCode, string Output)> first = RunAnotherProcess("ending", name, signals, "after");
+			await WaitForSignal(signals, "ended", first);
+			Assert.Equal(First, await RunAnotherCopy("claim", name, "late"));
+			Assert.Equal((Delivered, "refused: True, received: 0"), await first);
+		} finally {
+			Directory.Delete(signals, true);
+		}
+	}
+
+	// A message the first copy holds, not yet taken by its GUI thread, as its application ends is
+	// refused right then, rather than lost with the event loop.
+	[Fact]
+	public async Task RefusesTheMessagesWaitingAsTheApplicationEnds() {
+		string name = UniqueName();
+		string signals = Directory.CreateTempSubdirectory("wxkit-ending-").FullName;
+		try {
+			Task<(int ExitCode, string Output)> first = RunAnotherProcess("ending", name, signals, "waiting");
+			await WaitForSignal(signals, "running", first);
+			Assert.Equal(First, await RunAnotherCopy("claim", name, "waiting"));
+			Assert.Equal((Delivered, "refused: True, received: 0"), await first);
+		} finally {
+			Directory.Delete(signals, true);
+		}
+	}
 
 	[Fact]
 	public Task LetsTheNextCopyBeFirstOnceDisposed() => Gui.Run(async () => {
@@ -120,6 +176,7 @@ public class SingleInstanceTests {
 				using SingleInstanceChecker checker = new(name, folder.Length == 0 ? null : folder);
 				return checker.IsAnotherRunning ? Running : NotRunning;
 			}
+			if (args is ["ending", string ending, string signals, string when]) return RunAsEndingCopy(ending, signals, when);
 			if (args is ["claim", string claimed, .. string[] message]) {
 				using SingleInstance? instance = SingleInstance.Claim(claimed, message);
 				return instance is null ? Delivered : First;
@@ -128,6 +185,55 @@ public class SingleInstanceTests {
 			Console.Error.WriteLine(error);
 		}
 		return Failed;
+	}
+
+	// A first copy whose application ends, and which holds the name half a second longer once a
+	// message has been refused. With "after", the message comes once the application has ended, and
+	// with "waiting", the application gives up at start-up as soon as a message waits, before its
+	// event loop runs to take it.
+	private static int RunAsEndingCopy(string name, string signals, string when) {
+		using SingleInstance? first = SingleInstance.Claim(name, []);
+		if (first is null) throw new InvalidOperationException("Another copy has the name.");
+		int received = 0;
+		first.MessageReceived += (_, _) => received++;
+		if (when == "after") {
+			Application.Run(() => {
+				_ = new Frame(null, "Never seen");
+				Application.Post(Application.Exit);
+			});
+		} else {
+			new GivesUpOnceAMessageWaits(first, Path.Combine(signals, "running")).Run();
+		}
+		bool refusedAsItEnded = first.Refusals > 0;
+		File.WriteAllText(Path.Combine(signals, "ended"), "");
+		Stopwatch waited = Stopwatch.StartNew();
+		while (first.Refusals == 0 && waited.Elapsed < TimeSpan.FromSeconds(30)) Thread.Sleep(20);
+		Thread.Sleep(500);
+		bool refused = when == "after" ? first.Refusals > 0 : refusedAsItEnded;
+		Console.Out.Write($"refused: {refused}, received: {received}");
+		return Delivered;
+	}
+
+	private sealed class GivesUpOnceAMessageWaits(SingleInstance first, string signal) : Application {
+		protected override bool OnInit() {
+			File.WriteAllText(signal, "");
+			Stopwatch waited = Stopwatch.StartNew();
+			while (first.WaitingCount == 0 && waited.Elapsed < TimeSpan.FromSeconds(30)) Thread.Sleep(10);
+			return false;
+		}
+	}
+
+	// Child processes can take a while to start, as GTK can.
+	private static async Task WaitForSignal(string signals, string signal, Task copy) {
+		Stopwatch waited = Stopwatch.StartNew();
+		while (!File.Exists(Path.Combine(signals, signal))) {
+			if (copy.IsCompleted) {
+				await copy;
+				Assert.Fail($"The other copy exited before it signaled {signal}.");
+			}
+			Assert.True(waited.Elapsed < TimeSpan.FromMinutes(1), $"The other copy didn't signal {signal}.");
+			await Task.Delay(20);
+		}
 	}
 
 	private static async Task<int> RunAnotherCopy(params string[] args) => (await RunAnotherProcess(args)).ExitCode;
