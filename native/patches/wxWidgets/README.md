@@ -21,6 +21,7 @@ Fixes WxKit applies to the wxWidgets it pins, `v3.4.0`, until a wxWidgets releas
 - `27569-msw-richedit-getrange.patch` makes `GetRange()` of a wxMSW rich text control read only the range, rather than allocating room for the whole text and going through all of it for its length.
 - `27570-msw-richedit-plain-drop.patch` adds `wxTextCtrl::AcceptOnlyPlainText()`, which makes a wxMSW rich text control insert only the plain text of what is pasted or dropped into it, and refuse data with no text. It leaves out the pull request's documentation in `interface/wx/textctrl.h`: the generator reads that header, and CI runs it on wxWidgets unpatched, so `TextCtrl.AcceptOnlyPlainText` is written by hand.
 - `27576-msw-idle-after-pending.patch` makes wxMSW's event loop generate idle events after the events queued with `CallAfter()` or `QueueEvent()`, which it skipped until a native message came.
+- `27588-osx-remove-missing-menu-item.patch` keeps wxOSX from removing a menu item that isn't in its native menu any more, as the items of the menu used as the Window menu aren't.
 
 To add one, make the fix on a branch of a wxWidgets fork from its `master`, open the pull request, and export the commit with `git format-patch -1 <branch> --stdout --no-signature` to `<pull request number>-<branch>.patch` here, without the author's email. Check that it applies to the pinned wxWidgets with `git -C native/wxWidgets apply --check`, and list it above.
 
