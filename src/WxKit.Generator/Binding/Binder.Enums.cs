@@ -27,8 +27,10 @@ internal sealed partial class Binder {
 			if (members.Any(existing => existing.Name == name)) continue;
 			members.Add(new BoundStyle(name, style.Name, value, style.Description));
 		}
-		foreach ((string constant, string name, string description) in bound.Tweak.AddedStyles) {
-			long value = _constants.Value(constant) ?? _constants.Evaluate(constant) ?? throw new InvalidOperationException($"A tweak gives {bound.CppName} the style {constant}, whose value is unknown.");
+		foreach ((string constant, string name, string description, long? given) in bound.Tweak.AddedStyles) {
+			long? known = _constants.Value(constant) ?? _constants.Evaluate(constant);
+			if (known is not null && given is not null && known != given) throw new InvalidOperationException($"A tweak gives {bound.CppName} the style {constant} the value {given}, but the headers give it {known}.");
+			long value = known ?? given ?? throw new InvalidOperationException($"A tweak gives {bound.CppName} the style {constant}, whose value is unknown.");
 			members.RemoveAll(existing => existing.Name == name);
 			members.Add(new BoundStyle(name, constant, value, description));
 		}

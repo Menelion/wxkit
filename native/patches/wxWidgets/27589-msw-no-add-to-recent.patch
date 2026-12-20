@@ -1,0 +1,116 @@
+Subject: [PATCH] Add styles to keep wxMSW file dialogs out of recent documents
+
+The native file and directory dialogs under MSW add the selected files
+and folders to the list of recently used documents kept by the shell,
+unless FOS_DONTADDTORECENT is used. wxWidgets never set it and provided
+no way to do it, while some applications need it, e.g. portable ones,
+which shouldn't leave traces on the computer they run on.
+
+Add wxFD_NO_ADD_TO_RECENT for wxFileDialog, using FOS_DONTADDTORECENT
+in the IFileDialog and OFN_DONTADDTORECENT in the common dialog, and
+wxDD_NO_ADD_TO_RECENT for wxDirDialog, using FOS_DONTADDTORECENT. They
+do nothing in the other ports. Use them in the dialogs sample.
+---
+ include/wx/dirdlg.h         | 2 ++
+ include/wx/filedlg.h        | 4 +++-
+ samples/dialogs/dialogs.cpp | 6 ++++--
+ src/msw/dirdlg.cpp          | 2 ++
+ src/msw/filedlg.cpp         | 6 +++++-
+ 5 files changed, 16 insertions(+), 4 deletions(-)
+
+diff --git a/include/wx/dirdlg.h b/include/wx/dirdlg.h
+index 824a2e158c..37a87ad6bb 100644
+--- a/include/wx/dirdlg.h
++++ b/include/wx/dirdlg.h
+@@ -40,6 +40,8 @@ extern WXDLLIMPEXP_DATA_CORE(const char) wxDirSelectorPromptStr[];
+ #define wxDD_DIR_MUST_EXIST     0x0200
+ #define wxDD_MULTIPLE           0x0400
+ #define wxDD_SHOW_HIDDEN        0x0001
++// This is the same bit as wxICONIZE, which directory dialogs don't use.
++#define wxDD_NO_ADD_TO_RECENT   0x4000
+ 
+ // deprecated, on by default now, use wxDD_DIR_MUST_EXIST to disable it
+ #define wxDD_NEW_DIR_BUTTON     0
+diff --git a/include/wx/filedlg.h b/include/wx/filedlg.h
+index d3f0681bf5..a90cafffd6 100644
+--- a/include/wx/filedlg.h
++++ b/include/wx/filedlg.h
+@@ -50,7 +50,9 @@ enum
+     wxFD_CHANGE_DIR        = 0x0080,
+     wxFD_PREVIEW           = 0x0100,
+     wxFD_MULTIPLE          = 0x0200,
+-    wxFD_SHOW_HIDDEN       = 0x0400
++    wxFD_SHOW_HIDDEN       = 0x0400,
++    // This is the same bit as wxICONIZE, which file dialogs don't use.
++    wxFD_NO_ADD_TO_RECENT  = 0x4000
+ };
+ 
+ #define wxFD_DEFAULT_STYLE      wxFD_OPEN
+diff --git a/samples/dialogs/dialogs.cpp b/samples/dialogs/dialogs.cpp
+index f583118fc9..ac80fce9d9 100644
+--- a/samples/dialogs/dialogs.cpp
++++ b/samples/dialogs/dialogs.cpp
+@@ -2029,7 +2029,8 @@ void MyFrame::FileOpen2(wxCommandEvent& WXUNUSED(event) )
+                                         wxFileSelectorDefaultWildcardStr,
+                                         wxFileSelectorDefaultWildcardStr
+                                     ),
+-                                    wxFD_OPEN|wxFD_CHANGE_DIR|wxFD_PREVIEW|wxFD_NO_FOLLOW|wxFD_SHOW_HIDDEN,
++                                    wxFD_OPEN|wxFD_CHANGE_DIR|wxFD_PREVIEW|wxFD_NO_FOLLOW|wxFD_SHOW_HIDDEN|
++                                    wxFD_NO_ADD_TO_RECENT,
+                                     this
+                                    );
+ 
+@@ -2329,7 +2330,8 @@ void MyFrame::DirChooseNew(wxCommandEvent& WXUNUSED(event) )
+ void MyFrame::DirChooseMultiple(wxCommandEvent& WXUNUSED(event))
+ {
+     // pass some initial dir and the style to wxDirDialog
+-    int style = wxDD_DEFAULT_STYLE | wxDD_DIR_MUST_EXIST | wxDD_MULTIPLE | wxDD_SHOW_HIDDEN;
++    int style = wxDD_DEFAULT_STYLE | wxDD_DIR_MUST_EXIST | wxDD_MULTIPLE | wxDD_SHOW_HIDDEN |
++                wxDD_NO_ADD_TO_RECENT;
+     wxString dirHome;
+     wxGetHomeDir(&dirHome);
+ 
+diff --git a/src/msw/dirdlg.cpp b/src/msw/dirdlg.cpp
+index 043bd72897..b5f81379e4 100644
+--- a/src/msw/dirdlg.cpp
++++ b/src/msw/dirdlg.cpp
+@@ -258,6 +258,8 @@ int wxDirDialog::ShowIFileOpenDialog(WXHWND owner)
+         options |= FOS_ALLOWMULTISELECT;
+     if ( HasFlag(wxDD_SHOW_HIDDEN) )
+         options |= FOS_FORCESHOWHIDDEN;
++    if ( HasFlag(wxDD_NO_ADD_TO_RECENT) )
++        options |= FOS_DONTADDTORECENT;
+ 
+     return fileDialog.Show(owner, options, &m_paths, &m_path);
+ }
+diff --git a/src/msw/filedlg.cpp b/src/msw/filedlg.cpp
+index 944def7c46..76cc7d2045 100644
+--- a/src/msw/filedlg.cpp
++++ b/src/msw/filedlg.cpp
+@@ -1310,6 +1310,9 @@ int wxFileDialog::ShowCommFileDialog(WXHWND hWndParent)
+ 
+     if ( HasFlag(wxFD_SHOW_HIDDEN) )
+         msw_flags |= OFN_FORCESHOWHIDDEN;
++
++    if ( HasFdFlag(wxFD_NO_ADD_TO_RECENT) )
++        msw_flags |= OFN_DONTADDTORECENT;
+     /*
+         If the window has been moved the programmer is probably
+         trying to center or position it.  Thus we set the callback
+@@ -1702,7 +1705,6 @@ int wxFileDialog::ShowIFileDialog(WXHWND hWndParent)
+     //  - FOS_NOREADONLYRETURN
+     //  - FOS_NOTESTFILECREATE
+     //  - FOS_OKBUTTONNEEDSINTERACTION
+-    //  - FOS_DONTADDTORECENT
+     //  - FOS_DEFAULTNOMINIMODE
+     //  - FOS_FORCEPREVIEWPANEON
+     //
+@@ -1720,6 +1722,8 @@ int wxFileDialog::ShowIFileDialog(WXHWND hWndParent)
+         options |= FOS_FORCESHOWHIDDEN;
+     if ( HasFlag(wxFD_NO_FOLLOW) )
+         options |= FOS_NODEREFERENCELINKS;
++    if ( HasFlag(wxFD_NO_ADD_TO_RECENT) )
++        options |= FOS_DONTADDTORECENT;
+ 
+     // Finally do show the dialog.
+     const int rc = fileDialog.Show(hWndParent, options, &m_fileNames, &m_path);

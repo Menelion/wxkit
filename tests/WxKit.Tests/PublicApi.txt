@@ -1607,6 +1607,7 @@ class WxKit.DirDialog : Dialog
     FullRepaintOnResize = 65536
     HorizontalScrollBar = 1073741824
     Multiple = 1024
+    NoAddToRecent = 16384
     None = 0
     ShowHidden = 1
     TabTraversal = 524288
@@ -2139,6 +2140,7 @@ enum WxKit.FileDialogShortcut : int
     FullRepaintOnResize = 65536
     HorizontalScrollBar = 1073741824
     Multiple = 512
+    NoAddToRecent = 16384
     NoFollow = 8
     None = 0
     Open = 1

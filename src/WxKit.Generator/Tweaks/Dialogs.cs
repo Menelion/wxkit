@@ -12,6 +12,9 @@ internal static class Dialogs {
 		foreach (string dialog in (string[])["wxTextEntryDialog", "wxPasswordEntryDialog", "wxFileDialog", "wxDirDialog", "wxProgressDialog", "wxSingleChoiceDialog", "wxMultiChoiceDialog", "wxNumberEntryDialog", "wxRichMessageDialog", "wxCredentialEntryDialog", "wxPropertySheetDialog", "wxWizard", "wxWizardPage", "wxWizardPageSimple"]) {
 			tweaks.Class(dialog);
 		}
+		// wxWidgets/wxWidgets#27589, which native/patches/wxWidgets carries, adds these two.
+		tweaks.Class("wxFileDialog").Style("wxFD_NO_ADD_TO_RECENT", "NoAddToRecent", "Don't add the chosen files to the documents Windows lists as recently used, as its dialog does otherwise, so that a portable application, for one, leaves no trace of them. It only has an effect on Windows.", 0x4000);
+		tweaks.Class("wxDirDialog").Style("wxDD_NO_ADD_TO_RECENT", "NoAddToRecent", "Don't add the chosen folders to the documents Windows lists as recently used, as its dialog does otherwise. It only has an effect on Windows.", 0x4000);
 		tweaks.Enum("wxFindReplaceFlags", "FindReplaceFlags", isFlags: true);
 		tweaks.Enum("wxFindReplaceDialogStyles", "FindReplaceDialogStyle", isFlags: true);
 		// The dialog uses its data while it exists, so WxKit owns it and the dialog keeps it alive.

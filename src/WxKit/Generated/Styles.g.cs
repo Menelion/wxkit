@@ -565,6 +565,8 @@ public enum DirDialogStyle : long {
 	Multiple = 0x400,
 	/// <summary>Show hidden and system folders. This flag is only available since wxWidgets 3.1.4. Wraps wxDD_SHOW_HIDDEN.</summary>
 	ShowHidden = 0x1,
+	/// <summary>Don't add the chosen folders to the documents Windows lists as recently used, as its dialog does otherwise. It only has an effect on Windows. Wraps wxDD_NO_ADD_TO_RECENT.</summary>
+	NoAddToRecent = 0x4000,
 	/// <summary>Displays a thin border around the window. wxSIMPLE_BORDER is the old name for this style. Wraps wxBORDER_SIMPLE.</summary>
 	BorderSimple = 0x2000000,
 	/// <summary>Displays a sunken border. wxSUNKEN_BORDER is the old name for this style. Wraps wxBORDER_SUNKEN.</summary>
@@ -745,6 +747,8 @@ public enum FileDialogStyle : long {
 	Preview = 0x100,
 	/// <summary>Show hidden files. This flag was added in wxWidgets 3.1.3. Wraps wxFD_SHOW_HIDDEN.</summary>
 	ShowHidden = 0x400,
+	/// <summary>Don't add the chosen files to the documents Windows lists as recently used, as its dialog does otherwise, so that a portable application, for one, leaves no trace of them. It only has an effect on Windows. Wraps wxFD_NO_ADD_TO_RECENT.</summary>
+	NoAddToRecent = 0x4000,
 	/// <summary>Displays a thin border around the window. wxSIMPLE_BORDER is the old name for this style. Wraps wxBORDER_SIMPLE.</summary>
 	BorderSimple = 0x2000000,
 	/// <summary>Displays a sunken border. wxSUNKEN_BORDER is the old name for this style. Wraps wxBORDER_SUNKEN.</summary>
