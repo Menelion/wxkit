@@ -65,15 +65,15 @@ public sealed unsafe class SingleInstanceChecker : IDisposable {
 /// returns null once that copy's GUI thread has taken it, so this copy can exit. Otherwise this copy
 /// is the first, and Claim returns the <see cref="SingleInstance"/> that hears the copies started
 /// after it. Subscribe to <see cref="MessageReceived"/> before Run, or in its start-up action.
+/// Messages taken before there's a handler wait for one.
 /// </para>
 /// <para>
-/// The first copy takes a message only when <see cref="MessageReceived"/> has a handler to raise, and
-/// until then the copy that sent it waits, so a message is never taken by a copy that can no longer
-/// act on it. Once <see cref="Application.Run(Action)"/> has returned, or once it is disposed, the
-/// first copy refuses messages, and the copy that sent one waits for it to let go of the name and
-/// becomes the first itself: its Claim returns a <see cref="SingleInstance"/>, so it runs on its own.
-/// Remove the handler once the application can no longer act on a message, such as when the window
-/// it opens files in closes, and messages wait and are then refused in the same way.
+/// The first copy takes a message on its GUI thread, so a message is never taken by a copy whose
+/// event loop has ended. Once <see cref="Application.Run(Action)"/> has returned, or once it is
+/// disposed, the first copy refuses messages, and the copy that sent one waits for it to let go of
+/// the name and becomes the first itself: its Claim returns a <see cref="SingleInstance"/>, so it
+/// runs on its own. Dispose of it once the application can no longer act on a message, such as when
+/// the window it opens files in closes, so the next copy to start runs on its own.
 /// </para>
 /// <para>
 /// The copies talk over a named pipe on Windows, and a Unix socket on Linux and macOS, in a folder
@@ -87,7 +87,7 @@ public sealed partial class SingleInstance : IDisposable {
 	// the answer, 1 when the message was taken, 0 when it was refused.
 	internal const int MaxMessageBytes = 1 << 20;
 	// How long the first copy keeps a message, from when the sender reaches it, for its GUI thread to
-	// take it, before it refuses it, and the sender tries again.
+	// take it, as while it's busy or before Run, before it refuses it, and the sender tries again.
 	private static readonly TimeSpan HoldTimeout = TimeSpan.FromSeconds(5);
 	// Well past the hold, so a message is never taken after the sender has stopped waiting for the answer.
 	private static readonly TimeSpan AnswerTimeout = HoldTimeout + TimeSpan.FromSeconds(5);
@@ -98,6 +98,7 @@ public sealed partial class SingleInstance : IDisposable {
 	private readonly SingleInstanceChecker _checker;
 	private readonly CancellationTokenSource _closing = new();
 	private readonly Queue<Delivery> _pending = new();
+	private readonly Queue<IReadOnlyList<string>> _taken = new();
 	private readonly Lock _gate = new();
 	private readonly string? _pipeName;
 	private readonly Socket? _socket;
@@ -124,10 +125,11 @@ public sealed partial class SingleInstance : IDisposable {
 	/// started with nothing to open, so bring the window to the front.
 	/// </summary>
 	/// <remarks>
-	/// The copy that sent the message waits until a handler takes it, and its
-	/// <see cref="Claim"/> returns null just before the handler is raised. Without a handler, it
-	/// waits a few seconds at a time and tries again, for up to 15 seconds; once
-	/// <see cref="Application.Run(Action)"/> returns, the messages still waiting are refused.
+	/// The copy that sent the message waits until the GUI thread takes it, which it does with or
+	/// without a handler, and messages taken before there's a handler wait for one. While the GUI
+	/// thread is busy, or before <see cref="Application.Run(Action)"/>, the copy waits a few seconds
+	/// at a time and tries again, for up to 15 seconds; once Run returns, the messages not yet taken
+	/// are refused.
 	/// </remarks>
 	public event EventHandler<SingleInstanceMessageEventArgs>? MessageReceived {
 		add {
@@ -139,7 +141,7 @@ public sealed partial class SingleInstance : IDisposable {
 		}
 	}
 
-	// For tests: the messages waiting for the GUI thread, and how many were refused.
+	// For tests: the messages waiting for the GUI thread to take them, and how many were refused.
 	internal int WaitingCount {
 		get {
 			lock (_gate) return _pending.Count(static delivery => delivery.IsWaiting);
@@ -160,16 +162,15 @@ public sealed partial class SingleInstance : IDisposable {
 	/// since the first copy can be running in another folder.
 	/// </param>
 	/// <returns>
-	/// Null when another copy took the message, which it does on its GUI thread, just before it raises
-	/// <see cref="MessageReceived"/>, so this copy can exit. Otherwise this copy's
+	/// Null when another copy took the message, which it does on its GUI thread, so this copy can
+	/// exit. Otherwise this copy's
 	/// <see cref="SingleInstance"/>, since it is the first: either no other copy was running, or the
 	/// one that was refused the message, as it does once it is ending, and then let go of the name.
 	/// </returns>
 	/// <exception cref="ArgumentException">The name has other characters, or the message is over 1 MB.</exception>
 	/// <exception cref="IOException">
 	/// Another copy is running, but did not take the message, or could not be reached, for 15 seconds,
-	/// as when it is still starting, has no handler for <see cref="MessageReceived"/>, or its GUI thread
-	/// is busy, or it did not answer at all. The message was not handed over, unless the other copy
+	/// as when it is still starting or its GUI thread is busy, or it did not answer at all. The message was not handed over, unless the other copy
 	/// stopped answering after it took it, and this copy is not the first; tell the user, or exit.
 	/// </exception>
 	public static SingleInstance? Claim(string name, IEnumerable<string> message) {
@@ -459,7 +460,7 @@ public sealed partial class SingleInstance : IDisposable {
 			if (!refusing) _pending.Enqueue(delivery);
 		}
 		if (refusing) Refuse(delivery);
-		else RaisePendingLater();
+		else Application.PostWhenRunning(TakePending);
 		try {
 			await delivery.Answered.Task.WaitAsync(hold.Token).ConfigureAwait(false);
 		} catch (OperationCanceledException) {
@@ -491,25 +492,38 @@ public sealed partial class SingleInstance : IDisposable {
 		if (delivery.TryRefuse()) Interlocked.Increment(ref _refusals);
 	}
 
+	// A message is taken, and its sender told so, only here, on the GUI thread, whose event loop is
+	// still running, so the message reaches a handler, now or once there is one.
+	private void TakePending() {
+		Delivery[] waiting;
+		lock (_gate) {
+			waiting = [.. _pending];
+			_pending.Clear();
+		}
+		foreach (Delivery delivery in waiting) {
+			if (!delivery.TryTake()) continue;
+			lock (_gate) _taken.Enqueue(delivery.Message);
+		}
+		RaisePending();
+	}
+
 	private void RaisePendingLater() {
 		lock (_gate) {
-			if (_messageReceived is null || _pending.Count == 0) return;
+			if (_messageReceived is null || _taken.Count == 0) return;
 		}
 		Application.PostWhenRunning(RaisePending);
 	}
 
-	// A message is taken, and its sender told so, only here, with a handler to raise it on.
 	private void RaisePending() {
 		while (true) {
 			EventHandler<SingleInstanceMessageEventArgs>? handler;
-			Delivery? delivery;
+			IReadOnlyList<string>? message;
 			lock (_gate) {
 				handler = _messageReceived;
-				if (handler is null || !_pending.TryDequeue(out delivery)) return;
+				if (handler is null || !_taken.TryDequeue(out message)) return;
 			}
-			if (!delivery.TryTake()) continue;
 			try {
-				handler(this, new SingleInstanceMessageEventArgs(delivery.Message));
+				handler(this, new SingleInstanceMessageEventArgs(message));
 			} catch {
 				// The rest wait for a later call, rather than for another message.
 				RaisePendingLater();

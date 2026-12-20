@@ -39,32 +39,45 @@ public class SingleInstanceTests {
 		Assert.True(onGuiThread);
 	});
 
-	// Both senders wait at once, and neither is told the message was taken before a handler takes it.
+	// The GUI thread takes a message without a handler, so the second copy exits at once.
 	[Fact]
-	public Task TakesMessagesOnlyOnceThereIsAHandler() => Gui.Run(async () => {
+	public Task KeepsMessagesUntilThereIsAHandler() => Gui.Run(async () => {
 		string name = UniqueName();
 		using SingleInstance? first = SingleInstance.Claim(name, []);
 		Assert.NotNull(first);
-		Task<int> early = RunAnotherCopy("claim", name, "early");
-		Task<int> empty = RunAnotherCopy("claim", name);
-		await Gui.WaitUntil(() => first.WaitingCount == 2);
-		await Task.Delay(500);
-		Assert.False(early.IsCompleted);
-		Assert.False(empty.IsCompleted);
+		Assert.Equal(Delivered, await RunAnotherCopy("claim", name, "early"));
+		Assert.Equal(Delivered, await RunAnotherCopy("claim", name));
 		List<IReadOnlyList<string>> messages = [];
 		TaskCompletionSource both = new();
 		first.MessageReceived += (_, e) => {
 			messages.Add(e.Message);
 			if (messages.Count == 2) both.TrySetResult();
 		};
-		Assert.Equal(Delivered, await early);
-		Assert.Equal(Delivered, await empty);
 		await both.Task.WaitAsync(Gui.Timeout);
-		Assert.Contains(["early"], messages);
-		Assert.Contains([], messages);
+		Assert.Equal([["early"], []], messages);
 		Assert.Equal(0, first.Refusals);
+	});
+
+	// Copies started while the GUI thread is busy, as when it opens a large file, all wait at once,
+	// and are told their messages were taken once it's free.
+	[Fact]
+	public Task HearsCopiesStartedWhileTheGuiThreadIsBusy() => Gui.Run(async () => {
+		string name = UniqueName();
+		using SingleInstance? first = SingleInstance.Claim(name, []);
+		Assert.NotNull(first);
+		List<IReadOnlyList<string>> messages = [];
+		first.MessageReceived += (_, e) => messages.Add(e.Message);
+		Task<int> one = RunAnotherCopy("claim", name, "one");
+		Task<int> two = RunAnotherCopy("claim", name, "two");
+		Stopwatch busy = Stopwatch.StartNew();
+		while (first.WaitingCount < 2 && busy.Elapsed < TimeSpan.FromMinutes(1)) Thread.Sleep(10);
+		Assert.Equal(2, first.WaitingCount);
+		Assert.Equal(Delivered, await one);
+		Assert.Equal(Delivered, await two);
+		Assert.Contains(["one"], messages);
+		Assert.Contains(["two"], messages);
 		return true;
-	}, TimeSpan.FromSeconds(30));
+	}, TimeSpan.FromMinutes(2));
 
 	// The first copy's application has ended, as after its last window closed, but it still holds
 	// the name, as while it saves its settings: it refuses the message, and the second copy becomes
@@ -83,8 +96,8 @@ public class SingleInstanceTests {
 		}
 	}
 
-	// A message the first copy holds, with no handler to take it, as its application ends is refused
-	// right then, rather than lost with the event loop.
+	// A message the first copy holds, not yet taken by its GUI thread, as its application ends is
+	// refused right then, rather than lost with the event loop.
 	[Fact]
 	public async Task RefusesTheMessagesWaitingAsTheApplicationEnds() {
 		string name = UniqueName();
@@ -176,21 +189,21 @@ public class SingleInstanceTests {
 
 	// A first copy whose application ends, and which holds the name half a second longer once a
 	// message has been refused. With "after", the message comes once the application has ended, and
-	// with "waiting", the application ends as soon as a message waits, with no handler to take it.
+	// with "waiting", the application gives up at start-up as soon as a message waits, before its
+	// event loop runs to take it.
 	private static int RunAsEndingCopy(string name, string signals, string when) {
 		using SingleInstance? first = SingleInstance.Claim(name, []);
 		if (first is null) throw new InvalidOperationException("Another copy has the name.");
 		int received = 0;
-		Application.Run(() => {
-			_ = new Frame(null, "Never seen");
-			if (when == "after") {
-				first.MessageReceived += (_, _) => received++;
+		first.MessageReceived += (_, _) => received++;
+		if (when == "after") {
+			Application.Run(() => {
+				_ = new Frame(null, "Never seen");
 				Application.Post(Application.Exit);
-			} else {
-				File.WriteAllText(Path.Combine(signals, "running"), "");
-				_ = ExitOnceAMessageWaits(first);
-			}
-		});
+			});
+		} else {
+			new GivesUpOnceAMessageWaits(first, Path.Combine(signals, "running")).Run();
+		}
 		bool refusedAsItEnded = first.Refusals > 0;
 		File.WriteAllText(Path.Combine(signals, "ended"), "");
 		Stopwatch waited = Stopwatch.StartNew();
@@ -201,10 +214,13 @@ public class SingleInstanceTests {
 		return Delivered;
 	}
 
-	private static async Task ExitOnceAMessageWaits(SingleInstance first) {
-		Stopwatch waited = Stopwatch.StartNew();
-		while (first.WaitingCount == 0 && waited.Elapsed < TimeSpan.FromSeconds(30)) await Task.Delay(10);
-		Application.Exit();
+	private sealed class GivesUpOnceAMessageWaits(SingleInstance first, string signal) : Application {
+		protected override bool OnInit() {
+			File.WriteAllText(signal, "");
+			Stopwatch waited = Stopwatch.StartNew();
+			while (first.WaitingCount == 0 && waited.Elapsed < TimeSpan.FromSeconds(30)) Thread.Sleep(10);
+			return false;
+		}
 	}
 
 	// Child processes can take a while to start, as GTK can.

@@ -211,15 +211,18 @@ public unsafe partial class Application {
 			_failure?.Throw();
 			return exitCode;
 		} finally {
-			Ended?.Invoke();
-			ObjectRegistry.Clear();
-			GuiThreadRelease.Reset();
-			XmlResource.Forget();
-			Translations.Forget();
-			self.Free();
-			SynchronizationContext.SetSynchronizationContext(previousContext);
-			_guiThreadId = 0;
-			Current = null;
+			try {
+				Ended?.Invoke();
+			} finally {
+				ObjectRegistry.Clear();
+				GuiThreadRelease.Reset();
+				XmlResource.Forget();
+				Translations.Forget();
+				self.Free();
+				SynchronizationContext.SetSynchronizationContext(previousContext);
+				_guiThreadId = 0;
+				Current = null;
+			}
 		}
 	}
 
