@@ -39,7 +39,6 @@ public class SingleInstanceTests {
 		Assert.True(onGuiThread);
 	});
 
-	// The GUI thread takes a message without a handler, so the second copy exits at once.
 	[Fact]
 	public Task KeepsMessagesUntilThereIsAHandler() => Gui.Run(async () => {
 		string name = UniqueName();
@@ -58,8 +57,6 @@ public class SingleInstanceTests {
 		Assert.Equal(0, first.Refusals);
 	});
 
-	// Copies started while the GUI thread is busy, as when it opens a large file, all wait at once,
-	// and are told their messages were taken once it's free.
 	[Fact]
 	public Task HearsCopiesStartedWhileTheGuiThreadIsBusy() => Gui.Run(async () => {
 		string name = UniqueName();
@@ -79,9 +76,6 @@ public class SingleInstanceTests {
 		return true;
 	}, TimeSpan.FromMinutes(2));
 
-	// The first copy's application has ended, as after its last window closed, but it still holds
-	// the name, as while it saves its settings: it refuses the message, and the second copy becomes
-	// the first once it lets go.
 	[Fact]
 	public async Task RefusesMessagesOnceTheApplicationHasEnded() {
 		string name = UniqueName();
@@ -96,8 +90,6 @@ public class SingleInstanceTests {
 		}
 	}
 
-	// A message the first copy holds, not yet taken by its GUI thread, as its application ends is
-	// refused right then, rather than lost with the event loop.
 	[Fact]
 	public async Task RefusesTheMessagesWaitingAsTheApplicationEnds() {
 		string name = UniqueName();
@@ -187,10 +179,7 @@ public class SingleInstanceTests {
 		return Failed;
 	}
 
-	// A first copy whose application ends, and which holds the name half a second longer once a
-	// message has been refused. With "after", the message comes once the application has ended, and
-	// with "waiting", the application gives up at start-up as soon as a message waits, before its
-	// event loop runs to take it.
+	// "after" sends once Run has returned; "waiting" gives up in OnInit once a message waits.
 	private static int RunAsEndingCopy(string name, string signals, string when) {
 		using SingleInstance? first = SingleInstance.Claim(name, []);
 		if (first is null) throw new InvalidOperationException("Another copy has the name.");

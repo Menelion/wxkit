@@ -156,12 +156,7 @@ private:
 	bool _readOnly;
 };
 
-// RichEdit puts the first visible line at the top when it lays lines out again after a change of
-// format, and so does TOM's Unfreeze, so a text scrolled part way into a line, as dragging the scroll
-// box leaves it, would move up by part of a line each time it's styled. This keeps the first visible
-// line, and how far into it the view starts, kept within its new height, rather than the position in
-// pixels, which shows other lines once the lines above change height. EM_SETSCROLLPOS scrolls back
-// without touching the text, the selection or the undo history.
+// RichEdit and TOM's Unfreeze put the first visible line at the top as they lay lines out again, so this puts back that line and how far into it the view started.
 class Unscrolled {
 public:
 	explicit Unscrolled(HWND window) : _window(window) {
@@ -185,7 +180,6 @@ public:
 			LONG nextTop = 0;
 			if (LineTop(_line + 1, nextTop) && nextTop > lineTop && offset >= nextTop - lineTop) offset = nextTop - lineTop - 1;
 			if (offset < 0) offset = 0;
-			// Where the line now starts, from the top of the text, plus how far into it the view started.
 			target.y = position.y + (lineTop - _top) + offset;
 		}
 		if (position.x != target.x || position.y != target.y) ::SendMessage(_window, EM_SETSCROLLPOS, 0, reinterpret_cast<LPARAM>(&target));
@@ -195,7 +189,7 @@ public:
 	Unscrolled& operator=(const Unscrolled&) = delete;
 
 private:
-	// The top of a line, in client coordinates, which are above the view for a line scrolled past.
+	// In client coordinates, negative for a line above the view.
 	bool LineTop(long line, LONG& top) const {
 		const LRESULT start = ::SendMessage(_window, EM_LINEINDEX, line, 0);
 		if (start < 0) return false;

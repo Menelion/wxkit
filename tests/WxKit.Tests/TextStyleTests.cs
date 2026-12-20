@@ -196,7 +196,6 @@ public class TextStyleTests {
 		text.SetSelection(2, 5);
 		int changes = 0;
 		text.TextChanged += (_, _) => changes++;
-		// Half a line below a line's top, as dragging the scroll box leaves it, at any resolution.
 		Point scrolled = default;
 		if (OperatingSystem.IsWindows()) {
 			Win32.LayOutLines(text);
@@ -207,7 +206,6 @@ public class TextStyleTests {
 			Assert.Equal(scrolled, Win32.ScrollPositionOf(text));
 		}
 		void AssertScrolledAsItWas() {
-			// Drawn first, in case laying the lines out again while drawing moved it.
 			text.Update();
 			// GTK and Cocoa keep a scroll offset of their own, which styling the text doesn't change.
 			if (OperatingSystem.IsWindows()) Assert.Equal(scrolled, Win32.ScrollPositionOf(text));
@@ -232,8 +230,6 @@ public class TextStyleTests {
 		Assert.Equal(value, text.Value);
 	});
 
-	// The lines above the view grow taller, as with a larger font: the view keeps the line it started
-	// in, and how far into it, rather than the position in pixels, which would show other lines.
 	[Fact]
 	public Task KeepsTheFirstVisibleLineAsTheLinesAboveItGrowTallerOnWindows() => Gui.WithFrame(frame => {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "GTK and Cocoa keep a scroll offset of their own, which styling the text doesn't change.");
@@ -247,7 +243,6 @@ public class TextStyleTests {
 		Point scrolled = new(0, (10 * lineHeight) + (lineHeight / 2));
 		Win32.ScrollTo(text, scrolled);
 		Assert.Equal(10, Win32.FirstVisibleLine(text));
-		// Above the view, by how far into the line it starts.
 		int lineTenTop = text.PositionToCoords(lineTen).Y;
 		Assert.True(lineTenTop < 0, $"Line 10 starts {lineTenTop} pixels from the top of the view.");
 		void AssertLineTenWhereItWas(int previous) {

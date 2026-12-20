@@ -83,15 +83,11 @@ public sealed unsafe class SingleInstanceChecker : IDisposable {
 /// </para>
 /// </remarks>
 public sealed partial class SingleInstance : IDisposable {
-	// doorbell's wire format: little-endian 32-bit lengths and counts, UTF-8 strings, and a byte for
-	// the answer, 1 when the message was taken, 0 when it was refused.
+	// doorbell's wire format: little-endian 32-bit lengths and counts, UTF-8 strings, then an answer byte, 1 for taken and 0 for refused.
 	internal const int MaxMessageBytes = 1 << 20;
-	// How long the first copy keeps a message, from when the sender reaches it, for its GUI thread to
-	// take it, as while it's busy or before Run, before it refuses it, and the sender tries again.
 	private static readonly TimeSpan HoldTimeout = TimeSpan.FromSeconds(5);
-	// Well past the hold, so a message is never taken after the sender has stopped waiting for the answer.
+	// Past the hold, so a message is never taken after its sender has given up.
 	private static readonly TimeSpan AnswerTimeout = HoldTimeout + TimeSpan.FromSeconds(5);
-	// How long Claim keeps trying to hand a message over to a copy that refuses it or can't be reached.
 	private static readonly TimeSpan ClaimTimeout = TimeSpan.FromSeconds(15);
 	private static readonly TimeSpan ConnectTimeout = TimeSpan.FromSeconds(3);
 	private static readonly TimeSpan RetryDelay = TimeSpan.FromMilliseconds(100);
@@ -141,7 +137,7 @@ public sealed partial class SingleInstance : IDisposable {
 		}
 	}
 
-	// For tests: the messages waiting for the GUI thread to take them, and how many were refused.
+	// For tests.
 	internal int WaitingCount {
 		get {
 			lock (_gate) return _pending.Count(static delivery => delivery.IsWaiting);
@@ -162,16 +158,16 @@ public sealed partial class SingleInstance : IDisposable {
 	/// since the first copy can be running in another folder.
 	/// </param>
 	/// <returns>
-	/// Null when another copy took the message, which it does on its GUI thread, so this copy can
-	/// exit. Otherwise this copy's
+	/// Null when another copy took the message, so this copy can exit. Otherwise this copy's
 	/// <see cref="SingleInstance"/>, since it is the first: either no other copy was running, or the
 	/// one that was refused the message, as it does once it is ending, and then let go of the name.
 	/// </returns>
 	/// <exception cref="ArgumentException">The name has other characters, or the message is over 1 MB.</exception>
 	/// <exception cref="IOException">
 	/// Another copy is running, but did not take the message, or could not be reached, for 15 seconds,
-	/// as when it is still starting or its GUI thread is busy, or it did not answer at all. The message was not handed over, unless the other copy
-	/// stopped answering after it took it, and this copy is not the first; tell the user, or exit.
+	/// as when it is still starting or its GUI thread is busy, or it did not answer at all. The message
+	/// was not handed over, unless the other copy stopped answering after it took it, and this copy is
+	/// not the first; tell the user, or exit.
 	/// </exception>
 	public static SingleInstance? Claim(string name, IEnumerable<string> message) {
 		ArgumentException.ThrowIfNullOrEmpty(name);
@@ -182,7 +178,6 @@ public sealed partial class SingleInstance : IDisposable {
 		string? folder = OperatingSystem.IsWindows() ? null : PrivateFolder();
 		DateTime deadline = DateTime.UtcNow + ClaimTimeout;
 		bool refused = false;
-		// Try again when the other copy refuses the message, or exits between being found and being reached.
 		while (true) {
 			SingleInstanceChecker checker = new(id, folder);
 			if (!checker.IsAnotherRunning) {
@@ -198,7 +193,7 @@ public sealed partial class SingleInstance : IDisposable {
 			if (handOver == HandOver.Taken) return null;
 			refused |= handOver == HandOver.Refused;
 			if (DateTime.UtcNow >= deadline) throw new IOException(refused ? $"Another copy of {name} is running, but did not take the message." : $"Another copy of {name} is running, but could not be reached.");
-			// A copy that is ending refuses at once, so give it a moment to let go of the name.
+			// Give an ending copy a moment to let go of the name.
 			Thread.Sleep(RetryDelay);
 		}
 	}
@@ -267,8 +262,7 @@ public sealed partial class SingleInstance : IDisposable {
 		return bytes.IsEmpty ? parts : null;
 	}
 
-	// The first instance of the pipe fails while an exiting copy still holds one, so it retries. The
-	// others let senders reach the copy while earlier ones wait for its answer.
+	// The first instance fails while an exiting copy still holds the name.
 	private static NamedPipeServerStream CreatePipe(string id, bool first) {
 		PipeOptions options = PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly | (first ? PipeOptions.FirstPipeInstance : PipeOptions.None);
 		for (int attempt = 0; ; attempt++) {
@@ -354,8 +348,7 @@ public sealed partial class SingleInstance : IDisposable {
 		}
 	}
 
-	// A connection closed without an answer is a refusal: the other copy answers before anything
-	// else once it takes a message, and closes it unanswered only if it ends, or the message was broken.
+	// A connection closed without an answer is a refusal.
 	private static HandOver Send(Stream stream, byte[] frame) {
 		using CancellationTokenSource timeout = new(AnswerTimeout);
 		try {
@@ -374,7 +367,6 @@ public sealed partial class SingleInstance : IDisposable {
 		return await stream.ReadAsync(answer, token).ConfigureAwait(false) == 1 ? answer[0] : 0;
 	}
 
-	// Each sender is served on its own, so one waiting for its answer doesn't hold up the others.
 	private async Task ListenAsync(CancellationToken closing) {
 		while (!closing.IsCancellationRequested) {
 			try {
@@ -394,8 +386,7 @@ public sealed partial class SingleInstance : IDisposable {
 		}
 	}
 
-	// Waits for a sender, and puts up another instance of the pipe for the next one. Returns null
-	// when there could be no other, after serving the sender on this one, which then waits again.
+	// Null when no other instance of the pipe could be made, after serving the sender on this one.
 	private async Task<NamedPipeServerStream?> AcceptPipeAsync(CancellationToken closing) {
 		NamedPipeServerStream pipe;
 		lock (_gate) pipe = _listening!;
@@ -435,14 +426,12 @@ public sealed partial class SingleInstance : IDisposable {
 		try {
 			await ReceiveAsync(stream, closing).ConfigureAwait(false);
 		} catch (Exception error) when (error is IOException or OperationCanceledException or ObjectDisposedException or InvalidOperationException) {
-			// A broken or silent sender is let go of.
 		} finally {
 			await stream.DisposeAsync().ConfigureAwait(false);
 		}
 	}
 
-	// The hold keeps a message no handler takes, or a silent sender, from waiting longer than the
-	// sender does for its answer.
+	// The hold keeps a message from waiting longer than its sender does.
 	private async Task ReceiveAsync(Stream stream, CancellationToken closing) {
 		using CancellationTokenSource hold = CancellationTokenSource.CreateLinkedTokenSource(closing);
 		hold.CancelAfter(HoldTimeout);
@@ -477,7 +466,6 @@ public sealed partial class SingleInstance : IDisposable {
 		}
 	}
 
-	// Once the application has ended, or this is disposed, nothing can take a message.
 	private void RefuseWaiting() {
 		Delivery[] waiting;
 		lock (_gate) {
@@ -492,8 +480,7 @@ public sealed partial class SingleInstance : IDisposable {
 		if (delivery.TryRefuse()) Interlocked.Increment(ref _refusals);
 	}
 
-	// A message is taken, and its sender told so, only here, on the GUI thread, whose event loop is
-	// still running, so the message reaches a handler, now or once there is one.
+	// Only the GUI thread takes messages, so none is taken once the event loop has ended.
 	private void TakePending() {
 		Delivery[] waiting;
 		lock (_gate) {
@@ -537,15 +524,13 @@ public sealed partial class SingleInstance : IDisposable {
 	[return: MarshalAs(UnmanagedType.Bool)]
 	private static partial bool AllowSetForegroundWindow(int processId);
 
-	// What came of handing a message to another copy.
 	private enum HandOver {
 		Taken,
 		Refused,
 		Unreachable
 	}
 
-	// A message and the connection its answer goes back on. Whoever takes or refuses it first answers,
-	// and the other does nothing.
+	// Whoever takes or refuses it first answers.
 	private sealed class Delivery(IReadOnlyList<string> message, Stream stream) {
 		private const int Waiting = 0;
 		private const int Taken = 1;
@@ -554,13 +539,11 @@ public sealed partial class SingleInstance : IDisposable {
 
 		public IReadOnlyList<string> Message { get; } = message;
 
-		// Set once the answer is written.
 		public TaskCompletionSource Answered { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
 
 		public bool IsWaiting => Volatile.Read(ref _state) == Waiting;
 
-		// On the GUI thread, which writes the answer itself, so it reaches the sender even if the
-		// application ends right after.
+		// The GUI thread answers itself, so the answer goes out even if the application ends right after.
 		public bool TryTake() {
 			if (Interlocked.CompareExchange(ref _state, Taken, Waiting) != Waiting) return false;
 			Answer(1);

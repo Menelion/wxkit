@@ -42,8 +42,6 @@ public unsafe partial class Application {
 	/// </summary>
 	public static event EventHandler<ApplicationExceptionEventArgs>? UnhandledException;
 
-	// Raised on the GUI thread once the event loop has ended, before Run returns, for what waits on it
-	// and has to stop, as SingleInstance refuses the messages nothing will take now.
 	internal static event Action? Ended;
 
 	/// <summary>The running application, or null when none is running.</summary>
