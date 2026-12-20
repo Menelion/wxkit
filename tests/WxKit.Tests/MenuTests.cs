@@ -416,6 +416,26 @@ public class MenuTests {
 	});
 
 	[Fact]
+	public Task DeletesAnItemTheAutomaticWindowMenuRemovedOnMacOS() => Gui.WithFrame(async frame => {
+		Assert.SkipUnless(OperatingSystem.IsMacOS(), "Only macOS has a Window menu.");
+		Menu window = new();
+		MenuItem first = window.Append(StandardId.Any, "&1 one.txt");
+		window.Append(StandardId.Any, "&2 two.txt");
+		MenuBar bar = new();
+		bar.Append(window, "&Window");
+		frame.MenuBar = bar;
+		frame.Show();
+		frame.Raise();
+		DateTime deadline = DateTime.UtcNow + TimeSpan.FromSeconds(2);
+		while (Cocoa.MenuItemTitles("Window") is not { } titles || !titles.Contains("Minimize")) {
+			Assert.SkipWhen(DateTime.UtcNow > deadline, "macOS installs a frame's menu bar only once the frame is active, which the runner's isn't.");
+			await Task.Delay(10);
+		}
+		window.Delete(first);
+		Assert.Equal(1, window.ItemCount);
+	});
+
+	[Fact]
 	public Task HasNoWindowMenuOffMacOS() => Gui.Run(() => {
 		Assert.SkipWhen(OperatingSystem.IsMacOS(), "macOS has a Window menu.");
 		Assert.False(MenuBar.AutoWindowMenu);
