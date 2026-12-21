@@ -72,18 +72,18 @@ type SettingsDialog(parent: Window, settings: AppSettings) as this =
                 |> fill
                 startWithSystem
             }
-        pages.AddPage(general, tr "General") |> ignore
+        pages.AddPage(general, tr "General")
         folders.Sizer <-
             column {
                 documentsLabel
                 documents |> fill
             }
-        pages.AddPage(folders, tr "Folders") |> ignore
+        pages.AddPage(folders, tr "Folders")
         notifications.SetScrollRate(0, 10)
         for box in events do
             group.Add(box, SizerFlags.Default.Border(Direction.Top ||| Direction.Bottom)) |> ignore
         notifications.Sizer <- column { group |> grow }
-        pages.AddPage(notifications, tr "Notifications") |> ignore
+        pages.AddPage(notifications, tr "Notifications")
         let buttons = this.CreateStdDialogButtonSizer(DialogButtons.Ok ||| DialogButtons.Cancel)
         this.Sizer <-
             column {

@@ -36,8 +36,8 @@ WXK_FUNCTION(void) wxk_StatusBar_PushStatusText(wxk_Window* self, const char16_t
 	wxk::Guard([&] { static_cast<wxStatusBar*>(wxk::Unwrap(self))->PushStatusText(wxk::FromUtf16(text, textLength), static_cast<int>(field)); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_StatusBar_AddFieldControl(wxk_Window* self, int32_t field, wxk_Window* window) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxStatusBar*>(wxk::Unwrap(self))->AddFieldControl(static_cast<int>(field), static_cast<wxWindow*>(wxk::Unwrap(window)))) ? 1 : 0; });
+WXK_FUNCTION(void) wxk_StatusBar_AddFieldControl(wxk_Window* self, int32_t field, wxk_Window* window) noexcept {
+	wxk::Guard([&] { static_cast<wxStatusBar*>(wxk::Unwrap(self))->AddFieldControl(static_cast<int>(field), static_cast<wxWindow*>(wxk::Unwrap(window))); });
 }
 
 WXK_FUNCTION(void) wxk_StatusBar_SetMinHeight(wxk_Window* self, int32_t height) noexcept {

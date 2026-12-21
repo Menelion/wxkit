@@ -127,28 +127,28 @@ WXK_FUNCTION(int32_t) wxk_ListCtrl_AppendColumn(wxk_Window* self, const char16_t
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListCtrl*>(wxk::Unwrap(self))->AppendColumn(wxk::FromUtf16(heading, headingLength), static_cast<wxListColumnFormat>(alignment), static_cast<int>(width))); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_Arrange(wxk_Window* self, int32_t flag) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->Arrange(static_cast<int>(flag))) ? 1 : 0; });
+WXK_FUNCTION(void) wxk_ListCtrl_Arrange(wxk_Window* self, int32_t flag) noexcept {
+	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->Arrange(static_cast<int>(flag)); });
 }
 
 WXK_FUNCTION(void) wxk_ListCtrl_ClearAll(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->ClearAll(); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_DeleteAllColumns(wxk_Window* self) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->DeleteAllColumns()) ? 1 : 0; });
+WXK_FUNCTION(void) wxk_ListCtrl_DeleteAllColumns(wxk_Window* self) noexcept {
+	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->DeleteAllColumns(); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_DeleteAllItems(wxk_Window* self) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->DeleteAllItems()) ? 1 : 0; });
+WXK_FUNCTION(void) wxk_ListCtrl_DeleteAllItems(wxk_Window* self) noexcept {
+	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->DeleteAllItems(); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_DeleteColumn(wxk_Window* self, int32_t column) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->DeleteColumn(static_cast<int>(column))) ? 1 : 0; });
+WXK_FUNCTION(void) wxk_ListCtrl_DeleteColumn(wxk_Window* self, int32_t column) noexcept {
+	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->DeleteColumn(static_cast<int>(column)); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_DeleteItem(wxk_Window* self, int32_t item) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->DeleteItem(static_cast<long>(item))) ? 1 : 0; });
+WXK_FUNCTION(void) wxk_ListCtrl_DeleteItem(wxk_Window* self, int32_t item) noexcept {
+	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->DeleteItem(static_cast<long>(item)); });
 }
 
 WXK_FUNCTION(wxk_Window*) wxk_ListCtrl_EditLabel(wxk_Window* self, int32_t item) noexcept {
@@ -167,8 +167,8 @@ WXK_FUNCTION(uint8_t) wxk_ListCtrl_EndEditLabel(wxk_Window* self, uint8_t cancel
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->EndEditLabel(cancel != 0)) ? 1 : 0; });
 }
 
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_EnsureVisible(wxk_Window* self, int32_t item) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->EnsureVisible(static_cast<long>(item))) ? 1 : 0; });
+WXK_FUNCTION(void) wxk_ListCtrl_EnsureVisible(wxk_Window* self, int32_t item) noexcept {
+	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->EnsureVisible(static_cast<long>(item)); });
 }
 
 WXK_FUNCTION(int32_t) wxk_ListCtrl_FindItem_IntStringBool(wxk_Window* self, int32_t start, const char16_t* text, size_t textLength, uint8_t partial) noexcept {
@@ -263,16 +263,16 @@ WXK_FUNCTION(void) wxk_ListCtrl_RefreshItems(wxk_Window* self, int32_t itemFrom,
 	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->RefreshItems(static_cast<long>(itemFrom), static_cast<long>(itemTo)); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_ScrollList(wxk_Window* self, int32_t dx, int32_t dy) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->ScrollList(static_cast<int>(dx), static_cast<int>(dy))) ? 1 : 0; });
+WXK_FUNCTION(void) wxk_ListCtrl_ScrollList(wxk_Window* self, int32_t dx, int32_t dy) noexcept {
+	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->ScrollList(static_cast<int>(dx), static_cast<int>(dy)); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_SetColumn(wxk_Window* self, int32_t column, wxk_Object* item) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->SetColumn(static_cast<int>(column), wxk::ValueRef<wxListItem>(item))) ? 1 : 0; });
+WXK_FUNCTION(void) wxk_ListCtrl_SetColumn(wxk_Window* self, int32_t column, wxk_Object* item) noexcept {
+	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->SetColumn(static_cast<int>(column), wxk::ValueRef<wxListItem>(item)); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_SetColumnWidth(wxk_Window* self, int32_t column, int32_t width) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->SetColumnWidth(static_cast<int>(column), static_cast<int>(width))) ? 1 : 0; });
+WXK_FUNCTION(void) wxk_ListCtrl_SetColumnWidth(wxk_Window* self, int32_t column, int32_t width) noexcept {
+	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->SetColumnWidth(static_cast<int>(column), static_cast<int>(width)); });
 }
 
 WXK_FUNCTION(void) wxk_ListCtrl_SetNormalImages(wxk_Window* self, wxk_Object* const* images, size_t imagesCount) noexcept {
@@ -287,40 +287,40 @@ WXK_FUNCTION(uint8_t) wxk_ListCtrl_IsVisible(wxk_Window* self, int32_t item) noe
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->IsVisible(static_cast<long>(item))) ? 1 : 0; });
 }
 
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_SetItem_ListItem(wxk_Window* self, wxk_Object* info) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->SetItem(wxk::ValueRef<wxListItem>(info))) ? 1 : 0; });
+WXK_FUNCTION(void) wxk_ListCtrl_SetItem_ListItem(wxk_Window* self, wxk_Object* info) noexcept {
+	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->SetItem(wxk::ValueRef<wxListItem>(info)); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_SetItem_IntIntStringInt(wxk_Window* self, int32_t index, int32_t column, const char16_t* label, size_t labelLength, int32_t image) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->SetItem(static_cast<long>(index), static_cast<int>(column), wxk::FromUtf16(label, labelLength), static_cast<int>(image))) ? 1 : 0; });
+WXK_FUNCTION(void) wxk_ListCtrl_SetItem_IntIntStringInt(wxk_Window* self, int32_t index, int32_t column, const char16_t* label, size_t labelLength, int32_t image) noexcept {
+	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->SetItem(static_cast<long>(index), static_cast<int>(column), wxk::FromUtf16(label, labelLength), static_cast<int>(image)); });
 }
 
 WXK_FUNCTION(void) wxk_ListCtrl_SetItemBackgroundColour(wxk_Window* self, int32_t item, wxk_Colour color) noexcept {
 	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->SetItemBackgroundColour(static_cast<long>(item), wxk::FromColour(color)); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_SetItemColumnImage(wxk_Window* self, int32_t item, int32_t column, int32_t image) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->SetItemColumnImage(static_cast<long>(item), static_cast<long>(column), static_cast<int>(image))) ? 1 : 0; });
+WXK_FUNCTION(void) wxk_ListCtrl_SetItemColumnImage(wxk_Window* self, int32_t item, int32_t column, int32_t image) noexcept {
+	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->SetItemColumnImage(static_cast<long>(item), static_cast<long>(column), static_cast<int>(image)); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_SetItemData(wxk_Window* self, int32_t item, int64_t data) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->SetItemData(static_cast<long>(item), static_cast<long>(data))) ? 1 : 0; });
+WXK_FUNCTION(void) wxk_ListCtrl_SetItemData(wxk_Window* self, int32_t item, int64_t data) noexcept {
+	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->SetItemData(static_cast<long>(item), static_cast<long>(data)); });
 }
 
 WXK_FUNCTION(void) wxk_ListCtrl_SetItemFont(wxk_Window* self, int32_t item, const wxk_Object* font) noexcept {
 	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->SetItemFont(static_cast<long>(item), wxk::ValueOf<wxFont>(font)); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_SetItemImage(wxk_Window* self, int32_t item, int32_t image, int32_t selectedImage) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->SetItemImage(static_cast<long>(item), static_cast<int>(image), static_cast<int>(selectedImage))) ? 1 : 0; });
+WXK_FUNCTION(void) wxk_ListCtrl_SetItemImage(wxk_Window* self, int32_t item, int32_t image, int32_t selectedImage) noexcept {
+	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->SetItemImage(static_cast<long>(item), static_cast<int>(image), static_cast<int>(selectedImage)); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_SetItemPosition(wxk_Window* self, int32_t item, wxk_Point position) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->SetItemPosition(static_cast<long>(item), wxk::FromPoint(position))) ? 1 : 0; });
+WXK_FUNCTION(void) wxk_ListCtrl_SetItemPosition(wxk_Window* self, int32_t item, wxk_Point position) noexcept {
+	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->SetItemPosition(static_cast<long>(item), wxk::FromPoint(position)); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_SetItemState(wxk_Window* self, int32_t item, int64_t state, int64_t stateMask) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->SetItemState(static_cast<long>(item), static_cast<long>(state), static_cast<long>(stateMask))) ? 1 : 0; });
+WXK_FUNCTION(void) wxk_ListCtrl_SetItemState(wxk_Window* self, int32_t item, int64_t state, int64_t stateMask) noexcept {
+	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->SetItemState(static_cast<long>(item), static_cast<long>(state), static_cast<long>(stateMask)); });
 }
 
 WXK_FUNCTION(void) wxk_ListCtrl_SetItemText(wxk_Window* self, int32_t item, const char16_t* text, size_t textLength) noexcept {

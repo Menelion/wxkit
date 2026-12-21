@@ -107,7 +107,7 @@ public class CompositeControlTests {
 		list.InsertItem(0, "One");
 		list.InsertItem(1, "Two");
 		Assert.Equal(-1, list.GetNextItem(-1, ListNextItem.All, ListItemState.Selected));
-		Assert.True(list.SetItemState(1, ListItemState.Selected, ListItemState.Selected));
+		list.SetItemState(1, ListItemState.Selected, ListItemState.Selected);
 		Assert.Equal(ListItemState.Selected, list.GetItemState(1, ListItemState.Selected));
 		Assert.Equal(ListItemState.None, list.GetItemState(0, ListItemState.Selected));
 		Assert.Equal(1, list.GetNextItem(-1, ListNextItem.All, ListItemState.Selected));

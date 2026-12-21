@@ -25,6 +25,7 @@ internal sealed partial class Binder {
 		if (conversion == NumberConversion.Long && (owner.Tweak.HasIntIndexes || (parameter is not null && owner.Tweak.IntParameters.Contains((member, parameter)))) && !(parameter is not null && owner.Tweak.LongParameters.Contains((member, parameter)))) conversion = NumberConversion.Index;
 		if (conversion == OutConversion.Long && owner.Tweak.HasIntIndexes) conversion = OutConversion.Index;
 		(string, string) key = (member, isReturn ? "return" : parameter ?? string.Empty);
+		if (conversion == NumberConversion.Int || conversion == NumberConversion.Index) conversion = owner.Tweak.CheckedIndexes.TryGetValue(key, out string? count) ? new CheckedIndexConversion((NumberConversion)conversion, count) : conversion;
 		if (owner.Tweak.Uris.Contains(key)) return conversion == StringConversion.Instance ? UriConversion.Instance : throw new InvalidOperationException($"A tweak makes {owner.CppName}::{member}'s {key.Item2} a Uri, which isn't text.");
 		return conversion is not null && owner.Tweak.Milliseconds.Contains(key) ? new MillisecondsConversion(conversion, owner.Tweak.MillisecondsForever.TryGetValue(key, out int forever) ? forever : null) : conversion;
 	}

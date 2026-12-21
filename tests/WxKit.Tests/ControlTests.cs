@@ -99,8 +99,8 @@ public class ControlTests {
 	[Fact]
 	public Task AddsNotebookPages() => Gui.WithFrame(frame => {
 		Notebook notebook = new(frame);
-		Assert.True(notebook.AddPage(new Panel(notebook), "&First"));
-		Assert.True(notebook.AddPage(new Panel(notebook), "&Second", select: true));
+		notebook.AddPage(new Panel(notebook), "&First");
+		notebook.AddPage(new Panel(notebook), "&Second", select: true);
 		Assert.Equal(2, notebook.Pages.Count);
 		Assert.Equal(1, notebook.SelectedIndex);
 		int changes = 0;
@@ -149,7 +149,7 @@ public class ControlTests {
 		using Bitmap second = new(16, 16);
 		notebook.SetImages([first, second]);
 		Assert.Equal(2, notebook.ImageCount);
-		Assert.True(notebook.AddPage(new Panel(notebook), "&First", image: 1));
+		notebook.AddPage(new Panel(notebook), "&First", image: 1);
 		Assert.Equal(1, notebook.GetPageImage(0));
 	});
 

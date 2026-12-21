@@ -197,6 +197,25 @@ internal sealed class UseSettingConversion(Conversion value) : Conversion {
 	public override bool AcceptsNull => true;
 }
 
+/// <summary>An index wxWidgets would ignore when it's wrong, so WxKit checks it.</summary>
+internal sealed class CheckedIndexConversion(NumberConversion number, string count) : Conversion {
+	public override string Suffix => number.Suffix;
+
+	public override string Fallback => number.Fallback;
+
+	public override IEnumerable<string> CParameters(string name) => number.CParameters(name);
+
+	public override string ToCpp(string name) => number.ToCpp(name);
+
+	public override IEnumerable<string> InteropParameters(string name) => number.InteropParameters(name);
+
+	public override string ManagedType(bool nullable) => number.ManagedType(nullable);
+
+	public override string? Check(string name, bool nullable) => $"IndexCheck.ThrowIfOutside({name}, {count});";
+
+	public override IEnumerable<string> InteropArguments(string name, bool nullable) => number.InteropArguments(name, nullable);
+}
+
 /// <summary>Two positions in a control's text, or a position and a length, as a Range, whose indexes can count from the end.</summary>
 internal sealed class RangeConversion(Conversion first, Conversion second, string length, bool isLength) : Conversion {
 	public override string Suffix => first.Suffix + second.Suffix;

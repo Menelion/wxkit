@@ -50,34 +50,4 @@ public unsafe partial class GridBagSizer : FlexGridSizer {
 
 	/// <summary>Get the row/col spanning of the specified item.</summary>
 	public GridSpan GetItemSpan(int index) => WxKitNative.GridBagSizerGetItemSpanSizeT(Native, checked((nuint)index));
-
-	/// <summary>Set the grid position of the specified item.</summary>
-	public bool SetItemPosition(Window window, GridPosition position) {
-		ArgumentNullException.ThrowIfNull(window);
-		return WxKitNative.GridBagSizerSetItemPositionWindowGridPosition(Native, (WxkWindow*)window.Native, position) != 0;
-	}
-
-	/// <summary>Set the grid position of the specified item.</summary>
-	public bool SetItemPosition(Sizer sizer, GridPosition position) {
-		ArgumentNullException.ThrowIfNull(sizer);
-		return WxKitNative.GridBagSizerSetItemPositionSizerGridPosition(Native, (WxkSizer*)sizer.Native, position) != 0;
-	}
-
-	/// <summary>Set the grid position of the specified item.</summary>
-	public bool SetItemPosition(int index, GridPosition position) => WxKitNative.GridBagSizerSetItemPositionSizeTGridPosition(Native, checked((nuint)index), position) != 0;
-
-	/// <summary>Set the row/col spanning of the specified item.</summary>
-	public bool SetItemSpan(Window window, GridSpan span) {
-		ArgumentNullException.ThrowIfNull(window);
-		return WxKitNative.GridBagSizerSetItemSpanWindowGridSpan(Native, (WxkWindow*)window.Native, span) != 0;
-	}
-
-	/// <summary>Set the row/col spanning of the specified item.</summary>
-	public bool SetItemSpan(Sizer sizer, GridSpan span) {
-		ArgumentNullException.ThrowIfNull(sizer);
-		return WxKitNative.GridBagSizerSetItemSpanSizerGridSpan(Native, (WxkSizer*)sizer.Native, span) != 0;
-	}
-
-	/// <summary>Set the row/col spanning of the specified item.</summary>
-	public bool SetItemSpan(int index, GridSpan span) => WxKitNative.GridBagSizerSetItemSpanSizeTGridSpan(Native, checked((nuint)index), span) != 0;
 }

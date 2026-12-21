@@ -230,7 +230,7 @@ public unsafe partial class ListCtrl : Control {
 	}
 
 	/// <summary>Arranges the items in icon or small icon view.</summary>
-	public bool Arrange(ListArrangement flag = ListArrangement.Default) => WxKitNative.ListCtrlArrange(Native, (int)flag) != 0;
+	public void Arrange(ListArrangement flag = ListArrangement.Default) => WxKitNative.ListCtrlArrange(Native, (int)flag);
 
 	/// <summary>Check or uncheck a wxListItem in a control using checkboxes.</summary>
 	public void CheckItem(int item, bool check) => WxKitNative.ListCtrlCheckItem(Native, item, check ? (byte)1 : (byte)0);
@@ -239,16 +239,22 @@ public unsafe partial class ListCtrl : Control {
 	public void ClearAll() => WxKitNative.ListCtrlClearAll(Native);
 
 	/// <summary>Delete all columns in the list control.</summary>
-	public bool DeleteAllColumns() => WxKitNative.ListCtrlDeleteAllColumns(Native) != 0;
+	public void DeleteAllColumns() => WxKitNative.ListCtrlDeleteAllColumns(Native);
 
 	/// <summary>Deletes all items in the list control.</summary>
-	public bool DeleteAllItems() => WxKitNative.ListCtrlDeleteAllItems(Native) != 0;
+	public void DeleteAllItems() => WxKitNative.ListCtrlDeleteAllItems(Native);
 
 	/// <summary>Deletes a column.</summary>
-	public bool DeleteColumn(int column) => WxKitNative.ListCtrlDeleteColumn(Native, column) != 0;
+	public void DeleteColumn(int column) {
+		IndexCheck.ThrowIfOutside(column, Columns.Count);
+		WxKitNative.ListCtrlDeleteColumn(Native, column);
+	}
 
 	/// <summary>Deletes the specified item.</summary>
-	public bool DeleteItem(int item) => WxKitNative.ListCtrlDeleteItem(Native, item) != 0;
+	public void DeleteItem(int item) {
+		IndexCheck.ThrowIfOutside(item, ItemCount);
+		WxKitNative.ListCtrlDeleteItem(Native, item);
+	}
 
 	/// <summary>Starts editing the label of the given item.</summary>
 	public TextCtrl? EditLabel(int item) => ObjectRegistry.Wrap<TextCtrl>(WxKitNative.ListCtrlEditLabel(Native, item));
@@ -263,7 +269,10 @@ public unsafe partial class ListCtrl : Control {
 	public bool EndEditLabel(bool cancel) => WxKitNative.ListCtrlEndEditLabel(Native, cancel ? (byte)1 : (byte)0) != 0;
 
 	/// <summary>Ensures this item is visible.</summary>
-	public bool EnsureVisible(int item) => WxKitNative.ListCtrlEnsureVisible(Native, item) != 0;
+	public void EnsureVisible(int item) {
+		IndexCheck.ThrowIfOutside(item, ItemCount);
+		WxKitNative.ListCtrlEnsureVisible(Native, item);
+	}
 
 	/// <summary>Extend rules and alternate rows background to the entire client area.</summary>
 	public void ExtendRulesAndAlternateColor(bool extend = true) => WxKitNative.ListCtrlExtendRulesAndAlternateColour(Native, extend ? (byte)1 : (byte)0);
@@ -370,28 +379,29 @@ public unsafe partial class ListCtrl : Control {
 	public void RemoveSortIndicator() => WxKitNative.ListCtrlRemoveSortIndicator(Native);
 
 	/// <summary>Scrolls the list control.</summary>
-	public bool ScrollList(int dx, int dy) => WxKitNative.ListCtrlScrollList(Native, dx, dy) != 0;
+	public void ScrollList(int dx, int dy) => WxKitNative.ListCtrlScrollList(Native, dx, dy);
 
 	/// <summary>Sets information about this column.</summary>
-	public bool SetColumn(int column, ListItem item) {
+	public void SetColumn(int column, ListItem item) {
+		IndexCheck.ThrowIfOutside(column, Columns.Count);
 		ArgumentNullException.ThrowIfNull(item);
-		return WxKitNative.ListCtrlSetColumn(Native, column, item.Native) != 0;
+		WxKitNative.ListCtrlSetColumn(Native, column, item.Native);
 	}
 
 	/// <summary>Sets the column width.</summary>
-	public bool SetColumnWidth(int column, int width) => WxKitNative.ListCtrlSetColumnWidth(Native, column, width) != 0;
+	public void SetColumnWidth(int column, int width) => WxKitNative.ListCtrlSetColumnWidth(Native, column, width);
 
 	/// <summary>Sets the data of an item.</summary>
-	public bool SetItem(ListItem info) {
+	public void SetItem(ListItem info) {
 		ArgumentNullException.ThrowIfNull(info);
-		return WxKitNative.ListCtrlSetItemListItem(Native, info.Native) != 0;
+		WxKitNative.ListCtrlSetItemListItem(Native, info.Native);
 	}
 
 	/// <summary>Sets an item string field at a particular column.</summary>
-	public bool SetItem(int index, int column, string label, int image = -1) {
+	public void SetItem(int index, int column, string label, int image = -1) {
 		ArgumentNullException.ThrowIfNull(label);
 		fixed (char* labelText = label) {
-			return WxKitNative.ListCtrlSetItemIntIntStringInt(Native, index, column, labelText, NativeString.Length(label), image) != 0;
+			WxKitNative.ListCtrlSetItemIntIntStringInt(Native, index, column, labelText, NativeString.Length(label), image);
 		}
 	}
 
@@ -399,10 +409,10 @@ public unsafe partial class ListCtrl : Control {
 	public void SetItemBackgroundColor(int item, Color? color) => WxKitNative.ListCtrlSetItemBackgroundColour(Native, item, global::WxKit.Color.ToNative(color));
 
 	/// <summary>Sets the image associated with the item.</summary>
-	public bool SetItemColumnImage(int item, int column, int image) => WxKitNative.ListCtrlSetItemColumnImage(Native, item, column, image) != 0;
+	public void SetItemColumnImage(int item, int column, int image) => WxKitNative.ListCtrlSetItemColumnImage(Native, item, column, image);
 
 	/// <summary>Associates application-defined data with this item.</summary>
-	public bool SetItemData(int item, long data) => WxKitNative.ListCtrlSetItemData(Native, item, data) != 0;
+	public void SetItemData(int item, long data) => WxKitNative.ListCtrlSetItemData(Native, item, data);
 
 	/// <summary>Sets the item's font.</summary>
 	public void SetItemFont(int item, Font font) {
@@ -411,13 +421,16 @@ public unsafe partial class ListCtrl : Control {
 	}
 
 	/// <summary>Sets the unselected and selected images associated with the item.</summary>
-	public bool SetItemImage(int item, int image, int selectedImage = -1) => WxKitNative.ListCtrlSetItemImage(Native, item, image, selectedImage) != 0;
+	public void SetItemImage(int item, int image, int selectedImage = -1) => WxKitNative.ListCtrlSetItemImage(Native, item, image, selectedImage);
 
 	/// <summary>Sets the position of the item, in icon or small icon view.</summary>
-	public bool SetItemPosition(int item, Point position) => WxKitNative.ListCtrlSetItemPosition(Native, item, position) != 0;
+	public void SetItemPosition(int item, Point position) {
+		IndexCheck.ThrowIfOutside(item, ItemCount);
+		WxKitNative.ListCtrlSetItemPosition(Native, item, position);
+	}
 
 	/// <summary>Sets the item state.</summary>
-	public bool SetItemState(int item, ListItemState state, ListItemState stateMask) => WxKitNative.ListCtrlSetItemState(Native, item, (long)state, (long)stateMask) != 0;
+	public void SetItemState(int item, ListItemState state, ListItemState stateMask) => WxKitNative.ListCtrlSetItemState(Native, item, (long)state, (long)stateMask);
 
 	/// <summary>Sets the item text for this item.</summary>
 	public void SetItemText(int item, string text) {

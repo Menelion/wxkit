@@ -117,7 +117,7 @@ public unsafe partial class TreeListCtrl : Window {
 	public void DeleteAllItems() => WxKitNative.TreeListCtrlDeleteAllItems(Native);
 
 	/// <summary>Delete the column with the given index.</summary>
-	public bool DeleteColumn(int column) => WxKitNative.TreeListCtrlDeleteColumn(Native, checked((uint)column)) != 0;
+	public void DeleteColumn(int column) => WxKitNative.TreeListCtrlDeleteColumn(Native, checked((uint)column));
 
 	/// <summary>Delete the specified item.</summary>
 	public void DeleteItem(TreeListItem item) => WxKitNative.TreeListCtrlDeleteItem(Native, item.Value);

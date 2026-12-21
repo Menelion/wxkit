@@ -13,6 +13,14 @@ internal static class Lists {
 		tweaks.ConstantEnum("ListArrangement", "wxLIST_ALIGN_");
 		tweaks.ConstantEnum("ListRect", "wxLIST_RECT_");
 		tweaks.ConstantEnum("ListFindDirection", "wxLIST_FIND_");
+		tweaks.Class("wxListCtrl")
+			.DiscardResult("Arrange", "DeleteAllColumns", "DeleteAllItems", "DeleteColumn", "DeleteItem", "EnsureVisible", "ScrollList", "SetColumn", "SetColumnWidth", "SetItem", "SetItemColumnImage", "SetItemData", "SetItemImage", "SetItemPosition", "SetItemState")
+			.CheckIndex("DeleteItem", "item", "ItemCount")
+			.CheckIndex("EnsureVisible", "item", "ItemCount")
+			.CheckIndex("SetItemPosition", "item", "ItemCount")
+			.CheckIndex("DeleteColumn", "col", "Columns.Count")
+			.CheckIndex("SetColumn", "col", "Columns.Count");
+		tweaks.Class("wxTreeListCtrl").DiscardResult("DeleteColumn");
 		tweaks.Class("wxListCtrl", list => list
 			.ParameterEnum("SetItemState", "state", "ListItemState")
 			.ParameterEnum("SetItemState", "stateMask", "ListItemState")

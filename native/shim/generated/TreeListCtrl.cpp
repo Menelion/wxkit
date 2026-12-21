@@ -12,8 +12,8 @@ WXK_FUNCTION(int32_t) wxk_TreeListCtrl_AppendColumn(wxk_Window* self, const char
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxTreeListCtrl*>(wxk::Unwrap(self))->AppendColumn(wxk::FromUtf16(title, titleLength), static_cast<int>(width), static_cast<wxAlignment>(alignment), static_cast<int>(flags))); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_TreeListCtrl_DeleteColumn(wxk_Window* self, uint32_t column) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxTreeListCtrl*>(wxk::Unwrap(self))->DeleteColumn(column)) ? 1 : 0; });
+WXK_FUNCTION(void) wxk_TreeListCtrl_DeleteColumn(wxk_Window* self, uint32_t column) noexcept {
+	wxk::Guard([&] { static_cast<wxTreeListCtrl*>(wxk::Unwrap(self))->DeleteColumn(column); });
 }
 
 WXK_FUNCTION(void) wxk_TreeListCtrl_ClearColumns(wxk_Window* self) noexcept {

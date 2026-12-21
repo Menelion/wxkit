@@ -18,7 +18,7 @@ internal sealed partial class Binder {
 		foreach (string kept in tweak.KeptAlive) {
 			if (!candidates.Any(member => member.Name == bound.CppName && member.Parameters.Any(parameter => parameter.Name == kept))) throw new InvalidOperationException($"A tweak keeps {bound.CppName}'s constructor parameter {kept} alive, which no constructor has.");
 		}
-		foreach (string named in (tweak.OnlyMembers ?? []).Concat(tweak.IgnoredMembers).Concat(tweak.Ranges.Keys).Concat(tweak.InternalMembers).Concat(tweak.MemberGuards.Keys).Concat(tweak.OverloadGuards.Select(static guard => guard.Overload.Member)).Concat(tweak.IgnoredOverloads.Select(static ignored => ignored.Member)).Concat(tweak.NullableParameters.Select(static nullable => nullable.Member)).Concat(tweak.NonNullReturns).Concat(tweak.Summaries.Keys).Concat(tweak.Renames.Keys.Where(name => !tweak.PropertyPairs.ContainsKey(name))).Concat(tweak.PropertyPairs.Values.SelectMany(static pair => pair.Setter is null ? [pair.Getter] : new[] { pair.Getter, pair.Setter }))) {
+		foreach (string named in (tweak.OnlyMembers ?? []).Concat(tweak.IgnoredMembers).Concat(tweak.Ranges.Keys).Concat(tweak.DiscardedResults).Concat(tweak.CheckedIndexes.Keys.Select(static index => index.Member)).Concat(tweak.InternalMembers).Concat(tweak.MemberGuards.Keys).Concat(tweak.OverloadGuards.Select(static guard => guard.Overload.Member)).Concat(tweak.IgnoredOverloads.Select(static ignored => ignored.Member)).Concat(tweak.NullableParameters.Select(static nullable => nullable.Member)).Concat(tweak.NonNullReturns).Concat(tweak.Summaries.Keys).Concat(tweak.Renames.Keys.Where(name => !tweak.PropertyPairs.ContainsKey(name))).Concat(tweak.PropertyPairs.Values.SelectMany(static pair => pair.Setter is null ? [pair.Getter] : new[] { pair.Getter, pair.Setter }))) {
 			if (!known.Contains(named)) throw new InvalidOperationException($"A tweak names {bound.CppName}::{named}, which the interface headers do not have.");
 		}
 		string shortName = bound.CppName;
@@ -137,6 +137,7 @@ internal sealed partial class Binder {
 		if (!isConstructor) {
 			Conversion? mapped = Map(CppType.Parse(member.Type), owner, member.Name, null, isReturn: true);
 			if (mapped is null && owner.Tweak.DiscardsUnboundReturns && CppType.Parse(member.Type).Pointers == 1) mapped = VoidConversion.Instance;
+			if (mapped is BoolConversion && DiscardsResult(owner, member.Name)) mapped = VoidConversion.Instance;
 			if (mapped is null) {
 				Skip(owner, member, $"WxKit cannot convert its return type, {member.Type}");
 				return null;
@@ -235,6 +236,14 @@ internal sealed partial class Binder {
 		BoundFunction function = new(owner, member, returns, parameters, isConstructor) { FilledArguments = filled };
 		function.ManagedParameters = ManagedOrder(parameters, CreatesWindow(member, isConstructor));
 		return function;
+	}
+
+	// A class that redeclares a member of its base's has to return what the base does.
+	private static bool DiscardsResult(BoundClass owner, string member) {
+		for (BoundClass? current = owner; current is not null; current = current.Base) {
+			if (current.Tweak.DiscardedResults.Contains(member)) return true;
+		}
+		return false;
 	}
 
 	private static bool CreatesWindow(DoxygenMember member, bool isConstructor) => isConstructor || member.Name.StartsWith("Create", StringComparison.Ordinal) || member.Name.StartsWith("New", StringComparison.Ordinal);

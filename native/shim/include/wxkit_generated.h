@@ -162,16 +162,16 @@ WXK_FUNCTION(int32_t) wxk_BookCtrlBase_ChangeSelection(wxk_Window* self, size_t 
 WXK_FUNCTION(size_t) wxk_BookCtrlBase_GetPageCount(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Window*) wxk_BookCtrlBase_GetPage(wxk_Window* self, size_t page) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_BookCtrlBase_GetPageImage(wxk_Window* self, size_t page) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_BookCtrlBase_SetPageImage(wxk_Window* self, size_t page, int32_t image) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_BookCtrlBase_SetPageImage(wxk_Window* self, size_t page, int32_t image) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_BookCtrlBase_GetPageText(wxk_Window* self, size_t page) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_BookCtrlBase_SetPageText(wxk_Window* self, size_t page, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_BookCtrlBase_SetPageText(wxk_Window* self, size_t page, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_BookCtrlBase_AdvanceSelection(wxk_Window* self, uint8_t forward) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_BookCtrlBase_FindPage(wxk_Window* self, wxk_Window* page) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_BookCtrlBase_AddPage(wxk_Window* self, wxk_Window* page, const char16_t* text, size_t textLength, uint8_t select, int32_t image) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_BookCtrlBase_DeleteAllPages(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_BookCtrlBase_DeletePage(wxk_Window* self, size_t page) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_BookCtrlBase_InsertPage(wxk_Window* self, size_t index, wxk_Window* page, const char16_t* text, size_t textLength, uint8_t select, int32_t image) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_BookCtrlBase_RemovePage(wxk_Window* self, size_t page) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_BookCtrlBase_AddPage(wxk_Window* self, wxk_Window* page, const char16_t* text, size_t textLength, uint8_t select, int32_t image) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_BookCtrlBase_DeleteAllPages(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_BookCtrlBase_DeletePage(wxk_Window* self, size_t page) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_BookCtrlBase_InsertPage(wxk_Window* self, size_t index, wxk_Window* page, const char16_t* text, size_t textLength, uint8_t select, int32_t image) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_BookCtrlBase_RemovePage(wxk_Window* self, size_t page) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_BookCtrlBase_SetPageSize(wxk_Window* self, wxk_Size size) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_BookCtrlBase_HitTest(wxk_Window* self, wxk_Point point) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_BookCtrlBase_SetImages(wxk_Window* self, wxk_Object* const* images, size_t imagesCount) WXK_NOEXCEPT;
@@ -1306,6 +1306,12 @@ WXK_FUNCTION(wxk_Point2D) wxk_GraphicsPath_GetCurrentPoint(wxk_Object* self) WXK
 WXK_FUNCTION(void) wxk_GridBagSizer_Add_WindowGridPositionGridSpanIntInt(wxk_Sizer* self, wxk_Window* window, wxk_GridPosition position, wxk_GridSpan span, int32_t flag, int32_t border) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_GridBagSizer_Add_SizerGridPositionGridSpanIntInt(wxk_Sizer* self, wxk_Sizer* sizer, wxk_GridPosition position, wxk_GridSpan span, int32_t flag, int32_t border) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_GridBagSizer_Add_IntIntGridPositionGridSpanIntInt(wxk_Sizer* self, int32_t width, int32_t height, wxk_GridPosition position, wxk_GridSpan span, int32_t flag, int32_t border) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemPosition_WindowGridPosition(wxk_Sizer* self, wxk_Window* window, wxk_GridPosition position) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemPosition_SizerGridPosition(wxk_Sizer* self, wxk_Sizer* sizer, wxk_GridPosition position) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemPosition_SizeTGridPosition(wxk_Sizer* self, size_t index, wxk_GridPosition position) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemSpan_WindowGridSpan(wxk_Sizer* self, wxk_Window* window, wxk_GridSpan span) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemSpan_SizerGridSpan(wxk_Sizer* self, wxk_Sizer* sizer, wxk_GridSpan span) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemSpan_SizeTGridSpan(wxk_Sizer* self, size_t index, wxk_GridSpan span) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Sizer*) wxk_GridBagSizer_new(int32_t verticalGap, int32_t horizontalGap) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_GridBagSizer_CheckForIntersection(wxk_Sizer* self, wxk_GridPosition position, wxk_GridSpan span) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_GridPosition) wxk_GridBagSizer_GetItemPosition_Window(wxk_Sizer* self, wxk_Window* window) WXK_NOEXCEPT;
@@ -1314,12 +1320,6 @@ WXK_FUNCTION(wxk_GridPosition) wxk_GridBagSizer_GetItemPosition_SizeT(wxk_Sizer*
 WXK_FUNCTION(wxk_GridSpan) wxk_GridBagSizer_GetItemSpan_Window(wxk_Sizer* self, wxk_Window* window) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_GridSpan) wxk_GridBagSizer_GetItemSpan_Sizer(wxk_Sizer* self, wxk_Sizer* sizer) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_GridSpan) wxk_GridBagSizer_GetItemSpan_SizeT(wxk_Sizer* self, size_t index) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemPosition_WindowGridPosition(wxk_Sizer* self, wxk_Window* window, wxk_GridPosition position) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemPosition_SizerGridPosition(wxk_Sizer* self, wxk_Sizer* sizer, wxk_GridPosition position) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemPosition_SizeTGridPosition(wxk_Sizer* self, size_t index, wxk_GridPosition position) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemSpan_WindowGridSpan(wxk_Sizer* self, wxk_Window* window, wxk_GridSpan span) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemSpan_SizerGridSpan(wxk_Sizer* self, wxk_Sizer* sizer, wxk_GridSpan span) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemSpan_SizeTGridSpan(wxk_Sizer* self, size_t index, wxk_GridSpan span) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_GridBagSizer_GetCellSize(wxk_Sizer* self, int32_t row, int32_t column) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_GridBagSizer_GetEmptyCellSize(wxk_Sizer* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_GridBagSizer_SetEmptyCellSize(wxk_Sizer* self, wxk_Size size) WXK_NOEXCEPT;
@@ -1543,17 +1543,17 @@ WXK_FUNCTION(uint8_t) wxk_ListCtrl_GetColumn(wxk_Window* self, int32_t column, w
 WXK_FUNCTION(int32_t) wxk_ListCtrl_GetColumnCount(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListCtrl_GetItem(wxk_Window* self, wxk_Object* info) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListCtrl_AppendColumn(wxk_Window* self, const char16_t* heading, size_t headingLength, int32_t alignment, int32_t width) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_Arrange(wxk_Window* self, int32_t flag) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ListCtrl_Arrange(wxk_Window* self, int32_t flag) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListCtrl_ClearAll(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_DeleteAllColumns(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_DeleteAllItems(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_DeleteColumn(wxk_Window* self, int32_t column) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_DeleteItem(wxk_Window* self, int32_t item) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ListCtrl_DeleteAllColumns(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ListCtrl_DeleteAllItems(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ListCtrl_DeleteColumn(wxk_Window* self, int32_t column) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ListCtrl_DeleteItem(wxk_Window* self, int32_t item) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Window*) wxk_ListCtrl_EditLabel(wxk_Window* self, int32_t item) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListCtrl_EnableAlternateRowColours(wxk_Window* self, uint8_t enable) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListCtrl_EnableBellOnNoMatch(wxk_Window* self, uint8_t enable) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListCtrl_EndEditLabel(wxk_Window* self, uint8_t cancel) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_EnsureVisible(wxk_Window* self, int32_t item) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ListCtrl_EnsureVisible(wxk_Window* self, int32_t item) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListCtrl_FindItem_IntStringBool(wxk_Window* self, int32_t start, const char16_t* text, size_t textLength, uint8_t partial) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListCtrl_FindItem_IntLong(wxk_Window* self, int32_t start, int64_t data) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListCtrl_FindItem_IntPointListFindDirection(wxk_Window* self, int32_t start, wxk_Point point, int32_t direction) WXK_NOEXCEPT;
@@ -1577,21 +1577,21 @@ WXK_FUNCTION(int32_t) wxk_ListCtrl_InsertItem_IntInt(wxk_Window* self, int32_t i
 WXK_FUNCTION(int32_t) wxk_ListCtrl_InsertItem_IntStringInt(wxk_Window* self, int32_t index, const char16_t* label, size_t labelLength, int32_t imageIndex) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListCtrl_RefreshItem(wxk_Window* self, int32_t item) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListCtrl_RefreshItems(wxk_Window* self, int32_t itemFrom, int32_t itemTo) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_ScrollList(wxk_Window* self, int32_t dx, int32_t dy) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_SetColumn(wxk_Window* self, int32_t column, wxk_Object* item) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_SetColumnWidth(wxk_Window* self, int32_t column, int32_t width) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ListCtrl_ScrollList(wxk_Window* self, int32_t dx, int32_t dy) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ListCtrl_SetColumn(wxk_Window* self, int32_t column, wxk_Object* item) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ListCtrl_SetColumnWidth(wxk_Window* self, int32_t column, int32_t width) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListCtrl_SetNormalImages(wxk_Window* self, wxk_Object* const* images, size_t imagesCount) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListCtrl_SetSmallImages(wxk_Window* self, wxk_Object* const* images, size_t imagesCount) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListCtrl_IsVisible(wxk_Window* self, int32_t item) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_SetItem_ListItem(wxk_Window* self, wxk_Object* info) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_SetItem_IntIntStringInt(wxk_Window* self, int32_t index, int32_t column, const char16_t* label, size_t labelLength, int32_t image) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ListCtrl_SetItem_ListItem(wxk_Window* self, wxk_Object* info) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ListCtrl_SetItem_IntIntStringInt(wxk_Window* self, int32_t index, int32_t column, const char16_t* label, size_t labelLength, int32_t image) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListCtrl_SetItemBackgroundColour(wxk_Window* self, int32_t item, wxk_Colour color) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_SetItemColumnImage(wxk_Window* self, int32_t item, int32_t column, int32_t image) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_SetItemData(wxk_Window* self, int32_t item, int64_t data) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ListCtrl_SetItemColumnImage(wxk_Window* self, int32_t item, int32_t column, int32_t image) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ListCtrl_SetItemData(wxk_Window* self, int32_t item, int64_t data) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListCtrl_SetItemFont(wxk_Window* self, int32_t item, const wxk_Object* font) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_SetItemImage(wxk_Window* self, int32_t item, int32_t image, int32_t selectedImage) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_SetItemPosition(wxk_Window* self, int32_t item, wxk_Point position) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_SetItemState(wxk_Window* self, int32_t item, int64_t state, int64_t stateMask) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ListCtrl_SetItemImage(wxk_Window* self, int32_t item, int32_t image, int32_t selectedImage) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ListCtrl_SetItemPosition(wxk_Window* self, int32_t item, wxk_Point position) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ListCtrl_SetItemState(wxk_Window* self, int32_t item, int64_t state, int64_t stateMask) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListCtrl_SetItemText(wxk_Window* self, int32_t item, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListCtrl_SetItemTextColour(wxk_Window* self, int32_t item, wxk_Colour color) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListCtrl_SetSingleStyle(wxk_Window* self, int64_t style, uint8_t add) WXK_NOEXCEPT;
@@ -2363,7 +2363,7 @@ WXK_FUNCTION(void) wxk_Simplebook_SetEffects(wxk_Window* self, int32_t showEffec
 WXK_FUNCTION(void) wxk_Simplebook_SetEffect(wxk_Window* self, int32_t effect) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Simplebook_SetEffectsTimeouts(wxk_Window* self, uint32_t showTimeout, uint32_t hideTimeout) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Simplebook_SetEffectTimeout(wxk_Window* self, uint32_t timeout) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_Simplebook_ShowNewPage(wxk_Window* self, wxk_Window* page) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_Simplebook_ShowNewPage(wxk_Window* self, wxk_Window* page) WXK_NOEXCEPT;
 
 // wxSingleChoiceDialog
 
@@ -2578,7 +2578,7 @@ WXK_FUNCTION(int32_t) wxk_StatusBar_GetStatusWidth(wxk_Window* self, int32_t fie
 WXK_FUNCTION(int32_t) wxk_StatusBar_GetStatusStyle(wxk_Window* self, int32_t field) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StatusBar_PopStatusText(wxk_Window* self, int32_t field) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StatusBar_PushStatusText(wxk_Window* self, const char16_t* text, size_t textLength, int32_t field) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_StatusBar_AddFieldControl(wxk_Window* self, int32_t field, wxk_Window* window) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_StatusBar_AddFieldControl(wxk_Window* self, int32_t field, wxk_Window* window) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StatusBar_SetMinHeight(wxk_Window* self, int32_t height) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StatusBar_SetStatusText(wxk_Window* self, const char16_t* text, size_t textLength, int32_t field) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StatusBar_SetStatusWidths(wxk_Window* self, const int32_t* widths, size_t widthsCount) WXK_NOEXCEPT;
@@ -3580,8 +3580,8 @@ WXK_FUNCTION(void) wxk_ToolTip_SetReshow(int64_t delay) WXK_NOEXCEPT;
 // wxToolbook
 
 WXK_FUNCTION(wxk_Window*) wxk_Toolbook_new(wxk_Window* parent, int32_t id, wxk_Point position, wxk_Size size, int64_t style) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_Toolbook_EnablePage_SizeTBool(wxk_Window* self, size_t page, uint8_t enable) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_Toolbook_EnablePage_WindowBool(wxk_Window* self, wxk_Window* page, uint8_t enable) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_Toolbook_EnablePage_SizeTBool(wxk_Window* self, size_t page, uint8_t enable) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_Toolbook_EnablePage_WindowBool(wxk_Window* self, wxk_Window* page, uint8_t enable) WXK_NOEXCEPT;
 
 // wxTopLevelWindow
 
@@ -3714,7 +3714,7 @@ WXK_FUNCTION(uint8_t) wxk_TreeEvent_IsEditCancelled(wxk_Event* self) WXK_NOEXCEP
 
 WXK_FUNCTION(wxk_Window*) wxk_TreeListCtrl_new(wxk_Window* parent, int32_t id, wxk_Point position, wxk_Size size, int64_t style) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_TreeListCtrl_AppendColumn(wxk_Window* self, const char16_t* title, size_t titleLength, int32_t width, int32_t alignment, int32_t flags) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_TreeListCtrl_DeleteColumn(wxk_Window* self, uint32_t column) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_TreeListCtrl_DeleteColumn(wxk_Window* self, uint32_t column) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TreeListCtrl_ClearColumns(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TreeListCtrl_SetColumnWidth(wxk_Window* self, uint32_t column, int32_t width) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_TreeListCtrl_GetColumnWidth(wxk_Window* self, uint32_t column) WXK_NOEXCEPT;
@@ -3767,11 +3767,11 @@ WXK_FUNCTION(uint32_t) wxk_TreeListEvent_GetColumn(wxk_Event* self) WXK_NOEXCEPT
 // wxTreebook
 
 WXK_FUNCTION(wxk_Window*) wxk_Treebook_new(wxk_Window* parent, int32_t id, wxk_Point position, wxk_Size size, int64_t style) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_Treebook_AddSubPage(wxk_Window* self, wxk_Window* page, const char16_t* text, size_t textLength, uint8_t select, int32_t image) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_Treebook_CollapseNode(wxk_Window* self, size_t page) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_Treebook_ExpandNode(wxk_Window* self, size_t page, uint8_t expand) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_Treebook_AddSubPage(wxk_Window* self, wxk_Window* page, const char16_t* text, size_t textLength, uint8_t select, int32_t image) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_Treebook_CollapseNode(wxk_Window* self, size_t page) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_Treebook_ExpandNode(wxk_Window* self, size_t page, uint8_t expand) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_Treebook_GetPageParent(wxk_Window* self, size_t page) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_Treebook_InsertSubPage(wxk_Window* self, size_t index, wxk_Window* page, const char16_t* text, size_t textLength, uint8_t select, int32_t image) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_Treebook_InsertSubPage(wxk_Window* self, size_t index, wxk_Window* page, const char16_t* text, size_t textLength, uint8_t select, int32_t image) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Treebook_IsNodeExpanded(wxk_Window* self, size_t page) WXK_NOEXCEPT;
 
 // wxUIActionSimulator

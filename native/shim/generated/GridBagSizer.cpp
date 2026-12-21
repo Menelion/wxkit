@@ -13,6 +13,30 @@ WXK_FUNCTION(void) wxk_GridBagSizer_Add_IntIntGridPositionGridSpanIntInt(wxk_Siz
 	wxk::Guard([&] { static_cast<wxGridBagSizer*>(wxk::Unwrap(self))->Add(static_cast<int>(width), static_cast<int>(height), wxk::FromGridPosition(position), wxk::FromGridSpan(span), static_cast<int>(flag), static_cast<int>(border)); });
 }
 
+WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemPosition_WindowGridPosition(wxk_Sizer* self, wxk_Window* window, wxk_GridPosition position) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxGridBagSizer*>(wxk::Unwrap(self))->SetItemPosition(static_cast<wxWindow*>(wxk::Unwrap(window)), wxk::FromGridPosition(position))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemPosition_SizerGridPosition(wxk_Sizer* self, wxk_Sizer* sizer, wxk_GridPosition position) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxGridBagSizer*>(wxk::Unwrap(self))->SetItemPosition(static_cast<wxSizer*>(wxk::Unwrap(sizer)), wxk::FromGridPosition(position))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemPosition_SizeTGridPosition(wxk_Sizer* self, size_t index, wxk_GridPosition position) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxGridBagSizer*>(wxk::Unwrap(self))->SetItemPosition(index, wxk::FromGridPosition(position))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemSpan_WindowGridSpan(wxk_Sizer* self, wxk_Window* window, wxk_GridSpan span) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxGridBagSizer*>(wxk::Unwrap(self))->SetItemSpan(static_cast<wxWindow*>(wxk::Unwrap(window)), wxk::FromGridSpan(span))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemSpan_SizerGridSpan(wxk_Sizer* self, wxk_Sizer* sizer, wxk_GridSpan span) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxGridBagSizer*>(wxk::Unwrap(self))->SetItemSpan(static_cast<wxSizer*>(wxk::Unwrap(sizer)), wxk::FromGridSpan(span))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemSpan_SizeTGridSpan(wxk_Sizer* self, size_t index, wxk_GridSpan span) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxGridBagSizer*>(wxk::Unwrap(self))->SetItemSpan(index, wxk::FromGridSpan(span))) ? 1 : 0; });
+}
+
 WXK_FUNCTION(wxk_Sizer*) wxk_GridBagSizer_new(int32_t verticalGap, int32_t horizontalGap) noexcept {
 	return wxk::Guard<wxk_Sizer*>(nullptr, [&] {
 		wxSizer* created = new wxGridBagSizer(static_cast<int>(verticalGap), static_cast<int>(horizontalGap));
@@ -46,30 +70,6 @@ WXK_FUNCTION(wxk_GridSpan) wxk_GridBagSizer_GetItemSpan_Sizer(wxk_Sizer* self, w
 
 WXK_FUNCTION(wxk_GridSpan) wxk_GridBagSizer_GetItemSpan_SizeT(wxk_Sizer* self, size_t index) noexcept {
 	return wxk::Guard<wxk_GridSpan>(wxk_GridSpan{-1, -1}, [&]() -> wxk_GridSpan { return wxk::ToGridSpan(static_cast<wxGridBagSizer*>(wxk::Unwrap(self))->GetItemSpan(index)); });
-}
-
-WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemPosition_WindowGridPosition(wxk_Sizer* self, wxk_Window* window, wxk_GridPosition position) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxGridBagSizer*>(wxk::Unwrap(self))->SetItemPosition(static_cast<wxWindow*>(wxk::Unwrap(window)), wxk::FromGridPosition(position))) ? 1 : 0; });
-}
-
-WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemPosition_SizerGridPosition(wxk_Sizer* self, wxk_Sizer* sizer, wxk_GridPosition position) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxGridBagSizer*>(wxk::Unwrap(self))->SetItemPosition(static_cast<wxSizer*>(wxk::Unwrap(sizer)), wxk::FromGridPosition(position))) ? 1 : 0; });
-}
-
-WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemPosition_SizeTGridPosition(wxk_Sizer* self, size_t index, wxk_GridPosition position) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxGridBagSizer*>(wxk::Unwrap(self))->SetItemPosition(index, wxk::FromGridPosition(position))) ? 1 : 0; });
-}
-
-WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemSpan_WindowGridSpan(wxk_Sizer* self, wxk_Window* window, wxk_GridSpan span) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxGridBagSizer*>(wxk::Unwrap(self))->SetItemSpan(static_cast<wxWindow*>(wxk::Unwrap(window)), wxk::FromGridSpan(span))) ? 1 : 0; });
-}
-
-WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemSpan_SizerGridSpan(wxk_Sizer* self, wxk_Sizer* sizer, wxk_GridSpan span) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxGridBagSizer*>(wxk::Unwrap(self))->SetItemSpan(static_cast<wxSizer*>(wxk::Unwrap(sizer)), wxk::FromGridSpan(span))) ? 1 : 0; });
-}
-
-WXK_FUNCTION(uint8_t) wxk_GridBagSizer_SetItemSpan_SizeTGridSpan(wxk_Sizer* self, size_t index, wxk_GridSpan span) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxGridBagSizer*>(wxk::Unwrap(self))->SetItemSpan(index, wxk::FromGridSpan(span))) ? 1 : 0; });
 }
 
 WXK_FUNCTION(wxk_Size) wxk_GridBagSizer_GetCellSize(wxk_Sizer* self, int32_t row, int32_t column) noexcept {

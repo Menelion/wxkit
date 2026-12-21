@@ -95,15 +95,15 @@ public abstract unsafe class DataViewModel {
 	}
 
 	/// <summary>Tells the controls that an item's values changed.</summary>
-	public bool NotifyItemChanged(DataViewItem item) => WxKitNative.DataViewModelItemChanged(Native, item.Value) != 0;
+	public void NotifyItemChanged(DataViewItem item) => WxKitNative.DataViewModelItemChanged(Native, item.Value);
 
 	/// <summary>Tells the controls that one value of an item changed.</summary>
-	public bool NotifyValueChanged(DataViewItem item, int column) => WxKitNative.DataViewModelValueChanged(Native, item.Value, checked((uint)column)) != 0;
+	public void NotifyValueChanged(DataViewItem item, int column) => WxKitNative.DataViewModelValueChanged(Native, item.Value, checked((uint)column));
 
 	/// <summary>Tells the controls that everything changed, so they ask for all the items again.</summary>
-	public bool NotifyCleared() {
+	public void NotifyCleared() {
 		OnClearing();
-		return WxKitNative.DataViewModelCleared(Native) != 0;
+		WxKitNative.DataViewModelCleared(Native);
 	}
 
 	private protected virtual void OnClearing() {
@@ -139,13 +139,12 @@ public abstract unsafe class DataViewTreeModel : DataViewModel {
 	}
 
 	/// <summary>Tells the controls that an item was added under a parent, or under <see cref="DataViewItem.Root"/>.</summary>
-	public bool NotifyItemAdded(DataViewItem parent, DataViewItem item) => WxKitNative.DataViewModelItemAdded(Native, parent.Value, item.Value) != 0;
+	public void NotifyItemAdded(DataViewItem parent, DataViewItem item) => WxKitNative.DataViewModelItemAdded(Native, parent.Value, item.Value);
 
 	/// <summary>Tells the controls that an item was deleted from under a parent.</summary>
-	public bool NotifyItemDeleted(DataViewItem parent, DataViewItem item) {
-		bool deleted = WxKitNative.DataViewModelItemDeleted(Native, parent.Value, item.Value) != 0;
+	public void NotifyItemDeleted(DataViewItem parent, DataViewItem item) {
+		WxKitNative.DataViewModelItemDeleted(Native, parent.Value, item.Value);
 		OnItemDeleted(parent, item);
-		return deleted;
 	}
 
 	private protected virtual void OnItemDeleted(DataViewItem parent, DataViewItem item) {
@@ -353,18 +352,18 @@ public abstract class DataViewTreeModel<T> : DataViewTreeModel where T : class {
 	public T? ObjectOf(DataViewItem item) => item.IsOk && _items.TryGetValue(item.Value, out T? found) ? found : null;
 
 	/// <summary>Tells the controls that an object was added under a parent, or under the root for null.</summary>
-	public bool NotifyItemAdded(T? parent, T item) {
+	public void NotifyItemAdded(T? parent, T item) {
 		ArgumentNullException.ThrowIfNull(item);
 		DataViewItem parentItem = ItemOf(parent);
 		DataViewItem added = ItemOf(item);
 		Under(parentItem.Value).Add(added.Value);
-		return NotifyItemAdded(parentItem, added);
+		NotifyItemAdded(parentItem, added);
 	}
 
 	/// <summary>Tells the controls that an object was deleted from under a parent, and forgets its id.</summary>
-	public bool NotifyItemDeleted(T? parent, T item) {
+	public void NotifyItemDeleted(T? parent, T item) {
 		ArgumentNullException.ThrowIfNull(item);
-		return NotifyItemDeleted(ItemOf(parent), ItemOf(item));
+		NotifyItemDeleted(ItemOf(parent), ItemOf(item));
 	}
 
 	private protected override void OnItemDeleted(DataViewItem parent, DataViewItem item) {
@@ -374,10 +373,10 @@ public abstract class DataViewTreeModel<T> : DataViewTreeModel where T : class {
 	}
 
 	/// <summary>Tells the controls that an object's values changed.</summary>
-	public bool NotifyItemChanged(T item) => NotifyItemChanged(ItemOf(item));
+	public void NotifyItemChanged(T item) => NotifyItemChanged(ItemOf(item));
 
 	/// <summary>Tells the controls that one value of an object changed.</summary>
-	public bool NotifyValueChanged(T item, int column) => NotifyValueChanged(ItemOf(item), column);
+	public void NotifyValueChanged(T item, int column) => NotifyValueChanged(ItemOf(item), column);
 
 	private protected override void OnClearing() {
 		_ids.Clear();

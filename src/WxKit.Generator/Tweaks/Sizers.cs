@@ -22,6 +22,6 @@ internal static class Sizers {
 		tweaks.ConstantEnumOf("WrapSizerFlags", isFlags: true, "wxEXTEND_LAST_ON_EACH_LINE", "wxREMOVE_LEADING_SPACES", "wxWRAPSIZER_DEFAULT_FLAGS");
 		tweaks.Class("wxWrapSizer", sizer => sizer.ParameterEnum("wxWrapSizer", "flags", "WrapSizerFlags"));
 		// Adding to a grid bag sizer is hand-written, so wxWidgets can't delete a sizer it fails to add.
-		tweaks.Class("wxGridBagSizer", grid => grid.Internal("Add").DiscardUnboundReturns().Ignore("FindItem", "FindItemAtPoint", "FindItemAtPosition", "FindItemWithData"));
+		tweaks.Class("wxGridBagSizer", grid => grid.Internal("Add", "SetItemPosition", "SetItemSpan").DiscardUnboundReturns().Ignore("FindItem", "FindItemAtPoint", "FindItemAtPosition", "FindItemWithData"));
 	}
 }

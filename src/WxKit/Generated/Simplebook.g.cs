@@ -26,9 +26,9 @@ public unsafe partial class Simplebook : BookCtrlBase {
 	public void SetEffectsTimeouts(TimeSpan showTimeout, TimeSpan hideTimeout) => WxKitNative.SimplebookSetEffectsTimeouts(Native, checked((uint)checked((uint)showTimeout.TotalMilliseconds)), checked((uint)checked((uint)hideTimeout.TotalMilliseconds)));
 
 	/// <summary>Add a new page and show it immediately.</summary>
-	public bool ShowNewPage(Window page) {
+	public void ShowNewPage(Window page) {
 		ArgumentNullException.ThrowIfNull(page);
-		return WxKitNative.SimplebookShowNewPage(Native, (WxkWindow*)page.Native) != 0;
+		WxKitNative.SimplebookShowNewPage(Native, (WxkWindow*)page.Native);
 	}
 
 	private static WxkWindow* CreateNative(Window parent, int id, Point? position, Size? size, WindowStyle style) {

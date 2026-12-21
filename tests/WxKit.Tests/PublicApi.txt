@@ -560,23 +560,23 @@ enum WxKit.BitmapType : int
 class WxKit.BookCtrlBase : Control
     IReadOnlyList<Window> Pages { get; }
     Window? CurrentPage { get; }
-    bool AddPage(Window page, string text, bool select = false, int image = -1)
-    bool DeleteAllPages()
-    bool DeletePage(int page)
     bool HasImages { get; }
-    bool InsertPage(int index, Window page, string text, bool select = false, int image = -1)
-    bool RemovePage(int page)
-    bool SetPageImage(int page, int image)
-    bool SetPageText(int page, string text)
     int FindPage(Window page)
     int GetPageImage(int page)
     int HitTest(Point point)
     int ImageCount { get; }
     int SelectedIndex { get; set; }
     string GetPageText(int page)
+    void AddPage(Window page, string text, bool select = false, int image = -1)
     void AdvanceSelection(bool forward = true)
+    void DeleteAllPages()
+    void DeletePage(int page)
+    void InsertPage(int index, Window page, string text, bool select = false, int image = -1)
+    void RemovePage(int page)
     void SetImages(IEnumerable<Bitmap> images)
+    void SetPageImage(int page, int image)
     void SetPageSize(Size size)
+    void SetPageText(int page, string text)
 class WxKit.BookCtrlEventArgs : NotifyEventArgs
     int OldSelectedIndex { get; }
     int SelectedIndex { get; }
@@ -1403,9 +1403,9 @@ class WxKit.DataViewListCtrl : DataViewCtrl
     void SetValue(object? value, int row, int column)
     void UnselectRow(int row)
 abstract class WxKit.DataViewModel
-    bool NotifyCleared()
-    bool NotifyItemChanged(DataViewItem item)
-    bool NotifyValueChanged(DataViewItem item, int column)
+    void NotifyCleared()
+    void NotifyItemChanged(DataViewItem item)
+    void NotifyValueChanged(DataViewItem item, int column)
     void Resort()
 class WxKit.DataViewTreeCtrl : DataViewCtrl
     Bitmap? GetItemExpandedIcon(DataViewItem item)
@@ -1434,8 +1434,6 @@ class WxKit.DataViewTreeCtrl : DataViewCtrl
     void SetItemIcon(DataViewItem item, Bitmap? icon)
     void SetItemText(DataViewItem item, string text)
 abstract class WxKit.DataViewTreeModel : DataViewModel
-    bool NotifyItemAdded(DataViewItem parent, DataViewItem item)
-    bool NotifyItemDeleted(DataViewItem parent, DataViewItem item)
     protected DataViewTreeModel()
     protected abstract DataViewItem GetParent(DataViewItem item)
     protected abstract IEnumerable<DataViewItem> GetChildren(DataViewItem item)
@@ -1447,13 +1445,11 @@ abstract class WxKit.DataViewTreeModel : DataViewModel
     protected virtual bool IsEnabled(DataViewItem item, int column)
     protected virtual bool SetValue(object? value, DataViewItem item, int column)
     protected virtual int Compare(DataViewItem item1, DataViewItem item2, int column, bool ascending)
+    void NotifyItemAdded(DataViewItem parent, DataViewItem item)
+    void NotifyItemDeleted(DataViewItem parent, DataViewItem item)
 abstract class WxKit.DataViewTreeModel`1<T> : DataViewTreeModel
     DataViewItem ItemOf(T? item)
     T? ObjectOf(DataViewItem item)
-    bool NotifyItemAdded(T? parent, T item)
-    bool NotifyItemChanged(T item)
-    bool NotifyItemDeleted(T? parent, T item)
-    bool NotifyValueChanged(T item, int column)
     protected DataViewTreeModel()
     protected DataViewTreeModel(IEqualityComparer<T>? comparer)
     protected abstract IEnumerable<T> GetChildren(T? item)
@@ -1474,6 +1470,10 @@ abstract class WxKit.DataViewTreeModel`1<T> : DataViewTreeModel
     protected virtual bool IsEnabled(T item, int column)
     protected virtual bool SetValue(object? value, T item, int column)
     protected virtual int Compare(T item1, T item2, int column, bool ascending)
+    void NotifyItemAdded(T? parent, T item)
+    void NotifyItemChanged(T item)
+    void NotifyItemDeleted(T? parent, T item)
+    void NotifyValueChanged(T item, int column)
 abstract class WxKit.DataViewVirtualListModel : DataViewModel
     DataViewItem GetItem(int row)
     int Count { get; }
@@ -2745,16 +2745,16 @@ class WxKit.GridBagSizer : FlexGridSizer
     GridSpan GetItemSpan(int index)
     Size EmptyCellSize { get; set; }
     Size GetCellSize(int row, int column)
-    bool Add(Sizer sizer, GridPosition position, GridSpan? span = null, SizerFlags flags = default)
-    bool Add(Window window, GridPosition position, GridSpan? span = null, SizerFlags flags = default)
-    bool AddSpacer(Size size, GridPosition position, GridSpan? span = null, SizerFlags flags = default)
     bool CheckForIntersection(GridPosition position, GridSpan span)
-    bool SetItemPosition(Sizer sizer, GridPosition position)
-    bool SetItemPosition(Window window, GridPosition position)
-    bool SetItemPosition(int index, GridPosition position)
-    bool SetItemSpan(Sizer sizer, GridSpan span)
-    bool SetItemSpan(Window window, GridSpan span)
-    bool SetItemSpan(int index, GridSpan span)
+    void Add(Sizer sizer, GridPosition position, GridSpan? span = null, SizerFlags flags = default)
+    void Add(Window window, GridPosition position, GridSpan? span = null, SizerFlags flags = default)
+    void AddSpacer(Size size, GridPosition position, GridSpan? span = null, SizerFlags flags = default)
+    void SetItemPosition(Sizer sizer, GridPosition position)
+    void SetItemPosition(Window window, GridPosition position)
+    void SetItemPosition(int index, GridPosition position)
+    void SetItemSpan(Sizer sizer, GridSpan span)
+    void SetItemSpan(Window window, GridSpan span)
+    void SetItemSpan(int index, GridSpan span)
 readonly record struct WxKit.GridPosition : IEquatable<GridPosition>
     GridPosition(int Row, int Column)
     bool Equals(GridPosition other)
@@ -3376,13 +3376,7 @@ class WxKit.ListCtrl : Control
     Size ItemSpacing { get; }
     TextCtrl? EditControl { get; }
     TextCtrl? EditLabel(int item)
-    bool Arrange(ListArrangement flag = ListArrangement.Default)
-    bool DeleteAllColumns()
-    bool DeleteAllItems()
-    bool DeleteColumn(int column)
-    bool DeleteItem(int item)
     bool EndEditLabel(bool cancel)
-    bool EnsureVisible(int item)
     bool GetUpdatedAscendingSortIndicator(int column)
     bool HasCheckBoxes { get; set; }
     bool IsAscendingSortIndicator { get; }
@@ -3391,16 +3385,6 @@ class WxKit.ListCtrl : Control
     bool IsItemChecked(int item)
     bool IsVirtual { get; }
     bool IsVisible(int item)
-    bool ScrollList(int dx, int dy)
-    bool SetColumn(int column, ListItem item)
-    bool SetColumnWidth(int column, int width)
-    bool SetItem(ListItem info)
-    bool SetItem(int index, int column, string label, int image = -1)
-    bool SetItemColumnImage(int item, int column, int image)
-    bool SetItemData(int item, long data)
-    bool SetItemImage(int item, int image, int selectedImage = -1)
-    bool SetItemPosition(int item, Point position)
-    bool SetItemState(int item, ListItemState state, ListItemState stateMask)
     bool TryGetItemRect(int item, out Rect rect, ListRect code = ListRect.Bounds)
     bool TryGetSubItemRect(int item, int subItem, out Rect rect, ListRect code = ListRect.Bounds)
     event EventHandler<ListEventArgs>? AllItemsDeleted
@@ -3450,16 +3434,32 @@ class WxKit.ListCtrl : Control
     protected virtual int OnGetItemImage(int item)
     protected virtual string OnGetItemText(int item, int column)
     string GetItemText(int item, int column = 0)
+    void Arrange(ListArrangement flag = ListArrangement.Default)
     void CheckItem(int item, bool check)
     void ClearAll()
+    void DeleteAllColumns()
+    void DeleteAllItems()
+    void DeleteColumn(int column)
+    void DeleteItem(int item)
     void EnableAlternateRowColors(bool enable = true)
     void EnableBellOnNoMatch(bool enable = true)
+    void EnsureVisible(int item)
     void ExtendRulesAndAlternateColor(bool extend = true)
     void RefreshItem(int item)
     void RefreshItems(int itemFrom, int itemTo)
     void RemoveSortIndicator()
+    void ScrollList(int dx, int dy)
+    void SetColumn(int column, ListItem item)
+    void SetColumnWidth(int column, int width)
+    void SetItem(ListItem info)
+    void SetItem(int index, int column, string label, int image = -1)
     void SetItemBackgroundColor(int item, Color? color)
+    void SetItemColumnImage(int item, int column, int image)
+    void SetItemData(int item, long data)
     void SetItemFont(int item, Font font)
+    void SetItemImage(int item, int image, int selectedImage = -1)
+    void SetItemPosition(int item, Point position)
+    void SetItemState(int item, ListItemState state, ListItemState stateMask)
     void SetItemText(int item, string text)
     void SetItemTextColor(int item, Color? color)
     void SetNormalImages(IEnumerable<Bitmap> images)
@@ -4751,11 +4751,11 @@ class WxKit.ShowEventArgs : NativeEventArgs
     bool IsShown { get; }
 class WxKit.Simplebook : BookCtrlBase
     Simplebook(Window parent, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
-    bool ShowNewPage(Window page)
     void SetEffect(ShowEffect effect)
     void SetEffectTimeout(TimeSpan timeout)
     void SetEffects(ShowEffect showEffect, ShowEffect hideEffect)
     void SetEffectsTimeouts(TimeSpan showTimeout, TimeSpan hideTimeout)
+    void ShowNewPage(Window page)
 class WxKit.SingleChoiceDialog : Dialog
     SingleChoiceDialog(Window? parent, string message, string caption, IEnumerable<string> choices, SingleChoiceDialogStyle style = SingleChoiceDialogStyle.Default, Point? position = null)
     SingleChoiceDialogStyle Style { get; set; }
@@ -5290,11 +5290,11 @@ class WxKit.StatusBar : Control
     StatusBar(Window parent, int id = -1, StatusBarStyle style = StatusBarStyle.Default)
     StatusBarFieldStyle GetStatusStyle(int field)
     StatusBarStyle Style { get; set; }
-    bool AddFieldControl(int field, Window window)
     bool TryGetFieldRect(int field, out Rect rect)
     int FieldCount { get; set; }
     int GetStatusWidth(int field)
     string GetStatusText(int field = 0)
+    void AddFieldControl(int field, Window window)
     void PopStatusText(int field = 0)
     void PushStatusText(string text, int field = 0)
     void SetMinHeight(int height)
@@ -9351,10 +9351,10 @@ static class WxKit.ToolTip
 class WxKit.Toolbook : BookCtrlBase
     Toolbook(Window parent, int id = -1, Point? position = null, Size? size = null, ToolbookStyle style = ToolbookStyle.None)
     ToolbookStyle Style { get; set; }
-    bool EnablePage(Window page, bool enable)
-    bool EnablePage(int page, bool enable)
     event EventHandler<BookCtrlEventArgs>? PageChanged
     event EventHandler<BookCtrlEventArgs>? PageChanging
+    void EnablePage(Window page, bool enable)
+    void EnablePage(int page, bool enable)
 [Flags] enum WxKit.ToolbookStyle : long
     AlwaysShowScrollBar = 8388608
     BorderNone = 2097152
@@ -9606,7 +9606,6 @@ class WxKit.TreeListCtrl : Window
     TreeListItem? Selection { get; }
     Window? View { get; }
     bool AreAllChildrenInState(TreeListItem item, CheckBoxState state)
-    bool DeleteColumn(int column)
     bool IsExpanded(TreeListItem item)
     bool IsSelected(TreeListItem item)
     event EventHandler<TreeListEventArgs>? ColumnSorted
@@ -9627,6 +9626,7 @@ class WxKit.TreeListCtrl : Window
     void ClearColumns()
     void Collapse(TreeListItem item)
     void DeleteAllItems()
+    void DeleteColumn(int column)
     void DeleteItem(TreeListItem item)
     void EnsureVisible(TreeListItem item)
     void Expand(TreeListItem item)
@@ -9675,16 +9675,16 @@ readonly record struct WxKit.TreeListItem : IEquatable<TreeListItem>
     static bool op_Inequality(TreeListItem left, TreeListItem right)
 class WxKit.Treebook : BookCtrlBase
     Treebook(Window parent, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
-    bool AddSubPage(Window page, string text, bool select = false, int image = -1)
-    bool CollapseNode(int page)
-    bool ExpandNode(int page, bool expand = true)
-    bool InsertSubPage(int index, Window page, string text, bool select = false, int image = -1)
     bool IsNodeExpanded(int page)
     event EventHandler<BookCtrlEventArgs>? NodeCollapsed
     event EventHandler<BookCtrlEventArgs>? NodeExpanded
     event EventHandler<BookCtrlEventArgs>? PageChanged
     event EventHandler<BookCtrlEventArgs>? PageChanging
     int GetPageParent(int page)
+    void AddSubPage(Window page, string text, bool select = false, int image = -1)
+    void CollapseNode(int page)
+    void ExpandNode(int page, bool expand = true)
+    void InsertSubPage(int index, Window page, string text, bool select = false, int image = -1)
 class WxKit.TwoFingerTapEventArgs : GestureEventArgs
 static class WxKit.UIActionSimulator
     static bool Char(KeyCode key, KeyModifiers modifiers = KeyModifiers.None)

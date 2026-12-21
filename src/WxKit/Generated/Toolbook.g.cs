@@ -32,12 +32,12 @@ public unsafe partial class Toolbook : BookCtrlBase {
 	}
 
 	/// <summary>Enables or disables the specified page.</summary>
-	public bool EnablePage(int page, bool enable) => WxKitNative.ToolbookEnablePageSizeTBool(Native, checked((nuint)page), enable ? (byte)1 : (byte)0) != 0;
+	public void EnablePage(int page, bool enable) => WxKitNative.ToolbookEnablePageSizeTBool(Native, checked((nuint)page), enable ? (byte)1 : (byte)0);
 
 	/// <summary>Enables or disables the specified page.</summary>
-	public bool EnablePage(Window page, bool enable) {
+	public void EnablePage(Window page, bool enable) {
 		ArgumentNullException.ThrowIfNull(page);
-		return WxKitNative.ToolbookEnablePageWindowBool(Native, (WxkWindow*)page.Native, enable ? (byte)1 : (byte)0) != 0;
+		WxKitNative.ToolbookEnablePageWindowBool(Native, (WxkWindow*)page.Native, enable ? (byte)1 : (byte)0);
 	}
 
 	private static WxkWindow* CreateNative(Window parent, int id, Point? position, Size? size, ToolbookStyle style) {

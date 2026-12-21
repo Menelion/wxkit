@@ -397,7 +397,7 @@ public class SideEffectTests {
 		book.AddPage(PageWithButton(book, "One"), "One");
 		book.AddPage(PageWithButton(book, "Two"), "Two");
 		await Focus(frame, outside);
-		Assert.True(book.DeletePage(0));
+		book.DeletePage(0);
 		Assert.Equal(0, book.SelectedIndex);
 		Assert.Equal(outside, Window.FindFocus());
 	});

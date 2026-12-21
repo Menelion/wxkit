@@ -24,7 +24,7 @@ WXK_FUNCTION(void) wxk_Simplebook_SetEffectTimeout(wxk_Window* self, uint32_t ti
 	wxk::Guard([&] { static_cast<wxSimplebook*>(wxk::Unwrap(self))->SetEffectTimeout(timeout); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_Simplebook_ShowNewPage(wxk_Window* self, wxk_Window* page) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxSimplebook*>(wxk::Unwrap(self))->ShowNewPage(static_cast<wxWindow*>(wxk::Unwrap(page)))) ? 1 : 0; });
+WXK_FUNCTION(void) wxk_Simplebook_ShowNewPage(wxk_Window* self, wxk_Window* page) noexcept {
+	wxk::Guard([&] { static_cast<wxSimplebook*>(wxk::Unwrap(self))->ShowNewPage(static_cast<wxWindow*>(wxk::Unwrap(page))); });
 }
 

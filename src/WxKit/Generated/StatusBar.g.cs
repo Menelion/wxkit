@@ -29,9 +29,9 @@ public unsafe partial class StatusBar : Control {
 	}
 
 	/// <summary>Add a control (child of the wxStatusBar) to be shown at the specified field position in the status bar.</summary>
-	public bool AddFieldControl(int field, Window window) {
+	public void AddFieldControl(int field, Window window) {
 		ArgumentNullException.ThrowIfNull(window);
-		return WxKitNative.StatusBarAddFieldControl(Native, field, (WxkWindow*)window.Native) != 0;
+		WxKitNative.StatusBarAddFieldControl(Native, field, (WxkWindow*)window.Native);
 	}
 
 	/// <summary>Returns the style of the n-th field.</summary>

@@ -19,11 +19,11 @@ public unsafe partial class BookCtrlBase : Control {
 	public int ImageCount => WxKitNative.BookCtrlBaseGetImageCount(Native);
 
 	/// <summary>Adds a new page.</summary>
-	public bool AddPage(Window page, string text, bool select = false, int image = -1) {
+	public void AddPage(Window page, string text, bool select = false, int image = -1) {
 		ArgumentNullException.ThrowIfNull(page);
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			return WxKitNative.BookCtrlBaseAddPage(Native, (WxkWindow*)page.Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0, image) != 0;
+			WxKitNative.BookCtrlBaseAddPage(Native, (WxkWindow*)page.Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0, image);
 		}
 	}
 
@@ -31,10 +31,10 @@ public unsafe partial class BookCtrlBase : Control {
 	public void AdvanceSelection(bool forward = true) => WxKitNative.BookCtrlBaseAdvanceSelection(Native, forward ? (byte)1 : (byte)0);
 
 	/// <summary>Deletes all pages.</summary>
-	public bool DeleteAllPages() => WxKitNative.BookCtrlBaseDeleteAllPages(Native) != 0;
+	public void DeleteAllPages() => WxKitNative.BookCtrlBaseDeleteAllPages(Native);
 
 	/// <summary>Deletes the specified page, and the associated window.</summary>
-	public bool DeletePage(int page) => WxKitNative.BookCtrlBaseDeletePage(Native, checked((nuint)page)) != 0;
+	public void DeletePage(int page) => WxKitNative.BookCtrlBaseDeletePage(Native, checked((nuint)page));
 
 	/// <summary>Returns the index of the specified tab window or wxNOT_FOUND if not found.</summary>
 	public int FindPage(Window page) {
@@ -52,16 +52,16 @@ public unsafe partial class BookCtrlBase : Control {
 	public new int HitTest(Point point) => WxKitNative.BookCtrlBaseHitTest(Native, point);
 
 	/// <summary>Inserts a new page at the specified position.</summary>
-	public bool InsertPage(int index, Window page, string text, bool select = false, int image = -1) {
+	public void InsertPage(int index, Window page, string text, bool select = false, int image = -1) {
 		ArgumentNullException.ThrowIfNull(page);
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			return WxKitNative.BookCtrlBaseInsertPage(Native, checked((nuint)index), (WxkWindow*)page.Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0, image) != 0;
+			WxKitNative.BookCtrlBaseInsertPage(Native, checked((nuint)index), (WxkWindow*)page.Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0, image);
 		}
 	}
 
 	/// <summary>Deletes the specified page, without deleting the associated window The window will be hidden, though, so you may need to call Show() after e.g. reparenting it.</summary>
-	public bool RemovePage(int page) => WxKitNative.BookCtrlBaseRemovePage(Native, checked((nuint)page)) != 0;
+	public void RemovePage(int page) => WxKitNative.BookCtrlBaseRemovePage(Native, checked((nuint)page));
 
 	/// <summary>Set the images to use for the items in the control.</summary>
 	public void SetImages(IEnumerable<Bitmap> images) {
@@ -73,16 +73,16 @@ public unsafe partial class BookCtrlBase : Control {
 	}
 
 	/// <summary>Sets the image index for the given page.</summary>
-	public bool SetPageImage(int page, int image) => WxKitNative.BookCtrlBaseSetPageImage(Native, checked((nuint)page), image) != 0;
+	public void SetPageImage(int page, int image) => WxKitNative.BookCtrlBaseSetPageImage(Native, checked((nuint)page), image);
 
 	/// <summary>Sets the width and height of the pages.</summary>
 	public void SetPageSize(Size size) => WxKitNative.BookCtrlBaseSetPageSize(Native, size);
 
 	/// <summary>Sets the text for the given page.</summary>
-	public bool SetPageText(int page, string text) {
+	public void SetPageText(int page, string text) {
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			return WxKitNative.BookCtrlBaseSetPageText(Native, checked((nuint)page), textText, NativeString.Length(text)) != 0;
+			WxKitNative.BookCtrlBaseSetPageText(Native, checked((nuint)page), textText, NativeString.Length(text));
 		}
 	}
 }

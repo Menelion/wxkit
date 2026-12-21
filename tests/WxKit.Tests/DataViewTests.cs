@@ -215,13 +215,13 @@ public class DataViewTests {
 		Assert.Contains(music, model.Opened);
 		Folder blues = new("Blues", []);
 		music.Children.Add(blues);
-		Assert.True(model.NotifyItemAdded(music, blues));
-		Assert.True(model.NotifyItemChanged(blues));
+		model.NotifyItemAdded(music, blues);
+		model.NotifyItemChanged(blues);
 		Assert.Same(music, model.ObjectOf(model.ItemOf(music)));
 		Assert.Equal(DataViewItem.Root, model.ItemOf(null));
 		DataViewItem bluesItem = model.ItemOf(blues);
 		top.Remove(music);
-		Assert.True(model.NotifyItemDeleted(null, music));
+		model.NotifyItemDeleted(null, music);
 		Assert.Null(model.ObjectOf(musicItem));
 		Assert.Null(model.ObjectOf(bluesItem));
 	});
@@ -236,7 +236,7 @@ public class DataViewTests {
 		DataViewItem first = model.ItemOf(tracks[0]);
 		Track renamed = tracks[0] with { Name = "Overture" };
 		tracks[0] = renamed;
-		Assert.True(model.NotifyItemChanged(renamed));
+		model.NotifyItemChanged(renamed);
 		Assert.Equal(first, model.ItemOf(renamed));
 		Assert.Same(renamed, model.ObjectOf(first));
 		Assert.NotEqual(first, model.ItemOf(tracks[1]));

@@ -8,12 +8,12 @@ WXK_FUNCTION(wxk_Window*) wxk_Toolbook_new(wxk_Window* parent, int32_t id, wxk_P
 	});
 }
 
-WXK_FUNCTION(uint8_t) wxk_Toolbook_EnablePage_SizeTBool(wxk_Window* self, size_t page, uint8_t enable) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxToolbook*>(wxk::Unwrap(self))->EnablePage(page, enable != 0)) ? 1 : 0; });
+WXK_FUNCTION(void) wxk_Toolbook_EnablePage_SizeTBool(wxk_Window* self, size_t page, uint8_t enable) noexcept {
+	wxk::Guard([&] { static_cast<wxToolbook*>(wxk::Unwrap(self))->EnablePage(page, enable != 0); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_Toolbook_EnablePage_WindowBool(wxk_Window* self, wxk_Window* page, uint8_t enable) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxToolbook*>(wxk::Unwrap(self))->EnablePage(static_cast<wxWindow*>(wxk::Unwrap(page)), enable != 0)) ? 1 : 0; });
+WXK_FUNCTION(void) wxk_Toolbook_EnablePage_WindowBool(wxk_Window* self, wxk_Window* page, uint8_t enable) noexcept {
+	wxk::Guard([&] { static_cast<wxToolbook*>(wxk::Unwrap(self))->EnablePage(static_cast<wxWindow*>(wxk::Unwrap(page)), enable != 0); });
 }
 
 WXK_FUNCTION(int32_t) wxk_EventType_ToolbookPageChanged(void) noexcept {

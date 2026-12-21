@@ -441,7 +441,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_SetPageImage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte BookCtrlBaseSetPageImage(WxkWindow* self, nuint page, int image);
+	public static partial void BookCtrlBaseSetPageImage(WxkWindow* self, nuint page, int image);
 
 	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_GetPageText")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -449,7 +449,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_SetPageText")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte BookCtrlBaseSetPageText(WxkWindow* self, nuint page, char* text, nuint textLength);
+	public static partial void BookCtrlBaseSetPageText(WxkWindow* self, nuint page, char* text, nuint textLength);
 
 	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_AdvanceSelection")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -461,23 +461,23 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_AddPage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte BookCtrlBaseAddPage(WxkWindow* self, WxkWindow* page, char* text, nuint textLength, byte select, int image);
+	public static partial void BookCtrlBaseAddPage(WxkWindow* self, WxkWindow* page, char* text, nuint textLength, byte select, int image);
 
 	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_DeleteAllPages")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte BookCtrlBaseDeleteAllPages(WxkWindow* self);
+	public static partial void BookCtrlBaseDeleteAllPages(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_DeletePage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte BookCtrlBaseDeletePage(WxkWindow* self, nuint page);
+	public static partial void BookCtrlBaseDeletePage(WxkWindow* self, nuint page);
 
 	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_InsertPage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte BookCtrlBaseInsertPage(WxkWindow* self, nuint index, WxkWindow* page, char* text, nuint textLength, byte select, int image);
+	public static partial void BookCtrlBaseInsertPage(WxkWindow* self, nuint index, WxkWindow* page, char* text, nuint textLength, byte select, int image);
 
 	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_RemovePage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte BookCtrlBaseRemovePage(WxkWindow* self, nuint page);
+	public static partial void BookCtrlBaseRemovePage(WxkWindow* self, nuint page);
 
 	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_SetPageSize")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4103,6 +4103,30 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void GridBagSizerAddIntIntGridPositionGridSpanIntInt(WxkSizer* self, int width, int height, GridPosition position, GridSpan span, int flag, int border);
 
+	[LibraryImport(Library, EntryPoint = "wxk_GridBagSizer_SetItemPosition_WindowGridPosition")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte GridBagSizerSetItemPositionWindowGridPosition(WxkSizer* self, WxkWindow* window, GridPosition position);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GridBagSizer_SetItemPosition_SizerGridPosition")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte GridBagSizerSetItemPositionSizerGridPosition(WxkSizer* self, WxkSizer* sizer, GridPosition position);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GridBagSizer_SetItemPosition_SizeTGridPosition")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte GridBagSizerSetItemPositionSizeTGridPosition(WxkSizer* self, nuint index, GridPosition position);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GridBagSizer_SetItemSpan_WindowGridSpan")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte GridBagSizerSetItemSpanWindowGridSpan(WxkSizer* self, WxkWindow* window, GridSpan span);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GridBagSizer_SetItemSpan_SizerGridSpan")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte GridBagSizerSetItemSpanSizerGridSpan(WxkSizer* self, WxkSizer* sizer, GridSpan span);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GridBagSizer_SetItemSpan_SizeTGridSpan")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte GridBagSizerSetItemSpanSizeTGridSpan(WxkSizer* self, nuint index, GridSpan span);
+
 	[LibraryImport(Library, EntryPoint = "wxk_GridBagSizer_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkSizer* GridBagSizerNew(int verticalGap, int horizontalGap);
@@ -4134,30 +4158,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_GridBagSizer_GetItemSpan_SizeT")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial GridSpan GridBagSizerGetItemSpanSizeT(WxkSizer* self, nuint index);
-
-	[LibraryImport(Library, EntryPoint = "wxk_GridBagSizer_SetItemPosition_WindowGridPosition")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte GridBagSizerSetItemPositionWindowGridPosition(WxkSizer* self, WxkWindow* window, GridPosition position);
-
-	[LibraryImport(Library, EntryPoint = "wxk_GridBagSizer_SetItemPosition_SizerGridPosition")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte GridBagSizerSetItemPositionSizerGridPosition(WxkSizer* self, WxkSizer* sizer, GridPosition position);
-
-	[LibraryImport(Library, EntryPoint = "wxk_GridBagSizer_SetItemPosition_SizeTGridPosition")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte GridBagSizerSetItemPositionSizeTGridPosition(WxkSizer* self, nuint index, GridPosition position);
-
-	[LibraryImport(Library, EntryPoint = "wxk_GridBagSizer_SetItemSpan_WindowGridSpan")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte GridBagSizerSetItemSpanWindowGridSpan(WxkSizer* self, WxkWindow* window, GridSpan span);
-
-	[LibraryImport(Library, EntryPoint = "wxk_GridBagSizer_SetItemSpan_SizerGridSpan")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte GridBagSizerSetItemSpanSizerGridSpan(WxkSizer* self, WxkSizer* sizer, GridSpan span);
-
-	[LibraryImport(Library, EntryPoint = "wxk_GridBagSizer_SetItemSpan_SizeTGridSpan")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte GridBagSizerSetItemSpanSizeTGridSpan(WxkSizer* self, nuint index, GridSpan span);
 
 	[LibraryImport(Library, EntryPoint = "wxk_GridBagSizer_GetCellSize")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4909,7 +4909,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_Arrange")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListCtrlArrange(WxkWindow* self, int flag);
+	public static partial void ListCtrlArrange(WxkWindow* self, int flag);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_ClearAll")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4917,19 +4917,19 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_DeleteAllColumns")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListCtrlDeleteAllColumns(WxkWindow* self);
+	public static partial void ListCtrlDeleteAllColumns(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_DeleteAllItems")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListCtrlDeleteAllItems(WxkWindow* self);
+	public static partial void ListCtrlDeleteAllItems(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_DeleteColumn")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListCtrlDeleteColumn(WxkWindow* self, int column);
+	public static partial void ListCtrlDeleteColumn(WxkWindow* self, int column);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_DeleteItem")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListCtrlDeleteItem(WxkWindow* self, int item);
+	public static partial void ListCtrlDeleteItem(WxkWindow* self, int item);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_EditLabel")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4949,7 +4949,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_EnsureVisible")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListCtrlEnsureVisible(WxkWindow* self, int item);
+	public static partial void ListCtrlEnsureVisible(WxkWindow* self, int item);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_FindItem_IntStringBool")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -5045,15 +5045,15 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_ScrollList")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListCtrlScrollList(WxkWindow* self, int dx, int dy);
+	public static partial void ListCtrlScrollList(WxkWindow* self, int dx, int dy);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_SetColumn")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListCtrlSetColumn(WxkWindow* self, int column, WxkObject* item);
+	public static partial void ListCtrlSetColumn(WxkWindow* self, int column, WxkObject* item);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_SetColumnWidth")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListCtrlSetColumnWidth(WxkWindow* self, int column, int width);
+	public static partial void ListCtrlSetColumnWidth(WxkWindow* self, int column, int width);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_SetNormalImages")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -5069,11 +5069,11 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_SetItem_ListItem")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListCtrlSetItemListItem(WxkWindow* self, WxkObject* info);
+	public static partial void ListCtrlSetItemListItem(WxkWindow* self, WxkObject* info);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_SetItem_IntIntStringInt")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListCtrlSetItemIntIntStringInt(WxkWindow* self, int index, int column, char* label, nuint labelLength, int image);
+	public static partial void ListCtrlSetItemIntIntStringInt(WxkWindow* self, int index, int column, char* label, nuint labelLength, int image);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_SetItemBackgroundColour")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -5081,11 +5081,11 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_SetItemColumnImage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListCtrlSetItemColumnImage(WxkWindow* self, int item, int column, int image);
+	public static partial void ListCtrlSetItemColumnImage(WxkWindow* self, int item, int column, int image);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_SetItemData")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListCtrlSetItemData(WxkWindow* self, int item, long data);
+	public static partial void ListCtrlSetItemData(WxkWindow* self, int item, long data);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_SetItemFont")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -5093,15 +5093,15 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_SetItemImage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListCtrlSetItemImage(WxkWindow* self, int item, int image, int selectedImage);
+	public static partial void ListCtrlSetItemImage(WxkWindow* self, int item, int image, int selectedImage);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_SetItemPosition")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListCtrlSetItemPosition(WxkWindow* self, int item, Point position);
+	public static partial void ListCtrlSetItemPosition(WxkWindow* self, int item, Point position);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_SetItemState")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListCtrlSetItemState(WxkWindow* self, int item, long state, long stateMask);
+	public static partial void ListCtrlSetItemState(WxkWindow* self, int item, long state, long stateMask);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_SetItemText")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -7541,7 +7541,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_Simplebook_ShowNewPage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte SimplebookShowNewPage(WxkWindow* self, WxkWindow* page);
+	public static partial void SimplebookShowNewPage(WxkWindow* self, WxkWindow* page);
 
 	[LibraryImport(Library, EntryPoint = "wxk_SingleChoiceDialog_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -8161,7 +8161,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_StatusBar_AddFieldControl")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte StatusBarAddFieldControl(WxkWindow* self, int field, WxkWindow* window);
+	public static partial void StatusBarAddFieldControl(WxkWindow* self, int field, WxkWindow* window);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StatusBar_SetMinHeight")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -11965,11 +11965,11 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_Toolbook_EnablePage_SizeTBool")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ToolbookEnablePageSizeTBool(WxkWindow* self, nuint page, byte enable);
+	public static partial void ToolbookEnablePageSizeTBool(WxkWindow* self, nuint page, byte enable);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Toolbook_EnablePage_WindowBool")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ToolbookEnablePageWindowBool(WxkWindow* self, WxkWindow* page, byte enable);
+	public static partial void ToolbookEnablePageWindowBool(WxkWindow* self, WxkWindow* page, byte enable);
 
 	[LibraryImport(Library, EntryPoint = "wxk_TopLevelWindow_MSWGetSystemMenu")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -12453,7 +12453,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_TreeListCtrl_DeleteColumn")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte TreeListCtrlDeleteColumn(WxkWindow* self, uint column);
+	public static partial void TreeListCtrlDeleteColumn(WxkWindow* self, uint column);
 
 	[LibraryImport(Library, EntryPoint = "wxk_TreeListCtrl_ClearColumns")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -12641,15 +12641,15 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_Treebook_AddSubPage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte TreebookAddSubPage(WxkWindow* self, WxkWindow* page, char* text, nuint textLength, byte select, int image);
+	public static partial void TreebookAddSubPage(WxkWindow* self, WxkWindow* page, char* text, nuint textLength, byte select, int image);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Treebook_CollapseNode")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte TreebookCollapseNode(WxkWindow* self, nuint page);
+	public static partial void TreebookCollapseNode(WxkWindow* self, nuint page);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Treebook_ExpandNode")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte TreebookExpandNode(WxkWindow* self, nuint page, byte expand);
+	public static partial void TreebookExpandNode(WxkWindow* self, nuint page, byte expand);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Treebook_GetPageParent")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -12657,7 +12657,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_Treebook_InsertSubPage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte TreebookInsertSubPage(WxkWindow* self, nuint index, WxkWindow* page, char* text, nuint textLength, byte select, int image);
+	public static partial void TreebookInsertSubPage(WxkWindow* self, nuint index, WxkWindow* page, char* text, nuint textLength, byte select, int image);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Treebook_IsNodeExpanded")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

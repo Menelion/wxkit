@@ -206,6 +206,10 @@ internal sealed class ClassTweak(string name) {
 	/// <summary>The number of milliseconds that means forever, for the members that take one, which Timeout.InfiniteTimeSpan is.</summary>
 	public Dictionary<(string Member, string Parameter), int> MillisecondsForever { get; } = [];
 
+	public HashSet<string> DiscardedResults { get; } = new(StringComparer.Ordinal);
+
+	public Dictionary<(string Member, string Parameter), string> CheckedIndexes { get; } = [];
+
 	public Dictionary<string, (string First, string Second, string Length, bool IsLength)> Ranges { get; } = [];
 
 	/// <summary>Words of the class's member names respelled, such as Sel as Selection, by whole word.</summary>
@@ -571,6 +575,19 @@ internal sealed class ClassTweak(string name) {
 	/// <param name="isLength">Whether the second parameter is how long the text is, rather than where it ends.</param>
 	public ClassTweak ParameterRange(string member, string first, string second, string length = "LastPosition", bool isLength = false) {
 		Ranges.Add(member, (first, second, length, isLength));
+		return this;
+	}
+
+	/// <summary>Makes members return nothing, whose bool says only that an index was wrong, or that the call was.</summary>
+	public ClassTweak DiscardResult(params string[] members) {
+		DiscardedResults.UnionWith(members);
+		return this;
+	}
+
+	/// <summary>Throws for an index that isn't less than a count, where wxWidgets would do nothing and not say so.</summary>
+	/// <param name="count">The managed member with the count.</param>
+	public ClassTweak CheckIndex(string member, string parameter, string count) {
+		CheckedIndexes.Add((member, parameter), count);
 		return this;
 	}
 

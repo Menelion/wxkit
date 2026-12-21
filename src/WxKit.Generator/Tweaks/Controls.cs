@@ -112,6 +112,11 @@ internal static class Controls {
 		// The adaptor, which the control deletes, is hand-written, as is naming the buttons, which read as symbols.
 		tweaks.Class("wxAddRemoveCtrl").Ignore("SetAdaptor", "SetButtonsToolTips").Summary("wxAddRemoveCtrl", "Creates the control, which has its buttons once SetItemsControl gives it the control that shows the items.");
 		tweaks.Class("wxStaticBitmap", bitmap => bitmap.ParameterName("wxStaticBitmap", "label", "bitmap").NullableParameter("wxStaticBitmap", "label"));
+		tweaks.Class("wxBookCtrlBase").DiscardResult("AddPage", "DeleteAllPages", "DeletePage", "InsertPage", "RemovePage", "SetPageImage", "SetPageText");
+		tweaks.Class("wxTreebook").DiscardResult("AddSubPage", "InsertSubPage", "CollapseNode", "ExpandNode");
+		tweaks.Class("wxToolbook").DiscardResult("EnablePage");
+		tweaks.Class("wxSimplebook").DiscardResult("ShowNewPage");
+		tweaks.Class("wxStatusBar").DiscardResult("AddFieldControl");
 		tweaks.Class("wxTreebook", book => book.ParameterName("AddSubPage", "bSelect", "select").ParameterName("InsertSubPage", "bSelect", "select"));
 		tweaks.Class("wxInfoBar", bar => bar
 			.ParameterName("AddButton", "btnid", "buttonId")

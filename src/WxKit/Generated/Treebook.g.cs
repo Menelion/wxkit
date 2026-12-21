@@ -38,29 +38,29 @@ public unsafe partial class Treebook : BookCtrlBase {
 	}
 
 	/// <summary>Adds a new child-page to the last top-level page.</summary>
-	public bool AddSubPage(Window page, string text, bool select = false, int image = -1) {
+	public void AddSubPage(Window page, string text, bool select = false, int image = -1) {
 		ArgumentNullException.ThrowIfNull(page);
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			return WxKitNative.TreebookAddSubPage(Native, (WxkWindow*)page.Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0, image) != 0;
+			WxKitNative.TreebookAddSubPage(Native, (WxkWindow*)page.Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0, image);
 		}
 	}
 
 	/// <summary>Shortcut for ExpandNode( pageId, false ).</summary>
-	public bool CollapseNode(int page) => WxKitNative.TreebookCollapseNode(Native, checked((nuint)page)) != 0;
+	public void CollapseNode(int page) => WxKitNative.TreebookCollapseNode(Native, checked((nuint)page));
 
 	/// <summary>Expands (collapses) the pageId node.</summary>
-	public bool ExpandNode(int page, bool expand = true) => WxKitNative.TreebookExpandNode(Native, checked((nuint)page), expand ? (byte)1 : (byte)0) != 0;
+	public void ExpandNode(int page, bool expand = true) => WxKitNative.TreebookExpandNode(Native, checked((nuint)page), expand ? (byte)1 : (byte)0);
 
 	/// <summary>Returns the parent page of the given one or wxNOT_FOUND if this is a top-level page.</summary>
 	public int GetPageParent(int page) => WxKitNative.TreebookGetPageParent(Native, checked((nuint)page));
 
 	/// <summary>Inserts a sub page under the specified page.</summary>
-	public bool InsertSubPage(int index, Window page, string text, bool select = false, int image = -1) {
+	public void InsertSubPage(int index, Window page, string text, bool select = false, int image = -1) {
 		ArgumentNullException.ThrowIfNull(page);
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			return WxKitNative.TreebookInsertSubPage(Native, checked((nuint)index), (WxkWindow*)page.Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0, image) != 0;
+			WxKitNative.TreebookInsertSubPage(Native, checked((nuint)index), (WxkWindow*)page.Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0, image);
 		}
 	}
 

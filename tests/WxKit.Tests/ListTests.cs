@@ -10,7 +10,7 @@ public class ListTests {
 		int fitted = list.GetColumnWidth(1);
 		Assert.True(fitted > 80, $"The heading's column is {fitted} pixels wide.");
 		list.InsertItem(0, "an item rather longer than eighty pixels");
-		Assert.True(list.SetColumnWidth(0, ListColumnWidth.AutoSize));
+		list.SetColumnWidth(0, ListColumnWidth.AutoSize);
 		Assert.True(list.GetColumnWidth(0) > 80, $"The item's column is {list.GetColumnWidth(0)} pixels wide.");
 		if (OperatingSystem.IsWindows()) Assert.True(list.GetColumnWidth(0) + list.GetColumnWidth(1) >= list.ClientSize.Width - 1, $"The columns are {list.GetColumnWidth(0)} and {list.GetColumnWidth(1)} pixels wide in {list.ClientSize.Width}.");
 	});
@@ -19,6 +19,19 @@ public class ListTests {
 	public Task FindsTheItemAtAPoint() => Gui.WithFrame(frame => {
 		ListBox list = new(frame, ["one", "two"]);
 		Assert.Equal(-1, list.HitTest(new Point(-5, -5)));
+	});
+
+	[Fact]
+	public Task ThrowsForAnItemOrAColumnThatIsNotThere() => Gui.WithFrame(frame => {
+		ListView list = new(frame);
+		list.AppendColumn("Name");
+		list.InsertItem(0, "one");
+		Assert.Throws<ArgumentOutOfRangeException>("item", () => list.DeleteItem(1));
+		Assert.Throws<ArgumentOutOfRangeException>("item", () => list.EnsureVisible(-1));
+		Assert.Throws<ArgumentOutOfRangeException>("column", () => list.DeleteColumn(1));
+		list.DeleteItem(0);
+		list.DeleteColumn(0);
+		Assert.Empty(list.Columns);
 	});
 
 	[Fact]
@@ -48,7 +61,7 @@ public class ListTests {
 		}
 		Assert.Null(list.GetItem(99));
 		Assert.Throws<ArgumentOutOfRangeException>(() => list.Columns[99]);
-		Assert.True(list.SetItemData(1, 42));
+		list.SetItemData(1, 42);
 		Assert.Equal(42, list.GetItemData(1));
 		Assert.Equal(1, list.FindItem(-1, 42));
 	});
@@ -145,6 +158,6 @@ public class ListTests {
 		list.SetNormalImages([icon]);
 		list.InsertColumn(0, "Name");
 		Assert.Equal(0, list.InsertItem(0, "readme.md", 0));
-		Assert.True(list.SetItemImage(0, 0));
+		list.SetItemImage(0, 0);
 	});
 }

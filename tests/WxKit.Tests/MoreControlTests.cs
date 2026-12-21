@@ -93,14 +93,14 @@ public class MoreControlTests {
 	[Fact]
 	public Task AddsPagesToEachBook() => Gui.WithFrame(frame => {
 		foreach (BookCtrlBase book in (BookCtrlBase[])[new Listbook(frame), new Choicebook(frame), new Simplebook(frame), new Treebook(frame)]) {
-			Assert.True(book.AddPage(new Panel(book), "First"));
-			Assert.True(book.AddPage(new Panel(book), "Second", select: true));
+			book.AddPage(new Panel(book), "First");
+			book.AddPage(new Panel(book), "Second", select: true);
 			Assert.Equal(2, book.Pages.Count);
 			Assert.Equal(1, book.SelectedIndex);
 		}
 		Treebook tree = new(frame);
 		tree.AddPage(new Panel(tree), "Settings");
-		Assert.True(tree.AddSubPage(new Panel(tree), "Display"));
+		tree.AddSubPage(new Panel(tree), "Display");
 		Assert.Equal(0, tree.GetPageParent(1));
 	});
 
