@@ -213,14 +213,18 @@ public static unsafe class PrintPreview {
 
 // Each runs the event loop, which would free it in the middle if it were collected.
 public unsafe partial class Printer {
-	/// <summary>Starts the printing process.</summary>
+	/// <summary>Prints a printout. Returns whether it was printed, rather than canceled by the user. Wraps Print.</summary>
+	/// <param name="parent">The window the dialogs belong to.</param>
+	/// <param name="printout">What to print, which stays the application's to dispose.</param>
+	/// <param name="prompt">Whether to show the print dialog first.</param>
+	/// <exception cref="InvalidOperationException">The printout couldn't be printed, such as when there is no printer.</exception>
 	public bool Print(Window parent, Printout printout, bool prompt = true) {
 		ArgumentNullException.ThrowIfNull(parent);
 		ArgumentNullException.ThrowIfNull(printout);
-		bool printed = WxKitNative.PrinterPrint(Native, parent.Native, printout.Native, prompt ? (byte)1 : (byte)0) != 0;
+		int result = WxKitNative.PrinterTryPrint(Native, parent.Native, printout.Native, prompt ? (byte)1 : (byte)0);
 		GC.KeepAlive(printout);
 		GC.KeepAlive(this);
-		return printed;
+		return result >= 0 ? result != 0 : throw new InvalidOperationException($"'{printout.Title}' could not be printed.");
 	}
 }
 

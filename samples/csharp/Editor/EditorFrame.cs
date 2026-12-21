@@ -382,9 +382,9 @@ internal sealed class EditorFrame : Frame {
 		using PrintDialogData data = new() { PrintData = _printData };
 		using Printer printer = new(data);
 		using TextPrintout printout = CreatePrintout();
-		if (printer.Print(this, printout)) {
-			_printData = printer.PrintDialogData?.PrintData ?? _printData;
-		} else if (Printer.LastError == PrinterError.Error) {
+		try {
+			if (printer.Print(this, printout)) _printData = printer.PrintDialogData?.PrintData ?? _printData;
+		} catch (InvalidOperationException) {
 			MessageBox.Show($"{AppName} could not print {DocumentName}.", AppName, MessageDialogStyle.Ok | MessageDialogStyle.IconError, this);
 		}
 	}

@@ -8,10 +8,6 @@ WXK_FUNCTION(wxk_Object*) wxk_Printer_new(wxk_Object* data) noexcept {
 	});
 }
 
-WXK_FUNCTION(uint8_t) wxk_Printer_Print(wxk_Object* self, wxk_Window* parent, wxk_Object* printout, uint8_t prompt) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxPrinter*>(wxk::Unwrap(self))->Print(static_cast<wxWindow*>(wxk::Unwrap(parent)), static_cast<wxPrintout*>(wxk::Unwrap(printout)), prompt != 0)) ? 1 : 0; });
-}
-
 WXK_FUNCTION(void) wxk_Printer_ReportError(wxk_Object* self, wxk_Window* parent, wxk_Object* printout, const char16_t* message, size_t messageLength) noexcept {
 	wxk::Guard([&] { static_cast<wxPrinter*>(wxk::Unwrap(self))->ReportError(static_cast<wxWindow*>(wxk::Unwrap(parent)), static_cast<wxPrintout*>(wxk::Unwrap(printout)), wxk::FromUtf16(message, messageLength)); });
 }
@@ -22,9 +18,5 @@ WXK_FUNCTION(uint8_t) wxk_Printer_GetAbort(wxk_Object* self) noexcept {
 
 WXK_FUNCTION(wxk_Object*) wxk_Printer_GetPrintDialogData(wxk_Object* self) noexcept {
 	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxPrintDialogData>(static_cast<wxPrinter*>(wxk::Unwrap(self))->GetPrintDialogData()); });
-}
-
-WXK_FUNCTION(int32_t) wxk_Printer_GetLastError(void) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(wxPrinter::GetLastError()); });
 }
 

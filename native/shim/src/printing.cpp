@@ -1,6 +1,27 @@
 #include "shim.h"
 
 #include <wx/print.h>
+#include <wx/prntbase.h>
+
+namespace {
+
+// Print leaves the last error as it was when a dialog is canceled or there's no printer.
+constexpr auto unset = static_cast<wxPrinterError>(-1);
+
+struct LastError : wxPrinterBase {
+	static void Unset() { sm_lastError = unset; }
+};
+
+} // namespace
+
+WXK_FUNCTION(int32_t) wxk_Printer_TryPrint(wxk_Object* printer, wxk_Window* parent, wxk_Object* printout, uint8_t prompt) noexcept {
+	return wxk::Guard<int32_t>(-1, [&]() -> int32_t {
+		LastError::Unset();
+		if (static_cast<wxPrinter*>(wxk::Unwrap(printer))->Print(wxk::Unwrap(parent), static_cast<wxPrintout*>(wxk::Unwrap(printout)), prompt != 0)) return 1;
+		const wxPrinterError error = wxPrinter::GetLastError();
+		return error == wxPRINTER_CANCELLED || (error == unset && prompt != 0) ? 0 : -1;
+	});
+}
 
 WXK_FUNCTION(wxk_Window*) wxk_PrintPreview_Show(wxk_Object* printout, wxk_Object* printoutForPrinting, wxk_Object* data, wxk_Window* parent, const char16_t* title, size_t titleLength, wxk_Size size) noexcept {
 	return wxk::Guard<wxk_Window*>(nullptr, [&]() -> wxk_Window* {

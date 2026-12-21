@@ -2076,11 +2076,9 @@ WXK_FUNCTION(void) wxk_PrintDialogData_SetMaxPageRanges(wxk_Object* self, int32_
 // wxPrinter
 
 WXK_FUNCTION(wxk_Object*) wxk_Printer_new(wxk_Object* data) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_Printer_Print(wxk_Object* self, wxk_Window* parent, wxk_Object* printout, uint8_t prompt) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Printer_ReportError(wxk_Object* self, wxk_Window* parent, wxk_Object* printout, const char16_t* message, size_t messageLength) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Printer_GetAbort(wxk_Object* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Object*) wxk_Printer_GetPrintDialogData(wxk_Object* self) WXK_NOEXCEPT;
-WXK_FUNCTION(int32_t) wxk_Printer_GetLastError(void) WXK_NOEXCEPT;
 
 // wxPrintout
 

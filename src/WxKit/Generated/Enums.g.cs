@@ -2115,16 +2115,6 @@ public enum PrintQuality {
 	High = -1,
 }
 
-/// <summary>Wraps wxPrinterError.</summary>
-public enum PrinterError {
-	/// <summary>Wraps wxPRINTER_NO_ERROR.</summary>
-	None = 0,
-	/// <summary>Wraps wxPRINTER_CANCELLED.</summary>
-	Canceled = 1,
-	/// <summary>Wraps wxPRINTER_ERROR.</summary>
-	Error = 2,
-}
-
 /// <summary>Wraps wxPD_*.</summary>
 [Flags]
 public enum ProgressDialogStyle {

@@ -276,13 +276,14 @@ type EditorFrame() as this =
         use data = new PrintDialogData(PrintData = printData)
         use printer = new Printer(data)
         use printout = createPrintout ()
-        if printer.Print(this, printout) then
-            printData <-
-                printer.PrintDialogData
-                |> Option.ofObj
-                |> Option.bind (fun data -> Option.ofObj data.PrintData)
-                |> Option.defaultValue printData
-        elif Printer.LastError = PrinterError.Error then
+        try
+            if printer.Print(this, printout) then
+                printData <-
+                    printer.PrintDialogData
+                    |> Option.ofObj
+                    |> Option.bind (fun data -> Option.ofObj data.PrintData)
+                    |> Option.defaultValue printData
+        with :? InvalidOperationException ->
             message $"{AppName} could not print {documentName ()}." MessageDialogStyle.IconError this
 
     let chooseFont () =

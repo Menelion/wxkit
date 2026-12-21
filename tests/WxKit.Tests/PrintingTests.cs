@@ -86,7 +86,7 @@ public class PrintingTests {
 	});
 
 	[MethodImpl(MethodImplOptions.NoInlining)]
-	private static void Print(EmptyDocument document, Frame frame) => Assert.False(MakePrinter(document).Print(frame, document, prompt: false));
+	private static void Print(EmptyDocument document, Frame frame) => Assert.Throws<InvalidOperationException>(() => MakePrinter(document).Print(frame, document, prompt: false));
 
 	[MethodImpl(MethodImplOptions.NoInlining)]
 	private static Printer MakePrinter(EmptyDocument document) {

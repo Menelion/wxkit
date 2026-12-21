@@ -4304,12 +4304,7 @@ class WxKit.Printer : NativeObject
     Printer(PrintDialogData? data = null)
     bool IsAborted { get; }
     bool Print(Window parent, Printout printout, bool prompt = true)
-    static PrinterError LastError { get; }
     void ReportError(Window parent, Printout printout, string message)
-enum WxKit.PrinterError : int
-    Canceled = 1
-    Error = 2
-    None = 0
 abstract class WxKit.Printout : NativeObject
     Rect GetLogicalPageMarginsRect(PageSetupDialogData pageSetupData)
     Rect LogicalPageRect { get; }

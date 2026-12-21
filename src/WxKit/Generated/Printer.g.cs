@@ -16,14 +16,6 @@ public unsafe partial class Printer : NativeObject {
 	/// <summary>Returns true if the user has aborted the print job.</summary>
 	public bool IsAborted => WxKitNative.PrinterGetAbort(Native) != 0;
 
-	/// <summary>Return last error.</summary>
-	public static PrinterError LastError {
-		get {
-			Application.VerifyAccess();
-			return (PrinterError)WxKitNative.PrinterGetLastError();
-		}
-	}
-
 	/// <summary>Returns the print data associated with the printer object.</summary>
 	public PrintDialogData? PrintDialogData => global::WxKit.PrintDialogData.Take(WxKitNative.PrinterGetPrintDialogData(Native));
 

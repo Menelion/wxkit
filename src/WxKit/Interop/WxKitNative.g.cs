@@ -6631,10 +6631,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkObject* PrinterNew(WxkObject* data);
 
-	[LibraryImport(Library, EntryPoint = "wxk_Printer_Print")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte PrinterPrint(WxkObject* self, WxkWindow* parent, WxkObject* printout, byte prompt);
-
 	[LibraryImport(Library, EntryPoint = "wxk_Printer_ReportError")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void PrinterReportError(WxkObject* self, WxkWindow* parent, WxkObject* printout, char* message, nuint messageLength);
@@ -6646,10 +6642,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_Printer_GetPrintDialogData")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkObject* PrinterGetPrintDialogData(WxkObject* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_Printer_GetLastError")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int PrinterGetLastError();
 
 	[LibraryImport(Library, EntryPoint = "wxk_Printout_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

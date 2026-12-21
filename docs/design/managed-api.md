@@ -193,7 +193,7 @@ A `TaskBarIcon` shows an icon in the Windows notification area, the macOS menu b
 
 A document prints from a class derived from `Printout`. Its `GetPageInfo` returns the pages, such as `PageRange.All(pageCount)`, and its `OnPrintPage(int page, DC dc)` draws a page and returns true. The DC is lent to `OnPrintPage` until it returns, after which using it throws `ObjectDisposedException`. wxWidgets's `OnBeginDocument` and `OnEndDocument` run around a printout's own overrides.
 
-`Printer.Print(parent, printout)` prints, showing the print dialog first unless `prompt` is false. `PrintPreview.Show` shows a preview in a frame of its own, from one printout to show and, for its Print button, a second of the same document. `PrintDialog` and `PageSetupDialog` show the dialogs on their own, and `PrintData`, `PrintDialogData`, and `PageSetupDialogData` are copied like values. A printout the application prints is the application's to dispose. One given to a preview belongs to the preview, which deletes it when it closes, after which its `IsDisposed` is true.
+`Printer.Print(parent, printout)` prints, showing the print dialog first unless `prompt` is false. It returns false when the user cancels, and throws `InvalidOperationException` when it can't print. `PrintPreview.Show` shows a preview in a frame of its own, from one printout to show and, for its Print button, a second of the same document. `PrintDialog` and `PageSetupDialog` show the dialogs on their own, and `PrintData`, `PrintDialogData`, and `PageSetupDialogData` are copied like values. A printout the application prints is the application's to dispose. One given to a preview belongs to the preview, which deletes it when it closes, after which its `IsDisposed` is true.
 
 ## Dropped files
 

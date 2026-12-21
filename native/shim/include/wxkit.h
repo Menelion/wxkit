@@ -435,6 +435,8 @@ WXK_FUNCTION(wxk_Window*) wxk_HyperlinkCtrl_Create(wxk_Window* parent, int32_t i
 // In millimeters.
 WXK_FUNCTION(wxk_Size) wxk_PrintData_GetPaperSize(wxk_Object* data) WXK_NOEXCEPT;
 
+// 1 when it printed, 0 when the user canceled, and -1 when it failed.
+WXK_FUNCTION(int32_t) wxk_Printer_TryPrint(wxk_Object* printer, wxk_Window* parent, wxk_Object* printout, uint8_t prompt) WXK_NOEXCEPT;
 // Takes the printouts, which the preview deletes. Null when it could not be made.
 WXK_FUNCTION(wxk_Window*) wxk_PrintPreview_Show(wxk_Object* printout, wxk_Object* printoutForPrinting, wxk_Object* data, wxk_Window* parent, const char16_t* title, size_t titleLength, wxk_Size size) WXK_NOEXCEPT;
 

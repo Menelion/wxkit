@@ -18,7 +18,10 @@ internal static class Printing {
 		// The interface headers leave out these getters.
 		tweaks.Class("wxPrintDialogData").Internal("EnablePrintToFile", "EnableSelection", "EnableCurrentPage", "EnablePageNumbers", "EnableHelp");
 		tweaks.Class("wxPrintDialogData").Internal("GetAllPages", "SetAllPages", "GetSelection", "SetSelection", "GetCurrentPage", "SetCurrentPage").Ignore("GetSpecifiedPages");
-		foreach (string owned in (string[])["wxPrinter", "wxPrintDialog", "wxPageSetupDialog"]) tweaks.Class(owned, value => value.Owned().Internal(owned == "wxPrinter" ? "Print" : "ShowModal"));
+		tweaks.Class("wxPrinter", value => value.Owned());
+		foreach (string owned in (string[])["wxPrintDialog", "wxPageSetupDialog"]) tweaks.Class(owned, value => value.Owned().Internal("ShowModal"));
+		// wxWidgets leaves the last printing's error there when it gives up early, so WxKit's Print is a shim function.
+		tweaks.Class("wxPrinter").Ignore("Print", "GetLastError");
 		// The base starts each copy's document before OnBeginDocument and ends it after OnEndDocument.
 		tweaks.Class("wxPrintout", printout => printout
 			.Property("PageSizeInMillimeters", "GetPageSizeMM")

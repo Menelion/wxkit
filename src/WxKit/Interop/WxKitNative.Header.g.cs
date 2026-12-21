@@ -490,6 +490,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial Size PrintDataGetPaperSize(WxkObject* data);
 
+	[LibraryImport(Library, EntryPoint = "wxk_Printer_TryPrint")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int PrinterTryPrint(WxkObject* printer, WxkWindow* parent, WxkObject* printout, byte prompt);
+
 	[LibraryImport(Library, EntryPoint = "wxk_PrintPreview_Show")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* PrintPreviewShow(WxkObject* printout, WxkObject* printoutForPrinting, WxkObject* data, WxkWindow* parent, char* title, nuint titleLength, Size size);
