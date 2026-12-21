@@ -115,7 +115,7 @@ public class DestroyedObjectTests {
 	public Task AToolBarOwnsADropDownMenu() => Gui.WithFrame(frame => {
 		using Bitmap picture = new(16, 16);
 		ToolBar toolBar = new(frame);
-		toolBar.AddTool(StandardId.Open, "Open", picture, kind: DropDown);
+		toolBar.AddTool("Open", picture, kind: DropDown, id: StandardId.Open);
 		Menu menu = new();
 		menu.Append(StandardId.Any, "Item");
 		Assert.True(toolBar.SetDropdownMenu(StandardId.Open, menu));

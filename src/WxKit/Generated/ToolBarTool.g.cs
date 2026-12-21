@@ -12,9 +12,6 @@ public unsafe partial class ToolBarTool {
 	/// <summary>The control the tool is, or null when it is a button or a separator.</summary>
 	public Control? Control => ObjectRegistry.Wrap<Control>(WxKitNative.ToolBarToolBaseGetControl(Native));
 
-	/// <summary>The bitmap shown while the tool is disabled, or null for one made from its bitmap.</summary>
-	public Bitmap? DisabledBitmap => global::WxKit.Bitmap.Take(WxKitNative.ToolBarToolBaseGetDisabledBitmap(Native));
-
 	/// <summary>The tool's id, which its events and the toolbar's members that find a tool take.</summary>
 	public int Id => WxKitNative.ToolBarToolBaseGetId(Native);
 
@@ -35,7 +32,4 @@ public unsafe partial class ToolBarTool {
 
 	/// <summary>The tool's label, shown below or beside its bitmap when the toolbar shows text.</summary>
 	public string Label => NativeString.Take(WxKitNative.ToolBarToolBaseGetLabel(Native));
-
-	/// <summary>The tool's bitmap.</summary>
-	public Bitmap? NormalBitmap => global::WxKit.Bitmap.Take(WxKitNative.ToolBarToolBaseGetNormalBitmap(Native));
 }

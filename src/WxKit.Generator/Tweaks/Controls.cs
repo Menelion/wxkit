@@ -118,22 +118,22 @@ internal static class Controls {
 			.ParameterEnum("wxTextValidator", "style", "wxTextValidatorStyle")
 			.ParameterEnum("SetStyle", "style", "wxTextValidatorStyle")
 			.ParameterEnum("GetStyle", "return", "wxTextValidatorStyle"));
-		// Deleting tools is hand-written, to mark their objects destroyed. A tool's own setters don't
+		// Adding and deleting tools is hand-written, to take the label first and to mark deleted tools' objects destroyed. A tool's own setters don't
 		// change what the toolbar shows, so its state goes through the toolbar's members.
 		// EVT_MENU repeats EVT_TOOL, and a Menu event would hide the Menu class.
 		tweaks.Class("wxToolBar", toolBar => toolBar
-			.IgnoreEvent("EVT_MENU")
+			.IgnoreEvent("EVT_MENU", "EVT_TOOL")
 			.Ignore("OnLeftClick", "OnMouseEnter")
-			.Internal("DeleteTool", "DeleteToolByPos", "ClearTools", "SetDropdownMenu")
+			.Internal("DeleteTool", "DeleteToolByPos", "ClearTools", "SetDropdownMenu", "InsertTool", "GetToolsCount", "GetToolByPos", "SetToolNormalBitmap", "SetToolDisabledBitmap")
 			.Internal("GetToolEnabled", "EnableTool", "GetToolState", "ToggleTool", "GetToolShortHelp", "SetToolShortHelp", "GetToolLongHelp", "SetToolLongHelp")
-			.Ignore("CreateTool", "CreateSeparator", "RemoveTool", "GetToolClientData", "SetToolClientData")
-			.Rename("GetToolByPos", "GetToolByPosition")
-			.Rename("GetToolPos", "GetToolPosition"));
+			.Ignore("CreateTool", "CreateSeparator", "RemoveTool", "GetToolClientData", "SetToolClientData", "AddTool", "AddCheckTool", "AddRadioTool", "GetToolPos"));
+		tweaks.EventType("wxEVT_TOOL", "wxCommandEvent");
+		tweaks.HandwrittenEvent("wxEVT_TOOL", "wxToolBar", "ToolClicked");
 		tweaks.Class("wxToolBarToolBase", tool => tool
 			.Named("ToolBarTool")
 			.NoConstructors()
 			.Only("GetId", "GetControl", "GetKind", "GetLabel", "GetNormalBitmap", "GetDisabledBitmap", "IsButton", "IsControl", "IsSeparator", "IsStretchableSpace", "CanBeToggled", "GetToolBar")
-			.Internal("GetToolBar"));
+			.Internal("GetToolBar", "GetNormalBitmap", "GetDisabledBitmap"));
 		// On macOS it can be a wxButtonToolBar, which isn't a wxToolBar.
 		tweaks.Class("wxToolbook").Ignore("GetToolBar");
 		tweaks.Class("wxDatePickerCtrl", picker => picker

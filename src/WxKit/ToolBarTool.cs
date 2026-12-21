@@ -1,3 +1,5 @@
+using System.Collections.ObjectModel;
+using System.Diagnostics.CodeAnalysis;
 using WxKit.Interop;
 
 namespace WxKit;
@@ -7,6 +9,7 @@ namespace WxKit;
 public sealed unsafe partial class ToolBarTool {
 	private readonly ToolBar _toolBar;
 	private WxkToolBarTool* _native;
+	private EventHandler<CommandEventArgs>? _click;
 
 	internal ToolBarTool(ToolBar toolBar, WxkToolBarTool* native) {
 		_toolBar = toolBar;
@@ -61,6 +64,44 @@ public sealed unsafe partial class ToolBarTool {
 		}
 	}
 
+	/// <summary>The tool's bitmap. Wraps GetNormalBitmap and SetToolNormalBitmap.</summary>
+	public Bitmap? NormalBitmap {
+		get => Bitmap.Take(WxKitNative.ToolBarToolBaseGetNormalBitmap(Native));
+		[param: DisallowNull]
+		set {
+			ArgumentNullException.ThrowIfNull(value);
+			WxKitNative.ToolBarSetToolNormalBitmap(ToolBarNative, Id, value.Native);
+		}
+	}
+
+	/// <summary>The bitmap shown while the tool is disabled, or null for one made from its bitmap. Wraps GetDisabledBitmap and SetToolDisabledBitmap.</summary>
+	public Bitmap? DisabledBitmap {
+		get => Bitmap.Take(WxKitNative.ToolBarToolBaseGetDisabledBitmap(Native));
+		set => WxKitNative.ToolBarSetToolDisabledBitmap(ToolBarNative, Id, value is null ? null : value.Native);
+	}
+
+	/// <summary>
+	/// Raised when the user clicks the tool, or presses it with the keyboard. For a check or radio
+	/// tool, <see cref="IsToggled"/> is its new state. The toolbar's
+	/// <see cref="ToolBar.ToolClicked"/> is raised after it. Wraps wxEVT_TOOL.
+	/// </summary>
+	public event EventHandler<CommandEventArgs>? Click {
+		add {
+			ToolBar.BindToolClicks();
+			_click += value;
+		}
+		remove {
+			Application.VerifyAccess();
+			_click -= value;
+		}
+	}
+
+	internal bool RaiseClick(CommandEventArgs e) {
+		if (_click is not EventHandler<CommandEventArgs> click) return false;
+		click(this, e);
+		return true;
+	}
+
 	private WxkWindow* ToolBarNative {
 		get {
 			_ = Native;
@@ -74,7 +115,10 @@ public sealed unsafe partial class ToolBarTool {
 		return toolBar.ToolFor(native);
 	}
 
-	internal void MarkDestroyed() => _native = null;
+	internal void MarkDestroyed() {
+		_native = null;
+		_click = null;
+	}
 }
 
 public unsafe partial class ToolBar {
@@ -90,6 +134,85 @@ public unsafe partial class ToolBar {
 	}
 
 	private Dictionary<nint, ToolBarTool>? _tools;
+	private ReadOnlyCollection<ToolBarTool>? _toolList;
+
+	/// <summary>
+	/// The tools, in order, separators and controls included, as they are now. Change them with
+	/// members such as <see cref="AddTool"/>. Wraps GetToolsCount, GetToolByPos, and GetToolPos.
+	/// </summary>
+	public ReadOnlyCollection<ToolBarTool> Tools => _toolList ??= new(new IndexedList<ToolBarTool>(
+		() => ToolCount,
+		index => ToolBarTool.Wrap(WxKitNative.ToolBarGetToolByPos(Native, index))!));
+
+	/// <summary>
+	/// Adds a button after the other tools, whose <see cref="ToolBarTool.Click"/> says when it's
+	/// clicked. Call <see cref="Realize"/> once the tools are added, to show them. Wraps AddTool.
+	/// </summary>
+	/// <param name="label">The button's text, which screen readers say, and which shows when the toolbar shows text.</param>
+	/// <param name="bitmap">The button's bitmap.</param>
+	/// <param name="shortHelp">The button's tooltip.</param>
+	/// <param name="kind">Whether the button is a normal one, a check or radio button, which stays pressed, or one that drops down a menu.</param>
+	/// <param name="disabledBitmap">The bitmap shown while the button is disabled, or null for one made from its bitmap.</param>
+	/// <param name="longHelp">Longer help, which a frame shows in its status bar.</param>
+	/// <param name="id">The tool's id, such as a <see cref="StandardId"/> a menu item shares. When left out, wxWidgets picks one.</param>
+	public ToolBarTool AddTool(string label, Bitmap bitmap, string shortHelp = "", MenuItemKind kind = MenuItemKind.Normal, Bitmap? disabledBitmap = null, string longHelp = "", int id = StandardId.Any) => InsertTool(ToolCount, label, bitmap, shortHelp, kind, disabledBitmap, longHelp, id);
+
+	/// <summary>Adds a button at <paramref name="position"/>, as <see cref="AddTool"/> adds one after the others. Wraps InsertTool.</summary>
+	/// <param name="position">Where in <see cref="Tools"/> to add it.</param>
+	/// <param name="label">The button's text, which screen readers say, and which shows when the toolbar shows text.</param>
+	/// <param name="bitmap">The button's bitmap.</param>
+	/// <param name="shortHelp">The button's tooltip.</param>
+	/// <param name="kind">Whether the button is a normal one, a check or radio button, which stays pressed, or one that drops down a menu.</param>
+	/// <param name="disabledBitmap">The bitmap shown while the button is disabled, or null for one made from its bitmap.</param>
+	/// <param name="longHelp">Longer help, which a frame shows in its status bar.</param>
+	/// <param name="id">The tool's id, such as a <see cref="StandardId"/> a menu item shares. When left out, wxWidgets picks one.</param>
+	public ToolBarTool InsertTool(int position, string label, Bitmap bitmap, string shortHelp = "", MenuItemKind kind = MenuItemKind.Normal, Bitmap? disabledBitmap = null, string longHelp = "", int id = StandardId.Any) {
+		ArgumentNullException.ThrowIfNull(label);
+		ArgumentNullException.ThrowIfNull(bitmap);
+		ArgumentNullException.ThrowIfNull(shortHelp);
+		ArgumentNullException.ThrowIfNull(longHelp);
+		ArgumentOutOfRangeException.ThrowIfNegative(position);
+		ArgumentOutOfRangeException.ThrowIfGreaterThan(position, ToolCount);
+		fixed (char* labelText = label)
+		fixed (char* shortHelpText = shortHelp)
+		fixed (char* longHelpText = longHelp) {
+			WxkToolBarTool* tool = WxKitNative.ToolBarInsertTool(Native, (nuint)position, id, labelText, NativeString.Length(label), bitmap.Native, disabledBitmap is null ? null : disabledBitmap.Native, (int)kind, shortHelpText, NativeString.Length(shortHelp), longHelpText, NativeString.Length(longHelp));
+			return ToolBarTool.Wrap(tool) ?? throw new InvalidOperationException("wxWidgets could not add the tool.");
+		}
+	}
+
+	private EventHandler<CommandEventArgs>? _toolClicked;
+	private bool _toolClicksBound;
+
+	/// <summary>
+	/// Raised when the user clicks any of the tools, whose id is the event's
+	/// <see cref="NativeEventArgs.Id"/>, after the tool's own <see cref="ToolBarTool.Click"/>.
+	/// Wraps wxEVT_TOOL.
+	/// </summary>
+	public event EventHandler<CommandEventArgs>? ToolClicked {
+		add {
+			BindToolClicks();
+			_toolClicked += value;
+		}
+		remove {
+			Application.VerifyAccess();
+			_toolClicked -= value;
+		}
+	}
+
+	internal void BindToolClicks() {
+		if (_toolClicksBound) return;
+		AddHandler(EventType.ToolBarToolClicked, StandardId.Any, StandardId.Any, OnToolClicked, this);
+		_toolClicksBound = true;
+	}
+
+	private void OnToolClicked(object? sender, CommandEventArgs e) {
+		bool handled = ToolBarTool.Wrap(WxKitNative.ToolBarFindById(Native, e.Id))?.RaiseClick(e) ?? false;
+		if (_toolClicked is EventHandler<CommandEventArgs> clicked) clicked(this, e);
+		else if (!handled) e.Skip();
+	}
+
+	private int ToolCount => checked((int)WxKitNative.ToolBarGetToolsCount(Native));
 
 	/// <summary>Deletes the first tool with the id, which is then destroyed. Returns false when there is none.</summary>
 	public bool DeleteTool(int toolId) {

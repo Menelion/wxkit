@@ -13,6 +13,9 @@ internal static partial class Win32 {
 	// BM_CLICK needs the active window, so this sends the BN_CLICKED a click makes instead.
 	public static void Click(Button button) => SendMessage(button.Parent!.NativeHandle, WmCommand, button.Id & 0xFFFF, button.NativeHandle);
 
+	// WM_COMMAND, as the native toolbar sends its parent for a tool.
+	public static void Click(ToolBarTool tool) => SendMessage(tool.ToolBar.Parent!.NativeHandle, WmCommand, tool.Id & 0xFFFF, tool.ToolBar.NativeHandle);
+
 	// WM_SYSCOMMAND
 	public static void ChooseSystemMenuItem(TopLevelWindow window, MenuItem item) => SendMessage(window.NativeHandle, 0x0112, item.Id & 0xFFFF, 0);
 

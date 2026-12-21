@@ -5,6 +5,14 @@ WXK_FUNCTION(wxk_Window*) wxk_ToolBarToolBase_GetToolBar(wxk_ToolBarTool* self) 
 	return wxk::Guard<wxk_Window*>(nullptr, [&]() -> wxk_Window* { return wxk::Wrap(static_cast<wxWindow*>(static_cast<wxToolBarToolBase*>(wxk::Unwrap(self))->GetToolBar())); });
 }
 
+WXK_FUNCTION(wxk_Object*) wxk_ToolBarToolBase_GetNormalBitmap(wxk_ToolBarTool* self) noexcept {
+	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxBitmap>(static_cast<wxToolBarToolBase*>(wxk::Unwrap(self))->GetNormalBitmap()); });
+}
+
+WXK_FUNCTION(wxk_Object*) wxk_ToolBarToolBase_GetDisabledBitmap(wxk_ToolBarTool* self) noexcept {
+	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxBitmap>(static_cast<wxToolBarToolBase*>(wxk::Unwrap(self))->GetDisabledBitmap()); });
+}
+
 WXK_FUNCTION(int32_t) wxk_ToolBarToolBase_GetId(wxk_ToolBarTool* self) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxToolBarToolBase*>(wxk::Unwrap(self))->GetId()); });
 }
@@ -35,14 +43,6 @@ WXK_FUNCTION(int32_t) wxk_ToolBarToolBase_GetKind(wxk_ToolBarTool* self) noexcep
 
 WXK_FUNCTION(uint8_t) wxk_ToolBarToolBase_CanBeToggled(wxk_ToolBarTool* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxToolBarToolBase*>(wxk::Unwrap(self))->CanBeToggled()) ? 1 : 0; });
-}
-
-WXK_FUNCTION(wxk_Object*) wxk_ToolBarToolBase_GetNormalBitmap(wxk_ToolBarTool* self) noexcept {
-	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxBitmap>(static_cast<wxToolBarToolBase*>(wxk::Unwrap(self))->GetNormalBitmap()); });
-}
-
-WXK_FUNCTION(wxk_Object*) wxk_ToolBarToolBase_GetDisabledBitmap(wxk_ToolBarTool* self) noexcept {
-	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxBitmap>(static_cast<wxToolBarToolBase*>(wxk::Unwrap(self))->GetDisabledBitmap()); });
 }
 
 WXK_FUNCTION(wxk_String*) wxk_ToolBarToolBase_GetLabel(wxk_ToolBarTool* self) noexcept {

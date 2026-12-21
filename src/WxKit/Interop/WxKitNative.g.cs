@@ -11747,6 +11747,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* ToolBarNew(WxkWindow* parent, int id, Point position, Size size, long style);
 
+	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_InsertTool")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkToolBarTool* ToolBarInsertTool(WxkWindow* self, nuint position, int toolId, char* label, nuint labelLength, WxkObject* bitmap, WxkObject* disabledBitmap, int kind, char* shortHelp, nuint shortHelpLength, char* longHelp, nuint longHelpLength);
+
 	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_ClearTools")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void ToolBarClearTools(WxkWindow* self);
@@ -11767,6 +11771,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkToolBarTool* ToolBarFindToolForPosition(WxkWindow* self, int x, int y);
 
+	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_GetToolByPos")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkToolBarTool* ToolBarGetToolByPos(WxkWindow* self, int position);
+
 	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_GetToolEnabled")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ToolBarGetToolEnabled(WxkWindow* self, int toolId);
@@ -11783,13 +11791,25 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ToolBarGetToolState(WxkWindow* self, int toolId);
 
+	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_GetToolsCount")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial nuint ToolBarGetToolsCount(WxkWindow* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_SetDropdownMenu")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ToolBarSetDropdownMenu(WxkWindow* self, int id, WxkMenu* menu);
 
+	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_SetToolDisabledBitmap")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void ToolBarSetToolDisabledBitmap(WxkWindow* self, int id, WxkObject* bitmap);
+
 	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_SetToolLongHelp")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void ToolBarSetToolLongHelp(WxkWindow* self, int toolId, char* helpString, nuint helpStringLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_SetToolNormalBitmap")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void ToolBarSetToolNormalBitmap(WxkWindow* self, int id, WxkObject* bitmap);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_SetToolShortHelp")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -11799,29 +11819,9 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void ToolBarToggleTool(WxkWindow* self, int toolId, byte toggle);
 
-	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_AddTool_IntStringBitmapStringMenuItemKind")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkToolBarTool* ToolBarAddToolIntStringBitmapStringMenuItemKind(WxkWindow* self, int toolId, char* label, nuint labelLength, WxkObject* bitmap, char* shortHelp, nuint shortHelpLength, int kind);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_AddTool_IntStringBitmapBitmapMenuItemKindStringString")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkToolBarTool* ToolBarAddToolIntStringBitmapBitmapMenuItemKindStringString(WxkWindow* self, int toolId, char* label, nuint labelLength, WxkObject* bitmap, WxkObject* disabledBitmap, int kind, char* shortHelp, nuint shortHelpLength, char* longHelp, nuint longHelpLength);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_InsertTool")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkToolBarTool* ToolBarInsertTool(WxkWindow* self, nuint position, int toolId, char* label, nuint labelLength, WxkObject* bitmap, WxkObject* disabledBitmap, int kind, char* shortHelp, nuint shortHelpLength, char* longHelp, nuint longHelpLength);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_AddCheckTool")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkToolBarTool* ToolBarAddCheckTool(WxkWindow* self, int toolId, char* label, nuint labelLength, WxkObject* bitmap, WxkObject* disabledBitmap, char* shortHelp, nuint shortHelpLength, char* longHelp, nuint longHelpLength);
-
 	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_AddControl")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkToolBarTool* ToolBarAddControl(WxkWindow* self, WxkWindow* control, char* label, nuint labelLength);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_AddRadioTool")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkToolBarTool* ToolBarAddRadioTool(WxkWindow* self, int toolId, char* label, nuint labelLength, WxkObject* bitmap, WxkObject* disabledBitmap, char* shortHelp, nuint shortHelpLength, char* longHelp, nuint longHelpLength);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_AddSeparator")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -11839,14 +11839,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* ToolBarFindControl(WxkWindow* self, int id);
 
-	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_GetToolByPos")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkToolBarTool* ToolBarGetToolByPos(WxkWindow* self, int position);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_GetToolPos")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int ToolBarGetToolPos(WxkWindow* self, int toolId);
-
 	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_InsertControl")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkToolBarTool* ToolBarInsertControl(WxkWindow* self, nuint position, WxkWindow* control, char* label, nuint labelLength);
@@ -11862,14 +11854,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_Realize")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ToolBarRealize(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_SetToolDisabledBitmap")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void ToolBarSetToolDisabledBitmap(WxkWindow* self, int id, WxkObject* bitmap);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_SetToolNormalBitmap")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void ToolBarSetToolNormalBitmap(WxkWindow* self, int id, WxkObject* bitmap);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_GetMargins")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -11907,13 +11891,17 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial Size ToolBarGetToolSize(WxkWindow* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_ToolBar_GetToolsCount")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial nuint ToolBarGetToolsCount(WxkWindow* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_ToolBarToolBase_GetToolBar")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* ToolBarToolBaseGetToolBar(WxkToolBarTool* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ToolBarToolBase_GetNormalBitmap")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* ToolBarToolBaseGetNormalBitmap(WxkToolBarTool* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ToolBarToolBase_GetDisabledBitmap")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* ToolBarToolBaseGetDisabledBitmap(WxkToolBarTool* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ToolBarToolBase_GetId")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -11946,14 +11934,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_ToolBarToolBase_CanBeToggled")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ToolBarToolBaseCanBeToggled(WxkToolBarTool* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ToolBarToolBase_GetNormalBitmap")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkObject* ToolBarToolBaseGetNormalBitmap(WxkToolBarTool* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ToolBarToolBase_GetDisabledBitmap")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkObject* ToolBarToolBaseGetDisabledBitmap(WxkToolBarTool* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ToolBarToolBase_GetLabel")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

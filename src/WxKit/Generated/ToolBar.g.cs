@@ -25,9 +25,6 @@ public unsafe partial class ToolBar : Control {
 		set => WxKitNative.ToolBarSetToolBitmapSize(Native, value);
 	}
 
-	/// <summary>Returns the number of tools in the toolbar.</summary>
-	public int ToolCount => checked((int)WxKitNative.ToolBarGetToolsCount(Native));
-
 	/// <summary>Returns the value used for packing tools.</summary>
 	public int ToolPacking {
 		get => WxKitNative.ToolBarGetToolPacking(Native);
@@ -49,12 +46,6 @@ public unsafe partial class ToolBar : Control {
 		set => WxKitNative.WindowSetWindowStyleFlag((WxkWindow*)Native, (long)value);
 	}
 
-	/// <summary>Process a wxEVT_TOOL event (a synonym for wxEVT_MENU). Pass the id of the tool.</summary>
-	public event EventHandler<CommandEventArgs>? ToolClicked {
-		add => AddHandler(EventType.ToolBarToolClicked, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ToolBarToolClicked, StandardId.Any, StandardId.Any, value);
-	}
-
 	/// <summary>Process a wxEVT_TOOL_DROPDOWN event. If unhandled, displays the default dropdown menu set using wxToolBar::SetDropdownMenu().</summary>
 	public event EventHandler<CommandEventArgs>? ToolDropDown {
 		add => AddHandler(EventType.ToolBarToolDropDown, StandardId.Any, StandardId.Any, value, this);
@@ -73,19 +64,6 @@ public unsafe partial class ToolBar : Control {
 		remove => RemoveHandler(EventType.ToolBarToolRightClicked, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>Adds a new check (or toggle) tool to the toolbar.</summary>
-	public ToolBarTool? AddCheckTool(int toolId, string label, Bitmap bitmap, Bitmap? disabledBitmap = null, string shortHelp = "", string longHelp = "") {
-		ArgumentNullException.ThrowIfNull(label);
-		ArgumentNullException.ThrowIfNull(bitmap);
-		ArgumentNullException.ThrowIfNull(shortHelp);
-		ArgumentNullException.ThrowIfNull(longHelp);
-		fixed (char* labelText = label)
-		fixed (char* shortHelpText = shortHelp)
-		fixed (char* longHelpText = longHelp) {
-			return ToolBarTool.Wrap(WxKitNative.ToolBarAddCheckTool(Native, toolId, labelText, NativeString.Length(label), bitmap.Native, disabledBitmap is null ? null : disabledBitmap.Native, shortHelpText, NativeString.Length(shortHelp), longHelpText, NativeString.Length(longHelp)));
-		}
-	}
-
 	/// <summary>Adds any control to the toolbar, typically e.g. a wxComboBox.</summary>
 	public ToolBarTool? AddControl(Control control, string label = "") {
 		ArgumentNullException.ThrowIfNull(control);
@@ -95,61 +73,17 @@ public unsafe partial class ToolBar : Control {
 		}
 	}
 
-	/// <summary>Adds a new radio tool to the toolbar.</summary>
-	public ToolBarTool? AddRadioTool(int toolId, string label, Bitmap bitmap, Bitmap? disabledBitmap = null, string shortHelp = "", string longHelp = "") {
-		ArgumentNullException.ThrowIfNull(label);
-		ArgumentNullException.ThrowIfNull(bitmap);
-		ArgumentNullException.ThrowIfNull(shortHelp);
-		ArgumentNullException.ThrowIfNull(longHelp);
-		fixed (char* labelText = label)
-		fixed (char* shortHelpText = shortHelp)
-		fixed (char* longHelpText = longHelp) {
-			return ToolBarTool.Wrap(WxKitNative.ToolBarAddRadioTool(Native, toolId, labelText, NativeString.Length(label), bitmap.Native, disabledBitmap is null ? null : disabledBitmap.Native, shortHelpText, NativeString.Length(shortHelp), longHelpText, NativeString.Length(longHelp)));
-		}
-	}
-
 	/// <summary>Adds a separator for spacing groups of tools.</summary>
 	public ToolBarTool? AddSeparator() => ToolBarTool.Wrap(WxKitNative.ToolBarAddSeparator(Native));
 
 	/// <summary>Adds a stretchable space to the toolbar.</summary>
 	public ToolBarTool? AddStretchableSpace() => ToolBarTool.Wrap(WxKitNative.ToolBarAddStretchableSpace(Native));
 
-	/// <summary>Adds a tool to the toolbar.</summary>
-	public ToolBarTool? AddTool(int toolId, string label, Bitmap bitmap, string shortHelp = "", MenuItemKind kind = MenuItemKind.Normal) {
-		ArgumentNullException.ThrowIfNull(label);
-		ArgumentNullException.ThrowIfNull(bitmap);
-		ArgumentNullException.ThrowIfNull(shortHelp);
-		fixed (char* labelText = label)
-		fixed (char* shortHelpText = shortHelp) {
-			return ToolBarTool.Wrap(WxKitNative.ToolBarAddToolIntStringBitmapStringMenuItemKind(Native, toolId, labelText, NativeString.Length(label), bitmap.Native, shortHelpText, NativeString.Length(shortHelp), (int)kind));
-		}
-	}
-
-	/// <summary>Adds a tool to the toolbar.</summary>
-	public ToolBarTool? AddTool(int toolId, string label, Bitmap bitmap, Bitmap disabledBitmap, MenuItemKind kind = MenuItemKind.Normal, string shortHelp = "", string longHelp = "") {
-		ArgumentNullException.ThrowIfNull(label);
-		ArgumentNullException.ThrowIfNull(bitmap);
-		ArgumentNullException.ThrowIfNull(disabledBitmap);
-		ArgumentNullException.ThrowIfNull(shortHelp);
-		ArgumentNullException.ThrowIfNull(longHelp);
-		fixed (char* labelText = label)
-		fixed (char* shortHelpText = shortHelp)
-		fixed (char* longHelpText = longHelp) {
-			return ToolBarTool.Wrap(WxKitNative.ToolBarAddToolIntStringBitmapBitmapMenuItemKindStringString(Native, toolId, labelText, NativeString.Length(label), bitmap.Native, disabledBitmap.Native, (int)kind, shortHelpText, NativeString.Length(shortHelp), longHelpText, NativeString.Length(longHelp)));
-		}
-	}
-
 	/// <summary>Returns a pointer to the tool identified by id or nullptr if no corresponding tool is found.</summary>
 	public ToolBarTool? FindById(int id) => ToolBarTool.Wrap(WxKitNative.ToolBarFindById(Native, id));
 
 	/// <summary>Returns a pointer to the control identified by id or nullptr if no corresponding control is found.</summary>
 	public Control? FindControl(int id) => ObjectRegistry.Wrap<Control>(WxKitNative.ToolBarFindControl(Native, id));
-
-	/// <summary>Returns a pointer to the tool at ordinal position pos.</summary>
-	public ToolBarTool? GetToolByPosition(int position) => ToolBarTool.Wrap(WxKitNative.ToolBarGetToolByPos(Native, position));
-
-	/// <summary>Returns the tool position in the toolbar, or wxNOT_FOUND if the tool is not found.</summary>
-	public int GetToolPosition(int toolId) => WxKitNative.ToolBarGetToolPos(Native, toolId);
 
 	/// <summary>Inserts the control into the toolbar at the given position.</summary>
 	public ToolBarTool? InsertControl(int position, Control control, string label = "") {
@@ -166,33 +100,8 @@ public unsafe partial class ToolBar : Control {
 	/// <summary>Inserts a stretchable space at the given position.</summary>
 	public ToolBarTool? InsertStretchableSpace(int position) => ToolBarTool.Wrap(WxKitNative.ToolBarInsertStretchableSpace(Native, checked((nuint)position)));
 
-	/// <summary>Inserts the tool with the specified attributes into the toolbar at the given position.</summary>
-	public ToolBarTool? InsertTool(int position, int toolId, string label, Bitmap bitmap, Bitmap? disabledBitmap = null, MenuItemKind kind = MenuItemKind.Normal, string shortHelp = "", string longHelp = "") {
-		ArgumentNullException.ThrowIfNull(label);
-		ArgumentNullException.ThrowIfNull(bitmap);
-		ArgumentNullException.ThrowIfNull(shortHelp);
-		ArgumentNullException.ThrowIfNull(longHelp);
-		fixed (char* labelText = label)
-		fixed (char* shortHelpText = shortHelp)
-		fixed (char* longHelpText = longHelp) {
-			return ToolBarTool.Wrap(WxKitNative.ToolBarInsertTool(Native, checked((nuint)position), toolId, labelText, NativeString.Length(label), bitmap.Native, disabledBitmap is null ? null : disabledBitmap.Native, (int)kind, shortHelpText, NativeString.Length(shortHelp), longHelpText, NativeString.Length(longHelp)));
-		}
-	}
-
 	/// <summary>This function should be called after you have added tools.</summary>
 	public bool Realize() => WxKitNative.ToolBarRealize(Native) != 0;
-
-	/// <summary>Sets the bitmap to be used by the tool with the given ID when the tool is in a disabled state.</summary>
-	public void SetToolDisabledBitmap(int id, Bitmap bitmap) {
-		ArgumentNullException.ThrowIfNull(bitmap);
-		WxKitNative.ToolBarSetToolDisabledBitmap(Native, id, bitmap.Native);
-	}
-
-	/// <summary>Sets the bitmap to be used by the tool with the given ID.</summary>
-	public void SetToolNormalBitmap(int id, Bitmap bitmap) {
-		ArgumentNullException.ThrowIfNull(bitmap);
-		WxKitNative.ToolBarSetToolNormalBitmap(Native, id, bitmap.Native);
-	}
 
 	private static WxkWindow* CreateNative(Window parent, int id, Point? position, Size? size, ToolBarStyle style) {
 		Application.VerifyAccess();

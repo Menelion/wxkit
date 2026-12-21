@@ -9268,25 +9268,22 @@ class WxKit.ToggleButton : AnyButton
     event EventHandler<CommandEventArgs>? Toggled
 class WxKit.ToolBar : Control
     Control? FindControl(int id)
+    ReadOnlyCollection<ToolBarTool> Tools { get; }
     Size Margins { get; set; }
     Size ToolBitmapSize { get; set; }
     Size ToolSize { get; }
     ToolBar(Window parent, int id = -1, Point? position = null, Size? size = null, ToolBarStyle style = ToolBarStyle.Default)
     ToolBarStyle Style { get; set; }
-    ToolBarTool? AddCheckTool(int toolId, string label, Bitmap bitmap, Bitmap? disabledBitmap = null, string shortHelp = "", string longHelp = "")
+    ToolBarTool AddTool(string label, Bitmap bitmap, string shortHelp = "", MenuItemKind kind = MenuItemKind.Normal, Bitmap? disabledBitmap = null, string longHelp = "", int id = -1)
+    ToolBarTool InsertTool(int position, string label, Bitmap bitmap, string shortHelp = "", MenuItemKind kind = MenuItemKind.Normal, Bitmap? disabledBitmap = null, string longHelp = "", int id = -1)
     ToolBarTool? AddControl(Control control, string label = "")
-    ToolBarTool? AddRadioTool(int toolId, string label, Bitmap bitmap, Bitmap? disabledBitmap = null, string shortHelp = "", string longHelp = "")
     ToolBarTool? AddSeparator()
     ToolBarTool? AddStretchableSpace()
-    ToolBarTool? AddTool(int toolId, string label, Bitmap bitmap, Bitmap disabledBitmap, MenuItemKind kind = MenuItemKind.Normal, string shortHelp = "", string longHelp = "")
-    ToolBarTool? AddTool(int toolId, string label, Bitmap bitmap, string shortHelp = "", MenuItemKind kind = MenuItemKind.Normal)
     ToolBarTool? FindById(int id)
     ToolBarTool? FindToolForPosition(Point point)
-    ToolBarTool? GetToolByPosition(int position)
     ToolBarTool? InsertControl(int position, Control control, string label = "")
     ToolBarTool? InsertSeparator(int position)
     ToolBarTool? InsertStretchableSpace(int position)
-    ToolBarTool? InsertTool(int position, int toolId, string label, Bitmap bitmap, Bitmap? disabledBitmap = null, MenuItemKind kind = MenuItemKind.Normal, string shortHelp = "", string longHelp = "")
     bool DeleteTool(int toolId)
     bool DeleteToolByPosition(int position)
     bool Realize()
@@ -9295,13 +9292,9 @@ class WxKit.ToolBar : Control
     event EventHandler<CommandEventArgs>? ToolDropDown
     event EventHandler<CommandEventArgs>? ToolHovered
     event EventHandler<CommandEventArgs>? ToolRightClicked
-    int GetToolPosition(int toolId)
-    int ToolCount { get; }
     int ToolPacking { get; set; }
     int ToolSeparation { get; set; }
     void ClearTools()
-    void SetToolDisabledBitmap(int id, Bitmap bitmap)
-    void SetToolNormalBitmap(int id, Bitmap bitmap)
 [Flags] enum WxKit.ToolBarStyle : long
     AlwaysShowScrollBar = 8388608
     BorderNone = 2097152
@@ -9332,8 +9325,8 @@ class WxKit.ToolBar : Control
     VerticalScrollBar = -2147483648
     WantsChars = 262144
 sealed class WxKit.ToolBarTool
-    Bitmap? DisabledBitmap { get; }
-    Bitmap? NormalBitmap { get; }
+    Bitmap? DisabledBitmap { get; set; }
+    Bitmap? NormalBitmap { get; set; }
     Control? Control { get; }
     MenuItemKind Kind { get; }
     ToolBar ToolBar { get; }
@@ -9345,6 +9338,7 @@ sealed class WxKit.ToolBarTool
     bool IsSeparator { get; }
     bool IsStretchableSpace { get; }
     bool IsToggled { get; set; }
+    event EventHandler<CommandEventArgs>? Click
     int Id { get; }
     string Label { get; }
     string LongHelp { get; set; }

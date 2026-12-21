@@ -53,8 +53,6 @@ internal static class Summaries {
 			.Summary("GetId", "The tool's id, which its events and the toolbar's members that find a tool take.")
 			.Summary("GetKind", "Whether the tool is a normal button, a check button, which stays pressed until pressed again, or a radio button, one of a group of which one is pressed.")
 			.Summary("GetLabel", "The tool's label, shown below or beside its bitmap when the toolbar shows text.")
-			.Summary("GetNormalBitmap", "The tool's bitmap.")
-			.Summary("GetDisabledBitmap", "The bitmap shown while the tool is disabled, or null for one made from its bitmap.")
 			.Summary("GetControl", "The control the tool is, or null when it is a button or a separator.")
 			.Summary("CanBeToggled", "Whether the tool is a check or radio button, which stays pressed.")
 			.Summary("IsButton", "Whether the tool is a button, rather than a control or a separator.")
