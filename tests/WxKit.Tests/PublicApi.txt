@@ -336,86 +336,102 @@ sealed class WxKit.ApplicationExceptionEventArgs : EventArgs
     ApplicationExceptionEventArgs(Exception exception)
     Exception Exception { get; }
     bool Handled { get; set; }
-static class WxKit.ArtClient
-    const string Button = "wxART_BUTTON_C"
-    const string CommonDialog = "wxART_CMN_DIALOG_C"
-    const string FrameIcon = "wxART_FRAME_ICON_C"
-    const string HelpBrowser = "wxART_HELP_BROWSER_C"
-    const string List = "wxART_LIST_C"
-    const string Menu = "wxART_MENU_C"
-    const string MessageBox = "wxART_MESSAGE_BOX_C"
-    const string Other = "wxART_OTHER_C"
-    const string ToolBar = "wxART_TOOLBAR_C"
-static class WxKit.ArtId
-    const string AddBookmark = "wxART_ADD_BOOKMARK"
-    const string CdRom = "wxART_CDROM"
-    const string Close = "wxART_CLOSE"
-    const string Copy = "wxART_COPY"
-    const string CrossMark = "wxART_CROSS_MARK"
-    const string Cut = "wxART_CUT"
-    const string Delete = "wxART_DELETE"
-    const string DeleteBookmark = "wxART_DEL_BOOKMARK"
-    const string Edit = "wxART_EDIT"
-    const string Error = "wxART_ERROR"
-    const string ExecutableFile = "wxART_EXECUTABLE_FILE"
-    const string FileOpen = "wxART_FILE_OPEN"
-    const string FileSave = "wxART_FILE_SAVE"
-    const string FileSaveAs = "wxART_FILE_SAVE_AS"
-    const string Find = "wxART_FIND"
-    const string FindAndReplace = "wxART_FIND_AND_REPLACE"
-    const string Floppy = "wxART_FLOPPY"
-    const string Folder = "wxART_FOLDER"
-    const string FolderOpen = "wxART_FOLDER_OPEN"
-    const string FullScreen = "wxART_FULL_SCREEN"
-    const string GoBack = "wxART_GO_BACK"
-    const string GoDirectoryUp = "wxART_GO_DIR_UP"
-    const string GoDown = "wxART_GO_DOWN"
-    const string GoForward = "wxART_GO_FORWARD"
-    const string GoHome = "wxART_GO_HOME"
-    const string GoToFirst = "wxART_GOTO_FIRST"
-    const string GoToLast = "wxART_GOTO_LAST"
-    const string GoToParent = "wxART_GO_TO_PARENT"
-    const string GoUp = "wxART_GO_UP"
-    const string HardDisk = "wxART_HARDDISK"
-    const string Help = "wxART_HELP"
-    const string HelpBook = "wxART_HELP_BOOK"
-    const string HelpFolder = "wxART_HELP_FOLDER"
-    const string HelpPage = "wxART_HELP_PAGE"
-    const string HelpSettings = "wxART_HELP_SETTINGS"
-    const string HelpSidePanel = "wxART_HELP_SIDE_PANEL"
-    const string Information = "wxART_INFORMATION"
-    const string ListView = "wxART_LIST_VIEW"
-    const string Minus = "wxART_MINUS"
-    const string MissingImage = "wxART_MISSING_IMAGE"
-    const string New = "wxART_NEW"
-    const string NewDirectory = "wxART_NEW_DIR"
-    const string NormalFile = "wxART_NORMAL_FILE"
-    const string Paste = "wxART_PASTE"
-    const string Plus = "wxART_PLUS"
-    const string Print = "wxART_PRINT"
-    const string Question = "wxART_QUESTION"
-    const string Quit = "wxART_QUIT"
-    const string Redo = "wxART_REDO"
-    const string Refresh = "wxART_REFRESH"
-    const string Removable = "wxART_REMOVABLE"
-    const string ReportView = "wxART_REPORT_VIEW"
-    const string Stop = "wxART_STOP"
-    const string TickMark = "wxART_TICK_MARK"
-    const string Tip = "wxART_TIP"
-    const string Undo = "wxART_UNDO"
-    const string Warning = "wxART_WARNING"
-    const string WxLogo = "wxART_WX_LOGO"
+readonly record struct WxKit.ArtClient : IEquatable<ArtClient>
+    ArtClient(string name)
+    bool Equals(ArtClient other)
+    override bool Equals(object obj)
+    override int GetHashCode()
+    override string ToString()
+    static ArtClient Button { get; }
+    static ArtClient CommonDialog { get; }
+    static ArtClient FrameIcon { get; }
+    static ArtClient HelpBrowser { get; }
+    static ArtClient List { get; }
+    static ArtClient Menu { get; }
+    static ArtClient MessageBox { get; }
+    static ArtClient Other { get; }
+    static ArtClient ToolBar { get; }
+    static bool op_Equality(ArtClient left, ArtClient right)
+    static bool op_Inequality(ArtClient left, ArtClient right)
+    string Name { get; }
+readonly record struct WxKit.ArtId : IEquatable<ArtId>
+    ArtId(string name)
+    bool Equals(ArtId other)
+    override bool Equals(object obj)
+    override int GetHashCode()
+    override string ToString()
+    static ArtId AddBookmark { get; }
+    static ArtId CdRom { get; }
+    static ArtId Close { get; }
+    static ArtId Copy { get; }
+    static ArtId CrossMark { get; }
+    static ArtId Cut { get; }
+    static ArtId Delete { get; }
+    static ArtId DeleteBookmark { get; }
+    static ArtId Edit { get; }
+    static ArtId Error { get; }
+    static ArtId ExecutableFile { get; }
+    static ArtId FileOpen { get; }
+    static ArtId FileSave { get; }
+    static ArtId FileSaveAs { get; }
+    static ArtId Find { get; }
+    static ArtId FindAndReplace { get; }
+    static ArtId Floppy { get; }
+    static ArtId Folder { get; }
+    static ArtId FolderOpen { get; }
+    static ArtId FullScreen { get; }
+    static ArtId GoBack { get; }
+    static ArtId GoDirectoryUp { get; }
+    static ArtId GoDown { get; }
+    static ArtId GoForward { get; }
+    static ArtId GoHome { get; }
+    static ArtId GoToFirst { get; }
+    static ArtId GoToLast { get; }
+    static ArtId GoToParent { get; }
+    static ArtId GoUp { get; }
+    static ArtId HardDisk { get; }
+    static ArtId Help { get; }
+    static ArtId HelpBook { get; }
+    static ArtId HelpFolder { get; }
+    static ArtId HelpPage { get; }
+    static ArtId HelpSettings { get; }
+    static ArtId HelpSidePanel { get; }
+    static ArtId Information { get; }
+    static ArtId ListView { get; }
+    static ArtId Minus { get; }
+    static ArtId MissingImage { get; }
+    static ArtId New { get; }
+    static ArtId NewDirectory { get; }
+    static ArtId NormalFile { get; }
+    static ArtId Paste { get; }
+    static ArtId Plus { get; }
+    static ArtId Print { get; }
+    static ArtId Question { get; }
+    static ArtId Quit { get; }
+    static ArtId Redo { get; }
+    static ArtId Refresh { get; }
+    static ArtId Removable { get; }
+    static ArtId ReportView { get; }
+    static ArtId Stop { get; }
+    static ArtId TickMark { get; }
+    static ArtId Tip { get; }
+    static ArtId Undo { get; }
+    static ArtId Warning { get; }
+    static ArtId WxLogo { get; }
+    static bool op_Equality(ArtId left, ArtId right)
+    static bool op_Inequality(ArtId left, ArtId right)
+    string Name { get; }
 static class WxKit.ArtProvider
-    static Bitmap? GetBitmap(string id, string client = "wxART_OTHER_C", Size? size = null)
-    static IReadOnlyList<Icon> GetIconBundle(string id, string client = "wxART_OTHER_C")
-    static Icon? GetIcon(string id, string client = "wxART_OTHER_C", Size? size = null)
+    static ArtId GetMessageBoxIconId(MessageIcon icon)
+    static Bitmap? GetBitmap(ArtId id, ArtClient? client = null, Size? size = null)
+    static IReadOnlyList<Icon> GetIconBundle(ArtId id, ArtClient? client = null)
+    static Icon? GetIcon(ArtId id, ArtClient? client = null, Size? size = null)
     static Icon? GetMessageBoxIcon(MessageIcon icon)
-    static Size GetDipSizeHint(string client)
-    static Size GetNativeDipSizeHint(string client)
-    static Size GetNativeSizeHint(string client, Window? window = null)
-    static Size GetSizeHint(string client, Window? window = null)
+    static Size GetDipSizeHint(ArtClient client)
+    static Size GetNativeDipSizeHint(ArtClient client)
+    static Size GetNativeSizeHint(ArtClient client, Window? window = null)
+    static Size GetSizeHint(ArtClient client, Window? window = null)
     static bool HasNativeProvider { get; }
-    static string GetMessageBoxIconId(MessageIcon icon)
 sealed class WxKit.AssertFailedEventArgs : EventArgs
     AssertFailedEventArgs(string file, int line, string function, string condition, string message)
     bool Handled { get; set; }

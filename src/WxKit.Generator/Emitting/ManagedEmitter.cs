@@ -305,13 +305,12 @@ internal static class ManagedEmitter {
 
 	private static string ArtIds(BindingResult result) {
 		CodeWriter writer = new CodeWriter().Line(Banner).Line().Line("namespace WxKit;");
-		foreach ((string className, bool clients, string about) in new[] { ("ArtId", false, "The standard images ArtProvider gives."), ("ArtClient", true, "Where an ArtProvider image is shown, which can change which image it gives.") }) {
+		foreach ((string className, bool clients) in new[] { ("ArtId", false), ("ArtClient", true) }) {
 			writer.Line();
-			Summary(writer, about);
-			writer.Open($"public static class {className}");
+			writer.Open($"public readonly partial record struct {className}");
 			foreach ((string constant, string value) in result.StringConstants.Where(pair => pair.Value.EndsWith("_C", StringComparison.Ordinal) == clients).OrderBy(static pair => pair.Key, StringComparer.Ordinal)) {
 				Summary(writer, $"Wraps {constant}.");
-				writer.Line($"public const string {Naming.Words(constant["wxART_".Length..])} = \"{value}\";");
+				writer.Line($"public static {className} {Naming.Words(constant["wxART_".Length..])} => new(\"{value}\");");
 			}
 			writer.Close();
 		}

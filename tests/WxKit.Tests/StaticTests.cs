@@ -33,6 +33,7 @@ public class StaticTests {
 
 	[Fact]
 	public Task GivesStandardArt() => Gui.Run(() => {
+		Assert.Equal(ArtId.Information, ArtProvider.GetMessageBoxIconId(MessageIcon.Information));
 		using Bitmap? information = ArtProvider.GetBitmap(ArtId.Information, ArtClient.MessageBox);
 		Assert.NotNull(information);
 		Assert.True(information.Width > 0);

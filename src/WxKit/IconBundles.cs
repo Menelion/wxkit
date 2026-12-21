@@ -43,11 +43,10 @@ public static unsafe partial class ArtProvider {
 	/// The icon an art provider has for an ID in each size it has, as for a window's
 	/// <see cref="TopLevelWindow.Icons"/>, or none when no provider has it.
 	/// </summary>
-	public static IReadOnlyList<Icon> GetIconBundle(string id, string client = ArtClient.Other) {
-		ArgumentNullException.ThrowIfNull(id);
-		ArgumentNullException.ThrowIfNull(client);
+	public static IReadOnlyList<Icon> GetIconBundle(ArtId id, ArtClient? client = null) {
 		Application.VerifyAccess();
-		fixed (char* idText = id)
-		fixed (char* clientText = client) return IconBundle.Take(WxKitNative.ArtProviderGetIconBundle(idText, NativeString.Length(id), clientText, NativeString.Length(client)));
+		string place = ArtClient.NameOf(client);
+		fixed (char* idText = id.Name)
+		fixed (char* placeText = place) return IconBundle.Take(WxKitNative.ArtProviderGetIconBundle(idText, NativeString.Length(id.Name), placeText, NativeString.Length(place)));
 	}
 }

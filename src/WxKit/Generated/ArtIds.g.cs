@@ -3,144 +3,142 @@
 
 namespace WxKit;
 
-/// <summary>The standard images ArtProvider gives.</summary>
-public static class ArtId {
+public readonly partial record struct ArtId {
 	/// <summary>Wraps wxART_ADD_BOOKMARK.</summary>
-	public const string AddBookmark = "wxART_ADD_BOOKMARK";
+	public static ArtId AddBookmark => new("wxART_ADD_BOOKMARK");
 	/// <summary>Wraps wxART_CDROM.</summary>
-	public const string CdRom = "wxART_CDROM";
+	public static ArtId CdRom => new("wxART_CDROM");
 	/// <summary>Wraps wxART_CLOSE.</summary>
-	public const string Close = "wxART_CLOSE";
+	public static ArtId Close => new("wxART_CLOSE");
 	/// <summary>Wraps wxART_COPY.</summary>
-	public const string Copy = "wxART_COPY";
+	public static ArtId Copy => new("wxART_COPY");
 	/// <summary>Wraps wxART_CROSS_MARK.</summary>
-	public const string CrossMark = "wxART_CROSS_MARK";
+	public static ArtId CrossMark => new("wxART_CROSS_MARK");
 	/// <summary>Wraps wxART_CUT.</summary>
-	public const string Cut = "wxART_CUT";
+	public static ArtId Cut => new("wxART_CUT");
 	/// <summary>Wraps wxART_DELETE.</summary>
-	public const string Delete = "wxART_DELETE";
+	public static ArtId Delete => new("wxART_DELETE");
 	/// <summary>Wraps wxART_DEL_BOOKMARK.</summary>
-	public const string DeleteBookmark = "wxART_DEL_BOOKMARK";
+	public static ArtId DeleteBookmark => new("wxART_DEL_BOOKMARK");
 	/// <summary>Wraps wxART_EDIT.</summary>
-	public const string Edit = "wxART_EDIT";
+	public static ArtId Edit => new("wxART_EDIT");
 	/// <summary>Wraps wxART_ERROR.</summary>
-	public const string Error = "wxART_ERROR";
+	public static ArtId Error => new("wxART_ERROR");
 	/// <summary>Wraps wxART_EXECUTABLE_FILE.</summary>
-	public const string ExecutableFile = "wxART_EXECUTABLE_FILE";
+	public static ArtId ExecutableFile => new("wxART_EXECUTABLE_FILE");
 	/// <summary>Wraps wxART_FILE_OPEN.</summary>
-	public const string FileOpen = "wxART_FILE_OPEN";
+	public static ArtId FileOpen => new("wxART_FILE_OPEN");
 	/// <summary>Wraps wxART_FILE_SAVE.</summary>
-	public const string FileSave = "wxART_FILE_SAVE";
+	public static ArtId FileSave => new("wxART_FILE_SAVE");
 	/// <summary>Wraps wxART_FILE_SAVE_AS.</summary>
-	public const string FileSaveAs = "wxART_FILE_SAVE_AS";
+	public static ArtId FileSaveAs => new("wxART_FILE_SAVE_AS");
 	/// <summary>Wraps wxART_FIND.</summary>
-	public const string Find = "wxART_FIND";
+	public static ArtId Find => new("wxART_FIND");
 	/// <summary>Wraps wxART_FIND_AND_REPLACE.</summary>
-	public const string FindAndReplace = "wxART_FIND_AND_REPLACE";
+	public static ArtId FindAndReplace => new("wxART_FIND_AND_REPLACE");
 	/// <summary>Wraps wxART_FLOPPY.</summary>
-	public const string Floppy = "wxART_FLOPPY";
+	public static ArtId Floppy => new("wxART_FLOPPY");
 	/// <summary>Wraps wxART_FOLDER.</summary>
-	public const string Folder = "wxART_FOLDER";
+	public static ArtId Folder => new("wxART_FOLDER");
 	/// <summary>Wraps wxART_FOLDER_OPEN.</summary>
-	public const string FolderOpen = "wxART_FOLDER_OPEN";
+	public static ArtId FolderOpen => new("wxART_FOLDER_OPEN");
 	/// <summary>Wraps wxART_FULL_SCREEN.</summary>
-	public const string FullScreen = "wxART_FULL_SCREEN";
+	public static ArtId FullScreen => new("wxART_FULL_SCREEN");
 	/// <summary>Wraps wxART_GOTO_FIRST.</summary>
-	public const string GoToFirst = "wxART_GOTO_FIRST";
+	public static ArtId GoToFirst => new("wxART_GOTO_FIRST");
 	/// <summary>Wraps wxART_GOTO_LAST.</summary>
-	public const string GoToLast = "wxART_GOTO_LAST";
+	public static ArtId GoToLast => new("wxART_GOTO_LAST");
 	/// <summary>Wraps wxART_GO_BACK.</summary>
-	public const string GoBack = "wxART_GO_BACK";
+	public static ArtId GoBack => new("wxART_GO_BACK");
 	/// <summary>Wraps wxART_GO_DIR_UP.</summary>
-	public const string GoDirectoryUp = "wxART_GO_DIR_UP";
+	public static ArtId GoDirectoryUp => new("wxART_GO_DIR_UP");
 	/// <summary>Wraps wxART_GO_DOWN.</summary>
-	public const string GoDown = "wxART_GO_DOWN";
+	public static ArtId GoDown => new("wxART_GO_DOWN");
 	/// <summary>Wraps wxART_GO_FORWARD.</summary>
-	public const string GoForward = "wxART_GO_FORWARD";
+	public static ArtId GoForward => new("wxART_GO_FORWARD");
 	/// <summary>Wraps wxART_GO_HOME.</summary>
-	public const string GoHome = "wxART_GO_HOME";
+	public static ArtId GoHome => new("wxART_GO_HOME");
 	/// <summary>Wraps wxART_GO_TO_PARENT.</summary>
-	public const string GoToParent = "wxART_GO_TO_PARENT";
+	public static ArtId GoToParent => new("wxART_GO_TO_PARENT");
 	/// <summary>Wraps wxART_GO_UP.</summary>
-	public const string GoUp = "wxART_GO_UP";
+	public static ArtId GoUp => new("wxART_GO_UP");
 	/// <summary>Wraps wxART_HARDDISK.</summary>
-	public const string HardDisk = "wxART_HARDDISK";
+	public static ArtId HardDisk => new("wxART_HARDDISK");
 	/// <summary>Wraps wxART_HELP.</summary>
-	public const string Help = "wxART_HELP";
+	public static ArtId Help => new("wxART_HELP");
 	/// <summary>Wraps wxART_HELP_BOOK.</summary>
-	public const string HelpBook = "wxART_HELP_BOOK";
+	public static ArtId HelpBook => new("wxART_HELP_BOOK");
 	/// <summary>Wraps wxART_HELP_FOLDER.</summary>
-	public const string HelpFolder = "wxART_HELP_FOLDER";
+	public static ArtId HelpFolder => new("wxART_HELP_FOLDER");
 	/// <summary>Wraps wxART_HELP_PAGE.</summary>
-	public const string HelpPage = "wxART_HELP_PAGE";
+	public static ArtId HelpPage => new("wxART_HELP_PAGE");
 	/// <summary>Wraps wxART_HELP_SETTINGS.</summary>
-	public const string HelpSettings = "wxART_HELP_SETTINGS";
+	public static ArtId HelpSettings => new("wxART_HELP_SETTINGS");
 	/// <summary>Wraps wxART_HELP_SIDE_PANEL.</summary>
-	public const string HelpSidePanel = "wxART_HELP_SIDE_PANEL";
+	public static ArtId HelpSidePanel => new("wxART_HELP_SIDE_PANEL");
 	/// <summary>Wraps wxART_INFORMATION.</summary>
-	public const string Information = "wxART_INFORMATION";
+	public static ArtId Information => new("wxART_INFORMATION");
 	/// <summary>Wraps wxART_LIST_VIEW.</summary>
-	public const string ListView = "wxART_LIST_VIEW";
+	public static ArtId ListView => new("wxART_LIST_VIEW");
 	/// <summary>Wraps wxART_MINUS.</summary>
-	public const string Minus = "wxART_MINUS";
+	public static ArtId Minus => new("wxART_MINUS");
 	/// <summary>Wraps wxART_MISSING_IMAGE.</summary>
-	public const string MissingImage = "wxART_MISSING_IMAGE";
+	public static ArtId MissingImage => new("wxART_MISSING_IMAGE");
 	/// <summary>Wraps wxART_NEW.</summary>
-	public const string New = "wxART_NEW";
+	public static ArtId New => new("wxART_NEW");
 	/// <summary>Wraps wxART_NEW_DIR.</summary>
-	public const string NewDirectory = "wxART_NEW_DIR";
+	public static ArtId NewDirectory => new("wxART_NEW_DIR");
 	/// <summary>Wraps wxART_NORMAL_FILE.</summary>
-	public const string NormalFile = "wxART_NORMAL_FILE";
+	public static ArtId NormalFile => new("wxART_NORMAL_FILE");
 	/// <summary>Wraps wxART_PASTE.</summary>
-	public const string Paste = "wxART_PASTE";
+	public static ArtId Paste => new("wxART_PASTE");
 	/// <summary>Wraps wxART_PLUS.</summary>
-	public const string Plus = "wxART_PLUS";
+	public static ArtId Plus => new("wxART_PLUS");
 	/// <summary>Wraps wxART_PRINT.</summary>
-	public const string Print = "wxART_PRINT";
+	public static ArtId Print => new("wxART_PRINT");
 	/// <summary>Wraps wxART_QUESTION.</summary>
-	public const string Question = "wxART_QUESTION";
+	public static ArtId Question => new("wxART_QUESTION");
 	/// <summary>Wraps wxART_QUIT.</summary>
-	public const string Quit = "wxART_QUIT";
+	public static ArtId Quit => new("wxART_QUIT");
 	/// <summary>Wraps wxART_REDO.</summary>
-	public const string Redo = "wxART_REDO";
+	public static ArtId Redo => new("wxART_REDO");
 	/// <summary>Wraps wxART_REFRESH.</summary>
-	public const string Refresh = "wxART_REFRESH";
+	public static ArtId Refresh => new("wxART_REFRESH");
 	/// <summary>Wraps wxART_REMOVABLE.</summary>
-	public const string Removable = "wxART_REMOVABLE";
+	public static ArtId Removable => new("wxART_REMOVABLE");
 	/// <summary>Wraps wxART_REPORT_VIEW.</summary>
-	public const string ReportView = "wxART_REPORT_VIEW";
+	public static ArtId ReportView => new("wxART_REPORT_VIEW");
 	/// <summary>Wraps wxART_STOP.</summary>
-	public const string Stop = "wxART_STOP";
+	public static ArtId Stop => new("wxART_STOP");
 	/// <summary>Wraps wxART_TICK_MARK.</summary>
-	public const string TickMark = "wxART_TICK_MARK";
+	public static ArtId TickMark => new("wxART_TICK_MARK");
 	/// <summary>Wraps wxART_TIP.</summary>
-	public const string Tip = "wxART_TIP";
+	public static ArtId Tip => new("wxART_TIP");
 	/// <summary>Wraps wxART_UNDO.</summary>
-	public const string Undo = "wxART_UNDO";
+	public static ArtId Undo => new("wxART_UNDO");
 	/// <summary>Wraps wxART_WARNING.</summary>
-	public const string Warning = "wxART_WARNING";
+	public static ArtId Warning => new("wxART_WARNING");
 	/// <summary>Wraps wxART_WX_LOGO.</summary>
-	public const string WxLogo = "wxART_WX_LOGO";
+	public static ArtId WxLogo => new("wxART_WX_LOGO");
 }
 
-/// <summary>Where an ArtProvider image is shown, which can change which image it gives.</summary>
-public static class ArtClient {
+public readonly partial record struct ArtClient {
 	/// <summary>Wraps wxART_BUTTON.</summary>
-	public const string Button = "wxART_BUTTON_C";
+	public static ArtClient Button => new("wxART_BUTTON_C");
 	/// <summary>Wraps wxART_CMN_DIALOG.</summary>
-	public const string CommonDialog = "wxART_CMN_DIALOG_C";
+	public static ArtClient CommonDialog => new("wxART_CMN_DIALOG_C");
 	/// <summary>Wraps wxART_FRAME_ICON.</summary>
-	public const string FrameIcon = "wxART_FRAME_ICON_C";
+	public static ArtClient FrameIcon => new("wxART_FRAME_ICON_C");
 	/// <summary>Wraps wxART_HELP_BROWSER.</summary>
-	public const string HelpBrowser = "wxART_HELP_BROWSER_C";
+	public static ArtClient HelpBrowser => new("wxART_HELP_BROWSER_C");
 	/// <summary>Wraps wxART_LIST.</summary>
-	public const string List = "wxART_LIST_C";
+	public static ArtClient List => new("wxART_LIST_C");
 	/// <summary>Wraps wxART_MENU.</summary>
-	public const string Menu = "wxART_MENU_C";
+	public static ArtClient Menu => new("wxART_MENU_C");
 	/// <summary>Wraps wxART_MESSAGE_BOX.</summary>
-	public const string MessageBox = "wxART_MESSAGE_BOX_C";
+	public static ArtClient MessageBox => new("wxART_MESSAGE_BOX_C");
 	/// <summary>Wraps wxART_OTHER.</summary>
-	public const string Other = "wxART_OTHER_C";
+	public static ArtClient Other => new("wxART_OTHER_C");
 	/// <summary>Wraps wxART_TOOLBAR.</summary>
-	public const string ToolBar = "wxART_TOOLBAR_C";
+	public static ArtClient ToolBar => new("wxART_TOOLBAR_C");
 }

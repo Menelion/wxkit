@@ -15,33 +15,28 @@ public static unsafe partial class ArtProvider {
 	}
 
 	/// <summary>Query registered providers for bitmap with given ID.</summary>
-	public static Bitmap? GetBitmap(string id, string client = ArtClient.Other, Size? size = null) {
+	public static Bitmap? GetBitmap(ArtId id, ArtClient? client = null, Size? size = null) {
 		Application.VerifyAccess();
-		ArgumentNullException.ThrowIfNull(id);
-		ArgumentNullException.ThrowIfNull(client);
-		fixed (char* idText = id)
-		fixed (char* clientText = client) {
-			return global::WxKit.Bitmap.Take(WxKitNative.ArtProviderGetBitmap(idText, NativeString.Length(id), clientText, NativeString.Length(client), size ?? global::WxKit.Size.Default));
+		fixed (char* idText = id.Name)
+		fixed (char* clientText = ArtClient.NameOf(client)) {
+			return global::WxKit.Bitmap.Take(WxKitNative.ArtProviderGetBitmap(idText, NativeString.Length(id.Name), clientText, NativeString.Length(ArtClient.NameOf(client)), size ?? global::WxKit.Size.Default));
 		}
 	}
 
 	/// <summary>Returns a suitable size hint for the given wxArtClient in DIPs.</summary>
-	public static Size GetDipSizeHint(string client) {
+	public static Size GetDipSizeHint(ArtClient client) {
 		Application.VerifyAccess();
-		ArgumentNullException.ThrowIfNull(client);
-		fixed (char* clientText = client) {
-			return WxKitNative.ArtProviderGetDIPSizeHint(clientText, NativeString.Length(client));
+		fixed (char* clientText = ArtClient.NameOf(client)) {
+			return WxKitNative.ArtProviderGetDIPSizeHint(clientText, NativeString.Length(ArtClient.NameOf(client)));
 		}
 	}
 
 	/// <summary>Same as wxArtProvider::GetBitmap, but return a wxIcon object (or wxNullIcon on failure).</summary>
-	public static Icon? GetIcon(string id, string client = ArtClient.Other, Size? size = null) {
+	public static Icon? GetIcon(ArtId id, ArtClient? client = null, Size? size = null) {
 		Application.VerifyAccess();
-		ArgumentNullException.ThrowIfNull(id);
-		ArgumentNullException.ThrowIfNull(client);
-		fixed (char* idText = id)
-		fixed (char* clientText = client) {
-			return global::WxKit.Icon.Take(WxKitNative.ArtProviderGetIcon(idText, NativeString.Length(id), clientText, NativeString.Length(client), size ?? global::WxKit.Size.Default));
+		fixed (char* idText = id.Name)
+		fixed (char* clientText = ArtClient.NameOf(client)) {
+			return global::WxKit.Icon.Take(WxKitNative.ArtProviderGetIcon(idText, NativeString.Length(id.Name), clientText, NativeString.Length(ArtClient.NameOf(client)), size ?? global::WxKit.Size.Default));
 		}
 	}
 
@@ -52,35 +47,32 @@ public static unsafe partial class ArtProvider {
 	}
 
 	/// <summary>Helper used by GetMessageBoxIcon(): return the art id corresponding to the standard wxICON_INFORMATION/WARNING/ERROR/QUESTION flags (only one can be set).</summary>
-	public static string GetMessageBoxIconId(MessageIcon icon) {
+	public static ArtId GetMessageBoxIconId(MessageIcon icon) {
 		Application.VerifyAccess();
-		return NativeString.Take(WxKitNative.ArtProviderGetMessageBoxIconId((int)icon));
+		return new ArtId(NativeString.Take(WxKitNative.ArtProviderGetMessageBoxIconId((int)icon)));
 	}
 
 	/// <summary>Returns native icon size for use specified by client hint in DIPs.</summary>
-	public static Size GetNativeDipSizeHint(string client) {
+	public static Size GetNativeDipSizeHint(ArtClient client) {
 		Application.VerifyAccess();
-		ArgumentNullException.ThrowIfNull(client);
-		fixed (char* clientText = client) {
-			return WxKitNative.ArtProviderGetNativeDIPSizeHint(clientText, NativeString.Length(client));
+		fixed (char* clientText = ArtClient.NameOf(client)) {
+			return WxKitNative.ArtProviderGetNativeDIPSizeHint(clientText, NativeString.Length(ArtClient.NameOf(client)));
 		}
 	}
 
 	/// <summary>Returns native icon size for use specified by client hint.</summary>
-	public static Size GetNativeSizeHint(string client, Window? window = null) {
+	public static Size GetNativeSizeHint(ArtClient client, Window? window = null) {
 		Application.VerifyAccess();
-		ArgumentNullException.ThrowIfNull(client);
-		fixed (char* clientText = client) {
-			return WxKitNative.ArtProviderGetNativeSizeHint(clientText, NativeString.Length(client), window is null ? null : (WxkWindow*)window.Native);
+		fixed (char* clientText = ArtClient.NameOf(client)) {
+			return WxKitNative.ArtProviderGetNativeSizeHint(clientText, NativeString.Length(ArtClient.NameOf(client)), window is null ? null : (WxkWindow*)window.Native);
 		}
 	}
 
 	/// <summary>Returns a suitable size hint for the given wxArtClient.</summary>
-	public static Size GetSizeHint(string client, Window? window = null) {
+	public static Size GetSizeHint(ArtClient client, Window? window = null) {
 		Application.VerifyAccess();
-		ArgumentNullException.ThrowIfNull(client);
-		fixed (char* clientText = client) {
-			return WxKitNative.ArtProviderGetSizeHint(clientText, NativeString.Length(client), window is null ? null : (WxkWindow*)window.Native);
+		fixed (char* clientText = ArtClient.NameOf(client)) {
+			return WxKitNative.ArtProviderGetSizeHint(clientText, NativeString.Length(ArtClient.NameOf(client)), window is null ? null : (WxkWindow*)window.Native);
 		}
 	}
 }

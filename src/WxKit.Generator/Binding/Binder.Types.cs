@@ -102,7 +102,9 @@ internal sealed partial class Binder {
 			"double" or "wxDouble" => NumberConversion.Double,
 			"float" => NumberConversion.Float,
 			"unsigned char" or "wxByte" => NumberConversion.Byte,
-			"wxString" or "ButtonLabel" or "wxArtID" or "wxArtClient" => StringConversion.Instance,
+			"wxString" or "ButtonLabel" => StringConversion.Instance,
+			"wxArtID" => ArtConversion.Id,
+			"wxArtClient" => ArtConversion.Client,
 			// An unsigned long is 32 bits on Windows and 64 elsewhere, so it crosses as a size_t.
 			"size_t" or "unsigned long" => CountConversion.Size,
 			"unsigned" or "unsigned int" or "wxUint32" => CountConversion.Unsigned,
@@ -151,8 +153,9 @@ internal sealed partial class Binder {
 			case StringConversion when StringLiteralPattern().IsMatch(value):
 				managed = value;
 				return true;
-			case StringConversion when api.StringConstants.TryGetValue(value, out string? constant):
-				managed = $"{(constant.EndsWith("_C", StringComparison.Ordinal) ? "ArtClient" : "ArtId")}.{Naming.Words(value["wxART_".Length..])}";
+			case ArtConversion when value == "wxART_OTHER":
+				managed = "null";
+				isNull = true;
 				return true;
 			case NumberConversion number when number == NumberConversion.Int && value == "wxID_ANY":
 				managed = "StandardId.Any";

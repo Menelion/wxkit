@@ -64,6 +64,6 @@ public class IconBundleTests {
 		IReadOnlyList<Icon> icons = ArtProvider.GetIconBundle(ArtId.Error, ArtClient.FrameIcon);
 		Assert.NotEmpty(icons);
 		Assert.All(icons, static icon => Assert.True(icon.IsOk));
-		Assert.Empty(ArtProvider.GetIconBundle("wxkit-no-such-art"));
+		Assert.Empty(ArtProvider.GetIconBundle(new ArtId("wxkit-no-such-art")));
 	});
 }

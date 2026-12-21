@@ -100,6 +100,25 @@ internal class StringConversion : Conversion {
 	private static string Pinned(string name) => name.TrimStart('@') + "Text";
 }
 
+/// <summary>The name of an art provider's image, or of where one is shown, which wxWidgets has as strings.</summary>
+internal sealed class ArtConversion(string type) : StringConversion {
+	public static ArtConversion Id { get; } = new("ArtId");
+
+	public static ArtConversion Client { get; } = new("ArtClient");
+
+	public override string ManagedType(bool nullable) => nullable ? type + "?" : type;
+
+	public override string? Check(string name, bool nullable) => null;
+
+	public override string? Fixed(string name) => $"fixed (char* {name}Text = {Text(name)})";
+
+	public override IEnumerable<string> InteropArguments(string name, bool nullable) => [$"{name}Text", $"NativeString.Length({Text(name)})"];
+
+	public override string ManagedReturn(string expression) => $"new {type}(NativeString.Take({expression}))";
+
+	private string Text(string name) => this == Client ? $"ArtClient.NameOf({name})" : $"{name}.Name";
+}
+
 internal sealed class UriConversion : Conversion {
 	public static UriConversion Instance { get; } = new();
 
