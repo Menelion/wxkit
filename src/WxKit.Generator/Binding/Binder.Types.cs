@@ -111,7 +111,7 @@ internal sealed partial class Binder {
 			"wxDataViewItem" => ItemIdConversion.DataViewItem,
 			"wxTreeListItem" => ItemIdConversion.TreeListItem,
 			"wxVariant" => VariantConversion.Instance,
-			"wxDateTime" => DateTimeConversion.Instance,
+			"wxDateTime" => DateConversion.Instance,
 			"wxArrayString" => StringArrayConversion.Instance,
 			"wxColour" => ColorConversion.Instance,
 			"wxPoint" => GeometryConversion.Point,
@@ -128,7 +128,7 @@ internal sealed partial class Binder {
 		managed = null;
 		isNull = false;
 		string value = cppDefault.Trim();
-		if (conversion is GeometryConversion geometry && geometry.IsDefault(value) || value is "nullptr" or "NULL" or "0" && conversion.AcceptsNull || conversion is ColorConversion && value == "wxNullColour" || conversion is DateTimeConversion && value is "wxDefaultDateTime" or "wxInvalidDateTime" || conversion is ValueConversion && (value.StartsWith("wxNull", StringComparison.Ordinal) || value.EndsWith("()", StringComparison.Ordinal))) {
+		if (conversion is GeometryConversion geometry && geometry.IsDefault(value) || value is "nullptr" or "NULL" or "0" && conversion.AcceptsNull || conversion is ColorConversion && value == "wxNullColour" || conversion is DateConversion && value is "wxDefaultDateTime" or "wxInvalidDateTime" || conversion is ValueConversion && (value.StartsWith("wxNull", StringComparison.Ordinal) || value.EndsWith("()", StringComparison.Ordinal))) {
 			managed = "null";
 			isNull = true;
 			return true;

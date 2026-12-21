@@ -268,8 +268,9 @@ internal sealed class RangeConversion(Conversion first, Conversion second, strin
 	public override IEnumerable<string> InteropArguments(string name, bool nullable) => [.. first.InteropArguments(name + "Start", nullable), .. second.InteropArguments(isLength ? $"{name}End - {name}Start" : name + "End", nullable)];
 }
 
-internal sealed class DateTimeConversion : Conversion {
-	public static DateTimeConversion Instance { get; } = new();
+/// <summary>A wxDateTime, which every wxWidgets member the generator binds uses for a date alone.</summary>
+internal sealed class DateConversion : Conversion {
+	public static DateConversion Instance { get; } = new();
 
 	public override string Suffix => "DateTime";
 
@@ -287,11 +288,11 @@ internal sealed class DateTimeConversion : Conversion {
 
 	public override IEnumerable<string> InteropParameters(string name) => [$"WxkDateTime {name}"];
 
-	public override string ManagedType(bool nullable) => "DateTime?";
+	public override string ManagedType(bool nullable) => "DateOnly?";
 
 	public override IEnumerable<string> InteropArguments(string name, bool nullable) => [$"global::WxKit.NativeDateTime.ToNative({name})"];
 
-	public override string ManagedReturn(string expression) => $"global::WxKit.NativeDateTime.FromNative({expression})";
+	public override string ManagedReturn(string expression) => $"global::WxKit.NativeDateTime.DateFromNative({expression})";
 
 	public override bool AcceptsNull => true;
 }

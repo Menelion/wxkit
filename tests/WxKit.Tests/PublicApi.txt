@@ -650,7 +650,7 @@ class WxKit.Button : AnyButton
     VerticalScrollBar = -2147483648
     WantsChars = 262144
 class WxKit.CalendarCtrl : Control
-    CalendarCtrl(Window parent, DateTime? date = null, int id = -1, Point? position = null, Size? size = null, CalendarCtrlStyle style = CalendarCtrlStyle.ShowHolidays)
+    CalendarCtrl(Window parent, DateOnly? date = null, int id = -1, Point? position = null, Size? size = null, CalendarCtrlStyle style = CalendarCtrlStyle.ShowHolidays)
     CalendarCtrlStyle Style { get; set; }
     CalendarHitTestResult HitTest(Point position)
     Color? HeaderBackgroundColor { get; set; }
@@ -659,9 +659,9 @@ class WxKit.CalendarCtrl : Control
     Color? HighlightForegroundColor { get; set; }
     Color? HolidayBackgroundColor { get; set; }
     Color? HolidayForegroundColor { get; set; }
-    DateTime? Date { get; set; }
+    DateOnly? Date { get; set; }
     bool EnableMonthChange(bool enable = true)
-    bool SetDateRange(DateTime? earliest = null, DateTime? latest = null)
+    bool SetDateRange(DateOnly? earliest = null, DateOnly? latest = null)
     event EventHandler<CalendarEventArgs>? DateActivated
     event EventHandler<CalendarEventArgs>? PageChanged
     event EventHandler<CalendarEventArgs>? SelectionChanged
@@ -1491,14 +1491,15 @@ abstract class WxKit.DataViewVirtualListModel : DataViewModel
     void NotifyRowValueChanged(int row, int column)
     void Reset(int count)
 class WxKit.DateEventArgs : CommandEventArgs
-    DateTime? Date { get; }
+    DateOnly? Date { get; }
+    TimeOnly? Time { get; }
 class WxKit.DatePickerCtrl : Control
-    DatePickerCtrl(Window parent, DateTime? date = null, int id = -1, Point? position = null, Size? size = null, DatePickerCtrlStyle style = DatePickerCtrlStyle.ShowCentury)
+    DateOnly? Value { get; set; }
+    DatePickerCtrl(Window parent, DateOnly? date = null, int id = -1, Point? position = null, Size? size = null, DatePickerCtrlStyle style = DatePickerCtrlStyle.ShowCentury)
     DatePickerCtrlStyle Style { get; set; }
-    DateTime? Value { get; set; }
     event EventHandler<DateEventArgs>? DateChanged
     void SetNullText(string text)
-    void SetRange(DateTime? earliest, DateTime? latest)
+    void SetRange(DateOnly? earliest, DateOnly? latest)
 [Flags] enum WxKit.DatePickerCtrlStyle : long
     AllowNone = 8
     AlwaysShowScrollBar = 8388608

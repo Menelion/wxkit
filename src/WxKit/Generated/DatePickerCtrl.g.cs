@@ -7,15 +7,15 @@ namespace WxKit;
 /// <summary>This control allows the user to select a date. Wraps wxDatePickerCtrl.</summary>
 public unsafe partial class DatePickerCtrl : Control {
 	/// <summary>Initializes the object and calls Create() with all the parameters.</summary>
-	public DatePickerCtrl(Window parent, DateTime? date = null, int id = StandardId.Any, Point? position = null, Size? size = null, DatePickerCtrlStyle style = DatePickerCtrlStyle.ShowCentury) : this(CreateNative(parent, date, id, position, size, style)) {
+	public DatePickerCtrl(Window parent, DateOnly? date = null, int id = StandardId.Any, Point? position = null, Size? size = null, DatePickerCtrlStyle style = DatePickerCtrlStyle.ShowCentury) : this(CreateNative(parent, date, id, position, size, style)) {
 	}
 
 	internal DatePickerCtrl(WxkWindow* native) : base(native) {
 	}
 
 	/// <summary>Returns the currently entered date.</summary>
-	public DateTime? Value {
-		get => global::WxKit.NativeDateTime.FromNative(WxKitNative.DatePickerCtrlGetValue(Native));
+	public DateOnly? Value {
+		get => global::WxKit.NativeDateTime.DateFromNative(WxKitNative.DatePickerCtrlGetValue(Native));
 		set => WxKitNative.DatePickerCtrlSetValue(Native, global::WxKit.NativeDateTime.ToNative(value));
 	}
 
@@ -40,9 +40,9 @@ public unsafe partial class DatePickerCtrl : Control {
 	}
 
 	/// <summary>Sets the valid range for the date selection.</summary>
-	public void SetRange(DateTime? earliest, DateTime? latest) => WxKitNative.DatePickerCtrlSetRange(Native, global::WxKit.NativeDateTime.ToNative(earliest), global::WxKit.NativeDateTime.ToNative(latest));
+	public void SetRange(DateOnly? earliest, DateOnly? latest) => WxKitNative.DatePickerCtrlSetRange(Native, global::WxKit.NativeDateTime.ToNative(earliest), global::WxKit.NativeDateTime.ToNative(latest));
 
-	private static WxkWindow* CreateNative(Window parent, DateTime? date, int id, Point? position, Size? size, DatePickerCtrlStyle style) {
+	private static WxkWindow* CreateNative(Window parent, DateOnly? date, int id, Point? position, Size? size, DatePickerCtrlStyle style) {
 		Application.VerifyAccess();
 		ArgumentNullException.ThrowIfNull(parent);
 		return WxKitNative.DatePickerCtrlNew((WxkWindow*)parent.Native, id, global::WxKit.NativeDateTime.ToNative(date), position ?? global::WxKit.Point.Default, size ?? global::WxKit.Size.Default, (long)style);

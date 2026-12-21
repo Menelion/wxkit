@@ -3,14 +3,11 @@ namespace WxKit.Tests;
 public class DateTests {
 	[Fact]
 	public Task PicksADate() => Gui.WithFrame(frame => {
-		DateTime birthday = new(1990, 7, 14);
-		DatePickerCtrl picker = new(frame, birthday);
-		Assert.Equal(birthday, picker.Value?.Date);
-		Assert.Equal(DateTimeKind.Local, picker.Value?.Kind);
-		DateTime later = new(2026, 2, 28);
-		picker.Value = later;
-		Assert.Equal(later, picker.Value?.Date);
-		picker.SetRange(new DateTime(2000, 1, 1), new DateTime(2030, 12, 31));
+		DatePickerCtrl picker = new(frame, new DateOnly(1990, 7, 14));
+		Assert.Equal(new DateOnly(1990, 7, 14), picker.Value);
+		picker.Value = new DateOnly(2026, 2, 28);
+		Assert.Equal(new DateOnly(2026, 2, 28), picker.Value);
+		picker.SetRange(new DateOnly(2000, 1, 1), new DateOnly(2030, 12, 31));
 	});
 
 	[Fact]
@@ -23,12 +20,10 @@ public class DateTests {
 
 	[Fact]
 	public Task ShowsACalendar() => Gui.WithFrame(frame => {
-		DateTime day = new(2026, 11, 15);
-		CalendarCtrl calendar = new(frame, day);
-		Assert.Equal(day, calendar.Date?.Date);
-		DateTime noon = new(2026, 3, 9, 12, 0, 0, DateTimeKind.Utc);
-		calendar.Date = noon;
-		Assert.Equal(noon.ToLocalTime().Date, calendar.Date?.Date);
-		Assert.True(calendar.SetDateRange(new DateTime(2026, 1, 1), new DateTime(2026, 12, 31)));
+		CalendarCtrl calendar = new(frame, new DateOnly(2026, 11, 15));
+		Assert.Equal(new DateOnly(2026, 11, 15), calendar.Date);
+		calendar.Date = new DateOnly(2026, 3, 9);
+		Assert.Equal(new DateOnly(2026, 3, 9), calendar.Date);
+		Assert.True(calendar.SetDateRange(new DateOnly(2026, 1, 1), new DateOnly(2026, 12, 31)));
 	});
 }

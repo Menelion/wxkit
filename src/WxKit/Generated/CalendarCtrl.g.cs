@@ -7,15 +7,15 @@ namespace WxKit;
 /// <summary>The calendar control allows the user to pick a date. Wraps wxCalendarCtrl.</summary>
 public unsafe partial class CalendarCtrl : Control {
 	/// <summary>Does the same as Create() method.</summary>
-	public CalendarCtrl(Window parent, DateTime? date = null, int id = StandardId.Any, Point? position = null, Size? size = null, CalendarCtrlStyle style = CalendarCtrlStyle.ShowHolidays) : this(CreateNative(parent, date, id, position, size, style)) {
+	public CalendarCtrl(Window parent, DateOnly? date = null, int id = StandardId.Any, Point? position = null, Size? size = null, CalendarCtrlStyle style = CalendarCtrlStyle.ShowHolidays) : this(CreateNative(parent, date, id, position, size, style)) {
 	}
 
 	internal CalendarCtrl(WxkWindow* native) : base(native) {
 	}
 
 	/// <summary>Gets the currently selected date.</summary>
-	public DateTime? Date {
-		get => global::WxKit.NativeDateTime.FromNative(WxKitNative.CalendarCtrlGetDate(Native));
+	public DateOnly? Date {
+		get => global::WxKit.NativeDateTime.DateFromNative(WxKitNative.CalendarCtrlGetDate(Native));
 		set => WxKitNative.CalendarCtrlSetDate(Native, global::WxKit.NativeDateTime.ToNative(value));
 	}
 
@@ -71,12 +71,12 @@ public unsafe partial class CalendarCtrl : Control {
 	public void ResetAttributes(int day) => WxKitNative.CalendarCtrlResetAttr(Native, checked((nuint)day));
 
 	/// <summary>Restrict the dates that can be selected in the control to the specified range.</summary>
-	public bool SetDateRange(DateTime? earliest = null, DateTime? latest = null) => WxKitNative.CalendarCtrlSetDateRange(Native, global::WxKit.NativeDateTime.ToNative(earliest), global::WxKit.NativeDateTime.ToNative(latest)) != 0;
+	public bool SetDateRange(DateOnly? earliest = null, DateOnly? latest = null) => WxKitNative.CalendarCtrlSetDateRange(Native, global::WxKit.NativeDateTime.ToNative(earliest), global::WxKit.NativeDateTime.ToNative(latest)) != 0;
 
 	/// <summary>Marks the specified day as being a holiday in the current month.</summary>
 	public void SetHoliday(int day) => WxKitNative.CalendarCtrlSetHoliday(Native, checked((nuint)day));
 
-	private static WxkWindow* CreateNative(Window parent, DateTime? date, int id, Point? position, Size? size, CalendarCtrlStyle style) {
+	private static WxkWindow* CreateNative(Window parent, DateOnly? date, int id, Point? position, Size? size, CalendarCtrlStyle style) {
 		Application.VerifyAccess();
 		ArgumentNullException.ThrowIfNull(parent);
 		return WxKitNative.CalendarCtrlNew((WxkWindow*)parent.Native, id, global::WxKit.NativeDateTime.ToNative(date), position ?? global::WxKit.Point.Default, size ?? global::WxKit.Size.Default, (long)style);

@@ -10,5 +10,5 @@ public unsafe partial class DateEventArgs : CommandEventArgs {
 	}
 
 	/// <summary>Returns the date.</summary>
-	public DateTime? Date => global::WxKit.NativeDateTime.FromNative(WxKitNative.DateEventGetDate(Handle));
+	public DateOnly? Date => global::WxKit.NativeDateTime.DateFromNative(WxKitNative.DateEventGetDate(Handle));
 }
