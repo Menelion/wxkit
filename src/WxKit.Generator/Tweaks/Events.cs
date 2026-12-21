@@ -10,8 +10,7 @@ internal static class Events {
 		tweaks.Class("wxSpinDoubleEvent").HidesInherited("Value");
 		tweaks.Class("wxDataViewEvent").HidesInherited("Value");
 		tweaks.Class("wxListEvent").HidesInherited("Text");
-		// Veto is hand-written, to refuse when the close can't be vetoed.
-		tweaks.Class("wxCloseEvent", e => e.Ignore("Veto").Rename("GetVeto", "IsVetoed").Property("IsLoggingOff", "GetLoggingOff").IgnoreEvent("EVT_QUERY_END_SESSION", "EVT_END_SESSION"));
+		tweaks.Class("wxCloseEvent", e => e.Ignore("Veto").Internal("GetVeto").Rename("CanVeto", "CanCancel").Summary("CanVeto", "Whether Cancel can keep the window open, which it can't when the close is forced.").Property("IsLoggingOff", "GetLoggingOff").IgnoreEvent("EVT_QUERY_END_SESSION", "EVT_END_SESSION"));
 		tweaks.Class("wxActivateEvent").Property("IsActive", "GetActive");
 		tweaks.Class("wxUpdateUIEvent", e => e
 			.Property("IsEnabled", "GetEnabled")
@@ -60,7 +59,7 @@ internal static class Events {
 			window.ParameterEnum("RegisterHotKey", "virtualKeyCode", "wxKeyCode").ParameterName("RegisterHotKey", "virtualKeyCode", "key");
 		});
 		foreach (string eventClass in (string[])[
-			"wxNotifyEvent", "wxKeyEvent", "wxSizeEvent", "wxMoveEvent", "wxFocusEvent",
+			"wxKeyEvent", "wxSizeEvent", "wxMoveEvent", "wxFocusEvent",
 			"wxChildFocusEvent", "wxPaintEvent", "wxShowEvent", "wxIconizeEvent", "wxMaximizeEvent",
 			"wxActivateEvent", "wxIdleEvent", "wxUpdateUIEvent", "wxContextMenuEvent", "wxHelpEvent",
 			"wxSysColourChangedEvent", "wxDPIChangedEvent", "wxInitDialogEvent", "wxMenuEvent",
@@ -72,6 +71,7 @@ internal static class Events {
 		]) {
 			tweaks.Class(eventClass);
 		}
+		tweaks.Class("wxNotifyEvent").Internal("Veto", "Allow", "IsAllowed").Describe("The base of the events that tell of a change, some of which can be canceled before it happens.");
 		tweaks.Class("wxIconizeEvent").Named("MinimizeEventArgs").Rename("IsIconized", "IsMinimized");
 		tweaks.NameEnumMember("wxID_ICONIZE_FRAME", "MinimizeFrame");
 		tweaks.NameEnumMember("wxSYS_CAN_ICONIZE_FRAME", "CanMinimizeFrame");

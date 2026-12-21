@@ -104,7 +104,7 @@ public unsafe partial class ListCtrl : Control {
 		remove => RemoveHandler(EventType.ListCtrlBeginDrag, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>Begin editing a label. This can be prevented by calling Veto(). Processes a wxEVT_LIST_BEGIN_LABEL_EDIT event type.</summary>
+	/// <summary>Begin editing a label. Setting Cancel to true prevents it. Processes a wxEVT_LIST_BEGIN_LABEL_EDIT event type.</summary>
 	public event EventHandler<ListEventArgs>? BeginLabelEdit {
 		add => AddHandler(EventType.ListCtrlBeginLabelEdit, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlBeginLabelEdit, StandardId.Any, StandardId.Any, value);
@@ -122,7 +122,7 @@ public unsafe partial class ListCtrl : Control {
 		remove => RemoveHandler(EventType.ListCtrlCacheHint, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>The user started resizing a column - can be vetoed. Processes a wxEVT_LIST_COL_BEGIN_DRAG event type.</summary>
+	/// <summary>The user started resizing a column - can be canceled. Processes a wxEVT_LIST_COL_BEGIN_DRAG event type.</summary>
 	public event EventHandler<ListEventArgs>? ColumnBeginDrag {
 		add => AddHandler(EventType.ListCtrlColumnBeginDrag, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlColumnBeginDrag, StandardId.Any, StandardId.Any, value);
@@ -152,7 +152,7 @@ public unsafe partial class ListCtrl : Control {
 		remove => RemoveHandler(EventType.ListCtrlColumnRightClick, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>Finish editing a label. This can be prevented by calling Veto(). Processes a wxEVT_LIST_END_LABEL_EDIT event type.</summary>
+	/// <summary>Finish editing a label. Setting Cancel to true prevents it. Processes a wxEVT_LIST_END_LABEL_EDIT event type.</summary>
 	public event EventHandler<ListEventArgs>? EndLabelEdit {
 		add => AddHandler(EventType.ListCtrlEndLabelEdit, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlEndLabelEdit, StandardId.Any, StandardId.Any, value);

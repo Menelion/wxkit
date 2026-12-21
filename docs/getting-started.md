@@ -108,8 +108,8 @@ return Application.Run(() => {
 	frame.MenuBar = menuBar;
 	frame.CreateStatusBar();
 	frame.Closing += (_, e) => {
-		if (saved || !e.CanVeto) return;
-		if (MessageBox.Show("Quit without saving your tasks?", "To do", MessageDialogStyle.YesNo | MessageDialogStyle.IconQuestion, frame) != StandardId.Yes) e.Veto();
+		if (saved || !e.CanCancel) return;
+		if (MessageBox.Show("Quit without saving your tasks?", "To do", MessageDialogStyle.YesNo | MessageDialogStyle.IconQuestion, frame) != StandardId.Yes) e.Cancel = true;
 	};
 	save.Click += async (_, _) => {
 		using FileDialog dialog = new(frame, "Save tasks", defaultFileName: "tasks.txt", wildcard: "Text files (*.txt)|*.txt", style: FileDialogStyle.Save | FileDialogStyle.OverwritePrompt);
@@ -180,7 +180,7 @@ A menu item with a standard id, such as `StandardId.Save`, gets the platform's u
 
 `MessageBox.Show` and a dialog's `ShowModal` return the id of the button that closed them, such as `StandardId.Yes` or `StandardId.Ok`. Unlike a control, a dialog is disposed of when you're done with it, as the `using` declaration does with the file dialog.
 
-A frame raises `Closing` before it closes. A handler can stop it with `e.Veto()`, unless `CanVeto` is false, as when the window is closed with `frame.Close(force: true)`. If no handler vetoes, the window closes once the handlers return.
+A frame raises `Closing` before it closes. A handler can stop it with `e.Cancel = true`, unless `CanCancel` is false, as when the window is closed with `frame.Close(force: true)`. If no handler sets it, the window closes once the handlers return.
 
 ## Publish with Native AOT
 

@@ -33,8 +33,8 @@ return Application.Run(() => {
 	timer.Tick += (_, _) => uptime.Label = $"Running for {++seconds} seconds";
 	timer.Start(TimeSpan.FromSeconds(1));
 	frame.Closing += (_, e) => {
-		if (e.CanVeto && name.Value.Length > 0 && MessageBox.Show("Quit Hello?", "Hello", MessageDialogStyle.YesNo | MessageDialogStyle.IconQuestion, frame) != StandardId.Yes) {
-			e.Veto();
+		if (e.CanCancel && name.Value.Length > 0 && MessageBox.Show("Quit Hello?", "Hello", MessageDialogStyle.YesNo | MessageDialogStyle.IconQuestion, frame) != StandardId.Yes) {
+			e.Cancel = true;
 			return;
 		}
 		timer.Dispose();

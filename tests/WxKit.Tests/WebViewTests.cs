@@ -64,7 +64,7 @@ public class WebViewTests {
 		TaskCompletionSource<string> refused = new(TaskCreationOptions.RunContinuationsAsynchronously);
 		view.Navigating += (_, e) => {
 			if (e.Url is not Uri url || !url.AbsolutePath.Contains("refused", StringComparison.Ordinal)) return;
-			e.Veto();
+			e.Cancel = true;
 			refused.TrySetResult(url.AbsoluteUri);
 		};
 		frame.Show();

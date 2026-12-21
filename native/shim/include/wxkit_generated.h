@@ -306,9 +306,9 @@ WXK_FUNCTION(uint8_t) wxk_ClientDC_CanBeUsedForDrawing(wxk_Window* window) WXK_N
 
 // wxCloseEvent
 
+WXK_FUNCTION(uint8_t) wxk_CloseEvent_GetVeto(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_CloseEvent_GetLoggingOff(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_CloseEvent_CanVeto(wxk_Event* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_CloseEvent_GetVeto(wxk_Event* self) WXK_NOEXCEPT;
 
 // wxCollapsiblePane
 
@@ -1898,8 +1898,8 @@ WXK_FUNCTION(uint8_t) wxk_NotificationMessage_MSWUseToasts(const char16_t* short
 // wxNotifyEvent
 
 WXK_FUNCTION(void) wxk_NotifyEvent_Allow(wxk_Event* self) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_NotifyEvent_Veto(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_NotifyEvent_IsAllowed(wxk_Event* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_NotifyEvent_Veto(wxk_Event* self) WXK_NOEXCEPT;
 
 // wxNumberEntryDialog
 

@@ -103,23 +103,23 @@ public class ApplicationTests {
 	[Fact]
 	public Task PostsOnlyWhileTheApplicationRuns() => Scenario("stopped", "before: False, True, True; running: True; after: False, True, True");
 
-	// The answer's bits: 1 vetoes, and 2 leaves out wxWidgets' own handler.
+	// The answer's bits: 1 cancels, and 2 leaves out wxWidgets' own handler.
 	[Fact]
 	public Task RaisesTheSessionEventsWithTheirAnswers() => Gui.Run(() => {
 		Assert.Equal(0, Application.HandleSession(0, true, false));
 		Assert.Equal(0, Application.HandleSession(1, false, false));
 		List<string> seen = [];
-		bool veto = false;
+		bool cancel = false;
 		bool handled = false;
 		bool takeBack = false;
 		EventHandler<SessionEndingEventArgs> ending = (sender, e) => {
-			seen.Add($"ending {e.CanVeto} {e.IsLoggingOff} {sender == Application.Current}");
-			if (veto) e.Veto();
+			seen.Add($"ending {e.CanCancel} {e.IsLoggingOff} {sender == Application.Current}");
+			if (cancel) e.Cancel = true;
 			e.Handled = handled;
 		};
 		EventHandler<SessionEndingEventArgs> second = (_, e) => {
-			if (takeBack) e.Veto(false);
-			seen.Add($"vetoed {e.IsVetoed}");
+			if (takeBack) e.Cancel = false;
+			seen.Add($"canceled {e.Cancel}");
 		};
 		EventHandler<SessionEndedEventArgs> ended = (sender, e) => seen.Add($"ended {e.IsLoggingOff} {sender == Application.Current}");
 		Application.SessionEnding += ending;
@@ -127,14 +127,14 @@ public class ApplicationTests {
 		Application.SessionEnded += ended;
 		try {
 			Assert.Equal(0, Application.HandleSession(0, true, true));
-			veto = true;
+			cancel = true;
 			Assert.Equal(1, Application.HandleSession(0, true, false));
 			handled = true;
 			Assert.Equal(3, Application.HandleSession(0, true, false));
 			takeBack = true;
 			Assert.Equal(2, Application.HandleSession(0, true, false));
 			Assert.Equal(0, Application.HandleSession(1, false, true));
-			Assert.Equal(["ending True True True", "vetoed False", "ending True False True", "vetoed True", "ending True False True", "vetoed True", "ending True False True", "vetoed False", "ended True True"], seen);
+			Assert.Equal(["ending True True True", "canceled False", "ending True False True", "canceled True", "ending True False True", "canceled True", "ending True False True", "canceled False", "ended True True"], seen);
 			seen.Clear();
 			takeBack = false;
 			Assert.Equal(0, Application.HandleSession(0, false, false));
@@ -152,7 +152,7 @@ public class ApplicationTests {
 	[Fact]
 	public async Task RaisesSessionEndingForTheWindowsMessageOnWindows() {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Windows asks each top-level window whether the session may end; macOS asks the application.");
-		await Scenario("session-ending", "vetoed: False, True True True True, 0; handled: True, True; left alone: False, closed 1 times, could veto True; not subscribed: False, closed 2 times; ended 0 times");
+		await Scenario("session-ending", "canceled: False, True True True True, 0; handled: True, True; left alone: False, closed 1 times, could cancel True; not subscribed: False, closed 2 times; ended 0 times");
 	}
 
 	// wxWidgets ends the process from WM_ENDSESSION's handler, with the exit code OnExit gives.
@@ -288,18 +288,18 @@ public class ApplicationTests {
 		Application.Run(() => {
 			Frame frame = new(null, "Never shown");
 			int closings = 0;
-			bool couldVeto = false;
+			bool couldCancel = false;
 			frame.Closing += (_, e) => {
 				closings++;
-				couldVeto = e.CanVeto;
-				e.Veto();
+				couldCancel = e.CanCancel;
+				e.Cancel = true;
 			};
 			int endings = 0;
 			Application.SessionEnded += (_, _) => endings++;
 			string asked = string.Empty;
 			Action<SessionEndingEventArgs> answer = _ => { };
 			EventHandler<SessionEndingEventArgs> ending = (sender, e) => {
-				asked = $"{e.CanVeto} {e.IsLoggingOff} {Application.IsGuiThread} {sender == Application.Current}";
+				asked = $"{e.CanCancel} {e.IsLoggingOff} {Application.IsGuiThread} {sender == Application.Current}";
 				answer(e);
 			};
 			bool Ask(bool loggingOff) {
@@ -309,15 +309,15 @@ public class ApplicationTests {
 			}
 			Application.Post(() => {
 				Application.SessionEnding += ending;
-				answer = e => e.Veto();
-				string vetoed = $"{Ask(true)}, {asked}, {closings}";
+				answer = e => e.Cancel = true;
+				string canceled = $"{Ask(true)}, {asked}, {closings}";
 				answer = e => e.Handled = true;
 				string handled = $"{Ask(false)}, {closings == 0}";
 				answer = _ => { };
-				string leftAlone = $"{Ask(false)}, closed {closings} times, could veto {couldVeto}";
+				string leftAlone = $"{Ask(false)}, closed {closings} times, could cancel {couldCancel}";
 				Application.SessionEnding -= ending;
 				string notSubscribed = $"{Ask(false)}, closed {closings} times";
-				result = $"vetoed: {vetoed}; handled: {handled}; left alone: {leftAlone}; not subscribed: {notSubscribed}; ended {endings} times";
+				result = $"canceled: {canceled}; handled: {handled}; left alone: {leftAlone}; not subscribed: {notSubscribed}; ended {endings} times";
 				frame.Destroy();
 				Application.Exit();
 			});

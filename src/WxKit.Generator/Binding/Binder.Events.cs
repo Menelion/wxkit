@@ -33,9 +33,17 @@ internal sealed partial class Binder {
 				name += "Event";
 			}
 			if (bound.Events.Any(existing => existing.Name == name)) continue;
-			bound.Events.Add(new BoundEvent(name, type, found.Description));
+			bound.Events.Add(new BoundEvent(name, type, CancelWords(found.Description)));
 		}
 	}
+
+	// NotifyEventArgs.Cancel stands for Veto and Allow.
+	private static string CancelWords(string description) => description
+		.Replace("This can be prevented by calling Veto()", "Setting Cancel to true prevents it", StringComparison.Ordinal)
+		.Replace("using wxNotifyEvent::Veto()", "by setting Cancel to true", StringComparison.Ordinal)
+		.Replace("explicitly call wxTreeEvent::Allow()", "set Cancel to false", StringComparison.Ordinal)
+		.Replace("Call wxNotifyEvent::Allow()", "Set Cancel to false", StringComparison.Ordinal)
+		.Replace("vetoed", "canceled", StringComparison.Ordinal);
 
 	private string EventClassDescription(string eventClass, string macro) =>
 		api.Classes.GetValueOrDefault(eventClass)?.Events.FirstOrDefault(found => found.Macro == macro)?.Description ?? string.Empty;

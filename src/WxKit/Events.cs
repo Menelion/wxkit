@@ -80,18 +80,36 @@ public unsafe partial class PaintEventArgs {
 }
 
 /// <remarks>
-/// Unlike other events, the window closes after the handlers return unless one of them calls
-/// <see cref="Veto"/>.
+/// Unlike other events, the window closes after the handlers return unless one of them sets
+/// <see cref="Cancel"/>.
 /// </remarks>
 public unsafe partial class CloseEventArgs {
-	/// <summary>Keeps the window open. Throws when <see cref="CanVeto"/> is false.</summary>
-	public void Veto(bool veto = true) {
-		if (veto && !CanVeto) throw new InvalidOperationException("This close cannot be vetoed.");
-		WxKitNative.CloseEventVeto(Handle, veto ? (byte)1 : (byte)0);
+	/// <summary>Whether to keep the window open. Setting it to true throws when <see cref="CanCancel"/> is false.</summary>
+	public bool Cancel {
+		get => WxKitNative.CloseEventGetVeto(Handle) != 0;
+		set {
+			if (value && !CanCancel) throw new InvalidOperationException("This close cannot be canceled.");
+			WxKitNative.CloseEventVeto(Handle, value ? (byte)1 : (byte)0);
+		}
 	}
 
-	// wxWidgets only closes when the handler destroys or skips, so an unvetoed close closes, as .NET developers expect.
+	// wxWidgets only closes when the handler destroys or skips, so a close that isn't canceled closes, as .NET developers expect.
 	internal override void OnHandled() {
-		if (!IsVetoed) Skip();
+		if (!Cancel) Skip();
+	}
+}
+
+public unsafe partial class NotifyEventArgs {
+	/// <summary>
+	/// Whether to keep the change the event tells of from happening, for an event raised before
+	/// one. It starts as true for the events that need a handler to agree, which are a tree's
+	/// drags and a web view's downloads. Wraps Veto, Allow, and IsAllowed.
+	/// </summary>
+	public bool Cancel {
+		get => WxKitNative.NotifyEventIsAllowed(Handle) == 0;
+		set {
+			if (value) WxKitNative.NotifyEventVeto(Handle);
+			else WxKitNative.NotifyEventAllow(Handle);
+		}
 	}
 }

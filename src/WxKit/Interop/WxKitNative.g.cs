@@ -847,6 +847,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ClientDCCanBeUsedForDrawing(WxkWindow* window);
 
+	[LibraryImport(Library, EntryPoint = "wxk_CloseEvent_GetVeto")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte CloseEventGetVeto(WxkEvent* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_CloseEvent_GetLoggingOff")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte CloseEventGetLoggingOff(WxkEvent* self);
@@ -854,10 +858,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_CloseEvent_CanVeto")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte CloseEventCanVeto(WxkEvent* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_CloseEvent_GetVeto")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte CloseEventGetVeto(WxkEvent* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_CollapsiblePane_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -6111,13 +6111,13 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void NotifyEventAllow(WxkEvent* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_NotifyEvent_Veto")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void NotifyEventVeto(WxkEvent* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_NotifyEvent_IsAllowed")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte NotifyEventIsAllowed(WxkEvent* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_NotifyEvent_Veto")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void NotifyEventVeto(WxkEvent* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_NumberEntryDialog_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

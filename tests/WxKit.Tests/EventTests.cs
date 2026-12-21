@@ -458,7 +458,7 @@ public class EventTests {
 
 public class CloseTests {
 	[Fact]
-	public Task ClosesAndDestroysWhenNothingVetoes() => Gui.Run(async () => {
+	public Task ClosesAndDestroysWhenNothingCancels() => Gui.Run(async () => {
 		Frame frame = new(null, "Close");
 		int closings = 0;
 		frame.Closing += (_, _) => closings++;
@@ -468,33 +468,52 @@ public class CloseTests {
 	});
 
 	[Fact]
-	public Task StaysOpenWhenAHandlerVetoes() => Gui.WithFrame(async frame => {
-		frame.Closing += (_, e) => e.Veto();
+	public Task StaysOpenWhenAHandlerCancels() => Gui.WithFrame(async frame => {
+		frame.Closing += (_, e) => e.Cancel = true;
 		Assert.False(frame.Close());
 		await Task.Delay(20);
 		Assert.False(frame.IsDisposed);
 	});
 
 	[Fact]
-	public Task CannotVetoAForcedClose() => Gui.Run(async () => {
+	public Task KeepsAPageWhenAHandlerCancels() => Gui.WithFrame(frame => {
+		Notebook book = new(frame);
+		book.AddPage(new Panel(book), "One");
+		book.AddPage(new Panel(book), "Two");
+		bool cancel = true;
+		book.PageChanging += (_, e) => {
+			Assert.False(e.Cancel);
+			e.Cancel = true;
+			Assert.True(e.Cancel);
+			e.Cancel = cancel;
+		};
+		book.Selection = 1;
+		Assert.Equal(0, book.Selection);
+		cancel = false;
+		book.Selection = 1;
+		Assert.Equal(1, book.Selection);
+	});
+
+	[Fact]
+	public Task CannotCancelAForcedClose() => Gui.Run(async () => {
 		Frame frame = new(null, "Forced");
-		bool? canVeto = null;
+		bool? canCancel = null;
 		frame.Closing += (_, e) => {
-			canVeto = e.CanVeto;
-			Assert.Throws<InvalidOperationException>(() => e.Veto());
+			canCancel = e.CanCancel;
+			Assert.Throws<InvalidOperationException>(() => e.Cancel = true);
 		};
 		frame.Close(force: true);
 		await Gui.WaitUntil(() => frame.IsDisposed);
-		Assert.False(canVeto);
+		Assert.False(canCancel);
 	});
 
 	[Fact]
 	public Task ClosesWhenTheLastHandlerIsRemoved() => Gui.Run(async () => {
 		Frame frame = new(null, "Removed");
-		EventHandler<CloseEventArgs> veto = (_, e) => e.Veto();
-		frame.Closing += veto;
+		EventHandler<CloseEventArgs> cancel = (_, e) => e.Cancel = true;
+		frame.Closing += cancel;
 		Assert.False(frame.Close());
-		frame.Closing -= veto;
+		frame.Closing -= cancel;
 		Assert.True(frame.Close());
 		await Gui.WaitUntil(() => frame.IsDisposed);
 	});

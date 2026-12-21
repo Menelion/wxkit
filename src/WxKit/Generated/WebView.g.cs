@@ -98,7 +98,7 @@ public unsafe partial class WebView : Control {
 		remove => RemoveHandler(EventType.WebViewCreated, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>Process a wxEVT_WEBVIEW_DOWNLOAD_REQUESTED event when a file download is requested. Use wxWebViewEvent::GetURL() to get the download URL. Downloads are vetoed by default. Call wxNotifyEvent::Allow() to let the backend handle the download. Only implemented in the Edge, IE and WebKit2GTK backends. Available only in wxWidgets 3.4.0 or later.</summary>
+	/// <summary>Process a wxEVT_WEBVIEW_DOWNLOAD_REQUESTED event when a file download is requested. Use wxWebViewEvent::GetURL() to get the download URL. Downloads are canceled by default. Set Cancel to false to let the backend handle the download. Only implemented in the Edge, IE and WebKit2GTK backends. Available only in wxWidgets 3.4.0 or later.</summary>
 	public event EventHandler<WebViewEventArgs>? DownloadRequested {
 		add => AddHandler(EventType.WebViewDownloadRequested, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WebViewDownloadRequested, StandardId.Any, StandardId.Any, value);
@@ -116,13 +116,13 @@ public unsafe partial class WebView : Control {
 		remove => RemoveHandler(EventType.WebViewLoaded, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>Process a wxEVT_WEBVIEW_NAVIGATED event generated after it was confirmed that a resource would be requested. This event may not be vetoed. Note that if the displayed HTML document has several frames, one such event will be generated per frame.</summary>
+	/// <summary>Process a wxEVT_WEBVIEW_NAVIGATED event generated after it was confirmed that a resource would be requested. This event may not be canceled. Note that if the displayed HTML document has several frames, one such event will be generated per frame.</summary>
 	public event EventHandler<WebViewEventArgs>? Navigated {
 		add => AddHandler(EventType.WebViewNavigated, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WebViewNavigated, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>Process a wxEVT_WEBVIEW_NAVIGATING event, generated before trying to get a resource. This event may be vetoed to prevent navigating to this resource. Note that if the displayed HTML document has several frames, one such event will be generated per frame.</summary>
+	/// <summary>Process a wxEVT_WEBVIEW_NAVIGATING event, generated before trying to get a resource. This event may be canceled to prevent navigating to this resource. Note that if the displayed HTML document has several frames, one such event will be generated per frame.</summary>
 	public event EventHandler<WebViewEventArgs>? Navigating {
 		add => AddHandler(EventType.WebViewNavigating, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WebViewNavigating, StandardId.Any, StandardId.Any, value);

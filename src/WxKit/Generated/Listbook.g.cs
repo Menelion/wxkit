@@ -28,7 +28,7 @@ public unsafe partial class Listbook : BookCtrlBase {
 		remove => RemoveHandler(EventType.ListbookPageChanged, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>The page selection is about to be changed. Processes a wxEVT_LISTBOOK_PAGE_CHANGING event. This event can be vetoed.</summary>
+	/// <summary>The page selection is about to be changed. Processes a wxEVT_LISTBOOK_PAGE_CHANGING event. This event can be canceled.</summary>
 	public event EventHandler<BookCtrlEventArgs>? PageChanging {
 		add => AddHandler(EventType.ListbookPageChanging, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListbookPageChanging, StandardId.Any, StandardId.Any, value);

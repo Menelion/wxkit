@@ -320,10 +320,10 @@ type EditorFrame() as this =
         | id when id = text.Id -> updateStatus ()
         | _ -> ()
 
-    // The handler can't wait for an async save, so it vetoes and closes the window once confirmed.
+    // The handler can't wait for an async save, so it cancels and closes the window once confirmed.
     let onClosing (e: CloseEventArgs) =
-        if e.CanVeto && text.IsModified then
-            e.Veto() |> ignore
+        if e.CanCancel && text.IsModified then
+            e.Cancel <- true
             start (fun () ->
                 task {
                     let! confirmed = confirmDiscard ()

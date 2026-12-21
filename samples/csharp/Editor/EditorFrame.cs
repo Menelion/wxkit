@@ -164,10 +164,10 @@ internal sealed class EditorFrame : Frame {
 		};
 	}
 
-	// The handler can't wait for an async save, so it vetoes and closes the window once confirmed.
+	// The handler can't wait for an async save, so it cancels and closes the window once confirmed.
 	private void OnClosing(object? sender, CloseEventArgs e) {
-		if (!e.CanVeto || !_text.IsModified) return;
-		e.Veto();
+		if (!e.CanCancel || !_text.IsModified) return;
+		e.Cancel = true;
 		_ = CloseWhenConfirmedAsync();
 	}
 

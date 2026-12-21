@@ -843,10 +843,9 @@ sealed class WxKit.ClipboardContent
     string? Text { get; set; }
     void Add(DataFormat format, ReadOnlySpan<byte> data)
 class WxKit.CloseEventArgs : NativeEventArgs
-    bool CanVeto { get; }
+    bool CanCancel { get; }
+    bool Cancel { get; set; }
     bool IsLoggingOff { get; }
-    bool IsVetoed { get; }
-    void Veto(bool veto = true)
 class WxKit.CollapsiblePane : Control
     CollapsiblePane(Window parent, string label, int id = -1, Point? position = null, Size? size = null, CollapsiblePaneStyle style = CollapsiblePaneStyle.Default)
     CollapsiblePaneStyle Style { get; set; }
@@ -3928,9 +3927,7 @@ sealed class WxKit.NotificationMessage : EvtHandler, IDisposable
     void SetParent(Window parent)
     void SetTitle(string title)
 class WxKit.NotifyEventArgs : CommandEventArgs
-    bool IsAllowed { get; }
-    void Allow()
-    void Veto()
+    bool Cancel { get; set; }
 class WxKit.NumberEntryDialog : Dialog
     NumberEntryDialog(Window? parent, string message, string prompt, string caption, int value, int min, int max, Point? position = null)
     int Value { get; }
@@ -4756,11 +4753,10 @@ static class WxKit.SecretStore
 sealed class WxKit.SessionEndedEventArgs : EventArgs
     bool IsLoggingOff { get; }
 sealed class WxKit.SessionEndingEventArgs : EventArgs
-    bool CanVeto { get; }
+    bool CanCancel { get; }
+    bool Cancel { get; set; }
     bool Handled { get; set; }
     bool IsLoggingOff { get; }
-    bool IsVetoed { get; }
-    void Veto(bool veto = true)
 class WxKit.SetCursorEventArgs : NativeEventArgs
     Cursor? Cursor { get; set; }
     Point Position { get; }

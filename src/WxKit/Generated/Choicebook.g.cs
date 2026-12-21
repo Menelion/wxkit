@@ -28,7 +28,7 @@ public unsafe partial class Choicebook : BookCtrlBase {
 		remove => RemoveHandler(EventType.ChoicebookPageChanged, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>The page selection is about to be changed. Processes a wxEVT_CHOICEBOOK_PAGE_CHANGING event. This event can be vetoed (using wxNotifyEvent::Veto()).</summary>
+	/// <summary>The page selection is about to be changed. Processes a wxEVT_CHOICEBOOK_PAGE_CHANGING event. This event can be canceled (by setting Cancel to true).</summary>
 	public event EventHandler<BookCtrlEventArgs>? PageChanging {
 		add => AddHandler(EventType.ChoicebookPageChanging, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ChoicebookPageChanging, StandardId.Any, StandardId.Any, value);

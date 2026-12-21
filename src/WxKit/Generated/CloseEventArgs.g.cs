@@ -9,12 +9,9 @@ public unsafe partial class CloseEventArgs : NativeEventArgs {
 	internal CloseEventArgs(WxkEvent* native) : base(native) {
 	}
 
-	/// <summary>Returns true if you can veto a system shutdown or a window close event.</summary>
-	public bool CanVeto => WxKitNative.CloseEventCanVeto(Handle) != 0;
+	/// <summary>Whether Cancel can keep the window open, which it can't when the close is forced.</summary>
+	public bool CanCancel => WxKitNative.CloseEventCanVeto(Handle) != 0;
 
 	/// <summary>Returns true if the user is just logging off or false if the system is shutting down.</summary>
 	public bool IsLoggingOff => WxKitNative.CloseEventGetLoggingOff(Handle) != 0;
-
-	/// <summary>Returns whether the Veto flag was set.</summary>
-	public bool IsVetoed => WxKitNative.CloseEventGetVeto(Handle) != 0;
 }

@@ -71,19 +71,19 @@ public unsafe partial class TreeCtrl : Control {
 		set => WxKitNative.WindowSetWindowStyleFlag((WxkWindow*)Native, (long)value);
 	}
 
-	/// <summary>Begin dragging with the left mouse button. If you want to enable left-dragging you need to intercept this event and explicitly call wxTreeEvent::Allow(), as it's vetoed by default. Processes a wxEVT_TREE_BEGIN_DRAG event type.</summary>
+	/// <summary>Begin dragging with the left mouse button. If you want to enable left-dragging you need to intercept this event and set Cancel to false, as it's canceled by default. Processes a wxEVT_TREE_BEGIN_DRAG event type.</summary>
 	public event EventHandler<TreeEventArgs>? BeginDrag {
 		add => AddHandler(EventType.TreeCtrlBeginDrag, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreeCtrlBeginDrag, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>Begin editing a label. This can be prevented by calling Veto(). Processes a wxEVT_TREE_BEGIN_LABEL_EDIT event type.</summary>
+	/// <summary>Begin editing a label. Setting Cancel to true prevents it. Processes a wxEVT_TREE_BEGIN_LABEL_EDIT event type.</summary>
 	public event EventHandler<TreeEventArgs>? BeginLabelEdit {
 		add => AddHandler(EventType.TreeCtrlBeginLabelEdit, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreeCtrlBeginLabelEdit, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>Begin dragging with the right mouse button. If you want to enable right-dragging you need to intercept this event and explicitly call wxTreeEvent::Allow(), as it's vetoed by default. Processes a wxEVT_TREE_BEGIN_RDRAG event type.</summary>
+	/// <summary>Begin dragging with the right mouse button. If you want to enable right-dragging you need to intercept this event and set Cancel to false, as it's canceled by default. Processes a wxEVT_TREE_BEGIN_RDRAG event type.</summary>
 	public event EventHandler<TreeEventArgs>? BeginRightDrag {
 		add => AddHandler(EventType.TreeCtrlBeginRightDrag, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreeCtrlBeginRightDrag, StandardId.Any, StandardId.Any, value);
@@ -95,7 +95,7 @@ public unsafe partial class TreeCtrl : Control {
 		remove => RemoveHandler(EventType.TreeCtrlEndDrag, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>Finish editing a label. This can be prevented by calling Veto(). Processes a wxEVT_TREE_END_LABEL_EDIT event type.</summary>
+	/// <summary>Finish editing a label. Setting Cancel to true prevents it. Processes a wxEVT_TREE_END_LABEL_EDIT event type.</summary>
 	public event EventHandler<TreeEventArgs>? EndLabelEdit {
 		add => AddHandler(EventType.TreeCtrlEndLabelEdit, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreeCtrlEndLabelEdit, StandardId.Any, StandardId.Any, value);
@@ -113,7 +113,7 @@ public unsafe partial class TreeCtrl : Control {
 		remove => RemoveHandler(EventType.TreeCtrlItemCollapsed, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>The item is being collapsed. This can be prevented by calling Veto(). Processes a wxEVT_TREE_ITEM_COLLAPSING event type.</summary>
+	/// <summary>The item is being collapsed. Setting Cancel to true prevents it. Processes a wxEVT_TREE_ITEM_COLLAPSING event type.</summary>
 	public event EventHandler<TreeEventArgs>? ItemCollapsing {
 		add => AddHandler(EventType.TreeCtrlItemCollapsing, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreeCtrlItemCollapsing, StandardId.Any, StandardId.Any, value);
@@ -137,7 +137,7 @@ public unsafe partial class TreeCtrl : Control {
 		remove => RemoveHandler(EventType.TreeCtrlItemExpanded, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>The item is being expanded. This can be prevented by calling Veto(). Processes a wxEVT_TREE_ITEM_EXPANDING event type.</summary>
+	/// <summary>The item is being expanded. Setting Cancel to true prevents it. Processes a wxEVT_TREE_ITEM_EXPANDING event type.</summary>
 	public event EventHandler<TreeEventArgs>? ItemExpanding {
 		add => AddHandler(EventType.TreeCtrlItemExpanding, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreeCtrlItemExpanding, StandardId.Any, StandardId.Any, value);
@@ -185,7 +185,7 @@ public unsafe partial class TreeCtrl : Control {
 		remove => RemoveHandler(EventType.TreeCtrlSelectionChanged, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>Selection is changing. This can be prevented by calling Veto(). Processes a wxEVT_TREE_SEL_CHANGING event type.</summary>
+	/// <summary>Selection is changing. Setting Cancel to true prevents it. Processes a wxEVT_TREE_SEL_CHANGING event type.</summary>
 	public event EventHandler<TreeEventArgs>? SelectionChanging {
 		add => AddHandler(EventType.TreeCtrlSelectionChanging, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreeCtrlSelectionChanging, StandardId.Any, StandardId.Any, value);

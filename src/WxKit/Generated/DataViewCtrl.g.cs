@@ -163,7 +163,7 @@ public unsafe partial class DataViewCtrl : Control {
 		remove => RemoveHandler(EventType.DataViewCtrlItemEditingStarted, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>Process a wxEVT_DATAVIEW_ITEM_START_EDITING event. This event can be vetoed in order to prevent editing on an item by item basis.</summary>
+	/// <summary>Process a wxEVT_DATAVIEW_ITEM_START_EDITING event. This event can be canceled in order to prevent editing on an item by item basis.</summary>
 	public event EventHandler<DataViewEventArgs>? ItemEditingStarting {
 		add => AddHandler(EventType.DataViewCtrlItemEditingStarting, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.DataViewCtrlItemEditingStarting, StandardId.Any, StandardId.Any, value);

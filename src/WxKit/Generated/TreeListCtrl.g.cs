@@ -64,13 +64,13 @@ public unsafe partial class TreeListCtrl : Window {
 		remove => RemoveHandler(EventType.TreeListCtrlItemContextMenu, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>Process wxEVT_TREELIST_ITEM_EXPANDED event notifying about the expansion of the given branch. This event is sent after the expansion occurs and can't be vetoed.</summary>
+	/// <summary>Process wxEVT_TREELIST_ITEM_EXPANDED event notifying about the expansion of the given branch. This event is sent after the expansion occurs and can't be canceled.</summary>
 	public event EventHandler<TreeListEventArgs>? ItemExpanded {
 		add => AddHandler(EventType.TreeListCtrlItemExpanded, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreeListCtrlItemExpanded, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>Process wxEVT_TREELIST_ITEM_EXPANDING event notifying about the given branch being expanded. This event is sent before the expansion occurs and can be vetoed to prevent it from happening.</summary>
+	/// <summary>Process wxEVT_TREELIST_ITEM_EXPANDING event notifying about the given branch being expanded. This event is sent before the expansion occurs and can be canceled to prevent it from happening.</summary>
 	public event EventHandler<TreeListEventArgs>? ItemExpanding {
 		add => AddHandler(EventType.TreeListCtrlItemExpanding, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreeListCtrlItemExpanding, StandardId.Any, StandardId.Any, value);

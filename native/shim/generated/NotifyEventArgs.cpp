@@ -5,11 +5,11 @@ WXK_FUNCTION(void) wxk_NotifyEvent_Allow(wxk_Event* self) noexcept {
 	wxk::Guard([&] { static_cast<wxNotifyEvent*>(wxk::Unwrap(self))->Allow(); });
 }
 
-WXK_FUNCTION(void) wxk_NotifyEvent_Veto(wxk_Event* self) noexcept {
-	wxk::Guard([&] { static_cast<wxNotifyEvent*>(wxk::Unwrap(self))->Veto(); });
-}
-
 WXK_FUNCTION(uint8_t) wxk_NotifyEvent_IsAllowed(wxk_Event* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxNotifyEvent*>(wxk::Unwrap(self))->IsAllowed()) ? 1 : 0; });
+}
+
+WXK_FUNCTION(void) wxk_NotifyEvent_Veto(wxk_Event* self) noexcept {
+	wxk::Guard([&] { static_cast<wxNotifyEvent*>(wxk::Unwrap(self))->Veto(); });
 }
 

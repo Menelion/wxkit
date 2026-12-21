@@ -46,13 +46,13 @@ public unsafe partial class Wizard : Dialog {
 		set => WxKitNative.WizardSetPageSize(Native, value);
 	}
 
-	/// <summary>Called after Next is clicked but before GetNext is called. Unlike EVT_WIZARD_CHANGING, the handler for this function can change state that might affect the return value of GetNext. This event can be vetoed.</summary>
+	/// <summary>Called after Next is clicked but before GetNext is called. Unlike EVT_WIZARD_CHANGING, the handler for this function can change state that might affect the return value of GetNext. This event can be canceled.</summary>
 	public event EventHandler<WizardEventArgs>? BeforePageChanged {
 		add => AddHandler(EventType.WizardBeforePageChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WizardBeforePageChanged, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>The user attempted to cancel the wizard (this event may also be vetoed).</summary>
+	/// <summary>The user attempted to cancel the wizard (this event may also be canceled).</summary>
 	public event EventHandler<WizardEventArgs>? Canceling {
 		add => AddHandler(EventType.WizardCanceling, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WizardCanceling, StandardId.Any, StandardId.Any, value);
@@ -64,19 +64,19 @@ public unsafe partial class Wizard : Dialog {
 		remove => RemoveHandler(EventType.WizardFinished, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>The page has just been changed (this event cannot be vetoed).</summary>
+	/// <summary>The page has just been changed (this event cannot be canceled).</summary>
 	public event EventHandler<WizardEventArgs>? PageChanged {
 		add => AddHandler(EventType.WizardPageChanged, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WizardPageChanged, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>The page is being changed (this event can be vetoed).</summary>
+	/// <summary>The page is being changed (this event can be canceled).</summary>
 	public event EventHandler<WizardEventArgs>? PageChanging {
 		add => AddHandler(EventType.WizardPageChanging, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WizardPageChanging, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>The page was shown and laid out (this event cannot be vetoed).</summary>
+	/// <summary>The page was shown and laid out (this event cannot be canceled).</summary>
 	public event EventHandler<WizardEventArgs>? PageShown {
 		add => AddHandler(EventType.WizardPageShown, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.WizardPageShown, StandardId.Any, StandardId.Any, value);
