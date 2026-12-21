@@ -14,9 +14,10 @@ public sealed record TextProofOptions {
 public unsafe partial class TextCtrl {
 	/// <summary>
 	/// What the control checks as the user types, or null when it checks nothing, as it does until
-	/// this is set. On Windows, the control has to be made with <see cref="TextCtrlStyle.Rich2"/>, and
-	/// on macOS with <see cref="TextCtrlStyle.MultiLine"/>. Linux checks nothing, so it stays null
-	/// there. Wraps EnableProofCheck and GetProofCheckOptions.
+	/// this is set, except on macOS, where it starts with what the user chose for every application. On
+	/// Windows, the control has to be made with <see cref="TextCtrlStyle.Rich2"/>, and on macOS with
+	/// <see cref="TextCtrlStyle.MultiLine"/>. Linux checks nothing, so it stays null there. Wraps
+	/// EnableProofCheck and GetProofCheckOptions.
 	/// </summary>
 	public TextProofOptions? ProofCheck {
 		get {

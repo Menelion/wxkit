@@ -182,7 +182,7 @@ public class ControlTests {
 	[Fact]
 	public Task ChecksSpellingWhereThePlatformCan() => Gui.WithFrame(frame => {
 		TextCtrl text = new(frame, style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2);
-		Assert.Null(text.ProofCheck);
+		if (!OperatingSystem.IsMacOS()) Assert.Null(text.ProofCheck);
 		TextProofOptions spelling = new() { SpellCheck = true };
 		text.ProofCheck = spelling;
 		Assert.Equal(OperatingSystem.IsLinux() ? null : spelling, text.ProofCheck);
