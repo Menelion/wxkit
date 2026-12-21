@@ -22,6 +22,7 @@ internal static class Drawing {
 		tweaks.Class("wxImage").Rename("GetImageExtWildcard", "ImageExtensionWildcard").IgnoreOverload("SetAlpha", "alpha", "unsigned char *");
 		// wxMSW's wxIcon has no ConvertToDisabled, though the documentation gives it one.
 		tweaks.Class("wxIcon").Ignore("ConvertToDisabled");
+		tweaks.Class("wxScreenDC").Ignore("StartDrawingOnTop", "EndDrawingOnTop");
 		foreach (string dc in (string[])["wxDC", "wxWindowDC", "wxClientDC", "wxPaintDC", "wxMemoryDC", "wxScreenDC"]) {
 			tweaks.Class(dc);
 		}

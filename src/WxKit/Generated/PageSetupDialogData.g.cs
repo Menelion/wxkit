@@ -20,6 +20,30 @@ public unsafe partial class PageSetupDialogData : NativeObject {
 	// Takes ownership of a copy the shim hands out, which is null when the value was empty.
 	internal static PageSetupDialogData? Take(WxkObject* native) => native is null ? null : new PageSetupDialogData(native);
 
+	/// <summary>Returns true if the margin controls are enabled (Windows only).</summary>
+	public bool AllowMargins {
+		get => WxKitNative.PageSetupDialogDataGetEnableMargins(Native) != 0;
+		set => WxKitNative.PageSetupDialogDataEnableMargins(Native, value ? (byte)1 : (byte)0);
+	}
+
+	/// <summary>Returns true if the orientation control is enabled (Windows only).</summary>
+	public bool AllowOrientation {
+		get => WxKitNative.PageSetupDialogDataGetEnableOrientation(Native) != 0;
+		set => WxKitNative.PageSetupDialogDataEnableOrientation(Native, value ? (byte)1 : (byte)0);
+	}
+
+	/// <summary>Returns true if the paper size control is enabled (Windows only).</summary>
+	public bool AllowPaper {
+		get => WxKitNative.PageSetupDialogDataGetEnablePaper(Native) != 0;
+		set => WxKitNative.PageSetupDialogDataEnablePaper(Native, value ? (byte)1 : (byte)0);
+	}
+
+	/// <summary>Returns true if the printer setup button is enabled.</summary>
+	public bool AllowPrinter {
+		get => WxKitNative.PageSetupDialogDataGetEnablePrinter(Native) != 0;
+		set => WxKitNative.PageSetupDialogDataEnablePrinter(Native, value ? (byte)1 : (byte)0);
+	}
+
 	/// <summary>Returns true if the dialog will simply return default printer information (such as orientation) instead of showing a dialog (Windows only).</summary>
 	public bool DefaultInfo {
 		get => WxKitNative.PageSetupDialogDataGetDefaultInfo(Native) != 0;
@@ -30,36 +54,6 @@ public unsafe partial class PageSetupDialogData : NativeObject {
 	public bool DefaultMinMargins {
 		get => WxKitNative.PageSetupDialogDataGetDefaultMinMargins(Native) != 0;
 		set => WxKitNative.PageSetupDialogDataSetDefaultMinMargins(Native, value ? (byte)1 : (byte)0);
-	}
-
-	/// <summary>Returns true if the printer setup button is enabled.</summary>
-	public bool EnableHelp {
-		get => WxKitNative.PageSetupDialogDataGetEnableHelp(Native) != 0;
-		set => WxKitNative.PageSetupDialogDataEnableHelp(Native, value ? (byte)1 : (byte)0);
-	}
-
-	/// <summary>Returns true if the margin controls are enabled (Windows only).</summary>
-	public bool EnableMargins {
-		get => WxKitNative.PageSetupDialogDataGetEnableMargins(Native) != 0;
-		set => WxKitNative.PageSetupDialogDataEnableMargins(Native, value ? (byte)1 : (byte)0);
-	}
-
-	/// <summary>Returns true if the orientation control is enabled (Windows only).</summary>
-	public bool EnableOrientation {
-		get => WxKitNative.PageSetupDialogDataGetEnableOrientation(Native) != 0;
-		set => WxKitNative.PageSetupDialogDataEnableOrientation(Native, value ? (byte)1 : (byte)0);
-	}
-
-	/// <summary>Returns true if the paper size control is enabled (Windows only).</summary>
-	public bool EnablePaper {
-		get => WxKitNative.PageSetupDialogDataGetEnablePaper(Native) != 0;
-		set => WxKitNative.PageSetupDialogDataEnablePaper(Native, value ? (byte)1 : (byte)0);
-	}
-
-	/// <summary>Returns true if the printer setup button is enabled.</summary>
-	public bool EnablePrinter {
-		get => WxKitNative.PageSetupDialogDataGetEnablePrinter(Native) != 0;
-		set => WxKitNative.PageSetupDialogDataEnablePrinter(Native, value ? (byte)1 : (byte)0);
 	}
 
 	/// <summary>Returns true if the print data associated with the dialog data is valid.</summary>
@@ -105,6 +99,12 @@ public unsafe partial class PageSetupDialogData : NativeObject {
 	public PrintData? PrintData {
 		get => global::WxKit.PrintData.Take(WxKitNative.PageSetupDialogDataGetPrintData(Native));
 		set => WxKitNative.PageSetupDialogDataSetPrintData(Native, value is null ? null : value.Native);
+	}
+
+	/// <summary>Returns true if the printer setup button is enabled.</summary>
+	public bool ShowHelp {
+		get => WxKitNative.PageSetupDialogDataGetEnableHelp(Native) != 0;
+		set => WxKitNative.PageSetupDialogDataEnableHelp(Native, value ? (byte)1 : (byte)0);
 	}
 
 	private static WxkObject* CreateNative() {

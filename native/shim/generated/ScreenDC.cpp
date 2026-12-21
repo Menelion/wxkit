@@ -8,15 +8,3 @@ WXK_FUNCTION(wxk_Object*) wxk_ScreenDC_new(void) noexcept {
 	});
 }
 
-WXK_FUNCTION(uint8_t) wxk_ScreenDC_EndDrawingOnTop(void) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (wxScreenDC::EndDrawingOnTop()) ? 1 : 0; });
-}
-
-WXK_FUNCTION(uint8_t) wxk_ScreenDC_StartDrawingOnTop_Window(wxk_Window* window) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (wxScreenDC::StartDrawingOnTop(static_cast<wxWindow*>(wxk::Unwrap(window)))) ? 1 : 0; });
-}
-
-WXK_FUNCTION(uint8_t) wxk_ScreenDC_StartDrawingOnTop_Default(void) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (wxScreenDC::StartDrawingOnTop()) ? 1 : 0; });
-}
-

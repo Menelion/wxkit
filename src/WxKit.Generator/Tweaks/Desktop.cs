@@ -32,7 +32,7 @@ internal static class Desktop {
 			.Ignore("wxSound", "Create", "IsOk")
 			.IgnoreOverload("Play", "filename", "const wxString &")
 			.ParameterEnum("Play", "flags", "SoundFlags"));
-		tweaks.Class("wxPowerResource").StaticOnly();
+		tweaks.Class("wxPowerResource").StaticOnly().Internal("Acquire", "Release").Describe("Keeps the system or the screen on, such as during a long task the user only watches.");
 		tweaks.Class("wxToolTip", tip => tip
 			.StaticOnly()
 			.Describe("Settings for every tooltip of the application, which Window.ToolTipText gives a window. Windows applies them all, macOS only the delay, and GTK none.")

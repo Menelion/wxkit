@@ -140,6 +140,13 @@ public unsafe partial class Window {
 	}
 
 	/// <summary>
+	/// Keeps the window from being redrawn until what it returns is disposed, as in
+	/// <c>using (list.Freeze()) Fill(list);</c>, so that many changes show at once, without flicker.
+	/// Freezes nest. Wraps Freeze.
+	/// </summary>
+	public WindowFreeze Freeze() => new(this);
+
+	/// <summary>
 	/// Whether files can be dropped on the window, which raises its FilesDropped event. A
 	/// <see cref="DropTarget"/> takes other data too. Wraps DragAcceptFiles.
 	/// </summary>

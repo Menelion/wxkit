@@ -19,14 +19,14 @@ public unsafe partial class ProgressDialog : Dialog {
 	/// <summary>Returns true if the "Skip" button was pressed.</summary>
 	public bool IsSkipped => WxKitNative.ProgressDialogWasSkipped(Native) != 0;
 
-	/// <summary>Returns the last message passed to the Update() function; if you always passed wxEmptyString to Update() then the message set through the constructor is returned.</summary>
-	public string Message => NativeString.Take(WxKitNative.ProgressDialogGetMessage(Native));
-
 	/// <summary>Returns the maximum value of the progress meter, as passed to the constructor or wxNOT_FOUND if the dialog has no progress bar.</summary>
-	public int Range {
+	public int Maximum {
 		get => WxKitNative.ProgressDialogGetRange(Native);
 		set => WxKitNative.ProgressDialogSetRange(Native, value);
 	}
+
+	/// <summary>Returns the last message passed to the Update() function; if you always passed wxEmptyString to Update() then the message set through the constructor is returned.</summary>
+	public string Message => NativeString.Take(WxKitNative.ProgressDialogGetMessage(Native));
 
 	/// <summary>Returns the last value passed to the Update() function or wxNOT_FOUND if the dialog has no progress bar.</summary>
 	public int Value => WxKitNative.ProgressDialogGetValue(Native);

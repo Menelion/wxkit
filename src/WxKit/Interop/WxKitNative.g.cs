@@ -6735,10 +6735,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ProgressDialogWasSkipped(WxkWindow* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_ProgressDialog_GetValue")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int ProgressDialogGetValue(WxkWindow* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_ProgressDialog_GetRange")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int ProgressDialogGetRange(WxkWindow* self);
@@ -6746,6 +6742,10 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_ProgressDialog_SetRange")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void ProgressDialogSetRange(WxkWindow* self, int maximum);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ProgressDialog_GetValue")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int ProgressDialogGetValue(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ProgressDialog_GetMessage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -7086,18 +7086,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_ScreenDC_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkObject* ScreenDCNew();
-
-	[LibraryImport(Library, EntryPoint = "wxk_ScreenDC_EndDrawingOnTop")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ScreenDCEndDrawingOnTop();
-
-	[LibraryImport(Library, EntryPoint = "wxk_ScreenDC_StartDrawingOnTop_Window")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ScreenDCStartDrawingOnTopWindow(WxkWindow* window);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ScreenDC_StartDrawingOnTop_Default")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ScreenDCStartDrawingOnTopDefault();
 
 	[LibraryImport(Library, EntryPoint = "wxk_ScrollBar_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -13011,6 +12999,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial Rect WindowGetRect(WxkWindow* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_Window_Freeze")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void WindowFreeze(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Window_Thaw")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void WindowThaw(WxkWindow* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Window_GetWindowStyleFlag")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial long WindowGetWindowStyleFlag(WxkWindow* self);
@@ -13302,14 +13298,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_Window_ClearBackground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void WindowClearBackground(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_Window_Freeze")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void WindowFreeze(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_Window_Thaw")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void WindowThaw(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Window_GetTextExtent")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

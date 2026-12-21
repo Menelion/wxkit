@@ -115,13 +115,13 @@ public unsafe partial class TopLevelWindow : Window {
 		remove => RemoveHandler(EventType.Moved, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>System resumed from suspend: normally the application should restore the state in which it had been before the suspension. Linux and macOS only send it while PowerResource.Acquire(PowerResourceKind.System, reason, PowerBlockKind.Delay) holds the system. See wxPowerEvent.</summary>
+	/// <summary>System resumed from suspend: normally the application should restore the state in which it had been before the suspension. Linux and macOS only send it while the PowerResource.Block(PowerResourceKind.System, reason, PowerBlockKind.Delay) of the application holds the system. See wxPowerEvent.</summary>
 	public event EventHandler<PowerEventArgs>? PowerResumed {
 		add => AddHandler(EventType.PowerResumed, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.PowerResumed, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>System is about to suspend: normally the application should quickly (i.e. without user intervention) close all the open files and network connections here, possibly remembering them to reopen them later when the system is resumed. Linux and macOS only send it while PowerResource.Acquire(PowerResourceKind.System, reason, PowerBlockKind.Delay) holds the system. See wxPowerEvent.</summary>
+	/// <summary>System is about to suspend: normally the application should quickly (i.e. without user intervention) close all the open files and network connections here, possibly remembering them to reopen them later when the system is resumed. Linux and macOS only send it while the PowerResource.Block(PowerResourceKind.System, reason, PowerBlockKind.Delay) of the application holds the system. See wxPowerEvent.</summary>
 	public event EventHandler<PowerEventArgs>? PowerSuspended {
 		add => AddHandler(EventType.PowerSuspended, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.PowerSuspended, StandardId.Any, StandardId.Any, value);

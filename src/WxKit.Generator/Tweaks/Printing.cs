@@ -14,7 +14,7 @@ internal static class Printing {
 			// The interface headers leave out its paper size getter.
 			.Internal("SetPaperSize"));
 		tweaks.Class("wxPageSetupDialogData").Property("PaperKind", "GetPaperId", "SetPaperId");
-		foreach (string part in (string[])["Help", "Margins", "Orientation", "Paper", "Printer"]) tweaks.Class("wxPageSetupDialogData").Property("Enable" + part, "GetEnable" + part, "Enable" + part);
+		foreach (string part in (string[])["Help", "Margins", "Orientation", "Paper", "Printer"]) tweaks.Class("wxPageSetupDialogData").Property((part == "Help" ? "Show" : "Allow") + part, "GetEnable" + part, "Enable" + part);
 		// The interface headers leave out these getters.
 		tweaks.Class("wxPrintDialogData").Internal("EnablePrintToFile", "EnableSelection", "EnableCurrentPage", "EnablePageNumbers", "EnableHelp");
 		tweaks.Class("wxPrintDialogData").Internal("GetAllPages", "SetAllPages", "GetSelection", "SetSelection", "GetCurrentPage", "SetCurrentPage").Ignore("GetSpecifiedPages");

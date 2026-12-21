@@ -4,6 +4,18 @@ namespace WxKit.Tests;
 
 public class WindowTests {
 	[Fact]
+	public Task FreezesUntilDisposed() => Gui.WithFrame(frame => {
+		WindowFreeze outer = frame.Freeze();
+		using (frame.Freeze()) Assert.True(frame.IsFrozen);
+		Assert.True(frame.IsFrozen);
+		outer.Dispose();
+		outer.Dispose();
+		Assert.False(frame.IsFrozen);
+		Panel panel = new(frame);
+		using (panel.Freeze()) panel.Destroy();
+	});
+
+	[Fact]
 	public Task BelongsToTheExecutable() => Gui.Run(() => {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows' windows belong to a module.");
 		Frame frame = new(null, "Module");

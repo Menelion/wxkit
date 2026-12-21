@@ -169,7 +169,7 @@ public unsafe partial class Window : EvtHandler {
 	/// <summary>Can this window itself have focus?</summary>
 	public bool IsFocusable => WxKitNative.WindowIsFocusable(Native) != 0;
 
-	/// <summary>Returns true if the window is currently frozen by a call to Freeze().</summary>
+	/// <summary>Whether the window isn't being redrawn, from Freeze.</summary>
 	public bool IsFrozen => WxKitNative.WindowIsFrozen(Native) != 0;
 
 	/// <summary>Return true if input method is enabled for this window.</summary>
@@ -703,9 +703,6 @@ public unsafe partial class Window : EvtHandler {
 	/// <summary>Similar to Fit(), but sizes the interior (virtual) size of a window.</summary>
 	public void FitInside() => WxKitNative.WindowFitInside(Native);
 
-	/// <summary>Freezes the window or, in other words, prevents any updates from taking place on screen, the window is not redrawn at all.</summary>
-	public void Freeze() => WxKitNative.WindowFreeze(Native);
-
 	/// <summary>Convert DPI-independent pixel values to the value in pixels appropriate for the current toolkit.</summary>
 	public Size FromDip(Size size) => WxKitNative.WindowFromDIPSize(Native, size);
 
@@ -917,9 +914,6 @@ public unsafe partial class Window : EvtHandler {
 
 	/// <summary>This function shows a window, like Show(), but using a special visual effect if possible.</summary>
 	public bool ShowWithEffect(ShowEffect effect, TimeSpan timeout = default) => WxKitNative.WindowShowWithEffect(Native, (int)effect, checked((uint)checked((uint)timeout.TotalMilliseconds))) != 0;
-
-	/// <summary>Re-enables window updating after a previous call to Freeze().</summary>
-	public void Thaw() => WxKitNative.WindowThaw(Native);
 
 	/// <summary>Convert pixel values of the current toolkit to DPI-independent pixel values.</summary>
 	public Size ToDip(Size size) => WxKitNative.WindowToDIPSize(Native, size);

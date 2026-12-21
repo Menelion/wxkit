@@ -2108,9 +2108,9 @@ WXK_FUNCTION(void) wxk_ProgressDialog_Resume(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ProgressDialog_Update(wxk_Window* self, int32_t value, const char16_t* message, size_t messageLength) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ProgressDialog_WasCancelled(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ProgressDialog_WasSkipped(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(int32_t) wxk_ProgressDialog_GetValue(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ProgressDialog_GetRange(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ProgressDialog_SetRange(wxk_Window* self, int32_t maximum) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_ProgressDialog_GetValue(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_ProgressDialog_GetMessage(wxk_Window* self) WXK_NOEXCEPT;
 
 // wxPropertySheetDialog
@@ -2226,9 +2226,6 @@ WXK_FUNCTION(double) wxk_RotateGestureEvent_GetRotationAngle(wxk_Event* self) WX
 // wxScreenDC
 
 WXK_FUNCTION(wxk_Object*) wxk_ScreenDC_new(void) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ScreenDC_EndDrawingOnTop(void) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ScreenDC_StartDrawingOnTop_Window(wxk_Window* window) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ScreenDC_StartDrawingOnTop_Default(void) WXK_NOEXCEPT;
 
 // wxScrollBar
 
@@ -3878,6 +3875,8 @@ WXK_FUNCTION(uint8_t) wxk_WebViewEvent_IsTargetMainFrame(wxk_Event* self) WXK_NO
 
 WXK_FUNCTION(void) wxk_Window_SetSize_Rect(wxk_Window* self, wxk_Rect rect) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Rect) wxk_Window_GetRect(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_Window_Freeze(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_Window_Thaw(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int64_t) wxk_Window_GetWindowStyleFlag(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_SetWindowStyleFlag(wxk_Window* self, int64_t style) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_Window_GetToolTipText(wxk_Window* self) WXK_NOEXCEPT;
@@ -3951,8 +3950,6 @@ WXK_FUNCTION(wxk_Point) wxk_Window_ConvertPixelsToDialog_Point(wxk_Window* self,
 WXK_FUNCTION(wxk_Size) wxk_Window_ConvertPixelsToDialog_Size(wxk_Window* self, wxk_Size size) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Point) wxk_Window_ScreenToClient(wxk_Window* self, wxk_Point point) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_ClearBackground(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_Window_Freeze(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_Window_Thaw(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_Window_GetTextExtent(wxk_Window* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_Refresh(wxk_Window* self, uint8_t eraseBackground) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_RefreshRect(wxk_Window* self, wxk_Rect rect, uint8_t eraseBackground) WXK_NOEXCEPT;

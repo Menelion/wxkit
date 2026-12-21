@@ -34,12 +34,6 @@ public unsafe partial class FontData : NativeObject {
 		set => WxKitNative.FontDataSetColour(Native, global::WxKit.Color.ToNative(value));
 	}
 
-	/// <summary>Determines whether "effects" are enabled under Windows.</summary>
-	public bool EnableEffects {
-		get => WxKitNative.FontDataGetEnableEffects(Native) != 0;
-		set => WxKitNative.FontDataEnableEffects(Native, value ? (byte)1 : (byte)0);
-	}
-
 	/// <summary>Gets the font that will be initially used by the font dialog.</summary>
 	public Font? InitialFont {
 		get => global::WxKit.Font.Take(WxKitNative.FontDataGetInitialFont(Native));
@@ -50,6 +44,12 @@ public unsafe partial class FontData : NativeObject {
 	public FontRestriction RestrictSelection {
 		get => (FontRestriction)WxKitNative.FontDataGetRestrictSelection(Native);
 		set => WxKitNative.FontDataRestrictSelection(Native, (int)value);
+	}
+
+	/// <summary>Determines whether "effects" are enabled under Windows.</summary>
+	public bool ShowEffects {
+		get => WxKitNative.FontDataGetEnableEffects(Native) != 0;
+		set => WxKitNative.FontDataEnableEffects(Native, value ? (byte)1 : (byte)0);
 	}
 
 	/// <summary>Returns true if the Help button will be shown (Windows only).</summary>

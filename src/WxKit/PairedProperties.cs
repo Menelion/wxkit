@@ -142,31 +142,31 @@ public unsafe partial class PrintDialogData {
 	}
 
 	/// <summary>Whether the dialog lets the user print to a file.</summary>
-	public bool EnablePrintToFile {
+	public bool AllowPrintToFile {
 		get => WxKitNative.PrintDialogDataGetEnable(Native, 0) != 0;
 		set => WxKitNative.PrintDialogDataEnablePrintToFile(Native, value ? (byte)1 : (byte)0);
 	}
 
 	/// <summary>Whether the dialog lets the user print only what is selected.</summary>
-	public bool EnableSelection {
+	public bool AllowSelection {
 		get => WxKitNative.PrintDialogDataGetEnable(Native, 1) != 0;
 		set => WxKitNative.PrintDialogDataEnableSelection(Native, value ? (byte)1 : (byte)0);
 	}
 
 	/// <summary>Whether the dialog lets the user print only the current page.</summary>
-	public bool EnableCurrentPage {
+	public bool AllowCurrentPage {
 		get => WxKitNative.PrintDialogDataGetEnable(Native, 2) != 0;
 		set => WxKitNative.PrintDialogDataEnableCurrentPage(Native, value ? (byte)1 : (byte)0);
 	}
 
 	/// <summary>Whether the dialog lets the user choose which pages to print.</summary>
-	public bool EnablePageNumbers {
+	public bool AllowPageNumbers {
 		get => WxKitNative.PrintDialogDataGetEnable(Native, 3) != 0;
 		set => WxKitNative.PrintDialogDataEnablePageNumbers(Native, value ? (byte)1 : (byte)0);
 	}
 
 	/// <summary>Whether the dialog has a Help button.</summary>
-	public bool EnableHelp {
+	public bool ShowHelp {
 		get => WxKitNative.PrintDialogDataGetEnable(Native, 4) != 0;
 		set => WxKitNative.PrintDialogDataEnableHelp(Native, value ? (byte)1 : (byte)0);
 	}

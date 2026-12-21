@@ -19,7 +19,8 @@ internal static class Windows {
 			.Ignore("ShouldInheritColours", "InheritAttributes")
 			// WxKit tracks the window's sizer and the validator the window copies, and sets a name for
 			// screen readers and a tooltip by hand on Linux and macOS.
-			.Internal("SetSizer", "DragAcceptFiles")
+			.Internal("SetSizer", "DragAcceptFiles", "Freeze", "Thaw")
+			.Summary("IsFrozen", "Whether the window isn't being redrawn, from Freeze.")
 			.Ignore("SetSizerAndFit", "GetSizer", "GetHandle", "SetValidator", "GetValidator", "GetAccessible", "SetAccessible", "CreateAccessible", "GetOrCreateAccessible", "SetAccessibleName", "SetToolTip")
 			.Property("IsEnabled", "IsEnabled", "Enable")
 			.ParameterEnum("Centre", "direction", "Orientation")
@@ -79,8 +80,8 @@ internal static class Windows {
 			.Property("IsMinimized", "IsIconized", "Iconize")
 			.Property("IsMaximized", "IsMaximized", "Maximize")
 			.AddEvent("EVT_CLOSE", "wxEVT_CLOSE_WINDOW", "wxCloseEvent", "Closing")
-			.AddEvent("EVT_POWER_SUSPENDED", "wxEVT_POWER_SUSPENDED", "wxPowerEvent", "PowerSuspended", "System is about to suspend: normally the application should quickly (i.e. without user intervention) close all the open files and network connections here, possibly remembering them to reopen them later when the system is resumed. Linux and macOS only send it while PowerResource.Acquire(PowerResourceKind.System, reason, PowerBlockKind.Delay) holds the system. See wxPowerEvent.")
-			.AddEvent("EVT_POWER_RESUME", "wxEVT_POWER_RESUME", "wxPowerEvent", "PowerResumed", "System resumed from suspend: normally the application should restore the state in which it had been before the suspension. Linux and macOS only send it while PowerResource.Acquire(PowerResourceKind.System, reason, PowerBlockKind.Delay) holds the system. See wxPowerEvent.")
+			.AddEvent("EVT_POWER_SUSPENDED", "wxEVT_POWER_SUSPENDED", "wxPowerEvent", "PowerSuspended", "System is about to suspend: normally the application should quickly (i.e. without user intervention) close all the open files and network connections here, possibly remembering them to reopen them later when the system is resumed. Linux and macOS only send it while the PowerResource.Block(PowerResourceKind.System, reason, PowerBlockKind.Delay) of the application holds the system. See wxPowerEvent.")
+			.AddEvent("EVT_POWER_RESUME", "wxEVT_POWER_RESUME", "wxPowerEvent", "PowerResumed", "System resumed from suspend: normally the application should restore the state in which it had been before the suspension. Linux and macOS only send it while the PowerResource.Block(PowerResourceKind.System, reason, PowerBlockKind.Delay) of the application holds the system. See wxPowerEvent.")
 			.AddEvent("EVT_DISPLAY_CHANGED", "wxEVT_DISPLAY_CHANGED", "wxDisplayChangedEvent", "DisplayChanged", "Process a wxEVT_DISPLAY_CHANGED event (the display resolution has changed). Only Windows sends it. See wxDisplayChangedEvent.")
 			.AddEvent("EVT_SIZING", "wxEVT_SIZING", "wxSizeEvent", "SizeChanging", "Process a wxEVT_SIZING event (the user is resizing the window). The event's Rect is the window's new bounds, in screen coordinates, and a handler can set it to other bounds. Only Windows sends it. See wxSizeEvent."));
 		// Not HitTest, which Window.HitTest would hide inside a control.

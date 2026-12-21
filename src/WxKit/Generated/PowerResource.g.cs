@@ -4,20 +4,6 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-/// <summary>Helper functions for acquiring and releasing the given power resource. Wraps wxPowerResource.</summary>
+/// <summary>Keeps the system or the screen on, such as during a long task the user only watches. Wraps wxPowerResource.</summary>
 public static unsafe partial class PowerResource {
-	/// <summary>Acquire a power resource for the application.</summary>
-	public static bool Acquire(PowerResourceKind kind, string reason = "", PowerBlockKind blockKind = PowerBlockKind.Prevent) {
-		Application.VerifyAccess();
-		ArgumentNullException.ThrowIfNull(reason);
-		fixed (char* reasonText = reason) {
-			return WxKitNative.PowerResourceAcquire((int)kind, reasonText, NativeString.Length(reason), (int)blockKind) != 0;
-		}
-	}
-
-	/// <summary>Release a previously acquired power resource.</summary>
-	public static void Release(PowerResourceKind kind) {
-		Application.VerifyAccess();
-		WxKitNative.PowerResourceRelease((int)kind);
-	}
 }

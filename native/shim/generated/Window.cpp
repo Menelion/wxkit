@@ -9,6 +9,14 @@ WXK_FUNCTION(wxk_Rect) wxk_Window_GetRect(wxk_Window* self) noexcept {
 	return wxk::Guard<wxk_Rect>(wxk_Rect{0, 0, 0, 0}, [&]() -> wxk_Rect { return wxk::ToRect(static_cast<wxWindow*>(wxk::Unwrap(self))->GetRect()); });
 }
 
+WXK_FUNCTION(void) wxk_Window_Freeze(wxk_Window* self) noexcept {
+	wxk::Guard([&] { static_cast<wxWindow*>(wxk::Unwrap(self))->Freeze(); });
+}
+
+WXK_FUNCTION(void) wxk_Window_Thaw(wxk_Window* self) noexcept {
+	wxk::Guard([&] { static_cast<wxWindow*>(wxk::Unwrap(self))->Thaw(); });
+}
+
 WXK_FUNCTION(int64_t) wxk_Window_GetWindowStyleFlag(wxk_Window* self) noexcept {
 	return wxk::Guard<int64_t>(0, [&]() -> int64_t { return static_cast<int64_t>(static_cast<wxWindow*>(wxk::Unwrap(self))->GetWindowStyleFlag()); });
 }
@@ -299,14 +307,6 @@ WXK_FUNCTION(wxk_Point) wxk_Window_ScreenToClient(wxk_Window* self, wxk_Point po
 
 WXK_FUNCTION(void) wxk_Window_ClearBackground(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxWindow*>(wxk::Unwrap(self))->ClearBackground(); });
-}
-
-WXK_FUNCTION(void) wxk_Window_Freeze(wxk_Window* self) noexcept {
-	wxk::Guard([&] { static_cast<wxWindow*>(wxk::Unwrap(self))->Freeze(); });
-}
-
-WXK_FUNCTION(void) wxk_Window_Thaw(wxk_Window* self) noexcept {
-	wxk::Guard([&] { static_cast<wxWindow*>(wxk::Unwrap(self))->Thaw(); });
 }
 
 WXK_FUNCTION(wxk_Size) wxk_Window_GetTextExtent(wxk_Window* self, const char16_t* text, size_t textLength) noexcept {

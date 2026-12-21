@@ -159,8 +159,11 @@ public class EventTests {
 	[Fact]
 	public Task KeepsTheScreenOnWhileHeld() => Gui.Run(() => {
 		Assert.SkipWhen(OperatingSystem.IsLinux(), "Linux can't keep the screen on.");
-		Assert.True(PowerResource.Acquire(PowerResourceKind.Screen, "WxKit's tests"));
-		PowerResource.Release(PowerResourceKind.Screen);
+		PowerResourceBlocker blocker = PowerResource.Block(PowerResourceKind.Screen, "WxKit's tests");
+		Assert.True(blocker.IsHeld);
+		blocker.Dispose();
+		Assert.False(blocker.IsHeld);
+		blocker.Dispose();
 	});
 
 	[Fact]

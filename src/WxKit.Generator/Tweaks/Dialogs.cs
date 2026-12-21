@@ -34,7 +34,7 @@ internal static class Dialogs {
 			.AddEvent("EVT_FIND_REPLACE_ALL", "wxEVT_FIND_REPLACE_ALL", "wxFindDialogEvent", "ReplaceAllRequested")
 			.AddEvent("EVT_FIND_CLOSE", "wxEVT_FIND_CLOSE", "wxFindDialogEvent", "FindClosed"));
 		tweaks.Class("wxFindDialogEvent", findEvent => findEvent.ParameterEnum("GetFlags", "return", "wxFindReplaceFlags"));
-		tweaks.Class("wxFontData", data => data.ValueObject().Property("EnableEffects", "GetEnableEffects", "EnableEffects").Property("RestrictSelection", "GetRestrictSelection", "RestrictSelection"));
+		tweaks.Class("wxFontData", data => data.ValueObject().Property("ShowEffects", "GetEnableEffects", "EnableEffects").Property("RestrictSelection", "GetRestrictSelection", "RestrictSelection"));
 		tweaks.Class("wxFontDialog");
 		// ToString and FromString would hide object.ToString.
 		tweaks.Class("wxColourData", data => data.ValueObject().Ignore("ToString", "FromString"));
@@ -47,7 +47,8 @@ internal static class Dialogs {
 			.ParameterName("Update", "newmsg", "message")
 			.ParameterName("Pulse", "newmsg", "message")
 			.Property("IsCanceled", "WasCancelled")
-			.Property("IsSkipped", "WasSkipped"));
+			.Property("IsSkipped", "WasSkipped")
+			.Property("Maximum", "GetRange", "SetRange"));
 		// wxWidgets makes it from its generic message dialog, so it is no MessageDialog.
 		tweaks.Class("wxRichMessageDialog", dialog => dialog
 			.Bases("wxDialog")

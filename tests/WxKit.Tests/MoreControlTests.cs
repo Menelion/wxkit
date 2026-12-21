@@ -57,7 +57,7 @@ public class MoreControlTests {
 			Assert.True(progress.Update(4, "Copying four"));
 			Assert.Equal(4, progress.Value);
 			Assert.Equal("Copying four", progress.Message);
-			Assert.Equal(10, progress.Range);
+			Assert.Equal(10, progress.Maximum);
 			Assert.True(progress.Pulse("Still copying"));
 			Assert.False(progress.IsCanceled);
 			Assert.False(progress.IsSkipped);

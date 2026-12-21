@@ -96,8 +96,8 @@ public sealed unsafe class PreferencesEditor : IDisposable {
 		}
 	}
 
-	/// <summary>Whether <see cref="Show"/> shows a modal dialog, which returns when it closes, as on Windows, rather than a window that stays as the application goes on, as on macOS and Linux. Wraps ShownModally.</summary>
-	public static bool ShownModally {
+	/// <summary>Whether <see cref="Show"/> shows a modal dialog, which returns when it closes, as on Windows, rather than a window that stays as the application goes on, as on macOS and Linux. Wraps IsShownModally.</summary>
+	public static bool IsShownModally {
 		get {
 			Application.VerifyAccess();
 			return WxKitNative.PreferencesEditorShownModally() != 0;
@@ -132,7 +132,7 @@ public sealed unsafe class PreferencesEditor : IDisposable {
 
 	/// <summary>
 	/// Shows the window, centered on <paramref name="parent"/>, or brings it to the front if it is
-	/// shown. Where <see cref="ShownModally"/> is true, it returns once the dialog closes.
+	/// shown. Where <see cref="IsShownModally"/> is true, it returns once the dialog closes.
 	/// </summary>
 	public void Show(Window parent) {
 		ArgumentNullException.ThrowIfNull(parent);

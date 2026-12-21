@@ -2278,7 +2278,7 @@ class WxKit.FontData : NativeObject
     FontData()
     FontRestriction RestrictSelection { get; set; }
     bool AllowSymbols { get; set; }
-    bool EnableEffects { get; set; }
+    bool ShowEffects { get; set; }
     bool ShowHelp { get; set; }
     void SetRange(int min, int max)
 class WxKit.FontDialog : Dialog
@@ -3933,14 +3933,14 @@ class WxKit.PageSetupDialogData : NativeObject
     Point MinMarginTopLeft { get; set; }
     PrintData? PrintData { get; set; }
     Size PaperSize { get; set; }
+    bool AllowMargins { get; set; }
+    bool AllowOrientation { get; set; }
+    bool AllowPaper { get; set; }
+    bool AllowPrinter { get; set; }
     bool DefaultInfo { get; set; }
     bool DefaultMinMargins { get; set; }
-    bool EnableHelp { get; set; }
-    bool EnableMargins { get; set; }
-    bool EnableOrientation { get; set; }
-    bool EnablePaper { get; set; }
-    bool EnablePrinter { get; set; }
     bool IsOk { get; }
+    bool ShowHelp { get; set; }
 class WxKit.PaintDC : ClientDC
 class WxKit.PaintEventArgs : NativeEventArgs
     PaintDC DC { get; }
@@ -4194,15 +4194,17 @@ enum WxKit.PowerBlockKind : int
     Prevent = 0
 class WxKit.PowerEventArgs : NativeEventArgs
 static class WxKit.PowerResource
-    static bool Acquire(PowerResourceKind kind, string reason = "", PowerBlockKind blockKind = PowerBlockKind.Prevent)
-    static void Release(PowerResourceKind kind)
+    static PowerResourceBlocker Block(PowerResourceKind kind, string reason = "", PowerBlockKind blockKind = PowerBlockKind.Prevent)
+sealed class WxKit.PowerResourceBlocker : IDisposable
+    bool IsHeld { get; }
+    void Dispose()
 enum WxKit.PowerResourceKind : int
     Screen = 0
     System = 1
 sealed class WxKit.PreferencesEditor : IDisposable
     PreferencesEditor(string title = "")
+    static bool IsShownModally { get; }
     static bool ShouldApplyChangesImmediately { get; }
-    static bool ShownModally { get; }
     void AddPage(PreferencesPage page)
     void Dismiss()
     void Dispose()
@@ -4258,14 +4260,14 @@ class WxKit.PrintDialogData : NativeObject
     PrintDialogData()
     PrintDialogData(PrintData printData)
     PrintRange PrintRange { get; set; }
+    bool AllowCurrentPage { get; set; }
+    bool AllowPageNumbers { get; set; }
+    bool AllowPrintToFile { get; set; }
+    bool AllowSelection { get; set; }
     bool Collate { get; set; }
-    bool EnableCurrentPage { get; set; }
-    bool EnableHelp { get; set; }
-    bool EnablePageNumbers { get; set; }
-    bool EnablePrintToFile { get; set; }
-    bool EnableSelection { get; set; }
     bool IsOk { get; }
     bool PrintToFile { get; set; }
+    bool ShowHelp { get; set; }
     int Copies { get; set; }
     int FromPage { get; set; }
     int MaxPage { get; set; }
@@ -4334,7 +4336,7 @@ class WxKit.ProgressDialog : Dialog
     bool IsSkipped { get; }
     bool Pulse(string message = "")
     bool Update(int value, string message = "")
-    int Range { get; set; }
+    int Maximum { get; set; }
     int Value { get; }
     static Task<bool> RunAsync(string title, string message, Func<IProgress<ProgressUpdate>, CancellationToken, Task> work, Window? parent = null, int maximum = 100, ProgressDialogStyle style = ProgressDialogStyle.CanAbort | ProgressDialogStyle.AppModal | ProgressDialogStyle.AutoHide, CancellationToken cancellation = default)
     string Message { get; }
@@ -4542,9 +4544,6 @@ enum WxKit.ScaleMode : int
     None = 0
 class WxKit.ScreenDC : DC
     ScreenDC()
-    static bool EndDrawingOnTop()
-    static bool StartDrawingOnTop()
-    static bool StartDrawingOnTop(Window window)
 class WxKit.ScrollBar : Control
     ScrollBar(Window parent, int id = -1, Point? position = null, Size? size = null, ScrollBarStyle style = ScrollBarStyle.Horizontal)
     ScrollBarStyle Style { get; set; }
@@ -9923,6 +9922,7 @@ class WxKit.Window : EvtHandler
     Window? Parent { get; }
     Window? PreviousSibling { get; }
     WindowExtraStyle ExtraStyle { get; set; }
+    WindowFreeze Freeze()
     WindowStyle Style { get; set; }
     WindowVariant WindowVariant { get; set; }
     bool AcceptsDroppedFiles { get; set; }
@@ -10071,7 +10071,6 @@ class WxKit.Window : EvtHandler
     void EndRepositioningChildren()
     void Fit()
     void FitInside()
-    void Freeze()
     void InitDialog()
     void InvalidateBestSize()
     void Lower()
@@ -10098,7 +10097,6 @@ class WxKit.Window : EvtHandler
     void SetScrollBar(Orientation orientation, int position, int thumbSize, int range, bool refresh = true)
     void SetScrollPosition(Orientation orientation, int position, bool refresh = true)
     void SetSizeHints(Size minSize, Size? maxSize = null, Size? sizeIncrement = null)
-    void Thaw()
     void Update()
     void UpdateInputMethodCursorRect(Rect rect)
     void UpdateWindowUI(UpdateUIFlags flags = UpdateUIFlags.None)
@@ -10116,6 +10114,8 @@ sealed class WxKit.WindowDisabler : IDisposable
     ProcessUIUpdates = 32
     ThemedBackground = 8
     Transient = 4
+sealed class WxKit.WindowFreeze : IDisposable
+    void Dispose()
 sealed class WxKit.WindowGeometry : IEquatable<WindowGeometry>, IParsable<WindowGeometry>
     IReadOnlyDictionary<string, string> Values { get; }
     bool Equals(WindowGeometry? other)

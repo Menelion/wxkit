@@ -19,7 +19,7 @@ public class PreferencesTests {
 	[Fact]
 	public Task ShowsThePagesOfAPreferencesWindow() => Gui.WithFrame(frame => {
 		Assert.Equal(!OperatingSystem.IsWindows(), PreferencesEditor.ShouldApplyChangesImmediately);
-		Assert.Equal(OperatingSystem.IsWindows(), PreferencesEditor.ShownModally);
+		Assert.Equal(OperatingSystem.IsWindows(), PreferencesEditor.IsShownModally);
 		frame.Show();
 		Page general = new("General") { SymbolName = "gearshape" };
 		Page unknown = new("Unknown") { SymbolName = "no such symbol" };
@@ -30,7 +30,7 @@ public class PreferencesTests {
 		editor.AddPage(advanced);
 		editor.AddPage(unknown);
 		// On Windows, Show returns once the dialog closes, which this closes from inside it.
-		if (PreferencesEditor.ShownModally) Application.Post(editor.Dismiss);
+		if (PreferencesEditor.IsShownModally) Application.Post(editor.Dismiss);
 		editor.Show(frame);
 		Assert.Equal(1, general.Created);
 		editor.Dismiss();
