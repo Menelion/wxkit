@@ -26,16 +26,16 @@ public unsafe partial class ListBox : Control {
 	public bool IsSorted => WxKitNative.ListBoxIsSorted(Native) != 0;
 
 	/// <summary>Returns the index of the selected item or wxNOT_FOUND if no item is selected.</summary>
-	public int Selection {
+	public int SelectedIndex {
 		get => WxKitNative.ListBoxGetSelection(Native);
 		set => WxKitNative.ListBoxSetSelection(Native, value);
 	}
 
 	/// <summary>Fill an array of ints with the positions of the currently selected items.</summary>
-	public IReadOnlyList<int> Selections => NativeNumbers.TakeInts(WxKitNative.ListBoxGetSelections(Native));
+	public IReadOnlyList<int> SelectedIndices => NativeNumbers.TakeInts(WxKitNative.ListBoxGetSelections(Native));
 
 	/// <summary>Returns the label of the selected item or an empty string if no item is selected.</summary>
-	public string StringSelection {
+	public string SelectedItem {
 		get => NativeString.Take(WxKitNative.ListBoxGetStringSelection(Native));
 		set {
 			ArgumentNullException.ThrowIfNull(value);
@@ -163,7 +163,7 @@ public unsafe partial class ListBox : Control {
 	public void SetItemData(int index, object? data) => WxKitNative.ListBoxSetClientObject(Native, checked((uint)index), global::WxKit.ItemData.Alloc(data));
 
 	/// <summary>Selects the item with the text, or with select false deselects it, and returns false when no item has the text.</summary>
-	public bool SetStringSelection(string text, bool select) {
+	public bool SetSelected(string text, bool select) {
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
 			return WxKitNative.ListBoxSetStringSelectionStringBool(Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0) != 0;

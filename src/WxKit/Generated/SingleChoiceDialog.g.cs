@@ -14,13 +14,13 @@ public unsafe partial class SingleChoiceDialog : Dialog {
 	}
 
 	/// <summary>Returns the index of selected item.</summary>
-	public int Selection {
+	public int SelectedIndex {
 		get => WxKitNative.SingleChoiceDialogGetSelection(Native);
 		set => WxKitNative.SingleChoiceDialogSetSelection(Native, value);
 	}
 
 	/// <summary>Returns the selected string.</summary>
-	public string StringSelection => NativeString.Take(WxKitNative.SingleChoiceDialogGetStringSelection(Native));
+	public string SelectedItem => NativeString.Take(WxKitNative.SingleChoiceDialogGetStringSelection(Native));
 
 	/// <summary>The window's styles. Some only take effect when the window is made, and some need <see cref="Window.Refresh"/> to show.</summary>
 	public new SingleChoiceDialogStyle Style {

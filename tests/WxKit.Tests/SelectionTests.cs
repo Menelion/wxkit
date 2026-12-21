@@ -2,12 +2,37 @@ namespace WxKit.Tests;
 
 public class SelectionTests {
 	[Fact]
+	public Task KeepsAPageWhenAHandlerCancels() => Gui.WithFrame(frame => {
+		Notebook book = new(frame);
+		foreach (string title in (string[])["One", "Two", "Three"]) book.AddPage(new Panel(book), title);
+		bool cancel = true;
+		List<(int, int)> asked = [], changed = [];
+		book.PageChanging += (_, e) => {
+			asked.Add((e.OldSelectedIndex, e.SelectedIndex));
+			Assert.False(e.Cancel);
+			e.Cancel = true;
+			Assert.True(e.Cancel);
+			e.Cancel = cancel;
+		};
+		book.PageChanged += (_, e) => changed.Add((e.OldSelectedIndex, e.SelectedIndex));
+		book.AdvanceSelection();
+		Assert.Equal(0, book.SelectedIndex);
+		Assert.Empty(changed);
+		cancel = false;
+		book.AdvanceSelection();
+		book.AdvanceSelection();
+		Assert.Equal(2, book.SelectedIndex);
+		Assert.Equal([(0, 1), (0, 1), (1, 2)], asked);
+		Assert.Equal([(0, 1), (1, 2)], changed);
+	});
+
+	[Fact]
 	public Task GivesBackAListBoxsSelections() => Gui.WithFrame(frame => {
 		ListBox list = new(frame, ["Milk", "Bread", "Eggs", "Tea"], style: ListBoxStyle.Multiple);
-		// With Multiple, setting Selection adds to it.
-		list.Selection = 1;
-		list.Selection = 3;
-		Assert.Equal([1, 3], list.Selections);
+		// With Multiple, setting SelectedIndex adds to it.
+		list.SelectedIndex = 1;
+		list.SelectedIndex = 3;
+		Assert.Equal([1, 3], list.SelectedIndices);
 	});
 
 	[Fact]
@@ -15,7 +40,7 @@ public class SelectionTests {
 		CheckListBox list = new(frame, ["Milk", "Bread", "Eggs"]);
 		list.Check(0);
 		list.Check(2);
-		Assert.Equal([0, 2], list.CheckedItems);
+		Assert.Equal([0, 2], list.CheckedIndices);
 	});
 
 	[Fact]
@@ -55,9 +80,9 @@ public class SelectionTests {
 	[Fact]
 	public Task ChoosesSeveralInADialog() => Gui.WithFrame(frame => {
 		using MultiChoiceDialog dialog = new(frame, "Which?", "Choose", ["Milk", "Bread", "Eggs"]);
-		dialog.Selections = [0, 2];
+		dialog.SelectedIndices = [0, 2];
 		Assert.True(dialog.TransferDataFromWindow());
-		Assert.Equal([0, 2], dialog.Selections);
+		Assert.Equal([0, 2], dialog.SelectedIndices);
 	});
 
 	[Fact]

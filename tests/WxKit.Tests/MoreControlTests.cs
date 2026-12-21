@@ -96,7 +96,7 @@ public class MoreControlTests {
 			Assert.True(book.AddPage(new Panel(book), "First"));
 			Assert.True(book.AddPage(new Panel(book), "Second", select: true));
 			Assert.Equal(2, book.PageCount);
-			Assert.Equal(1, book.Selection);
+			Assert.Equal(1, book.SelectedIndex);
 		}
 		Treebook tree = new(frame);
 		tree.AddPage(new Panel(tree), "Settings");
@@ -163,7 +163,7 @@ public class MoreControlTests {
 		// A complemented position, ~1, is an item that starts unchecked.
 		RearrangeList list = new(frame, [2, ~1, 0], ["Name", "Size", "Kind"]);
 		Assert.Equal([2, ~1, 0], list.CurrentOrder);
-		list.Selection = 0;
+		list.SelectedIndex = 0;
 		Assert.True(list.MoveCurrentDown());
 		Assert.Equal([~1, 2, 0], list.CurrentOrder);
 		using RearrangeDialog dialog = new(frame, "Order the columns.", "Columns", [0, 1], ["Name", "Size"]);

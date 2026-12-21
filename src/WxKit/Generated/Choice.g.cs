@@ -29,13 +29,13 @@ public unsafe partial class Choice : Control {
 	public bool IsSorted => WxKitNative.ChoiceIsSorted(Native) != 0;
 
 	/// <summary>Returns the index of the selected item or wxNOT_FOUND if no item is selected.</summary>
-	public int Selection {
+	public int SelectedIndex {
 		get => WxKitNative.ChoiceGetSelection(Native);
 		set => WxKitNative.ChoiceSetSelection(Native, value);
 	}
 
 	/// <summary>Returns the label of the selected item or an empty string if no item is selected.</summary>
-	public string StringSelection {
+	public string SelectedItem {
 		get => NativeString.Take(WxKitNative.ChoiceGetStringSelection(Native));
 		set {
 			ArgumentNullException.ThrowIfNull(value);

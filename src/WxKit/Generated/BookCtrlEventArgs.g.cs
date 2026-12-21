@@ -10,5 +10,8 @@ public unsafe partial class BookCtrlEventArgs : NotifyEventArgs {
 	}
 
 	/// <summary>Returns the page that was selected before the change, wxNOT_FOUND if none was selected.</summary>
-	public int OldSelection => WxKitNative.BookCtrlEventGetOldSelection(Handle);
+	public int OldSelectedIndex => WxKitNative.BookCtrlEventGetOldSelection(Handle);
+
+	/// <summary>Returns the currently selected page, or wxNOT_FOUND if none was selected.</summary>
+	public new int SelectedIndex => WxKitNative.BookCtrlEventGetSelection(Handle);
 }

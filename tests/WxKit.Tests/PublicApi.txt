@@ -573,13 +573,14 @@ class WxKit.BookCtrlBase : Control
     int HitTest(Point point)
     int ImageCount { get; }
     int PageCount { get; }
-    int Selection { get; set; }
+    int SelectedIndex { get; set; }
     string GetPageText(int page)
     void AdvanceSelection(bool forward = true)
     void SetImages(IEnumerable<Bitmap> images)
     void SetPageSize(Size size)
 class WxKit.BookCtrlEventArgs : NotifyEventArgs
-    int OldSelection { get; }
+    int OldSelectedIndex { get; }
+    int SelectedIndex { get; }
 enum WxKit.Border : int
     Default = 0
     None = 2097152
@@ -740,7 +741,7 @@ enum WxKit.CheckBoxState : int
     WantsChars = 262144
 class WxKit.CheckListBox : ListBox
     CheckListBox(Window parent, IEnumerable<string>? choices = null, int id = -1, Point? position = null, Size? size = null, ListBoxStyle style = ListBoxStyle.None)
-    IReadOnlyList<int> CheckedItems { get; }
+    IReadOnlyList<int> CheckedIndices { get; }
     bool IsChecked(int item)
     event EventHandler<CommandEventArgs>? ItemCheckedChanged
     void Check(int item, bool check = true)
@@ -762,9 +763,9 @@ class WxKit.Choice : Control, IItemContainer
     int Insert(IEnumerable<string> items, int position)
     int Insert(string item, int position)
     int Insert(string item, int position, object? data)
-    int Selection { get; set; }
+    int SelectedIndex { get; set; }
     object? GetItemData(int index)
-    string StringSelection { get; set; }
+    string SelectedItem { get; set; }
     void Clear()
     void Delete(int index)
     void Set(IEnumerable<string> items)
@@ -961,13 +962,13 @@ class WxKit.ComboBox : Control, IItemContainer
     int Insert(string item, int position, object? data)
     int InsertionPoint { get; set; }
     int LastPosition { get; }
-    int Selection { get; set; }
+    int SelectedIndex { get; set; }
     int SelectionLength { get; set; }
     int SelectionStart { get; set; }
     object? GetItemData(int index)
     string GetRange(int from, int to)
     string Hint { get; set; }
-    string StringSelection { get; set; }
+    string SelectedItem { get; set; }
     string Value { get; set; }
     void AppendText(string text)
     void ChangeValue(string value)
@@ -1014,7 +1015,7 @@ class WxKit.ComboBox : Control, IItemContainer
 class WxKit.CommandEventArgs : NativeEventArgs
     bool IsChecked { get; }
     bool IsSelection { get; }
-    int Selection { get; }
+    int SelectedIndex { get; }
     int Value { get; }
     object? ItemData { get; }
     string Text { get; }
@@ -1065,9 +1066,9 @@ class WxKit.ControlWithItems : Control, IItemContainer
     int Insert(IEnumerable<string> items, int position)
     int Insert(string item, int position)
     int Insert(string item, int position, object? data)
-    int Selection { get; set; }
+    int SelectedIndex { get; set; }
     object? GetItemData(int index)
-    string StringSelection { get; set; }
+    string SelectedItem { get; set; }
     void Clear()
     void Delete(int index)
     void Set(IEnumerable<string> items)
@@ -2852,9 +2853,9 @@ interface WxKit.IItemContainer
     abstract int Insert(IEnumerable<string> items, int position)
     abstract int Insert(string item, int position)
     abstract int Insert(string item, int position, object? data)
-    abstract int Selection { get; set; }
+    abstract int SelectedIndex { get; set; }
     abstract object? GetItemData(int index)
-    abstract string StringSelection { get; set; }
+    abstract string SelectedItem { get; set; }
     abstract void Clear()
     abstract void Delete(int index)
     abstract void Set(IEnumerable<string> items)
@@ -3304,14 +3305,14 @@ enum WxKit.ListArrangement : int
     Top = 2
 class WxKit.ListBox : Control, IItemContainer
     IList<string> Items { get; }
-    IReadOnlyList<int> Selections { get; }
+    IReadOnlyList<int> SelectedIndices { get; }
     ListBox(Window parent, IEnumerable<string>? choices = null, int id = -1, Point? position = null, Size? size = null, ListBoxStyle style = ListBoxStyle.None)
     ListBoxStyle Style { get; set; }
     bool HasMultipleSelection { get; }
     bool IsEmpty { get; }
     bool IsSelected(int index)
     bool IsSorted { get; }
-    bool SetStringSelection(string text, bool select)
+    bool SetSelected(string text, bool select)
     event EventHandler<CommandEventArgs>? ItemDoubleClicked
     event EventHandler<CommandEventArgs>? SelectionChanged
     int Append(IEnumerable<string> items)
@@ -3323,10 +3324,10 @@ class WxKit.ListBox : Control, IItemContainer
     int Insert(IEnumerable<string> items, int position)
     int Insert(string item, int position)
     int Insert(string item, int position, object? data)
-    int Selection { get; set; }
+    int SelectedIndex { get; set; }
     int TopItem { get; }
     object? GetItemData(int index)
-    string StringSelection { get; set; }
+    string SelectedItem { get; set; }
     void Clear()
     void Delete(int index)
     void Deselect(int index)
@@ -3803,7 +3804,7 @@ class WxKit.MoveEventArgs : NativeEventArgs
     Point Position { get; }
     Rect Rect { get; }
 class WxKit.MultiChoiceDialog : Dialog
-    IReadOnlyList<int> Selections { get; set; }
+    IReadOnlyList<int> SelectedIndices { get; set; }
     MultiChoiceDialog(Window? parent, string message, string caption, IEnumerable<string> choices, MultiChoiceDialogStyle style = MultiChoiceDialogStyle.Default, Point? position = null)
     MultiChoiceDialogStyle Style { get; set; }
 [Flags] enum WxKit.MultiChoiceDialogStyle : long
@@ -4411,9 +4412,9 @@ class WxKit.RadioBox : Control
     int FindString(string text, bool caseSensitive = false)
     int GetItemFromPoint(Point point)
     int RowCount { get; }
-    int Selection { get; set; }
+    int SelectedIndex { get; set; }
     string GetItemHelpText(int index)
-    string StringSelection { get; set; }
+    string SelectedItem { get; set; }
     void SetItemHelpText(int index, string helpText)
     void SetItemToolTip(int index, string text)
     void SetString(int index, string text)
@@ -4766,8 +4767,8 @@ class WxKit.Simplebook : BookCtrlBase
 class WxKit.SingleChoiceDialog : Dialog
     SingleChoiceDialog(Window? parent, string message, string caption, IEnumerable<string> choices, SingleChoiceDialogStyle style = SingleChoiceDialogStyle.Default, Point? position = null)
     SingleChoiceDialogStyle Style { get; set; }
-    int Selection { get; set; }
-    string StringSelection { get; }
+    int SelectedIndex { get; set; }
+    string SelectedItem { get; }
 [Flags] enum WxKit.SingleChoiceDialogStyle : long
     AlwaysShowScrollBar = 8388608
     BorderNone = 2097152

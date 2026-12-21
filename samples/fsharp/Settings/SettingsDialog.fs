@@ -32,7 +32,7 @@ type SettingsDialog(parent: Window, settings: AppSettings) as this =
     let name = new TextCtrl(general, settings.Name, Validator = nameRequired ())
     let themeLabel = new StaticText(general, tr "&Theme:")
     let theme =
-        new Choice(general, Theme.all |> List.map Theme.name, Selection = List.findIndex ((=) settings.Theme) Theme.all)
+        new Choice(general, Theme.all |> List.map Theme.name, SelectedIndex = List.findIndex ((=) settings.Theme) Theme.all)
     let accentLabel = new StaticText(general, tr "&Accent color:")
     let accent = new ColorPickerCtrl(general, settings.Accent)
     let fontLabel = new StaticText(general, tr "&Font:")
@@ -45,7 +45,7 @@ type SettingsDialog(parent: Window, settings: AppSettings) as this =
     let languageLabel = new StaticText(general, tr "&Language:")
     let language =
         let chosen = languages |> List.tryFindIndex (fun (code, _) -> code = settings.Language)
-        new Choice(general, List.map snd languages, Selection = Option.defaultValue 0 chosen)
+        new Choice(general, List.map snd languages, SelectedIndex = Option.defaultValue 0 chosen)
     let startWithSystem = new CheckBox(general, tr "&Start when I sign in", IsChecked = settings.StartWithSystem)
     let folders = new Panel(pages)
     let documentsLabel = new StaticText(folders, tr "&Documents folder:")
@@ -98,11 +98,11 @@ type SettingsDialog(parent: Window, settings: AppSettings) as this =
         use chosen = font.SelectedFont
         { settings with
             Name = name.Value.Trim()
-            Theme = Theme.all[max theme.Selection 0]
+            Theme = Theme.all[max theme.SelectedIndex 0]
             Accent = accent.Color |> Option.ofNullable |> Option.defaultValue settings.Accent
             Font = chosen |> Option.ofObj |> Option.map _.NativeFontInfoDescription
             RecentFiles = recentFiles.Value
-            Language = fst languages[max language.Selection 0]
+            Language = fst languages[max language.SelectedIndex 0]
             StartWithSystem = startWithSystem.IsChecked
             DocumentsFolder = documents.Path
             Notifications = events |> List.indexed |> List.filter (snd >> _.IsChecked) |> List.map fst |> Set.ofList }

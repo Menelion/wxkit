@@ -15,7 +15,7 @@ public unsafe partial class BookCtrlBase {
 	/// The page that shows, or -1 when there is none. Setting it shows the page without raising
 	/// the page changing and page changed events, as setting any control's selection does.
 	/// </summary>
-	public int Selection {
+	public int SelectedIndex {
 		get => WxKitNative.BookCtrlBaseGetSelection(Native);
 		set => WxKitNative.BookCtrlBaseChangeSelection(Native, checked((nuint)value));
 	}

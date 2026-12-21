@@ -57,7 +57,7 @@ public class XrcTests {
 	public Task MakesAPanelAndAMenu() => Gui.WithFrame(frame => {
 		XrcSettingsPanel settings = XrcSettingsPanel.Create(frame);
 		Assert.Same(frame, settings.Panel.Parent);
-		Assert.Equal(1, settings.ThemeChoice.Selection);
+		Assert.Equal(1, settings.ThemeChoice.SelectedIndex);
 		XrcContextMenu context = XrcContextMenu.Create();
 		Assert.NotNull(context.Menu.FindItem(XrcContextMenu.CopyItemId));
 		context.Menu.Dispose();

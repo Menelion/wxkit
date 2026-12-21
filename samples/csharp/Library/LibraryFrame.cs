@@ -25,7 +25,7 @@ internal sealed class LibraryFrame : Frame {
 		StaticText searchLabel = new(panel, "&Search:");
 		_search = new SearchCtrl(panel) { Hint = "Title or author" };
 		StaticText orderLabel = new(panel, "&Order by:");
-		_order = new Choice(panel, ["Title", "Author", "Year"]) { Selection = 0 };
+		_order = new Choice(panel, ["Title", "Author", "Year"]) { SelectedIndex = 0 };
 		StaticText listLabel = new(panel, "&Books:");
 		_list = new DataViewCtrl(panel, style: DataViewCtrlStyle.RowLines);
 		_model = new BookModel(() => _shown, (row, read) => Replace(row, _shown[row] with { IsRead = read }));
@@ -70,7 +70,7 @@ internal sealed class LibraryFrame : Frame {
 	private void ShowBooks() {
 		string search = _search.Value.Trim();
 		IEnumerable<Book> matching = _books.Where(book => search.Length == 0 || book.Matches(search));
-		_shown = [.. _order.Selection switch {
+		_shown = [.. _order.SelectedIndex switch {
 			1 => matching.OrderBy(static book => book.Author, StringComparer.CurrentCulture).ThenBy(static book => book.Year),
 			2 => matching.OrderBy(static book => book.Year),
 			_ => matching.OrderBy(static book => book.Title, StringComparer.CurrentCulture),

@@ -507,6 +507,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int BookCtrlEventGetOldSelection(WxkEvent* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlEvent_GetSelection")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int BookCtrlEventGetSelection(WxkEvent* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_BoxSizer_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkSizer* BoxSizerNew(int orientation);

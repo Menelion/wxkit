@@ -212,12 +212,12 @@ public class SideEffectTests {
 		KeepSizes(frame);
 		ListBox list = new(frame, Enumerable.Range(0, 50).Select(item => $"Item {item}"), size: new Size(200, 120));
 		frame.Show();
-		list.Selection = 5;
+		list.SelectedIndex = 5;
 		list.SetFirstItem(30);
 		Assert.Equal(30, list.TopItem);
 		list.Items[5] = "Renamed";
 		Assert.Equal("Renamed", list.Items[5]);
-		Assert.Equal((5, 30), (list.Selection, list.TopItem));
+		Assert.Equal((5, 30), (list.SelectedIndex, list.TopItem));
 	});
 
 	[Fact]
@@ -251,10 +251,10 @@ public class SideEffectTests {
 		KeepSizes(frame);
 		ListBox list = new(frame, Enumerable.Range(0, 50).Select(item => $"Item {item}"), size: new Size(200, 120));
 		frame.Show();
-		list.Selection = 22;
+		list.SelectedIndex = 22;
 		list.SetFirstItem(20);
 		list.Items[25] = "Renamed";
-		Assert.Equal((22, 22, 20), (list.Selection, Win32.CaretIndexOf(list), list.TopItem));
+		Assert.Equal((22, 22, 20), (list.SelectedIndex, Win32.CaretIndexOf(list), list.TopItem));
 	});
 
 	[Fact]
@@ -311,11 +311,11 @@ public class SideEffectTests {
 		KeepSizes(frame);
 		ListBox list = new(frame, Enumerable.Range(0, 20).Select(item => $"Item {item}"), size: new Size(200, 120), style: ListBoxStyle.Extended);
 		frame.Show();
-		list.Selection = 2;
+		list.SelectedIndex = 2;
 		Win32.SetCaretIndexOf(list, 5);
 		Assert.Equal(5, Win32.CaretIndexOf(list));
 		list.Items[5] = "Renamed";
-		Assert.Equal((5, "2"), (Win32.CaretIndexOf(list), string.Join(",", list.Selections)));
+		Assert.Equal((5, "2"), (Win32.CaretIndexOf(list), string.Join(",", list.SelectedIndices)));
 	});
 
 	[Fact]
@@ -376,8 +376,8 @@ public class SideEffectTests {
 		book.AddPage(PageWithButton(book, "One"), "One");
 		book.AddPage(PageWithButton(book, "Two"), "Two");
 		await Focus(frame, outside);
-		book.Selection = 1;
-		Assert.Equal(1, book.Selection);
+		book.SelectedIndex = 1;
+		Assert.Equal(1, book.SelectedIndex);
 		Assert.Equal(outside, Window.FindFocus());
 	});
 
@@ -387,7 +387,7 @@ public class SideEffectTests {
 		(Notebook book, TextCtrl outside) = NotebookBeside(frame);
 		await Focus(frame, outside);
 		book.AddPage(PageWithButton(book, "One"), "One");
-		Assert.Equal(0, book.Selection);
+		Assert.Equal(0, book.SelectedIndex);
 		Assert.Equal(outside, Window.FindFocus());
 	});
 
@@ -398,7 +398,7 @@ public class SideEffectTests {
 		book.AddPage(PageWithButton(book, "Two"), "Two");
 		await Focus(frame, outside);
 		Assert.True(book.DeletePage(0));
-		Assert.Equal(0, book.Selection);
+		Assert.Equal(0, book.SelectedIndex);
 		Assert.Equal(outside, Window.FindFocus());
 	});
 
@@ -409,7 +409,7 @@ public class SideEffectTests {
 		await Focus(frame, outside);
 		book.InsertPage(1, PageWithButton(book, "Two"), "Two");
 		book.InsertPage(0, PageWithButton(book, "Zero"), "Zero");
-		Assert.Equal(1, book.Selection);
+		Assert.Equal(1, book.SelectedIndex);
 		Assert.Equal(outside, Window.FindFocus());
 	});
 
@@ -425,8 +425,8 @@ public class SideEffectTests {
 		book.AddPage(one, "One");
 		book.AddPage(two, "Two");
 		await Focus(frame, outside);
-		book.Selection = 1;
-		Assert.Equal(1, book.Selection);
+		book.SelectedIndex = 1;
+		Assert.Equal(1, book.SelectedIndex);
 		Assert.Equal(outside, Window.FindFocus());
 	});
 

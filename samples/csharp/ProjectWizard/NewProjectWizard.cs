@@ -51,7 +51,7 @@ internal sealed class NewProjectWizard : Wizard {
 	public ProjectPlan Plan => new() {
 		Name = _name.Value.Trim(),
 		Folder = _folder.Path,
-		Kind = (ProjectKind)Math.Max(_kind.Selection, 0),
+		Kind = (ProjectKind)Math.Max(_kind.SelectedIndex, 0),
 		HasMenuBar = _menuBar.IsChecked,
 		HasStatusBar = _statusBar.IsChecked,
 		IsTranslated = _translated.IsChecked,
@@ -62,7 +62,7 @@ internal sealed class NewProjectWizard : Wizard {
 	internal void Exercise() {
 		_name.Value = "Smoke";
 		foreach (ProjectKind kind in Enum.GetValues<ProjectKind>()) {
-			_kind.Selection = (int)kind;
+			_kind.SelectedIndex = (int)kind;
 			Rechain();
 			WizardPage expected = kind == ProjectKind.Desktop ? _options : _summary;
 			if (_kindPage.Next != expected || _summary.Previous != (kind == ProjectKind.Desktop ? _options : _kindPage)) throw new InvalidOperationException($"The pages after {kind} are chained wrong.");
@@ -70,7 +70,7 @@ internal sealed class NewProjectWizard : Wizard {
 	}
 
 	private void Rechain() {
-		bool desktop = (ProjectKind)_kind.Selection == ProjectKind.Desktop;
+		bool desktop = (ProjectKind)_kind.SelectedIndex == ProjectKind.Desktop;
 		_kindPage.SetNext(desktop ? _options : _summary);
 		_summary.SetPrevious(desktop ? _options : _kindPage);
 	}

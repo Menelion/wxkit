@@ -39,7 +39,7 @@ public unsafe partial class ComboBox {
 		to = checked((int)end);
 	}
 
-	/// <summary>Where the selected text starts in the text box, or the insertion point when nothing is selected. Setting it keeps the length. <see cref="Selection"/> is the item chosen.</summary>
+	/// <summary>Where the selected text starts in the text box, or the insertion point when nothing is selected. Setting it keeps the length. <see cref="SelectedIndex"/> is the item chosen.</summary>
 	public int SelectionStart {
 		get {
 			GetSelection(out int from, out _);

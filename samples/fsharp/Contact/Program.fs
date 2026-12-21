@@ -31,7 +31,7 @@ let main args =
         let send = find<Button> frame "m_send"
         let summary () =
             let wanted = if reply.IsChecked then ", who would like a reply" else ""
-            $"{topic.StringSelection} from {name.Value.Trim()}{wanted}:\n\n{message.Value.Trim()}"
+            $"{topic.SelectedItem} from {name.Value.Trim()}{wanted}:\n\n{message.Value.Trim()}"
         let update () = send.IsEnabled <- name.Value.Trim().Length > 0 && message.Value.Trim().Length > 0
         name.TextChanged.Add(fun _ -> update ())
         message.TextChanged.Add(fun _ -> update ())

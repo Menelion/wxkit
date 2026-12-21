@@ -5,3 +5,7 @@ WXK_FUNCTION(int32_t) wxk_BookCtrlEvent_GetOldSelection(wxk_Event* self) noexcep
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxBookCtrlEvent*>(wxk::Unwrap(self))->GetOldSelection()); });
 }
 
+WXK_FUNCTION(int32_t) wxk_BookCtrlEvent_GetSelection(wxk_Event* self) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxBookCtrlEvent*>(wxk::Unwrap(self))->GetSelection()); });
+}
+

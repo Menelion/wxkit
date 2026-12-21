@@ -211,7 +211,7 @@ public class DestroyedObjectTests {
 		ReuseMemory(frame);
 		Assert.Equal(1, book.PageCount);
 		Assert.Same(second, book.GetPage(0));
-		book.Selection = 0;
+		book.SelectedIndex = 0;
 		second.Destroy();
 		Assert.Equal(0, book.PageCount);
 	});

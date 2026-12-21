@@ -31,7 +31,7 @@ type LibraryFrame() as this =
     let searchLabel = new StaticText(panel, "&Search:")
     let search = new SearchCtrl(panel, Hint = "Title or author")
     let orderLabel = new StaticText(panel, "&Order by:")
-    let order = new Choice(panel, List.map Order.name Order.all, Selection = 0)
+    let order = new Choice(panel, List.map Order.name Order.all, SelectedIndex = 0)
     let listLabel = new StaticText(panel, "&Books:")
     let list = new DataViewCtrl(panel, style = DataViewCtrlStyle.RowLines)
     let add = new Button(panel, "&Add Book...")
@@ -58,7 +58,7 @@ type LibraryFrame() as this =
         shown <-
             books
             |> Seq.filter (fun book -> text = "" || Book.matches text book)
-            |> Order.sort Order.all[max order.Selection 0]
+            |> Order.sort Order.all[max order.SelectedIndex 0]
             |> Array.ofSeq
         model.Reset shown.Length
         showCounts ()

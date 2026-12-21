@@ -5,8 +5,8 @@ public class ControlTests {
 	public Task FillsAChoiceFromAList() => Gui.WithFrame(frame => {
 		Choice choice = new(frame, ["Red", "Green", "Blue"]);
 		Assert.Equal(3, choice.Items.Count);
-		choice.Selection = 1;
-		Assert.Equal(1, choice.Selection);
+		choice.SelectedIndex = 1;
+		Assert.Equal(1, choice.SelectedIndex);
 		Assert.Equal("Green", choice.Items[1]);
 		Assert.Equal(3, choice.Append("Cyan"));
 		Assert.Equal(["Red", "Green", "Blue", "Cyan"], choice.Items);
@@ -102,11 +102,11 @@ public class ControlTests {
 		Assert.True(notebook.AddPage(new Panel(notebook), "&First"));
 		Assert.True(notebook.AddPage(new Panel(notebook), "&Second", select: true));
 		Assert.Equal(2, notebook.PageCount);
-		Assert.Equal(1, notebook.Selection);
+		Assert.Equal(1, notebook.SelectedIndex);
 		int changes = 0;
 		notebook.PageChanged += (_, _) => changes++;
-		notebook.Selection = 0;
-		Assert.Equal(0, notebook.Selection);
+		notebook.SelectedIndex = 0;
+		Assert.Equal(0, notebook.SelectedIndex);
 		Assert.Equal(0, changes);
 	});
 

@@ -10,8 +10,8 @@ public class AddRemoveCtrlTests {
 			list.Append($"Item {list.Items.Count}");
 		}, () => {
 			calls.Add("remove");
-			list.Delete(list.Selection);
-		}, canRemove: () => list.Selection >= 0);
+			list.Delete(list.SelectedIndex);
+		}, canRemove: () => list.SelectedIndex >= 0);
 		return (control, list, calls);
 	}
 
@@ -38,7 +38,7 @@ public class AddRemoveCtrlTests {
 		Win32.Click(add);
 		Assert.Equal(["add"], calls);
 		Assert.Single(list.Items);
-		list.Selection = 0;
+		list.SelectedIndex = 0;
 		Win32.Click(remove);
 		Assert.Equal(["add", "remove"], calls);
 		Assert.Empty(list.Items);

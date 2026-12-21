@@ -23,13 +23,13 @@ public unsafe partial class RadioBox : Control {
 	public int RowCount => checked((int)WxKitNative.RadioBoxGetRowCount(Native));
 
 	/// <summary>Returns the index of the selected item.</summary>
-	public int Selection {
+	public int SelectedIndex {
 		get => WxKitNative.RadioBoxGetSelection(Native);
 		set => WxKitNative.RadioBoxSetSelection(Native, value);
 	}
 
 	/// <summary>Returns the label of the selected item or an empty string if no item is selected.</summary>
-	public string StringSelection {
+	public string SelectedItem {
 		get => NativeString.Take(WxKitNative.RadioBoxGetStringSelection(Native));
 		set {
 			ArgumentNullException.ThrowIfNull(value);

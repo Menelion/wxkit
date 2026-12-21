@@ -26,7 +26,7 @@ internal sealed class ScrapbookFrame : Frame {
 		copy.Click += (_, _) => Copy();
 		remove.Click += (_, _) => RemoveSelected();
 		Bind(EventType.UpdateUI, (_, e) => {
-			if (e.Id == copy.Id || e.Id == remove.Id || e.Id == StandardId.Copy || e.Id == StandardId.Delete) e.IsEnabled = _list.Selection >= 0;
+			if (e.Id == copy.Id || e.Id == remove.Id || e.Id == StandardId.Copy || e.Id == StandardId.Delete) e.IsEnabled = _list.SelectedIndex >= 0;
 		});
 		DropTarget target = new(DataFormat.Files, DataFormat.Text);
 		target.DragOver += (_, e) => e.Effect = DragResult.Copy;
@@ -37,13 +37,13 @@ internal sealed class ScrapbookFrame : Frame {
 		};
 		_list.DropTarget = target;
 		_list.MouseMoved += (_, e) => {
-			if (!e.IsDragging || !e.IsLeftButtonPressed || _dragging || _list.Selection < 0) {
+			if (!e.IsDragging || !e.IsLeftButtonPressed || _dragging || _list.SelectedIndex < 0) {
 				e.Skip();
 				return;
 			}
 			_dragging = true;
 			try {
-				DragDrop.DoDragDrop(_list, _snippets[_list.Selection].ToContent());
+				DragDrop.DoDragDrop(_list, _snippets[_list.SelectedIndex].ToContent());
 			} finally {
 				_dragging = false;
 			}
@@ -66,7 +66,7 @@ internal sealed class ScrapbookFrame : Frame {
 	public void Add(Snippet snippet) {
 		_snippets.Add(snippet);
 		_list.Append(snippet.Describe());
-		_list.Selection = _snippets.Count - 1;
+		_list.SelectedIndex = _snippets.Count - 1;
 		SetStatusText($"{_snippets.Count} snippets");
 	}
 
@@ -76,17 +76,17 @@ internal sealed class ScrapbookFrame : Frame {
 	}
 
 	public void Copy() {
-		int selected = _list.Selection;
+		int selected = _list.SelectedIndex;
 		if (selected < 0) return;
 		SetStatusText(Clipboard.SetContent(_snippets[selected].ToContent()) ? "Copied" : "The clipboard could not be opened.");
 	}
 
 	private void RemoveSelected() {
-		int selected = _list.Selection;
+		int selected = _list.SelectedIndex;
 		if (selected < 0) return;
 		_snippets.RemoveAt(selected);
 		_list.Delete(selected);
-		if (_snippets.Count > 0) _list.Selection = Math.Min(selected, _snippets.Count - 1);
+		if (_snippets.Count > 0) _list.SelectedIndex = Math.Min(selected, _snippets.Count - 1);
 		SetStatusText($"{_snippets.Count} snippets");
 	}
 }

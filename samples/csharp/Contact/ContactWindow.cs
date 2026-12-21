@@ -5,7 +5,7 @@ namespace Contact;
 // WxKit's source generator writes the rest from Contact.xrc: a property for each named control and menu item.
 [Xrc("Contact.xrc", "contact_frame")]
 internal sealed partial class ContactWindow {
-	public string Summary => $"{Topic.StringSelection} from {Name.Value.Trim()}{(Reply.IsChecked ? ", who would like a reply" : "")}:\n\n{Message.Value.Trim()}";
+	public string Summary => $"{Topic.SelectedItem} from {Name.Value.Trim()}{(Reply.IsChecked ? ", who would like a reply" : "")}:\n\n{Message.Value.Trim()}";
 
 	public void Connect() {
 		Name.TextChanged += (_, _) => Update();

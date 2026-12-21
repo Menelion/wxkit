@@ -17,10 +17,10 @@ public interface IItemContainer {
 	bool IsSorted { get; }
 
 	/// <summary>The index of the selected item, or -1 for none. Setting it raises no event.</summary>
-	int Selection { get; set; }
+	int SelectedIndex { get; set; }
 
 	/// <summary>The selected item's text, or an empty string for none. Setting it selects the item with that text.</summary>
-	string StringSelection { get; set; }
+	string SelectedItem { get; set; }
 
 	/// <summary>Adds an item at the end, and returns its index, which in a sorted control is where it sorted to.</summary>
 	int Append(string item);

@@ -67,13 +67,13 @@ public unsafe partial class ComboBox : Control {
 	public int LastPosition => WxKitNative.ComboBoxGetLastPosition(Native);
 
 	/// <summary>Returns the index of the selected item or wxNOT_FOUND if no item is selected.</summary>
-	public int Selection {
+	public int SelectedIndex {
 		get => WxKitNative.ComboBoxGetSelectionDefault(Native);
 		set => WxKitNative.ComboBoxSetSelectionInt(Native, value);
 	}
 
 	/// <summary>Returns the label of the selected item or an empty string if no item is selected.</summary>
-	public string StringSelection {
+	public string SelectedItem {
 		get => NativeString.Take(WxKitNative.ComboBoxGetStringSelection(Native));
 		set {
 			ArgumentNullException.ThrowIfNull(value);

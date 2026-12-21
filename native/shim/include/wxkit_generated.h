@@ -182,6 +182,7 @@ WXK_FUNCTION(uint8_t) wxk_BookCtrlBase_HasImages(wxk_Window* self) WXK_NOEXCEPT;
 // wxBookCtrlEvent
 
 WXK_FUNCTION(int32_t) wxk_BookCtrlEvent_GetOldSelection(wxk_Event* self) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_BookCtrlEvent_GetSelection(wxk_Event* self) WXK_NOEXCEPT;
 
 // wxBoxSizer
 

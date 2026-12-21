@@ -6,7 +6,7 @@ internal static class Events {
 		tweaks.Class("wxEvent", e => e.Named("NativeEventArgs").NoConstructors().Rename("GetSkipped", "IsSkipped").Internal("GetEventObject"));
 		// An event doesn't delete the item data it is given.
 		tweaks.Class("wxCommandEvent").Ignore("SetClientObject").Property("ItemData", "GetClientObject");
-		tweaks.Class("wxCommandEvent").Rename("GetInt", "Value").Rename("GetString", "Text").Ignore("GetExtraLong");
+		tweaks.Class("wxCommandEvent").Rename("GetSelection", "SelectedIndex").Rename("GetInt", "Value").Rename("GetString", "Text").Ignore("GetExtraLong");
 		tweaks.Class("wxSpinDoubleEvent").HidesInherited("Value");
 		tweaks.Class("wxDataViewEvent").HidesInherited("Value");
 		tweaks.Class("wxListEvent").HidesInherited("Text");
@@ -72,6 +72,8 @@ internal static class Events {
 			tweaks.Class(eventClass);
 		}
 		tweaks.Class("wxNotifyEvent").Internal("Veto", "Allow", "IsAllowed").Describe("The base of the events that tell of a change, some of which can be canceled before it happens.");
+		// wxBookCtrlEvent keeps the page itself, so its GetSelection, which isn't virtual, isn't wxCommandEvent's.
+		tweaks.Class("wxBookCtrlEvent").Rename("GetSelection", "SelectedIndex").HidesInherited("SelectedIndex").Rename("GetOldSelection", "OldSelectedIndex");
 		tweaks.Class("wxIconizeEvent").Named("MinimizeEventArgs").Rename("IsIconized", "IsMinimized");
 		tweaks.NameEnumMember("wxID_ICONIZE_FRAME", "MinimizeFrame");
 		tweaks.NameEnumMember("wxSYS_CAN_ICONIZE_FRAME", "CanMinimizeFrame");

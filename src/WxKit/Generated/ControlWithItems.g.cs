@@ -16,13 +16,13 @@ public unsafe partial class ControlWithItems : Control {
 	public bool IsSorted => WxKitNative.ControlWithItemsIsSorted(Native) != 0;
 
 	/// <summary>Returns the index of the selected item or wxNOT_FOUND if no item is selected.</summary>
-	public int Selection {
+	public int SelectedIndex {
 		get => WxKitNative.ControlWithItemsGetSelection(Native);
 		set => WxKitNative.ControlWithItemsSetSelection(Native, value);
 	}
 
 	/// <summary>Returns the label of the selected item or an empty string if no item is selected.</summary>
-	public string StringSelection {
+	public string SelectedItem {
 		get => NativeString.Take(WxKitNative.ControlWithItemsGetStringSelection(Native));
 		set {
 			ArgumentNullException.ThrowIfNull(value);

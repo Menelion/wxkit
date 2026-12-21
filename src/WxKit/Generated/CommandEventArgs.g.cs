@@ -19,7 +19,7 @@ public unsafe partial class CommandEventArgs : NativeEventArgs {
 	public object? ItemData => global::WxKit.ItemData.Get(WxKitNative.CommandEventGetClientObject(Handle));
 
 	/// <summary>Returns item index for a listbox or choice selection event (not valid for a deselection).</summary>
-	public int Selection => WxKitNative.CommandEventGetSelection(Handle);
+	public int SelectedIndex => WxKitNative.CommandEventGetSelection(Handle);
 
 	/// <summary>Returns item string for a listbox or choice selection event.</summary>
 	public string Text => NativeString.Take(WxKitNative.CommandEventGetString(Handle));

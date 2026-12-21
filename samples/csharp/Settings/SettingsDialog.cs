@@ -25,7 +25,7 @@ internal sealed class SettingsDialog : Dialog {
 		AddField(form, 0, new StaticText(general, _("&Name:")), _name = new TextCtrl(general, settings.Name));
 		_name.Validator = new NameRequired();
 		AddField(form, 1, new StaticText(general, _("&Theme:")), _theme = new Choice(general, AppSettings.Themes));
-		_theme.Selection = settings.Theme;
+		_theme.SelectedIndex = settings.Theme;
 		AddField(form, 2, new StaticText(general, _("&Accent color:")), _accent = new ColorPickerCtrl(general, settings.Accent));
 		using Font? font = settings.Font.Length == 0 ? null : new Font(settings.Font);
 		AddField(form, 3, new StaticText(general, _("&Font:")), _font = new FontPickerCtrl(general, font));
@@ -33,7 +33,7 @@ internal sealed class SettingsDialog : Dialog {
 		List<(string Code, string Name)> languages = Languages.Available();
 		_languageCodes.AddRange(languages.Select(static language => language.Code));
 		AddField(form, 5, new StaticText(general, _("&Language:")), _language = new Choice(general, [_("The system's language"), .. languages.Select(static language => language.Name)]));
-		_language.Selection = Math.Max(_languageCodes.IndexOf(settings.Language), 0);
+		_language.SelectedIndex = Math.Max(_languageCodes.IndexOf(settings.Language), 0);
 		_startWithSystem = new CheckBox(general, _("&Start when I sign in")) {
 			IsChecked = settings.StartWithSystem,
 		};
@@ -72,12 +72,12 @@ internal sealed class SettingsDialog : Dialog {
 
 	public void ApplyTo(AppSettings settings) {
 		settings.Name = _name.Value.Trim();
-		settings.Theme = Math.Max(_theme.Selection, 0);
+		settings.Theme = Math.Max(_theme.SelectedIndex, 0);
 		settings.Accent = _accent.Color ?? settings.Accent;
 		using Font? font = _font.SelectedFont;
 		settings.Font = font?.NativeFontInfoDescription ?? string.Empty;
 		settings.RecentFiles = _recentFiles.Value;
-		settings.Language = _languageCodes[Math.Max(_language.Selection, 0)];
+		settings.Language = _languageCodes[Math.Max(_language.SelectedIndex, 0)];
 		settings.StartWithSystem = _startWithSystem.IsChecked;
 		settings.DocumentsFolder = _documents.Path;
 		settings.Notifications.Clear();

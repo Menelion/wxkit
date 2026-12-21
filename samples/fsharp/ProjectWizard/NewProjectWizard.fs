@@ -44,7 +44,7 @@ type NewProjectWizard(parent: Window) as this =
         { Name = name.Value.Trim()
           Folder = folder.Path
           Kind =
-            match kind.Selection with
+            match kind.SelectedIndex with
             | 1 ->
                 DesktopApp
                     { HasMenuBar = menuBar.IsChecked
@@ -93,7 +93,7 @@ type NewProjectWizard(parent: Window) as this =
     member _.Exercise() =
         name.Value <- "Smoke"
         for index, kindName in List.indexed ProjectPlan.kindNames do
-            kind.Selection <- index
+            kind.SelectedIndex <- index
             rechain ()
             let desktop = index = 1
             let expectedNext = if desktop then options :> WizardPage else summary

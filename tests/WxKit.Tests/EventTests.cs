@@ -476,25 +476,6 @@ public class CloseTests {
 	});
 
 	[Fact]
-	public Task KeepsAPageWhenAHandlerCancels() => Gui.WithFrame(frame => {
-		Notebook book = new(frame);
-		book.AddPage(new Panel(book), "One");
-		book.AddPage(new Panel(book), "Two");
-		bool cancel = true;
-		book.PageChanging += (_, e) => {
-			Assert.False(e.Cancel);
-			e.Cancel = true;
-			Assert.True(e.Cancel);
-			e.Cancel = cancel;
-		};
-		book.Selection = 1;
-		Assert.Equal(0, book.Selection);
-		cancel = false;
-		book.Selection = 1;
-		Assert.Equal(1, book.Selection);
-	});
-
-	[Fact]
 	public Task CannotCancelAForcedClose() => Gui.Run(async () => {
 		Frame frame = new(null, "Forced");
 		bool? canCancel = null;

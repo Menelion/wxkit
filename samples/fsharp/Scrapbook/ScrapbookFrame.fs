@@ -19,7 +19,7 @@ type ScrapbookFrame() as this =
     let remove = new Button(panel, "&Remove")
 
     let selected () =
-        match list.Selection with
+        match list.SelectedIndex with
         | -1 -> None
         | index -> Some index
 
@@ -28,7 +28,7 @@ type ScrapbookFrame() as this =
     let add snippet =
         snippets <- snippets @ [ snippet ]
         list.Append(describe snippet) |> ignore
-        list.Selection <- snippets.Length - 1
+        list.SelectedIndex <- snippets.Length - 1
         showCount ()
 
     let pasteSnippet () =
@@ -48,7 +48,7 @@ type ScrapbookFrame() as this =
             snippets <- List.removeAt index snippets
             list.Delete index
             if not snippets.IsEmpty then
-                list.Selection <- min index (snippets.Length - 1)
+                list.SelectedIndex <- min index (snippets.Length - 1)
             showCount ())
 
     do
