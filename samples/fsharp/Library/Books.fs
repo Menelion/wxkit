@@ -62,7 +62,7 @@ module BookModel =
                 | Column.IsRead -> box book.IsRead
                 | _ -> null
 
-            override _.SetValue(value, row, column) =
+            override _.SetValue(row, column, value) =
                 match column, value with
                 | Column.IsRead, (:? bool as read) ->
                     markRead row read

@@ -8,6 +8,10 @@ WXK_FUNCTION(wxk_Window*) wxk_DataViewListCtrl_new(wxk_Window* parent, int32_t i
 	});
 }
 
+WXK_FUNCTION(void) wxk_DataViewListCtrl_SetValue(wxk_Window* self, const wxk_Variant* value, uint32_t row, uint32_t column) noexcept {
+	wxk::Guard([&] { static_cast<wxDataViewListCtrl*>(wxk::Unwrap(self))->SetValue(*wxk::Unwrap(const_cast<wxk_Variant*>(value)), row, column); });
+}
+
 WXK_FUNCTION(void) wxk_DataViewListCtrl_SelectRow(wxk_Window* self, uint32_t row) noexcept {
 	wxk::Guard([&] { static_cast<wxDataViewListCtrl*>(wxk::Unwrap(self))->SelectRow(row); });
 }
@@ -54,26 +58,6 @@ WXK_FUNCTION(void) wxk_DataViewListCtrl_DeleteItem(wxk_Window* self, uint32_t ro
 
 WXK_FUNCTION(void) wxk_DataViewListCtrl_DeleteAllItems(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxDataViewListCtrl*>(wxk::Unwrap(self))->DeleteAllItems(); });
-}
-
-WXK_FUNCTION(void) wxk_DataViewListCtrl_SetValue(wxk_Window* self, const wxk_Variant* value, uint32_t row, uint32_t column) noexcept {
-	wxk::Guard([&] { static_cast<wxDataViewListCtrl*>(wxk::Unwrap(self))->SetValue(*wxk::Unwrap(const_cast<wxk_Variant*>(value)), row, column); });
-}
-
-WXK_FUNCTION(void) wxk_DataViewListCtrl_SetTextValue(wxk_Window* self, const char16_t* value, size_t valueLength, uint32_t row, uint32_t column) noexcept {
-	wxk::Guard([&] { static_cast<wxDataViewListCtrl*>(wxk::Unwrap(self))->SetTextValue(wxk::FromUtf16(value, valueLength), row, column); });
-}
-
-WXK_FUNCTION(wxk_String*) wxk_DataViewListCtrl_GetTextValue(wxk_Window* self, uint32_t row, uint32_t column) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxDataViewListCtrl*>(wxk::Unwrap(self))->GetTextValue(row, column)); });
-}
-
-WXK_FUNCTION(void) wxk_DataViewListCtrl_SetToggleValue(wxk_Window* self, uint8_t value, uint32_t row, uint32_t column) noexcept {
-	wxk::Guard([&] { static_cast<wxDataViewListCtrl*>(wxk::Unwrap(self))->SetToggleValue(value != 0, row, column); });
-}
-
-WXK_FUNCTION(uint8_t) wxk_DataViewListCtrl_GetToggleValue(wxk_Window* self, uint32_t row, uint32_t column) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxDataViewListCtrl*>(wxk::Unwrap(self))->GetToggleValue(row, column)) ? 1 : 0; });
 }
 
 WXK_FUNCTION(int32_t) wxk_DataViewListCtrl_ItemToRow(wxk_Window* self, void* item) noexcept {

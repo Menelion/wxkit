@@ -726,6 +726,7 @@ WXK_FUNCTION(void) wxk_DataViewIconText_SetText(wxk_Object* self, const char16_t
 // wxDataViewListCtrl
 
 WXK_FUNCTION(wxk_Window*) wxk_DataViewListCtrl_new(wxk_Window* parent, int32_t id, wxk_Point position, wxk_Size size, int64_t style) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_DataViewListCtrl_SetValue(wxk_Window* self, const wxk_Variant* value, uint32_t row, uint32_t column) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_DataViewListCtrl_SelectRow(wxk_Window* self, uint32_t row) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_DataViewListCtrl_UnselectRow(wxk_Window* self, uint32_t row) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_DataViewListCtrl_IsRowSelected(wxk_Window* self, uint32_t row) WXK_NOEXCEPT;
@@ -738,11 +739,6 @@ WXK_FUNCTION(void) wxk_DataViewListCtrl_PrependItem(wxk_Window* self, const wxk_
 WXK_FUNCTION(void) wxk_DataViewListCtrl_InsertItem(wxk_Window* self, uint32_t row, const wxk_VariantList* values) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_DataViewListCtrl_DeleteItem(wxk_Window* self, uint32_t row) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_DataViewListCtrl_DeleteAllItems(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_DataViewListCtrl_SetValue(wxk_Window* self, const wxk_Variant* value, uint32_t row, uint32_t column) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_DataViewListCtrl_SetTextValue(wxk_Window* self, const char16_t* value, size_t valueLength, uint32_t row, uint32_t column) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_DataViewListCtrl_GetTextValue(wxk_Window* self, uint32_t row, uint32_t column) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_DataViewListCtrl_SetToggleValue(wxk_Window* self, uint8_t value, uint32_t row, uint32_t column) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_DataViewListCtrl_GetToggleValue(wxk_Window* self, uint32_t row, uint32_t column) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_DataViewListCtrl_ItemToRow(wxk_Window* self, void* item) WXK_NOEXCEPT;
 WXK_FUNCTION(void*) wxk_DataViewListCtrl_RowToItem(wxk_Window* self, int32_t row) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_DataViewListCtrl_GetSelectedRow(wxk_Window* self) WXK_NOEXCEPT;

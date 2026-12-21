@@ -64,12 +64,6 @@ public unsafe partial class DataViewListCtrl : DataViewCtrl {
 	/// <summary>Delete the row at position row.</summary>
 	public void DeleteItem(int row) => WxKitNative.DataViewListCtrlDeleteItem(Native, checked((uint)row));
 
-	/// <summary>Returns the value from the store.</summary>
-	public string GetTextValue(int row, int column) => NativeString.Take(WxKitNative.DataViewListCtrlGetTextValue(Native, checked((uint)row), checked((uint)column)));
-
-	/// <summary>Returns the value from the store.</summary>
-	public bool GetToggleValue(int row, int column) => WxKitNative.DataViewListCtrlGetToggleValue(Native, checked((uint)row), checked((uint)column)) != 0;
-
 	/// <summary>Inserts an item (i.e. a row) to the control.</summary>
 	public void InsertItem(int row, IEnumerable<object?> values) {
 		ArgumentNullException.ThrowIfNull(values);
@@ -95,23 +89,6 @@ public unsafe partial class DataViewListCtrl : DataViewCtrl {
 
 	/// <summary>Selects given row.</summary>
 	public void SelectRow(int row) => WxKitNative.DataViewListCtrlSelectRow(Native, checked((uint)row));
-
-	/// <summary>Sets the value in the store and update the control.</summary>
-	public void SetTextValue(string value, int row, int column) {
-		ArgumentNullException.ThrowIfNull(value);
-		fixed (char* valueText = value) {
-			WxKitNative.DataViewListCtrlSetTextValue(Native, valueText, NativeString.Length(value), checked((uint)row), checked((uint)column));
-		}
-	}
-
-	/// <summary>Sets the value in the store and update the control.</summary>
-	public void SetToggleValue(bool value, int row, int column) => WxKitNative.DataViewListCtrlSetToggleValue(Native, value ? (byte)1 : (byte)0, checked((uint)row), checked((uint)column));
-
-	/// <summary>Sets the value in the store and update the control.</summary>
-	public void SetValue(object? value, int row, int column) {
-		using NativeVariant valueNative = new(value);
-		WxKitNative.DataViewListCtrlSetValue(Native, valueNative.Handle, checked((uint)row), checked((uint)column));
-	}
 
 	/// <summary>Unselects given row.</summary>
 	public void UnselectRow(int row) => WxKitNative.DataViewListCtrlUnselectRow(Native, checked((uint)row));

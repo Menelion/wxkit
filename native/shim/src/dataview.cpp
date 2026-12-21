@@ -38,3 +38,12 @@ WXK_FUNCTION(uint8_t) wxk_DataViewCtrl_DeleteColumn(wxk_Window* view, wxk_DataVi
 		return 1;
 	});
 }
+
+WXK_FUNCTION(uint8_t) wxk_DataViewListCtrl_ReadValue(wxk_Window* list, wxk_Variant* value, int32_t row, int32_t column) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t {
+		const auto& rows = static_cast<wxDataViewListCtrl*>(wxk::Unwrap(list))->GetStore()->m_data;
+		if (row < 0 || column < 0 || static_cast<size_t>(row) >= rows.size() || static_cast<size_t>(column) >= rows[row]->m_values.size()) return 0;
+		if (value != nullptr) *wxk::Unwrap(value) = rows[row]->m_values[column];
+		return 1;
+	});
+}

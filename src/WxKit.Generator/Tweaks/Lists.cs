@@ -90,7 +90,8 @@ internal static class Lists {
 			.ParameterEnum("PrependDateColumn", "flags", "wxDataViewColumnFlags"));
 		tweaks.Class("wxDataViewListCtrl", view => view
 			.DiscardUnboundReturns()
-			.Ignore("GetStore", "AppendColumn", "PrependColumn", "InsertColumn")
+			.Ignore("GetStore", "AppendColumn", "PrependColumn", "InsertColumn", "GetTextValue", "SetTextValue", "GetToggleValue", "SetToggleValue")
+			.Internal("SetValue")
 			.ParameterEnum("AppendTextColumn", "flags", "wxDataViewColumnFlags")
 			.ParameterEnum("AppendToggleColumn", "flags", "wxDataViewColumnFlags")
 			.ParameterEnum("AppendProgressColumn", "flags", "wxDataViewColumnFlags")

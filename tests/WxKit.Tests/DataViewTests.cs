@@ -12,12 +12,12 @@ public class DataViewTests {
 		list.AppendItem(["Milk", false]);
 		list.AppendItem(["Bread", true]);
 		Assert.Equal(2, list.ItemCount);
-		Assert.Equal("Bread", list.GetTextValue(1, 0));
-		Assert.True(list.GetToggleValue(1, 1));
-		list.SetValue("Eggs", 0, 0);
-		list.SetToggleValue(true, 0, 1);
-		Assert.Equal("Eggs", list.GetTextValue(0, 0));
-		Assert.True(list.GetToggleValue(0, 1));
+		Assert.Equal(("Bread", true), (list[1, 0], list[1, 1]));
+		list[0, 0] = "Eggs";
+		list[0, 1] = true;
+		Assert.Equal(("Eggs", true), (list[0, 0], list[0, 1]));
+		Assert.Throws<ArgumentOutOfRangeException>(() => list[2, 0]);
+		Assert.Throws<ArgumentOutOfRangeException>(() => list[0, 2] = "None");
 		DataViewItem second = list.RowToItem(1);
 		Assert.True(second.IsOk);
 		Assert.Equal(1, list.ItemToRow(second));
@@ -31,16 +31,16 @@ public class DataViewTests {
 		list.AppendTextColumn("Size");
 		list.AppendItem([0]);
 		// More than a 32-bit long, which wxWidgets' long is on Windows.
-		list.SetValue(5_000_000_000L, 0, 0);
-		Assert.Equal("5000000000", list.GetTextValue(0, 0));
-		list.SetValue(ulong.MaxValue, 0, 0);
-		Assert.Equal("18446744073709551615", list.GetTextValue(0, 0));
-		list.SetValue((nint)(-7), 0, 0);
-		Assert.Equal("-7", list.GetTextValue(0, 0));
-		list.SetValue((nuint)8, 0, 0);
-		Assert.Equal("8", list.GetTextValue(0, 0));
-		list.SetValue(Huge.Top, 0, 0);
-		Assert.Equal("9223372036854775808", list.GetTextValue(0, 0));
+		list[0, 0] = 5_000_000_000L;
+		Assert.Equal(5_000_000_000L, list[0, 0]);
+		list[0, 0] = ulong.MaxValue;
+		Assert.Equal("18446744073709551615", list[0, 0]);
+		list[0, 0] = (nint)(-7);
+		Assert.Equal(-7L, list[0, 0]);
+		list[0, 0] = (nuint)8;
+		Assert.Equal(8L, list[0, 0]);
+		list[0, 0] = Huge.Top;
+		Assert.Equal("9223372036854775808", list[0, 0]);
 	});
 
 	private enum Huge : ulong {

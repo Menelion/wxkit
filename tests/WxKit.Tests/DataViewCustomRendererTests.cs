@@ -135,7 +135,7 @@ public class DataViewCustomRendererTests {
 
 		protected override object? GetValue(string item, int column) => column == 0 ? item : _ratings[item];
 
-		protected override bool SetValue(object? value, string item, int column) {
+		protected override bool SetValue(string item, int column, object? value) {
 			if (column != 1 || value is not long rating) return false;
 			_ratings[item] = rating;
 			return true;

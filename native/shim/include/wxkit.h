@@ -438,6 +438,9 @@ WXK_FUNCTION(void) wxk_MessageDialog_SetLabel(wxk_Window* dialog, int32_t button
 // In millimeters.
 WXK_FUNCTION(wxk_Size) wxk_PrintData_GetPaperSize(wxk_Object* data) WXK_NOEXCEPT;
 
+// Copies a cell's value into the variant, unless it's null. Returns 0 when there is no such cell.
+WXK_FUNCTION(uint8_t) wxk_DataViewListCtrl_ReadValue(wxk_Window* list, wxk_Variant* value, int32_t row, int32_t column) WXK_NOEXCEPT;
+
 // 1 when it printed, 0 when the user canceled, and -1 when it failed.
 WXK_FUNCTION(int32_t) wxk_Printer_TryPrint(wxk_Object* printer, wxk_Window* parent, wxk_Object* printout, uint8_t prompt) WXK_NOEXCEPT;
 // Takes the printouts, which the preview deletes. Null when it could not be made.

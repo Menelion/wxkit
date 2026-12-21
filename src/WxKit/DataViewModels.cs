@@ -154,7 +154,7 @@ public abstract unsafe class DataViewTreeModel : DataViewModel {
 	protected abstract object? GetValue(DataViewItem item, int column);
 
 	/// <summary>Changes the item's value in a column, as the user edits it. Returns false when it cannot.</summary>
-	protected virtual bool SetValue(object? value, DataViewItem item, int column) => false;
+	protected virtual bool SetValue(DataViewItem item, int column, object? value) => false;
 
 	/// <summary>The item's parent, or <see cref="DataViewItem.Root"/> for a top-level item.</summary>
 	protected abstract DataViewItem GetParent(DataViewItem item);
@@ -225,7 +225,7 @@ public abstract unsafe class DataViewTreeModel : DataViewModel {
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
 	private static byte CallSetValue(WxkDataViewModel* self, void* userdata, WxkVariant* value, nint item, uint column) {
 		try {
-			return Of<DataViewTreeModel>(userdata) is DataViewTreeModel model && model.SetValue(NativeVariant.Get(value), new DataViewItem(item), (int)column) ? (byte)1 : (byte)0;
+			return Of<DataViewTreeModel>(userdata) is DataViewTreeModel model && model.SetValue(new DataViewItem(item), (int)column, NativeVariant.Get(value)) ? (byte)1 : (byte)0;
 		} catch (Exception error) {
 			Application.ReportException(error);
 			return 0;
@@ -388,7 +388,7 @@ public abstract class DataViewTreeModel<T> : DataViewTreeModel where T : class {
 	protected abstract object? GetValue(T item, int column);
 
 	/// <summary>Changes the object's value in a column, as the user edits it. Returns false when it cannot.</summary>
-	protected virtual bool SetValue(object? value, T item, int column) => false;
+	protected virtual bool SetValue(T item, int column, object? value) => false;
 
 	/// <summary>The object's parent, or null for a top-level one.</summary>
 	protected abstract T? GetParent(T item);
@@ -425,7 +425,7 @@ public abstract class DataViewTreeModel<T> : DataViewTreeModel where T : class {
 	protected sealed override object? GetValue(DataViewItem item, int column) => ObjectOf(item) is T found ? GetValue(found, column) : null;
 
 	/// <inheritdoc/>
-	protected sealed override bool SetValue(object? value, DataViewItem item, int column) => ObjectOf(item) is T found && SetValue(value, found, column);
+	protected sealed override bool SetValue(DataViewItem item, int column, object? value) => ObjectOf(item) is T found && SetValue(found, column, value);
 
 	/// <inheritdoc/>
 	protected sealed override DataViewItem GetParent(DataViewItem item) => ObjectOf(item) is T found ? ItemOf(GetParent(found)) : DataViewItem.Root;
@@ -523,7 +523,7 @@ public abstract unsafe class DataViewVirtualListModel : DataViewModel {
 	protected abstract object? GetValue(int row, int column);
 
 	/// <summary>Changes the row's value in a column, as the user edits it. Returns false when it cannot.</summary>
-	protected virtual bool SetValue(object? value, int row, int column) => false;
+	protected virtual bool SetValue(int row, int column, object? value) => false;
 
 	/// <summary>Whether the row's value in a column can be used, such as edited or toggled.</summary>
 	protected virtual bool IsEnabled(int row, int column) => true;
@@ -561,7 +561,7 @@ public abstract unsafe class DataViewVirtualListModel : DataViewModel {
 	[UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
 	private static byte CallSetValue(WxkDataViewModel* self, void* userdata, WxkVariant* value, uint row, uint column) {
 		try {
-			return Of<DataViewVirtualListModel>(userdata) is DataViewVirtualListModel model && model.SetValue(NativeVariant.Get(value), (int)row, (int)column) ? (byte)1 : (byte)0;
+			return Of<DataViewVirtualListModel>(userdata) is DataViewVirtualListModel model && model.SetValue((int)row, (int)column, NativeVariant.Get(value)) ? (byte)1 : (byte)0;
 		} catch (Exception error) {
 			Application.ReportException(error);
 			return 0;

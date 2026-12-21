@@ -2263,6 +2263,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* DataViewListCtrlNew(WxkWindow* parent, int id, Point position, Size size, long style);
 
+	[LibraryImport(Library, EntryPoint = "wxk_DataViewListCtrl_SetValue")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void DataViewListCtrlSetValue(WxkWindow* self, WxkVariant* value, uint row, uint column);
+
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewListCtrl_SelectRow")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void DataViewListCtrlSelectRow(WxkWindow* self, uint row);
@@ -2310,26 +2314,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewListCtrl_DeleteAllItems")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void DataViewListCtrlDeleteAllItems(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_DataViewListCtrl_SetValue")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void DataViewListCtrlSetValue(WxkWindow* self, WxkVariant* value, uint row, uint column);
-
-	[LibraryImport(Library, EntryPoint = "wxk_DataViewListCtrl_SetTextValue")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void DataViewListCtrlSetTextValue(WxkWindow* self, char* value, nuint valueLength, uint row, uint column);
-
-	[LibraryImport(Library, EntryPoint = "wxk_DataViewListCtrl_GetTextValue")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* DataViewListCtrlGetTextValue(WxkWindow* self, uint row, uint column);
-
-	[LibraryImport(Library, EntryPoint = "wxk_DataViewListCtrl_SetToggleValue")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void DataViewListCtrlSetToggleValue(WxkWindow* self, byte value, uint row, uint column);
-
-	[LibraryImport(Library, EntryPoint = "wxk_DataViewListCtrl_GetToggleValue")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte DataViewListCtrlGetToggleValue(WxkWindow* self, uint row, uint column);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewListCtrl_ItemToRow")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
