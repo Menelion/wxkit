@@ -60,18 +60,6 @@ public unsafe partial class WebView : Control {
 		set => WxKitNative.WebViewSetEditable(Native, value ? (byte)1 : (byte)0);
 	}
 
-	/// <summary>Get the HTML source code of the currently displayed document.</summary>
-	public string PageSource => NativeString.Take(WxKitNative.WebViewGetPageSource(Native));
-
-	/// <summary>Get the text of the current page.</summary>
-	public string PageText => NativeString.Take(WxKitNative.WebViewGetPageText(Native));
-
-	/// <summary>Returns the currently selected source, if any.</summary>
-	public string SelectedSource => NativeString.Take(WxKitNative.WebViewGetSelectedSource(Native));
-
-	/// <summary>Returns the currently selected text, if any.</summary>
-	public string SelectedText => NativeString.Take(WxKitNative.WebViewGetSelectedText(Native));
-
 	/// <summary>Get the title of the current web page, or its URL/path if title is not available.</summary>
 	public string Title => NativeString.Take(WxKitNative.WebViewGetCurrentTitle(Native));
 

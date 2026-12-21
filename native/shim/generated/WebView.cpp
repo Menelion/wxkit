@@ -165,14 +165,6 @@ WXK_FUNCTION(uint8_t) wxk_WebView_CanGoForward(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxWebView*>(wxk::Unwrap(self))->CanGoForward()) ? 1 : 0; });
 }
 
-WXK_FUNCTION(wxk_String*) wxk_WebView_GetSelectedSource(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxWebView*>(wxk::Unwrap(self))->GetSelectedSource()); });
-}
-
-WXK_FUNCTION(wxk_String*) wxk_WebView_GetSelectedText(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxWebView*>(wxk::Unwrap(self))->GetSelectedText()); });
-}
-
 WXK_FUNCTION(uint8_t) wxk_WebView_HasSelection(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxWebView*>(wxk::Unwrap(self))->HasSelection()) ? 1 : 0; });
 }
@@ -199,14 +191,6 @@ WXK_FUNCTION(int32_t) wxk_WebView_GetZoomType(wxk_Window* self) noexcept {
 
 WXK_FUNCTION(void) wxk_WebView_SetZoomType(wxk_Window* self, int32_t zoomType) noexcept {
 	wxk::Guard([&] { static_cast<wxWebView*>(wxk::Unwrap(self))->SetZoomType(static_cast<wxWebViewZoomType>(zoomType)); });
-}
-
-WXK_FUNCTION(wxk_String*) wxk_WebView_GetPageSource(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxWebView*>(wxk::Unwrap(self))->GetPageSource()); });
-}
-
-WXK_FUNCTION(wxk_String*) wxk_WebView_GetPageText(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxWebView*>(wxk::Unwrap(self))->GetPageText()); });
 }
 
 WXK_FUNCTION(uint8_t) wxk_WebView_IsBusy(wxk_Window* self) noexcept {

@@ -287,7 +287,7 @@ Utilities .NET has already, such as timers, processes, and the user's name, aren
 
 - `Navigate`, `NavigateToString`, and `Source` show pages, and `Navigating`, which a handler can veto, `Navigated`, `Loaded`, and `NavigationFailed` say how it goes.
 - An address is a `Uri`, as `Source`, an event's `Url`, and a `HyperlinkCtrl`'s are, and null where there is none. Text from the engine that isn't an absolute address is a relative `Uri` holding the text, and text that can't be a `Uri` at all is null rather than an exception. A constructor and `Navigate` take an address as text too, as `HttpClient` does, which goes to the engine as it is.
-- `ExecuteScriptAsync` runs a script and gives its result as text, or throws `InvalidOperationException` when it fails. `AddScriptMessageHandler("name")` lets a page call `window.name.postMessage(text)`, which raises `ScriptMessageReceived`.
+- `ExecuteScriptAsync` runs a script and gives its result as text, or throws `InvalidOperationException` when it fails. `GetPageSourceAsync`, `GetPageTextAsync`, `GetSelectedSourceAsync`, and `GetSelectedTextAsync` run scripts of their own through it, since wxWidgets' members run the event loop until the script answers. `AddScriptMessageHandler("name")` lets a page call `window.name.postMessage(text)`, which raises `ScriptMessageReceived`.
 - On Windows, the engine starts after the control is created, and raises `Created` when it is ready. Pages and scripts given before then wait for it, but other members fail until then.
 - Edge keeps its data, such as cookies, beside the executable unless told otherwise, so WxKit gives it `%LOCALAPPDATA%\<application>\WebView2`. `WebView.DataFolder` sets another.
 

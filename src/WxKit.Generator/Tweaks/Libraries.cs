@@ -56,7 +56,7 @@ internal static class Libraries {
 		tweaks.Enum("wxWebViewFindFlags", "WebViewFindFlags", isFlags: true);
 		tweaks.Class("wxWebView", web => web
 			.NoConstructors()
-			.Ignore("New", "Create", "NewConfiguration", "RegisterFactory", "GetBackendVersionInfo", "IsBackendAvailable", "LoadURL", "GetCurrentURL", "SetPage", "RunScript", "RunScriptAsync", "GetNativeBackend", "RegisterHandler")
+			.Ignore("New", "Create", "NewConfiguration", "RegisterFactory", "GetBackendVersionInfo", "IsBackendAvailable", "LoadURL", "GetCurrentURL", "SetPage", "RunScript", "RunScriptAsync", "GetNativeBackend", "RegisterHandler", "GetPageSource", "GetPageText", "GetSelectedSource", "GetSelectedText")
 			.Property("Title", "GetCurrentTitle")
 			.Property("IsContextMenuEnabled", "IsContextMenuEnabled", "EnableContextMenu")
 			.Property("IsAccessToDevToolsEnabled", "IsAccessToDevToolsEnabled", "EnableAccessToDevTools")

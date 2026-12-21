@@ -22,6 +22,24 @@ public class WebViewTests {
 	}, TestWait);
 
 	[Fact]
+	public Task ReadsThePageAndItsSelection() => Gui.WithFrame(async frame => {
+		Assert.SkipUnless(WebView.IsAvailable, "This system has no browser engine for a web view.");
+		WebView view = new(frame);
+		TaskCompletionSource loaded = new(TaskCreationOptions.RunContinuationsAsynchronously);
+		view.Loaded += (_, _) => loaded.TrySetResult();
+		frame.Show();
+		view.NavigateToString("<html><head><title>Reading</title></head><body><p>Some <b>bold</b> text</p></body></html>");
+		await loaded.Task.WaitAsync(PageWait, TestContext.Current.CancellationToken);
+		await Gui.WaitUntil(() => view.Title == "Reading", PageWait);
+		Assert.Contains("<b>bold</b>", await view.GetPageSourceAsync().WaitAsync(PageWait, TestContext.Current.CancellationToken));
+		Assert.Equal("Some bold text", (await view.GetPageTextAsync().WaitAsync(PageWait, TestContext.Current.CancellationToken)).Trim());
+		Assert.Equal("", await view.GetSelectedTextAsync().WaitAsync(PageWait, TestContext.Current.CancellationToken));
+		await view.ExecuteScriptAsync("window.getSelection().selectAllChildren(document.querySelector('p'))").WaitAsync(PageWait, TestContext.Current.CancellationToken);
+		Assert.Equal("Some bold text", await view.GetSelectedTextAsync().WaitAsync(PageWait, TestContext.Current.CancellationToken));
+		Assert.Equal("Some <b>bold</b> text", await view.GetSelectedSourceAsync().WaitAsync(PageWait, TestContext.Current.CancellationToken));
+	}, TestWait);
+
+	[Fact]
 	public Task HearsTheScriptsOfThePage() => Gui.WithFrame(async frame => {
 		Assert.SkipUnless(WebView.IsAvailable, "This system has no browser engine for a web view.");
 		WebView view = new(frame);

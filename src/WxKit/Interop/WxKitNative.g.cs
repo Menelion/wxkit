@@ -13123,14 +13123,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte WebViewCanGoForward(WxkWindow* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_WebView_GetSelectedSource")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* WebViewGetSelectedSource(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_WebView_GetSelectedText")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* WebViewGetSelectedText(WxkWindow* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_WebView_HasSelection")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte WebViewHasSelection(WxkWindow* self);
@@ -13158,14 +13150,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_WebView_SetZoomType")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void WebViewSetZoomType(WxkWindow* self, int zoomType);
-
-	[LibraryImport(Library, EntryPoint = "wxk_WebView_GetPageSource")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* WebViewGetPageSource(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_WebView_GetPageText")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* WebViewGetPageText(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_WebView_IsBusy")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

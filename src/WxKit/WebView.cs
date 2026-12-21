@@ -16,6 +16,7 @@ namespace WxKit;
 /// </remarks>
 public unsafe partial class WebView {
 	private const string Switch = "WxKit.WebView";
+	private const string SelectedSourceScript = "(function () { var selection = window.getSelection(), holder = document.createElement('div'); for (var i = 0; i < selection.rangeCount; i++) holder.appendChild(selection.getRangeAt(i).cloneContents()); return holder.innerHTML; })()";
 	private readonly Dictionary<long, TaskCompletionSource<string>> _scripts = [];
 	private readonly List<(long Request, string Script)> _waiting = [];
 	private long _lastRequest;
@@ -114,6 +115,22 @@ public unsafe partial class WebView {
 		else _waiting.Add((request, script));
 		return completion.Task;
 	}
+
+	/// <summary>Gets the page's HTML as it is now, with what its scripts have changed.</summary>
+	/// <exception cref="TaskCanceledException">The web view was destroyed first.</exception>
+	public Task<string> GetPageSourceAsync() => ExecuteScriptAsync("document.documentElement.outerHTML");
+
+	/// <summary>Gets the page's text, without its markup.</summary>
+	/// <exception cref="TaskCanceledException">The web view was destroyed first.</exception>
+	public Task<string> GetPageTextAsync() => ExecuteScriptAsync("document.body ? document.body.innerText : ''");
+
+	/// <summary>Gets the HTML of what is selected in the page, empty when nothing is.</summary>
+	/// <exception cref="TaskCanceledException">The web view was destroyed first.</exception>
+	public Task<string> GetSelectedSourceAsync() => ExecuteScriptAsync(SelectedSourceScript);
+
+	/// <summary>Gets the text selected in the page, empty when none is.</summary>
+	/// <exception cref="TaskCanceledException">The web view was destroyed first.</exception>
+	public Task<string> GetSelectedTextAsync() => ExecuteScriptAsync("window.getSelection().toString()");
 
 	private static void Run(WxkWindow* native, long request, string script) {
 		fixed (char* text = script) {

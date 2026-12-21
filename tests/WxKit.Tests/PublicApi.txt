@@ -9762,6 +9762,10 @@ class WxKit.Validator : NativeObject
     static bool IsSilent { get; set; }
 class WxKit.WebView : Control
     Task<string> ExecuteScriptAsync(string script)
+    Task<string> GetPageSourceAsync()
+    Task<string> GetPageTextAsync()
+    Task<string> GetSelectedSourceAsync()
+    Task<string> GetSelectedTextAsync()
     Uri? Source { get; set; }
     WebView(Window parent, Uri source, int id = -1, Point? position = null, Size? size = null)
     WebView(Window parent, string url = "about:blank", int id = -1, Point? position = null, Size? size = null)
@@ -9807,10 +9811,6 @@ class WxKit.WebView : Control
     int Find(string text, WebViewFindFlags flags = WebViewFindFlags.Default)
     static bool IsAvailable { get; }
     static string? DataFolder { get; set; }
-    string PageSource { get; }
-    string PageText { get; }
-    string SelectedSource { get; }
-    string SelectedText { get; }
     string Title { get; }
     string UserAgent { get; set; }
     void ClearHistory()
