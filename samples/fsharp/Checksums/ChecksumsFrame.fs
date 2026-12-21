@@ -75,6 +75,6 @@ type ChecksumsFrame() as this =
         this.CreateStatusBar() |> ignore
         this.Center()
 
-    member _.ResultCount = results.Count
+    member _.ResultCount = results.Items.Count
 
     member _.ComputeAsync(path: string) = computeIn path

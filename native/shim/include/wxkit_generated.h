@@ -269,8 +269,6 @@ WXK_FUNCTION(wxk_Window*) wxk_ChildFocusEvent_GetWindow(wxk_Event* self) WXK_NOE
 
 WXK_FUNCTION(wxk_Window*) wxk_Choice_new_WindowIntPointSizeStringsChoiceStyle(wxk_Window* parent, int32_t id, wxk_Point position, wxk_Size size, const wxk_StringArray* choices, int64_t style) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_Choice_FindString(wxk_Window* self, const char16_t* text, size_t textLength, uint8_t caseSensitive) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_Choice_GetString(wxk_Window* self, uint32_t index) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_Choice_SetString(wxk_Window* self, uint32_t index, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_Choice_Append_String(wxk_Window* self, const char16_t* item, size_t itemLength) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_Choice_Append_StringData(wxk_Window* self, const char16_t* item, size_t itemLength, void* data) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_Choice_Append_Strings(wxk_Window* self, const wxk_StringArray* items) WXK_NOEXCEPT;
@@ -286,11 +284,9 @@ WXK_FUNCTION(int32_t) wxk_Choice_GetColumns(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Choice_SetColumns(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_Choice_GetCurrentSelection(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Choice_IsSorted(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint32_t) wxk_Choice_GetCount(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_Choice_GetSelection(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Choice_SetSelection(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Choice_IsEmpty(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_StringArray*) wxk_Choice_GetStrings(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_Choice_GetStringSelection(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Choice_SetStringSelection(wxk_Window* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 
@@ -364,8 +360,6 @@ WXK_FUNCTION(void) wxk_ComboBox_SetSelection_IntInt(wxk_Window* self, int32_t fr
 WXK_FUNCTION(void) wxk_ComboBox_Popup(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ComboBox_Dismiss(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ComboBox_FindString(wxk_Window* self, const char16_t* text, size_t textLength, uint8_t caseSensitive) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_ComboBox_GetString(wxk_Window* self, uint32_t index) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_ComboBox_SetString(wxk_Window* self, uint32_t index, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ComboBox_Append_String(wxk_Window* self, const char16_t* item, size_t itemLength) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ComboBox_Append_StringData(wxk_Window* self, const char16_t* item, size_t itemLength, void* data) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ComboBox_Append_Strings(wxk_Window* self, const wxk_StringArray* items) WXK_NOEXCEPT;
@@ -406,9 +400,7 @@ WXK_FUNCTION(int32_t) wxk_ComboBox_GetSelection_Default(wxk_Window* self) WXK_NO
 WXK_FUNCTION(void) wxk_ComboBox_SetSelection_Int(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_ComboBox_GetStringSelection(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ComboBox_SetStringSelection(wxk_Window* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
-WXK_FUNCTION(uint32_t) wxk_ComboBox_GetCount(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ComboBox_IsSorted(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_StringArray*) wxk_ComboBox_GetStrings(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ComboBox_CanCopy(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ComboBox_CanCut(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ComboBox_CanPaste(wxk_Window* self) WXK_NOEXCEPT;
@@ -468,13 +460,9 @@ WXK_FUNCTION(int32_t) wxk_ControlWithItems_Insert_StringsUInt(wxk_Window* self, 
 WXK_FUNCTION(void) wxk_ControlWithItems_Set(wxk_Window* self, const wxk_StringArray* items) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ControlWithItems_Clear(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ControlWithItems_Delete(wxk_Window* self, uint32_t index) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_ControlWithItems_GetString(wxk_Window* self, uint32_t index) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_ControlWithItems_SetString(wxk_Window* self, uint32_t index, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ControlWithItems_FindString(wxk_Window* self, const char16_t* text, size_t textLength, uint8_t caseSensitive) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ControlWithItems_IsSorted(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint32_t) wxk_ControlWithItems_GetCount(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ControlWithItems_IsEmpty(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_StringArray*) wxk_ControlWithItems_GetStrings(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ControlWithItems_GetSelection(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ControlWithItems_SetSelection(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_ControlWithItems_GetStringSelection(wxk_Window* self) WXK_NOEXCEPT;
@@ -1521,8 +1509,6 @@ WXK_FUNCTION(uint8_t) wxk_ListBox_IsSelected(wxk_Window* self, int32_t index) WX
 WXK_FUNCTION(void) wxk_ListBox_SetFirstItem_Int(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListBox_SetFirstItem_String(wxk_Window* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListBox_EnsureVisible(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_ListBox_GetString(wxk_Window* self, uint32_t index) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_ListBox_SetString(wxk_Window* self, uint32_t index, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListBox_FindString(wxk_Window* self, const char16_t* text, size_t textLength, uint8_t caseSensitive) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListBox_Append_String(wxk_Window* self, const char16_t* item, size_t itemLength) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListBox_Append_StringData(wxk_Window* self, const char16_t* item, size_t itemLength, void* data) WXK_NOEXCEPT;
@@ -1542,9 +1528,7 @@ WXK_FUNCTION(wxk_Numbers*) wxk_ListBox_GetSelections(wxk_Window* self) WXK_NOEXC
 WXK_FUNCTION(uint8_t) wxk_ListBox_IsSorted(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListBox_GetCountPerPage(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListBox_GetTopItem(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint32_t) wxk_ListBox_GetCount(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListBox_IsEmpty(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_StringArray*) wxk_ListBox_GetStrings(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_ListBox_GetStringSelection(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListBox_SetStringSelection_String(wxk_Window* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 
@@ -2164,15 +2148,12 @@ WXK_FUNCTION(uint8_t) wxk_RadioBox_IsItemShown(wxk_Window* self, uint32_t index)
 WXK_FUNCTION(void) wxk_RadioBox_SetItemHelpText(wxk_Window* self, uint32_t index, const char16_t* helpText, size_t helpTextLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_RadioBox_SetItemToolTip(wxk_Window* self, uint32_t index, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_RadioBox_Show(wxk_Window* self, uint32_t index, uint8_t show) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_RadioBox_GetString(wxk_Window* self, uint32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_RadioBox_SetString(wxk_Window* self, uint32_t index, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(uint32_t) wxk_RadioBox_GetColumnCount(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint32_t) wxk_RadioBox_GetRowCount(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint32_t) wxk_RadioBox_GetCount(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_RadioBox_GetSelection(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_RadioBox_SetSelection(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_RadioBox_IsEmpty(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_StringArray*) wxk_RadioBox_GetStrings(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_RadioBox_GetStringSelection(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_RadioBox_SetStringSelection(wxk_Window* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 
@@ -4447,7 +4428,6 @@ WXK_FUNCTION(int32_t) wxk_EventType_TreeBeginRightDrag(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_TreeDeleteItem(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_TreeEndDrag(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_TreeEndLabelEdit(void) WXK_NOEXCEPT;
-WXK_FUNCTION(int32_t) wxk_EventType_TreeGetInfo(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_TreeItemActivated(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_TreeItemCollapsed(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_TreeItemCollapsing(void) WXK_NOEXCEPT;
@@ -4467,7 +4447,6 @@ WXK_FUNCTION(int32_t) wxk_EventType_TreeListItemExpanding(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_TreeListSelectionChanged(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_TreeSelectionChanged(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_TreeSelectionChanging(void) WXK_NOEXCEPT;
-WXK_FUNCTION(int32_t) wxk_EventType_TreeSetInfo(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_TreeStateImageClick(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_TreebookNodeCollapsed(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_TreebookNodeExpanded(void) WXK_NOEXCEPT;
@@ -4484,7 +4463,6 @@ WXK_FUNCTION(int32_t) wxk_EventType_WebViewLoaded(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_WebViewNavigated(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_WebViewNavigating(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_WebViewNewWindow(void) WXK_NOEXCEPT;
-WXK_FUNCTION(int32_t) wxk_EventType_WebViewNewWindowFeatures(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_WebViewPdfSaved(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_WebViewScriptMessageReceived(void) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_EventType_WebViewScriptResult(void) WXK_NOEXCEPT;

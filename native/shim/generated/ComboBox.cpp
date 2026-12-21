@@ -36,14 +36,6 @@ WXK_FUNCTION(int32_t) wxk_ComboBox_FindString(wxk_Window* self, const char16_t* 
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxComboBox*>(wxk::Unwrap(self))->FindString(wxk::FromUtf16(text, textLength), caseSensitive != 0)); });
 }
 
-WXK_FUNCTION(wxk_String*) wxk_ComboBox_GetString(wxk_Window* self, uint32_t index) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxComboBox*>(wxk::Unwrap(self))->GetString(index)); });
-}
-
-WXK_FUNCTION(void) wxk_ComboBox_SetString(wxk_Window* self, uint32_t index, const char16_t* text, size_t textLength) noexcept {
-	wxk::Guard([&] { static_cast<wxComboBox*>(wxk::Unwrap(self))->SetString(index, wxk::FromUtf16(text, textLength)); });
-}
-
 WXK_FUNCTION(int32_t) wxk_ComboBox_Append_String(wxk_Window* self, const char16_t* item, size_t itemLength) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxItemContainer*>(static_cast<wxComboBox*>(wxk::Unwrap(self)))->Append(wxk::FromUtf16(item, itemLength))); });
 }
@@ -204,16 +196,8 @@ WXK_FUNCTION(uint8_t) wxk_ComboBox_SetStringSelection(wxk_Window* self, const ch
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxItemContainerImmutable*>(static_cast<wxComboBox*>(wxk::Unwrap(self)))->SetStringSelection(wxk::FromUtf16(text, textLength))) ? 1 : 0; });
 }
 
-WXK_FUNCTION(uint32_t) wxk_ComboBox_GetCount(wxk_Window* self) noexcept {
-	return wxk::Guard<uint32_t>(0, [&]() -> uint32_t { return static_cast<uint32_t>(static_cast<wxComboBox*>(wxk::Unwrap(self))->GetCount()); });
-}
-
 WXK_FUNCTION(uint8_t) wxk_ComboBox_IsSorted(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxItemContainer*>(static_cast<wxComboBox*>(wxk::Unwrap(self)))->IsSorted()) ? 1 : 0; });
-}
-
-WXK_FUNCTION(wxk_StringArray*) wxk_ComboBox_GetStrings(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_StringArray*>(nullptr, [&]() -> wxk_StringArray* { return wxk::Wrap(new wxArrayString(static_cast<wxItemContainerImmutable*>(static_cast<wxComboBox*>(wxk::Unwrap(self)))->GetStrings())); });
 }
 
 WXK_FUNCTION(uint8_t) wxk_ComboBox_CanCopy(wxk_Window* self) noexcept {

@@ -80,6 +80,6 @@ internal static class Libraries {
 			.AddEvent("EVT_WEBVIEW_BROWSING_DATA_CLEARED", "wxEVT_WEBVIEW_BROWSING_DATA_CLEARED", "wxWebViewEvent", "BrowsingDataCleared", "Process a wxEVT_WEBVIEW_BROWSING_DATA_CLEARED event, generated when a ClearBrowsingData() operation completes. Use wxWebViewEvent::IsError() to check whether it succeeded.")
 			.Event("EVT_WEBVIEW_PDF_SAVED", "PdfSaved")
 			.Event("EVT_WEBVIEW_DOWNLOAD_REQUESTED", "DownloadRequested"));
-		tweaks.Class("wxWebViewEvent", e => e.Ignore("GetTargetWindowFeatures").ParameterUri("GetURL", "return"));
+		tweaks.Class("wxWebViewEvent", e => e.IgnoreEvent("EVT_WEBVIEW_NEWWINDOW_FEATURES").Ignore("GetTargetWindowFeatures").ParameterUri("GetURL", "return"));
 	}
 }

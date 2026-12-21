@@ -13,7 +13,7 @@ public class ItemDataTests {
 		Assert.Equal(1, list.Append("Untitled", null));
 		Assert.Same(novel, list.GetItemData(0));
 		IItemContainer[] containers = [list, new Choice(frame, ["One"]), new ComboBox(frame, choices: ["One", "Two"])];
-		Assert.Equal([2, 1, 2], containers.Select(static container => container.Count));
+		Assert.Equal([2, 1, 2], containers.Select(static container => container.Items.Count));
 		Assert.Null(list.GetItemData(1));
 		Book poems = new("Poems");
 		list.SetItemData(1, poems);

@@ -27,7 +27,7 @@ internal sealed class ChecksumsFrame : Frame {
 		Center();
 	}
 
-	public int ResultCount => _results.Count;
+	public int ResultCount => _results.Items.Count;
 
 	public async Task ComputeAsync(string folder) {
 		string[] files;

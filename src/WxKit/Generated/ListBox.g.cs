@@ -13,9 +13,6 @@ public unsafe partial class ListBox : Control {
 	internal ListBox(WxkWindow* native) : base(native) {
 	}
 
-	/// <summary>Returns the number of items in the control.</summary>
-	public int Count => checked((int)WxKitNative.ListBoxGetCount(Native));
-
 	/// <summary>Return the number of items that can fit vertically in the visible area of the listbox.</summary>
 	public int CountPerPage => WxKitNative.ListBoxGetCountPerPage(Native);
 
@@ -47,9 +44,6 @@ public unsafe partial class ListBox : Control {
 			}
 		}
 	}
-
-	/// <summary>Returns the array of the labels of all items in the control.</summary>
-	public IReadOnlyList<string> Strings => NativeStringArray.Take(WxKitNative.ListBoxGetStrings(Native));
 
 	/// <summary>Return the index of the topmost visible item.</summary>
 	public int TopItem => WxKitNative.ListBoxGetTopItem(Native);
@@ -118,9 +112,6 @@ public unsafe partial class ListBox : Control {
 	/// <summary>Returns a pointer to the client data associated with the given item (if any).</summary>
 	public object? GetItemData(int index) => global::WxKit.ItemData.Get(WxKitNative.ListBoxGetClientObject(Native, checked((uint)index)));
 
-	/// <summary>Returns the label of the item with the given index.</summary>
-	public string GetString(int index) => NativeString.Take(WxKitNative.ListBoxGetString(Native, checked((uint)index)));
-
 	/// <summary>Returns the item located at point, or wxNOT_FOUND if there is no item located at point.</summary>
 	public new int HitTest(Point point) => WxKitNative.ListBoxHitTest(Native, point);
 
@@ -170,14 +161,6 @@ public unsafe partial class ListBox : Control {
 
 	/// <summary>Associates the given typed client data pointer with the given item: the data object will be deleted when the item is deleted (either explicitly by using Delete() or implicitly when the control itself is destroyed).</summary>
 	public void SetItemData(int index, object? data) => WxKitNative.ListBoxSetClientObject(Native, checked((uint)index), global::WxKit.ItemData.Alloc(data));
-
-	/// <summary>Sets the label for the given item.</summary>
-	public void SetString(int index, string text) {
-		ArgumentNullException.ThrowIfNull(text);
-		fixed (char* textText = text) {
-			WxKitNative.ListBoxSetString(Native, checked((uint)index), textText, NativeString.Length(text));
-		}
-	}
 
 	/// <summary>Selects the item with the text, or with select false deselects it, and returns false when no item has the text.</summary>
 	public bool SetStringSelection(string text, bool select) {

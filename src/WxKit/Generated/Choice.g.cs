@@ -19,9 +19,6 @@ public unsafe partial class Choice : Control {
 		set => WxKitNative.ChoiceSetColumns(Native, value);
 	}
 
-	/// <summary>Returns the number of items in the control.</summary>
-	public int Count => checked((int)WxKitNative.ChoiceGetCount(Native));
-
 	/// <summary>Unlike wxControlWithItems::GetSelection() which only returns the accepted selection value (the selection in the control once the user closes the dropdown list), this function returns the current selection.</summary>
 	public int CurrentSelection => WxKitNative.ChoiceGetCurrentSelection(Native);
 
@@ -47,9 +44,6 @@ public unsafe partial class Choice : Control {
 			}
 		}
 	}
-
-	/// <summary>Returns the array of the labels of all items in the control.</summary>
-	public IReadOnlyList<string> Strings => NativeStringArray.Take(WxKitNative.ChoiceGetStrings(Native));
 
 	/// <summary>The window's styles. Some only take effect when the window is made, and some need <see cref="Window.Refresh"/> to show.</summary>
 	public new ChoiceStyle Style {
@@ -103,9 +97,6 @@ public unsafe partial class Choice : Control {
 	/// <summary>Returns a pointer to the client data associated with the given item (if any).</summary>
 	public object? GetItemData(int index) => global::WxKit.ItemData.Get(WxKitNative.ChoiceGetClientObject(Native, checked((uint)index)));
 
-	/// <summary>Returns the label of the item with the given index.</summary>
-	public string GetString(int index) => NativeString.Take(WxKitNative.ChoiceGetString(Native, checked((uint)index)));
-
 	/// <summary>Inserts item into the control.</summary>
 	public int Insert(string item, int position) {
 		ArgumentNullException.ThrowIfNull(item);
@@ -138,14 +129,6 @@ public unsafe partial class Choice : Control {
 
 	/// <summary>Associates the given typed client data pointer with the given item: the data object will be deleted when the item is deleted (either explicitly by using Delete() or implicitly when the control itself is destroyed).</summary>
 	public void SetItemData(int index, object? data) => WxKitNative.ChoiceSetClientObject(Native, checked((uint)index), global::WxKit.ItemData.Alloc(data));
-
-	/// <summary>Sets the label for the given item.</summary>
-	public void SetString(int index, string text) {
-		ArgumentNullException.ThrowIfNull(text);
-		fixed (char* textText = text) {
-			WxKitNative.ChoiceSetString(Native, checked((uint)index), textText, NativeString.Length(text));
-		}
-	}
 
 	private static WxkWindow* CreateNative(Window parent, IEnumerable<string>? choices, int id, Point? position, Size? size, ChoiceStyle style) {
 		Application.VerifyAccess();

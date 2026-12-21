@@ -1888,13 +1888,6 @@ public static unsafe partial class EventType {
 		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeStateImageClick(), static native => new TreeEventArgs((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_TREE_GET_INFO.</summary>
-	public static EventType<TreeEventArgs> TreeGetInfo => TreeGetInfoType.Value;
-
-	private static class TreeGetInfoType {
-		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeGetInfo(), static native => new TreeEventArgs((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_TREELIST_COLUMN_SORTED.</summary>
 	public static EventType<TreeListEventArgs> TreeListCtrlColumnSorted => TreeListCtrlColumnSortedType.Value;
 
@@ -1942,13 +1935,6 @@ public static unsafe partial class EventType {
 
 	private static class TreeListCtrlSelectionChangedType {
 		public static readonly EventType<TreeListEventArgs> Value = new(WxKitNative.EventTypeTreeListSelectionChanged(), static native => new TreeListEventArgs((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_TREE_SET_INFO.</summary>
-	public static EventType<TreeEventArgs> TreeSetInfo => TreeSetInfoType.Value;
-
-	private static class TreeSetInfoType {
-		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeSetInfo(), static native => new TreeEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TREEBOOK_NODE_COLLAPSED.</summary>
@@ -2054,13 +2040,6 @@ public static unsafe partial class EventType {
 
 	private static class WebViewNavigationFailedType {
 		public static readonly EventType<WebViewEventArgs> Value = new(WxKitNative.EventTypeWebViewError(), static native => new WebViewEventArgs((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_WEBVIEW_NEWWINDOW_FEATURES.</summary>
-	public static EventType<WebViewEventArgs> WebViewNewWindowFeatures => WebViewNewWindowFeaturesType.Value;
-
-	private static class WebViewNewWindowFeaturesType {
-		public static readonly EventType<WebViewEventArgs> Value = new(WxKitNative.EventTypeWebViewNewWindowFeatures(), static native => new WebViewEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_WEBVIEW_NEWWINDOW.</summary>

@@ -4,21 +4,52 @@ public class ControlTests {
 	[Fact]
 	public Task FillsAChoiceFromAList() => Gui.WithFrame(frame => {
 		Choice choice = new(frame, ["Red", "Green", "Blue"]);
-		Assert.Equal(3, choice.Count);
+		Assert.Equal(3, choice.Items.Count);
 		choice.Selection = 1;
 		Assert.Equal(1, choice.Selection);
-		Assert.Equal("Green", choice.GetString(1));
+		Assert.Equal("Green", choice.Items[1]);
 		Assert.Equal(3, choice.Append("Cyan"));
-		Assert.Equal(["Red", "Green", "Blue", "Cyan"], choice.Strings);
+		Assert.Equal(["Red", "Green", "Blue", "Cyan"], choice.Items);
 	});
 
 	[Fact]
 	public Task ReplacesAListBoxesItems() => Gui.WithFrame(frame => {
 		ListBox list = new(frame);
 		list.Set(["One", "Two"]);
-		Assert.Equal(2, list.Count);
+		Assert.Equal(2, list.Items.Count);
 		list.Append(["Three", "Four"]);
-		Assert.Equal("Four", list.GetString(3));
+		Assert.Equal("Four", list.Items[3]);
+	});
+
+	[Fact]
+	public Task ChangesItemsThroughTheirList() => Gui.WithFrame(frame => {
+		IItemContainer[] containers = [new ListBox(frame), new Choice(frame), new ComboBox(frame)];
+		foreach (IItemContainer container in containers) {
+			IList<string> items = container.Items;
+			items.Add("One");
+			items.Add("Three");
+			items.Insert(1, "Two");
+			items[0] = "Zero";
+			Assert.Equal(["Zero", "Two", "Three"], items);
+			Assert.Equal(2, items.IndexOf("Three"));
+			Assert.Equal(-1, items.IndexOf("three"));
+			Assert.True(items.Remove("Two"));
+			Assert.False(items.Remove("Two"));
+			Assert.Throws<ArgumentOutOfRangeException>(() => items[2]);
+			Assert.Throws<ArgumentOutOfRangeException>(() => items.RemoveAt(-1));
+			items.Clear();
+			Assert.Empty(items);
+		}
+		ComboBox combo = new(frame, "Typed", ["One"]);
+		combo.Items.Clear();
+		Assert.Equal("Typed", combo.Value);
+		ListBox sorted = new(frame, ["b", "a"], style: ListBoxStyle.Sort);
+		sorted.Items.Add("c");
+		Assert.Equal(["a", "b", "c"], sorted.Items);
+		Assert.Throws<InvalidOperationException>(() => sorted.Items.Insert(0, "d"));
+		RadioBox radio = new(frame, "Size", ["Small", "Large"]);
+		radio.SetString(1, "Big");
+		Assert.Equal(["Small", "Big"], radio.Items);
 	});
 
 	[Fact]
@@ -136,15 +167,15 @@ public class ControlTests {
 	[Fact]
 	public Task CutsAnArraysCountWithIt() => Gui.WithFrame(frame => {
 		Choice empty = new(frame);
-		Assert.Equal(0, empty.Count);
+		Assert.Empty(empty.Items);
 		ListBox several = new(frame, style: ListBoxStyle.Multiple);
 		Assert.True(several.HasMultipleSelection);
 		several.Append(["One", "Two"]);
-		Assert.Equal(2, several.Count);
+		Assert.Equal(2, several.Items.Count);
 		ComboBox combo = new(frame, style: ComboBoxStyle.ReadOnly);
 		Assert.Equal(string.Empty, combo.Value);
 		ComboBox filled = new(frame, "Two", ["One", "Two"]);
-		Assert.Equal(2, filled.Count);
+		Assert.Equal(2, filled.Items.Count);
 	});
 
 	// Windows checks spelling in a rich text control and macOS in a multi-line one; Linux would need gspell.

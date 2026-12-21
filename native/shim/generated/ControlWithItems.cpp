@@ -45,14 +45,6 @@ WXK_FUNCTION(void) wxk_ControlWithItems_Delete(wxk_Window* self, uint32_t index)
 	wxk::Guard([&] { static_cast<wxItemContainer*>(static_cast<wxControlWithItems*>(wxk::Unwrap(self)))->Delete(index); });
 }
 
-WXK_FUNCTION(wxk_String*) wxk_ControlWithItems_GetString(wxk_Window* self, uint32_t index) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxItemContainerImmutable*>(static_cast<wxControlWithItems*>(wxk::Unwrap(self)))->GetString(index)); });
-}
-
-WXK_FUNCTION(void) wxk_ControlWithItems_SetString(wxk_Window* self, uint32_t index, const char16_t* text, size_t textLength) noexcept {
-	wxk::Guard([&] { static_cast<wxItemContainerImmutable*>(static_cast<wxControlWithItems*>(wxk::Unwrap(self)))->SetString(index, wxk::FromUtf16(text, textLength)); });
-}
-
 WXK_FUNCTION(int32_t) wxk_ControlWithItems_FindString(wxk_Window* self, const char16_t* text, size_t textLength, uint8_t caseSensitive) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxItemContainerImmutable*>(static_cast<wxControlWithItems*>(wxk::Unwrap(self)))->FindString(wxk::FromUtf16(text, textLength), caseSensitive != 0)); });
 }
@@ -61,16 +53,8 @@ WXK_FUNCTION(uint8_t) wxk_ControlWithItems_IsSorted(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxItemContainer*>(static_cast<wxControlWithItems*>(wxk::Unwrap(self)))->IsSorted()) ? 1 : 0; });
 }
 
-WXK_FUNCTION(uint32_t) wxk_ControlWithItems_GetCount(wxk_Window* self) noexcept {
-	return wxk::Guard<uint32_t>(0, [&]() -> uint32_t { return static_cast<uint32_t>(static_cast<wxItemContainerImmutable*>(static_cast<wxControlWithItems*>(wxk::Unwrap(self)))->GetCount()); });
-}
-
 WXK_FUNCTION(uint8_t) wxk_ControlWithItems_IsEmpty(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxItemContainerImmutable*>(static_cast<wxControlWithItems*>(wxk::Unwrap(self)))->IsEmpty()) ? 1 : 0; });
-}
-
-WXK_FUNCTION(wxk_StringArray*) wxk_ControlWithItems_GetStrings(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_StringArray*>(nullptr, [&]() -> wxk_StringArray* { return wxk::Wrap(new wxArrayString(static_cast<wxItemContainerImmutable*>(static_cast<wxControlWithItems*>(wxk::Unwrap(self)))->GetStrings())); });
 }
 
 WXK_FUNCTION(int32_t) wxk_ControlWithItems_GetSelection(wxk_Window* self) noexcept {

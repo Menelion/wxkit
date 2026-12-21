@@ -84,6 +84,7 @@ set(WXK_SOURCES
 	src/dragdrop.cpp
 	src/dropfiles.cpp
 	src/event.cpp
+	src/itemcontainer.cpp
 	src/labels.cpp
 	src/handlers/all.cpp
 	src/hyperlink.cpp

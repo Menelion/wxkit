@@ -7,7 +7,7 @@ public class AddRemoveCtrlTests {
 		List<string> calls = [];
 		control.SetItemsControl(list, () => {
 			calls.Add("add");
-			list.Append($"Item {list.Count}");
+			list.Append($"Item {list.Items.Count}");
 		}, () => {
 			calls.Add("remove");
 			list.Delete(list.Selection);
@@ -37,11 +37,11 @@ public class AddRemoveCtrlTests {
 		Assert.Equal(("Add", "Remove"), (add.ToolTipText, remove.ToolTipText));
 		Win32.Click(add);
 		Assert.Equal(["add"], calls);
-		Assert.Equal(1, list.Count);
+		Assert.Single(list.Items);
 		list.Selection = 0;
 		Win32.Click(remove);
 		Assert.Equal(["add", "remove"], calls);
-		Assert.Equal(0, list.Count);
+		Assert.Empty(list.Items);
 		control.SetButtonsToolTips("Add account", "Remove account");
 		Assert.Equal(("Add account", "Remove account"), (AccessibilityInfo.Of(add).Name, AccessibilityInfo.Of(remove).Name));
 	});

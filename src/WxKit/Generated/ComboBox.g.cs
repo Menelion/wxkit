@@ -28,9 +28,6 @@ public unsafe partial class ComboBox : Control {
 	/// <summary>Returns true if there is an undo facility available and the last operation can be undone.</summary>
 	public bool CanUndo => WxKitNative.ComboBoxCanUndo(Native) != 0;
 
-	/// <summary>Returns the number of items in the control.</summary>
-	public int Count => checked((int)WxKitNative.ComboBoxGetCount(Native));
-
 	/// <summary>Returns the item being selected right now.</summary>
 	public int CurrentSelection => WxKitNative.ComboBoxGetCurrentSelection(Native);
 
@@ -85,9 +82,6 @@ public unsafe partial class ComboBox : Control {
 			}
 		}
 	}
-
-	/// <summary>Returns the array of the labels of all items in the control.</summary>
-	public IReadOnlyList<string> Strings => NativeStringArray.Take(WxKitNative.ComboBoxGetStrings(Native));
 
 	/// <summary>Gets the contents of the control.</summary>
 	public string Value {
@@ -220,9 +214,6 @@ public unsafe partial class ComboBox : Control {
 	/// <summary>Returns the string containing the text starting in the positions from and up to to in the control.</summary>
 	public string GetRange(int from, int to) => NativeString.Take(WxKitNative.ComboBoxGetRange(Native, from, to));
 
-	/// <summary>Returns the label of the item with the given index.</summary>
-	public string GetString(int index) => NativeString.Take(WxKitNative.ComboBoxGetString(Native, checked((uint)index)));
-
 	/// <summary>Inserts item into the control.</summary>
 	public int Insert(string item, int position) {
 		ArgumentNullException.ThrowIfNull(item);
@@ -293,14 +284,6 @@ public unsafe partial class ComboBox : Control {
 
 	/// <summary>Same as wxTextEntry::SetSelection().</summary>
 	public void SetSelection(int from, int to) => WxKitNative.ComboBoxSetSelectionIntInt(Native, from, to);
-
-	/// <summary>Changes the text of the specified combobox item.</summary>
-	public void SetString(int index, string text) {
-		ArgumentNullException.ThrowIfNull(text);
-		fixed (char* textText = text) {
-			WxKitNative.ComboBoxSetString(Native, checked((uint)index), textText, NativeString.Length(text));
-		}
-	}
 
 	/// <summary>If there is an undo facility and the last operation can be undone, undoes the last operation.</summary>
 	public void Undo() => WxKitNative.ComboBoxUndo(Native);

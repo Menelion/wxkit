@@ -530,6 +530,22 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ManagedRendererGetStyle(WxkObject* renderer, WxkColor* foreground, WxkColor* background, byte* bold, byte* italic, byte* strikethrough);
 
+	[LibraryImport(Library, EntryPoint = "wxk_ItemContainer_GetCount")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int ItemContainerGetCount(WxkWindow* control);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ItemContainer_GetItem")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkString* ItemContainerGetItem(WxkWindow* control, int index);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ItemContainer_SetItem")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void ItemContainerSetItem(WxkWindow* control, int index, char* text, nuint textLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ItemContainer_GetItems")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkStringArray* ItemContainerGetItems(WxkWindow* control);
+
 	[LibraryImport(Library, EntryPoint = "wxk_TextUrlEvent_IsClick")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte TextUrlEventIsClick(WxkEvent* @event);

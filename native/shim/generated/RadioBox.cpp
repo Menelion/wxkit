@@ -44,10 +44,6 @@ WXK_FUNCTION(uint8_t) wxk_RadioBox_Show(wxk_Window* self, uint32_t index, uint8_
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxRadioBox*>(wxk::Unwrap(self))->Show(index, show != 0)) ? 1 : 0; });
 }
 
-WXK_FUNCTION(wxk_String*) wxk_RadioBox_GetString(wxk_Window* self, uint32_t index) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxRadioBox*>(wxk::Unwrap(self))->GetString(index)); });
-}
-
 WXK_FUNCTION(void) wxk_RadioBox_SetString(wxk_Window* self, uint32_t index, const char16_t* text, size_t textLength) noexcept {
 	wxk::Guard([&] { static_cast<wxRadioBox*>(wxk::Unwrap(self))->SetString(index, wxk::FromUtf16(text, textLength)); });
 }
@@ -60,10 +56,6 @@ WXK_FUNCTION(uint32_t) wxk_RadioBox_GetRowCount(wxk_Window* self) noexcept {
 	return wxk::Guard<uint32_t>(0, [&]() -> uint32_t { return static_cast<uint32_t>(static_cast<wxRadioBox*>(wxk::Unwrap(self))->GetRowCount()); });
 }
 
-WXK_FUNCTION(uint32_t) wxk_RadioBox_GetCount(wxk_Window* self) noexcept {
-	return wxk::Guard<uint32_t>(0, [&]() -> uint32_t { return static_cast<uint32_t>(static_cast<wxRadioBox*>(wxk::Unwrap(self))->GetCount()); });
-}
-
 WXK_FUNCTION(int32_t) wxk_RadioBox_GetSelection(wxk_Window* self) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxRadioBox*>(wxk::Unwrap(self))->GetSelection()); });
 }
@@ -74,10 +66,6 @@ WXK_FUNCTION(void) wxk_RadioBox_SetSelection(wxk_Window* self, int32_t index) no
 
 WXK_FUNCTION(uint8_t) wxk_RadioBox_IsEmpty(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxItemContainerImmutable*>(static_cast<wxRadioBox*>(wxk::Unwrap(self)))->IsEmpty()) ? 1 : 0; });
-}
-
-WXK_FUNCTION(wxk_StringArray*) wxk_RadioBox_GetStrings(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_StringArray*>(nullptr, [&]() -> wxk_StringArray* { return wxk::Wrap(new wxArrayString(static_cast<wxItemContainerImmutable*>(static_cast<wxRadioBox*>(wxk::Unwrap(self)))->GetStrings())); });
 }
 
 WXK_FUNCTION(wxk_String*) wxk_RadioBox_GetStringSelection(wxk_Window* self) noexcept {

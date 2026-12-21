@@ -735,14 +735,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int ChoiceFindString(WxkWindow* self, char* text, nuint textLength, byte caseSensitive);
 
-	[LibraryImport(Library, EntryPoint = "wxk_Choice_GetString")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* ChoiceGetString(WxkWindow* self, uint index);
-
-	[LibraryImport(Library, EntryPoint = "wxk_Choice_SetString")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void ChoiceSetString(WxkWindow* self, uint index, char* text, nuint textLength);
-
 	[LibraryImport(Library, EntryPoint = "wxk_Choice_Append_String")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int ChoiceAppendString(WxkWindow* self, char* item, nuint itemLength);
@@ -803,10 +795,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ChoiceIsSorted(WxkWindow* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_Choice_GetCount")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial uint ChoiceGetCount(WxkWindow* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_Choice_GetSelection")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int ChoiceGetSelection(WxkWindow* self);
@@ -818,10 +806,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_Choice_IsEmpty")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ChoiceIsEmpty(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_Choice_GetStrings")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkStringArray* ChoiceGetStrings(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Choice_GetStringSelection")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -983,14 +967,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int ComboBoxFindString(WxkWindow* self, char* text, nuint textLength, byte caseSensitive);
 
-	[LibraryImport(Library, EntryPoint = "wxk_ComboBox_GetString")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* ComboBoxGetString(WxkWindow* self, uint index);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ComboBox_SetString")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void ComboBoxSetString(WxkWindow* self, uint index, char* text, nuint textLength);
-
 	[LibraryImport(Library, EntryPoint = "wxk_ComboBox_Append_String")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int ComboBoxAppendString(WxkWindow* self, char* item, nuint itemLength);
@@ -1151,17 +1127,9 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ComboBoxSetStringSelection(WxkWindow* self, char* text, nuint textLength);
 
-	[LibraryImport(Library, EntryPoint = "wxk_ComboBox_GetCount")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial uint ComboBoxGetCount(WxkWindow* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_ComboBox_IsSorted")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ComboBoxIsSorted(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ComboBox_GetStrings")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkStringArray* ComboBoxGetStrings(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ComboBox_CanCopy")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -1339,14 +1307,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void ControlWithItemsDelete(WxkWindow* self, uint index);
 
-	[LibraryImport(Library, EntryPoint = "wxk_ControlWithItems_GetString")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* ControlWithItemsGetString(WxkWindow* self, uint index);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ControlWithItems_SetString")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void ControlWithItemsSetString(WxkWindow* self, uint index, char* text, nuint textLength);
-
 	[LibraryImport(Library, EntryPoint = "wxk_ControlWithItems_FindString")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int ControlWithItemsFindString(WxkWindow* self, char* text, nuint textLength, byte caseSensitive);
@@ -1355,17 +1315,9 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ControlWithItemsIsSorted(WxkWindow* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_ControlWithItems_GetCount")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial uint ControlWithItemsGetCount(WxkWindow* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_ControlWithItems_IsEmpty")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ControlWithItemsIsEmpty(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ControlWithItems_GetStrings")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkStringArray* ControlWithItemsGetStrings(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ControlWithItems_GetSelection")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4831,14 +4783,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void ListBoxEnsureVisible(WxkWindow* self, int index);
 
-	[LibraryImport(Library, EntryPoint = "wxk_ListBox_GetString")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* ListBoxGetString(WxkWindow* self, uint index);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ListBox_SetString")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void ListBoxSetString(WxkWindow* self, uint index, char* text, nuint textLength);
-
 	[LibraryImport(Library, EntryPoint = "wxk_ListBox_FindString")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int ListBoxFindString(WxkWindow* self, char* text, nuint textLength, byte caseSensitive);
@@ -4915,17 +4859,9 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int ListBoxGetTopItem(WxkWindow* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_ListBox_GetCount")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial uint ListBoxGetCount(WxkWindow* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_ListBox_IsEmpty")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ListBoxIsEmpty(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ListBox_GetStrings")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkStringArray* ListBoxGetStrings(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListBox_GetStringSelection")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -6935,10 +6871,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte RadioBoxShow(WxkWindow* self, uint index, byte show);
 
-	[LibraryImport(Library, EntryPoint = "wxk_RadioBox_GetString")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* RadioBoxGetString(WxkWindow* self, uint index);
-
 	[LibraryImport(Library, EntryPoint = "wxk_RadioBox_SetString")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void RadioBoxSetString(WxkWindow* self, uint index, char* text, nuint textLength);
@@ -6951,10 +6883,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial uint RadioBoxGetRowCount(WxkWindow* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_RadioBox_GetCount")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial uint RadioBoxGetCount(WxkWindow* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_RadioBox_GetSelection")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int RadioBoxGetSelection(WxkWindow* self);
@@ -6966,10 +6894,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_RadioBox_IsEmpty")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte RadioBoxIsEmpty(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_RadioBox_GetStrings")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkStringArray* RadioBoxGetStrings(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_RadioBox_GetStringSelection")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -15171,10 +15095,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int EventTypeTreeEndLabelEdit();
 
-	[LibraryImport(Library, EntryPoint = "wxk_EventType_TreeGetInfo")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int EventTypeTreeGetInfo();
-
 	[LibraryImport(Library, EntryPoint = "wxk_EventType_TreeItemActivated")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int EventTypeTreeItemActivated();
@@ -15251,10 +15171,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int EventTypeTreeSelectionChanging();
 
-	[LibraryImport(Library, EntryPoint = "wxk_EventType_TreeSetInfo")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int EventTypeTreeSetInfo();
-
 	[LibraryImport(Library, EntryPoint = "wxk_EventType_TreeStateImageClick")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int EventTypeTreeStateImageClick();
@@ -15318,10 +15234,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_EventType_WebViewNewWindow")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int EventTypeWebViewNewWindow();
-
-	[LibraryImport(Library, EntryPoint = "wxk_EventType_WebViewNewWindowFeatures")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int EventTypeWebViewNewWindowFeatures();
 
 	[LibraryImport(Library, EntryPoint = "wxk_EventType_WebViewPdfSaved")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

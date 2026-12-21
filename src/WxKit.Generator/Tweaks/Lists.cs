@@ -52,7 +52,7 @@ internal static class Lists {
 			.Ignore("SetItemData", "OnCompareItems", "GetFirstChild", "GetNextChild")
 			.ParameterName("GetSelections", "selection", "selections")
 			.Rename("GetBoundingRect", "TryGetBoundingRect"));
-		tweaks.Class("wxTreeEvent");
+		tweaks.Class("wxTreeEvent").IgnoreEvent("EVT_TREE_GET_INFO", "EVT_TREE_SET_INFO");
 		tweaks.Enum("wxDataViewColumnFlags", "DataViewColumnFlags", isFlags: true);
 		tweaks.Class("wxDataViewColumn", column => column
 			.InheritUnboundBases()

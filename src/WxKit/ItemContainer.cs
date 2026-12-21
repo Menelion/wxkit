@@ -7,11 +7,14 @@ namespace WxKit;
 /// derives from in wxWidgets, beside its window class.
 /// </summary>
 public interface IItemContainer {
-	/// <summary>How many items there are.</summary>
-	int Count { get; }
+	/// <summary>
+	/// The items' text, in order. It shows the control's items as they are, and changing it
+	/// changes them. To add an item with an object kept with it, use <see cref="Append(string, object?)"/>.
+	/// </summary>
+	IList<string> Items { get; }
 
-	/// <summary>The items' text, in order.</summary>
-	IReadOnlyList<string> Strings { get; }
+	/// <summary>Whether the control keeps its items in alphabetical order, so that an item can only be added, not inserted at a position.</summary>
+	bool IsSorted { get; }
 
 	/// <summary>The index of the selected item, or -1 for none. Setting it raises no event.</summary>
 	int Selection { get; set; }
@@ -46,12 +49,6 @@ public interface IItemContainer {
 	/// <summary>Removes every item.</summary>
 	void Clear();
 
-	/// <summary>An item's text.</summary>
-	string GetString(int index);
-
-	/// <summary>Changes an item's text.</summary>
-	void SetString(int index, string text);
-
 	/// <summary>The index of the first item with a text, or -1 for none.</summary>
 	int FindString(string text, bool caseSensitive = false);
 
@@ -62,10 +59,37 @@ public interface IItemContainer {
 	void SetItemData(int index, object? data);
 }
 
-public partial class Choice : IItemContainer;
+public partial class Choice : IItemContainer {
+	private ItemList? _items;
 
-public partial class ComboBox : IItemContainer;
+	/// <inheritdoc/>
+	public IList<string> Items => _items ??= new ItemList(this);
+}
 
-public partial class ListBox : IItemContainer;
+public partial class ComboBox : IItemContainer {
+	private ItemList? _items;
 
-public partial class ControlWithItems : IItemContainer;
+	/// <inheritdoc/>
+	public IList<string> Items => _items ??= new ItemList(this);
+}
+
+public partial class ListBox : IItemContainer {
+	private ItemList? _items;
+
+	/// <inheritdoc/>
+	public IList<string> Items => _items ??= new ItemList(this);
+}
+
+public partial class ControlWithItems : IItemContainer {
+	private ItemList? _items;
+
+	/// <inheritdoc/>
+	public IList<string> Items => _items ??= new ItemList(this);
+}
+
+public partial class RadioBox {
+	private ItemList? _items;
+
+	/// <summary>The buttons' labels, in order. Change one with <see cref="SetString"/>.</summary>
+	public IReadOnlyList<string> Items => _items ??= new ItemList(this);
+}

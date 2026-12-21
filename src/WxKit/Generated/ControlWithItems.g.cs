@@ -9,9 +9,6 @@ public unsafe partial class ControlWithItems : Control {
 	internal ControlWithItems(WxkWindow* native) : base(native) {
 	}
 
-	/// <summary>Returns the number of items in the control.</summary>
-	public int Count => checked((int)WxKitNative.ControlWithItemsGetCount(Native));
-
 	/// <summary>Returns true if the control is empty or false if it has some items.</summary>
 	public bool IsEmpty => WxKitNative.ControlWithItemsIsEmpty(Native) != 0;
 
@@ -34,9 +31,6 @@ public unsafe partial class ControlWithItems : Control {
 			}
 		}
 	}
-
-	/// <summary>Returns the array of the labels of all items in the control.</summary>
-	public IReadOnlyList<string> Strings => NativeStringArray.Take(WxKitNative.ControlWithItemsGetStrings(Native));
 
 	/// <summary>Appends item into the control.</summary>
 	public int Append(string item) {
@@ -78,9 +72,6 @@ public unsafe partial class ControlWithItems : Control {
 	/// <summary>Returns a pointer to the client data associated with the given item (if any).</summary>
 	public object? GetItemData(int index) => global::WxKit.ItemData.Get(WxKitNative.ControlWithItemsGetClientObject(Native, checked((uint)index)));
 
-	/// <summary>Returns the label of the item with the given index.</summary>
-	public string GetString(int index) => NativeString.Take(WxKitNative.ControlWithItemsGetString(Native, checked((uint)index)));
-
 	/// <summary>Inserts item into the control.</summary>
 	public int Insert(string item, int position) {
 		ArgumentNullException.ThrowIfNull(item);
@@ -113,12 +104,4 @@ public unsafe partial class ControlWithItems : Control {
 
 	/// <summary>Associates the given typed client data pointer with the given item: the data object will be deleted when the item is deleted (either explicitly by using Delete() or implicitly when the control itself is destroyed).</summary>
 	public void SetItemData(int index, object? data) => WxKitNative.ControlWithItemsSetClientObject(Native, checked((uint)index), global::WxKit.ItemData.Alloc(data));
-
-	/// <summary>Sets the label for the given item.</summary>
-	public void SetString(int index, string text) {
-		ArgumentNullException.ThrowIfNull(text);
-		fixed (char* textText = text) {
-			WxKitNative.ControlWithItemsSetString(Native, checked((uint)index), textText, NativeString.Length(text));
-		}
-	}
 }

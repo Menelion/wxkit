@@ -471,6 +471,11 @@ WXK_FUNCTION(void) wxk_ManagedRenderer_RenderText(wxk_Object* renderer, const ch
 // The style the model gave the cell, or 0 for none.
 WXK_FUNCTION(uint8_t) wxk_ManagedRenderer_GetStyle(wxk_Object* renderer, wxk_Colour* foreground, wxk_Colour* background, uint8_t* bold, uint8_t* italic, uint8_t* strikethrough) WXK_NOEXCEPT;
 
+WXK_FUNCTION(int32_t) wxk_ItemContainer_GetCount(wxk_Window* control) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_String*) wxk_ItemContainer_GetItem(wxk_Window* control, int32_t index) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ItemContainer_SetItem(wxk_Window* control, int32_t index, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_StringArray*) wxk_ItemContainer_GetItems(wxk_Window* control) WXK_NOEXCEPT;
+
 // Whether the left button clicked the link, among the mouse events over it.
 WXK_FUNCTION(uint8_t) wxk_TextUrlEvent_IsClick(wxk_Event* event) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TextUrlEvent_GetRange(wxk_Event* event, int32_t* start, int32_t* end) WXK_NOEXCEPT;

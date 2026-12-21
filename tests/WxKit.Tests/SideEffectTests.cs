@@ -189,7 +189,7 @@ public class SideEffectTests {
 		combo.Append("gamma");
 		combo.Insert("first", 0);
 		combo.Delete(1);
-		combo.SetString(1, "BETA");
+		combo.Items[1] = "BETA";
 		Assert.Equal("one two three four", combo.Value);
 		Assert.Equal(4, combo.SelectionStart);
 		Assert.Equal(9, combo.SelectionLength);
@@ -215,8 +215,8 @@ public class SideEffectTests {
 		list.Selection = 5;
 		list.SetFirstItem(30);
 		Assert.Equal(30, list.TopItem);
-		list.SetString(5, "Renamed");
-		Assert.Equal("Renamed", list.GetString(5));
+		list.Items[5] = "Renamed";
+		Assert.Equal("Renamed", list.Items[5]);
 		Assert.Equal((5, 30), (list.Selection, list.TopItem));
 	});
 
@@ -229,7 +229,7 @@ public class SideEffectTests {
 		list.EnsureVisible(49);
 		int top = list.TopItem;
 		Assert.NotEqual(0, top);
-		list.SetString(top + 1, "Renamed");
+		list.Items[top + 1] = "Renamed";
 		Assert.Equal(top, list.TopItem);
 	});
 
@@ -241,7 +241,7 @@ public class SideEffectTests {
 		frame.Show();
 		list.SetFirstItem(20);
 		Assert.Equal(20, list.TopItem);
-		list.SetString(25, "Renamed");
+		list.Items[25] = "Renamed";
 		Assert.Equal(20, list.TopItem);
 	});
 
@@ -253,7 +253,7 @@ public class SideEffectTests {
 		frame.Show();
 		list.Selection = 22;
 		list.SetFirstItem(20);
-		list.SetString(25, "Renamed");
+		list.Items[25] = "Renamed";
 		Assert.Equal((22, 22, 20), (list.Selection, Win32.CaretIndexOf(list), list.TopItem));
 	});
 
@@ -314,7 +314,7 @@ public class SideEffectTests {
 		list.Selection = 2;
 		Win32.SetCaretIndexOf(list, 5);
 		Assert.Equal(5, Win32.CaretIndexOf(list));
-		list.SetString(5, "Renamed");
+		list.Items[5] = "Renamed";
 		Assert.Equal((5, "2"), (Win32.CaretIndexOf(list), string.Join(",", list.Selections)));
 	});
 

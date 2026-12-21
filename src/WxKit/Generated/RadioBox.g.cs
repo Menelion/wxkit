@@ -16,9 +16,6 @@ public unsafe partial class RadioBox : Control {
 	/// <summary>Returns the number of columns in the radiobox.</summary>
 	public int ColumnCount => checked((int)WxKitNative.RadioBoxGetColumnCount(Native));
 
-	/// <summary>Returns the number of items in the control.</summary>
-	public int Count => checked((int)WxKitNative.RadioBoxGetCount(Native));
-
 	/// <summary>Returns true if the control is empty or false if it has some items.</summary>
 	public bool IsEmpty => WxKitNative.RadioBoxIsEmpty(Native) != 0;
 
@@ -41,9 +38,6 @@ public unsafe partial class RadioBox : Control {
 			}
 		}
 	}
-
-	/// <summary>Returns the array of the labels of all items in the control.</summary>
-	public IReadOnlyList<string> Strings => NativeStringArray.Take(WxKitNative.RadioBoxGetStrings(Native));
 
 	/// <summary>The window's styles. Some only take effect when the window is made, and some need <see cref="Window.Refresh"/> to show.</summary>
 	public new RadioBoxStyle Style {
@@ -73,9 +67,6 @@ public unsafe partial class RadioBox : Control {
 
 	/// <summary>Returns the helptext associated with the specified item if any or wxEmptyString.</summary>
 	public string GetItemHelpText(int index) => NativeString.Take(WxKitNative.RadioBoxGetItemHelpText(Native, checked((uint)index)));
-
-	/// <summary>Returns the label of the item with the given index.</summary>
-	public string GetString(int index) => NativeString.Take(WxKitNative.RadioBoxGetString(Native, checked((uint)index)));
 
 	/// <summary>Returns true if the item is enabled or false if it was disabled using Enable(n, false).</summary>
 	public bool IsItemEnabled(int index) => WxKitNative.RadioBoxIsItemEnabled(Native, checked((uint)index)) != 0;

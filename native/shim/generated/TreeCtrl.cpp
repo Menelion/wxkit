@@ -402,10 +402,6 @@ WXK_FUNCTION(int32_t) wxk_EventType_TreeEndLabelEdit(void) noexcept {
 	return wxEVT_TREE_END_LABEL_EDIT;
 }
 
-WXK_FUNCTION(int32_t) wxk_EventType_TreeGetInfo(void) noexcept {
-	return wxEVT_TREE_GET_INFO;
-}
-
 WXK_FUNCTION(int32_t) wxk_EventType_TreeItemActivated(void) noexcept {
 	return wxEVT_TREE_ITEM_ACTIVATED;
 }
@@ -452,10 +448,6 @@ WXK_FUNCTION(int32_t) wxk_EventType_TreeSelectionChanged(void) noexcept {
 
 WXK_FUNCTION(int32_t) wxk_EventType_TreeSelectionChanging(void) noexcept {
 	return wxEVT_TREE_SEL_CHANGING;
-}
-
-WXK_FUNCTION(int32_t) wxk_EventType_TreeSetInfo(void) noexcept {
-	return wxEVT_TREE_SET_INFO;
 }
 
 WXK_FUNCTION(int32_t) wxk_EventType_TreeStateImageClick(void) noexcept {

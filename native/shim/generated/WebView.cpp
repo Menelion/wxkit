@@ -249,10 +249,6 @@ WXK_FUNCTION(int32_t) wxk_EventType_WebViewNewWindow(void) noexcept {
 	return wxEVT_WEBVIEW_NEWWINDOW;
 }
 
-WXK_FUNCTION(int32_t) wxk_EventType_WebViewNewWindowFeatures(void) noexcept {
-	return wxEVT_WEBVIEW_NEWWINDOW_FEATURES;
-}
-
 WXK_FUNCTION(int32_t) wxk_EventType_WebViewPdfSaved(void) noexcept {
 	return wxEVT_WEBVIEW_PDF_SAVED;
 }

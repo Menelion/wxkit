@@ -33,10 +33,11 @@ internal static class Controls {
 				.Rename("SetClientObject", "SetItemData")
 				.ParameterName("Append", "clientData", "data")
 				.ParameterName("Insert", "clientData", "data")
-				.Ignore("HasClientData", "HasClientObjectData", "HasClientUntypedData");
+				.Ignore("HasClientData", "HasClientObjectData", "HasClientUntypedData", "GetCount", "GetString", "SetString", "GetStrings");
 		}
 		tweaks.Class("wxBitmapComboBox").ParameterName("Append", "clientData", "data").ParameterName("Insert", "clientData", "data");
 		foreach (string items in (string[])["wxChoice", "wxComboBox", "wxListBox", "wxCheckListBox"]) tweaks.Class(items).OptionalItems();
+		tweaks.Class("wxRadioBox").Ignore("GetCount", "GetString", "GetStrings");
 		// A radio box without items fails wxWidgets' check of its rows or columns.
 		tweaks.Class("wxRadioBox").IgnoreOverload("wxRadioBox", "n", "int");
 		tweaks.Class("wxSearchCtrl", search => search

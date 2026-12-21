@@ -12,14 +12,6 @@ WXK_FUNCTION(int32_t) wxk_Choice_FindString(wxk_Window* self, const char16_t* te
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxChoice*>(wxk::Unwrap(self))->FindString(wxk::FromUtf16(text, textLength), caseSensitive != 0)); });
 }
 
-WXK_FUNCTION(wxk_String*) wxk_Choice_GetString(wxk_Window* self, uint32_t index) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxChoice*>(wxk::Unwrap(self))->GetString(index)); });
-}
-
-WXK_FUNCTION(void) wxk_Choice_SetString(wxk_Window* self, uint32_t index, const char16_t* text, size_t textLength) noexcept {
-	wxk::Guard([&] { static_cast<wxChoice*>(wxk::Unwrap(self))->SetString(index, wxk::FromUtf16(text, textLength)); });
-}
-
 WXK_FUNCTION(int32_t) wxk_Choice_Append_String(wxk_Window* self, const char16_t* item, size_t itemLength) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxItemContainer*>(static_cast<wxChoice*>(wxk::Unwrap(self)))->Append(wxk::FromUtf16(item, itemLength))); });
 }
@@ -80,10 +72,6 @@ WXK_FUNCTION(uint8_t) wxk_Choice_IsSorted(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxChoice*>(wxk::Unwrap(self))->IsSorted()) ? 1 : 0; });
 }
 
-WXK_FUNCTION(uint32_t) wxk_Choice_GetCount(wxk_Window* self) noexcept {
-	return wxk::Guard<uint32_t>(0, [&]() -> uint32_t { return static_cast<uint32_t>(static_cast<wxChoice*>(wxk::Unwrap(self))->GetCount()); });
-}
-
 WXK_FUNCTION(int32_t) wxk_Choice_GetSelection(wxk_Window* self) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxChoice*>(wxk::Unwrap(self))->GetSelection()); });
 }
@@ -94,10 +82,6 @@ WXK_FUNCTION(void) wxk_Choice_SetSelection(wxk_Window* self, int32_t index) noex
 
 WXK_FUNCTION(uint8_t) wxk_Choice_IsEmpty(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxItemContainerImmutable*>(static_cast<wxChoice*>(wxk::Unwrap(self)))->IsEmpty()) ? 1 : 0; });
-}
-
-WXK_FUNCTION(wxk_StringArray*) wxk_Choice_GetStrings(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_StringArray*>(nullptr, [&]() -> wxk_StringArray* { return wxk::Wrap(new wxArrayString(static_cast<wxItemContainerImmutable*>(static_cast<wxChoice*>(wxk::Unwrap(self)))->GetStrings())); });
 }
 
 WXK_FUNCTION(wxk_String*) wxk_Choice_GetStringSelection(wxk_Window* self) noexcept {

@@ -114,7 +114,7 @@ return Application.Run(() => {
 	save.Click += async (_, _) => {
 		using FileDialog dialog = new(frame, "Save tasks", defaultFileName: "tasks.txt", wildcard: "Text files (*.txt)|*.txt", style: FileDialogStyle.Save | FileDialogStyle.OverwritePrompt);
 		if (dialog.ShowModal() != StandardId.Ok) return;
-		string[] lines = tasks.Strings;
+		string[] lines = [.. tasks.Items];
 		try {
 			await File.WriteAllLinesAsync(dialog.Path, lines);
 		} catch (Exception error) when (error is IOException or UnauthorizedAccessException) {
