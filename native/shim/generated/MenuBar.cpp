@@ -16,6 +16,14 @@ WXK_FUNCTION(wxk_MenuItem*) wxk_MenuBar_FindItem(wxk_Window* self, int32_t id) n
 	return wxk::Guard<wxk_MenuItem*>(nullptr, [&]() -> wxk_MenuItem* { return wxk::Wrap(static_cast<wxMenuItem*>(static_cast<wxMenuBar*>(wxk::Unwrap(self))->FindItem(static_cast<int>(id)))); });
 }
 
+WXK_FUNCTION(wxk_Menu*) wxk_MenuBar_GetMenu(wxk_Window* self, size_t menuIndex) noexcept {
+	return wxk::Guard<wxk_Menu*>(nullptr, [&]() -> wxk_Menu* { return wxk::Wrap(static_cast<wxMenu*>(static_cast<wxMenuBar*>(wxk::Unwrap(self))->GetMenu(menuIndex))); });
+}
+
+WXK_FUNCTION(size_t) wxk_MenuBar_GetMenuCount(wxk_Window* self) noexcept {
+	return wxk::Guard<size_t>(0, [&]() -> size_t { return static_cast<size_t>(static_cast<wxMenuBar*>(wxk::Unwrap(self))->GetMenuCount()); });
+}
+
 WXK_FUNCTION(uint8_t) wxk_MenuBar_Insert(wxk_Window* self, size_t position, wxk_Menu* menu, const char16_t* title, size_t titleLength) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxMenuBar*>(wxk::Unwrap(self))->Insert(position, static_cast<wxMenu*>(wxk::Unwrap(menu)), wxk::FromUtf16(title, titleLength))) ? 1 : 0; });
 }
@@ -38,10 +46,6 @@ WXK_FUNCTION(int32_t) wxk_MenuBar_FindMenu(wxk_Window* self, const char16_t* tit
 
 WXK_FUNCTION(int32_t) wxk_MenuBar_FindMenuItem(wxk_Window* self, const char16_t* menuString, size_t menuStringLength, const char16_t* itemString, size_t itemStringLength) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxMenuBar*>(wxk::Unwrap(self))->FindMenuItem(wxk::FromUtf16(menuString, menuStringLength), wxk::FromUtf16(itemString, itemStringLength))); });
-}
-
-WXK_FUNCTION(wxk_Menu*) wxk_MenuBar_GetMenu(wxk_Window* self, size_t menuIndex) noexcept {
-	return wxk::Guard<wxk_Menu*>(nullptr, [&]() -> wxk_Menu* { return wxk::Wrap(static_cast<wxMenu*>(static_cast<wxMenuBar*>(wxk::Unwrap(self))->GetMenu(menuIndex))); });
 }
 
 WXK_FUNCTION(wxk_String*) wxk_MenuBar_GetMenuLabel(wxk_Window* self, size_t position) noexcept {
@@ -83,10 +87,6 @@ WXK_FUNCTION(wxk_Menu*) wxk_MenuBar_OSXGetAppleMenu(wxk_Window* self) noexcept {
 	(void)self;
 	return nullptr;
 	#endif
-}
-
-WXK_FUNCTION(size_t) wxk_MenuBar_GetMenuCount(wxk_Window* self) noexcept {
-	return wxk::Guard<size_t>(0, [&]() -> size_t { return static_cast<size_t>(static_cast<wxMenuBar*>(wxk::Unwrap(self))->GetMenuCount()); });
 }
 
 WXK_FUNCTION(wxk_Window*) wxk_MenuBar_GetFrame(wxk_Window* self) noexcept {

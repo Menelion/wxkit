@@ -37,7 +37,7 @@ public class CompositeControlTests {
 		book.AddPage(new Panel(book), "General");
 		dialog.CreateButtons();
 		dialog.LayoutDialog();
-		Assert.Equal(1, book.PageCount);
+		Assert.Single(book.Pages);
 	});
 
 	[Fact]

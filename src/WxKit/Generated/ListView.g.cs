@@ -14,9 +14,6 @@ public unsafe partial class ListView : ListCtrl {
 	internal ListView(WxkWindow* native) : base(native) {
 	}
 
-	/// <summary>Returns the first selected item in a (presumably) multiple selection control.</summary>
-	public int FirstSelected => WxKitNative.ListViewGetFirstSelected(Native);
-
 	/// <summary>Returns the currently focused item or -1 if none.</summary>
 	public int FocusedItem {
 		get => WxKitNative.ListViewGetFocusedItem(Native);
@@ -25,9 +22,6 @@ public unsafe partial class ListView : ListCtrl {
 
 	/// <summary>Resets the column image after calling this function, no image will be shown.</summary>
 	public void ClearColumnImage(int column) => WxKitNative.ListViewClearColumnImage(Native, column);
-
-	/// <summary>Used together with GetFirstSelected() to iterate over all selected items in the control.</summary>
-	public int GetNextSelected(int item) => WxKitNative.ListViewGetNextSelected(Native, item);
 
 	/// <summary>Returns true if the item with the given index is selected, false otherwise.</summary>
 	public bool IsSelected(int index) => WxKitNative.ListViewIsSelected(Native, index) != 0;

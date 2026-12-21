@@ -101,7 +101,7 @@ public class ControlTests {
 		Notebook notebook = new(frame);
 		Assert.True(notebook.AddPage(new Panel(notebook), "&First"));
 		Assert.True(notebook.AddPage(new Panel(notebook), "&Second", select: true));
-		Assert.Equal(2, notebook.PageCount);
+		Assert.Equal(2, notebook.Pages.Count);
 		Assert.Equal(1, notebook.SelectedIndex);
 		int changes = 0;
 		notebook.PageChanged += (_, _) => changes++;

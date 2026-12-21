@@ -427,6 +427,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int BookCtrlBaseChangeSelection(WxkWindow* self, nuint page);
 
+	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_GetPageCount")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial nuint BookCtrlBaseGetPageCount(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_GetPage")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkWindow* BookCtrlBaseGetPage(WxkWindow* self, nuint page);
+
 	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_GetPageImage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int BookCtrlBaseGetPageImage(WxkWindow* self, nuint page);
@@ -471,10 +479,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte BookCtrlBaseRemovePage(WxkWindow* self, nuint page);
 
-	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_GetPage")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkWindow* BookCtrlBaseGetPage(WxkWindow* self, nuint page);
-
 	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_SetPageSize")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void BookCtrlBaseSetPageSize(WxkWindow* self, Size size);
@@ -490,10 +494,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_GetCurrentPage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* BookCtrlBaseGetCurrentPage(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_GetPageCount")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial nuint BookCtrlBaseGetPageCount(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_GetImageCount")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -1943,6 +1943,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte DataViewCtrlClearColumns(WxkWindow* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_GetColumn")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkDataViewColumn* DataViewCtrlGetColumn(WxkWindow* self, uint position);
+
+	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_GetColumnCount")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial uint DataViewCtrlGetColumnCount(WxkWindow* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_AppendBitmapColumn_StringUIntDataViewCellModeIntAlignmentDataViewColumnFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkDataViewColumn* DataViewCtrlAppendBitmapColumnStringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(WxkWindow* self, char* label, nuint labelLength, uint modelColumn, int mode, int width, int alignment, int flags);
@@ -2063,14 +2071,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void DataViewCtrlExpandChildren(WxkWindow* self, nint item);
 
-	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_GetColumn")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkDataViewColumn* DataViewCtrlGetColumn(WxkWindow* self, uint position);
-
-	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_GetColumnPosition")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int DataViewCtrlGetColumnPosition(WxkWindow* self, WxkDataViewColumn* column);
-
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_GetItemRect")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial Rect DataViewCtrlGetItemRect(WxkWindow* self, nint item, WxkDataViewColumn* column);
@@ -2118,10 +2118,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_AllowMultiColumnSort")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte DataViewCtrlAllowMultiColumnSort(WxkWindow* self, byte allow);
-
-	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_GetColumnCount")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial uint DataViewCtrlGetColumnCount(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewCtrl_GetExpanderColumn")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4659,6 +4655,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void InfoBarShowMessageFor(WxkWindow* self, char* message, nuint messageLength, int timeoutInSeconds, int icon);
 
+	[LibraryImport(Library, EntryPoint = "wxk_InfoBar_GetButtonCount")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial nuint InfoBarGetButtonCount(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_InfoBar_GetButtonId")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int InfoBarGetButtonId(WxkWindow* self, nuint index);
+
 	[LibraryImport(Library, EntryPoint = "wxk_InfoBar_ShowCheckBox")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void InfoBarShowCheckBox(WxkWindow* self, char* checkBoxText, nuint checkBoxTextLength, byte isChecked);
@@ -4687,10 +4691,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void InfoBarShowMessage(WxkWindow* self, char* message, nuint messageLength, int icon);
 
-	[LibraryImport(Library, EntryPoint = "wxk_InfoBar_GetButtonId")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int InfoBarGetButtonId(WxkWindow* self, nuint index);
-
 	[LibraryImport(Library, EntryPoint = "wxk_InfoBar_HasButtonId")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte InfoBarHasButtonId(WxkWindow* self, int buttonId);
@@ -4706,10 +4706,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_InfoBar_IsCheckBoxChecked")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte InfoBarIsCheckBoxChecked(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_InfoBar_GetButtonCount")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial nuint InfoBarGetButtonCount(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_KeyEvent_IsKeyInCategory")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4898,6 +4894,10 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_GetColumn")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ListCtrlGetColumn(WxkWindow* self, int column, WxkObject* item);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_GetColumnCount")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int ListCtrlGetColumnCount(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_GetItem")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -5151,10 +5151,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ListCtrlEnableCheckBoxes(WxkWindow* self, byte enable);
 
-	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_GetColumnCount")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int ListCtrlGetColumnCount(WxkWindow* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_GetColumnsOrder")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkNumbers* ListCtrlGetColumnsOrder(WxkWindow* self);
@@ -5395,10 +5391,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void ListViewClearColumnImage(WxkWindow* self, int column);
 
-	[LibraryImport(Library, EntryPoint = "wxk_ListView_GetNextSelected")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int ListViewGetNextSelected(WxkWindow* self, int item);
-
 	[LibraryImport(Library, EntryPoint = "wxk_ListView_IsSelected")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ListViewIsSelected(WxkWindow* self, int index);
@@ -5418,10 +5410,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_ListView_Focus")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void ListViewFocus(WxkWindow* self, int index);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ListView_GetFirstSelected")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int ListViewGetFirstSelected(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Listbook_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -5535,6 +5523,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkMenuItem* MenuBarFindItem(WxkWindow* self, int id);
 
+	[LibraryImport(Library, EntryPoint = "wxk_MenuBar_GetMenu")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkMenu* MenuBarGetMenu(WxkWindow* self, nuint menuIndex);
+
+	[LibraryImport(Library, EntryPoint = "wxk_MenuBar_GetMenuCount")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial nuint MenuBarGetMenuCount(WxkWindow* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_MenuBar_Insert")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte MenuBarInsert(WxkWindow* self, nuint position, WxkMenu* menu, char* title, nuint titleLength);
@@ -5558,10 +5554,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_MenuBar_FindMenuItem")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int MenuBarFindMenuItem(WxkWindow* self, char* menuString, nuint menuStringLength, char* itemString, nuint itemStringLength);
-
-	[LibraryImport(Library, EntryPoint = "wxk_MenuBar_GetMenu")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkMenu* MenuBarGetMenu(WxkWindow* self, nuint menuIndex);
 
 	[LibraryImport(Library, EntryPoint = "wxk_MenuBar_GetMenuLabel")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -5590,10 +5582,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_MenuBar_OSXGetAppleMenu")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkMenu* MenuBarOSXGetAppleMenu(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_MenuBar_GetMenuCount")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial nuint MenuBarGetMenuCount(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_MenuBar_GetFrame")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

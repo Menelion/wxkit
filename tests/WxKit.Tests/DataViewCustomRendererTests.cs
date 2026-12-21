@@ -25,7 +25,7 @@ public class DataViewCustomRendererTests {
 		view.AppendTextColumn("Name", 0);
 		DataViewColumn? column = view.PrependColumn("Rating", new Stars(), 1);
 		Assert.NotNull(column);
-		Assert.Equal(0, view.GetColumnPosition(column));
+		Assert.Equal(0, view.Columns.IndexOf(column));
 	});
 
 	[Fact]

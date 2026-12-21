@@ -209,11 +209,10 @@ public class DestroyedObjectTests {
 		book.AddPage(second, "Second");
 		first.Destroy();
 		ReuseMemory(frame);
-		Assert.Equal(1, book.PageCount);
-		Assert.Same(second, book.GetPage(0));
+		Assert.Same(second, Assert.Single(book.Pages));
 		book.SelectedIndex = 0;
 		second.Destroy();
-		Assert.Equal(0, book.PageCount);
+		Assert.Empty(book.Pages);
 	});
 
 	[Fact]

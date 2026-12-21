@@ -16,6 +16,14 @@ WXK_FUNCTION(uint8_t) wxk_DataViewCtrl_ClearColumns(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxDataViewCtrl*>(wxk::Unwrap(self))->ClearColumns()) ? 1 : 0; });
 }
 
+WXK_FUNCTION(wxk_DataViewColumn*) wxk_DataViewCtrl_GetColumn(wxk_Window* self, uint32_t position) noexcept {
+	return wxk::Guard<wxk_DataViewColumn*>(nullptr, [&]() -> wxk_DataViewColumn* { return wxk::Wrap(static_cast<wxDataViewColumn*>(static_cast<wxDataViewCtrl*>(wxk::Unwrap(self))->GetColumn(position))); });
+}
+
+WXK_FUNCTION(uint32_t) wxk_DataViewCtrl_GetColumnCount(wxk_Window* self) noexcept {
+	return wxk::Guard<uint32_t>(0, [&]() -> uint32_t { return static_cast<uint32_t>(static_cast<wxDataViewCtrl*>(wxk::Unwrap(self))->GetColumnCount()); });
+}
+
 WXK_FUNCTION(wxk_DataViewColumn*) wxk_DataViewCtrl_AppendBitmapColumn_StringUIntDataViewCellModeIntAlignmentDataViewColumnFlags(wxk_Window* self, const char16_t* label, size_t labelLength, uint32_t modelColumn, int32_t mode, int32_t width, int32_t alignment, int32_t flags) noexcept {
 	return wxk::Guard<wxk_DataViewColumn*>(nullptr, [&]() -> wxk_DataViewColumn* { return wxk::Wrap(static_cast<wxDataViewColumn*>(static_cast<wxDataViewCtrl*>(wxk::Unwrap(self))->AppendBitmapColumn(wxk::FromUtf16(label, labelLength), modelColumn, static_cast<wxDataViewCellMode>(mode), static_cast<int>(width), static_cast<wxAlignment>(alignment), static_cast<int>(flags)))); });
 }
@@ -136,14 +144,6 @@ WXK_FUNCTION(void) wxk_DataViewCtrl_ExpandChildren(wxk_Window* self, void* item)
 	wxk::Guard([&] { static_cast<wxDataViewCtrl*>(wxk::Unwrap(self))->ExpandChildren(wxDataViewItem(item)); });
 }
 
-WXK_FUNCTION(wxk_DataViewColumn*) wxk_DataViewCtrl_GetColumn(wxk_Window* self, uint32_t position) noexcept {
-	return wxk::Guard<wxk_DataViewColumn*>(nullptr, [&]() -> wxk_DataViewColumn* { return wxk::Wrap(static_cast<wxDataViewColumn*>(static_cast<wxDataViewCtrl*>(wxk::Unwrap(self))->GetColumn(position))); });
-}
-
-WXK_FUNCTION(int32_t) wxk_DataViewCtrl_GetColumnPosition(wxk_Window* self, wxk_DataViewColumn* column) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxDataViewCtrl*>(wxk::Unwrap(self))->GetColumnPosition(static_cast<wxDataViewColumn*>(wxk::Unwrap(column)))); });
-}
-
 WXK_FUNCTION(wxk_Rect) wxk_DataViewCtrl_GetItemRect(wxk_Window* self, void* item, wxk_DataViewColumn* column) noexcept {
 	return wxk::Guard<wxk_Rect>(wxk_Rect{0, 0, 0, 0}, [&]() -> wxk_Rect { return wxk::ToRect(static_cast<wxDataViewCtrl*>(wxk::Unwrap(self))->GetItemRect(wxDataViewItem(item), static_cast<wxDataViewColumn*>(wxk::Unwrap(column)))); });
 }
@@ -190,10 +190,6 @@ WXK_FUNCTION(uint8_t) wxk_DataViewCtrl_IsMultiColumnSortAllowed(wxk_Window* self
 
 WXK_FUNCTION(uint8_t) wxk_DataViewCtrl_AllowMultiColumnSort(wxk_Window* self, uint8_t allow) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxDataViewCtrl*>(wxk::Unwrap(self))->AllowMultiColumnSort(allow != 0)) ? 1 : 0; });
-}
-
-WXK_FUNCTION(uint32_t) wxk_DataViewCtrl_GetColumnCount(wxk_Window* self) noexcept {
-	return wxk::Guard<uint32_t>(0, [&]() -> uint32_t { return static_cast<uint32_t>(static_cast<wxDataViewCtrl*>(wxk::Unwrap(self))->GetColumnCount()); });
 }
 
 WXK_FUNCTION(wxk_DataViewColumn*) wxk_DataViewCtrl_GetExpanderColumn(wxk_Window* self) noexcept {

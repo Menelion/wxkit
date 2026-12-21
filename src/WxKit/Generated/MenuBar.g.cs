@@ -32,9 +32,6 @@ public unsafe partial class MenuBar : Window {
 		}
 	}
 
-	/// <summary>Returns the number of menus in this menubar.</summary>
-	public int MenuCount => checked((int)WxKitNative.MenuBarGetMenuCount(Native));
-
 	/// <summary>Returns the Apple menu.</summary>
 	public Menu? OsxAppleMenu => ObjectRegistry.Wrap<Menu>(WxKitNative.MenuBarOSXGetAppleMenu(Native));
 
@@ -58,9 +55,6 @@ public unsafe partial class MenuBar : Window {
 			return WxKitNative.MenuBarFindMenuItem(Native, menuStringText, NativeString.Length(menuString), itemStringText, NativeString.Length(itemString));
 		}
 	}
-
-	/// <summary>Returns the menu at menuIndex (zero-based).</summary>
-	public Menu? GetMenu(int menuIndex) => ObjectRegistry.Wrap<Menu>(WxKitNative.MenuBarGetMenu(Native, checked((nuint)menuIndex)));
 
 	/// <summary>Returns the label of a top-level menu.</summary>
 	public string GetMenuLabel(int position) => NativeString.Take(WxKitNative.MenuBarGetMenuLabel(Native, checked((nuint)position)));

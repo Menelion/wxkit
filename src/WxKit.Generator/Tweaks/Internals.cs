@@ -194,7 +194,14 @@ internal static class Internals {
 			.Property("IsCallTipActive", "CallTipActive")
 			.Property("IsSelectionRectangle", "SelectionIsRectangle");
 		tweaks.Class("wxSplitterWindow").Internal("GetSashPosition", "SetSashPosition");
-		tweaks.Class("wxBookCtrlBase").Internal("GetSelection", "SetSelection", "ChangeSelection");
+		tweaks.Class("wxBookCtrlBase").Internal("GetSelection", "SetSelection", "ChangeSelection", "GetPageCount", "GetPage");
+		// IndexedList gives these by index as lists.
+		tweaks.Class("wxDataViewCtrl").Internal("GetColumnCount", "GetColumn").Ignore("GetColumnPosition");
+		tweaks.Class("wxListCtrl").Internal("GetColumnCount");
+		tweaks.Class("wxListView").Ignore("GetFirstSelected", "GetNextSelected");
+		tweaks.Class("wxMenuBar").Internal("GetMenuCount", "GetMenu");
+		tweaks.Class("wxInfoBar").Internal("GetButtonCount", "GetButtonId");
+		tweaks.Class("wxColourData").Internal("GetCustomColour", "SetCustomColour");
 		tweaks.Class("wxNotebook").Ignore("GetSelection", "SetSelection", "ChangeSelection");
 		tweaks.Class("wxTreebook").Ignore("GetSelection");
 		tweaks.Class("wxImage").Internal("GetMaskRed", "GetMaskGreen", "GetMaskBlue", "SetMaskColour", "HasMask", "SetMask");

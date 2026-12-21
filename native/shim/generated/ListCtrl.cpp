@@ -115,6 +115,10 @@ WXK_FUNCTION(uint8_t) wxk_ListCtrl_GetColumn(wxk_Window* self, int32_t column, w
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->GetColumn(static_cast<int>(column), wxk::ValueRef<wxListItem>(item))) ? 1 : 0; });
 }
 
+WXK_FUNCTION(int32_t) wxk_ListCtrl_GetColumnCount(wxk_Window* self) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListCtrl*>(wxk::Unwrap(self))->GetColumnCount()); });
+}
+
 WXK_FUNCTION(uint8_t) wxk_ListCtrl_GetItem(wxk_Window* self, wxk_Object* info) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->GetItem(wxk::ValueRef<wxListItem>(info))) ? 1 : 0; });
 }
@@ -365,10 +369,6 @@ WXK_FUNCTION(uint8_t) wxk_ListCtrl_HasCheckBoxes(wxk_Window* self) noexcept {
 
 WXK_FUNCTION(uint8_t) wxk_ListCtrl_EnableCheckBoxes(wxk_Window* self, uint8_t enable) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->EnableCheckBoxes(enable != 0)) ? 1 : 0; });
-}
-
-WXK_FUNCTION(int32_t) wxk_ListCtrl_GetColumnCount(wxk_Window* self) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListCtrl*>(wxk::Unwrap(self))->GetColumnCount()); });
 }
 
 WXK_FUNCTION(wxk_Numbers*) wxk_ListCtrl_GetColumnsOrder(wxk_Window* self) noexcept {

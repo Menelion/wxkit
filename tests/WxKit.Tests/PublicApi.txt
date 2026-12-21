@@ -558,8 +558,8 @@ enum WxKit.BitmapType : int
     Xpm = 9
     XpmData = 10
 class WxKit.BookCtrlBase : Control
+    IReadOnlyList<Window> Pages { get; }
     Window? CurrentPage { get; }
-    Window? GetPage(int page)
     bool AddPage(Window page, string text, bool select = false, int image = -1)
     bool DeleteAllPages()
     bool DeletePage(int page)
@@ -572,7 +572,6 @@ class WxKit.BookCtrlBase : Control
     int GetPageImage(int page)
     int HitTest(Point point)
     int ImageCount { get; }
-    int PageCount { get; }
     int SelectedIndex { get; set; }
     string GetPageText(int page)
     void AdvanceSelection(bool forward = true)
@@ -887,11 +886,10 @@ readonly record struct WxKit.Color : IEquatable<Color>
     void Deconstruct(out byte R, out byte G, out byte B, out byte A)
 class WxKit.ColorData : NativeObject
     Color? Color { get; set; }
-    Color? GetCustomColor(int i)
     ColorData()
+    IList<Color?> CustomColors { get; }
     bool ChooseAlpha { get; set; }
     bool ChooseFull { get; set; }
-    void SetCustomColor(int i, Color? color)
 class WxKit.ColorDialog : Dialog
     ColorData? ColorData { get; }
     ColorDialog(Window? parent, ColorData? data = null)
@@ -1254,7 +1252,6 @@ class WxKit.DataViewCtrl : Control
     DataViewColumn? AppendToggleColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
     DataViewColumn? CurrentColumn { get; }
     DataViewColumn? ExpanderColumn { get; set; }
-    DataViewColumn? GetColumn(int position)
     DataViewColumn? PrependBitmapColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
     DataViewColumn? PrependBitmapColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
     DataViewColumn? PrependColumn(string label, DataViewCustomRenderer renderer, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
@@ -1276,6 +1273,7 @@ class WxKit.DataViewCtrl : Control
     DataViewItem TopItem { get; }
     DataViewModel? Model { get; set; }
     IReadOnlyList<DataViewItem> Selections { get; set; }
+    ReadOnlyCollection<DataViewColumn> Columns { get; }
     Rect GetItemRect(DataViewItem item, DataViewColumn? column = null)
     Window? MainWindow { get; }
     bool ClearColumns()
@@ -1304,9 +1302,7 @@ class WxKit.DataViewCtrl : Control
     event EventHandler<DataViewEventArgs>? ItemExpanding
     event EventHandler<DataViewEventArgs>? ItemValueChanged
     event EventHandler<DataViewEventArgs>? SelectionChanged
-    int ColumnCount { get; }
     int CountPerPage { get; }
-    int GetColumnPosition(DataViewColumn column)
     int Indent { get; set; }
     int SelectedItemCount { get; }
     void Collapse(DataViewItem item)
@@ -2976,14 +2972,13 @@ enum WxKit.ImageResizeQuality : int
     Nearest = 5
     Normal = 0
 class WxKit.InfoBar : Control
+    IReadOnlyList<int> ButtonIds { get; }
     InfoBar(Window parent, int id = -1, WindowStyle style = WindowStyle.None)
     ShowEffect HideEffect { get; set; }
     ShowEffect ShowEffect { get; set; }
     TimeSpan EffectDuration { get; set; }
     bool HasButtonId(int buttonId)
     bool IsCheckBoxChecked { get; }
-    int ButtonCount { get; }
-    int GetButtonId(int index)
     void AddButton(int buttonId, string label = "")
     void Dismiss()
     void RemoveAllButtons()
@@ -3370,10 +3365,11 @@ class WxKit.ListCtrl : Control
     Color? GetItemTextColor(int item)
     Color? TextColor { get; set; }
     Font? GetItemFont(int item)
+    IReadOnlyList<ListItem> Columns { get; }
     IReadOnlyList<int> ColumnOrder { get; set; }
+    IReadOnlyList<int> SelectedIndices { get; }
     ListCtrl(Window parent, int id = -1, Point? position = null, Size? size = null, ListCtrlStyle style = ListCtrlStyle.Icon)
     ListCtrlStyle Style { get; set; }
-    ListItem? GetColumn(int column)
     ListItem? GetItem(int item, int column = 0)
     ListItemState GetItemState(int item, ListItemState stateMask)
     Rect ViewRect { get; }
@@ -3430,7 +3426,6 @@ class WxKit.ListCtrl : Control
     event EventHandler<ListEventArgs>? LabelEditEnding
     event EventHandler<ListEventArgs>? LabelEditStarting
     int AppendColumn(string heading, ListColumnAlignment alignment = ListColumnAlignment.Left, int width = -1)
-    int ColumnCount { get; }
     int CountPerPage { get; }
     int FindItem(int start, Point point, ListFindDirection direction)
     int FindItem(int start, long data)
@@ -3562,9 +3557,7 @@ enum WxKit.ListRect : int
 class WxKit.ListView : ListCtrl
     ListView(Window parent, int id = -1, Point? position = null, Size? size = null, ListCtrlStyle style = ListCtrlStyle.Report)
     bool IsSelected(int index)
-    int FirstSelected { get; }
     int FocusedItem { get; set; }
-    int GetNextSelected(int item)
     void ClearColumnImage(int column)
     void Select(int index, bool select = true)
     void SetColumnImage(int column, int image)
@@ -3630,7 +3623,7 @@ sealed class WxKit.Menu : EvtHandler, IDisposable
     void Dispose()
 class WxKit.MenuBar : Window
     Frame? Frame { get; }
-    Menu? GetMenu(int menuIndex)
+    IReadOnlyList<Menu> Menus { get; }
     Menu? OsxAppleMenu { get; }
     Menu? Remove(int position)
     Menu? Replace(int position, Menu menu, string title)
@@ -3642,7 +3635,6 @@ class WxKit.MenuBar : Window
     bool IsEnabledTop(int position)
     int FindMenu(string title)
     int FindMenuItem(string menuString, string itemString)
-    int MenuCount { get; }
     static MenuBar? MacCommonMenuBar { get; set; }
     static bool AutoWindowMenu { get; set; }
     string GetMenuLabel(int position)

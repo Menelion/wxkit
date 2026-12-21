@@ -95,7 +95,7 @@ public class MoreControlTests {
 		foreach (BookCtrlBase book in (BookCtrlBase[])[new Listbook(frame), new Choicebook(frame), new Simplebook(frame), new Treebook(frame)]) {
 			Assert.True(book.AddPage(new Panel(book), "First"));
 			Assert.True(book.AddPage(new Panel(book), "Second", select: true));
-			Assert.Equal(2, book.PageCount);
+			Assert.Equal(2, book.Pages.Count);
 			Assert.Equal(1, book.SelectedIndex);
 		}
 		Treebook tree = new(frame);

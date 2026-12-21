@@ -53,12 +53,12 @@ public class DataViewTests {
 		DataViewColumn? done = list.AppendToggleColumn("Done");
 		Assert.NotNull(task);
 		Assert.NotNull(done);
-		Assert.Same(task, list.GetColumn(0));
+		Assert.Same(task, list.Columns[0]);
 		Assert.Same(list, task.Owner);
 		Assert.Equal("Task", task.Title);
 		Assert.Equal(0, task.ModelColumn);
 		Assert.Equal(1, done.ModelColumn);
-		Assert.Equal(1, list.GetColumnPosition(done));
+		Assert.Equal(1, list.Columns.IndexOf(done));
 		task.Title = "To do";
 		task.Width = 150;
 		task.IsSortable = true;
@@ -78,7 +78,7 @@ public class DataViewTests {
 		view.ExpanderColumn = size;
 		Assert.True(view.DeleteColumn(size));
 		Assert.NotSame(size, view.ExpanderColumn);
-		Assert.Equal(1, view.ColumnCount);
+		Assert.Single(view.Columns);
 	});
 
 	[Fact]
@@ -90,8 +90,8 @@ public class DataViewTests {
 		Assert.True(list.DeleteColumn(done));
 		Assert.True(done.IsDisposed);
 		Assert.Throws<ObjectDisposedException>(() => done.Title);
-		Assert.Equal(2, list.ColumnCount);
-		Assert.Same(notes, list.GetColumn(1));
+		Assert.Equal(2, list.Columns.Count);
+		Assert.Same(notes, list.Columns[1]);
 		DataViewListCtrl other = new(frame);
 		DataViewColumn elsewhere = other.AppendTextColumn("Elsewhere")!;
 		Assert.False(list.DeleteColumn(elsewhere));
@@ -99,7 +99,7 @@ public class DataViewTests {
 		Assert.True(list.ClearColumns());
 		Assert.True(task.IsDisposed);
 		Assert.True(notes.IsDisposed);
-		Assert.Equal(0, list.ColumnCount);
+		Assert.Empty(list.Columns);
 		other.Destroy();
 		Assert.True(elsewhere.IsDisposed);
 	});

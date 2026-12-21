@@ -18,9 +18,6 @@ public unsafe partial class BookCtrlBase : Control {
 	/// <summary>Return the number of images in this control.</summary>
 	public int ImageCount => WxKitNative.BookCtrlBaseGetImageCount(Native);
 
-	/// <summary>Returns the number of pages in the control.</summary>
-	public int PageCount => checked((int)WxKitNative.BookCtrlBaseGetPageCount(Native));
-
 	/// <summary>Adds a new page.</summary>
 	public bool AddPage(Window page, string text, bool select = false, int image = -1) {
 		ArgumentNullException.ThrowIfNull(page);
@@ -44,9 +41,6 @@ public unsafe partial class BookCtrlBase : Control {
 		ArgumentNullException.ThrowIfNull(page);
 		return WxKitNative.BookCtrlBaseFindPage(Native, (WxkWindow*)page.Native);
 	}
-
-	/// <summary>Returns the window at the given page position.</summary>
-	public Window? GetPage(int page) => ObjectRegistry.Wrap<Window>(WxKitNative.BookCtrlBaseGetPage(Native, checked((nuint)page)));
 
 	/// <summary>Returns the image index for the given page.</summary>
 	public int GetPageImage(int page) => WxKitNative.BookCtrlBaseGetPageImage(Native, checked((nuint)page));

@@ -13,9 +13,6 @@ public unsafe partial class DataViewCtrl : Control {
 	internal DataViewCtrl(WxkWindow* native) : base(native) {
 	}
 
-	/// <summary>Returns the number of columns.</summary>
-	public int ColumnCount => checked((int)WxKitNative.DataViewCtrlGetColumnCount(Native));
-
 	/// <summary>Return the number of items that can fit vertically in the visible area of the control.</summary>
 	public int CountPerPage => WxKitNative.DataViewCtrlGetCountPerPage(Native);
 
@@ -297,15 +294,6 @@ public unsafe partial class DataViewCtrl : Control {
 
 	/// <summary>Expand all children of the given item recursively.</summary>
 	public void ExpandChildren(DataViewItem item) => WxKitNative.DataViewCtrlExpandChildren(Native, item.Value);
-
-	/// <summary>Returns pointer to the column.</summary>
-	public DataViewColumn? GetColumn(int position) => DataViewColumn.Wrap(WxKitNative.DataViewCtrlGetColumn(Native, checked((uint)position)));
-
-	/// <summary>Returns the position of the column or -1 if not found in the control.</summary>
-	public int GetColumnPosition(DataViewColumn column) {
-		ArgumentNullException.ThrowIfNull(column);
-		return WxKitNative.DataViewCtrlGetColumnPosition(Native, (WxkDataViewColumn*)column.Native);
-	}
 
 	/// <summary>Returns item rectangle.</summary>
 	public Rect GetItemRect(DataViewItem item, DataViewColumn? column = null) => WxKitNative.DataViewCtrlGetItemRect(Native, item.Value, column is null ? null : (WxkDataViewColumn*)column.Native);

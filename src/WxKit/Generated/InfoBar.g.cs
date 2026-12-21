@@ -13,9 +13,6 @@ public unsafe partial class InfoBar : Control {
 	internal InfoBar(WxkWindow* native) : base(native) {
 	}
 
-	/// <summary>Returns the number of currently shown buttons.</summary>
-	public int ButtonCount => checked((int)WxKitNative.InfoBarGetButtonCount(Native));
-
 	/// <summary>Return the effect animation duration currently used.</summary>
 	public TimeSpan EffectDuration {
 		get => TimeSpan.FromMilliseconds(WxKitNative.InfoBarGetEffectDuration(Native));
@@ -35,9 +32,6 @@ public unsafe partial class InfoBar : Control {
 
 	/// <summary>Hide the info bar window.</summary>
 	public void Dismiss() => WxKitNative.InfoBarDismiss(Native);
-
-	/// <summary>Returns the ID of the button at the given position.</summary>
-	public int GetButtonId(int index) => WxKitNative.InfoBarGetButtonId(Native, checked((nuint)index));
 
 	/// <summary>Returns whether a button with the given ID is currently shown.</summary>
 	public bool HasButtonId(int buttonId) => WxKitNative.InfoBarHasButtonId(Native, buttonId) != 0;

@@ -24,6 +24,14 @@ WXK_FUNCTION(void) wxk_InfoBar_ShowMessageFor(wxk_Window* self, const char16_t* 
 	wxk::Guard([&] { static_cast<wxInfoBar*>(wxk::Unwrap(self))->ShowMessageFor(wxk::FromUtf16(message, messageLength), static_cast<int>(timeoutInSeconds), static_cast<int>(icon)); });
 }
 
+WXK_FUNCTION(size_t) wxk_InfoBar_GetButtonCount(wxk_Window* self) noexcept {
+	return wxk::Guard<size_t>(0, [&]() -> size_t { return static_cast<size_t>(static_cast<wxInfoBar*>(wxk::Unwrap(self))->GetButtonCount()); });
+}
+
+WXK_FUNCTION(int32_t) wxk_InfoBar_GetButtonId(wxk_Window* self, size_t index) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxInfoBar*>(wxk::Unwrap(self))->GetButtonId(index)); });
+}
+
 WXK_FUNCTION(void) wxk_InfoBar_ShowCheckBox(wxk_Window* self, const char16_t* checkBoxText, size_t checkBoxTextLength, uint8_t isChecked) noexcept {
 	wxk::Guard([&] { static_cast<wxInfoBar*>(wxk::Unwrap(self))->ShowCheckBox(wxk::FromUtf16(checkBoxText, checkBoxTextLength), isChecked != 0); });
 }
@@ -52,10 +60,6 @@ WXK_FUNCTION(void) wxk_InfoBar_ShowMessage(wxk_Window* self, const char16_t* mes
 	wxk::Guard([&] { static_cast<wxInfoBar*>(wxk::Unwrap(self))->ShowMessage(wxk::FromUtf16(message, messageLength), static_cast<int>(icon)); });
 }
 
-WXK_FUNCTION(int32_t) wxk_InfoBar_GetButtonId(wxk_Window* self, size_t index) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxInfoBar*>(wxk::Unwrap(self))->GetButtonId(index)); });
-}
-
 WXK_FUNCTION(uint8_t) wxk_InfoBar_HasButtonId(wxk_Window* self, int32_t buttonId) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxInfoBar*>(wxk::Unwrap(self))->HasButtonId(static_cast<int>(buttonId))) ? 1 : 0; });
 }
@@ -70,9 +74,5 @@ WXK_FUNCTION(void) wxk_InfoBar_SetEffectDuration(wxk_Window* self, int32_t durat
 
 WXK_FUNCTION(uint8_t) wxk_InfoBar_IsCheckBoxChecked(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxInfoBar*>(wxk::Unwrap(self))->IsCheckBoxChecked()) ? 1 : 0; });
-}
-
-WXK_FUNCTION(size_t) wxk_InfoBar_GetButtonCount(wxk_Window* self) noexcept {
-	return wxk::Guard<size_t>(0, [&]() -> size_t { return static_cast<size_t>(static_cast<wxInfoBar*>(wxk::Unwrap(self))->GetButtonCount()); });
 }
 

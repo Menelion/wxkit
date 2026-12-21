@@ -33,7 +33,7 @@ public class ConversionTests {
 		bar.Append(new Menu(), "&File");
 		bar.Append(new Menu(), "&Edit");
 		frame.MenuBar = bar;
-		Assert.Equal(2, bar.MenuCount);
+		Assert.Equal(2, bar.Menus.Count);
 	});
 
 	[Fact]

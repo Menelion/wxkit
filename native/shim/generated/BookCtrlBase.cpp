@@ -13,6 +13,14 @@ WXK_FUNCTION(int32_t) wxk_BookCtrlBase_ChangeSelection(wxk_Window* self, size_t 
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxBookCtrlBase*>(wxk::Unwrap(self))->ChangeSelection(page)); });
 }
 
+WXK_FUNCTION(size_t) wxk_BookCtrlBase_GetPageCount(wxk_Window* self) noexcept {
+	return wxk::Guard<size_t>(0, [&]() -> size_t { return static_cast<size_t>(static_cast<wxBookCtrlBase*>(wxk::Unwrap(self))->GetPageCount()); });
+}
+
+WXK_FUNCTION(wxk_Window*) wxk_BookCtrlBase_GetPage(wxk_Window* self, size_t page) noexcept {
+	return wxk::Guard<wxk_Window*>(nullptr, [&]() -> wxk_Window* { return wxk::Wrap(static_cast<wxWindow*>(static_cast<wxBookCtrlBase*>(wxk::Unwrap(self))->GetPage(page))); });
+}
+
 WXK_FUNCTION(int32_t) wxk_BookCtrlBase_GetPageImage(wxk_Window* self, size_t page) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxBookCtrlBase*>(wxk::Unwrap(self))->GetPageImage(page)); });
 }
@@ -57,10 +65,6 @@ WXK_FUNCTION(uint8_t) wxk_BookCtrlBase_RemovePage(wxk_Window* self, size_t page)
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxBookCtrlBase*>(wxk::Unwrap(self))->RemovePage(page)) ? 1 : 0; });
 }
 
-WXK_FUNCTION(wxk_Window*) wxk_BookCtrlBase_GetPage(wxk_Window* self, size_t page) noexcept {
-	return wxk::Guard<wxk_Window*>(nullptr, [&]() -> wxk_Window* { return wxk::Wrap(static_cast<wxWindow*>(static_cast<wxBookCtrlBase*>(wxk::Unwrap(self))->GetPage(page))); });
-}
-
 WXK_FUNCTION(void) wxk_BookCtrlBase_SetPageSize(wxk_Window* self, wxk_Size size) noexcept {
 	wxk::Guard([&] { static_cast<wxBookCtrlBase*>(wxk::Unwrap(self))->SetPageSize(wxk::FromSize(size)); });
 }
@@ -75,10 +79,6 @@ WXK_FUNCTION(void) wxk_BookCtrlBase_SetImages(wxk_Window* self, wxk_Object* cons
 
 WXK_FUNCTION(wxk_Window*) wxk_BookCtrlBase_GetCurrentPage(wxk_Window* self) noexcept {
 	return wxk::Guard<wxk_Window*>(nullptr, [&]() -> wxk_Window* { return wxk::Wrap(static_cast<wxWindow*>(static_cast<wxBookCtrlBase*>(wxk::Unwrap(self))->GetCurrentPage())); });
-}
-
-WXK_FUNCTION(size_t) wxk_BookCtrlBase_GetPageCount(wxk_Window* self) noexcept {
-	return wxk::Guard<size_t>(0, [&]() -> size_t { return static_cast<size_t>(static_cast<wxBookCtrlBase*>(wxk::Unwrap(self))->GetPageCount()); });
 }
 
 WXK_FUNCTION(int32_t) wxk_BookCtrlBase_GetImageCount(wxk_Window* self) noexcept {

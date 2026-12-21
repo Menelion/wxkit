@@ -51,7 +51,7 @@ public class MenuTests {
 		MenuBar bar = new();
 		bar.Append(file, "&File");
 		frame.MenuBar = bar;
-		Assert.Same(open, bar.GetMenu(0)!.Items[0]);
+		Assert.Same(open, bar.Menus[0].Items[0]);
 	});
 
 	[Fact]

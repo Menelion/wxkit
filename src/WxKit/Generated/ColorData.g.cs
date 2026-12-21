@@ -34,12 +34,6 @@ public unsafe partial class ColorData : NativeObject {
 		set => WxKitNative.ColorDataSetColour(Native, global::WxKit.Color.ToNative(value));
 	}
 
-	/// <summary>Returns custom colours associated with the colour dialog.</summary>
-	public Color? GetCustomColor(int i) => global::WxKit.Color.FromNative(WxKitNative.ColorDataGetCustomColour(Native, i));
-
-	/// <summary>Sets custom colours for the colour dialog.</summary>
-	public void SetCustomColor(int i, Color? color) => WxKitNative.ColorDataSetCustomColour(Native, i, global::WxKit.Color.ToNative(color));
-
 	private static WxkObject* CreateNative() {
 		Application.VerifyAccess();
 		return WxKitNative.ColorDataNew();

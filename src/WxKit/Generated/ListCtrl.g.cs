@@ -20,9 +20,6 @@ public unsafe partial class ListCtrl : Control {
 		set => WxKitNative.ListCtrlSetAlternateRowColour(Native, global::WxKit.Color.ToNative(value));
 	}
 
-	/// <summary>Returns the number of columns.</summary>
-	public int ColumnCount => WxKitNative.ListCtrlGetColumnCount(Native);
-
 	/// <summary>Returns the array containing the orders of all columns.</summary>
 	public IReadOnlyList<int> ColumnOrder {
 		get => NativeNumbers.TakeInts(WxKitNative.ListCtrlGetColumnsOrder(Native));

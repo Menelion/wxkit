@@ -67,10 +67,6 @@ WXK_FUNCTION(void) wxk_ListView_ClearColumnImage(wxk_Window* self, int32_t colum
 	wxk::Guard([&] { static_cast<wxListView*>(wxk::Unwrap(self))->ClearColumnImage(static_cast<int>(column)); });
 }
 
-WXK_FUNCTION(int32_t) wxk_ListView_GetNextSelected(wxk_Window* self, int32_t item) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListView*>(wxk::Unwrap(self))->GetNextSelected(static_cast<long>(item))); });
-}
-
 WXK_FUNCTION(uint8_t) wxk_ListView_IsSelected(wxk_Window* self, int32_t index) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListView*>(wxk::Unwrap(self))->IsSelected(static_cast<long>(index))) ? 1 : 0; });
 }
@@ -89,9 +85,5 @@ WXK_FUNCTION(int32_t) wxk_ListView_GetFocusedItem(wxk_Window* self) noexcept {
 
 WXK_FUNCTION(void) wxk_ListView_Focus(wxk_Window* self, int32_t index) noexcept {
 	wxk::Guard([&] { static_cast<wxListView*>(wxk::Unwrap(self))->Focus(static_cast<long>(index)); });
-}
-
-WXK_FUNCTION(int32_t) wxk_ListView_GetFirstSelected(wxk_Window* self) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListView*>(wxk::Unwrap(self))->GetFirstSelected()); });
 }
 

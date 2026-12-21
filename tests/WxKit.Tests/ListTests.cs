@@ -26,7 +26,7 @@ public class ListTests {
 		ListView list = new(frame);
 		list.InsertColumn(0, "Name");
 		list.InsertColumn(1, "Size", ListColumnAlignment.Right);
-		Assert.Equal(2, list.ColumnCount);
+		Assert.Equal(2, list.Columns.Count);
 		int first = list.InsertItem(0, "readme.md");
 		list.SetItem(first, 1, "4 KB");
 		list.InsertItem(1, "license");
@@ -34,7 +34,7 @@ public class ListTests {
 		Assert.Equal("4 KB", list.GetItemText(first, 1));
 		list.Select(1);
 		Assert.True(list.IsSelected(1));
-		Assert.Equal(1, list.FirstSelected);
+		Assert.Equal([1], list.SelectedIndices);
 		using (ListItem? size = list.GetItem(first, 1)) {
 			Assert.NotNull(size);
 			Assert.Equal("4 KB", size.Text);
@@ -43,12 +43,11 @@ public class ListTests {
 			Assert.NotNull(selected);
 			Assert.True(selected.State.HasFlag(ListItemState.Selected));
 		}
-		using (ListItem? heading = list.GetColumn(1)) {
-			Assert.NotNull(heading);
+		using (ListItem heading = list.Columns[1]) {
 			Assert.Equal("Size", heading.Text);
 		}
 		Assert.Null(list.GetItem(99));
-		Assert.Null(list.GetColumn(99));
+		Assert.Throws<ArgumentOutOfRangeException>(() => list.Columns[99]);
 		Assert.True(list.SetItemData(1, 42));
 		Assert.Equal(42, list.GetItemData(1));
 		Assert.Equal(1, list.FindItem(-1, 42));

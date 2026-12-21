@@ -40,9 +40,9 @@ public class FindAndFontTests {
 		Color teal = new(0, 128, 128);
 		Color plum = new(142, 69, 133);
 		using ColorData data = new() { Color = teal, ChooseFull = true };
-		data.SetCustomColor(3, plum);
+		data.CustomColors[3] = plum;
 		Assert.Equal(teal, data.Color);
-		Assert.Equal(plum, data.GetCustomColor(3));
+		Assert.Equal(plum, data.CustomColors[3]);
 		using ColorDialog dialog = new(frame, data);
 		using ColorData? given = dialog.ColorData;
 		Assert.NotNull(given);
