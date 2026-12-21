@@ -8,6 +8,14 @@ WXK_FUNCTION(wxk_Window*) wxk_TextCtrl_new(wxk_Window* parent, int32_t id, const
 	});
 }
 
+WXK_FUNCTION(uint8_t) wxk_TextCtrl_LoadFile(wxk_Window* self, const char16_t* fileName, size_t fileNameLength, int32_t fileType) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxTextCtrl*>(wxk::Unwrap(self))->LoadFile(wxk::FromUtf16(fileName, fileNameLength), static_cast<int>(fileType))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_TextCtrl_SaveFile(wxk_Window* self, const char16_t* fileName, size_t fileNameLength, int32_t fileType) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxTextCtrl*>(wxk::Unwrap(self))->SaveFile(wxk::FromUtf16(fileName, fileNameLength), static_cast<int>(fileType))) ? 1 : 0; });
+}
+
 WXK_FUNCTION(uint8_t) wxk_TextCtrl_SetMargins_Point(wxk_Window* self, wxk_Point point) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxTextEntry*>(static_cast<wxTextCtrl*>(wxk::Unwrap(self)))->SetMargins(wxk::FromPoint(point))) ? 1 : 0; });
 }
@@ -86,10 +94,6 @@ WXK_FUNCTION(int32_t) wxk_TextCtrl_HitTest(wxk_Window* self, wxk_Point point, in
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxTextCtrl*>(wxk::Unwrap(self))->HitTest(wxk::FromPoint(point), wxk::OutLong{position})); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_TextCtrl_LoadFile(wxk_Window* self, const char16_t* fileName, size_t fileNameLength, int32_t fileType) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxTextCtrl*>(wxk::Unwrap(self))->LoadFile(wxk::FromUtf16(fileName, fileNameLength), static_cast<int>(fileType))) ? 1 : 0; });
-}
-
 WXK_FUNCTION(void) wxk_TextCtrl_MarkDirty(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxTextCtrl*>(wxk::Unwrap(self))->MarkDirty(); });
 }
@@ -106,10 +110,6 @@ WXK_FUNCTION(wxk_Point) wxk_TextCtrl_PositionToCoords(wxk_Window* self, int32_t 
 	(void)position;
 	return wxk_Point{-1, -1};
 	#endif
-}
-
-WXK_FUNCTION(uint8_t) wxk_TextCtrl_SaveFile(wxk_Window* self, const char16_t* fileName, size_t fileNameLength, int32_t fileType) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxTextCtrl*>(wxk::Unwrap(self))->SaveFile(wxk::FromUtf16(fileName, fileNameLength), static_cast<int>(fileType))) ? 1 : 0; });
 }
 
 WXK_FUNCTION(void) wxk_TextCtrl_ShowPosition(wxk_Window* self, int32_t position) noexcept {

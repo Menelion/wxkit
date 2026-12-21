@@ -8,11 +8,10 @@ public class ImageStreamTests {
 		Image.AddPngHandler();
 		using Image original = Pattern();
 		using MemoryStream saved = new();
-		Assert.True(original.SaveFile(saved, BitmapType.Png));
+		original.Save(saved, BitmapType.Png);
 		Assert.Equal(PngSignature, saved.ToArray()[..8]);
 		saved.Position = 0;
-		using Image? loaded = Image.FromStream(saved);
-		Assert.NotNull(loaded);
+		using Image loaded = Image.FromStream(saved);
 		Assert.Equal(new Size(4, 3), loaded.Size);
 		Assert.Equal((byte)200, loaded.GetRgb(new Point(1, 2)).R);
 		Assert.Equal((byte)100, loaded.GetRgb(new Point(3, 0)).G);
@@ -24,9 +23,9 @@ public class ImageStreamTests {
 		Image.AddPngHandler();
 		using Image original = Pattern();
 		using MemoryStream saved = new();
-		Assert.True(original.SaveFile(saved, BitmapType.Png));
+		original.Save(saved, BitmapType.Png);
 		saved.Position = saved.Length + 1000;
-		Assert.Null(Image.FromStream(saved, BitmapType.Png));
+		Assert.Throws<IOException>(() => Image.FromStream(saved, BitmapType.Png));
 	});
 
 	// No test adds the TGA handler.
@@ -38,20 +37,20 @@ public class ImageStreamTests {
 			File.WriteAllBytes(kept, [1, 2, 3]);
 			string missing = Path.Combine(folder, "missing.tga");
 			using Image image = Pattern();
-			Assert.False(image.SaveFile(kept, BitmapType.Tga));
-			Assert.False(image.SaveFile(kept, "image/tga"));
-			Assert.False(image.SaveFile(missing, BitmapType.Tga));
-			Assert.False(image.SaveFile(missing, "image/tga"));
-			Assert.False(image.SaveFile(missing));
-			Assert.False(image.SaveFile(Path.Combine(folder, "unknown.extension")));
+			Assert.Throws<IOException>(() => image.Save(kept, BitmapType.Tga));
+			Assert.Throws<IOException>(() => image.Save(kept, "image/tga"));
+			Assert.Throws<IOException>(() => image.Save(missing, BitmapType.Tga));
+			Assert.Throws<IOException>(() => image.Save(missing, "image/tga"));
+			Assert.Throws<IOException>(() => image.Save(missing));
+			Assert.Throws<IOException>(() => image.Save(Path.Combine(folder, "unknown.extension")));
 			using Bitmap bitmap = new(image);
-			Assert.False(bitmap.SaveFile(kept, BitmapType.Tga));
-			Assert.False(bitmap.SaveFile(missing, BitmapType.Tga));
+			Assert.Throws<IOException>(() => bitmap.Save(kept, BitmapType.Tga));
+			Assert.Throws<IOException>(() => bitmap.Save(missing, BitmapType.Tga));
 			Assert.Equal([1, 2, 3], File.ReadAllBytes(kept));
 			Assert.False(File.Exists(missing));
 			string bmp = Path.Combine(folder, "saved.bmp");
-			Assert.True(bitmap.SaveFile(bmp, BitmapType.Bmp));
-			Assert.True(image.SaveFile(Path.Combine(folder, "by-extension.bmp")));
+			bitmap.Save(bmp, BitmapType.Bmp);
+			image.Save(Path.Combine(folder, "by-extension.bmp"));
 			Assert.Equal("BM"u8.ToArray(), File.ReadAllBytes(bmp)[..2]);
 		} finally {
 			Directory.Delete(folder, recursive: true);
@@ -67,10 +66,11 @@ public class ImageStreamTests {
 			string imageFile = Path.Combine(folder, "image.jpg");
 			using Image image = Pattern();
 			using Bitmap bitmap = new(image);
-			Assert.Equal(OperatingSystem.IsLinux(), bitmap.SaveFile(bitmapFile, BitmapType.Jpeg));
+			if (OperatingSystem.IsLinux()) bitmap.Save(bitmapFile, BitmapType.Jpeg);
+			else Assert.Throws<IOException>(() => bitmap.Save(bitmapFile, BitmapType.Jpeg));
 			Assert.Equal(OperatingSystem.IsLinux(), File.Exists(bitmapFile));
 			if (OperatingSystem.IsLinux()) Assert.Equal(new byte[] { 0xFF, 0xD8 }, File.ReadAllBytes(bitmapFile)[..2]);
-			Assert.False(image.SaveFile(imageFile, BitmapType.Jpeg));
+			Assert.Throws<IOException>(() => image.Save(imageFile, BitmapType.Jpeg));
 			Assert.False(File.Exists(imageFile));
 		} finally {
 			Directory.Delete(folder, recursive: true);
@@ -81,19 +81,18 @@ public class ImageStreamTests {
 	public Task SavesABmpWithoutAHandler() => Gui.Run(() => {
 		using Image original = Pattern();
 		using MemoryStream saved = new();
-		Assert.True(original.SaveFile(saved, BitmapType.Bmp));
+		original.Save(saved, BitmapType.Bmp);
 		Assert.Equal("BM"u8.ToArray(), saved.ToArray()[..2]);
 		saved.Position = 0;
-		using Image? loaded = Image.FromStream(saved, BitmapType.Bmp);
-		Assert.NotNull(loaded);
+		using Image loaded = Image.FromStream(saved, BitmapType.Bmp);
 		Assert.Equal((byte)200, loaded.GetRgb(new Point(1, 2)).R);
 	});
 
 	[Fact]
 	public Task SaysWhenDataIsNotAnImage() => Gui.Run(() => {
 		Image.AddPngHandler();
-		Assert.Null(Image.FromStream(new MemoryStream("not an image"u8.ToArray())));
-		Assert.Null(Image.FromStream(new MemoryStream()));
+		Assert.Throws<IOException>(() => Image.FromStream(new MemoryStream("not an image"u8.ToArray())));
+		Assert.Throws<IOException>(() => Image.FromStream(new MemoryStream()));
 	});
 
 	[Fact]
@@ -101,16 +100,14 @@ public class ImageStreamTests {
 		Image.AddPngHandler();
 		using Image original = Pattern();
 		using MemoryStream png = new();
-		original.SaveFile(png, BitmapType.Png);
+		original.Save(png, BitmapType.Png);
 		using MemoryStream prefixed = new();
 		prefixed.Write("junk"u8);
 		png.WriteTo(prefixed);
 		prefixed.Position = 4;
-		using Image? fromMemory = Image.FromStream(prefixed, BitmapType.Png);
-		Assert.NotNull(fromMemory);
+		using Image fromMemory = Image.FromStream(prefixed, BitmapType.Png);
 		using BufferedStream buffered = new(new MemoryStream(png.ToArray()));
-		using Image? fromStream = Image.FromStream(buffered);
-		Assert.NotNull(fromStream);
+		using Image fromStream = Image.FromStream(buffered);
 		Assert.Equal((byte)100, fromStream.GetRgb(new Point(3, 0)).G);
 	});
 
@@ -122,8 +119,48 @@ public class ImageStreamTests {
 		using Image? converted = bitmap.ConvertToImage();
 		Assert.NotNull(converted);
 		using MemoryStream png = new();
-		Assert.True(converted.SaveFile(png, BitmapType.Png));
+		converted.Save(png, BitmapType.Png);
 		Assert.Equal(PngSignature, png.ToArray()[..8]);
+	});
+
+	[Fact]
+	public Task SaysWhyAFileCantBeLoadedOrSaved() => Gui.WithFrame(frame => {
+		string folder = Directory.CreateTempSubdirectory("wxkit-files-").FullName;
+		try {
+			string missing = Path.Combine(folder, "missing.bmp");
+			Assert.Equal(missing, Assert.Throws<FileNotFoundException>(() => Image.FromFile(missing)).FileName);
+			Assert.Throws<FileNotFoundException>(() => Bitmap.FromFile(missing));
+			Assert.Throws<FileNotFoundException>(() => Icon.AllFromFile(missing));
+			string wrong = Path.Combine(folder, "wrong.bmp");
+			File.WriteAllText(wrong, "not an image");
+			IOException error = Assert.Throws<IOException>(() => Image.FromFile(wrong));
+			string opening = $"'{wrong}' could not be loaded. ";
+			Assert.StartsWith(opening, error.Message);
+			Assert.True(error.Message.Length > opening.Length);
+			using Image image = Pattern();
+			string nowhere = Path.Combine(folder, "nowhere", "saved.bmp");
+			Assert.Contains("nowhere", Assert.Throws<IOException>(() => image.Save(nowhere, BitmapType.Bmp)).Message);
+			TextCtrl text = new(frame, "hello", style: TextCtrlStyle.MultiLine);
+			Assert.Throws<IOException>(() => text.Save());
+			Assert.Throws<IOException>(() => text.Save(nowhere));
+			Assert.Throws<FileNotFoundException>(() => text.Load(missing));
+			string saved = Path.Combine(folder, "saved.txt");
+			text.Save(saved);
+			text.Value = "goodbye";
+			text.Load(saved);
+			Assert.Equal("hello", text.Value);
+			text.AppendText(" again");
+			text.Save();
+			Assert.Equal("hello again", File.ReadAllText(saved).TrimEnd());
+			StyledTextCtrl editor = new(frame);
+			editor.Load(saved);
+			Assert.StartsWith("hello again", editor.Value);
+			editor.Save(saved);
+			Assert.Throws<IOException>(() => editor.Save(nowhere));
+			Assert.Throws<FileNotFoundException>(() => editor.Load(missing));
+		} finally {
+			Directory.Delete(folder, recursive: true);
+		}
 	});
 
 	private static Image Pattern() {

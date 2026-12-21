@@ -281,7 +281,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_Bitmap_SaveFile")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte BitmapSaveFile(WxkObject* self, char* fileName, nuint fileNameLength, int type);
+	public static partial byte BitmapSaveFile(WxkObject* self, char* name, nuint nameLength, int type);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Bitmap_Rescale")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4421,15 +4421,15 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_Image_SaveFile_StringBitmapType")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ImageSaveFileStringBitmapType(WxkObject* self, char* fileName, nuint fileNameLength, int type);
+	public static partial byte ImageSaveFileStringBitmapType(WxkObject* self, char* name, nuint nameLength, int type);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Image_SaveFile_StringString")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ImageSaveFileStringString(WxkObject* self, char* fileName, nuint fileNameLength, char* mimeType, nuint mimeTypeLength);
+	public static partial byte ImageSaveFileStringString(WxkObject* self, char* name, nuint nameLength, char* mimeType, nuint mimeTypeLength);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Image_SaveFile_String")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ImageSaveFileString(WxkObject* self, char* fileName, nuint fileNameLength);
+	public static partial byte ImageSaveFileString(WxkObject* self, char* name, nuint nameLength);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Image_SetAlpha")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -8255,6 +8255,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int StyledTextCtrlStyleGetSizeFractional(WxkWindow* self, int style);
 
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SaveFile")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte StyledTextCtrlSaveFile(WxkWindow* self, char* fileName, nuint fileNameLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_LoadFile")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte StyledTextCtrlLoadFile(WxkWindow* self, char* fileName, nuint fileNameLength);
+
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetSelection")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlGetSelection(WxkWindow* self, long* from, long* to);
@@ -9863,14 +9871,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlSetHScrollBar(WxkWindow* self, WxkWindow* bar);
 
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SaveFile")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte StyledTextCtrlSaveFile(WxkWindow* self, char* fileName, nuint fileNameLength);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_LoadFile")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte StyledTextCtrlLoadFile(WxkWindow* self, char* fileName, nuint fileNameLength);
-
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_AnnotationClearLine")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlAnnotationClearLine(WxkWindow* self, int line);
@@ -11323,6 +11323,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* TextCtrlNew(WxkWindow* parent, int id, char* value, nuint valueLength, Point position, Size size, long style);
 
+	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_LoadFile")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte TextCtrlLoadFile(WxkWindow* self, char* fileName, nuint fileNameLength, int fileType);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_SaveFile")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte TextCtrlSaveFile(WxkWindow* self, char* fileName, nuint fileNameLength, int fileType);
+
 	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_SetMargins_Point")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte TextCtrlSetMarginsPoint(WxkWindow* self, Point point);
@@ -11375,10 +11383,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int TextCtrlHitTest(WxkWindow* self, Point point, long* position);
 
-	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_LoadFile")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte TextCtrlLoadFile(WxkWindow* self, char* fileName, nuint fileNameLength, int fileType);
-
 	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_MarkDirty")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void TextCtrlMarkDirty(WxkWindow* self);
@@ -11390,10 +11394,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_PositionToCoords")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial Point TextCtrlPositionToCoords(WxkWindow* self, int position);
-
-	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_SaveFile")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte TextCtrlSaveFile(WxkWindow* self, char* fileName, nuint fileNameLength, int fileType);
 
 	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_ShowPosition")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

@@ -1,7 +1,6 @@
 #include "shim.h"
 
 #include <wx/filefn.h>
-#include <wx/log.h>
 #include <wx/sound.h>
 
 #include <memory>
@@ -49,7 +48,6 @@ wxk_Object* Loaded(std::unique_ptr<wxSound> sound) {
 
 WXK_FUNCTION(wxk_Object*) wxk_Sound_FromFile(const char16_t* path, size_t pathLength) noexcept {
 	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* {
-		wxLogNull quiet;
 		wxString name = wxk::FromUtf16(path, pathLength);
 		// wxMSW only checks that there is a name.
 		if (!wxFileExists(name)) return nullptr;
@@ -59,7 +57,6 @@ WXK_FUNCTION(wxk_Object*) wxk_Sound_FromFile(const char16_t* path, size_t pathLe
 
 WXK_FUNCTION(wxk_Object*) wxk_Sound_FromData(const uint8_t* data, size_t length) noexcept {
 	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* {
-		wxLogNull quiet;
 #ifdef __WXMSW__
 		if (length == 0) return nullptr;
 		return wxk::Wrap(static_cast<wxObject*>(new DataSound(data, length)));

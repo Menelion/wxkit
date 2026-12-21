@@ -46,33 +46,38 @@ public unsafe partial class Bitmap {
 
 	/// <summary>
 	/// Saves the bitmap to a file in a format whose handler was added, such as with
-	/// <see cref="Image.AddPngHandler"/>, and returns whether it could. BMP needs no handler, and
-	/// on Linux, neither does a format GTK's gdk-pixbuf writes, such as PNG, JPEG, TIFF, or ICO,
-	/// which the bitmap is saved through first. Without either, the file isn't created, or changed
-	/// when it is there.
+	/// <see cref="Image.AddPngHandler"/>. BMP needs no handler, and on Linux, neither does a format
+	/// GTK's gdk-pixbuf writes, such as PNG, JPEG, TIFF, or ICO, which the bitmap is saved through
+	/// first. Without either, the file isn't created, or changed when it is there. Wraps SaveFile.
 	/// </summary>
-	public bool SaveFile(string fileName, BitmapType type) {
+	/// <exception cref="IOException">The file can't be written, or nothing can write the format.</exception>
+	public void Save(string fileName, BitmapType type) {
 		ArgumentNullException.ThrowIfNull(fileName);
 		WxkObject* native = Native;
-		if (WxKitNative.BitmapCanSave((int)type) == 0) return false;
-		using QuietLog quiet = QuietLog.Start();
-		fixed (char* text = fileName) return WxKitNative.BitmapSaveFile(native, text, NativeString.Length(fileName), (int)type) != 0;
+		if (WxKitNative.BitmapCanSave((int)type) == 0) throw Image.NoHandler(type.ToString());
+		using LogCapture log = LogCapture.Start();
+		byte saved;
+		fixed (char* text = fileName) saved = WxKitNative.BitmapSaveFile(native, text, NativeString.Length(fileName), (int)type);
+		if (saved == 0) throw log.NotSaved(fileName);
 	}
 
 	/// <summary>
-	/// Loads a bitmap from a file, and returns null if it could not, such as when the file is
-	/// missing, is not an image, or is in a format whose handler was not added.
+	/// Loads a bitmap from a file in a format whose handler was added, such as with
+	/// <see cref="Image.AddPngHandler"/>, or one the platform reads itself. Wraps LoadFile.
 	/// </summary>
 	/// <param name="fileName">The file's path.</param>
 	/// <param name="type">The format, or null for the platform's default, which finds most from the file.</param>
-	public static Bitmap? FromFile(string fileName, BitmapType? type = null) {
+	/// <exception cref="FileNotFoundException">The file isn't there.</exception>
+	/// <exception cref="IOException">The file can't be read, isn't an image, or is in a format whose handler was not added.</exception>
+	public static Bitmap FromFile(string fileName, BitmapType? type = null) {
 		ArgumentNullException.ThrowIfNull(fileName);
 		Application.VerifyAccess();
+		using LogCapture log = LogCapture.Start();
 		Bitmap bitmap;
-		using (QuietLog.Start()) fixed (char* characters = fileName) bitmap = new(WxKitNative.BitmapNewStringBitmapType(characters, (nuint)fileName.Length, (int)(type ?? default), (byte)(type is null ? 0 : 1)));
+		fixed (char* characters = fileName) bitmap = new(WxKitNative.BitmapNewStringBitmapType(characters, (nuint)fileName.Length, (int)(type ?? default), (byte)(type is null ? 0 : 1)));
 		if (bitmap.IsOk) return bitmap;
 		bitmap.Dispose();
-		return null;
+		throw log.NotLoaded(fileName);
 	}
 
 	private static Bitmap Create(Size size, double scale, int depth, bool logical) {

@@ -626,8 +626,13 @@ WXK_FUNCTION(void) wxk_Image_SetAlphaData(wxk_Object* image, const uint8_t* alph
 WXK_FUNCTION(uint8_t) wxk_Image_LoadData(wxk_Object* image, const uint8_t* data, size_t length, int32_t type, int32_t index) WXK_NOEXCEPT;
 // Free with wxk_Bytes_Free. Null when the image can't be saved in the format.
 WXK_FUNCTION(uint8_t*) wxk_Image_SaveData(wxk_Object* image, int32_t type, size_t* size) WXK_NOEXCEPT;
-// Returns whether logging was on.
-WXK_FUNCTION(uint8_t) wxk_Log_Enable(uint8_t enable) WXK_NOEXCEPT;
+
+// Keeps the errors and warnings wxWidgets logs, rather than showing them, until it is deleted.
+typedef struct wxk_LogCapture wxk_LogCapture;
+WXK_FUNCTION(wxk_LogCapture*) wxk_LogCapture_New(void) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_String*) wxk_LogCapture_GetText(const wxk_LogCapture* capture) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_LogCapture_Delete(wxk_LogCapture* capture) WXK_NOEXCEPT;
+
 // The bitmap keeps the handle. Null when it has none.
 WXK_FUNCTION(void*) wxk_Bitmap_GetHandle(wxk_Object* bitmap) WXK_NOEXCEPT;
 // The icon keeps the handle.

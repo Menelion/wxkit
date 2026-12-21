@@ -9,6 +9,7 @@ internal static class StyledText {
 			.ParameterRange("DeleteRange", "start", "lengthDelete", isLength: true)
 			.ParameterRange("IndicatorFillRange", "start", "lengthFill", isLength: true)
 			.ParameterRange("IndicatorClearRange", "start", "lengthClear", isLength: true)
+			.Internal("LoadFile", "SaveFile")
 			.Summary("IsRangeWord", "Whether a range is a word.");
 		tweaks.ConstantEnum("StyledTextLexer", "wxSTC_LEX_");
 		control.ParameterEnum("GetLexer", "return", "StyledTextLexer").ParameterEnum("SetLexer", "lexer", "StyledTextLexer");

@@ -109,6 +109,7 @@ set(WXK_SOURCES
 	src/tree.cpp
 	src/secretstore.cpp
 	src/xrc.cpp
+	src/logcapture.cpp
 	src/handlers/png.cpp
 	src/handlers/jpeg.cpp
 	src/handlers/tiff.cpp

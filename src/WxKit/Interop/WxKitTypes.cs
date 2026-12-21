@@ -162,6 +162,9 @@ internal struct WxkDataViewModel;
 /// <summary>The wxDataViewItemArray a model fills with an item's children.</summary>
 internal struct WxkDataViewItems;
 
+/// <summary>What wxWidgets logs while it's kept, as the shim's wxk::LogCapture.</summary>
+internal struct WxkLogCapture;
+
 /// <summary>The wxDataViewItemAttr a model fills in with a cell's look.</summary>
 internal struct WxkDataViewItemAttr;
 

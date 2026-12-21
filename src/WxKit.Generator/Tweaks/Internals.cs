@@ -174,8 +174,6 @@ internal static class Internals {
 		tweaks.Class("wxFileDialog").ParameterName("AddShortcut", "flags", "placement");
 		tweaks.EnumMember("FileDialogShortcut", "Default", 0, "Where the platform puts it, which is after the others", "0, which wxWidgets takes as wxFD_SHORTCUT_BOTTOM");
 		tweaks.Class("wxScrolledWindow").Internal("SetScrollbars");
-		tweaks.Class("wxBitmap").ParameterName("SaveFile", "name", "fileName");
-		tweaks.Class("wxImage").ParameterName("SaveFile", "name", "fileName");
 		tweaks.Class("wxFont").ParameterName("Scaled", "x", "factor");
 		tweaks.Class("wxBitmapComboBox").OptionalItems();
 		tweaks.Class("wxNumberEntryDialog").IntIndexes();
@@ -241,10 +239,10 @@ internal static class Internals {
 			.IgnoreOverload("DrawArc", "xStart", "wxCoord")
 			.Internal("Blit", "StretchBlit", "CalcBoundingBox", "DrawSpline");
 		tweaks.Class("wxImage").Internal("Paste");
-		// SaveFile is hand-written so that a format without a handler leaves the file alone.
+		// Loading and saving are hand-written, to throw what wxWidgets logs, and so that a format without a handler leaves the file alone.
 		tweaks.Class("wxBitmap").InternalEmptyConstructor().InternalOverload("wxBitmap", "name", "const wxString &").Internal("LoadFile", "SaveFile");
 		tweaks.Class("wxBitmap").Internal("CopyFromIcon", "MakeDisabled", "Rescale");
-		tweaks.Class("wxImage").InternalEmptyConstructor().InternalOverload("wxImage", "name", "const wxString &").Internal("LoadFile", "SaveFile");
+		tweaks.Class("wxImage").InternalEmptyConstructor().InternalOverload("wxImage", "name", "const wxString &").Internal("LoadFile", "SaveFile").Summary("GetType", "The format the image was loaded from, or last saved in.");
 		tweaks.Class("wxIcon").InternalEmptyConstructor().InternalOverload("wxIcon", "name", "const wxString &").Internal("LoadFile", "CopyFromBitmap");
 		tweaks.Class("wxCursor").InternalEmptyConstructor().InternalOverload("wxCursor", "hotSpotX", "int").InternalOverload("wxCursor", "name", "const wxString &");
 		tweaks.Class("wxPrintout").Internal("SetLogicalOrigin", "OffsetLogicalOrigin");

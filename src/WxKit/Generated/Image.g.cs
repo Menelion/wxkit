@@ -58,7 +58,7 @@ public unsafe partial class Image : NativeObject {
 	/// <summary>Returns the size of the image in pixels.</summary>
 	public Size Size => WxKitNative.ImageGetSize(Native);
 
-	/// <summary>Gets the type of image found by LoadFile() or specified with SaveFile().</summary>
+	/// <summary>The format the image was loaded from, or last saved in.</summary>
 	public BitmapType Type {
 		get => (BitmapType)WxKitNative.ImageGetType(Native);
 		set => WxKitNative.ImageSetType(Native, (int)value);

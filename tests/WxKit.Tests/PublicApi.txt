@@ -452,7 +452,6 @@ class WxKit.Bitmap : NativeObject
     Size Size { get; }
     bool HasAlpha { get; set; }
     bool IsOk { get; }
-    bool SaveFile(string fileName, BitmapType type)
     double LogicalHeight { get; }
     double LogicalWidth { get; }
     double ScaleFactor { get; set; }
@@ -463,12 +462,13 @@ class WxKit.Bitmap : NativeObject
     int Width { get; }
     nint NativeHandle { get; }
     static Bitmap FromDipSize(Size size, double scale, int depth = -1)
+    static Bitmap FromFile(string fileName, BitmapType? type = null)
     static Bitmap FromLogicalSize(Size size, double scale, int depth = -1)
-    static Bitmap? FromFile(string fileName, BitmapType? type = null)
     static Bitmap? FromIcon(Icon icon)
     void MakeDisabled()
     void Rescale(Size size)
     void ResetAlpha()
+    void Save(string fileName, BitmapType type)
 class WxKit.BitmapButton : Button
     BitmapButton(Window parent, Bitmap bitmap, int id = -1, Point? position = null, Size? size = null, BitmapButtonStyle style = BitmapButtonStyle.None)
     BitmapButtonStyle Style { get; set; }
@@ -1081,7 +1081,7 @@ class WxKit.Cursor : NativeObject
     Cursor(StockCursor cursorId)
     Point HotSpot { get; }
     bool IsOk { get; }
-    static Cursor? FromFile(string fileName, BitmapType? type = null, Point hotSpot = default)
+    static Cursor FromFile(string fileName, BitmapType? type = null, Point hotSpot = default)
 abstract class WxKit.CustomValidator : Validator
     protected CustomValidator()
     protected virtual bool OnTransferFromWindow(Window window)
@@ -2869,7 +2869,7 @@ class WxKit.Icon : NativeObject
     nint NativeHandle { get; }
     static IReadOnlyList<Icon> AllFromFile(string fileName, BitmapType? type = null)
     static Icon FromBitmap(Bitmap bitmap)
-    static Icon? FromFile(string fileName, BitmapType? type = null, Size? desiredSize = null)
+    static Icon FromFile(string fileName, BitmapType? type = null, Size? desiredSize = null)
 class WxKit.IdleEventArgs : NativeEventArgs
     bool IsMoreRequested { get; set; }
     static IdleMode Mode { get; set; }
@@ -2908,10 +2908,6 @@ class WxKit.Image : NativeObject
     bool HasOption(string name)
     bool IsOk { get; }
     bool IsTransparent(Point pixel)
-    bool SaveFile(Stream stream, BitmapType type)
-    bool SaveFile(string fileName)
-    bool SaveFile(string fileName, BitmapType type)
-    bool SaveFile(string fileName, string mimeType)
     bool SetMaskFromImage(Image mask, Color color)
     byte GetAlpha(Point pixel)
     byte[] GetRgbData()
@@ -2919,9 +2915,9 @@ class WxKit.Image : NativeObject
     int GetOptionInt(string name)
     int Height { get; }
     int Width { get; }
-    static Image? FromFile(string fileName, BitmapType type = BitmapType.Any, int index = -1)
-    static Image? FromFile(string fileName, string mimeType, int index = -1)
-    static Image? FromStream(Stream stream, BitmapType type = BitmapType.Any, int index = -1)
+    static Image FromFile(string fileName, BitmapType type = BitmapType.Any, int index = -1)
+    static Image FromFile(string fileName, string mimeType, int index = -1)
+    static Image FromStream(Stream stream, BitmapType type = BitmapType.Any, int index = -1)
     static ImageLoadFlags DefaultLoadFlags { get; set; }
     static bool CanRead(string fileName)
     static int GetImageCount(string fileName, BitmapType type = BitmapType.Any)
@@ -2950,6 +2946,10 @@ class WxKit.Image : NativeObject
     void Rescale(Size size, ImageResizeQuality quality = ImageResizeQuality.Normal)
     void Resize(Size size, Point position, Color? border = null)
     void RotateHue(double angle)
+    void Save(Stream stream, BitmapType type)
+    void Save(string fileName)
+    void Save(string fileName, BitmapType type)
+    void Save(string fileName, string mimeType)
     void SetAlpha(Point pixel, byte alpha)
     void SetAlphaData(ReadOnlySpan<byte> alpha)
     void SetOption(string name, int value)
@@ -4927,8 +4927,8 @@ class WxKit.Slider : Control
     WantsChars = 262144
 class WxKit.Sound : NativeObject
     bool Play(SoundFlags flags = SoundFlags.Async)
-    static Sound? FromFile(string fileName)
-    static Sound? FromStream(Stream stream)
+    static Sound FromFile(string fileName)
+    static Sound FromStream(Stream stream)
     static bool IsPlaying { get; }
     static void Stop()
 [Flags] enum WxKit.SoundFlags : int
@@ -7901,14 +7901,12 @@ class WxKit.StyledTextCtrl : Control
     bool IsSelectionEmpty { get; }
     bool IsSelectionRectangle { get; }
     bool LastKeyDownProcessed { get; set; }
-    bool LoadFile(string fileName)
     bool MouseDownCaptures { get; set; }
     bool MouseSelectionRectangularSwitch { get; set; }
     bool MouseWheelCaptures { get; set; }
     bool MoveExtendsSelection { get; }
     bool MultipleSelection { get; set; }
     bool PasteConvertEndings { get; set; }
-    bool SaveFile(string fileName)
     bool ScrollWidthTracking { get; set; }
     bool SelectionEolFilled { get; set; }
     bool StyleGetBold(int style)
@@ -8271,6 +8269,7 @@ class WxKit.StyledTextCtrl : Control
     void LineUpRectExtend()
     void LinesJoin()
     void LinesSplit(int pixelWidth)
+    void Load(string fileName)
     void LoadLexerLibrary(string path)
     void LowerCase()
     void MarginSetStyle(int line, int style)
@@ -8318,6 +8317,7 @@ class WxKit.StyledTextCtrl : Control
     void RgbaImageSetScale(int scalePercent)
     void RgbaImageSetWidth(int width)
     void RotateSelection()
+    void Save(string fileName)
     void ScrollRange(int secondary, int primary)
     void ScrollToColumn(int column)
     void ScrollToEnd()
@@ -9054,8 +9054,6 @@ class WxKit.TextCtrl : Control
     bool IsMultiLine { get; }
     bool IsRtfSupported { get; }
     bool IsSingleLine { get; }
-    bool LoadFile(string fileName, TextFileType fileType = TextFileType.Any)
-    bool SaveFile(string fileName = "", TextFileType fileType = TextFileType.Any)
     bool SetDefaultStyle(TextStyle style)
     bool SetDefaultTabInterval(double millimeters)
     bool SetMargins(int left, int top = -1)
@@ -9088,6 +9086,7 @@ class WxKit.TextCtrl : Control
     void DiscardEdits()
     void EmptyUndoBuffer()
     void ForceUpper()
+    void Load(string fileName, TextFileType fileType = TextFileType.Any)
     void MarkDirty()
     void OsxDisableAllSmartSubstitutions()
     void OsxEnableAutomaticDashSubstitution(bool enable)
@@ -9097,6 +9096,7 @@ class WxKit.TextCtrl : Control
     void Redo()
     void Remove(Range range)
     void Replace(Range range, string value)
+    void Save(string? fileName = null, TextFileType fileType = TextFileType.Any)
     void Select(Range range)
     void SelectAll()
     void SelectNone()

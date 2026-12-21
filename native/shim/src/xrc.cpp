@@ -1,7 +1,8 @@
 #include "shim.h"
 
+#include "logcapture.h"
+
 #include <memory>
-#include <vector>
 
 #include <wx/mstream.h>
 #include <wx/xml/xml.h>
@@ -20,50 +21,13 @@ wxXmlResource* Resources() {
 	return resources;
 }
 
-class LogCapture final : public wxLog {
-public:
-	LogCapture() : previous(wxLog::SetActiveTarget(this)) {}
-	LogCapture(const LogCapture&) = delete;
-	LogCapture& operator=(const LogCapture&) = delete;
-	~LogCapture() override { wxLog::SetActiveTarget(previous); }
-
-	wxString Text() const {
-		wxString text;
-		for (const Record& record : records) {
-			if (!text.empty()) text << '\n';
-			text << record.message;
-		}
-		return text;
-	}
-
-	void Replay() {
-		wxLog::SetActiveTarget(previous);
-		for (const Record& record : records) wxLog::OnLog(record.level, record.message, record.info);
-		records.clear();
-		wxLog::SetActiveTarget(this);
-	}
-
-protected:
-	void DoLogRecord(wxLogLevel level, const wxString& message, const wxLogRecordInfo& info) override { records.push_back({level, message, info}); }
-
-private:
-	struct Record {
-		wxLogLevel level;
-		wxString message;
-		wxLogRecordInfo info;
-	};
-
-	wxLog* previous;
-	std::vector<Record> records;
-};
-
 } // namespace
 
 WXK_FUNCTION(uint8_t) wxk_XmlResource_Load(const char16_t* name, size_t nameLength, const uint8_t* xml, size_t xmlLength, wxk_String** error) noexcept {
 	*error = nullptr;
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t {
 		wxXmlResource* resources = Resources();
-		LogCapture log;
+		wxk::LogCapture log;
 		wxMemoryInputStream stream(xml, xmlLength);
 		auto document = std::make_unique<wxXmlDocument>();
 		const wxString key = wxk::FromUtf16(name, nameLength);
@@ -84,7 +48,7 @@ WXK_FUNCTION(wxk_Object*) wxk_XmlResource_LoadObject(wxk_Window* parent, const c
 	*error = nullptr;
 	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* {
 		wxWindow* const parentWindow = parent == nullptr ? nullptr : wxk::Unwrap(parent);
-		LogCapture log;
+		wxk::LogCapture log;
 		wxObject* const object = Resources()->LoadObject(parentWindow, wxk::FromUtf16(name, nameLength), wxEmptyString);
 		// wxWidgets can log mistakes yet still make the object, so its log is passed on.
 		if (object != nullptr) log.Replay();

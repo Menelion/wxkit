@@ -3,7 +3,6 @@
 #include <cstring>
 #include <wx/bitmap.h>
 #include <wx/image.h>
-#include <wx/log.h>
 #include <wx/mstream.h>
 
 #ifdef __WXGTK__
@@ -46,7 +45,6 @@ bool CanSaveThroughPixbuf(wxBitmapType type) {
 
 WXK_FUNCTION(uint8_t) wxk_Image_LoadData(wxk_Object* image, const uint8_t* data, size_t length, int32_t type, int32_t index) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t {
-		wxLogNull quiet;
 		wxMemoryInputStream stream(data, length);
 		return static_cast<wxImage*>(wxk::Unwrap(image))->LoadFile(stream, static_cast<wxBitmapType>(type), index) ? 1 : 0;
 	});
@@ -55,15 +53,10 @@ WXK_FUNCTION(uint8_t) wxk_Image_LoadData(wxk_Object* image, const uint8_t* data,
 WXK_FUNCTION(uint8_t*) wxk_Image_SaveData(wxk_Object* image, int32_t type, size_t* size) noexcept {
 	*size = 0;
 	return wxk::Guard<uint8_t*>(nullptr, [&]() -> uint8_t* {
-		wxLogNull quiet;
 		wxMemoryOutputStream stream;
 		if (!static_cast<wxImage*>(wxk::Unwrap(image))->SaveFile(stream, static_cast<wxBitmapType>(type))) return nullptr;
 		return wxk::CopyBytes(stream.GetOutputStreamBuffer()->GetBufferStart(), stream.GetSize(), size);
 	});
-}
-
-WXK_FUNCTION(uint8_t) wxk_Log_Enable(uint8_t enable) noexcept {
-	return wxk::Guard<uint8_t>(1, [&]() -> uint8_t { return wxLog::EnableLogging(enable != 0) ? 1 : 0; });
 }
 
 namespace {

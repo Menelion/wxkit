@@ -52,11 +52,11 @@ public class IconBundleTests {
 		try {
 			Assert.Equal([new Size(16, 16), new Size(32, 32)], Icon.AllFromFile(path).Select(static icon => icon.Size));
 			File.WriteAllText(path, "Not an icon.");
-			Assert.Empty(Icon.AllFromFile(path));
+			Assert.Throws<IOException>(() => Icon.AllFromFile(path));
 		} finally {
 			File.Delete(path);
 		}
-		Assert.Empty(Icon.AllFromFile(path));
+		Assert.Throws<FileNotFoundException>(() => Icon.AllFromFile(path));
 	});
 
 	[Fact]

@@ -199,14 +199,6 @@ public unsafe partial class TextCtrl : Control {
 		return (TextCtrlHitTestResult)returned;
 	}
 
-	/// <summary>Loads and displays the named file, if it exists.</summary>
-	public bool LoadFile(string fileName, TextFileType fileType = TextFileType.Any) {
-		ArgumentNullException.ThrowIfNull(fileName);
-		fixed (char* fileNameText = fileName) {
-			return WxKitNative.TextCtrlLoadFile(Native, fileNameText, NativeString.Length(fileName), (int)fileType) != 0;
-		}
-	}
-
 	/// <summary>Mark text as modified (dirty).</summary>
 	public void MarkDirty() => WxKitNative.TextCtrlMarkDirty(Native);
 
@@ -246,14 +238,6 @@ public unsafe partial class TextCtrl : Control {
 		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
 		fixed (char* valueText = value) {
 			WxKitNative.TextCtrlReplace(Native, rangeStart, rangeEnd, valueText, NativeString.Length(value));
-		}
-	}
-
-	/// <summary>Saves the contents of the control in a text file.</summary>
-	public bool SaveFile(string fileName = "", TextFileType fileType = TextFileType.Any) {
-		ArgumentNullException.ThrowIfNull(fileName);
-		fixed (char* fileNameText = fileName) {
-			return WxKitNative.TextCtrlSaveFile(Native, fileNameText, NativeString.Length(fileName), (int)fileType) != 0;
 		}
 	}
 

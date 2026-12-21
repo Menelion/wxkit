@@ -1931,14 +1931,6 @@ public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Split the lines in the target into lines that are less wide than pixelWidth where possible.</summary>
 	public void LinesSplit(int pixelWidth) => WxKitNative.StyledTextCtrlLinesSplit(Native, pixelWidth);
 
-	/// <summary>Load the contents of filename into the editor.</summary>
-	public bool LoadFile(string fileName) {
-		ArgumentNullException.ThrowIfNull(fileName);
-		fixed (char* fileNameText = fileName) {
-			return WxKitNative.StyledTextCtrlLoadFile(Native, fileNameText, NativeString.Length(fileName)) != 0;
-		}
-	}
-
 	/// <summary>Load a lexer library (dll / so).</summary>
 	public void LoadLexerLibrary(string path) {
 		ArgumentNullException.ThrowIfNull(path);
@@ -2187,14 +2179,6 @@ public unsafe partial class StyledTextCtrl : Control {
 
 	/// <summary>Set the main selection to the next selection.</summary>
 	public void RotateSelection() => WxKitNative.StyledTextCtrlRotateSelection(Native);
-
-	/// <summary>Write the contents of the editor to filename.</summary>
-	public bool SaveFile(string fileName) {
-		ArgumentNullException.ThrowIfNull(fileName);
-		fixed (char* fileNameText = fileName) {
-			return WxKitNative.StyledTextCtrlSaveFile(Native, fileNameText, NativeString.Length(fileName)) != 0;
-		}
-	}
 
 	/// <summary>Scroll the argument positions and the range between them into view giving priority to the primary position then the secondary position.</summary>
 	public void ScrollRange(int secondary, int primary) => WxKitNative.StyledTextCtrlScrollRange(Native, secondary, primary);

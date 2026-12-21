@@ -157,14 +157,14 @@ public class DrawingTests {
 	});
 
 	[Fact]
-	public Task MakesIconsAndCursorsThatAreUsableOrNull() => Gui.Run(() => {
+	public Task MakesIconsAndCursorsThatAreUsableOrThrows() => Gui.Run(() => {
 		using Bitmap bitmap = new(16, 16);
 		using Icon icon = Icon.FromBitmap(bitmap);
 		Assert.True(icon.IsOk);
 		Assert.Equal(new Size(16, 16), icon.Size);
 		string missing = Path.Combine(Path.GetTempPath(), $"wxkit-{Guid.NewGuid():N}.ico");
-		Assert.Null(Icon.FromFile(missing));
-		Assert.Null(Cursor.FromFile(missing));
+		Assert.Throws<FileNotFoundException>(() => Icon.FromFile(missing));
+		Assert.Throws<FileNotFoundException>(() => Cursor.FromFile(missing));
 		using Cursor arrow = new(StockCursor.Arrow);
 		Assert.True(arrow.IsOk);
 	});

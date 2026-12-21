@@ -850,9 +850,17 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte* ImageSaveData(WxkObject* image, int type, nuint* size);
 
-	[LibraryImport(Library, EntryPoint = "wxk_Log_Enable")]
+	[LibraryImport(Library, EntryPoint = "wxk_LogCapture_New")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte LogEnable(byte enable);
+	public static partial WxkLogCapture* LogCaptureNew();
+
+	[LibraryImport(Library, EntryPoint = "wxk_LogCapture_GetText")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkString* LogCaptureGetText(WxkLogCapture* capture);
+
+	[LibraryImport(Library, EntryPoint = "wxk_LogCapture_Delete")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void LogCaptureDelete(WxkLogCapture* capture);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Bitmap_GetHandle")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
