@@ -19,7 +19,9 @@ wxStyledTextCtrl* Editor(wxk_Window* window) {
 }
 
 void SendText(wxk_Window* window, int message, const char16_t* text, size_t length) {
-	const wxScopedCharBuffer bytes = wxk::FromUtf16(text, length).utf8_str();
+	// The string owns the buffer utf8_str gives.
+	const wxString string = wxk::FromUtf16(text, length);
+	const wxScopedCharBuffer bytes = string.utf8_str();
 	Editor(window)->SendMsg(message, bytes.length(), reinterpret_cast<wxIntPtr>(bytes.data()));
 }
 

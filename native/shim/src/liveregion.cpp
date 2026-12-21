@@ -197,7 +197,9 @@ WXK_FUNCTION(uint8_t) wxk_LiveRegion_Announce(wxk_Window* window, const char16_t
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t {
 		void* accessible = Accessible(window);
 		if (accessible == nullptr) return 0;
-		wxScopedCharBuffer text = wxk::FromUtf16(message, messageLength).utf8_str();
+		// The string owns the buffer utf8_str gives.
+		const wxString string = wxk::FromUtf16(message, messageLength);
+		const wxScopedCharBuffer text = string.utf8_str();
 		std::size_t type = TypeOf(accessible);
 		if (g_signal_lookup("notification", type) != 0) {
 			g_signal_emit_by_name(accessible, "notification", text.data(), priority >= 2 ? AtkLiveAssertive : AtkLivePolite);

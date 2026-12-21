@@ -3,7 +3,8 @@ namespace WxKit.Tests;
 public class SelectionTests {
 	[Fact]
 	public Task KeepsAPageWhenAHandlerCancels() => Gui.WithFrame(frame => {
-		Notebook book = new(frame);
+		// wxGTK's Notebook only goes back to the page before a canceled change at the next user event.
+		Choicebook book = new(frame);
 		foreach (string title in (string[])["One", "Two", "Three"]) book.AddPage(new Panel(book), title);
 		bool cancel = true;
 		List<(int, int)> asked = [], changed = [];
