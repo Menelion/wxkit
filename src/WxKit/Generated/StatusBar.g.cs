@@ -34,6 +34,9 @@ public unsafe partial class StatusBar : Control {
 		WxKitNative.StatusBarAddFieldControl(Native, field, (WxkWindow*)window.Native);
 	}
 
+	/// <summary>Returns the size and position of a field's internal bounding rectangle.</summary>
+	public Rect? GetFieldRect(int field) => WxKitNative.StatusBarGetFieldRect(Native, field) is { Width: not int.MinValue } and Rect found ? found : null;
+
 	/// <summary>Returns the style of the n-th field.</summary>
 	public StatusBarFieldStyle GetStatusStyle(int field) => (StatusBarFieldStyle)WxKitNative.StatusBarGetStatusStyle(Native, field);
 
@@ -71,14 +74,6 @@ public unsafe partial class StatusBar : Control {
 		int[] widthsValues = [.. widths];
 		fixed (int* widthsPointer = widthsValues) {
 			WxKitNative.StatusBarSetStatusWidths(Native, widthsPointer, (nuint)widthsValues.Length);
-		}
-	}
-
-	/// <summary>Returns the size and position of a field's internal bounding rectangle.</summary>
-	public bool TryGetFieldRect(int field, out Rect rect) {
-		rect = default;
-		fixed (Rect* rectPointer = &rect) {
-			return WxKitNative.StatusBarGetFieldRect(Native, field, rectPointer) != 0;
 		}
 	}
 

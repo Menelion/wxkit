@@ -177,10 +177,6 @@ WXK_FUNCTION(void) wxk_DC_DestroyClippingRegion(wxk_Object* self) noexcept {
 	wxk::Guard([&] { static_cast<wxDC*>(wxk::Unwrap(self))->DestroyClippingRegion(); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_DC_GetClippingBox(wxk_Object* self, wxk_Rect* rect) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxDC*>(wxk::Unwrap(self))->GetClippingBox(wxk::OutValue<wxRect, wxk_Rect, wxk::ToRect>{rect})) ? 1 : 0; });
-}
-
 WXK_FUNCTION(void) wxk_DC_SetClippingRegion_PointSize(wxk_Object* self, wxk_Point point, wxk_Size size) noexcept {
 	wxk::Guard([&] { static_cast<wxDC*>(wxk::Unwrap(self))->SetClippingRegion(wxk::FromPoint(point), wxk::FromSize(size)); });
 }
@@ -303,6 +299,10 @@ WXK_FUNCTION(void) wxk_DC_SetMapMode(wxk_Object* self, int32_t mode) noexcept {
 
 WXK_FUNCTION(uint8_t) wxk_DC_AreAutomaticBoundingBoxUpdatesEnabled(wxk_Object* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxDC*>(wxk::Unwrap(self))->AreAutomaticBoundingBoxUpdatesEnabled()) ? 1 : 0; });
+}
+
+WXK_FUNCTION(wxk_Rect) wxk_DC_GetClippingBox(wxk_Object* self) noexcept {
+	return wxk::Guard<wxk_Rect>(wxk_Rect{0, 0, INT32_MIN, 0}, [&]() -> wxk_Rect { return [&] { wxRect filled; return static_cast<wxDC*>(wxk::Unwrap(self))->GetClippingBox(filled) ? wxk::ToRect(filled) : wxk_Rect{0, 0, INT32_MIN, 0}; }(); });
 }
 
 WXK_FUNCTION(wxk_Colour) wxk_DC_GetTextBackground(wxk_Object* self) noexcept {

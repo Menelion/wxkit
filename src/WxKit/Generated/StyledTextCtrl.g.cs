@@ -1543,14 +1543,6 @@ public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Find the position of a column on a line taking into account tabs and multi-byte characters.</summary>
 	public int FindColumn(int line, int column) => WxKitNative.StyledTextCtrlFindColumn(Native, line, column);
 
-	/// <summary>Find some text in the document.</summary>
-	public int FindText(int minPosition, int maxPosition, string text, StyledTextFindFlags flags = StyledTextFindFlags.None) {
-		ArgumentNullException.ThrowIfNull(text);
-		fixed (char* textText = text) {
-			return WxKitNative.StyledTextCtrlFindText(Native, minPosition, maxPosition, textText, NativeString.Length(text), (int)flags);
-		}
-	}
-
 	/// <summary>Expand or contract all fold headers.</summary>
 	public void FoldAll(StyledTextFoldAction action) => WxKitNative.StyledTextCtrlFoldAll(Native, (int)action);
 
@@ -1737,14 +1729,6 @@ public unsafe partial class StyledTextCtrl : Control {
 
 	/// <summary>Draw the selection either highlighted or in normal (non-highlighted) style.</summary>
 	public void HideSelection(bool hide) => WxKitNative.StyledTextCtrlHideSelection(Native, hide ? (byte)1 : (byte)0);
-
-	/// <summary>Finds the position of the character at the specified point.</summary>
-	public TextCtrlHitTestResult HitTest(Point point, out int position) {
-		long positionWide = 0;
-		var returned = WxKitNative.StyledTextCtrlHitTest(Native, point, &positionWide);
-		position = checked((int)positionWide);
-		return (TextCtrlHitTestResult)returned;
-	}
 
 	/// <summary>Move caret to first position on line.</summary>
 	public void Home() => WxKitNative.StyledTextCtrlHome(Native);

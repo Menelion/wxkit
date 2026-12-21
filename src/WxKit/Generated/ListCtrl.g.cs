@@ -309,6 +309,9 @@ public unsafe partial class ListCtrl : Control {
 	/// <summary>Returns the item's font.</summary>
 	public Font? GetItemFont(int item) => global::WxKit.Font.Take(WxKitNative.ListCtrlGetItemFont(Native, item));
 
+	/// <summary>Returns the rectangle representing the item's size and position, in physical coordinates.</summary>
+	public Rect? GetItemRect(int item, ListRect code = ListRect.Bounds) => WxKitNative.ListCtrlGetItemRect(Native, item, (int)code) is { Width: not int.MinValue } and Rect found ? found : null;
+
 	/// <summary>Gets the item state.</summary>
 	public ListItemState GetItemState(int item, ListItemState stateMask) => (ListItemState)WxKitNative.ListCtrlGetItemState(Native, item, (long)stateMask);
 
@@ -320,6 +323,9 @@ public unsafe partial class ListCtrl : Control {
 
 	/// <summary>Searches for an item with the given geometry or state, starting from item but excluding the item itself.</summary>
 	public int GetNextItem(int item, ListNextItem geometry = ListNextItem.All, ListItemState state = ListItemState.None) => WxKitNative.ListCtrlGetNextItem(Native, item, (int)geometry, (int)state);
+
+	/// <summary>Returns the rectangle representing the size and position, in physical coordinates, of the given subitem, i.e. the part of the row item in the column subItem.</summary>
+	public Rect? GetSubItemRect(int item, int subItem, ListRect code = ListRect.Bounds) => WxKitNative.ListCtrlGetSubItemRect(Native, item, subItem, (int)code) is { Width: not int.MinValue } and Rect found ? found : null;
 
 	/// <summary>Returns the new value to use for sort indicator after clicking a column.</summary>
 	public bool GetUpdatedAscendingSortIndicator(int column) => WxKitNative.ListCtrlGetUpdatedAscendingSortIndicator(Native, column) != 0;
@@ -466,22 +472,6 @@ public unsafe partial class ListCtrl : Control {
 
 	/// <summary>Show the sort indicator of a specific column in a specific direction.</summary>
 	public void ShowSortIndicator(int column, bool ascending = true) => WxKitNative.ListCtrlShowSortIndicator(Native, column, ascending ? (byte)1 : (byte)0);
-
-	/// <summary>Returns the rectangle representing the item's size and position, in physical coordinates.</summary>
-	public bool TryGetItemRect(int item, out Rect rect, ListRect code = ListRect.Bounds) {
-		rect = default;
-		fixed (Rect* rectPointer = &rect) {
-			return WxKitNative.ListCtrlGetItemRect(Native, item, rectPointer, (int)code) != 0;
-		}
-	}
-
-	/// <summary>Returns the rectangle representing the size and position, in physical coordinates, of the given subitem, i.e. the part of the row item in the column subItem.</summary>
-	public bool TryGetSubItemRect(int item, int subItem, out Rect rect, ListRect code = ListRect.Bounds) {
-		rect = default;
-		fixed (Rect* rectPointer = &rect) {
-			return WxKitNative.ListCtrlGetSubItemRect(Native, item, subItem, rectPointer, (int)code) != 0;
-		}
-	}
 
 	/// <summary>Override this function in the derived class for a control with wxLC_VIRTUAL and wxLC_REPORT styles in order to specify the image index for the given line and column.</summary>
 	protected virtual int? OnGetItemColumnImage(int item, int column) => WxKitNative.ListCtrlBaseOnGetItemColumnImage(Native, item, column) is >= 0 and int found ? found : null;

@@ -81,7 +81,7 @@ public class GraphicsContextTests {
 		using GraphicsContext gc = GraphicsContext.CreateForMeasuring();
 		using Font font = new(12, FontFamily.Default, FontStyle.Normal, FontWeight.Normal);
 		gc.SetFont(font, Red);
-		Size2D size = gc.GetTextExtent("Hello", out double descent, out _);
+		(Size2D size, double descent, _) = gc.GetTextMetrics("Hello");
 		Assert.True(size.Width > 0 && size.Height > 0);
 		Assert.True(descent >= 0 && descent < size.Height);
 		double[] widths = gc.GetPartialTextExtents("Hello");

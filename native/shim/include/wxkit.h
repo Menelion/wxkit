@@ -486,6 +486,8 @@ WXK_FUNCTION(void) wxk_TextCtrl_GetProofCheck(wxk_Window* control, uint8_t* spel
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_CopyText(wxk_Window* control, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_ChangeInsertion(wxk_Window* control, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
+// Returns where the match starts, or -1 for none.
+WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_FindRange(wxk_Window* control, int32_t minPosition, int32_t maxPosition, const char16_t* text, size_t textLength, int32_t flags, int32_t* end) WXK_NOEXCEPT;
 // The bytes of UTF-8 in the line's margin text, or its annotation.
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetLineTextLength(wxk_Window* control, uint8_t margin, int32_t line) WXK_NOEXCEPT;
 // Reads or writes one style for each of those bytes.

@@ -7,7 +7,7 @@ internal static class Controls {
 		// Spell checking needs gspell on Linux, which WxKit leaves out.
 		tweaks.Class("wxTextCtrl", text => text.Event("EVT_TEXT", "TextChanged").Ignore("EnableProofCheck", "GetProofCheckOptions").IgnoreEvent("EVT_TEXT_URL"));
 		tweaks.Enum("wxTextCtrlFileType", "TextFileType");
-		tweaks.Class("wxTextCtrl").Internal("LoadFile", "SaveFile", "PositionToCoords").ParameterEnum("LoadFile", "fileType", "wxTextCtrlFileType").ParameterEnum("SaveFile", "fileType", "wxTextCtrlFileType");
+		tweaks.Class("wxTextCtrl").Internal("LoadFile", "SaveFile", "PositionToCoords", "HitTest").ParameterEnum("LoadFile", "fileType", "wxTextCtrlFileType").ParameterEnum("SaveFile", "fileType", "wxTextCtrlFileType");
 		foreach (string entry in (string[])["wxTextCtrl", "wxComboBox", "wxSearchCtrl", "wxStyledTextCtrl"]) {
 			tweaks.Class(entry)
 				.Rename("SetSelection", "Select")
@@ -87,8 +87,7 @@ internal static class Controls {
 		tweaks.Class("wxStatusBar", bar => bar
 			.ParameterName("SetStatusWidths", "widths_field", "widths")
 			.ParameterEnum("GetStatusStyle", "return", "StatusBarFieldStyle")
-			.Internal("SetStatusStyles")
-			.Rename("GetFieldRect", "TryGetFieldRect"));
+			.Internal("SetStatusStyles"));
 		tweaks.Class("wxPickerBase", picker => picker.Ignore("CreateBase"));
 		tweaks.Class("wxColourPickerCtrl", picker => picker
 			.StylesPrefixed("CLRP")

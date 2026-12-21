@@ -1105,6 +1105,7 @@ class WxKit.DC : NativeObject
     Point ToDip(Point point)
     RasterOperationMode LogicalFunction { get; set; }
     Rect BoundingBox { get; }
+    Rect? ClippingBox { get; }
     Size DeviceToLogicalRel(Size dimension)
     Size FromDip(Size size)
     Size GetMultiLineTextExtent(string text)
@@ -1125,7 +1126,6 @@ class WxKit.DC : NativeObject
     bool IsBackgroundTransparent { get; set; }
     bool IsOk { get; }
     bool StretchBlit(Rect destination, DC source, Rect sourceRect, RasterOperationMode logicalFunction = RasterOperationMode.Copy, bool useMask = false, Point? sourceMask = null)
-    bool TryGetClippingBox(out Rect rect)
     double ContentScaleFactor { get; }
     int CharHeight { get; }
     int CharWidth { get; }
@@ -2632,8 +2632,8 @@ class WxKit.GraphicsContext : GraphicsObject
     Size ToDip(Size size)
     Size2D Dpi { get; }
     Size2D GetTextExtent(string text)
-    Size2D GetTextExtent(string text, out double descent, out double externalLeading)
     Size2D Size { get; }
+    TextMetrics GetTextMetrics(string text)
     Window? Window { get; }
     bool IsOffsetEnabled { get; }
     bool ShouldOffset()
@@ -3373,6 +3373,8 @@ class WxKit.ListCtrl : Control
     ListItem? GetItem(int item, int column = 0)
     ListItemState GetItemState(int item, ListItemState stateMask)
     Rect ViewRect { get; }
+    Rect? GetItemRect(int item, ListRect code = ListRect.Bounds)
+    Rect? GetSubItemRect(int item, int subItem, ListRect code = ListRect.Bounds)
     Size ItemSpacing { get; }
     TextCtrl? EditControl { get; }
     TextCtrl? EditLabel(int item)
@@ -3385,8 +3387,6 @@ class WxKit.ListCtrl : Control
     bool IsItemChecked(int item)
     bool IsVirtual { get; }
     bool IsVisible(int item)
-    bool TryGetItemRect(int item, out Rect rect, ListRect code = ListRect.Bounds)
-    bool TryGetSubItemRect(int item, int subItem, out Rect rect, ListRect code = ListRect.Bounds)
     event EventHandler<ListEventArgs>? AllItemsDeleted
     event EventHandler<ListEventArgs>? CacheHintRequested
     event EventHandler<ListEventArgs>? ColumnClick
@@ -5281,11 +5281,11 @@ class WxKit.StaticText : Control
     WantsChars = 262144
     Wrap = 2
 class WxKit.StatusBar : Control
+    Rect? GetFieldRect(int field)
     Size Borders { get; }
     StatusBar(Window parent, int id = -1, StatusBarStyle style = StatusBarStyle.Default)
     StatusBarFieldStyle GetStatusStyle(int field)
     StatusBarStyle Style { get; set; }
-    bool TryGetFieldRect(int field, out Rect rect)
     int FieldCount { get; set; }
     int GetStatusWidth(int field)
     string GetStatusText(int field = 0)
@@ -7805,6 +7805,7 @@ class WxKit.StyledTextCtrl : Control
     Font? StyleGetFont(int style)
     FontWeight StyleGetWeight(int style)
     Point PointFromPosition(int position)
+    Range? FindText(int minPosition, int maxPosition, string text, StyledTextFindFlags flags = StyledTextFindFlags.None)
     StyledTextAccessibility Accessibility { get; set; }
     StyledTextAnnotationVisible AnnotationVisible { get; set; }
     StyledTextAutoCompleteOrder AutoCompOrder { get; set; }
@@ -7857,7 +7858,7 @@ class WxKit.StyledTextCtrl : Control
     StyledTextWrapMode WrapMode { get; set; }
     StyledTextWrapVisualFlags WrapVisualFlags { get; set; }
     StyledTextWrapVisualLocation WrapVisualFlagsLocation { get; set; }
-    TextCtrlHitTestResult HitTest(Point point, out int position)
+    TextHit HitTest(Point point)
     TimeSpan CaretPeriod { get; set; }
     TimeSpan MouseDwellTime { get; set; }
     bool AdditionalCaretsBlink { get; set; }
@@ -7996,7 +7997,6 @@ class WxKit.StyledTextCtrl : Control
     int ExtraAscent { get; set; }
     int ExtraDescent { get; set; }
     int FindColumn(int line, int column)
-    int FindText(int minPosition, int maxPosition, string text, StyledTextFindFlags flags = StyledTextFindFlags.None)
     int FirstVisibleLine { get; set; }
     int FormatRange(bool doDraw, Range range, DC draw, DC target, Rect renderRect, Rect pageRect)
     int GapPosition { get; }
@@ -9028,8 +9028,8 @@ class WxKit.TextCtrl : Control
     Point? PositionToCoords(int position)
     Size Margins { get; set; }
     TextCtrl(Window parent, string value = "", int id = -1, Point? position = null, Size? size = null, TextCtrlStyle style = TextCtrlStyle.None)
-    TextCtrlHitTestResult HitTest(Point point, out int position)
     TextCtrlStyle Style { get; set; }
+    TextHit HitTest(Point point)
     TextProofOptions? ProofCheck { get; set; }
     TextStyle DefaultStyle { get; }
     TextStyle? GetStyle(int position)
@@ -9155,6 +9155,29 @@ enum WxKit.TextFileType : int
     Any = 0
     Plain = 1
     Rtf = 2
+readonly record struct WxKit.TextHit : IEquatable<TextHit>
+    TextCtrlHitTestResult Result { get; init; }
+    TextHit(TextCtrlHitTestResult Result, int Position)
+    bool Equals(TextHit other)
+    int Position { get; init; }
+    override bool Equals(object obj)
+    override int GetHashCode()
+    override string ToString()
+    static bool op_Equality(TextHit left, TextHit right)
+    static bool op_Inequality(TextHit left, TextHit right)
+    void Deconstruct(out TextCtrlHitTestResult Result, out int Position)
+readonly record struct WxKit.TextMetrics : IEquatable<TextMetrics>
+    Size2D Size { get; init; }
+    TextMetrics(Size2D Size, double Descent, double ExternalLeading)
+    bool Equals(TextMetrics other)
+    double Descent { get; init; }
+    double ExternalLeading { get; init; }
+    override bool Equals(object obj)
+    override int GetHashCode()
+    override string ToString()
+    static bool op_Equality(TextMetrics left, TextMetrics right)
+    static bool op_Inequality(TextMetrics left, TextMetrics right)
+    void Deconstruct(out Size2D Size, out double Descent, out double ExternalLeading)
 sealed record WxKit.TextProofOptions : IEquatable<TextProofOptions>
     TextProofOptions()
     bool Equals(TextProofOptions? other)
@@ -9445,6 +9468,7 @@ class WxKit.TreeCtrl : Control
     Font? GetItemFont(TreeItemId item)
     IReadOnlyList<TreeItemId> GetChildren(TreeItemId item)
     IReadOnlyList<TreeItemId> Selections { get; }
+    Rect? GetBoundingRect(TreeItemId item, bool textOnly = false)
     TextCtrl? EditControl { get; }
     TextCtrl? EditLabel(TreeItemId item)
     TreeCtrl(Window parent, int id = -1, Point? position = null, Size? size = null, TreeCtrlStyle? style = null)
@@ -9473,7 +9497,6 @@ class WxKit.TreeCtrl : Control
     bool IsVisible(TreeItemId item)
     bool ItemHasChildren(TreeItemId item)
     bool QuickBestSize { get; set; }
-    bool TryGetBoundingRect(TreeItemId item, out Rect rect, bool textOnly = false)
     event EventHandler<TreeEventArgs>? ItemActivated
     event EventHandler<TreeEventArgs>? ItemCollapsed
     event EventHandler<TreeEventArgs>? ItemCollapsing

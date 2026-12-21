@@ -40,6 +40,10 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_GetSelection(wxk_Window* self, int64_t* fr
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->GetSelection(wxk::OutLong{from}, wxk::OutLong{to}); });
 }
 
+WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_HitTest(wxk_Window* self, wxk_Point point, int64_t* position) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->HitTest(wxk::FromPoint(point), wxk::OutLong{position})); });
+}
+
 WXK_FUNCTION(void) wxk_StyledTextCtrl_AddText(wxk_Window* self, const char16_t* text, size_t textLength) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->AddText(wxk::FromUtf16(text, textLength)); });
 }
@@ -90,10 +94,6 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_ReleaseAllExtendedStyles(wxk_Window* self)
 
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_AllocateExtendedStyles(wxk_Window* self, int32_t numberStyles) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->AllocateExtendedStyles(static_cast<int>(numberStyles))); });
-}
-
-WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_FindText(wxk_Window* self, int32_t minPosition, int32_t maxPosition, const char16_t* text, size_t textLength, int32_t flags) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->FindText(static_cast<int>(minPosition), static_cast<int>(maxPosition), wxk::FromUtf16(text, textLength), static_cast<int>(flags))); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_SetTargetRange(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) noexcept {
@@ -1702,10 +1702,6 @@ WXK_FUNCTION(uint8_t) wxk_StyledTextCtrl_PositionToXY(wxk_Window* self, int32_t 
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_ShowPosition(wxk_Window* self, int32_t position) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->ShowPosition(static_cast<long>(position)); });
-}
-
-WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_HitTest(wxk_Window* self, wxk_Point point, int64_t* position) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->HitTest(wxk::FromPoint(point), wxk::OutLong{position})); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_SetMirrorCtrl(wxk_Window* self, wxk_Window* mirrorCtrl) noexcept {

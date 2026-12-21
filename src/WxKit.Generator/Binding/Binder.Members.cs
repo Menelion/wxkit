@@ -226,6 +226,11 @@ internal sealed partial class Binder {
 			Skip(owner, member, "WxKit only returns a list the function fills, when it fills one with no default and returns nothing else");
 			return null;
 		}
+		if (!isConstructor && returns is BoolConversion && parameters.FindIndex(static parameter => parameter.Conversion is RectOutConversion) is >= 0 and int rect) {
+			returns = FilledRectConversion.Instance;
+			parameters.RemoveAt(rect);
+			filled.Add((rect, "filled"));
+		}
 		if (!isConstructor && returns is VoidConversion && parameters.Count == 2 && parameters.All(static parameter => parameter.Conversion == OutConversion.Int) && (parameters[0].CppName, parameters[1].CppName) is ("w", "h") or ("width", "height") or ("xUnit", "yUnit")) {
 			bool byReference = member.Parameters[0].Type.Contains('&', StringComparison.Ordinal);
 			returns = FilledSizeConversion.Instance;

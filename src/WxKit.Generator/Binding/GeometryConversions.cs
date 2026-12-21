@@ -120,6 +120,25 @@ internal sealed class RectOutConversion : Conversion {
 	private static string Pointer(string name) => name.TrimStart('@') + "Pointer";
 }
 
+/// <summary>A rectangle a function fills when it returns true, which is null when it returns false.</summary>
+internal sealed class FilledRectConversion : Conversion {
+	public static FilledRectConversion Instance { get; } = new();
+
+	public override string Suffix => "Rect";
+
+	public override string CReturnType => "wxk_Rect";
+
+	public override string Fallback => "wxk_Rect{0, 0, INT32_MIN, 0}";
+
+	public override string InteropReturnType => "Rect";
+
+	public override string FromCpp(string expression) => $"[&] {{ wxRect filled; return {expression} ? wxk::ToRect(filled) : {Fallback}; }}()";
+
+	public override string ManagedType(bool nullable) => "Rect?";
+
+	public override string ManagedReturn(string expression) => $"{expression} is {{ Width: not int.MinValue }} and Rect found ? found : null";
+}
+
 internal sealed class FilledSizeConversion : Conversion {
 	public static FilledSizeConversion Instance { get; } = new();
 

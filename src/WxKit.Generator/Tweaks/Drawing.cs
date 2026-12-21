@@ -32,7 +32,6 @@ internal static class Drawing {
 			.InheritUnboundBases()
 			.Internal("GetBackgroundMode", "SetBackgroundMode", "GetAsBitmap")
 			.Property("AreAutomaticBoundingBoxUpdatesEnabled", "AreAutomaticBoundingBoxUpdatesEnabled")
-			.Rename("GetClippingBox", "TryGetClippingBox")
 			// The DC would own the context, which is for wxGCDC, which isn't bound.
 			.Ignore("SetGraphicsContext"));
 		foreach (string graphics in (string[])["wxGraphicsObject", "wxGraphicsPen", "wxGraphicsBrush", "wxGraphicsFont", "wxGraphicsBitmap", "wxGraphicsPath", "wxGraphicsMatrix"]) {

@@ -12,8 +12,8 @@ WXK_FUNCTION(void) wxk_StatusBar_SetStatusStyles(wxk_Window* self, const int32_t
 	wxk::Guard([&] { static_cast<wxStatusBar*>(wxk::Unwrap(self))->SetStatusStyles(static_cast<int>(stylesCount), styles); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_StatusBar_GetFieldRect(wxk_Window* self, int32_t field, wxk_Rect* rect) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxStatusBar*>(wxk::Unwrap(self))->GetFieldRect(static_cast<int>(field), wxk::OutValue<wxRect, wxk_Rect, wxk::ToRect>{rect})) ? 1 : 0; });
+WXK_FUNCTION(wxk_Rect) wxk_StatusBar_GetFieldRect(wxk_Window* self, int32_t field) noexcept {
+	return wxk::Guard<wxk_Rect>(wxk_Rect{0, 0, INT32_MIN, 0}, [&]() -> wxk_Rect { return [&] { wxRect filled; return static_cast<wxStatusBar*>(wxk::Unwrap(self))->GetFieldRect(static_cast<int>(field), filled) ? wxk::ToRect(filled) : wxk_Rect{0, 0, INT32_MIN, 0}; }(); });
 }
 
 WXK_FUNCTION(wxk_String*) wxk_StatusBar_GetStatusText(wxk_Window* self, int32_t field) noexcept {

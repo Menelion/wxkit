@@ -243,6 +243,9 @@ public unsafe partial class TreeCtrl : Control {
 	/// <summary>Expands the given item and all its children recursively.</summary>
 	public void ExpandAllChildren(TreeItemId item) => WxKitNative.TreeCtrlExpandAllChildren(Native, item.Value);
 
+	/// <summary>Retrieves the rectangle bounding the item.</summary>
+	public Rect? GetBoundingRect(TreeItemId item, bool textOnly = false) => WxKitNative.TreeCtrlGetBoundingRect(Native, item.Value, textOnly ? (byte)1 : (byte)0) is { Width: not int.MinValue } and Rect found ? found : null;
+
 	/// <summary>Returns the number of items in the branch.</summary>
 	public int GetChildrenCount(TreeItemId item, bool recursively = true) => checked((int)WxKitNative.TreeCtrlGetChildrenCount(Native, item.Value, recursively ? (byte)1 : (byte)0));
 
@@ -394,14 +397,6 @@ public unsafe partial class TreeCtrl : Control {
 
 	/// <summary>Toggles the given item between selected and unselected states.</summary>
 	public void ToggleItemSelection(TreeItemId item) => WxKitNative.TreeCtrlToggleItemSelection(Native, item.Value);
-
-	/// <summary>Retrieves the rectangle bounding the item.</summary>
-	public bool TryGetBoundingRect(TreeItemId item, out Rect rect, bool textOnly = false) {
-		rect = default;
-		fixed (Rect* rectPointer = &rect) {
-			return WxKitNative.TreeCtrlGetBoundingRect(Native, item.Value, rectPointer, textOnly ? (byte)1 : (byte)0) != 0;
-		}
-	}
 
 	/// <summary>Removes the selection from the currently selected item (if any).</summary>
 	public void Unselect() => WxKitNative.TreeCtrlUnselect(Native);

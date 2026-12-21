@@ -191,14 +191,6 @@ public unsafe partial class TextCtrl : Control {
 		}
 	}
 
-	/// <summary>Finds the position of the character at the specified point.</summary>
-	public TextCtrlHitTestResult HitTest(Point point, out int position) {
-		long positionWide = 0;
-		var returned = WxKitNative.TextCtrlHitTest(Native, point, &positionWide);
-		position = checked((int)positionWide);
-		return (TextCtrlHitTestResult)returned;
-	}
-
 	/// <summary>Mark text as modified (dirty).</summary>
 	public void MarkDirty() => WxKitNative.TextCtrlMarkDirty(Native);
 

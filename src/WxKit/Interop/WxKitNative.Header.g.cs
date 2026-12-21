@@ -574,6 +574,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlChangeInsertion(WxkWindow* control, char* text, nuint textLength);
 
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_FindRange")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int StyledTextCtrlFindRange(WxkWindow* control, int minPosition, int maxPosition, char* text, nuint textLength, int flags, int* end);
+
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetLineTextLength")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int StyledTextCtrlGetLineTextLength(WxkWindow* control, byte margin, int line);

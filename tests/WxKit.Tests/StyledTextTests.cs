@@ -103,7 +103,9 @@ public class StyledTextTests {
 		Assert.Equal(StyledTextWrapMode.Word, editor.WrapMode);
 		editor.SearchFlags = StyledTextFindFlags.WholeWord | StyledTextFindFlags.MatchCase;
 		Assert.Equal(StyledTextFindFlags.WholeWord | StyledTextFindFlags.MatchCase, editor.SearchFlags);
-		Assert.Equal(8, editor.FindText(1, editor.LastPosition, "one", StyledTextFindFlags.WholeWord));
+		Assert.Equal(8..11, editor.FindText(1, editor.LastPosition, "one", StyledTextFindFlags.WholeWord));
+		Assert.Equal(4..7, editor.FindText(0, editor.LastPosition, "t[a-z]+", StyledTextFindFlags.Regex));
+		Assert.Null(editor.FindText(0, editor.LastPosition, "four"));
 		editor.MarkerDefine(1, StyledTextMarkerSymbol.Arrow);
 		Assert.Equal(StyledTextMarkerSymbol.Arrow, editor.GetMarkerSymbolDefined(1));
 		editor.CmdKeyAssign((StyledTextKey)'Q', StyledTextKeyModifiers.Control, StyledTextCommand.LineDelete);

@@ -1555,10 +1555,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void DCDestroyClippingRegion(WxkObject* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_DC_GetClippingBox")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte DCGetClippingBox(WxkObject* self, Rect* rect);
-
 	[LibraryImport(Library, EntryPoint = "wxk_DC_SetClippingRegion_PointSize")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void DCSetClippingRegionPointSize(WxkObject* self, Point point, Size size);
@@ -1682,6 +1678,10 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_DC_AreAutomaticBoundingBoxUpdatesEnabled")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte DCAreAutomaticBoundingBoxUpdatesEnabled(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_DC_GetClippingBox")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial Rect DCGetClippingBox(WxkObject* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DC_GetTextBackground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4989,7 +4989,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_GetItemRect")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListCtrlGetItemRect(WxkWindow* self, int item, Rect* rect, int code);
+	public static partial Rect ListCtrlGetItemRect(WxkWindow* self, int item, int code);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_GetItemState")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -5009,7 +5009,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_GetSubItemRect")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListCtrlGetSubItemRect(WxkWindow* self, int item, int subItem, Rect* rect, int code);
+	public static partial Rect ListCtrlGetSubItemRect(WxkWindow* self, int item, int subItem, int code);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_InsertColumn_IntListItem")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -8129,7 +8129,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_StatusBar_GetFieldRect")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte StatusBarGetFieldRect(WxkWindow* self, int field, Rect* rect);
+	public static partial Rect StatusBarGetFieldRect(WxkWindow* self, int field);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StatusBar_GetStatusText")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -8259,6 +8259,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlGetSelection(WxkWindow* self, long* from, long* to);
 
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_HitTest")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int StyledTextCtrlHitTest(WxkWindow* self, Point point, long* position);
+
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_AddText")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlAddText(WxkWindow* self, char* text, nuint textLength);
@@ -8310,10 +8314,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_AllocateExtendedStyles")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int StyledTextCtrlAllocateExtendedStyles(WxkWindow* self, int numberStyles);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_FindText")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int StyledTextCtrlFindText(WxkWindow* self, int minPosition, int maxPosition, char* text, nuint textLength, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetTargetRange")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -9923,10 +9923,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlShowPosition(WxkWindow* self, int position);
 
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_HitTest")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int StyledTextCtrlHitTest(WxkWindow* self, Point point, long* position);
-
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetMirrorCtrl")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlSetMirrorCtrl(WxkWindow* self, WxkWindow* mirrorCtrl);
@@ -11315,6 +11311,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* TextCtrlNew(WxkWindow* parent, int id, char* value, nuint valueLength, Point position, Size size, long style);
 
+	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_HitTest")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int TextCtrlHitTest(WxkWindow* self, Point point, long* position);
+
 	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_LoadFile")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte TextCtrlLoadFile(WxkWindow* self, char* fileName, nuint fileNameLength, int fileType);
@@ -11374,10 +11374,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_GetLineText")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* TextCtrlGetLineText(WxkWindow* self, int lineNumber);
-
-	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_HitTest")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int TextCtrlHitTest(WxkWindow* self, Point point, long* position);
 
 	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_MarkDirty")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -12165,7 +12161,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_TreeCtrl_GetBoundingRect")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte TreeCtrlGetBoundingRect(WxkWindow* self, nint item, Rect* rect, byte textOnly);
+	public static partial Rect TreeCtrlGetBoundingRect(WxkWindow* self, nint item, byte textOnly);
 
 	[LibraryImport(Library, EntryPoint = "wxk_TreeCtrl_GetChildrenCount")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

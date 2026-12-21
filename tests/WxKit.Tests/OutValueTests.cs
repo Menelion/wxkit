@@ -8,8 +8,7 @@ public class OutValueTests {
 		bar.SetStatusStyles([StatusBarFieldStyle.Normal, StatusBarFieldStyle.Flat, StatusBarFieldStyle.Sunken]);
 		Assert.Equal(StatusBarFieldStyle.Flat, bar.GetStatusStyle(1));
 		Assert.Equal(3, bar.FieldCount);
-		Assert.True(bar.TryGetFieldRect(1, out Rect field));
-		Assert.True(field.Width >= 0);
+		Assert.True(bar.GetFieldRect(1)!.Value.Width >= 0);
 		Assert.Throws<ArgumentNullException>(() => frame.SetStatusWidths(null!));
 	});
 
@@ -19,8 +18,7 @@ public class OutValueTests {
 		list.InsertColumn(0, "Name");
 		list.InsertItem(0, "readme.md");
 		frame.Show();
-		Assert.True(list.TryGetItemRect(0, out Rect item));
-		Assert.True(item.Height > 0);
+		Assert.True(list.GetItemRect(0)!.Value.Height > 0);
 	});
 
 	[Fact]

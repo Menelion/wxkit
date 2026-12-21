@@ -41,8 +41,6 @@ internal static class Lists {
 			.ParameterEnum("SetSingleStyle", "style", "ListCtrlStyle")
 			.Director("OnGetItemText", "OnGetItemImage", "OnGetItemColumnImage", "OnGetItemIsChecked")
 			.Ignore("SetItemPtrData")
-			.Rename("GetItemRect", "TryGetItemRect")
-			.Rename("GetSubItemRect", "TryGetSubItemRect")
 			.Rename("GetColumnOrder", "GetColumnPosition")
 			.Rename("GetColumnIndexFromOrder", "GetColumnAtPosition"));
 		tweaks.Class("wxListView");
@@ -61,8 +59,7 @@ internal static class Lists {
 			.Director("OnCompareItems")
 			.DirectorClassInfo()
 			.Ignore("SetItemData", "OnCompareItems", "GetFirstChild", "GetNextChild")
-			.ParameterName("GetSelections", "selection", "selections")
-			.Rename("GetBoundingRect", "TryGetBoundingRect"));
+			.ParameterName("GetSelections", "selection", "selections"));
 		tweaks.Class("wxTreeEvent").IgnoreEvent("EVT_TREE_GET_INFO", "EVT_TREE_SET_INFO");
 		tweaks.Enum("wxDataViewColumnFlags", "DataViewColumnFlags", isFlags: true);
 		tweaks.Class("wxDataViewColumn", column => column

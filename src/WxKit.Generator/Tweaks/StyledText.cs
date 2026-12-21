@@ -42,8 +42,9 @@ internal static class StyledText {
 		control.ParameterEnum("SetPrintColourMode", "mode", "StyledTextPrintColorMode").ParameterEnum("GetPrintColourMode", "return", "StyledTextPrintColorMode");
 		tweaks.ConstantEnum("StyledTextFoldFlags", "wxSTC_FOLDFLAG_", isFlags: true);
 		control.ParameterEnum("SetFoldFlags", "flags", "StyledTextFoldFlags");
+		control.Ignore("FindText").Internal("HitTest");
 		tweaks.ConstantEnum("StyledTextFindFlags", "wxSTC_FIND_", isFlags: true);
-		control.ParameterEnum("SetSearchFlags", "searchFlags", "StyledTextFindFlags").ParameterEnum("GetSearchFlags", "return", "StyledTextFindFlags").ParameterEnum("FindText", "flags", "StyledTextFindFlags").ParameterEnum("SearchNext", "searchFlags", "StyledTextFindFlags").ParameterEnum("SearchPrev", "searchFlags", "StyledTextFindFlags");
+		control.ParameterEnum("SetSearchFlags", "searchFlags", "StyledTextFindFlags").ParameterEnum("GetSearchFlags", "return", "StyledTextFindFlags").ParameterEnum("SearchNext", "searchFlags", "StyledTextFindFlags").ParameterEnum("SearchPrev", "searchFlags", "StyledTextFindFlags");
 		tweaks.ConstantEnum("StyledTextStatus", "wxSTC_STATUS_");
 		control.ParameterEnum("SetStatus", "status", "StyledTextStatus").ParameterEnum("GetStatus", "return", "StyledTextStatus");
 		tweaks.ConstantEnum("StyledTextFontQuality", "wxSTC_EFF_QUALITY_", excludePrefixes: ["wxSTC_EFF_QUALITY_MASK"]);

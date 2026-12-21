@@ -25,6 +25,10 @@ void SendText(wxk_Window* window, int message, const char16_t* text, size_t leng
 
 } // namespace
 
+WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_FindRange(wxk_Window* control, int32_t minPosition, int32_t maxPosition, const char16_t* text, size_t textLength, int32_t flags, int32_t* end) noexcept {
+	return wxk::Guard<int32_t>(-1, [&] { return Editor(control)->FindText(minPosition, maxPosition, wxk::FromUtf16(text, textLength), flags, end); });
+}
+
 WXK_FUNCTION(void) wxk_StyledTextCtrl_CopyText(wxk_Window* control, const char16_t* text, size_t textLength) noexcept {
 	wxk::Guard([&] { SendText(control, CopyTextMessage, text, textLength); });
 }

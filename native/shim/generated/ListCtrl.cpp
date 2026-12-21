@@ -207,8 +207,8 @@ WXK_FUNCTION(wxk_Object*) wxk_ListCtrl_GetItemFont(wxk_Window* self, int32_t ite
 	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxFont>(static_cast<wxListCtrl*>(wxk::Unwrap(self))->GetItemFont(static_cast<long>(item))); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_GetItemRect(wxk_Window* self, int32_t item, wxk_Rect* rect, int32_t code) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->GetItemRect(static_cast<long>(item), wxk::OutValue<wxRect, wxk_Rect, wxk::ToRect>{rect}, static_cast<int>(code))) ? 1 : 0; });
+WXK_FUNCTION(wxk_Rect) wxk_ListCtrl_GetItemRect(wxk_Window* self, int32_t item, int32_t code) noexcept {
+	return wxk::Guard<wxk_Rect>(wxk_Rect{0, 0, INT32_MIN, 0}, [&]() -> wxk_Rect { return [&] { wxRect filled; return static_cast<wxListCtrl*>(wxk::Unwrap(self))->GetItemRect(static_cast<long>(item), filled, static_cast<int>(code)) ? wxk::ToRect(filled) : wxk_Rect{0, 0, INT32_MIN, 0}; }(); });
 }
 
 WXK_FUNCTION(int32_t) wxk_ListCtrl_GetItemState(wxk_Window* self, int32_t item, int64_t stateMask) noexcept {
@@ -227,8 +227,8 @@ WXK_FUNCTION(int32_t) wxk_ListCtrl_GetNextItem(wxk_Window* self, int32_t item, i
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListCtrl*>(wxk::Unwrap(self))->GetNextItem(static_cast<long>(item), static_cast<int>(geometry), static_cast<int>(state))); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_GetSubItemRect(wxk_Window* self, int32_t item, int32_t subItem, wxk_Rect* rect, int32_t code) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->GetSubItemRect(static_cast<long>(item), static_cast<long>(subItem), wxk::OutValue<wxRect, wxk_Rect, wxk::ToRect>{rect}, static_cast<int>(code))) ? 1 : 0; });
+WXK_FUNCTION(wxk_Rect) wxk_ListCtrl_GetSubItemRect(wxk_Window* self, int32_t item, int32_t subItem, int32_t code) noexcept {
+	return wxk::Guard<wxk_Rect>(wxk_Rect{0, 0, INT32_MIN, 0}, [&]() -> wxk_Rect { return [&] { wxRect filled; return static_cast<wxListCtrl*>(wxk::Unwrap(self))->GetSubItemRect(static_cast<long>(item), static_cast<long>(subItem), filled, static_cast<int>(code)) ? wxk::ToRect(filled) : wxk_Rect{0, 0, INT32_MIN, 0}; }(); });
 }
 
 WXK_FUNCTION(int32_t) wxk_ListCtrl_InsertColumn_IntListItem(wxk_Window* self, int32_t column, const wxk_Object* info) noexcept {

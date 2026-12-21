@@ -105,13 +105,13 @@ public unsafe partial class GraphicsContext {
 	}
 
 	/// <summary>How wide and high text is in the context's font, set with <see cref="SetFont(GraphicsFont)"/>.</summary>
-	public Size2D GetTextExtent(string text) => GetTextExtent(text, out _, out _);
+	public Size2D GetTextExtent(string text) => GetTextMetrics(text).Size;
 
 	/// <summary>
 	/// How wide and high text is in the context's font, with how far its descenders, as of a g, go
 	/// below its baseline, and the space the font puts above its lines.
 	/// </summary>
-	public Size2D GetTextExtent(string text, out double descent, out double externalLeading) {
+	public TextMetrics GetTextMetrics(string text) {
 		ArgumentNullException.ThrowIfNull(text);
 		WxkObject* native = Native;
 		double width;
@@ -119,9 +119,7 @@ public unsafe partial class GraphicsContext {
 		double below;
 		double leading;
 		fixed (char* chars = text) WxKitNative.GraphicsContextGetTextExtent(native, chars, NativeString.Length(text), &width, &height, &below, &leading);
-		descent = below;
-		externalLeading = leading;
-		return new Size2D(width, height);
+		return new TextMetrics(new Size2D(width, height), below, leading);
 	}
 
 	/// <summary>The width of the text from its start to the end of each of its characters, in the context's font.</summary>

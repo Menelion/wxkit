@@ -39,6 +39,9 @@ public unsafe partial class DC : NativeObject {
 	/// <summary>Gets the average character width of the currently set font.</summary>
 	public int CharWidth => WxKitNative.DCGetCharWidth(Native);
 
+	/// <summary>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.</summary>
+	public Rect? ClippingBox => WxKitNative.DCGetClippingBox(Native) is { Width: not int.MinValue } and Rect found ? found : null;
+
 	/// <summary>Returns the factor used for converting logical pixels to physical ones.</summary>
 	public double ContentScaleFactor => WxKitNative.DCGetContentScaleFactor(Native);
 
@@ -302,12 +305,4 @@ public unsafe partial class DC : NativeObject {
 
 	/// <summary>Convert pixel values of the current DC to DPI-independent pixel values.</summary>
 	public int ToDip(int value) => WxKitNative.DCToDIPInt(Native, value);
-
-	/// <summary>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.</summary>
-	public bool TryGetClippingBox(out Rect rect) {
-		rect = default;
-		fixed (Rect* rectPointer = &rect) {
-			return WxKitNative.DCGetClippingBox(Native, rectPointer) != 0;
-		}
-	}
 }
