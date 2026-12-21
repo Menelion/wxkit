@@ -9533,7 +9533,6 @@ class WxKit.TreeCtrl : Control
     object? GetItemData(TreeItemId item)
     protected virtual int OnCompareItems(TreeItemId item1, TreeItemId item2)
     string GetItemText(TreeItemId item)
-    void ClearFocusedItem()
     void Collapse(TreeItemId item)
     void CollapseAll()
     void CollapseAllChildren(TreeItemId item)

@@ -12227,6 +12227,18 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int TreeCtrlBaseOnCompareItems(WxkWindow* self, nint item1, nint item2);
 
+	[LibraryImport(Library, EntryPoint = "wxk_TreeCtrl_GetFocusedItem")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial nint TreeCtrlGetFocusedItem(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TreeCtrl_ClearFocusedItem")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void TreeCtrlClearFocusedItem(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TreeCtrl_SetFocusedItem")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void TreeCtrlSetFocusedItem(WxkWindow* self, nint item);
+
 	[LibraryImport(Library, EntryPoint = "wxk_TreeCtrl_AddRoot")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial nint TreeCtrlAddRoot(WxkWindow* self, char* text, nuint textLength, int image, int selectedImage, nint data);
@@ -12298,10 +12310,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_TreeCtrl_GetChildrenCount")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial nuint TreeCtrlGetChildrenCount(WxkWindow* self, nint item, byte recursively);
-
-	[LibraryImport(Library, EntryPoint = "wxk_TreeCtrl_ClearFocusedItem")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void TreeCtrlClearFocusedItem(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_TreeCtrl_GetItemBackgroundColour")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -12478,14 +12486,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_TreeCtrl_GetFirstVisibleItem")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial nint TreeCtrlGetFirstVisibleItem(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_TreeCtrl_GetFocusedItem")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial nint TreeCtrlGetFocusedItem(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_TreeCtrl_SetFocusedItem")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void TreeCtrlSetFocusedItem(WxkWindow* self, nint item);
 
 	[LibraryImport(Library, EntryPoint = "wxk_TreeCtrl_GetIndent")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

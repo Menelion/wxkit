@@ -23,12 +23,6 @@ public unsafe partial class TreeCtrl : Control {
 	/// <summary>Returns the first visible item.</summary>
 	public TreeItemId? FirstVisibleItem => global::WxKit.TreeItemId.OrNull(WxKitNative.TreeCtrlGetFirstVisibleItem(Native));
 
-	/// <summary>Returns the item last clicked or otherwise selected.</summary>
-	public TreeItemId? FocusedItem {
-		get => global::WxKit.TreeItemId.OrNull(WxKitNative.TreeCtrlGetFocusedItem(Native));
-		set => WxKitNative.TreeCtrlSetFocusedItem(Native, (value?.Value ?? 0));
-	}
-
 	/// <summary>Return true if the control has any images associated with it.</summary>
 	public bool HasImages => WxKitNative.TreeCtrlHasImages(Native) != 0;
 
@@ -218,9 +212,6 @@ public unsafe partial class TreeCtrl : Control {
 			return new global::WxKit.TreeItemId(WxKitNative.TreeCtrlAppendItem(Native, parent.Value, textText, NativeString.Length(text), image, selectedImage, global::WxKit.ItemData.Alloc(data)));
 		}
 	}
-
-	/// <summary>Clears the currently focused item.</summary>
-	public void ClearFocusedItem() => WxKitNative.TreeCtrlClearFocusedItem(Native);
 
 	/// <summary>Collapses the given item.</summary>
 	public void Collapse(TreeItemId item) => WxKitNative.TreeCtrlCollapse(Native, item.Value);

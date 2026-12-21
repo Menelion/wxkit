@@ -31,6 +31,17 @@ public class SelectionTests {
 	});
 
 	[Fact]
+	public Task FocusesATreeItemAndClearsIt() => Gui.WithFrame(frame => {
+		TreeCtrl tree = new(frame, style: TreeCtrlStyle.Multiple | TreeCtrlStyle.HasButtons);
+		TreeItemId root = tree.AddRoot("Library");
+		TreeItemId fiction = tree.AppendItem(root, "Fiction");
+		tree.FocusedItem = fiction;
+		Assert.Equal(fiction, tree.FocusedItem);
+		tree.FocusedItem = null;
+		Assert.Null(tree.FocusedItem);
+	});
+
+	[Fact]
 	public Task SelectsDataViewRows() => Gui.WithFrame(frame => {
 		DataViewListCtrl list = new(frame, style: DataViewCtrlStyle.Multiple);
 		list.AppendTextColumn("Task");

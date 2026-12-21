@@ -3652,6 +3652,9 @@ WXK_FUNCTION(wxk_Size) wxk_TopLevelWindow_GetDefaultSize(void) WXK_NOEXCEPT;
 
 WXK_FUNCTION(wxk_Window*) wxk_TreeCtrl_new(void* userdata, wxk_Window* parent, int32_t id, wxk_Point position, wxk_Size size, int64_t style, uint8_t styleGiven) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_TreeCtrl_base_OnCompareItems(wxk_Window* self, void* item1, void* item2) WXK_NOEXCEPT;
+WXK_FUNCTION(void*) wxk_TreeCtrl_GetFocusedItem(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_TreeCtrl_ClearFocusedItem(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_TreeCtrl_SetFocusedItem(wxk_Window* self, void* item) WXK_NOEXCEPT;
 WXK_FUNCTION(void*) wxk_TreeCtrl_AddRoot(wxk_Window* self, const char16_t* text, size_t textLength, int32_t image, int32_t selectedImage, void* data) WXK_NOEXCEPT;
 WXK_FUNCTION(void*) wxk_TreeCtrl_AppendItem(wxk_Window* self, void* parent, const char16_t* text, size_t textLength, int32_t image, int32_t selectedImage, void* data) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TreeCtrl_Collapse(wxk_Window* self, void* item) WXK_NOEXCEPT;
@@ -3670,7 +3673,6 @@ WXK_FUNCTION(void) wxk_TreeCtrl_ExpandAll(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TreeCtrl_ExpandAllChildren(wxk_Window* self, void* item) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_TreeCtrl_GetBoundingRect(wxk_Window* self, void* item, wxk_Rect* rect, uint8_t textOnly) WXK_NOEXCEPT;
 WXK_FUNCTION(size_t) wxk_TreeCtrl_GetChildrenCount(wxk_Window* self, void* item, uint8_t recursively) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_TreeCtrl_ClearFocusedItem(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Colour) wxk_TreeCtrl_GetItemBackgroundColour(wxk_Window* self, void* item) WXK_NOEXCEPT;
 WXK_FUNCTION(void*) wxk_TreeCtrl_GetItemData(wxk_Window* self, void* item) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Object*) wxk_TreeCtrl_GetItemFont(wxk_Window* self, void* item) WXK_NOEXCEPT;
@@ -3715,8 +3717,6 @@ WXK_FUNCTION(void) wxk_TreeCtrl_SetImages(wxk_Window* self, wxk_Object* const* i
 WXK_FUNCTION(uint32_t) wxk_TreeCtrl_GetCount(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Window*) wxk_TreeCtrl_GetEditControl(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void*) wxk_TreeCtrl_GetFirstVisibleItem(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(void*) wxk_TreeCtrl_GetFocusedItem(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_TreeCtrl_SetFocusedItem(wxk_Window* self, void* item) WXK_NOEXCEPT;
 WXK_FUNCTION(uint32_t) wxk_TreeCtrl_GetIndent(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TreeCtrl_SetIndent(wxk_Window* self, uint32_t indent) WXK_NOEXCEPT;
 WXK_FUNCTION(uint32_t) wxk_TreeCtrl_GetSpacing(wxk_Window* self) WXK_NOEXCEPT;

@@ -59,6 +59,18 @@ WXK_FUNCTION(int32_t) wxk_TreeCtrl_base_OnCompareItems(wxk_Window* self, void* i
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(TreeCtrlAccess::OnCompareItems(static_cast<wxTreeCtrl*>(wxk::Unwrap(self)), wxTreeItemId(item1), wxTreeItemId(item2))); });
 }
 
+WXK_FUNCTION(void*) wxk_TreeCtrl_GetFocusedItem(wxk_Window* self) noexcept {
+	return wxk::Guard<void*>(nullptr, [&]() -> void* { return static_cast<void*>((static_cast<wxTreeCtrl*>(wxk::Unwrap(self))->GetFocusedItem()).GetID()); });
+}
+
+WXK_FUNCTION(void) wxk_TreeCtrl_ClearFocusedItem(wxk_Window* self) noexcept {
+	wxk::Guard([&] { static_cast<wxTreeCtrl*>(wxk::Unwrap(self))->ClearFocusedItem(); });
+}
+
+WXK_FUNCTION(void) wxk_TreeCtrl_SetFocusedItem(wxk_Window* self, void* item) noexcept {
+	wxk::Guard([&] { static_cast<wxTreeCtrl*>(wxk::Unwrap(self))->SetFocusedItem(wxTreeItemId(item)); });
+}
+
 WXK_FUNCTION(void*) wxk_TreeCtrl_AddRoot(wxk_Window* self, const char16_t* text, size_t textLength, int32_t image, int32_t selectedImage, void* data) noexcept {
 	return wxk::Guard<void*>(nullptr, [&]() -> void* { return static_cast<void*>((static_cast<wxTreeCtrl*>(wxk::Unwrap(self))->AddRoot(wxk::FromUtf16(text, textLength), static_cast<int>(image), static_cast<int>(selectedImage), wxk::ToTreeItemData(data))).GetID()); });
 }
@@ -129,10 +141,6 @@ WXK_FUNCTION(uint8_t) wxk_TreeCtrl_GetBoundingRect(wxk_Window* self, void* item,
 
 WXK_FUNCTION(size_t) wxk_TreeCtrl_GetChildrenCount(wxk_Window* self, void* item, uint8_t recursively) noexcept {
 	return wxk::Guard<size_t>(0, [&]() -> size_t { return static_cast<size_t>(static_cast<wxTreeCtrl*>(wxk::Unwrap(self))->GetChildrenCount(wxTreeItemId(item), recursively != 0)); });
-}
-
-WXK_FUNCTION(void) wxk_TreeCtrl_ClearFocusedItem(wxk_Window* self) noexcept {
-	wxk::Guard([&] { static_cast<wxTreeCtrl*>(wxk::Unwrap(self))->ClearFocusedItem(); });
 }
 
 WXK_FUNCTION(wxk_Colour) wxk_TreeCtrl_GetItemBackgroundColour(wxk_Window* self, void* item) noexcept {
@@ -309,14 +317,6 @@ WXK_FUNCTION(wxk_Window*) wxk_TreeCtrl_GetEditControl(wxk_Window* self) noexcept
 
 WXK_FUNCTION(void*) wxk_TreeCtrl_GetFirstVisibleItem(wxk_Window* self) noexcept {
 	return wxk::Guard<void*>(nullptr, [&]() -> void* { return static_cast<void*>((static_cast<wxTreeCtrl*>(wxk::Unwrap(self))->GetFirstVisibleItem()).GetID()); });
-}
-
-WXK_FUNCTION(void*) wxk_TreeCtrl_GetFocusedItem(wxk_Window* self) noexcept {
-	return wxk::Guard<void*>(nullptr, [&]() -> void* { return static_cast<void*>((static_cast<wxTreeCtrl*>(wxk::Unwrap(self))->GetFocusedItem()).GetID()); });
-}
-
-WXK_FUNCTION(void) wxk_TreeCtrl_SetFocusedItem(wxk_Window* self, void* item) noexcept {
-	wxk::Guard([&] { static_cast<wxTreeCtrl*>(wxk::Unwrap(self))->SetFocusedItem(wxTreeItemId(item)); });
 }
 
 WXK_FUNCTION(uint32_t) wxk_TreeCtrl_GetIndent(wxk_Window* self) noexcept {
