@@ -432,6 +432,9 @@ WXK_FUNCTION(void) wxk_TextCtrl_AcceptOnlyPlainText(wxk_Window* control, uint8_t
 
 WXK_FUNCTION(wxk_Window*) wxk_HyperlinkCtrl_Create(wxk_Window* parent, int32_t id, const char16_t* label, size_t labelLength, const char16_t* url, size_t urlLength, wxk_Point position, wxk_Size size, int64_t style) WXK_NOEXCEPT;
 
+// The button is 0 for Yes, 1 for No, and 2 for Cancel.
+WXK_FUNCTION(void) wxk_MessageDialog_SetLabel(wxk_Window* dialog, int32_t button, const char16_t* label, size_t labelLength) WXK_NOEXCEPT;
+
 // In millimeters.
 WXK_FUNCTION(wxk_Size) wxk_PrintData_GetPaperSize(wxk_Object* data) WXK_NOEXCEPT;
 

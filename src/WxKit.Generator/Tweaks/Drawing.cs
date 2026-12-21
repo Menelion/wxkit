@@ -44,7 +44,7 @@ internal static class Drawing {
 		tweaks.Class("wxGraphicsContext", context => context
 			.Owned()
 			.NonNullReturn("CreateBitmap", "CreateBitmapFromImage", "CreateBrush", "CreateFont", "CreateLinearGradientBrush", "CreateMatrix", "CreatePath", "CreatePen", "CreateRadialGradientBrush", "CreateSubBitmap")
-			.Property("IsOffsetEnabled", "OffsetEnabled")
+			.Property("IsOffsetEnabled", "OffsetEnabled", "EnableOffset")
 			.Ignore("DisableOffset")
 			.ParameterEnum("CreateFont", "flags", "FontFlags")
 			.ParameterName("CreateFont", "facename", "faceName")

@@ -19,7 +19,7 @@ internal static class Windows {
 			.Ignore("ShouldInheritColours", "InheritAttributes")
 			// WxKit tracks the window's sizer and the validator the window copies, and sets a name for
 			// screen readers and a tooltip by hand on Linux and macOS.
-			.Internal("SetSizer")
+			.Internal("SetSizer", "DragAcceptFiles")
 			.Ignore("SetSizerAndFit", "GetSizer", "GetHandle", "SetValidator", "GetValidator", "GetAccessible", "SetAccessible", "CreateAccessible", "GetOrCreateAccessible", "SetAccessibleName", "SetToolTip")
 			.Property("IsEnabled", "IsEnabled", "Enable")
 			.ParameterEnum("Centre", "direction", "Orientation")

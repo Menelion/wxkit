@@ -8,20 +8,20 @@ WXK_FUNCTION(wxk_Window*) wxk_RichMessageDialog_new(wxk_Window* parent, const ch
 	});
 }
 
+WXK_FUNCTION(wxk_String*) wxk_RichMessageDialog_GetYesLabel(wxk_Window* self) noexcept {
+	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxMessageDialogBase*>(static_cast<wxRichMessageDialog*>(wxk::Unwrap(self)))->GetYesLabel()); });
+}
+
+WXK_FUNCTION(wxk_String*) wxk_RichMessageDialog_GetNoLabel(wxk_Window* self) noexcept {
+	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxMessageDialogBase*>(static_cast<wxRichMessageDialog*>(wxk::Unwrap(self)))->GetNoLabel()); });
+}
+
+WXK_FUNCTION(wxk_String*) wxk_RichMessageDialog_GetCancelLabel(wxk_Window* self) noexcept {
+	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxMessageDialogBase*>(static_cast<wxRichMessageDialog*>(wxk::Unwrap(self)))->GetCancelLabel()); });
+}
+
 WXK_FUNCTION(void) wxk_RichMessageDialog_ShowCheckBox(wxk_Window* self, const char16_t* checkBoxText, size_t checkBoxTextLength, uint8_t isChecked) noexcept {
 	wxk::Guard([&] { static_cast<wxRichMessageDialog*>(wxk::Unwrap(self))->ShowCheckBox(wxk::FromUtf16(checkBoxText, checkBoxTextLength), isChecked != 0); });
-}
-
-WXK_FUNCTION(uint8_t) wxk_RichMessageDialog_SetOKCancelLabels(wxk_Window* self, const char16_t* ok, size_t okLength, const char16_t* cancel, size_t cancelLength) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxMessageDialogBase*>(static_cast<wxRichMessageDialog*>(wxk::Unwrap(self)))->SetOKCancelLabels(wxk::FromUtf16(ok, okLength), wxk::FromUtf16(cancel, cancelLength))) ? 1 : 0; });
-}
-
-WXK_FUNCTION(uint8_t) wxk_RichMessageDialog_SetYesNoCancelLabels(wxk_Window* self, const char16_t* yes, size_t yesLength, const char16_t* no, size_t noLength, const char16_t* cancel, size_t cancelLength) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxMessageDialogBase*>(static_cast<wxRichMessageDialog*>(wxk::Unwrap(self)))->SetYesNoCancelLabels(wxk::FromUtf16(yes, yesLength), wxk::FromUtf16(no, noLength), wxk::FromUtf16(cancel, cancelLength))) ? 1 : 0; });
-}
-
-WXK_FUNCTION(uint8_t) wxk_RichMessageDialog_SetYesNoLabels(wxk_Window* self, const char16_t* yes, size_t yesLength, const char16_t* no, size_t noLength) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxMessageDialogBase*>(static_cast<wxRichMessageDialog*>(wxk::Unwrap(self)))->SetYesNoLabels(wxk::FromUtf16(yes, yesLength), wxk::FromUtf16(no, noLength))) ? 1 : 0; });
 }
 
 WXK_FUNCTION(wxk_String*) wxk_RichMessageDialog_GetDetailedText(wxk_Window* self) noexcept {
@@ -84,24 +84,12 @@ WXK_FUNCTION(uint8_t) wxk_RichMessageDialog_HasCustomLabels(wxk_Window* self) no
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxMessageDialogBase*>(static_cast<wxRichMessageDialog*>(wxk::Unwrap(self)))->HasCustomLabels()) ? 1 : 0; });
 }
 
-WXK_FUNCTION(wxk_String*) wxk_RichMessageDialog_GetYesLabel(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxMessageDialogBase*>(static_cast<wxRichMessageDialog*>(wxk::Unwrap(self)))->GetYesLabel()); });
-}
-
-WXK_FUNCTION(wxk_String*) wxk_RichMessageDialog_GetNoLabel(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxMessageDialogBase*>(static_cast<wxRichMessageDialog*>(wxk::Unwrap(self)))->GetNoLabel()); });
-}
-
 WXK_FUNCTION(wxk_String*) wxk_RichMessageDialog_GetOKLabel(wxk_Window* self) noexcept {
 	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxMessageDialogBase*>(static_cast<wxRichMessageDialog*>(wxk::Unwrap(self)))->GetOKLabel()); });
 }
 
 WXK_FUNCTION(uint8_t) wxk_RichMessageDialog_SetOKLabel(wxk_Window* self, const char16_t* ok, size_t okLength) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxMessageDialogBase*>(static_cast<wxRichMessageDialog*>(wxk::Unwrap(self)))->SetOKLabel(wxk::FromUtf16(ok, okLength))) ? 1 : 0; });
-}
-
-WXK_FUNCTION(wxk_String*) wxk_RichMessageDialog_GetCancelLabel(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxMessageDialogBase*>(static_cast<wxRichMessageDialog*>(wxk::Unwrap(self)))->GetCancelLabel()); });
 }
 
 WXK_FUNCTION(wxk_String*) wxk_RichMessageDialog_GetHelpLabel(wxk_Window* self) noexcept {

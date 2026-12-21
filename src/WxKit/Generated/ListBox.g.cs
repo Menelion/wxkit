@@ -46,7 +46,10 @@ public unsafe partial class ListBox : Control {
 	}
 
 	/// <summary>Return the index of the topmost visible item.</summary>
-	public int TopItem => WxKitNative.ListBoxGetTopItem(Native);
+	public int TopItem {
+		get => WxKitNative.ListBoxGetTopItem(Native);
+		set => WxKitNative.ListBoxSetFirstItem(Native, value);
+	}
 
 	/// <summary>The window's styles. Some only take effect when the window is made, and some need <see cref="Window.Refresh"/> to show.</summary>
 	public new ListBoxStyle Style {
@@ -146,17 +149,6 @@ public unsafe partial class ListBox : Control {
 		ArgumentNullException.ThrowIfNull(items);
 		using NativeStringArray itemsNative = new(items);
 		WxKitNative.ListBoxSet(Native, itemsNative.Handle);
-	}
-
-	/// <summary>Set the specified item to be the first visible item.</summary>
-	public void SetFirstItem(int index) => WxKitNative.ListBoxSetFirstItemInt(Native, index);
-
-	/// <summary>Set the specified item to be the first visible item.</summary>
-	public void SetFirstItem(string text) {
-		ArgumentNullException.ThrowIfNull(text);
-		fixed (char* textText = text) {
-			WxKitNative.ListBoxSetFirstItemString(Native, textText, NativeString.Length(text));
-		}
 	}
 
 	/// <summary>Associates the given typed client data pointer with the given item: the data object will be deleted when the item is deleted (either explicitly by using Delete() or implicitly when the control itself is destroyed).</summary>

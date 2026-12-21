@@ -372,10 +372,10 @@ public unsafe partial class TextCtrl {
 	}
 
 	/// <summary>
-	/// Makes the control insert only the plain text of what is pasted or dropped into it, which then
-	/// takes the style of the text around it, as typed text does, or, with <paramref name="only"/>
-	/// false, the richest format again, such as rich text with its fonts and colors. Data with no
-	/// text, such as a picture, is refused. Wraps AcceptOnlyPlainText.
+	/// Whether the control inserts only the plain text of what is pasted or dropped into it, which
+	/// then takes the style of the text around it, as typed text does, rather than the richest
+	/// format, such as rich text with its fonts and colors. Data with no text, such as a picture, is
+	/// refused. It is false at first. Wraps AcceptOnlyPlainText.
 	/// </summary>
 	/// <remarks>
 	/// For a control whose text the application styles itself, such as a code editor coloring its
@@ -385,7 +385,15 @@ public unsafe partial class TextCtrl {
 	/// this does nothing for any other. It does nothing on Linux either, where what is pasted or
 	/// dropped comes in as plain text already, nor on macOS yet, where a rich control takes rich text in.
 	/// </remarks>
-	public void AcceptOnlyPlainText(bool only) => WxKitNative.TextCtrlAcceptOnlyPlainText(Native, only ? (byte)1 : (byte)0);
+	public bool AcceptsOnlyPlainText {
+		get => _acceptsOnlyPlainText;
+		set {
+			WxKitNative.TextCtrlAcceptOnlyPlainText(Native, value ? (byte)1 : (byte)0);
+			_acceptsOnlyPlainText = value;
+		}
+	}
+
+	private bool _acceptsOnlyPlainText;
 
 	private static TextStyle? ReadStyle(WxkWindow* native, int position) {
 		WxkTextStyle style;

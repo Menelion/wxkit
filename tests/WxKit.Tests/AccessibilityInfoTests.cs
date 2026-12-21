@@ -76,7 +76,7 @@ public partial class AccessibilityInfoTests {
 		BitmapButton add = new(panel, ArtProvider.GetBitmap(ArtId.Plus, ArtClient.Button)!);
 		add.ToolTipText = "Add";
 		BitmapButton remove = new(panel, ArtProvider.GetBitmap(ArtId.Minus, ArtClient.Button)!);
-		remove.SetAccessibleName("Remove item");
+		remove.AccessibleName = "Remove item";
 		remove.ToolTipText = "Remove";
 		BitmapButton help = new(panel, ArtProvider.GetBitmap(ArtId.Help, ArtClient.Button)!);
 		help.ToolTipText = "Help";
@@ -98,7 +98,7 @@ public partial class AccessibilityInfoTests {
 		frame.Show();
 		// Annotation has no effect on Windows 11 once a web view has been created in the process, as WebViewTests may have done.
 		Assert.SkipWhen(OperatingSystem.IsWindows() && !Msaa.AnnotationNames(plain, "Plain"), "MSAA's dynamic annotation, which names RichEdit's own object, has no effect in this process.");
-		code.SetAccessibleName("Code");
+		code.AccessibleName = "Code";
 		Expect(code, AccessibleRole.Text, "Code");
 		// RichEdit's own accessible object, which gives the text, is still the one screen readers read.
 		if (OperatingSystem.IsWindows()) Assert.StartsWith("abc", Msaa.Of(code).GetValue(0), StringComparison.Ordinal);

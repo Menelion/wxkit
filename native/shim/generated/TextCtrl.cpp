@@ -88,10 +88,6 @@ WXK_FUNCTION(uint8_t) wxk_TextCtrl_GTKSetPangoMarkup(wxk_Window* self, const cha
 	#endif
 }
 
-WXK_FUNCTION(void) wxk_TextCtrl_DiscardEdits(wxk_Window* self) noexcept {
-	wxk::Guard([&] { static_cast<wxTextCtrl*>(wxk::Unwrap(self))->DiscardEdits(); });
-}
-
 WXK_FUNCTION(void) wxk_TextCtrl_EmptyUndoBuffer(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxTextCtrl*>(wxk::Unwrap(self))->EmptyUndoBuffer(); });
 }
@@ -102,10 +98,6 @@ WXK_FUNCTION(int32_t) wxk_TextCtrl_GetLineLength(wxk_Window* self, int32_t lineN
 
 WXK_FUNCTION(wxk_String*) wxk_TextCtrl_GetLineText(wxk_Window* self, int32_t lineNumber) noexcept {
 	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxTextCtrl*>(wxk::Unwrap(self))->GetLineText(static_cast<long>(lineNumber))); });
-}
-
-WXK_FUNCTION(void) wxk_TextCtrl_MarkDirty(wxk_Window* self) noexcept {
-	wxk::Guard([&] { static_cast<wxTextCtrl*>(wxk::Unwrap(self))->MarkDirty(); });
 }
 
 WXK_FUNCTION(uint8_t) wxk_TextCtrl_PositionToXY(wxk_Window* self, int32_t position, int64_t* column, int64_t* line) noexcept {

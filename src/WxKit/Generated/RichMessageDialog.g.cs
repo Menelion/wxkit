@@ -13,9 +13,6 @@ public unsafe partial class RichMessageDialog : Dialog {
 	internal RichMessageDialog(WxkWindow* native) : base(native) {
 	}
 
-	/// <summary>The Cancel button's label: the application's own, or the standard one.</summary>
-	public string CancelLabel => NativeString.Take(WxKitNative.RichMessageDialogGetCancelLabel(Native));
-
 	/// <summary>The dialog's title.</summary>
 	public string Caption => NativeString.Take(WxKitNative.RichMessageDialogGetCaption(Native));
 
@@ -64,7 +61,7 @@ public unsafe partial class RichMessageDialog : Dialog {
 		}
 	}
 
-	/// <summary>Whether any button has a label of the application's own, from SetYesNoLabels or the other members that set them.</summary>
+	/// <summary>Whether any button has a label of the application's own, such as from OkLabel.</summary>
 	public bool HasCustomLabels => WxKitNative.RichMessageDialogHasCustomLabels(Native) != 0;
 
 	/// <summary>The Help button's label: the application's own, or the standard one.</summary>
@@ -92,9 +89,6 @@ public unsafe partial class RichMessageDialog : Dialog {
 		}
 	}
 
-	/// <summary>The No button's label: the application's own, or the standard one.</summary>
-	public string NoLabel => NativeString.Take(WxKitNative.RichMessageDialogGetNoLabel(Native));
-
 	/// <summary>The OK button's label: the application's own, or the standard one.</summary>
 	public string OkLabel {
 		get => NativeString.Take(WxKitNative.RichMessageDialogGetOKLabel(Native));
@@ -108,41 +102,6 @@ public unsafe partial class RichMessageDialog : Dialog {
 
 	/// <summary>The buttons, the icon, and the other choices the dialog was made with.</summary>
 	public new MessageDialogStyle Style => (MessageDialogStyle)WxKitNative.RichMessageDialogGetMessageDialogStyle(Native);
-
-	/// <summary>The Yes button's label: the application's own, or the standard one.</summary>
-	public string YesLabel => NativeString.Take(WxKitNative.RichMessageDialogGetYesLabel(Native));
-
-	/// <summary>Overrides the default labels of the OK and Cancel buttons.</summary>
-	public bool SetOkCancelLabels(string ok, string cancel) {
-		ArgumentNullException.ThrowIfNull(ok);
-		ArgumentNullException.ThrowIfNull(cancel);
-		fixed (char* okText = ok)
-		fixed (char* cancelText = cancel) {
-			return WxKitNative.RichMessageDialogSetOKCancelLabels(Native, okText, NativeString.Length(ok), cancelText, NativeString.Length(cancel)) != 0;
-		}
-	}
-
-	/// <summary>Overrides the default labels of the Yes, No and Cancel buttons.</summary>
-	public bool SetYesNoCancelLabels(string yes, string no, string cancel) {
-		ArgumentNullException.ThrowIfNull(yes);
-		ArgumentNullException.ThrowIfNull(no);
-		ArgumentNullException.ThrowIfNull(cancel);
-		fixed (char* yesText = yes)
-		fixed (char* noText = no)
-		fixed (char* cancelText = cancel) {
-			return WxKitNative.RichMessageDialogSetYesNoCancelLabels(Native, yesText, NativeString.Length(yes), noText, NativeString.Length(no), cancelText, NativeString.Length(cancel)) != 0;
-		}
-	}
-
-	/// <summary>Overrides the default labels of the Yes and No buttons.</summary>
-	public bool SetYesNoLabels(string yes, string no) {
-		ArgumentNullException.ThrowIfNull(yes);
-		ArgumentNullException.ThrowIfNull(no);
-		fixed (char* yesText = yes)
-		fixed (char* noText = no) {
-			return WxKitNative.RichMessageDialogSetYesNoLabels(Native, yesText, NativeString.Length(yes), noText, NativeString.Length(no)) != 0;
-		}
-	}
 
 	/// <summary>Shows a checkbox with a given label or hides it.</summary>
 	public void ShowCheckBox(string checkBoxText, bool isChecked = false) {

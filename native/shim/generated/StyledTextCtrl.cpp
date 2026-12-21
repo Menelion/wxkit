@@ -244,10 +244,6 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_MoveCaretInsideView(wxk_Window* self) noex
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MoveCaretInsideView(); });
 }
 
-WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_LinesOnScreen(wxk_Window* self) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->LinesOnScreen()); });
-}
-
 WXK_FUNCTION(void) wxk_StyledTextCtrl_ChooseCaretX(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->ChooseCaretX(); });
 }
@@ -1684,14 +1680,6 @@ WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_GetLineText(wxk_Window* self, int32
 	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->GetLineText(static_cast<long>(lineNumber))); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_MarkDirty(wxk_Window* self) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarkDirty(); });
-}
-
-WXK_FUNCTION(void) wxk_StyledTextCtrl_DiscardEdits(wxk_Window* self) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->DiscardEdits(); });
-}
-
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_XYToPosition(wxk_Window* self, int32_t column, int32_t line) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->XYToPosition(static_cast<long>(column), static_cast<long>(line))); });
 }
@@ -1786,6 +1774,10 @@ WXK_FUNCTION(uint8_t) wxk_StyledTextCtrl_GetOvertype(wxk_Window* self) noexcept 
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_SetOvertype(wxk_Window* self, uint8_t overType) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetOvertype(overType != 0); });
+}
+
+WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_LinesOnScreen(wxk_Window* self) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->LinesOnScreen()); });
 }
 
 WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_GetStringSelection(wxk_Window* self) noexcept {

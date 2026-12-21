@@ -37,7 +37,7 @@ type EditorFrame() as this =
         let style = TextCtrlStyle.MultiLine ||| TextCtrlStyle.Rich2 ||| TextCtrlStyle.ProcessTab ||| wrap
         let text = new TextCtrl(this, value, style = style)
         text.ProofCheck <- TextProofOptions(SpellCheck = true)
-        text.DragAcceptFiles true
+        text.AcceptsDroppedFiles <- true
         text.FilesDropped.Add(fun e -> e.Files |> Seq.tryHead |> Option.iter dropped.Trigger)
         text
 
@@ -75,7 +75,7 @@ type EditorFrame() as this =
                 let! contents = File.ReadAllTextAsync file
                 newLine <- if contents.Contains "\r\n" then "\r\n" else "\n"
                 text.ChangeValue(contents.Replace("\r\n", "\n"))
-                text.DiscardEdits()
+                text.IsModified <- false
                 text.InsertionPoint <- 0
                 path <- Some file
                 updateTitle ()
@@ -101,7 +101,7 @@ type EditorFrame() as this =
                 try
                     do! File.WriteAllTextAsync(file, text.Value.Replace("\n", newLine))
                     path <- Some file
-                    text.DiscardEdits()
+                    text.IsModified <- false
                     updateTitle ()
                     return true
                 with
@@ -130,7 +130,7 @@ type EditorFrame() as this =
             let! confirmed = confirmDiscard ()
             if confirmed then
                 text.ChangeValue ""
-                text.DiscardEdits()
+                text.IsModified <- false
                 path <- None
                 newLine <- Environment.NewLine
                 updateTitle ()
@@ -206,7 +206,7 @@ type EditorFrame() as this =
             let replaced, count = Search.replaceAll text.Value needle replacement flags
             if count > 0 then
                 text.Value <- replaced
-                text.MarkDirty()
+                text.IsModified <- true
             let occurrences = if count = 1 then "occurrence" else "occurrences"
             message $"{AppName} replaced {count} {occurrences} of \"{needle}\"." MessageDialogStyle.IconInformation (searchParent ())
 
@@ -249,7 +249,7 @@ type EditorFrame() as this =
             text.Font <- font
         text.Select(range from last)
         if modified then
-            text.MarkDirty()
+            text.IsModified <- true
         old.Destroy() |> ignore
         this.SendSizeEvent()
         text.SetFocus()

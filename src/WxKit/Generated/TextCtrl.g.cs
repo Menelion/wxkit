@@ -162,9 +162,6 @@ public unsafe partial class TextCtrl : Control {
 	/// <summary>Copies the selected text to the clipboard and removes it from the control.</summary>
 	public void Cut() => WxKitNative.TextCtrlCut(Native);
 
-	/// <summary>Resets the internal modified flag as if the current changes had been saved.</summary>
-	public void DiscardEdits() => WxKitNative.TextCtrlDiscardEdits(Native);
-
 	/// <summary>Delete the undo history.</summary>
 	public void EmptyUndoBuffer() => WxKitNative.TextCtrlEmptyUndoBuffer(Native);
 
@@ -190,9 +187,6 @@ public unsafe partial class TextCtrl : Control {
 			return WxKitNative.TextCtrlGTKSetPangoMarkup(Native, textText, NativeString.Length(text)) != 0;
 		}
 	}
-
-	/// <summary>Mark text as modified (dirty).</summary>
-	public void MarkDirty() => WxKitNative.TextCtrlMarkDirty(Native);
 
 	/// <summary>Disables all automatic character substitutions.</summary>
 	public void OsxDisableAllSmartSubstitutions() => WxKitNative.TextCtrlOSXDisableAllSmartSubstitutions(Native);

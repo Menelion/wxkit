@@ -104,7 +104,7 @@ A member that isn't overridden does what wxWidgets does. Only members a binding 
 
 Standard controls are accessible already, and a control is named by the `StaticText` just before it, as Windows has screen readers read it. On Linux, wxGTK gives a label's control its name only through the outer widget of a control made of more than one, such as a list box's scrolled window or a slider's box, so WxKit adds the relation to the widget that gets the focus, which Orca reads.
 
-A button that shows only an icon, such as a `BitmapButton`, is named by its tooltip, so set one with `SetToolTip`. Windows does that itself, and WxKit does it on Linux and macOS. To give a window another name, call `SetAccessibleName`, which a tooltip set later leaves alone. wxWidgets only implements it on Windows, so on Linux and macOS WxKit sets the name through ATK and NSAccessibility.
+A button that shows only an icon, such as a `BitmapButton`, is named by its tooltip, so set one with `SetToolTip`. Windows does that itself, and WxKit does it on Linux and macOS. To give a window another name, call `AccessibleName`, which a tooltip set later leaves alone. wxWidgets only implements it on Windows, so on Linux and macOS WxKit sets the name through ATK and NSAccessibility.
 
 `AccessibilityInfo.Of(window)` reads a window from the platform's accessibility API, as a screen reader does: its role, its name, the platform's own role, and whether it is enabled, focused, or checked. It asks MSAA on Windows, NSAccessibility on macOS, and ATK on Linux, so an application's own tests can check that each control has the role and the name a user needs, on every platform. On Linux, wxGTK names controls by their labels when it next goes idle, so a test lets the event loop run first.
 
@@ -131,7 +131,7 @@ Window members, which wxWidgets 3.3.4 added for its own list control and status 
 - `SetAccessibleRows` shows the window as a list or table, from the rows that are shown, each an `AccessibleRow` with its index among all the rows, its bounds, its cells, and whether it's selected, and the total number of rows. A screen reader reads a row's cells together as its name.
 - `SetAccessibleCurrentRow` says which row is current, which screen readers announce as it changes.
 
-Each call replaces what was set before, so call it again whenever the parts or rows change, such as after scrolling. Give the window a name with `SetAccessibleName`, which is what macOS reads. On Windows, a window without one is named by the `StaticText` just before it. A read-only part, such as a status strip, is better a `Control` with `DisableFocusFromKeyboard` than a `Panel`, since a panel without children takes the focus from the keyboard regardless.
+Each call replaces what was set before, so call it again whenever the parts or rows change, such as after scrolling. Give the window a name with `AccessibleName`, which is what macOS reads. On Windows, a window without one is named by the `StaticText` just before it. A read-only part, such as a status strip, is better a `Control` with `DisableFocusFromKeyboard` than a `Panel`, since a panel without children takes the focus from the keyboard regardless.
 
 On macOS and Linux, wxWidgets passes parts and rows to NSAccessibility and ATK through private helpers, which a later wxWidgets may change. On Windows, WxKit gives the window an accessible object that answers from them, so the window can't also have an `Accessible`. Parts are always static text and rows are list items, so a control whose parts act, such as buttons, needs an `Accessible`, and only gets one on Windows.
 
@@ -165,7 +165,7 @@ A `DropTarget` takes content dropped on the window whose `DropTarget` it is set 
 - `DragLeave`, when it leaves without a drop.
 - `Drop`, with the content as `Text`, `Html`, `Bitmap`, `Files`, or the named format's `Data`, and the `Effect` that says what was done with it.
 
-The window keeps the target until it is destroyed, given another, or `Remove` takes it away. A window that only takes files can use `DragAcceptFiles` and its `FilesDropped` event instead. Dragging needs a mouse, so give every drag a keyboard equivalent, such as Cut and Paste, or Move Up and Move Down.
+The window keeps the target until it is destroyed, given another, or `Remove` takes it away. A window that only takes files can use `AcceptsDroppedFiles` and its `FilesDropped` event instead. Dragging needs a mouse, so give every drag a keyboard equivalent, such as Cut and Paste, or Move Up and Move Down.
 
 ## Composite dialogs and controls
 
@@ -174,7 +174,7 @@ wxWidgets makes some dialogs and controls out of standard controls, which screen
 - `NumberEntryDialog` asks for a number, and `CredentialEntryDialog` for a `UserName` and a `Password`.
 - `RichMessageDialog` is a message box with a check box, such as "Don't ask again", from `ShowCheckBox`, details that can be shown, from `ShowDetailedText`, and a footer. It isn't a `MessageDialog`, since wxWidgets makes it from its own message dialog rather than the platform's, but it has the same members.
 - `PropertySheetDialog` is a dialog with a notebook, `BookCtrl`, and the buttons `CreateButtons` makes.
-- `Wizard` shows `WizardPageSimple` pages in turn, chained with `WizardPageSimple.Chain`. Call `FitToPage` with the first page to size the wizard for the largest, then `RunWizard`.
+- `Wizard` shows `WizardPageSimple` pages in turn, chained with `WizardPageSimple.Chain`, or through their `Next` and `Previous`. Call `FitToPage` with the first page to size the wizard for the largest, then `RunWizard`.
 - `TreeListCtrl` is a tree with columns, whose items are `TreeListItem` values, and which can have check boxes. It and `TreeCtrl` give null where there is no item, such as the selection when nothing is selected or the sibling after the last, so a loop over a `TreeListCtrl` item's children reads `for (TreeListItem? item = tree.GetFirstChild(parent); item is TreeListItem child; item = tree.GetNextSibling(child))`. `TreeCtrl.GetChildren` lists an item's children in order, through wxTreeCtrl's `GetFirstChild` and `GetNextChild`, which the shim calls, since the cookie they share can't cross. The list is taken at once, so a loop over it can change the tree.
 - `GenericDirCtrl` shows the file system as a tree, and `FileCtrl` is a file chooser to put in a window. On Linux, `FileCtrl` is GTK's own, and its `Paths` are one empty path when nothing is chosen.
 - `EditableListBox` is a list of strings, `Strings`, with buttons to add, edit, delete, and move them, which screen readers name by their tooltips.
@@ -197,7 +197,7 @@ A document prints from a class derived from `Printout`. Its `GetPageInfo` return
 
 ## Dropped files
 
-A window that calls `DragAcceptFiles(true)` raises `FilesDropped` when files are dropped on it, with their paths in the event's `Files`. A handler decides what a dropped file does, as the Editor sample opens it.
+A window with `AcceptsDroppedFiles` set raises `FilesDropped` when files are dropped on it, with their paths in the event's `Files`. A handler decides what a dropped file does, as the Editor sample opens it.
 
 ## One running copy
 

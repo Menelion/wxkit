@@ -8,6 +8,8 @@ namespace WxKit;
 /// </remarks>
 public unsafe partial class Window {
 	private Sizer? _sizer;
+	private string? _accessibleName;
+	private bool _acceptsDroppedFiles;
 
 	/// <summary>
 	/// The platform's own handle for the window, for calling native APIs: an HWND on Windows, an
@@ -119,23 +121,40 @@ public unsafe partial class Window {
 	}
 
 	/// <summary>
-	/// Names the window for screen readers, in place of the name the platform gives it, such as
-	/// for a button that shows only an icon. Wraps SetAccessibleName, which wxWidgets only
+	/// The window's name for screen readers, in place of the name the platform gives it, such as
+	/// for a button that shows only an icon, or null when it hasn't been set. Setting it null, or
+	/// empty, takes the name away. Wraps SetAccessibleName, which wxWidgets only
 	/// implements on Windows, so on Linux and macOS WxKit sets the name through ATK and
 	/// NSAccessibility. On Windows 11, once a <see cref="WebView"/> has been created in the
 	/// process, a control with an accessible object of its own, such as a rich
 	/// <see cref="TextCtrl"/>, keeps its role and text but isn't named, since the MSAA dynamic
 	/// annotation that names it has no effect from then on.
 	/// </summary>
-	public void SetAccessibleName(string name) {
-		ArgumentNullException.ThrowIfNull(name);
-		fixed (char* text = name) WxKitNative.WindowSetAccessibleName(Native, text, NativeString.Length(name));
+	public string? AccessibleName {
+		get => _accessibleName;
+		set {
+			string name = value ?? string.Empty;
+			fixed (char* text = name) WxKitNative.WindowSetAccessibleName(Native, text, NativeString.Length(name));
+			_accessibleName = value;
+		}
+	}
+
+	/// <summary>
+	/// Whether files can be dropped on the window, which raises its FilesDropped event. A
+	/// <see cref="DropTarget"/> takes other data too. Wraps DragAcceptFiles.
+	/// </summary>
+	public bool AcceptsDroppedFiles {
+		get => _acceptsDroppedFiles;
+		set {
+			WxKitNative.WindowDragAcceptFiles(Native, value ? (byte)1 : (byte)0);
+			_acceptsDroppedFiles = value;
+		}
 	}
 
 	/// <summary>
 	/// The tooltip that shows when the pointer rests on the window, which is empty when it has
 	/// none, and setting it empty takes it away. A button that shows only an icon is named by its
-	/// tooltip for screen readers, unless <see cref="SetAccessibleName"/> gave it a name. Wraps
+	/// tooltip for screen readers, unless <see cref="AccessibleName"/> gave it a name. Wraps
 	/// GetToolTipText, SetToolTip, and UnsetToolTip.
 	/// </summary>
 	public string ToolTipText {

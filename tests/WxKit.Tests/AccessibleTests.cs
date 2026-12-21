@@ -102,7 +102,7 @@ public class AccessibleTests {
 		panel.Accessible = described;
 		Assert.Same(panel, described.Window);
 		Assert.Throws<InvalidOperationException>(() => new Panel(frame).Accessible = described);
-		panel.SetAccessibleName("Kept");
+		panel.AccessibleName = "Kept";
 		panel.Accessible = null;
 		Assert.Null(panel.Accessible);
 		Assert.Throws<InvalidOperationException>(() => described.Window);

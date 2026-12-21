@@ -2635,7 +2635,7 @@ class WxKit.GraphicsContext : GraphicsObject
     Size2D Size { get; }
     TextMetrics GetTextMetrics(string text)
     Window? Window { get; }
-    bool IsOffsetEnabled { get; }
+    bool IsOffsetEnabled { get; set; }
     bool ShouldOffset()
     bool StartDoc(string message)
     double[] GetPartialTextExtents(string text)
@@ -2670,7 +2670,6 @@ class WxKit.GraphicsContext : GraphicsObject
     void DrawText(string text, double x, double y, GraphicsBrush backgroundBrush)
     void DrawText(string text, double x, double y, double angle)
     void DrawText(string text, double x, double y, double angle, GraphicsBrush backgroundBrush)
-    void EnableOffset(bool enable = true)
     void EndDoc()
     void EndLayer()
     void EndPage()
@@ -3320,7 +3319,7 @@ class WxKit.ListBox : Control, IItemContainer
     int Insert(string item, int position)
     int Insert(string item, int position, object? data)
     int SelectedIndex { get; set; }
-    int TopItem { get; }
+    int TopItem { get; set; }
     object? GetItemData(int index)
     string SelectedItem { get; set; }
     void Clear()
@@ -3328,8 +3327,6 @@ class WxKit.ListBox : Control, IItemContainer
     void Deselect(int index)
     void EnsureVisible(int index)
     void Set(IEnumerable<string> items)
-    void SetFirstItem(int index)
-    void SetFirstItem(string text)
     void SetItemData(int index, object? data)
 [Flags] enum WxKit.ListBoxStyle : long
     AlwaysScrollBar = 512
@@ -3670,17 +3667,14 @@ class WxKit.MessageDialog : Dialog
     MessageDialogStyle Style { get; }
     MessageIcon EffectiveIcon { get; }
     bool HasCustomLabels { get; }
-    bool SetOkCancelLabels(string ok, string cancel)
-    bool SetYesNoCancelLabels(string yes, string no, string cancel)
-    bool SetYesNoLabels(string yes, string no)
-    string CancelLabel { get; }
+    string CancelLabel { get; set; }
     string Caption { get; }
     string ExtendedMessage { get; set; }
     string HelpLabel { get; set; }
     string Message { get; set; }
-    string NoLabel { get; }
+    string NoLabel { get; set; }
     string OkLabel { get; set; }
-    string YesLabel { get; }
+    string YesLabel { get; set; }
 [Flags] enum WxKit.MessageDialogStyle : long
     Cancel = 16
     CancelDefault = 2147483648
@@ -3825,7 +3819,7 @@ class WxKit.MultiChoiceDialog : Dialog
 class WxKit.NativeEventArgs : EventArgs
     EvtHandler? EventObject { get; }
     bool IsSkipped { get; }
-    bool ShouldPropagate()
+    bool ShouldPropagate { get; }
     int Id { get; }
     int StopPropagation()
     long Timestamp { get; }
@@ -3886,8 +3880,11 @@ class WxKit.Notebook : BookCtrlBase
     VerticalScrollBar = -2147483648
     WantsChars = 262144
 sealed class WxKit.NotificationMessage : EvtHandler, IDisposable
+    Icon? CustomIcon { get; set; }
+    MessageIcon Icon { get; set; }
     NotificationMessage()
     NotificationMessage(string title, string message = "", Window? parent = null, MessageIcon icon = MessageIcon.Information)
+    Window? Parent { get; set; }
     bool AddAction(int actionId, string label = "")
     bool Close()
     bool Show(TimeSpan? timeout = null)
@@ -3896,12 +3893,9 @@ sealed class WxKit.NotificationMessage : EvtHandler, IDisposable
     event EventHandler<CommandEventArgs>? Dismissed
     static TaskBarIcon? UseTaskBarIcon(TaskBarIcon icon)
     static bool MswUseToasts(string shortcutPath = "", string appId = "")
+    string Message { get; set; }
+    string Title { get; set; }
     void Dispose()
-    void SetIcon(Icon icon)
-    void SetIcon(MessageIcon icon)
-    void SetMessage(string message)
-    void SetParent(Window parent)
-    void SetTitle(string title)
 class WxKit.NotifyEventArgs : CommandEventArgs
     bool Cancel { get; set; }
 class WxKit.NumberEntryDialog : Dialog
@@ -4515,10 +4509,7 @@ class WxKit.RichMessageDialog : Dialog
     RichMessageDialog(Window? parent, string message, string caption = "Message", MessageDialogStyle style = MessageDialogStyle.Center | MessageDialogStyle.Ok)
     bool HasCustomLabels { get; }
     bool IsCheckBoxChecked { get; }
-    bool SetOkCancelLabels(string ok, string cancel)
-    bool SetYesNoCancelLabels(string yes, string no, string cancel)
-    bool SetYesNoLabels(string yes, string no)
-    string CancelLabel { get; }
+    string CancelLabel { get; set; }
     string Caption { get; }
     string CheckBoxText { get; }
     string DetailedText { get; set; }
@@ -4526,9 +4517,9 @@ class WxKit.RichMessageDialog : Dialog
     string FooterText { get; set; }
     string HelpLabel { get; set; }
     string Message { get; set; }
-    string NoLabel { get; }
+    string NoLabel { get; set; }
     string OkLabel { get; set; }
-    string YesLabel { get; }
+    string YesLabel { get; set; }
     void ShowCheckBox(string checkBoxText, bool isChecked = false)
 sealed class WxKit.RichToolTip
     Bitmap? Bitmap { get; set; }
@@ -8046,7 +8037,7 @@ class WxKit.StyledTextCtrl : Control
     int Length { get; }
     int LineCount { get; }
     int LineFromPosition(int position)
-    int LinesOnScreen()
+    int LinesOnScreen { get; }
     int MainSelection { get; set; }
     int MarginCount { get; set; }
     int MarginGetStyle(int line)
@@ -8197,7 +8188,6 @@ class WxKit.StyledTextCtrl : Control
     void DeleteBackNotLine()
     void DeleteRange(Range range)
     void DeleteSelection()
-    void DiscardEdits()
     void DocumentEnd()
     void DocumentEndExtend()
     void DocumentStart()
@@ -8271,7 +8261,6 @@ class WxKit.StyledTextCtrl : Control
     void MarginSetStyles(int line, ReadOnlySpan<byte> styles)
     void MarginSetText(int line, string text)
     void MarginTextClearAll()
-    void MarkDirty()
     void MarkerAddSet(int line, int markerSet)
     void MarkerDefine(int markerNumber, StyledTextMarkerSymbol markerSymbol, Color? foreground = null, Color? background = null)
     void MarkerDefineBitmap(int markerNumber, Bitmap bitmap)
@@ -9033,6 +9022,7 @@ class WxKit.TextCtrl : Control
     TextProofOptions? ProofCheck { get; set; }
     TextStyle DefaultStyle { get; }
     TextStyle? GetStyle(int position)
+    bool AcceptsOnlyPlainText { get; set; }
     bool AutoComplete(Func<string, IEnumerable<string>> complete)
     bool AutoComplete(IEnumerable<string> choices)
     bool AutoCompleteDirectories()
@@ -9072,17 +9062,14 @@ class WxKit.TextCtrl : Control
     string RtfValue { get; set; }
     string SelectedText { get; }
     string Value { get; set; }
-    void AcceptOnlyPlainText(bool only)
     void AppendText(string text)
     void ChangeValue(string value)
     void Clear()
     void Copy()
     void Cut()
-    void DiscardEdits()
     void EmptyUndoBuffer()
     void ForceUpper()
     void Load(string fileName, TextFileType fileType = TextFileType.Any)
-    void MarkDirty()
     void OsxDisableAllSmartSubstitutions()
     void OsxEnableAutomaticDashSubstitution(bool enable)
     void OsxEnableAutomaticQuoteSubstitution(bool enable)
@@ -9262,8 +9249,11 @@ class WxKit.TimePickerCtrl : Control
     TimePickerCtrl(Window parent, TimeOnly? time = null, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
     event EventHandler<DateEventArgs>? TimeChanged
 sealed class WxKit.Timer : EvtHandler, IDisposable
+    TimeSpan Interval { get; set; }
     Timer()
+    bool IsOneShot { get; set; }
     bool IsRunning { get; }
+    bool Start()
     bool Start(TimeSpan interval, bool oneShot = false)
     event EventHandler<TimerEventArgs>? Tick
     void Dispose()
@@ -9361,11 +9351,11 @@ sealed class WxKit.ToolBarTool
     string LongHelp { get; set; }
     string ShortHelp { get; set; }
 static class WxKit.ToolTip
-    static void Enable(bool enabled)
-    static void SetAutoPop(TimeSpan duration)
-    static void SetDelay(TimeSpan delay)
-    static void SetMaxWidth(int width)
-    static void SetReshow(TimeSpan delay)
+    static TimeSpan? AutoPopDelay { get; set; }
+    static TimeSpan? InitialDelay { get; set; }
+    static TimeSpan? ReshowDelay { get; set; }
+    static bool IsEnabled { get; set; }
+    static int? MaxWidth { get; set; }
 class WxKit.Toolbook : BookCtrlBase
     Toolbook(Window parent, int id = -1, Point? position = null, Size? size = null, ToolbookStyle style = ToolbookStyle.None)
     ToolbookStyle Style { get; set; }
@@ -9935,6 +9925,7 @@ class WxKit.Window : EvtHandler
     WindowExtraStyle ExtraStyle { get; set; }
     WindowStyle Style { get; set; }
     WindowVariant WindowVariant { get; set; }
+    bool AcceptsDroppedFiles { get; set; }
     bool AutoLayout { get; set; }
     bool BeginRepositioningChildren()
     bool CanAcceptFocus { get; }
@@ -10068,13 +10059,13 @@ class WxKit.Window : EvtHandler
     string Label { get; set; }
     string Name { get; set; }
     string ToolTipText { get; set; }
+    string? AccessibleName { get; set; }
     void AlwaysShowScrollBars(bool horizontal = true, bool vertical = true)
     void CaptureMouse()
     void Center(Orientation direction = Orientation.Both)
     void CenterOnParent(Orientation direction = Orientation.Both)
     void ClearBackground()
     void DisableFocusFromKeyboard()
-    void DragAcceptFiles(bool accept)
     void EnableFocusFromKeyboard()
     void EnableVisibleFocus(bool enable)
     void EndRepositioningChildren()
@@ -10097,7 +10088,6 @@ class WxKit.Window : EvtHandler
     void SendSizeEvent(SendSizeEventFlags flags = SendSizeEventFlags.None)
     void SendSizeEventToParent(SendSizeEventFlags flags = SendSizeEventFlags.None)
     void SetAccessibleCurrentRow(int index)
-    void SetAccessibleName(string name)
     void SetAccessibleParts(IEnumerable<AccessiblePart> parts)
     void SetAccessibleRows(IEnumerable<AccessibleRow> rows, int rowCount)
     void SetCanFocus(bool canFocus)
@@ -10197,10 +10187,10 @@ class WxKit.WizardPage : Panel
     WizardPage? Next { get; }
     WizardPage? Previous { get; }
 class WxKit.WizardPageSimple : WizardPage
+    WizardPage? Next { get; set; }
+    WizardPage? Previous { get; set; }
     WizardPageSimple(Wizard parent, WizardPage? previous = null, WizardPage? next = null, Bitmap? bitmap = null)
     static void Chain(WizardPageSimple first, WizardPageSimple second)
-    void SetNext(WizardPage? next)
-    void SetPrevious(WizardPage? previous)
 class WxKit.WrapSizer : BoxSizer
     WrapSizer(Orientation orientation = Orientation.Horizontal, WrapSizerFlags flags = WrapSizerFlags.Default)
 [Flags] enum WxKit.WrapSizerFlags : int

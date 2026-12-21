@@ -34,7 +34,10 @@ internal static class Internals {
 		// wxWidgets' constructors take rows or columns first by how many follow, so this one is hand-written.
 		foreach (string grid in (string[])["wxGridSizer", "wxFlexGridSizer"]) tweaks.Class(grid).IgnoreOverload(grid, "vgap", "int").InternalOverload(grid, "gap", "const wxSize &");
 		tweaks.Class("wxWindow").IntParameter("FindWindow", "id").IntParameter("FindWindowById", "id");
+		tweaks.Class("wxStyledTextCtrl").Property("LinesOnScreen", "LinesOnScreen");
+		tweaks.Class("wxEvent").Property("ShouldPropagate", "ShouldPropagate");
 		foreach (string text in (string[])["wxTextCtrl", "wxStyledTextCtrl"]) {
+			tweaks.Class(text).Ignore("MarkDirty", "DiscardEdits");
 			tweaks.Class(text).Rename("PositionToXY", "TryGetColumnAndLine").ParameterName("PositionToXY", "x", "column").ParameterName("PositionToXY", "y", "line")
 				.Rename("XYToPosition", "PositionFromColumnAndLine").ParameterName("XYToPosition", "x", "column").ParameterName("XYToPosition", "y", "line");
 		}

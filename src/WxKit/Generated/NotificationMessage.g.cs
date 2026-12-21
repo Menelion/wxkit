@@ -10,10 +10,6 @@ public unsafe partial class NotificationMessage : EvtHandler {
 	public NotificationMessage() : this(CreateNative()) {
 	}
 
-	/// <summary>Create a notification object with the given attributes.</summary>
-	public NotificationMessage(string title, string message = "", Window? parent = null, MessageIcon icon = MessageIcon.Information) : this(CreateNative(title, message, parent, icon)) {
-	}
-
 	internal NotificationMessage(WxkEvtHandler* native) : base(native) {
 	}
 
@@ -57,37 +53,6 @@ public unsafe partial class NotificationMessage : EvtHandler {
 		}
 	}
 
-	/// <summary>This parameter can be currently used to specify the icon to show in the notification.</summary>
-	public void SetIcon(MessageIcon icon) => WxKitNative.NotificationMessageSetFlags(NativeHandler, (int)icon);
-
-	/// <summary>Specify a custom icon to be displayed in the notification.</summary>
-	public void SetIcon(Icon icon) {
-		ArgumentNullException.ThrowIfNull(icon);
-		WxKitNative.NotificationMessageSetIcon(NativeHandler, icon.Native);
-	}
-
-	/// <summary>Set the main text of the notification.</summary>
-	public void SetMessage(string message) {
-		ArgumentNullException.ThrowIfNull(message);
-		fixed (char* messageText = message) {
-			WxKitNative.NotificationMessageSetMessage(NativeHandler, messageText, NativeString.Length(message));
-		}
-	}
-
-	/// <summary>Set the parent for this notification: the notification will be associated with the top level parent of this window or, if this method is not called, with the main application window by default.</summary>
-	public void SetParent(Window parent) {
-		ArgumentNullException.ThrowIfNull(parent);
-		WxKitNative.NotificationMessageSetParent(NativeHandler, (WxkWindow*)parent.Native);
-	}
-
-	/// <summary>Set the title, it must be a concise string (not more than 64 characters), use SetMessage() to give the user more details.</summary>
-	public void SetTitle(string title) {
-		ArgumentNullException.ThrowIfNull(title);
-		fixed (char* titleText = title) {
-			WxKitNative.NotificationMessageSetTitle(NativeHandler, titleText, NativeString.Length(title));
-		}
-	}
-
 	/// <summary>If the application already uses a wxTaskBarIcon, it should be connected to notifications by using this method.</summary>
 	public static TaskBarIcon? UseTaskBarIcon(TaskBarIcon icon) {
 		Application.VerifyAccess();
@@ -97,16 +62,6 @@ public unsafe partial class NotificationMessage : EvtHandler {
 
 	private static WxkEvtHandler* CreateNative() {
 		Application.VerifyAccess();
-		return WxKitNative.NotificationMessageNewDefault();
-	}
-
-	private static WxkEvtHandler* CreateNative(string title, string message, Window? parent, MessageIcon icon) {
-		Application.VerifyAccess();
-		ArgumentNullException.ThrowIfNull(title);
-		ArgumentNullException.ThrowIfNull(message);
-		fixed (char* titleText = title)
-		fixed (char* messageText = message) {
-			return WxKitNative.NotificationMessageNewStringStringWindowMessageIcon(titleText, NativeString.Length(title), messageText, NativeString.Length(message), parent is null ? null : (WxkWindow*)parent.Native, (int)icon);
-		}
+		return WxKitNative.NotificationMessageNew();
 	}
 }

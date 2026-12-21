@@ -213,7 +213,7 @@ public class SideEffectTests {
 		ListBox list = new(frame, Enumerable.Range(0, 50).Select(item => $"Item {item}"), size: new Size(200, 120));
 		frame.Show();
 		list.SelectedIndex = 5;
-		list.SetFirstItem(30);
+		list.TopItem = 30;
 		Assert.Equal(30, list.TopItem);
 		list.Items[5] = "Renamed";
 		Assert.Equal("Renamed", list.Items[5]);
@@ -239,7 +239,7 @@ public class SideEffectTests {
 		KeepSizes(frame);
 		ListBox list = new(frame, Enumerable.Range(0, 50).Select(item => $"Item {item}"), size: new Size(200, 120));
 		frame.Show();
-		list.SetFirstItem(20);
+		list.TopItem = 20;
 		Assert.Equal(20, list.TopItem);
 		list.Items[25] = "Renamed";
 		Assert.Equal(20, list.TopItem);
@@ -252,7 +252,7 @@ public class SideEffectTests {
 		ListBox list = new(frame, Enumerable.Range(0, 50).Select(item => $"Item {item}"), size: new Size(200, 120));
 		frame.Show();
 		list.SelectedIndex = 22;
-		list.SetFirstItem(20);
+		list.TopItem = 20;
 		list.Items[25] = "Renamed";
 		Assert.Equal((22, 22, 20), (list.SelectedIndex, Win32.CaretIndexOf(list), list.TopItem));
 	});
@@ -263,7 +263,7 @@ public class SideEffectTests {
 		KeepSizes(frame);
 		ListBox list = new(frame, Enumerable.Range(0, 50).Select(item => $"Item {item}"), size: new Size(200, 120));
 		frame.Show();
-		list.SetFirstItem(20);
+		list.TopItem = 20;
 		list.Insert("Inserted", 45);
 		int afterInsert = list.TopItem;
 		list.Delete(45);
@@ -299,7 +299,7 @@ public class SideEffectTests {
 		text.ForegroundColor = new Color(0, 0, 200);
 		text.BackgroundColor = new Color(255, 255, 220);
 		Assert.False(text.IsModified);
-		text.MarkDirty();
+		text.IsModified = true;
 		text.Font = text.Font!.WithLargerSize();
 		text.ForegroundColor = new Color(200, 0, 0);
 		Assert.True(text.IsModified);
@@ -455,7 +455,7 @@ public class SideEffectTests {
 		string value = string.Join("\n", Enumerable.Range(0, 50).Select(number => $"{number} {line}"));
 		TextCtrl text = new(frame, value, size: new Size(200, 100), style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.DontWrap);
 		text.EmptyUndoBuffer();
-		text.DiscardEdits();
+		text.IsModified = false;
 		text.Select(10..20);
 		int changes = 0;
 		text.TextChanged += (_, _) => changes++;
@@ -464,7 +464,7 @@ public class SideEffectTests {
 		text.Style &= ~TextCtrlStyle.DontWrap;
 		Assert.True(text.LineCount > 50, $"{text.LineCount} lines");
 		Assert.Equal((value, 10, 10, false, false, 0, handle), (text.Value, text.SelectionStart, text.SelectionLength, text.IsModified, text.CanUndo, changes, text.NativeHandle));
-		text.MarkDirty();
+		text.IsModified = true;
 		text.Style |= TextCtrlStyle.DontWrap;
 		Assert.Equal(50, text.LineCount);
 		Assert.Equal((value, 10, 10, true, false, 0, handle), (text.Value, text.SelectionStart, text.SelectionLength, text.IsModified, text.CanUndo, changes, text.NativeHandle));

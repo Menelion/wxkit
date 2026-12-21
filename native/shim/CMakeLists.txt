@@ -96,6 +96,7 @@ set(WXK_SOURCES
 	src/notices.cpp
 	src/preferences.cpp
 	src/numbers.cpp
+	src/messagedialog.cpp
 	src/printing.cpp
 	src/imagedata.cpp
 	src/imagepixels.cpp

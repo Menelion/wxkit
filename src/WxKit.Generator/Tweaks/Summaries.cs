@@ -26,11 +26,8 @@ internal static class Summaries {
 				.Summary("GetExtendedMessage", "More text, shown below the message and less prominently, or empty for none.")
 				.Summary("GetMessageDialogStyle", "The buttons, the icon, and the other choices the dialog was made with.")
 				.Summary("GetEffectiveIcon", "The icon the dialog shows: the one its style names, or, when it names none, a question mark for a dialog with Yes and No buttons and an information icon otherwise.")
-				.Summary("HasCustomLabels", "Whether any button has a label of the application's own, from SetYesNoLabels or the other members that set them.")
+				.Summary("HasCustomLabels", "Whether any button has a label of the application's own, such as from OkLabel.")
 				.Summary("GetOKLabel", "The OK button's label: the application's own, or the standard one.")
-				.Summary("GetCancelLabel", "The Cancel button's label: the application's own, or the standard one.")
-				.Summary("GetYesLabel", "The Yes button's label: the application's own, or the standard one.")
-				.Summary("GetNoLabel", "The No button's label: the application's own, or the standard one.")
 				.Summary("GetHelpLabel", "The Help button's label: the application's own, or the standard one."));
 		}
 		tweaks.Class("wxProgressDialog").Summary("wxProgressDialog", "Creates a progress dialog with a title, a message, and the value at which the work is done, and shows it.");

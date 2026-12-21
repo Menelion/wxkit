@@ -59,8 +59,8 @@ type NewProjectWizard(parent: Window) as this =
             | DesktopApp _ -> options :> WizardPage, options :> WizardPage
             | ConsoleApp
             | Library -> summary, kindPage
-        kindPage.SetNext before
-        summary.SetPrevious after
+        kindPage.Next <- before
+        summary.Previous <- after
 
     let stack (windows: Window list) =
         column {

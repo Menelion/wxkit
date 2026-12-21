@@ -9,16 +9,16 @@ WXK_FUNCTION(void) wxk_Event_ResumePropagation(wxk_Event* self, int32_t propagat
 	wxk::Guard([&] { static_cast<wxEvent*>(wxk::Unwrap(self))->ResumePropagation(static_cast<int>(propagationLevel)); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_Event_ShouldPropagate(wxk_Event* self) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxEvent*>(wxk::Unwrap(self))->ShouldPropagate()) ? 1 : 0; });
-}
-
 WXK_FUNCTION(void) wxk_Event_Skip(wxk_Event* self, uint8_t skip) noexcept {
 	wxk::Guard([&] { static_cast<wxEvent*>(wxk::Unwrap(self))->Skip(skip != 0); });
 }
 
 WXK_FUNCTION(int32_t) wxk_Event_StopPropagation(wxk_Event* self) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxEvent*>(wxk::Unwrap(self))->StopPropagation()); });
+}
+
+WXK_FUNCTION(uint8_t) wxk_Event_ShouldPropagate(wxk_Event* self) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxEvent*>(wxk::Unwrap(self))->ShouldPropagate()) ? 1 : 0; });
 }
 
 WXK_FUNCTION(int32_t) wxk_Event_GetId(wxk_Event* self) noexcept {

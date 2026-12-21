@@ -94,7 +94,7 @@ type ChecklistControl(parent: Window, texts: string seq) as this =
     do
         // A self-drawn window has no name of its own, which macOS needs, so take the label's.
         match this.PreviousSibling with
-        | :? StaticText as label -> this.SetAccessibleName label.LabelText
+        | :? StaticText as label -> this.AccessibleName <- label.LabelText
         | _ -> ()
         this.BackgroundStyle <- BackgroundStyle.Paint
         this.MinSize <- Size(240, rowHeight () * max items.Length 4)

@@ -5,9 +5,9 @@ public class NotificationTests {
 	[Fact]
 	public Task MakesAndFreesANotification() => Gui.WithFrame(frame => {
 		NotificationMessage notification = new("Saved", "Your tasks are saved.", frame, MessageIcon.Warning);
-		notification.SetTitle("Backed up");
-		notification.SetMessage("Your tasks are backed up.");
-		notification.SetIcon(MessageIcon.Error);
+		notification.Title = "Backed up";
+		notification.Message = "Your tasks are backed up.";
+		notification.Icon = MessageIcon.Error;
 		notification.Click += (_, _) => { };
 		Assert.False(notification.IsDisposed);
 		notification.Dispose();

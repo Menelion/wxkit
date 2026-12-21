@@ -56,10 +56,10 @@ public class AccessiblePartsTests {
 		list.SetAccessibleRows([], 0);
 		IAccessible msaa = Msaa.Of(list);
 		Assert.Equal("Shopping list:", msaa.GetName(0));
-		list.SetAccessibleName("Groceries");
+		list.AccessibleName = "Groceries";
 		Assert.Equal("Groceries", msaa.GetName(0));
 		Panel named = new(panel);
-		named.SetAccessibleName("Named first");
+		named.AccessibleName = "Named first";
 		named.SetAccessibleParts([]);
 		Assert.Equal("Named first", Msaa.Of(named).GetName(0));
 	});

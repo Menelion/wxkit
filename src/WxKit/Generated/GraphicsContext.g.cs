@@ -37,7 +37,10 @@ public unsafe partial class GraphicsContext : GraphicsObject {
 	}
 
 	/// <summary>Helper to determine if a 0.5 offset should be applied for the drawing operation.</summary>
-	public bool IsOffsetEnabled => WxKitNative.GraphicsContextOffsetEnabled(Native) != 0;
+	public bool IsOffsetEnabled {
+		get => WxKitNative.GraphicsContextOffsetEnabled(Native) != 0;
+		set => WxKitNative.GraphicsContextEnableOffset(Native, value ? (byte)1 : (byte)0);
+	}
 
 	/// <summary>Returns the current pen used for stroking.</summary>
 	public GraphicsPen? Pen {
@@ -226,9 +229,6 @@ public unsafe partial class GraphicsContext : GraphicsObject {
 			WxKitNative.GraphicsContextDrawTextStringDoubleDoubleDoubleGraphicsBrush(Native, textText, NativeString.Length(text), x, y, angle, backgroundBrush.Native);
 		}
 	}
-
-	/// <summary>Indicates whether the context should try to offset for pixel boundaries.</summary>
-	public void EnableOffset(bool enable = true) => WxKitNative.GraphicsContextEnableOffset(Native, enable ? (byte)1 : (byte)0);
 
 	/// <summary>Done with that document (relevant only for printing / pdf / etc.).</summary>
 	public void EndDoc() => WxKitNative.GraphicsContextEndDoc(Native);

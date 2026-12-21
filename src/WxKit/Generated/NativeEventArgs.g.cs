@@ -12,14 +12,14 @@ public unsafe partial class NativeEventArgs {
 	/// <summary>Returns true if the event handler should be skipped, false otherwise.</summary>
 	public bool IsSkipped => WxKitNative.EventGetSkipped(Handle) != 0;
 
+	/// <summary>Test if this event should be propagated or not, i.e. if the propagation level is currently greater than 0.</summary>
+	public bool ShouldPropagate => WxKitNative.EventShouldPropagate(Handle) != 0;
+
 	/// <summary>Gets the timestamp for the event.</summary>
 	public long Timestamp => WxKitNative.EventGetTimestamp(Handle);
 
 	/// <summary>Sets the propagation level to the given value (for example returned from an earlier call to wxEvent::StopPropagation).</summary>
 	public void ResumePropagation(int propagationLevel) => WxKitNative.EventResumePropagation(Handle, propagationLevel);
-
-	/// <summary>Test if this event should be propagated or not, i.e. if the propagation level is currently greater than 0.</summary>
-	public bool ShouldPropagate() => WxKitNative.EventShouldPropagate(Handle) != 0;
 
 	/// <summary>This method can be used inside an event handler to control whether further event handlers bound to this event will be called after the current one returns.</summary>
 	public void Skip(bool skip = true) => WxKitNative.EventSkip(Handle, skip ? (byte)1 : (byte)0);

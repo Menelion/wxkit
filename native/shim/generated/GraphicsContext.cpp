@@ -225,10 +225,6 @@ WXK_FUNCTION(uint8_t) wxk_GraphicsContext_ShouldOffset(wxk_Object* self) noexcep
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxGraphicsContext*>(wxk::Unwrap(self))->ShouldOffset()) ? 1 : 0; });
 }
 
-WXK_FUNCTION(void) wxk_GraphicsContext_EnableOffset(wxk_Object* self, uint8_t enable) noexcept {
-	wxk::Guard([&] { static_cast<wxGraphicsContext*>(wxk::Unwrap(self))->EnableOffset(enable != 0); });
-}
-
 WXK_FUNCTION(wxk_Size) wxk_GraphicsContext_FromDIP_Size(wxk_Object* self, wxk_Size size) noexcept {
 	return wxk::Guard<wxk_Size>(wxk_Size{-1, -1}, [&]() -> wxk_Size { return wxk::ToSize(static_cast<wxGraphicsContext*>(wxk::Unwrap(self))->FromDIP(wxk::FromSize(size))); });
 }
@@ -255,6 +251,10 @@ WXK_FUNCTION(int32_t) wxk_GraphicsContext_ToDIP_Int(wxk_Object* self, int32_t va
 
 WXK_FUNCTION(uint8_t) wxk_GraphicsContext_OffsetEnabled(wxk_Object* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxGraphicsContext*>(wxk::Unwrap(self))->OffsetEnabled()) ? 1 : 0; });
+}
+
+WXK_FUNCTION(void) wxk_GraphicsContext_EnableOffset(wxk_Object* self, uint8_t enable) noexcept {
+	wxk::Guard([&] { static_cast<wxGraphicsContext*>(wxk::Unwrap(self))->EnableOffset(enable != 0); });
 }
 
 WXK_FUNCTION(wxk_Rect2D) wxk_GraphicsContext_GetClipBox(wxk_Object* self) noexcept {

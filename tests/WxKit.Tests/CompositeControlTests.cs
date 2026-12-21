@@ -26,7 +26,15 @@ public class CompositeControlTests {
 		Assert.True(dialog.IsCheckBoxChecked);
 		Assert.Equal("The file goes to the recycle bin.", dialog.DetailedText);
 		Assert.Equal("You can undo this.", dialog.FooterText);
-		Assert.True(dialog.SetYesNoLabels("&Delete", "&Keep"));
+		dialog.YesLabel = "&Delete";
+		Assert.True(dialog.HasCustomLabels);
+		string no = dialog.NoLabel;
+		dialog.CancelLabel = "&Later";
+		Assert.Equal(no, dialog.NoLabel);
+		dialog.NoLabel = "&Keep";
+		Assert.EndsWith("Delete", dialog.YesLabel);
+		Assert.EndsWith("Keep", dialog.NoLabel);
+		Assert.EndsWith("Later", dialog.CancelLabel);
 		Assert.Equal("Delete the file?", dialog.Message);
 	});
 

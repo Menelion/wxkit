@@ -129,10 +129,10 @@ public class TextStyleTests {
 	[Fact]
 	public Task LeavesTheModifiedFlagAsItWasForAStyle() => Gui.WithFrame(frame => {
 		TextCtrl text = RichText(frame, "some styled text");
-		text.DiscardEdits();
+		text.IsModified = false;
 		Assert.True(text.SetStyle(0..4, new TextStyle { ForegroundColor = Red, Alignment = TextAlignment.Center }));
 		Assert.False(text.IsModified);
-		text.MarkDirty();
+		text.IsModified = true;
 		Assert.True(text.SetStyle(5..11, new TextStyle { FontWeight = FontWeight.Bold }));
 		Assert.True(text.IsModified);
 	});
@@ -192,7 +192,7 @@ public class TextStyleTests {
 		TextCtrl text = new(frame, value, size: new Size(300, 120), style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.DontWrap);
 		frame.ShowWithoutActivating();
 		text.EmptyUndoBuffer();
-		text.DiscardEdits();
+		text.IsModified = false;
 		text.Select(2..5);
 		int changes = 0;
 		text.TextChanged += (_, _) => changes++;
@@ -298,12 +298,12 @@ public class TextStyleTests {
 		TextCtrl text = RichText(frame, "");
 		text.ChangeValue("some styled text");
 		text.EmptyUndoBuffer();
-		text.DiscardEdits();
+		text.IsModified = false;
 		TextStyleRange[] ranges = [new(0..4, new TextStyle { ForegroundColor = Red }), new(5..11, new TextStyle { FontWeight = FontWeight.Bold, Alignment = TextAlignment.Center })];
 		Assert.True(text.SetStyles(ranges));
 		Assert.False(text.CanUndo);
 		Assert.False(text.IsModified);
-		text.MarkDirty();
+		text.IsModified = true;
 		Assert.True(text.SetStyles(ranges));
 		Assert.True(text.IsModified);
 	});
@@ -339,7 +339,7 @@ public class TextStyleTests {
 	public Task StylesAReadOnlyControlAndLeavesItReadOnly() => Gui.WithFrame(frame => {
 		TextCtrl text = new(frame, "one two three four", style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.ReadOnly);
 		text.EmptyUndoBuffer();
-		text.DiscardEdits();
+		text.IsModified = false;
 		text.Select(2..5);
 		int changes = 0;
 		text.TextChanged += (_, _) => changes++;
@@ -368,7 +368,7 @@ public class TextStyleTests {
 	public Task StylesAReadOnlySingleLineControlOnWindows() => Gui.WithFrame(frame => {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows styles a single-line control.");
 		TextCtrl text = new(frame, "one two", style: TextCtrlStyle.Rich2 | TextCtrlStyle.ReadOnly);
-		text.DiscardEdits();
+		text.IsModified = false;
 		Assert.True(text.SetStyle(0..3, new TextStyle { ForegroundColor = Red }));
 		Assert.True(text.SetStyles([new(4..7, new TextStyle { ForegroundColor = Blue })]));
 		AssertColor(Red, text.GetStyle(1)!.ForegroundColor);
@@ -439,7 +439,7 @@ public class TextStyleTests {
 		text.ChangeValue("some\ttabbed\ttext");
 		frame.Show();
 		text.EmptyUndoBuffer();
-		text.DiscardEdits();
+		text.IsModified = false;
 		text.Select(5..11);
 		int changes = 0;
 		text.TextChanged += (_, _) => changes++;
@@ -450,7 +450,7 @@ public class TextStyleTests {
 		Assert.Equal(5, text.SelectionStart);
 		Assert.Equal(6, text.SelectionLength);
 		Assert.Equal("some\ttabbed\ttext", text.Value);
-		text.MarkDirty();
+		text.IsModified = true;
 		Assert.True(text.SetDefaultTabInterval(10));
 		Assert.True(text.IsModified);
 	});
@@ -492,7 +492,7 @@ public class TextStyleTests {
 
 	private static TextCtrl PlainOnly(Frame frame) {
 		TextCtrl text = RichText(frame, "");
-		text.AcceptOnlyPlainText(true);
+		text.AcceptsOnlyPlainText = true;
 		return text;
 	}
 
@@ -533,7 +533,7 @@ public class TextStyleTests {
 		Assert.Equal("bold", plain.Value);
 		Assert.NotEqual(FontWeight.Bold, plain.GetStyle(1)!.FontWeight);
 		TextCtrl again = PlainOnly(frame);
-		again.AcceptOnlyPlainText(false);
+		again.AcceptsOnlyPlainText = false;
 		Assert.NotEqual(0, await Drop(again));
 		Assert.Equal("bold", again.Value);
 		Assert.Equal(FontWeight.Bold, again.GetStyle(1)!.FontWeight);

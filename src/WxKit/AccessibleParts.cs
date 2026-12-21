@@ -25,7 +25,7 @@ public unsafe partial class Window {
 	/// On Windows, the window's accessible object answers from the parts, through Microsoft Active
 	/// Accessibility, so the window cannot have an <see cref="Accessible"/> of its own as well. On
 	/// macOS and Linux, wxWidgets gives them to NSAccessibility and ATK. Name the window itself with
-	/// <see cref="SetAccessibleName"/>, such as with the label before it, which Windows also falls
+	/// <see cref="AccessibleName"/>, such as with the label before it, which Windows also falls
 	/// back to.
 	/// </remarks>
 	public void SetAccessibleParts(IEnumerable<AccessiblePart> parts) {

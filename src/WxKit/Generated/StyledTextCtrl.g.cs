@@ -536,6 +536,9 @@ public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Bit set of LineEndType enumertion for which line ends beyond the standard LF, CR, and CRLF are supported by the lexer.</summary>
 	public StyledTextLineEndTypes LineEndTypesSupported => (StyledTextLineEndTypes)WxKitNative.StyledTextCtrlGetLineEndTypesSupported(Native);
 
+	/// <summary>Retrieves the number of lines completely visible.</summary>
+	public int LinesOnScreen => WxKitNative.StyledTextCtrlLinesOnScreen(Native);
+
 	/// <summary>Which selection is the main selection.</summary>
 	public int MainSelection {
 		get => WxKitNative.StyledTextCtrlGetMainSelection(Native);
@@ -1475,9 +1478,6 @@ public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Retrieve a description of a style.</summary>
 	public string DescriptionOfStyle(int style) => NativeString.Take(WxKitNative.StyledTextCtrlDescriptionOfStyle(Native, style));
 
-	/// <summary>Resets the internal modified flag as if the current changes had been saved.</summary>
-	public void DiscardEdits() => WxKitNative.StyledTextCtrlDiscardEdits(Native);
-
 	/// <summary>Where styles are duplicated by a feature such as active/inactive code return the distance between the two types.</summary>
 	public int DistanceToSecondaryStyles() => WxKitNative.StyledTextCtrlDistanceToSecondaryStyles(Native);
 
@@ -1909,9 +1909,6 @@ public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Join the lines in the target.</summary>
 	public void LinesJoin() => WxKitNative.StyledTextCtrlLinesJoin(Native);
 
-	/// <summary>Retrieves the number of lines completely visible.</summary>
-	public int LinesOnScreen() => WxKitNative.StyledTextCtrlLinesOnScreen(Native);
-
 	/// <summary>Split the lines in the target into lines that are less wide than pixelWidth where possible.</summary>
 	public void LinesSplit(int pixelWidth) => WxKitNative.StyledTextCtrlLinesSplit(Native, pixelWidth);
 
@@ -1945,9 +1942,6 @@ public unsafe partial class StyledTextCtrl : Control {
 
 	/// <summary>Clear the margin text on all lines.</summary>
 	public void MarginTextClearAll() => WxKitNative.StyledTextCtrlMarginTextClearAll(Native);
-
-	/// <summary>Mark text as modified (dirty).</summary>
-	public void MarkDirty() => WxKitNative.StyledTextCtrlMarkDirty(Native);
 
 	/// <summary>Add a marker to a line, returning an ID which can be used to find or delete the marker.</summary>
 	public int MarkerAdd(int line, int markerNumber) => WxKitNative.StyledTextCtrlMarkerAdd(Native, line, markerNumber);

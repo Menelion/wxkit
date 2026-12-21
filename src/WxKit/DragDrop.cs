@@ -71,7 +71,7 @@ public static unsafe class DragDrop {
 /// <summary>
 /// Takes content dropped on a window, in the formats given. Wraps wxDropTarget. Set a window's
 /// <see cref="Window.DropTarget"/> to it, and the window keeps it until it is destroyed, or given
-/// another, or null. To take only files, <see cref="Window.DragAcceptFiles"/> and its FilesDropped
+/// another, or null. To take only files, <see cref="Window.AcceptsDroppedFiles"/> and its FilesDropped
 /// event are enough.
 /// </summary>
 /// <example>

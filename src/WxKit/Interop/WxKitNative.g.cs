@@ -2755,10 +2755,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void EventResumePropagation(WxkEvent* self, int propagationLevel);
 
-	[LibraryImport(Library, EntryPoint = "wxk_Event_ShouldPropagate")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte EventShouldPropagate(WxkEvent* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_Event_Skip")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void EventSkip(WxkEvent* self, byte skip);
@@ -2766,6 +2762,10 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_Event_StopPropagation")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int EventStopPropagation(WxkEvent* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_Event_ShouldPropagate")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte EventShouldPropagate(WxkEvent* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Event_GetId")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -3863,10 +3863,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte GraphicsContextShouldOffset(WxkObject* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_EnableOffset")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void GraphicsContextEnableOffset(WxkObject* self, byte enable);
-
 	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_FromDIP_Size")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial Size GraphicsContextFromDIPSize(WxkObject* self, Size size);
@@ -3894,6 +3890,10 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_OffsetEnabled")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte GraphicsContextOffsetEnabled(WxkObject* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_EnableOffset")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void GraphicsContextEnableOffset(WxkObject* self, byte enable);
 
 	[LibraryImport(Library, EntryPoint = "wxk_GraphicsContext_GetClipBox")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4771,14 +4771,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ListBoxIsSelected(WxkWindow* self, int index);
 
-	[LibraryImport(Library, EntryPoint = "wxk_ListBox_SetFirstItem_Int")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void ListBoxSetFirstItemInt(WxkWindow* self, int index);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ListBox_SetFirstItem_String")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void ListBoxSetFirstItemString(WxkWindow* self, char* text, nuint textLength);
-
 	[LibraryImport(Library, EntryPoint = "wxk_ListBox_EnsureVisible")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void ListBoxEnsureVisible(WxkWindow* self, int index);
@@ -4831,6 +4823,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void ListBoxDelete(WxkWindow* self, uint index);
 
+	[LibraryImport(Library, EntryPoint = "wxk_ListBox_GetTopItem")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int ListBoxGetTopItem(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ListBox_SetFirstItem")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void ListBoxSetFirstItem(WxkWindow* self, int index);
+
 	[LibraryImport(Library, EntryPoint = "wxk_ListBox_HasMultipleSelection")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ListBoxHasMultipleSelection(WxkWindow* self);
@@ -4854,10 +4854,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_ListBox_GetCountPerPage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int ListBoxGetCountPerPage(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ListBox_GetTopItem")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int ListBoxGetTopItem(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListBox_IsEmpty")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -5667,17 +5663,17 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* MessageDialogNew(WxkWindow* parent, char* message, nuint messageLength, char* caption, nuint captionLength, long style, Point position);
 
-	[LibraryImport(Library, EntryPoint = "wxk_MessageDialog_SetOKCancelLabels")]
+	[LibraryImport(Library, EntryPoint = "wxk_MessageDialog_GetYesLabel")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte MessageDialogSetOKCancelLabels(WxkWindow* self, char* ok, nuint okLength, char* cancel, nuint cancelLength);
+	public static partial WxkString* MessageDialogGetYesLabel(WxkWindow* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_MessageDialog_SetYesNoCancelLabels")]
+	[LibraryImport(Library, EntryPoint = "wxk_MessageDialog_GetNoLabel")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte MessageDialogSetYesNoCancelLabels(WxkWindow* self, char* yes, nuint yesLength, char* no, nuint noLength, char* cancel, nuint cancelLength);
+	public static partial WxkString* MessageDialogGetNoLabel(WxkWindow* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_MessageDialog_SetYesNoLabels")]
+	[LibraryImport(Library, EntryPoint = "wxk_MessageDialog_GetCancelLabel")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte MessageDialogSetYesNoLabels(WxkWindow* self, char* yes, nuint yesLength, char* no, nuint noLength);
+	public static partial WxkString* MessageDialogGetCancelLabel(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_MessageDialog_GetMessageDialogStyle")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -5707,14 +5703,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte MessageDialogHasCustomLabels(WxkWindow* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_MessageDialog_GetYesLabel")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* MessageDialogGetYesLabel(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_MessageDialog_GetNoLabel")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* MessageDialogGetNoLabel(WxkWindow* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_MessageDialog_GetOKLabel")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* MessageDialogGetOKLabel(WxkWindow* self);
@@ -5722,10 +5710,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_MessageDialog_SetOKLabel")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte MessageDialogSetOKLabel(WxkWindow* self, char* ok, nuint okLength);
-
-	[LibraryImport(Library, EntryPoint = "wxk_MessageDialog_GetCancelLabel")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* MessageDialogGetCancelLabel(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_MessageDialog_GetHelpLabel")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -5987,29 +5971,13 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int NotebookGetTabOrientation(WxkWindow* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_NotificationMessage_new_Default")]
+	[LibraryImport(Library, EntryPoint = "wxk_NotificationMessage_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkEvtHandler* NotificationMessageNewDefault();
-
-	[LibraryImport(Library, EntryPoint = "wxk_NotificationMessage_new_StringStringWindowMessageIcon")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkEvtHandler* NotificationMessageNewStringStringWindowMessageIcon(char* title, nuint titleLength, char* message, nuint messageLength, WxkWindow* parent, int icon);
-
-	[LibraryImport(Library, EntryPoint = "wxk_NotificationMessage_Show")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte NotificationMessageShow(WxkEvtHandler* self, int timeout);
-
-	[LibraryImport(Library, EntryPoint = "wxk_NotificationMessage_AddAction")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte NotificationMessageAddAction(WxkEvtHandler* self, int actionId, char* label, nuint labelLength);
-
-	[LibraryImport(Library, EntryPoint = "wxk_NotificationMessage_Close")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte NotificationMessageClose(WxkEvtHandler* self);
+	public static partial WxkEvtHandler* NotificationMessageNew();
 
 	[LibraryImport(Library, EntryPoint = "wxk_NotificationMessage_SetFlags")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void NotificationMessageSetFlags(WxkEvtHandler* self, int icon);
+	public static partial void NotificationMessageSetFlags(WxkEvtHandler* self, int flags);
 
 	[LibraryImport(Library, EntryPoint = "wxk_NotificationMessage_SetIcon")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -6026,6 +5994,18 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_NotificationMessage_SetTitle")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void NotificationMessageSetTitle(WxkEvtHandler* self, char* title, nuint titleLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_NotificationMessage_Show")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte NotificationMessageShow(WxkEvtHandler* self, int timeout);
+
+	[LibraryImport(Library, EntryPoint = "wxk_NotificationMessage_AddAction")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte NotificationMessageAddAction(WxkEvtHandler* self, int actionId, char* label, nuint labelLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_NotificationMessage_Close")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte NotificationMessageClose(WxkEvtHandler* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_NotificationMessage_UseTaskBarIcon")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -6967,21 +6947,21 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkWindow* RichMessageDialogNew(WxkWindow* parent, char* message, nuint messageLength, char* caption, nuint captionLength, long style);
 
+	[LibraryImport(Library, EntryPoint = "wxk_RichMessageDialog_GetYesLabel")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkString* RichMessageDialogGetYesLabel(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_RichMessageDialog_GetNoLabel")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkString* RichMessageDialogGetNoLabel(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_RichMessageDialog_GetCancelLabel")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkString* RichMessageDialogGetCancelLabel(WxkWindow* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_RichMessageDialog_ShowCheckBox")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void RichMessageDialogShowCheckBox(WxkWindow* self, char* checkBoxText, nuint checkBoxTextLength, byte isChecked);
-
-	[LibraryImport(Library, EntryPoint = "wxk_RichMessageDialog_SetOKCancelLabels")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte RichMessageDialogSetOKCancelLabels(WxkWindow* self, char* ok, nuint okLength, char* cancel, nuint cancelLength);
-
-	[LibraryImport(Library, EntryPoint = "wxk_RichMessageDialog_SetYesNoCancelLabels")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte RichMessageDialogSetYesNoCancelLabels(WxkWindow* self, char* yes, nuint yesLength, char* no, nuint noLength, char* cancel, nuint cancelLength);
-
-	[LibraryImport(Library, EntryPoint = "wxk_RichMessageDialog_SetYesNoLabels")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte RichMessageDialogSetYesNoLabels(WxkWindow* self, char* yes, nuint yesLength, char* no, nuint noLength);
 
 	[LibraryImport(Library, EntryPoint = "wxk_RichMessageDialog_GetDetailedText")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -7043,14 +7023,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte RichMessageDialogHasCustomLabels(WxkWindow* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_RichMessageDialog_GetYesLabel")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* RichMessageDialogGetYesLabel(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_RichMessageDialog_GetNoLabel")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* RichMessageDialogGetNoLabel(WxkWindow* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_RichMessageDialog_GetOKLabel")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* RichMessageDialogGetOKLabel(WxkWindow* self);
@@ -7058,10 +7030,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_RichMessageDialog_SetOKLabel")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte RichMessageDialogSetOKLabel(WxkWindow* self, char* ok, nuint okLength);
-
-	[LibraryImport(Library, EntryPoint = "wxk_RichMessageDialog_GetCancelLabel")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* RichMessageDialogGetCancelLabel(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_RichMessageDialog_GetHelpLabel")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -8462,10 +8430,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_MoveCaretInsideView")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlMoveCaretInsideView(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_LinesOnScreen")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int StyledTextCtrlLinesOnScreen(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_ChooseCaretX")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -9903,14 +9867,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* StyledTextCtrlGetLineText(WxkWindow* self, int lineNumber);
 
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_MarkDirty")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlMarkDirty(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_DiscardEdits")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlDiscardEdits(WxkWindow* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_XYToPosition")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int StyledTextCtrlXYToPosition(WxkWindow* self, int column, int line);
@@ -10006,6 +9962,10 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetOvertype")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlSetOvertype(WxkWindow* self, byte overType);
+
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_LinesOnScreen")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int StyledTextCtrlLinesOnScreen(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetStringSelection")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -11359,10 +11319,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte TextCtrlGTKSetPangoMarkup(WxkWindow* self, char* text, nuint textLength);
 
-	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_DiscardEdits")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void TextCtrlDiscardEdits(WxkWindow* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_EmptyUndoBuffer")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void TextCtrlEmptyUndoBuffer(WxkWindow* self);
@@ -11374,10 +11330,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_GetLineText")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkString* TextCtrlGetLineText(WxkWindow* self, int lineNumber);
-
-	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_MarkDirty")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void TextCtrlMarkDirty(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_PositionToXY")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -11929,15 +11881,15 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_ToolTip_Enable")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void ToolTipEnable(byte enabled);
+	public static partial void ToolTipEnable(byte flag);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ToolTip_SetAutoPop")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void ToolTipSetAutoPop(long duration);
+	public static partial void ToolTipSetAutoPop(long msecs);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ToolTip_SetDelay")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void ToolTipSetDelay(long delay);
+	public static partial void ToolTipSetDelay(long msecs);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ToolTip_SetMaxWidth")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -11945,7 +11897,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_ToolTip_SetReshow")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void ToolTipSetReshow(long delay);
+	public static partial void ToolTipSetReshow(long msecs);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Toolbook_new")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -13079,6 +13031,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte WindowDestroy(WxkWindow* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_Window_DragAcceptFiles")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void WindowDragAcceptFiles(WxkWindow* self, byte accept);
+
 	[LibraryImport(Library, EntryPoint = "wxk_Window_SetSizer")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void WindowSetSizer(WxkWindow* self, WxkSizer* sizer, byte deleteOld);
@@ -13458,10 +13414,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_Window_Close")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte WindowClose(WxkWindow* self, byte force);
-
-	[LibraryImport(Library, EntryPoint = "wxk_Window_DragAcceptFiles")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void WindowDragAcceptFiles(WxkWindow* self, byte accept);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Window_Layout")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

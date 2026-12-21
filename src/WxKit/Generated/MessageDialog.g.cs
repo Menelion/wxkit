@@ -13,9 +13,6 @@ public unsafe partial class MessageDialog : Dialog {
 	internal MessageDialog(WxkWindow* native) : base(native) {
 	}
 
-	/// <summary>The Cancel button's label: the application's own, or the standard one.</summary>
-	public string CancelLabel => NativeString.Take(WxKitNative.MessageDialogGetCancelLabel(Native));
-
 	/// <summary>The dialog's title.</summary>
 	public string Caption => NativeString.Take(WxKitNative.MessageDialogGetCaption(Native));
 
@@ -33,7 +30,7 @@ public unsafe partial class MessageDialog : Dialog {
 		}
 	}
 
-	/// <summary>Whether any button has a label of the application's own, from SetYesNoLabels or the other members that set them.</summary>
+	/// <summary>Whether any button has a label of the application's own, such as from OkLabel.</summary>
 	public bool HasCustomLabels => WxKitNative.MessageDialogHasCustomLabels(Native) != 0;
 
 	/// <summary>The Help button's label: the application's own, or the standard one.</summary>
@@ -58,9 +55,6 @@ public unsafe partial class MessageDialog : Dialog {
 		}
 	}
 
-	/// <summary>The No button's label: the application's own, or the standard one.</summary>
-	public string NoLabel => NativeString.Take(WxKitNative.MessageDialogGetNoLabel(Native));
-
 	/// <summary>The OK button's label: the application's own, or the standard one.</summary>
 	public string OkLabel {
 		get => NativeString.Take(WxKitNative.MessageDialogGetOKLabel(Native));
@@ -74,41 +68,6 @@ public unsafe partial class MessageDialog : Dialog {
 
 	/// <summary>The buttons, the icon, and the other choices the dialog was made with.</summary>
 	public new MessageDialogStyle Style => (MessageDialogStyle)WxKitNative.MessageDialogGetMessageDialogStyle(Native);
-
-	/// <summary>The Yes button's label: the application's own, or the standard one.</summary>
-	public string YesLabel => NativeString.Take(WxKitNative.MessageDialogGetYesLabel(Native));
-
-	/// <summary>Overrides the default labels of the OK and Cancel buttons.</summary>
-	public bool SetOkCancelLabels(string ok, string cancel) {
-		ArgumentNullException.ThrowIfNull(ok);
-		ArgumentNullException.ThrowIfNull(cancel);
-		fixed (char* okText = ok)
-		fixed (char* cancelText = cancel) {
-			return WxKitNative.MessageDialogSetOKCancelLabels(Native, okText, NativeString.Length(ok), cancelText, NativeString.Length(cancel)) != 0;
-		}
-	}
-
-	/// <summary>Overrides the default labels of the Yes, No and Cancel buttons.</summary>
-	public bool SetYesNoCancelLabels(string yes, string no, string cancel) {
-		ArgumentNullException.ThrowIfNull(yes);
-		ArgumentNullException.ThrowIfNull(no);
-		ArgumentNullException.ThrowIfNull(cancel);
-		fixed (char* yesText = yes)
-		fixed (char* noText = no)
-		fixed (char* cancelText = cancel) {
-			return WxKitNative.MessageDialogSetYesNoCancelLabels(Native, yesText, NativeString.Length(yes), noText, NativeString.Length(no), cancelText, NativeString.Length(cancel)) != 0;
-		}
-	}
-
-	/// <summary>Overrides the default labels of the Yes and No buttons.</summary>
-	public bool SetYesNoLabels(string yes, string no) {
-		ArgumentNullException.ThrowIfNull(yes);
-		ArgumentNullException.ThrowIfNull(no);
-		fixed (char* yesText = yes)
-		fixed (char* noText = no) {
-			return WxKitNative.MessageDialogSetYesNoLabels(Native, yesText, NativeString.Length(yes), noText, NativeString.Length(no)) != 0;
-		}
-	}
 
 	private static WxkWindow* CreateNative(Window? parent, string message, string caption, MessageDialogStyle style, Point? position) {
 		Application.VerifyAccess();

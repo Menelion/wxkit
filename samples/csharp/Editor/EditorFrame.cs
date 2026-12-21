@@ -43,7 +43,7 @@ internal sealed class EditorFrame : Frame {
 		}
 		_newLine = contents.Contains("\r\n", StringComparison.Ordinal) ? "\r\n" : "\n";
 		_text.ChangeValue(contents.Replace("\r\n", "\n", StringComparison.Ordinal));
-		_text.DiscardEdits();
+		_text.IsModified = false;
 		_text.InsertionPoint = 0;
 		_path = path;
 		UpdateTitle();
@@ -54,7 +54,7 @@ internal sealed class EditorFrame : Frame {
 		// On Windows, Rich2 counts a line break as one character, so positions match the text.
 		TextCtrl text = new(this, value, style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.ProcessTab | wrap);
 		text.ProofCheck = new TextProofOptions { SpellCheck = true };
-		text.DragAcceptFiles(true);
+		text.AcceptsDroppedFiles = true;
 		text.FilesDropped += async (_, e) => {
 			IReadOnlyList<string> files = e.Files;
 			if (files.Count > 0) await ConfirmAndOpenAsync(files[0]);
@@ -178,7 +178,7 @@ internal sealed class EditorFrame : Frame {
 	private async Task NewAsync() {
 		if (!await ConfirmDiscardAsync()) return;
 		_text.ChangeValue(string.Empty);
-		_text.DiscardEdits();
+		_text.IsModified = false;
 		_path = null;
 		_newLine = Environment.NewLine;
 		UpdateTitle();
@@ -210,7 +210,7 @@ internal sealed class EditorFrame : Frame {
 			return false;
 		}
 		_path = path;
-		_text.DiscardEdits();
+		_text.IsModified = false;
 		UpdateTitle();
 		return true;
 	}
@@ -287,7 +287,7 @@ internal sealed class EditorFrame : Frame {
 		if (count > 0) {
 			result.Append(text, start, text.Length - start);
 			_text.Value = result.ToString();
-			_text.MarkDirty();
+			_text.IsModified = true;
 		}
 		string occurrences = count == 1 ? "occurrence" : "occurrences";
 		MessageBox.Show($"{AppName} replaced {count} {occurrences} of \"{needle}\".", AppName, MessageDialogStyle.Ok | MessageDialogStyle.IconInformation, (Window?)_findDialog ?? this);
@@ -343,7 +343,7 @@ internal sealed class EditorFrame : Frame {
 		_text = CreateText(old.Value);
 		if (font is not null) _text.Font = font;
 		_text.Select(from..to);
-		if (modified) _text.MarkDirty();
+		if (modified) _text.IsModified = true;
 		old.Destroy();
 		SendSizeEvent();
 		_text.SetFocus();

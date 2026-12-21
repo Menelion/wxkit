@@ -885,9 +885,9 @@ WXK_FUNCTION(wxk_Window*) wxk_EditableListBox_GetEditButton(wxk_Window* self) WX
 
 WXK_FUNCTION(wxk_Object*) wxk_Event_GetEventObject(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Event_ResumePropagation(wxk_Event* self, int32_t propagationLevel) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_Event_ShouldPropagate(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Event_Skip(wxk_Event* self, uint8_t skip) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_Event_StopPropagation(wxk_Event* self) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_Event_ShouldPropagate(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_Event_GetId(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Event_GetSkipped(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int64_t) wxk_Event_GetTimestamp(wxk_Event* self) WXK_NOEXCEPT;
@@ -1234,7 +1234,6 @@ WXK_FUNCTION(void) wxk_GraphicsContext_PushState(wxk_Object* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_GraphicsContext_PopState(wxk_Object* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_GraphicsContext_Flush(wxk_Object* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_GraphicsContext_ShouldOffset(wxk_Object* self) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_GraphicsContext_EnableOffset(wxk_Object* self, uint8_t enable) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_GraphicsContext_FromDIP_Size(wxk_Object* self, wxk_Size size) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Point) wxk_GraphicsContext_FromDIP_Point(wxk_Object* self, wxk_Point point) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_GraphicsContext_FromDIP_Int(wxk_Object* self, int32_t value) WXK_NOEXCEPT;
@@ -1242,6 +1241,7 @@ WXK_FUNCTION(wxk_Size) wxk_GraphicsContext_ToDIP_Size(wxk_Object* self, wxk_Size
 WXK_FUNCTION(wxk_Point) wxk_GraphicsContext_ToDIP_Point(wxk_Object* self, wxk_Point point) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_GraphicsContext_ToDIP_Int(wxk_Object* self, int32_t value) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_GraphicsContext_OffsetEnabled(wxk_Object* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_GraphicsContext_EnableOffset(wxk_Object* self, uint8_t enable) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Rect2D) wxk_GraphicsContext_GetClipBox(wxk_Object* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Object*) wxk_GraphicsContext_GetTransform(wxk_Object* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_GraphicsContext_SetTransform(wxk_Object* self, const wxk_Object* matrix) WXK_NOEXCEPT;
@@ -1506,8 +1506,6 @@ WXK_FUNCTION(void) wxk_ListBox_Deselect(wxk_Window* self, int32_t index) WXK_NOE
 WXK_FUNCTION(uint8_t) wxk_ListBox_SetStringSelection_StringBool(wxk_Window* self, const char16_t* text, size_t textLength, uint8_t select) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListBox_HitTest(wxk_Window* self, wxk_Point point) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListBox_IsSelected(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_ListBox_SetFirstItem_Int(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_ListBox_SetFirstItem_String(wxk_Window* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListBox_EnsureVisible(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListBox_FindString(wxk_Window* self, const char16_t* text, size_t textLength, uint8_t caseSensitive) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListBox_Append_String(wxk_Window* self, const char16_t* item, size_t itemLength) WXK_NOEXCEPT;
@@ -1521,13 +1519,14 @@ WXK_FUNCTION(int32_t) wxk_ListBox_Insert_StringsUInt(wxk_Window* self, const wxk
 WXK_FUNCTION(void) wxk_ListBox_Set(wxk_Window* self, const wxk_StringArray* items) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListBox_Clear(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListBox_Delete(wxk_Window* self, uint32_t index) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_ListBox_GetTopItem(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ListBox_SetFirstItem(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListBox_HasMultipleSelection(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListBox_GetSelection(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListBox_SetSelection(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Numbers*) wxk_ListBox_GetSelections(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListBox_IsSorted(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListBox_GetCountPerPage(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(int32_t) wxk_ListBox_GetTopItem(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListBox_IsEmpty(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_ListBox_GetStringSelection(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListBox_SetStringSelection_String(wxk_Window* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
@@ -1763,9 +1762,9 @@ WXK_FUNCTION(void) wxk_MenuItem_Enable(wxk_MenuItem* self, uint8_t enable) WXK_N
 // wxMessageDialog
 
 WXK_FUNCTION(wxk_Window*) wxk_MessageDialog_new(wxk_Window* parent, const char16_t* message, size_t messageLength, const char16_t* caption, size_t captionLength, int64_t style, wxk_Point position) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_MessageDialog_SetOKCancelLabels(wxk_Window* self, const char16_t* ok, size_t okLength, const char16_t* cancel, size_t cancelLength) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_MessageDialog_SetYesNoCancelLabels(wxk_Window* self, const char16_t* yes, size_t yesLength, const char16_t* no, size_t noLength, const char16_t* cancel, size_t cancelLength) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_MessageDialog_SetYesNoLabels(wxk_Window* self, const char16_t* yes, size_t yesLength, const char16_t* no, size_t noLength) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_String*) wxk_MessageDialog_GetYesLabel(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_String*) wxk_MessageDialog_GetNoLabel(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_String*) wxk_MessageDialog_GetCancelLabel(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int64_t) wxk_MessageDialog_GetMessageDialogStyle(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_MessageDialog_GetCaption(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_MessageDialog_GetMessage(wxk_Window* self) WXK_NOEXCEPT;
@@ -1773,11 +1772,8 @@ WXK_FUNCTION(void) wxk_MessageDialog_SetMessage(wxk_Window* self, const char16_t
 WXK_FUNCTION(wxk_String*) wxk_MessageDialog_GetExtendedMessage(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_MessageDialog_SetExtendedMessage(wxk_Window* self, const char16_t* extendedMessage, size_t extendedMessageLength) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_MessageDialog_HasCustomLabels(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_MessageDialog_GetYesLabel(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_MessageDialog_GetNoLabel(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_MessageDialog_GetOKLabel(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_MessageDialog_SetOKLabel(wxk_Window* self, const char16_t* ok, size_t okLength) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_MessageDialog_GetCancelLabel(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_MessageDialog_GetHelpLabel(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_MessageDialog_SetHelpLabel(wxk_Window* self, const char16_t* help, size_t helpLength) WXK_NOEXCEPT;
 WXK_FUNCTION(int64_t) wxk_MessageDialog_GetEffectiveIcon(wxk_Window* self) WXK_NOEXCEPT;
@@ -1864,16 +1860,15 @@ WXK_FUNCTION(int32_t) wxk_Notebook_GetTabOrientation(wxk_Window* self) WXK_NOEXC
 
 // wxNotificationMessage
 
-WXK_FUNCTION(wxk_EvtHandler*) wxk_NotificationMessage_new_Default(void) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_EvtHandler*) wxk_NotificationMessage_new_StringStringWindowMessageIcon(const char16_t* title, size_t titleLength, const char16_t* message, size_t messageLength, wxk_Window* parent, int32_t icon) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_NotificationMessage_Show(wxk_EvtHandler* self, int32_t timeout) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_NotificationMessage_AddAction(wxk_EvtHandler* self, int32_t actionId, const char16_t* label, size_t labelLength) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_NotificationMessage_Close(wxk_EvtHandler* self) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_NotificationMessage_SetFlags(wxk_EvtHandler* self, int32_t icon) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_EvtHandler*) wxk_NotificationMessage_new(void) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_NotificationMessage_SetFlags(wxk_EvtHandler* self, int32_t flags) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_NotificationMessage_SetIcon(wxk_EvtHandler* self, const wxk_Object* icon) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_NotificationMessage_SetMessage(wxk_EvtHandler* self, const char16_t* message, size_t messageLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_NotificationMessage_SetParent(wxk_EvtHandler* self, wxk_Window* parent) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_NotificationMessage_SetTitle(wxk_EvtHandler* self, const char16_t* title, size_t titleLength) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_NotificationMessage_Show(wxk_EvtHandler* self, int32_t timeout) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_NotificationMessage_AddAction(wxk_EvtHandler* self, int32_t actionId, const char16_t* label, size_t labelLength) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_NotificationMessage_Close(wxk_EvtHandler* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_EvtHandler*) wxk_NotificationMessage_UseTaskBarIcon(wxk_EvtHandler* icon) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_NotificationMessage_MSWUseToasts(const char16_t* shortcutPath, size_t shortcutPathLength, const char16_t* appId, size_t appIdLength) WXK_NOEXCEPT;
 
@@ -2187,10 +2182,10 @@ WXK_FUNCTION(uint8_t) wxk_RearrangeList_CanMoveCurrentDown(wxk_Window* self) WXK
 // wxRichMessageDialog
 
 WXK_FUNCTION(wxk_Window*) wxk_RichMessageDialog_new(wxk_Window* parent, const char16_t* message, size_t messageLength, const char16_t* caption, size_t captionLength, int64_t style) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_String*) wxk_RichMessageDialog_GetYesLabel(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_String*) wxk_RichMessageDialog_GetNoLabel(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_String*) wxk_RichMessageDialog_GetCancelLabel(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_RichMessageDialog_ShowCheckBox(wxk_Window* self, const char16_t* checkBoxText, size_t checkBoxTextLength, uint8_t isChecked) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_RichMessageDialog_SetOKCancelLabels(wxk_Window* self, const char16_t* ok, size_t okLength, const char16_t* cancel, size_t cancelLength) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_RichMessageDialog_SetYesNoCancelLabels(wxk_Window* self, const char16_t* yes, size_t yesLength, const char16_t* no, size_t noLength, const char16_t* cancel, size_t cancelLength) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_RichMessageDialog_SetYesNoLabels(wxk_Window* self, const char16_t* yes, size_t yesLength, const char16_t* no, size_t noLength) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_RichMessageDialog_GetDetailedText(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_RichMessageDialog_ShowDetailedText(wxk_Window* self, const char16_t* detailedText, size_t detailedTextLength) WXK_NOEXCEPT;
 WXK_FUNCTION(int64_t) wxk_RichMessageDialog_GetMessageDialogStyle(wxk_Window* self) WXK_NOEXCEPT;
@@ -2206,11 +2201,8 @@ WXK_FUNCTION(void) wxk_RichMessageDialog_SetMessage(wxk_Window* self, const char
 WXK_FUNCTION(wxk_String*) wxk_RichMessageDialog_GetExtendedMessage(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_RichMessageDialog_SetExtendedMessage(wxk_Window* self, const char16_t* extendedMessage, size_t extendedMessageLength) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_RichMessageDialog_HasCustomLabels(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_RichMessageDialog_GetYesLabel(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_RichMessageDialog_GetNoLabel(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_RichMessageDialog_GetOKLabel(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_RichMessageDialog_SetOKLabel(wxk_Window* self, const char16_t* ok, size_t okLength) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_RichMessageDialog_GetCancelLabel(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_RichMessageDialog_GetHelpLabel(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_RichMessageDialog_SetHelpLabel(wxk_Window* self, const char16_t* help, size_t helpLength) WXK_NOEXCEPT;
 WXK_FUNCTION(int64_t) wxk_RichMessageDialog_GetEffectiveIcon(wxk_Window* self) WXK_NOEXCEPT;
@@ -2660,7 +2652,6 @@ WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_PositionFromLine(wxk_Window* self, int3
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_TextWidth(wxk_Window* self, int32_t style, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_TextHeight(wxk_Window* self, int32_t line) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_MoveCaretInsideView(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_LinesOnScreen(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_ChooseCaretX(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_PositionBefore(wxk_Window* self, int32_t position) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_PositionAfter(wxk_Window* self, int32_t position) WXK_NOEXCEPT;
@@ -3020,8 +3011,6 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_SetSelection(wxk_Window* self, int32_t ran
 WXK_FUNCTION(void) wxk_StyledTextCtrl_SelectNone(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetLineLength(wxk_Window* self, int32_t lineNumber) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_GetLineText(wxk_Window* self, int32_t lineNumber) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_StyledTextCtrl_MarkDirty(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_StyledTextCtrl_DiscardEdits(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_XYToPosition(wxk_Window* self, int32_t column, int32_t line) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_StyledTextCtrl_PositionToXY(wxk_Window* self, int32_t position, int64_t* column, int64_t* line) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_ShowPosition(wxk_Window* self, int32_t position) WXK_NOEXCEPT;
@@ -3046,6 +3035,7 @@ WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetSelections(wxk_Window* self) WXK_NOE
 WXK_FUNCTION(uint8_t) wxk_StyledTextCtrl_GetSelectionEmpty(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_StyledTextCtrl_GetOvertype(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_SetOvertype(wxk_Window* self, uint8_t overType) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_LinesOnScreen(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_GetStringSelection(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetNumberOfLines(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_StyledTextCtrl_AutoCompGetAutoHide(wxk_Window* self) WXK_NOEXCEPT;
@@ -3399,11 +3389,9 @@ WXK_FUNCTION(void) wxk_TextCtrl_OSXEnableAutomaticQuoteSubstitution(wxk_Window* 
 WXK_FUNCTION(void) wxk_TextCtrl_OSXEnableAutomaticDashSubstitution(wxk_Window* self, uint8_t enable) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TextCtrl_OSXDisableAllSmartSubstitutions(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_TextCtrl_GTKSetPangoMarkup(wxk_Window* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_TextCtrl_DiscardEdits(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TextCtrl_EmptyUndoBuffer(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_TextCtrl_GetLineLength(wxk_Window* self, int32_t lineNumber) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_TextCtrl_GetLineText(wxk_Window* self, int32_t lineNumber) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_TextCtrl_MarkDirty(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_TextCtrl_PositionToXY(wxk_Window* self, int32_t position, int64_t* column, int64_t* line) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TextCtrl_ShowPosition(wxk_Window* self, int32_t position) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_TextCtrl_XYToPosition(wxk_Window* self, int32_t column, int32_t line) WXK_NOEXCEPT;
@@ -3568,11 +3556,11 @@ WXK_FUNCTION(wxk_String*) wxk_ToolBarToolBase_GetLabel(wxk_ToolBarTool* self) WX
 
 // wxToolTip
 
-WXK_FUNCTION(void) wxk_ToolTip_Enable(uint8_t enabled) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_ToolTip_SetAutoPop(int64_t duration) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_ToolTip_SetDelay(int64_t delay) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ToolTip_Enable(uint8_t flag) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ToolTip_SetAutoPop(int64_t msecs) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ToolTip_SetDelay(int64_t msecs) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ToolTip_SetMaxWidth(int32_t width) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_ToolTip_SetReshow(int64_t delay) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ToolTip_SetReshow(int64_t msecs) WXK_NOEXCEPT;
 
 // wxToolbook
 
@@ -3895,6 +3883,7 @@ WXK_FUNCTION(void) wxk_Window_SetWindowStyleFlag(wxk_Window* self, int64_t style
 WXK_FUNCTION(wxk_String*) wxk_Window_GetToolTipText(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_UnsetToolTip(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Window_Destroy(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_Window_DragAcceptFiles(wxk_Window* self, uint8_t accept) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_SetSizer(wxk_Window* self, wxk_Sizer* sizer, uint8_t deleteOld) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_WarpPointer(wxk_Window* self, int32_t x, int32_t y) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_DisableFocusFromKeyboard(wxk_Window* self) WXK_NOEXCEPT;
@@ -3990,7 +3979,6 @@ WXK_FUNCTION(uint8_t) wxk_Window_TransferDataFromWindow(wxk_Window* self) WXK_NO
 WXK_FUNCTION(uint8_t) wxk_Window_TransferDataToWindow(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Window_Validate(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Window_Close(wxk_Window* self, uint8_t force) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_Window_DragAcceptFiles(wxk_Window* self, uint8_t accept) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Window_Layout(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_CaptureMouse(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Window_ReleaseMouse(wxk_Window* self) WXK_NOEXCEPT;

@@ -71,8 +71,8 @@ internal sealed class NewProjectWizard : Wizard {
 
 	private void Rechain() {
 		bool desktop = (ProjectKind)_kind.SelectedIndex == ProjectKind.Desktop;
-		_kindPage.SetNext(desktop ? _options : _summary);
-		_summary.SetPrevious(desktop ? _options : _kindPage);
+		_kindPage.Next = desktop ? _options : _summary;
+		_summary.Previous = desktop ? _options : _kindPage;
 	}
 
 	private static BoxSizer Column(params Window[] windows) {

@@ -644,9 +644,6 @@ public unsafe partial class Window : EvtHandler {
 	/// <summary>Disable giving focus to this window using the keyboard navigation keys.</summary>
 	public void DisableFocusFromKeyboard() => WxKitNative.WindowDisableFocusFromKeyboard(Native);
 
-	/// <summary>Enables or disables eligibility for drop file events (OnDropFiles).</summary>
-	public void DragAcceptFiles(bool accept) => WxKitNative.WindowDragAcceptFiles(Native, accept ? (byte)1 : (byte)0);
-
 	/// <summary>Allow giving focus to this window using the keyboard navigation keys.</summary>
 	public void EnableFocusFromKeyboard() => WxKitNative.WindowEnableFocusFromKeyboard(Native);
 

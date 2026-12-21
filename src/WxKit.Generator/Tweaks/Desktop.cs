@@ -5,13 +5,9 @@ internal static class Desktop {
 		tweaks.ConstantEnum("MessageIcon", "wxICON_", excludePrefixes: ["wxICON_EXCLAMATION", "wxICON_HAND", "wxICON_STOP", "wxICON_ASTERISK", "wxICON_MASK", "wxICON_AUTH_NEEDED", "wxICON_DEFAULT", "wxICON_SCREEN_"]);
 		tweaks.Class("wxNotificationMessage", notification => notification
 			.Guard("defined(__WXMSW__)", "MSWUseToasts")
-			.ParameterEnum("wxNotificationMessage", "flags", "MessageIcon")
-			.ParameterEnum("SetFlags", "flags", "MessageIcon")
-			.Rename("SetFlags", "SetIcon")
-			.ParameterName("SetFlags", "flags", "icon")
-			.ParameterName("wxNotificationMessage", "flags", "icon")
 			.ParameterName("AddAction", "actionid", "actionId")
-			.Internal("Show")
+			.IgnoreOverload("wxNotificationMessage", "title", "const wxString &")
+			.Internal("Show", "SetTitle", "SetMessage", "SetFlags", "SetIcon", "SetParent")
 			.Event("EVT_NOTIFICATION_MESSAGE_CLICK", "Click")
 			.Event("EVT_NOTIFICATION_MESSAGE_DISMISSED", "Dismissed")
 			.Event("EVT_NOTIFICATION_MESSAGE_ACTION", "ActionSelected"));
@@ -40,19 +36,8 @@ internal static class Desktop {
 		tweaks.Class("wxToolTip", tip => tip
 			.StaticOnly()
 			.Describe("Settings for every tooltip of the application, which Window.ToolTipText gives a window. Windows applies them all, macOS only the delay, and GTK none.")
-			.ParameterName("Enable", "flag", "enabled")
-			.Summary("Enable", "Turns every tooltip on or off. Only Windows applies it.")
-			.ParameterMilliseconds("SetDelay", "msecs")
-			.ParameterName("SetDelay", "msecs", "delay")
-			.Summary("SetDelay", "Sets how long the pointer must rest on a window before its tooltip shows. Windows and macOS apply it.")
-			.ParameterMilliseconds("SetAutoPop", "msecs")
-			.ParameterName("SetAutoPop", "msecs", "duration")
-			.Summary("SetAutoPop", "Sets how long a tooltip stays shown. Only Windows applies it.")
-			.ParameterMilliseconds("SetReshow", "msecs")
-			.ParameterName("SetReshow", "msecs", "delay")
-			.Summary("SetReshow", "Sets how long the pointer must rest on another window, while a tooltip shows, before that window's shows. Only Windows applies it.")
-			.Guard("defined(__WXMSW__)", "SetMaxWidth")
-			.Summary("SetMaxWidth", "Sets the width, in pixels, at which the text of tooltips made after it wraps, -1 for none, or 0 for the system's. Only Windows applies it."));
+			.Internal("Enable", "SetDelay", "SetAutoPop", "SetReshow", "SetMaxWidth")
+			.Guard("defined(__WXMSW__)", "SetMaxWidth"));
 		tweaks.Functions("Desktop", "wx/utils.h", "wxBell", "wxLaunchDefaultBrowser", "wxLaunchDefaultApplication", "wxGetKeyState", "wxGetMousePosition");
 		tweaks.Functions("BusyCursor", "wx/utils.h", "wxBeginBusyCursor", "wxEndBusyCursor", "wxIsBusy");
 		tweaks.Class("wxDisplay", display => display.Plain().Only("wxDisplay", "GetCount", "GetFromPoint", "GetFromWindow", "GetGeometry", "GetClientArea", "GetName", "IsPrimary", "GetScaleFactor"));

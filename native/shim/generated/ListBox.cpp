@@ -24,14 +24,6 @@ WXK_FUNCTION(uint8_t) wxk_ListBox_IsSelected(wxk_Window* self, int32_t index) no
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListBox*>(wxk::Unwrap(self))->IsSelected(static_cast<int>(index))) ? 1 : 0; });
 }
 
-WXK_FUNCTION(void) wxk_ListBox_SetFirstItem_Int(wxk_Window* self, int32_t index) noexcept {
-	wxk::Guard([&] { static_cast<wxListBox*>(wxk::Unwrap(self))->SetFirstItem(static_cast<int>(index)); });
-}
-
-WXK_FUNCTION(void) wxk_ListBox_SetFirstItem_String(wxk_Window* self, const char16_t* text, size_t textLength) noexcept {
-	wxk::Guard([&] { static_cast<wxListBox*>(wxk::Unwrap(self))->SetFirstItem(wxk::FromUtf16(text, textLength)); });
-}
-
 WXK_FUNCTION(void) wxk_ListBox_EnsureVisible(wxk_Window* self, int32_t index) noexcept {
 	wxk::Guard([&] { static_cast<wxListBox*>(wxk::Unwrap(self))->EnsureVisible(static_cast<int>(index)); });
 }
@@ -84,6 +76,14 @@ WXK_FUNCTION(void) wxk_ListBox_Delete(wxk_Window* self, uint32_t index) noexcept
 	wxk::Guard([&] { static_cast<wxItemContainer*>(static_cast<wxListBox*>(wxk::Unwrap(self)))->Delete(index); });
 }
 
+WXK_FUNCTION(int32_t) wxk_ListBox_GetTopItem(wxk_Window* self) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListBox*>(wxk::Unwrap(self))->GetTopItem()); });
+}
+
+WXK_FUNCTION(void) wxk_ListBox_SetFirstItem(wxk_Window* self, int32_t index) noexcept {
+	wxk::Guard([&] { static_cast<wxListBox*>(wxk::Unwrap(self))->SetFirstItem(static_cast<int>(index)); });
+}
+
 WXK_FUNCTION(uint8_t) wxk_ListBox_HasMultipleSelection(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListBox*>(wxk::Unwrap(self))->HasMultipleSelection()) ? 1 : 0; });
 }
@@ -106,10 +106,6 @@ WXK_FUNCTION(uint8_t) wxk_ListBox_IsSorted(wxk_Window* self) noexcept {
 
 WXK_FUNCTION(int32_t) wxk_ListBox_GetCountPerPage(wxk_Window* self) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListBox*>(wxk::Unwrap(self))->GetCountPerPage()); });
-}
-
-WXK_FUNCTION(int32_t) wxk_ListBox_GetTopItem(wxk_Window* self) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListBox*>(wxk::Unwrap(self))->GetTopItem()); });
 }
 
 WXK_FUNCTION(uint8_t) wxk_ListBox_IsEmpty(wxk_Window* self) noexcept {
