@@ -7957,6 +7957,8 @@ class WxKit.StyledTextCtrl : Control
     bool UseTabs { get; set; }
     bool UseVerticalScrollBar { get; set; }
     bool ViewEol { get; set; }
+    byte[] AnnotationGetStyles(int line)
+    byte[] MarginGetStyles(int line)
     double StyleGetSizeFractional(int style)
     event EventHandler<StyledTextEventArgs>? AutoCompleteCanceled
     event EventHandler<StyledTextEventArgs>? AutoCompleteCharDeleted
@@ -8138,7 +8140,6 @@ class WxKit.StyledTextCtrl : Control
     int WrapStartIndent { get; set; }
     int XOffset { get; set; }
     int Zoom { get; set; }
-    string AnnotationGetStyles(int line)
     string AnnotationGetText(int line)
     string AutoCompCurrentText { get; }
     string CurrentLineText { get; }
@@ -8154,7 +8155,6 @@ class WxKit.StyledTextCtrl : Control
     string GetRepresentation(string encodedCharacter)
     string GetTag(int tagNumber)
     string LexerLanguage { get; set; }
-    string MarginGetStyles(int line)
     string MarginGetText(int line)
     string NameOfStyle(int style)
     string PropertyNames()
@@ -8175,7 +8175,7 @@ class WxKit.StyledTextCtrl : Control
     void AnnotationClearAll()
     void AnnotationClearLine(int line)
     void AnnotationSetStyle(int line, int style)
-    void AnnotationSetStyles(int line, string styles)
+    void AnnotationSetStyles(int line, ReadOnlySpan<byte> styles)
     void AnnotationSetText(int line, string text)
     void AppendText(string text)
     void AutoCompCancel()
@@ -8199,7 +8199,7 @@ class WxKit.StyledTextCtrl : Control
     void CallTipShow(int position, string definition)
     void CallTipUseStyle(int tabSize)
     void Cancel()
-    void ChangeInsertion(int length, string text)
+    void ChangeInsertion(string text)
     void ChangeValue(string value)
     void CharLeft()
     void CharLeftExtend()
@@ -8223,7 +8223,7 @@ class WxKit.StyledTextCtrl : Control
     void Copy()
     void CopyAllowLine()
     void CopyRange(int start, int end)
-    void CopyText(int length, string text)
+    void CopyText(string text)
     void Cut()
     void DelLineLeft()
     void DelLineRight()
@@ -8304,7 +8304,7 @@ class WxKit.StyledTextCtrl : Control
     void LoadLexerLibrary(string path)
     void LowerCase()
     void MarginSetStyle(int line, int style)
-    void MarginSetStyles(int line, string styles)
+    void MarginSetStyles(int line, ReadOnlySpan<byte> styles)
     void MarginSetText(int line, string text)
     void MarginTextClearAll()
     void MarkDirty()

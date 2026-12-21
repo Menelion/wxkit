@@ -8351,10 +8351,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlInsertText(WxkWindow* self, int position, char* text, nuint textLength);
 
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_ChangeInsertion")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlChangeInsertion(WxkWindow* self, int length, char* text, nuint textLength);
-
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_ClearAll")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlClearAll(WxkWindow* self);
@@ -8462,10 +8458,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_CopyRange")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlCopyRange(WxkWindow* self, int start, int end);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_CopyText")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlCopyText(WxkWindow* self, int length, char* text, nuint textLength);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_CopyAllowLine")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -8963,14 +8955,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int StyledTextCtrlMarginGetStyle(WxkWindow* self, int line);
 
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_MarginSetStyles")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlMarginSetStyles(WxkWindow* self, int line, char* styles, nuint stylesLength);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_MarginGetStyles")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* StyledTextCtrlMarginGetStyles(WxkWindow* self, int line);
-
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_MarginTextClearAll")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlMarginTextClearAll(WxkWindow* self);
@@ -8990,14 +8974,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_AnnotationGetStyle")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int StyledTextCtrlAnnotationGetStyle(WxkWindow* self, int line);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_AnnotationSetStyles")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlAnnotationSetStyles(WxkWindow* self, int line, char* styles, nuint stylesLength);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_AnnotationGetStyles")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* StyledTextCtrlAnnotationGetStyles(WxkWindow* self, int line);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_AnnotationGetLines")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

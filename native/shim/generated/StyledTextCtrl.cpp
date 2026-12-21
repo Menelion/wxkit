@@ -40,10 +40,6 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_InsertText(wxk_Window* self, int32_t posit
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->InsertText(static_cast<int>(position), wxk::FromUtf16(text, textLength)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_ChangeInsertion(wxk_Window* self, int32_t length, const char16_t* text, size_t textLength) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->ChangeInsertion(static_cast<int>(length), wxk::FromUtf16(text, textLength)); });
-}
-
 WXK_FUNCTION(void) wxk_StyledTextCtrl_ClearAll(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->ClearAll(); });
 }
@@ -150,10 +146,6 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_Clear(wxk_Window* self) noexcept {
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_CopyRange(wxk_Window* self, int32_t start, int32_t end) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->CopyRange(static_cast<int>(start), static_cast<int>(end)); });
-}
-
-WXK_FUNCTION(void) wxk_StyledTextCtrl_CopyText(wxk_Window* self, int32_t length, const char16_t* text, size_t textLength) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->CopyText(static_cast<int>(length), wxk::FromUtf16(text, textLength)); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_CopyAllowLine(wxk_Window* self) noexcept {
@@ -652,14 +644,6 @@ WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_MarginGetStyle(wxk_Window* self, int32_
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarginGetStyle(static_cast<int>(line))); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_MarginSetStyles(wxk_Window* self, int32_t line, const char16_t* styles, size_t stylesLength) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarginSetStyles(static_cast<int>(line), wxk::FromUtf16(styles, stylesLength)); });
-}
-
-WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_MarginGetStyles(wxk_Window* self, int32_t line) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarginGetStyles(static_cast<int>(line))); });
-}
-
 WXK_FUNCTION(void) wxk_StyledTextCtrl_MarginTextClearAll(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarginTextClearAll(); });
 }
@@ -678,14 +662,6 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_AnnotationSetStyle(wxk_Window* self, int32
 
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_AnnotationGetStyle(wxk_Window* self, int32_t line) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->AnnotationGetStyle(static_cast<int>(line))); });
-}
-
-WXK_FUNCTION(void) wxk_StyledTextCtrl_AnnotationSetStyles(wxk_Window* self, int32_t line, const char16_t* styles, size_t stylesLength) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->AnnotationSetStyles(static_cast<int>(line), wxk::FromUtf16(styles, stylesLength)); });
-}
-
-WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_AnnotationGetStyles(wxk_Window* self, int32_t line) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->AnnotationGetStyles(static_cast<int>(line))); });
 }
 
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_AnnotationGetLines(wxk_Window* self, int32_t line) noexcept {

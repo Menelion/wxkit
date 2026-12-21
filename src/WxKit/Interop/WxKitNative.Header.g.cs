@@ -530,6 +530,26 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ManagedRendererGetStyle(WxkObject* renderer, WxkColor* foreground, WxkColor* background, byte* bold, byte* italic, byte* strikethrough);
 
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_CopyText")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void StyledTextCtrlCopyText(WxkWindow* control, char* text, nuint textLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_ChangeInsertion")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void StyledTextCtrlChangeInsertion(WxkWindow* control, char* text, nuint textLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetLineTextLength")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int StyledTextCtrlGetLineTextLength(WxkWindow* control, byte margin, int line);
+
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetLineStyles")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void StyledTextCtrlGetLineStyles(WxkWindow* control, byte margin, int line, byte* styles);
+
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetLineStyles")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void StyledTextCtrlSetLineStyles(WxkWindow* control, byte margin, int line, byte* styles);
+
 	[LibraryImport(Library, EntryPoint = "wxk_TreeCtrl_GetChildren")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkNumbers* TreeCtrlGetChildren(WxkWindow* tree, nint item);

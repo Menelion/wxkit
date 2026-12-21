@@ -1203,22 +1203,11 @@ public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Get the style number for the annotations for a line.</summary>
 	public int AnnotationGetStyle(int line) => WxKitNative.StyledTextCtrlAnnotationGetStyle(Native, line);
 
-	/// <summary>Get the annotation styles for a line.</summary>
-	public string AnnotationGetStyles(int line) => NativeString.Take(WxKitNative.StyledTextCtrlAnnotationGetStyles(Native, line));
-
 	/// <summary>Get the annotation text for a line.</summary>
 	public string AnnotationGetText(int line) => NativeString.Take(WxKitNative.StyledTextCtrlAnnotationGetText(Native, line));
 
 	/// <summary>Set the style number for the annotations for a line.</summary>
 	public void AnnotationSetStyle(int line, int style) => WxKitNative.StyledTextCtrlAnnotationSetStyle(Native, line, style);
-
-	/// <summary>Set the annotation styles for a line.</summary>
-	public void AnnotationSetStyles(int line, string styles) {
-		ArgumentNullException.ThrowIfNull(styles);
-		fixed (char* stylesText = styles) {
-			WxKitNative.StyledTextCtrlAnnotationSetStyles(Native, line, stylesText, NativeString.Length(styles));
-		}
-	}
 
 	/// <summary>Set the annotation text for a line.</summary>
 	public void AnnotationSetText(int line, string text) {
@@ -1333,14 +1322,6 @@ public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Cancel any modes such as call tip or auto-completion list display.</summary>
 	public void Cancel() => WxKitNative.StyledTextCtrlCancel(Native);
 
-	/// <summary>Change the text that is being inserted in response to wxSTC_MOD_INSERTCHECK.</summary>
-	public void ChangeInsertion(int length, string text) {
-		ArgumentNullException.ThrowIfNull(text);
-		fixed (char* textText = text) {
-			WxKitNative.StyledTextCtrlChangeInsertion(Native, length, textText, NativeString.Length(text));
-		}
-	}
-
 	/// <summary>Indicate that the internal state of a lexer has changed over a range and therefore there may be a need to redraw.</summary>
 	public int ChangeLexerState(int start, int end) => WxKitNative.StyledTextCtrlChangeLexerState(Native, start, end);
 
@@ -1425,14 +1406,6 @@ public unsafe partial class StyledTextCtrl : Control {
 
 	/// <summary>Copy a range of text to the clipboard.</summary>
 	public void CopyRange(int start, int end) => WxKitNative.StyledTextCtrlCopyRange(Native, start, end);
-
-	/// <summary>Copy argument text to the clipboard.</summary>
-	public void CopyText(int length, string text) {
-		ArgumentNullException.ThrowIfNull(text);
-		fixed (char* textText = text) {
-			WxKitNative.StyledTextCtrlCopyText(Native, length, textText, NativeString.Length(text));
-		}
-	}
 
 	/// <summary>Count characters between two positions.</summary>
 	public int CountCharacters(int start, int end) => WxKitNative.StyledTextCtrlCountCharacters(Native, start, end);
@@ -1949,22 +1922,11 @@ public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Get the style number for the text margin for a line.</summary>
 	public int MarginGetStyle(int line) => WxKitNative.StyledTextCtrlMarginGetStyle(Native, line);
 
-	/// <summary>Get the styles in the text margin for a line.</summary>
-	public string MarginGetStyles(int line) => NativeString.Take(WxKitNative.StyledTextCtrlMarginGetStyles(Native, line));
-
 	/// <summary>Get the text in the text margin for a line.</summary>
 	public string MarginGetText(int line) => NativeString.Take(WxKitNative.StyledTextCtrlMarginGetText(Native, line));
 
 	/// <summary>Set the style number for the text margin for a line.</summary>
 	public void MarginSetStyle(int line, int style) => WxKitNative.StyledTextCtrlMarginSetStyle(Native, line, style);
-
-	/// <summary>Set the style in the text margin for a line.</summary>
-	public void MarginSetStyles(int line, string styles) {
-		ArgumentNullException.ThrowIfNull(styles);
-		fixed (char* stylesText = styles) {
-			WxKitNative.StyledTextCtrlMarginSetStyles(Native, line, stylesText, NativeString.Length(styles));
-		}
-	}
 
 	/// <summary>Set the text in the text margin for a line.</summary>
 	public void MarginSetText(int line, string text) {

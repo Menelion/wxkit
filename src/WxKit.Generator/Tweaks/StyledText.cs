@@ -164,6 +164,8 @@ internal static class StyledText {
 			.ParameterMilliseconds("GetCaretPeriod", "return", forever).ParameterMilliseconds("SetCaretPeriod", "periodMilliseconds", forever)
 			.ParameterMilliseconds("GetMouseDwellTime", "return", forever).ParameterMilliseconds("SetMouseDwellTime", "periodMilliseconds", forever);
 		control.Internal("StyleGetSizeFractional", "StyleSetSizeFractional");
+		// wxWidgets takes a length in bytes beside the text, and styles as text.
+		control.Ignore("CopyText", "ChangeInsertion", "AnnotationGetStyles", "AnnotationSetStyles", "MarginGetStyles", "MarginSetStyles");
 		// Back and Fore are respelled in parameters only, since BackTab and DeleteBack mean going back.
 		control
 			.RespellMembers(("Sel", "Selection"), ("Stc", "StyledText"), ("Goto", "GoTo"), ("Pos", "Position"), ("Hotspot", "HotSpot"), ("Hi", "Highlight"), ("Keydown", "KeyDown"), ("Doc", "Document"))

@@ -28,6 +28,30 @@ public class StyledTextTests {
 	});
 
 	[Fact]
+	public Task StylesEachByteOfAnAnnotationAndAMarginText() => Gui.WithFrame(frame => {
+		StyledTextCtrl editor = new(frame) { Value = "one\ntwo" };
+		editor.AnnotationSetText(0, "caf\u00e9");
+		byte[] styles = [40, 0, 200, 255, 255];
+		editor.AnnotationSetStyles(0, styles);
+		Assert.Equal(styles, editor.AnnotationGetStyles(0));
+		Assert.Throws<ArgumentException>(() => editor.AnnotationSetStyles(0, [40, 41, 42, 43]));
+		editor.MarginSetText(1, "ab");
+		editor.MarginSetStyles(1, [130, 0]);
+		Assert.Equal([130, 0], editor.MarginGetStyles(1));
+		Assert.Empty(editor.MarginGetStyles(0));
+	});
+
+	[Fact]
+	public Task ChangesAnInsertionToTextThatIsNotAscii() => Gui.WithFrame(frame => {
+		StyledTextCtrl editor = new(frame);
+		editor.Modified += (_, e) => {
+			if (e.ModificationType.HasFlag(StyledTextModificationFlags.InsertCheck)) editor.ChangeInsertion("\u00e9t\u00e9 \U0001F600");
+		};
+		editor.InsertText(0, "summer");
+		Assert.Equal("\u00e9t\u00e9 \U0001F600", editor.Value);
+	});
+
+	[Fact]
 	public Task HighlightsWithALexer() => Gui.WithFrame(frame => {
 		StyledTextCtrl editor = new(frame);
 		editor.Lexer = StyledTextLexer.Python;

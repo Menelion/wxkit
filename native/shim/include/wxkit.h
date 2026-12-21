@@ -471,6 +471,14 @@ WXK_FUNCTION(void) wxk_ManagedRenderer_RenderText(wxk_Object* renderer, const ch
 // The style the model gave the cell, or 0 for none.
 WXK_FUNCTION(uint8_t) wxk_ManagedRenderer_GetStyle(wxk_Object* renderer, wxk_Colour* foreground, wxk_Colour* background, uint8_t* bold, uint8_t* italic, uint8_t* strikethrough) WXK_NOEXCEPT;
 
+WXK_FUNCTION(void) wxk_StyledTextCtrl_CopyText(wxk_Window* control, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_StyledTextCtrl_ChangeInsertion(wxk_Window* control, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
+// The bytes of UTF-8 in the line's margin text, or its annotation.
+WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetLineTextLength(wxk_Window* control, uint8_t margin, int32_t line) WXK_NOEXCEPT;
+// Reads or writes one style for each of those bytes.
+WXK_FUNCTION(void) wxk_StyledTextCtrl_GetLineStyles(wxk_Window* control, uint8_t margin, int32_t line, uint8_t* styles) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_StyledTextCtrl_SetLineStyles(wxk_Window* control, uint8_t margin, int32_t line, const uint8_t* styles) WXK_NOEXCEPT;
+
 // The item's children in order, through GetFirstChild and GetNextChild, whose cookie stays here.
 WXK_FUNCTION(wxk_Numbers*) wxk_TreeCtrl_GetChildren(wxk_Window* tree, wxk_ItemId item) WXK_NOEXCEPT;
 
