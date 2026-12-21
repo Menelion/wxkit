@@ -20,6 +20,10 @@ WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_CharPositionFromPointClose(wxk_Window* 
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->CharPositionFromPointClose(static_cast<int>(x), static_cast<int>(y))); });
 }
 
+WXK_FUNCTION(void) wxk_StyledTextCtrl_DropSelectionN(wxk_Window* self, int32_t selection) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->DropSelectionN(static_cast<int>(selection)); });
+}
+
 WXK_FUNCTION(void) wxk_StyledTextCtrl_StyleSetSizeFractional(wxk_Window* self, int32_t style, int32_t sizeHundredthPoints) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->StyleSetSizeFractional(static_cast<int>(style), static_cast<int>(sizeHundredthPoints)); });
 }
@@ -28,12 +32,52 @@ WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_StyleGetSizeFractional(wxk_Window* self
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->StyleGetSizeFractional(static_cast<int>(style))); });
 }
 
+WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_NameOfStyle(wxk_Window* self, int32_t style) noexcept {
+	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->NameOfStyle(static_cast<int>(style))); });
+}
+
+WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_TagsOfStyle(wxk_Window* self, int32_t style) noexcept {
+	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->TagsOfStyle(static_cast<int>(style))); });
+}
+
+WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_DescriptionOfStyle(wxk_Window* self, int32_t style) noexcept {
+	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->DescriptionOfStyle(static_cast<int>(style))); });
+}
+
+WXK_FUNCTION(void) wxk_StyledTextCtrl_MarkerDefine(wxk_Window* self, int32_t markerNumber, int32_t markerSymbol, wxk_Colour foreground, wxk_Colour background) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarkerDefine(static_cast<int>(markerNumber), static_cast<int>(markerSymbol), wxk::FromColour(foreground), wxk::FromColour(background)); });
+}
+
+WXK_FUNCTION(void) wxk_StyledTextCtrl_MarkerDeleteAll(wxk_Window* self, int32_t markerNumber) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarkerDeleteAll(static_cast<int>(markerNumber)); });
+}
+
+WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetMarkerSymbolDefined(wxk_Window* self, int32_t markerNumber) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->GetMarkerSymbolDefined(static_cast<int>(markerNumber))); });
+}
+
+WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_IndicatorValueAt(wxk_Window* self, int32_t indicator, int32_t position) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->IndicatorValueAt(static_cast<int>(indicator), static_cast<int>(position))); });
+}
+
+WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_IndicatorStart(wxk_Window* self, int32_t indicator, int32_t position) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->IndicatorStart(static_cast<int>(indicator), static_cast<int>(position))); });
+}
+
+WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_IndicatorEnd(wxk_Window* self, int32_t indicator, int32_t position) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->IndicatorEnd(static_cast<int>(indicator), static_cast<int>(position))); });
+}
+
 WXK_FUNCTION(uint8_t) wxk_StyledTextCtrl_SaveFile(wxk_Window* self, const char16_t* fileName, size_t fileNameLength) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SaveFile(wxk::FromUtf16(fileName, fileNameLength))) ? 1 : 0; });
 }
 
 WXK_FUNCTION(uint8_t) wxk_StyledTextCtrl_LoadFile(wxk_Window* self, const char16_t* fileName, size_t fileNameLength) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->LoadFile(wxk::FromUtf16(fileName, fileNameLength))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(void) wxk_StyledTextCtrl_MarkerDefineBitmap(wxk_Window* self, int32_t markerNumber, const wxk_Object* bitmap) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarkerDefineBitmap(static_cast<int>(markerNumber), wxk::ValueOf<wxBitmap>(bitmap)); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_GetSelection(wxk_Window* self, int64_t* from, int64_t* to) noexcept {
@@ -286,10 +330,6 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_ClearSelections(wxk_Window* self) noexcept
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_AddSelection(wxk_Window* self, int32_t caret, int32_t anchor) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->AddSelection(static_cast<int>(caret), static_cast<int>(anchor)); });
-}
-
-WXK_FUNCTION(void) wxk_StyledTextCtrl_DropSelectionN(wxk_Window* self, int32_t selection) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->DropSelectionN(static_cast<int>(selection)); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_SetSelectionNCaret(wxk_Window* self, int32_t selection, int32_t caret) noexcept {
@@ -732,18 +772,6 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_EOLAnnotationClearAll(wxk_Window* self) no
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->EOLAnnotationClearAll(); });
 }
 
-WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_NameOfStyle(wxk_Window* self, int32_t style) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->NameOfStyle(static_cast<int>(style))); });
-}
-
-WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_TagsOfStyle(wxk_Window* self, int32_t style) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->TagsOfStyle(static_cast<int>(style))); });
-}
-
-WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_DescriptionOfStyle(wxk_Window* self, int32_t style) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->DescriptionOfStyle(static_cast<int>(style))); });
-}
-
 WXK_FUNCTION(void) wxk_StyledTextCtrl_BraceHighlight(wxk_Window* self, int32_t positionA, int32_t positionB) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->BraceHighlight(static_cast<int>(positionA), static_cast<int>(positionB)); });
 }
@@ -796,10 +824,6 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_MarkerDeleteHandle(wxk_Window* self, int32
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarkerDeleteHandle(static_cast<int>(markerHandle)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_MarkerDefine(wxk_Window* self, int32_t markerNumber, int32_t markerSymbol, wxk_Colour foreground, wxk_Colour background) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarkerDefine(static_cast<int>(markerNumber), static_cast<int>(markerSymbol), wxk::FromColour(foreground), wxk::FromColour(background)); });
-}
-
 WXK_FUNCTION(void) wxk_StyledTextCtrl_MarkerSetForeground(wxk_Window* self, int32_t markerNumber, wxk_Colour foreground) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarkerSetForeground(static_cast<int>(markerNumber), wxk::FromColour(foreground)); });
 }
@@ -824,10 +848,6 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_MarkerDelete(wxk_Window* self, int32_t lin
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarkerDelete(static_cast<int>(line), static_cast<int>(markerNumber)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_MarkerDeleteAll(wxk_Window* self, int32_t markerNumber) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarkerDeleteAll(static_cast<int>(markerNumber)); });
-}
-
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_MarkerGet(wxk_Window* self, int32_t line) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarkerGet(static_cast<int>(line))); });
 }
@@ -846,10 +866,6 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_MarkerAddSet(wxk_Window* self, int32_t lin
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_MarkerSetAlpha(wxk_Window* self, int32_t markerNumber, int32_t alpha) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarkerSetAlpha(static_cast<int>(markerNumber), static_cast<int>(alpha)); });
-}
-
-WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetMarkerSymbolDefined(wxk_Window* self, int32_t markerNumber) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->GetMarkerSymbolDefined(static_cast<int>(markerNumber))); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_RGBAImageSetWidth(wxk_Window* self, int32_t width) noexcept {
@@ -922,18 +938,6 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_IndicatorClearRange(wxk_Window* self, int3
 
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_IndicatorAllOnFor(wxk_Window* self, int32_t position) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->IndicatorAllOnFor(static_cast<int>(position))); });
-}
-
-WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_IndicatorValueAt(wxk_Window* self, int32_t indicator, int32_t position) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->IndicatorValueAt(static_cast<int>(indicator), static_cast<int>(position))); });
-}
-
-WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_IndicatorStart(wxk_Window* self, int32_t indicator, int32_t position) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->IndicatorStart(static_cast<int>(indicator), static_cast<int>(position))); });
-}
-
-WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_IndicatorEnd(wxk_Window* self, int32_t indicator, int32_t position) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->IndicatorEnd(static_cast<int>(indicator), static_cast<int>(position))); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_IndicatorSetAlpha(wxk_Window* self, int32_t indicator, int32_t alpha) noexcept {
@@ -1642,10 +1646,6 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_SetHScrollBar(wxk_Window* self, wxk_Window
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_AnnotationClearLine(wxk_Window* self, int32_t line) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->AnnotationClearLine(static_cast<int>(line)); });
-}
-
-WXK_FUNCTION(void) wxk_StyledTextCtrl_MarkerDefineBitmap(wxk_Window* self, int32_t markerNumber, const wxk_Object* bitmap) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarkerDefineBitmap(static_cast<int>(markerNumber), wxk::ValueOf<wxBitmap>(bitmap)); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_RegisterImage(wxk_Window* self, int32_t type, const wxk_Object* bitmap) noexcept {

@@ -208,6 +208,8 @@ internal sealed class ClassTweak(string name) {
 
 	public HashSet<(string Member, string Parameter)> NullWhenNegative { get; } = [];
 
+	public List<ViewTweak> Views { get; } = [];
+
 	public HashSet<string> DiscardedResults { get; } = new(StringComparer.Ordinal);
 
 	public Dictionary<(string Member, string Parameter), string> CheckedIndexes { get; } = [];
@@ -593,6 +595,16 @@ internal sealed class ClassTweak(string name) {
 		return this;
 	}
 
+	/// <summary>
+	/// Groups the methods that take an index first, such as StyleGetBold(style) and StyleSetBold(style, bold), as
+	/// the members of an object the property gives for the index, as in Styles[style].Bold. The pattern matches
+	/// the managed names, with the groups verb, which is Get or Set, and name. The parameters are the index's names.
+	/// </summary>
+	public ClassTweak View(string property, string type, string about, string pattern, params string[] parameters) {
+		Views.Add(new ViewTweak(property, type, about, new System.Text.RegularExpressions.Regex(pattern), parameters));
+		return this;
+	}
+
 	/// <summary>Makes a number null where wxWidgets gives or takes -1. The parameter "return" names the return value.</summary>
 	public ClassTweak NullForNegative(string member, string parameter) {
 		NullWhenNegative.Add((member, parameter));
@@ -676,4 +688,10 @@ internal sealed class ClassTweak(string name) {
 		StylePrefix = prefix;
 		return this;
 	}
+}
+
+/// <param name="About">What one of them is, such as "One of a control's styles".</param>
+internal sealed record ViewTweak(string Property, string Type, string About, System.Text.RegularExpressions.Regex Pattern, IReadOnlyList<string> Parameters) {
+	/// <summary>The verb and the name of a method in the view, or null for one that isn't.</summary>
+	public (string Verb, string Name)? Match(BoundMethod method) => method.Function.ManagedParameters is [BoundParameter index, ..] && Parameters.Contains(index.Name) && Pattern.Match(method.Name) is { Success: true } match ? (match.Groups["verb"].Value, match.Groups["name"].Value) : null;
 }

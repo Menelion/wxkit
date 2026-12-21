@@ -8,6 +8,9 @@ internal static class ManagedEmitter {
 
 	public static IEnumerable<(string FileName, string Text)> Files(BindingResult result) {
 		foreach (BoundClass bound in result.Classes.Where(static bound => !bound.Tweak.IsHandwritten && !bound.Tweak.IsInteropOnly)) yield return ($"{bound.Name}.g.cs", Class(bound));
+		foreach (BoundClass bound in result.Classes) {
+			foreach (ViewTweak view in bound.Tweak.Views) yield return ($"{view.Type}.g.cs", ViewEmitter.View(bound, view));
+		}
 		yield return ("EventType.g.cs", EventTypes(result));
 		yield return ("Styles.g.cs", Styles(result));
 		yield return ("Enums.g.cs", Enums(result));
@@ -16,7 +19,7 @@ internal static class ManagedEmitter {
 		yield return ("ObjectRegistry.g.cs", Factories(result));
 	}
 
-	private static CodeWriter Start() => new CodeWriter().Line(Banner).Line("using WxKit.Interop;").Line().Line("namespace WxKit;").Line();
+	internal static CodeWriter Start() => new CodeWriter().Line(Banner).Line("using WxKit.Interop;").Line().Line("namespace WxKit;").Line();
 
 	private static string Class(BoundClass bound) {
 		CodeWriter writer = Start();
@@ -55,6 +58,11 @@ internal static class ManagedEmitter {
 			Gap();
 			WriteProperty(writer, bound, property);
 		}
+		foreach (ViewTweak view in bound.Tweak.Views) {
+			Gap();
+			Summary(writer, $"The control's {view.Property.ToLowerInvariant()}, by number.");
+			writer.Line($"public IndexedParts<{view.Type}> {view.Property} => field ??= new IndexedParts<{view.Type}>(index => new {view.Type}(this, index));");
+		}
 		if (bound.Handle == HandleKind.Window && bound.Styles is BoundStyles styles && !bound.Tweak.KeepsStylesApart) {
 			Gap();
 			bool hides = false;
@@ -76,7 +84,7 @@ internal static class ManagedEmitter {
 		}
 		foreach (BoundMethod method in bound.Methods.OrderBy(static method => method.Name, StringComparer.Ordinal)) {
 			Gap();
-			WriteMethod(writer, bound, method);
+			WriteMethod(writer, bound, method, bound.Tweak.Views.Any(view => view.Match(method) is not null) ? "internal" : null);
 		}
 		foreach (BoundFunction director in ManagedDirectors(bound).OrderBy(static director => director.Source.Name, StringComparer.Ordinal)) {
 			Gap();
@@ -233,7 +241,7 @@ internal static class ManagedEmitter {
 		if (pins.Count > 0) writer.Close();
 	}
 
-	private static string ParameterList(IEnumerable<BoundParameter> parameters, bool withDefaults) => string.Join(", ", parameters.Select(parameter => {
+	internal static string ParameterList(IEnumerable<BoundParameter> parameters, bool withDefaults) => string.Join(", ", parameters.Select(parameter => {
 		string declaration = $"{parameter.Conversion.ManagedType(parameter.Nullable)} {parameter.Name}";
 		return withDefaults && parameter.Default is string value ? $"{declaration} = {value}" : declaration;
 	}));
@@ -330,14 +338,14 @@ internal static class ManagedEmitter {
 		return writer.ToString();
 	}
 
-	private static string Brief(BoundClass bound, BoundFunction function) => bound.Tweak.Summaries.GetValueOrDefault(function.Source.Name, function.Source.Brief);
+	internal static string Brief(BoundClass bound, BoundFunction function) => bound.Tweak.Summaries.GetValueOrDefault(function.Source.Name, function.Source.Brief);
 
-	private static void Summary(CodeWriter writer, string text, bool escape = true) {
+	internal static void Summary(CodeWriter writer, string text, bool escape = true) {
 		if (text.Length == 0) return;
 		writer.Line($"/// <summary>{(escape ? CodeWriter.Escape(text) : text)}</summary>");
 	}
 
-	private static string Sentence(string text) {
+	internal static string Sentence(string text) {
 		string trimmed = text.Trim();
 		if (trimmed.Length == 0) return string.Empty;
 		return trimmed.EndsWith('.') ? trimmed + " " : trimmed + ". ";

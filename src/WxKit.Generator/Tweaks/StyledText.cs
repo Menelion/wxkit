@@ -199,6 +199,15 @@ internal static class StyledText {
 			.Property("SelectionCount", "GetSelections")
 			.Property("IsSelectionEmpty", "GetSelectionEmpty")
 			.Property("IsOvertype", "GetOvertype", "SetOvertype");
+		control
+			.Rename("StyleSetFontAttr", "StyleSetFontAttributes")
+			.Internal("GetMarkerSymbolDefined", "MarkerDefineBitmap", "MarkerDeleteAll", "DropSelectionN", "IndicatorStart", "IndicatorEnd", "IndicatorValueAt")
+			.Internal("NameOfStyle", "DescriptionOfStyle", "TagsOfStyle", "MarkerDefine")
+			.View("Styles", "StyledTextStyle", "One of a styled text control's styles, such as <see cref=\"StyledText.PythonWord\"/>", "^Style(?<verb>Get|Set)(?<name>[A-Z]\\w*)$", "style", "styleNumber")
+			.View("Margins", "StyledTextMargin", "One of the margins beside a styled text control's text, such as for line numbers", "^(?<verb>Get|Set)Margin(?<name>[A-Z]\\w*)$", "margin")
+			.View("Indicators", "StyledTextIndicator", "One of the ways a styled text control can mark text, such as with a wavy underline", "^Indicator(?<verb>Get|Set)(?<name>[A-Z]\\w*)$", "indicator")
+			.View("Markers", "StyledTextMarker", "One of the symbols a styled text control can show beside its lines, such as for a breakpoint", "^Marker(?<verb>Set)(?<name>[A-Z]\\w*)$", "markerNumber")
+			.View("Selections", "StyledTextSelection", "One of a styled text control's selections, of which there are <see cref=\"StyledTextCtrl.SelectionCount\"/>", "^(?<verb>Get|Set)SelectionN(?<name>[A-Z]\\w*)$", "selection");
 		tweaks.Class("wxStyledTextEvent").Ignore("GetMessage", "GetWParam", "GetLParam").Internal("GetX", "GetY", "GetKey");
 		foreach (string separator in (string[])["AutoCompSetSeparator", "AutoCompSetTypeSeparator"]) control.ParameterEnum(separator, "separatorCharacter", "char").ParameterEnum(separator.Replace("Set", "Get", StringComparison.Ordinal), "return", "char");
 		control.ParameterEnum("SetControlCharSymbol", "symbol", "char").ParameterEnum("GetControlCharSymbol", "return", "char");

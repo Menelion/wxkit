@@ -25,8 +25,8 @@ public class StyledTextTests {
 		Assert.True(editor.IsRangeWord(^5..));
 		editor.IndicatorCurrent = 8;
 		editor.IndicatorFillRange(4..9);
-		Assert.Equal(4, editor.IndicatorStart(8, 6));
-		Assert.Equal(9, editor.IndicatorEnd(8, 6));
+		Assert.Equal(4, editor.Indicators[8].GetStart(6));
+		Assert.Equal(9, editor.Indicators[8].GetEnd(6));
 		editor.SetTargetRange(0..3);
 		Assert.Equal((0, 3), (editor.TargetStart, editor.TargetEnd));
 	});
@@ -80,16 +80,42 @@ public class StyledTextTests {
 	});
 
 	[Fact]
+	public Task GivesItsPartsByNumber() => Gui.WithFrame(frame => {
+		StyledTextCtrl editor = new(frame) { Value = "one two three", MultipleSelection = true };
+		Assert.Throws<ArgumentOutOfRangeException>(() => editor.Styles[-1]);
+		editor.Styles[4].FaceName = "Arial";
+		editor.Styles[4].Bold = true;
+		Assert.Equal(("Arial", true, 4), (editor.Styles[4].FaceName, editor.Styles[4].Bold, editor.Styles[4].Index));
+		editor.Select(0..3);
+		editor.AddSelection(7, 4);
+		Assert.Equal(2, editor.SelectionCount);
+		Assert.Equal((4, 7), (editor.Selections[1].Anchor, editor.Selections[1].Caret));
+		editor.Selections[1].Caret = 6;
+		Assert.Equal((4, 6), (editor.Selections[1].Start, editor.Selections[1].End));
+		editor.Selections[1].Remove();
+		Assert.Equal(1, editor.SelectionCount);
+		editor.Indicators[8].Style = StyledTextIndicatorStyle.Box;
+		Assert.Equal(StyledTextIndicatorStyle.Box, editor.Indicators[8].Style);
+		editor.MarkerAdd(0, 1);
+		editor.MarkerAdd(0, 2);
+		editor.Markers[1].DeleteAll();
+		Assert.Equal(1 << 2, editor.MarkerGet(0));
+		editor.MarkerDeleteAll();
+		Assert.Equal(0, editor.MarkerGet(0));
+	});
+
+	[Fact]
 	public Task HighlightsWithALexer() => Gui.WithFrame(frame => {
 		StyledTextCtrl editor = new(frame);
 		editor.Lexer = StyledTextLexer.Python;
 		Assert.Equal(StyledTextLexer.Python, editor.Lexer);
 		editor.SetKeyWords(0, "def class return");
-		editor.StyleSetForeground(StyledText.PythonWord, new Color(0, 0, 255));
-		editor.SetMarginType(0, StyledTextMarginType.Number);
-		editor.SetMarginWidth(0, 40);
+		editor.Styles[StyledText.PythonWord].Foreground = new Color(0, 0, 255);
+		Assert.Equal(new Color(0, 0, 255), editor.Styles[StyledText.PythonWord].Foreground);
+		editor.Margins[0].Type = StyledTextMarginType.Number;
+		editor.Margins[0].Width = 40;
 		editor.Value = "def f():\n    return 1\n";
-		Assert.Equal(StyledTextMarginType.Number, editor.GetMarginType(0));
+		Assert.Equal(StyledTextMarginType.Number, editor.Margins[0].Type);
 	});
 
 	[Fact]
@@ -119,8 +145,8 @@ public class StyledTextTests {
 		Assert.Null(editor.FindText(0, editor.LastPosition, "four"));
 		editor.AutoCompSeparator = ',';
 		Assert.Equal(',', editor.AutoCompSeparator);
-		editor.MarkerDefine(1, StyledTextMarkerSymbol.Arrow);
-		Assert.Equal(StyledTextMarkerSymbol.Arrow, editor.GetMarkerSymbolDefined(1));
+		editor.Markers[1].Symbol = StyledTextMarkerSymbol.Arrow;
+		Assert.Equal(StyledTextMarkerSymbol.Arrow, editor.Markers[1].Symbol);
 		editor.CmdKeyAssign((StyledTextKey)'Q', StyledTextKeyModifiers.Control, StyledTextCommand.LineDelete);
 		editor.CmdKeyClear(StyledTextKey.Down, StyledTextKeyModifiers.Shift);
 		editor.CmdKeyExecute(StyledTextCommand.DocumentEnd);
@@ -157,14 +183,14 @@ public class StyledTextTests {
 		Assert.Equal(Timeout.InfiniteTimeSpan, editor.MouseDwellTime);
 		editor.CaretPeriod = TimeSpan.FromMilliseconds(250);
 		Assert.Equal(TimeSpan.FromMilliseconds(250), editor.CaretPeriod);
-		editor.StyleSetWeight(StyledText.StyleDefault, FontWeight.SemiBold);
-		Assert.Equal(FontWeight.SemiBold, editor.StyleGetWeight(StyledText.StyleDefault));
-		editor.StyleSetSizeFractional(StyledText.StyleDefault, 10.5);
-		Assert.Equal(10.5, editor.StyleGetSizeFractional(StyledText.StyleDefault));
+		editor.Styles[StyledText.StyleDefault].Weight = FontWeight.SemiBold;
+		Assert.Equal(FontWeight.SemiBold, editor.Styles[StyledText.StyleDefault].Weight);
+		editor.Styles[StyledText.StyleDefault].SizeFractional = 10.5;
+		Assert.Equal(10.5, editor.Styles[StyledText.StyleDefault].SizeFractional);
 		editor.PrintWrapMode = StyledTextWrapMode.Word;
 		Assert.Equal(StyledTextWrapMode.Word, editor.PrintWrapMode);
-		editor.SetMarginCursor(0, StyledTextCursor.Arrow);
-		Assert.Equal(StyledTextCursor.Arrow, editor.GetMarginCursor(0));
+		editor.Margins[0].Cursor = StyledTextCursor.Arrow;
+		Assert.Equal(StyledTextCursor.Arrow, editor.Margins[0].Cursor);
 	});
 
 	[Fact]

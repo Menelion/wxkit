@@ -2987,6 +2987,8 @@ enum WxKit.ImageResizeQuality : int
     High = 4
     Nearest = 5
     Normal = 0
+sealed class WxKit.IndexedParts`1<T>
+    T this[int index] { get; }
 class WxKit.InfoBar : Control
     IReadOnlyList<int> ButtonIds { get; }
     InfoBar(Window parent, int id = -1, WindowStyle style = WindowStyle.None)
@@ -7810,15 +7812,13 @@ class WxKit.StyledTextCtrl : Control
     Color? CaretForeground { get; set; }
     Color? CaretLineBackground { get; set; }
     Color? EdgeColor { get; set; }
-    Color? GetMarginBackground(int margin)
     Color? HotSpotActiveBackground { get; set; }
     Color? HotSpotActiveForeground { get; set; }
-    Color? IndicatorGetForeground(int indicator)
-    Color? IndicatorGetHoverForeground(int indicator)
-    Color? StyleGetBackground(int style)
-    Color? StyleGetForeground(int style)
-    Font? StyleGetFont(int style)
-    FontWeight StyleGetWeight(int style)
+    IndexedParts<StyledTextIndicator> Indicators { get; }
+    IndexedParts<StyledTextMargin> Margins { get; }
+    IndexedParts<StyledTextMarker> Markers { get; }
+    IndexedParts<StyledTextSelection> Selections { get; }
+    IndexedParts<StyledTextStyle> Styles { get; }
     Point PointFromPosition(int position)
     Range? FindText(int minPosition, int maxPosition, string text, StyledTextFindFlags flags = StyledTextFindFlags.None)
     StyledTextAccessibility Accessibility { get; set; }
@@ -7828,11 +7828,8 @@ class WxKit.StyledTextCtrl : Control
     StyledTextBidirectional Bidirectional { get; set; }
     StyledTextCaretSticky CaretSticky { get; set; }
     StyledTextCaretStyle CaretStyle { get; set; }
-    StyledTextCase StyleGetCase(int style)
     StyledTextCaseInsensitiveBehavior AutoCompCaseInsensitiveBehavior { get; set; }
-    StyledTextCharacterSet StyleGetCharacterSet(int style)
     StyledTextCtrl(Window parent, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
-    StyledTextCursor GetMarginCursor(int margin)
     StyledTextCursor StyledTextCursor { get; set; }
     StyledTextDocumentOptions DocumentOptions { get; }
     StyledTextEdgeMode EdgeMode { get; set; }
@@ -7844,9 +7841,6 @@ class WxKit.StyledTextCtrl : Control
     StyledTextIdleStyling IdleStyling { get; set; }
     StyledTextImeInteraction ImeInteraction { get; set; }
     StyledTextIndentGuides IndentationGuides { get; set; }
-    StyledTextIndicatorFlags IndicatorGetFlags(int indicator)
-    StyledTextIndicatorStyle IndicatorGetHoverStyle(int indicator)
-    StyledTextIndicatorStyle IndicatorGetStyle(int indicator)
     StyledTextKeyModifiers RectangularSelectionModifier { get; set; }
     StyledTextLayoutCache LayoutCache { get; set; }
     StyledTextLexer Lexer { get; set; }
@@ -7854,8 +7848,6 @@ class WxKit.StyledTextCtrl : Control
     StyledTextLineEndTypes LineEndTypesAllowed { get; set; }
     StyledTextLineEndTypes LineEndTypesSupported { get; }
     StyledTextMarginOptions MarginOptions { get; set; }
-    StyledTextMarginType GetMarginType(int margin)
-    StyledTextMarkerSymbol GetMarkerSymbolDefined(int markerNumber)
     StyledTextModificationFlags ModEventMask { get; set; }
     StyledTextMultiAutoComplete AutoCompMulti { get; set; }
     StyledTextMultiPaste MultiPaste { get; set; }
@@ -7898,10 +7890,8 @@ class WxKit.StyledTextCtrl : Control
     bool EndAtLastLine { get; set; }
     bool GetFoldExpanded(int line)
     bool GetLineVisible(int line)
-    bool GetMarginSensitive(int margin)
     bool HotSpotActiveUnderline { get; set; }
     bool HotSpotSingleLine { get; set; }
-    bool IndicatorGetUnder(int indicator)
     bool IsAutoCompActive { get; }
     bool IsCallTipActive { get; }
     bool IsEditable { get; set; }
@@ -7920,13 +7910,6 @@ class WxKit.StyledTextCtrl : Control
     bool PasteConvertEndings { get; set; }
     bool ScrollWidthTracking { get; set; }
     bool SelectionEolFilled { get; set; }
-    bool StyleGetBold(int style)
-    bool StyleGetChangeable(int style)
-    bool StyleGetEolFilled(int style)
-    bool StyleGetHotSpot(int style)
-    bool StyleGetItalic(int style)
-    bool StyleGetUnderline(int style)
-    bool StyleGetVisible(int style)
     bool StyledTextFocus { get; set; }
     bool TabIndents { get; set; }
     bool TryGetColumnAndLine(int position, out int column, out int line)
@@ -7941,7 +7924,6 @@ class WxKit.StyledTextCtrl : Control
     char AutoCompSeparator { get; set; }
     char AutoCompTypeSeparator { get; set; }
     char ControlCharSymbol { get; set; }
-    double StyleGetSizeFractional(int style)
     event EventHandler<StyledTextEventArgs>? AutoCompleteCanceled
     event EventHandler<StyledTextEventArgs>? AutoCompleteCharDeleted
     event EventHandler<StyledTextEventArgs>? AutoCompleteCompleted
@@ -8027,20 +8009,10 @@ class WxKit.StyledTextCtrl : Control
     int GetLineSelectionEndPosition(int line)
     int GetLineSelectionStartPosition(int line)
     int GetLineState(int line)
-    int GetMarginMask(int margin)
-    int GetMarginWidth(int margin)
     int GetMultiEdgeColumn(int which)
     int GetNextTabStop(int line, int x)
     int GetPrimaryStyleFromStyle(int style)
     int GetPropertyInt(string key, int defaultValue = 0)
-    int GetSelectionNAnchor(int selection)
-    int GetSelectionNAnchorVirtualSpace(int selection)
-    int GetSelectionNCaret(int selection)
-    int GetSelectionNCaretVirtualSpace(int selection)
-    int GetSelectionNEnd(int selection)
-    int GetSelectionNEndVirtualSpace(int selection)
-    int GetSelectionNStart(int selection)
-    int GetSelectionNStartVirtualSpace(int selection)
     int GetStyleAt(int position)
     int GetStyleFromSubStyle(int subStyle)
     int GetSubStylesLength(int styleBase)
@@ -8050,12 +8022,7 @@ class WxKit.StyledTextCtrl : Control
     int Indent { get; set; }
     int IndicatorAllOnFor(int position)
     int IndicatorCurrent { get; set; }
-    int IndicatorEnd(int indicator, int position)
-    int IndicatorGetAlpha(int indicator)
-    int IndicatorGetOutlineAlpha(int indicator)
-    int IndicatorStart(int indicator, int position)
     int IndicatorValue { get; set; }
-    int IndicatorValueAt(int indicator, int position)
     int InsertionPoint { get; set; }
     int LastPosition { get; }
     int Length { get; }
@@ -8101,7 +8068,6 @@ class WxKit.StyledTextCtrl : Control
     int SelectionCount { get; }
     int SelectionEnd { get; set; }
     int SelectionStart { get; set; }
-    int StyleGetSize(int style)
     int TabMinimumWidth { get; set; }
     int TabWidth { get; set; }
     int TargetEnd { get; set; }
@@ -8124,7 +8090,6 @@ class WxKit.StyledTextCtrl : Control
     string DefaultFoldDisplayText { get; set; }
     string DescribeKeyWordSets()
     string DescribeProperty(string name)
-    string DescriptionOfStyle(int style)
     string EolAnnotationGetText(int line)
     string GetLineText(int lineNumber)
     string GetProperty(string key)
@@ -8134,13 +8099,10 @@ class WxKit.StyledTextCtrl : Control
     string GetTag(int tagNumber)
     string LexerLanguage { get; set; }
     string MarginGetText(int line)
-    string NameOfStyle(int style)
     string PropertyNames()
     string PunctuationChars { get; set; }
     string SelectedText { get; }
-    string StyleGetFaceName(int style)
     string SubStyleBases { get; }
-    string TagsOfStyle(int style)
     string TargetText { get; }
     string Value { get; set; }
     string WhitespaceChars { get; set; }
@@ -8216,7 +8178,6 @@ class WxKit.StyledTextCtrl : Control
     void DocumentEndExtend()
     void DocumentStart()
     void DocumentStartExtend()
-    void DropSelectionN(int selection)
     void EditToggleOvertype()
     void EmptyUndoBuffer()
     void EndUndoAction()
@@ -8245,14 +8206,6 @@ class WxKit.StyledTextCtrl : Control
     void HomeWrapExtend()
     void IndicatorClearRange(Range range)
     void IndicatorFillRange(Range range)
-    void IndicatorSetAlpha(int indicator, int alpha)
-    void IndicatorSetFlags(int indicator, StyledTextIndicatorFlags flags)
-    void IndicatorSetForeground(int indicator, Color? foreground)
-    void IndicatorSetHoverForeground(int indicator, Color? foreground)
-    void IndicatorSetHoverStyle(int indicator, StyledTextIndicatorStyle indicatorStyle)
-    void IndicatorSetOutlineAlpha(int indicator, int alpha)
-    void IndicatorSetStyle(int indicator, StyledTextIndicatorStyle indicatorStyle)
-    void IndicatorSetUnder(int indicator, bool under)
     void InsertText(int position, string text)
     void LineCopy()
     void LineCut()
@@ -8286,16 +8239,10 @@ class WxKit.StyledTextCtrl : Control
     void MarginSetText(int line, string text)
     void MarginTextClearAll()
     void MarkerAddSet(int line, int markerSet)
-    void MarkerDefine(int markerNumber, StyledTextMarkerSymbol markerSymbol, Color? foreground = null, Color? background = null)
-    void MarkerDefineBitmap(int markerNumber, Bitmap bitmap)
     void MarkerDelete(int line, int markerNumber)
-    void MarkerDeleteAll(int markerNumber)
+    void MarkerDeleteAll()
     void MarkerDeleteHandle(int markerHandle)
     void MarkerEnableHighlight(bool enabled)
-    void MarkerSetAlpha(int markerNumber, int alpha)
-    void MarkerSetBackground(int markerNumber, Color? background)
-    void MarkerSetBackgroundSelected(int markerNumber, Color? background)
-    void MarkerSetForeground(int markerNumber, Color? foreground)
     void MoveCaretInsideView()
     void MoveSelectedLinesDown()
     void MoveSelectedLinesUp()
@@ -8352,12 +8299,6 @@ class WxKit.StyledTextCtrl : Control
     void SetKeyWords(int keywordSet, string keywords)
     void SetLineIndentation(int line, int indentation)
     void SetLineState(int line, int state)
-    void SetMarginBackground(int margin, Color? background)
-    void SetMarginCursor(int margin, StyledTextCursor cursor)
-    void SetMarginMask(int margin, int mask)
-    void SetMarginSensitive(int margin, bool sensitive)
-    void SetMarginType(int margin, StyledTextMarginType marginType)
-    void SetMarginWidth(int margin, int pixelWidth)
     void SetMargins(int left, int right)
     void SetMirrorCtrl(StyledTextCtrl mirrorCtrl)
     void SetProperty(string key, string value)
@@ -8365,12 +8306,6 @@ class WxKit.StyledTextCtrl : Control
     void SetSavePoint()
     void SetSelectionBackground(Color? background)
     void SetSelectionForeground(Color? foreground)
-    void SetSelectionNAnchor(int selection, int anchor)
-    void SetSelectionNAnchorVirtualSpace(int selection, int space)
-    void SetSelectionNCaret(int selection, int caret)
-    void SetSelectionNCaretVirtualSpace(int selection, int space)
-    void SetSelectionNEnd(int selection, int caret)
-    void SetSelectionNStart(int selection, int anchor)
     void SetStyling(int length, int style)
     void SetTargetRange(Range range)
     void SetVerticalScrollBar(ScrollBar bar)
@@ -8390,25 +8325,6 @@ class WxKit.StyledTextCtrl : Control
     void StutteredPageUpExtend()
     void StyleClearAll()
     void StyleResetDefault()
-    void StyleSetBackground(int style, Color? background)
-    void StyleSetBold(int style, bool bold)
-    void StyleSetCase(int style, StyledTextCase caseVisible)
-    void StyleSetChangeable(int style, bool changeable)
-    void StyleSetCharacterSet(int style, StyledTextCharacterSet characterSet)
-    void StyleSetEolFilled(int style, bool eolFilled)
-    void StyleSetFaceName(int style, string fontName)
-    void StyleSetFont(int styleNumber, Font font)
-    void StyleSetFontAttr(int styleNumber, int size, string faceName, bool bold, bool italic, bool underline, FontEncoding encoding = FontEncoding.Default)
-    void StyleSetFontEncoding(int style, FontEncoding encoding)
-    void StyleSetForeground(int style, Color? foreground)
-    void StyleSetHotSpot(int style, bool hotSpot)
-    void StyleSetItalic(int style, bool italic)
-    void StyleSetSize(int style, int sizePoints)
-    void StyleSetSizeFractional(int style, double size)
-    void StyleSetSpec(int styleNumber, string spec)
-    void StyleSetUnderline(int style, bool underline)
-    void StyleSetVisible(int style, bool visible)
-    void StyleSetWeight(int style, FontWeight weight)
     void SwapMainAnchorCaret()
     void Tab()
     void TargetFromSelection()
@@ -8525,6 +8441,19 @@ enum WxKit.StyledTextIndentGuides : int
     LookForward = 2
     None = 0
     Real = 1
+sealed class WxKit.StyledTextIndicator
+    Color? Foreground { get; set; }
+    Color? HoverForeground { get; set; }
+    StyledTextIndicatorFlags Flags { get; set; }
+    StyledTextIndicatorStyle HoverStyle { get; set; }
+    StyledTextIndicatorStyle Style { get; set; }
+    bool Under { get; set; }
+    int Alpha { get; set; }
+    int GetEnd(int position)
+    int GetStart(int position)
+    int GetValueAt(int position)
+    int Index { get; }
+    int OutlineAlpha { get; set; }
 [Flags] enum WxKit.StyledTextIndicatorFlags : int
     None = 0
     ValueForeground = 1
@@ -8730,6 +8659,14 @@ enum WxKit.StyledTextLexer : int
 [Flags] enum WxKit.StyledTextLineEndTypes : int
     Default = 0
     Unicode = 1
+sealed class WxKit.StyledTextMargin
+    Color? Background { get; set; }
+    StyledTextCursor Cursor { get; set; }
+    StyledTextMarginType Type { get; set; }
+    bool Sensitive { get; set; }
+    int Index { get; }
+    int Mask { get; set; }
+    int Width { get; set; }
 [Flags] enum WxKit.StyledTextMarginOptions : int
     None = 0
     SublineSelect = 1
@@ -8741,6 +8678,16 @@ enum WxKit.StyledTextMarginType : int
     RightText = 5
     Symbol = 0
     Text = 4
+sealed class WxKit.StyledTextMarker
+    StyledTextMarkerSymbol Symbol { get; set; }
+    int Index { get; }
+    void Define(Bitmap bitmap)
+    void Define(StyledTextMarkerSymbol symbol, Color? foreground = null, Color? background = null)
+    void DeleteAll()
+    void SetAlpha(int alpha)
+    void SetBackground(Color? background)
+    void SetBackgroundSelected(Color? background)
+    void SetForeground(Color? foreground)
 enum WxKit.StyledTextMarkerSymbol : int
     Arrow = 2
     ArrowDown = 6
@@ -8827,6 +8774,17 @@ enum WxKit.StyledTextPropertyType : int
     Boolean = 0
     Integer = 1
     String = 2
+sealed class WxKit.StyledTextSelection
+    int Anchor { get; set; }
+    int AnchorVirtualSpace { get; set; }
+    int Caret { get; set; }
+    int CaretVirtualSpace { get; set; }
+    int End { get; set; }
+    int EndVirtualSpace { get; }
+    int Index { get; }
+    int Start { get; set; }
+    int StartVirtualSpace { get; }
+    void Remove()
 enum WxKit.StyledTextSelectionMode : int
     Lines = 2
     Rectangle = 1
@@ -8838,6 +8796,30 @@ enum WxKit.StyledTextStatus : int
     Ok = 0
     WarnRegex = 1001
     WarnStart = 1000
+sealed class WxKit.StyledTextStyle
+    Color? Background { get; set; }
+    Color? Foreground { get; set; }
+    Font? Font { get; set; }
+    FontWeight Weight { get; set; }
+    StyledTextCase Case { get; set; }
+    StyledTextCharacterSet CharacterSet { get; set; }
+    bool Bold { get; set; }
+    bool Changeable { get; set; }
+    bool EolFilled { get; set; }
+    bool HotSpot { get; set; }
+    bool Italic { get; set; }
+    bool Underline { get; set; }
+    bool Visible { get; set; }
+    double SizeFractional { get; set; }
+    int Index { get; }
+    int Size { get; set; }
+    string Description { get; }
+    string FaceName { get; set; }
+    string Name { get; }
+    string Tags { get; }
+    void SetFontAttributes(int size, string faceName, bool bold, bool italic, bool underline, FontEncoding encoding = FontEncoding.Default)
+    void SetFontEncoding(FontEncoding encoding)
+    void SetSpec(string spec)
 enum WxKit.StyledTextTabDrawMode : int
     LongArrow = 0
     Strikeout = 1

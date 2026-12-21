@@ -10,8 +10,8 @@ public static partial class StandardId;
 /// <summary>
 /// The styled text control's numbers that aren't enums: above all the styles each lexer gives
 /// text, named for the lexer, such as <c>PythonWord</c> for the keywords of
-/// <see cref="StyledTextLexer.Python"/>, which <see cref="StyledTextCtrl.StyleSetForeground"/> and
-/// the other style members take. They are generated from Scintilla's wxSTC_ constants.
+/// <see cref="StyledTextLexer.Python"/>, which <see cref="StyledTextCtrl.Styles"/>
+/// takes. They are generated from Scintilla's wxSTC_ constants.
 /// </summary>
 public static partial class StyledText;
 

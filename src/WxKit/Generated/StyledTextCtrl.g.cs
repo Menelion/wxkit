@@ -964,6 +964,21 @@ public unsafe partial class StyledTextCtrl : Control {
 		set => WxKitNative.StyledTextCtrlSetZoom(Native, value);
 	}
 
+	/// <summary>The control's styles, by number.</summary>
+	public IndexedParts<StyledTextStyle> Styles => field ??= new IndexedParts<StyledTextStyle>(index => new StyledTextStyle(this, index));
+
+	/// <summary>The control's margins, by number.</summary>
+	public IndexedParts<StyledTextMargin> Margins => field ??= new IndexedParts<StyledTextMargin>(index => new StyledTextMargin(this, index));
+
+	/// <summary>The control's indicators, by number.</summary>
+	public IndexedParts<StyledTextIndicator> Indicators => field ??= new IndexedParts<StyledTextIndicator>(index => new StyledTextIndicator(this, index));
+
+	/// <summary>The control's markers, by number.</summary>
+	public IndexedParts<StyledTextMarker> Markers => field ??= new IndexedParts<StyledTextMarker>(index => new StyledTextMarker(this, index));
+
+	/// <summary>The control's selections, by number.</summary>
+	public IndexedParts<StyledTextSelection> Selections => field ??= new IndexedParts<StyledTextSelection>(index => new StyledTextSelection(this, index));
+
 	/// <summary>Process a wxEVT_STC_AUTOCOMP_CANCELLED event.</summary>
 	public event EventHandler<StyledTextEventArgs>? AutoCompleteCanceled {
 		add => AddHandler(EventType.StyledTextCtrlAutoCompleteCanceled, StandardId.Any, StandardId.Any, value, this);
@@ -1475,9 +1490,6 @@ public unsafe partial class StyledTextCtrl : Control {
 		}
 	}
 
-	/// <summary>Retrieve a description of a style.</summary>
-	public string DescriptionOfStyle(int style) => NativeString.Take(WxKitNative.StyledTextCtrlDescriptionOfStyle(Native, style));
-
 	/// <summary>Where styles are duplicated by a feature such as active/inactive code return the distance between the two types.</summary>
 	public int DistanceToSecondaryStyles() => WxKitNative.StyledTextCtrlDistanceToSecondaryStyles(Native);
 
@@ -1495,9 +1507,6 @@ public unsafe partial class StyledTextCtrl : Control {
 
 	/// <summary>Move caret to first position in document extending selection to new caret position.</summary>
 	public void DocumentStartExtend() => WxKitNative.StyledTextCtrlDocumentStartExtend(Native);
-
-	/// <summary>Drop one selection.</summary>
-	public void DropSelectionN(int selection) => WxKitNative.StyledTextCtrlDropSelectionN(Native, selection);
 
 	/// <summary>Switch from insert to overtype mode or the reverse.</summary>
 	public void EditToggleOvertype() => WxKitNative.StyledTextCtrlEditToggleOvertype(Native);
@@ -1612,25 +1621,22 @@ public unsafe partial class StyledTextCtrl : Control {
 	public bool GetLineVisible(int line) => WxKitNative.StyledTextCtrlGetLineVisible(Native, line) != 0;
 
 	/// <summary>Retrieve the background colour of a margin.</summary>
-	public Color? GetMarginBackground(int margin) => global::WxKit.Color.FromNative(WxKitNative.StyledTextCtrlGetMarginBackground(Native, margin));
+	internal Color? GetMarginBackground(int margin) => global::WxKit.Color.FromNative(WxKitNative.StyledTextCtrlGetMarginBackground(Native, margin));
 
 	/// <summary>Retrieve the cursor shown in a margin.</summary>
-	public StyledTextCursor GetMarginCursor(int margin) => (StyledTextCursor)WxKitNative.StyledTextCtrlGetMarginCursor(Native, margin);
+	internal StyledTextCursor GetMarginCursor(int margin) => (StyledTextCursor)WxKitNative.StyledTextCtrlGetMarginCursor(Native, margin);
 
 	/// <summary>Retrieve the marker mask of a margin.</summary>
-	public int GetMarginMask(int margin) => WxKitNative.StyledTextCtrlGetMarginMask(Native, margin);
+	internal int GetMarginMask(int margin) => WxKitNative.StyledTextCtrlGetMarginMask(Native, margin);
 
 	/// <summary>Retrieve the mouse click sensitivity of a margin.</summary>
-	public bool GetMarginSensitive(int margin) => WxKitNative.StyledTextCtrlGetMarginSensitive(Native, margin) != 0;
+	internal bool GetMarginSensitive(int margin) => WxKitNative.StyledTextCtrlGetMarginSensitive(Native, margin) != 0;
 
 	/// <summary>Retrieve the type of a margin.</summary>
-	public StyledTextMarginType GetMarginType(int margin) => (StyledTextMarginType)WxKitNative.StyledTextCtrlGetMarginType(Native, margin);
+	internal StyledTextMarginType GetMarginType(int margin) => (StyledTextMarginType)WxKitNative.StyledTextCtrlGetMarginType(Native, margin);
 
 	/// <summary>Retrieve the width of a margin in pixels.</summary>
-	public int GetMarginWidth(int margin) => WxKitNative.StyledTextCtrlGetMarginWidth(Native, margin);
-
-	/// <summary>Which symbol was defined for markerNumber with MarkerDefine.</summary>
-	public StyledTextMarkerSymbol GetMarkerSymbolDefined(int markerNumber) => (StyledTextMarkerSymbol)WxKitNative.StyledTextCtrlGetMarkerSymbolDefined(Native, markerNumber);
+	internal int GetMarginWidth(int margin) => WxKitNative.StyledTextCtrlGetMarginWidth(Native, margin);
 
 	/// <summary>Get multi edge positions.</summary>
 	public int GetMultiEdgeColumn(int which) => WxKitNative.StyledTextCtrlGetMultiEdgeColumn(Native, which);
@@ -1680,28 +1686,28 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Return the anchor position of the nth selection.</summary>
-	public int GetSelectionNAnchor(int selection) => WxKitNative.StyledTextCtrlGetSelectionNAnchor(Native, selection);
+	internal int GetSelectionNAnchor(int selection) => WxKitNative.StyledTextCtrlGetSelectionNAnchor(Native, selection);
 
 	/// <summary>Return the virtual space of the anchor of the nth selection.</summary>
-	public int GetSelectionNAnchorVirtualSpace(int selection) => WxKitNative.StyledTextCtrlGetSelectionNAnchorVirtualSpace(Native, selection);
+	internal int GetSelectionNAnchorVirtualSpace(int selection) => WxKitNative.StyledTextCtrlGetSelectionNAnchorVirtualSpace(Native, selection);
 
 	/// <summary>Return the caret position of the nth selection.</summary>
-	public int GetSelectionNCaret(int selection) => WxKitNative.StyledTextCtrlGetSelectionNCaret(Native, selection);
+	internal int GetSelectionNCaret(int selection) => WxKitNative.StyledTextCtrlGetSelectionNCaret(Native, selection);
 
 	/// <summary>Return the virtual space of the caret of the nth selection.</summary>
-	public int GetSelectionNCaretVirtualSpace(int selection) => WxKitNative.StyledTextCtrlGetSelectionNCaretVirtualSpace(Native, selection);
+	internal int GetSelectionNCaretVirtualSpace(int selection) => WxKitNative.StyledTextCtrlGetSelectionNCaretVirtualSpace(Native, selection);
 
 	/// <summary>Returns the position at the end of the selection.</summary>
-	public int GetSelectionNEnd(int selection) => WxKitNative.StyledTextCtrlGetSelectionNEnd(Native, selection);
+	internal int GetSelectionNEnd(int selection) => WxKitNative.StyledTextCtrlGetSelectionNEnd(Native, selection);
 
 	/// <summary>Returns the virtual space at the end of the selection.</summary>
-	public int GetSelectionNEndVirtualSpace(int selection) => WxKitNative.StyledTextCtrlGetSelectionNEndVirtualSpace(Native, selection);
+	internal int GetSelectionNEndVirtualSpace(int selection) => WxKitNative.StyledTextCtrlGetSelectionNEndVirtualSpace(Native, selection);
 
 	/// <summary>Returns the position at the start of the selection.</summary>
-	public int GetSelectionNStart(int selection) => WxKitNative.StyledTextCtrlGetSelectionNStart(Native, selection);
+	internal int GetSelectionNStart(int selection) => WxKitNative.StyledTextCtrlGetSelectionNStart(Native, selection);
 
 	/// <summary>Returns the virtual space at the start of the selection.</summary>
-	public int GetSelectionNStartVirtualSpace(int selection) => WxKitNative.StyledTextCtrlGetSelectionNStartVirtualSpace(Native, selection);
+	internal int GetSelectionNStartVirtualSpace(int selection) => WxKitNative.StyledTextCtrlGetSelectionNStartVirtualSpace(Native, selection);
 
 	/// <summary>Returns the style byte at the position.</summary>
 	public int GetStyleAt(int position) => WxKitNative.StyledTextCtrlGetStyleAt(Native, position);
@@ -1760,9 +1766,6 @@ public unsafe partial class StyledTextCtrl : Control {
 		WxKitNative.StyledTextCtrlIndicatorClearRange(Native, rangeStart, rangeEnd - rangeStart);
 	}
 
-	/// <summary>Where does a particular indicator end?</summary>
-	public int IndicatorEnd(int indicator, int position) => WxKitNative.StyledTextCtrlIndicatorEnd(Native, indicator, position);
-
 	/// <summary>Turn a indicator on over a range.</summary>
 	public void IndicatorFillRange(Range range) {
 		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
@@ -1770,58 +1773,52 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Get the alpha fill colour of the given indicator.</summary>
-	public int IndicatorGetAlpha(int indicator) => WxKitNative.StyledTextCtrlIndicatorGetAlpha(Native, indicator);
+	internal int IndicatorGetAlpha(int indicator) => WxKitNative.StyledTextCtrlIndicatorGetAlpha(Native, indicator);
 
 	/// <summary>Retrieve the attributes of an indicator.</summary>
-	public StyledTextIndicatorFlags IndicatorGetFlags(int indicator) => (StyledTextIndicatorFlags)WxKitNative.StyledTextCtrlIndicatorGetFlags(Native, indicator);
+	internal StyledTextIndicatorFlags IndicatorGetFlags(int indicator) => (StyledTextIndicatorFlags)WxKitNative.StyledTextCtrlIndicatorGetFlags(Native, indicator);
 
 	/// <summary>Retrieve the foreground colour of an indicator.</summary>
-	public Color? IndicatorGetForeground(int indicator) => global::WxKit.Color.FromNative(WxKitNative.StyledTextCtrlIndicatorGetForeground(Native, indicator));
+	internal Color? IndicatorGetForeground(int indicator) => global::WxKit.Color.FromNative(WxKitNative.StyledTextCtrlIndicatorGetForeground(Native, indicator));
 
 	/// <summary>Retrieve the foreground hover colour of an indicator.</summary>
-	public Color? IndicatorGetHoverForeground(int indicator) => global::WxKit.Color.FromNative(WxKitNative.StyledTextCtrlIndicatorGetHoverForeground(Native, indicator));
+	internal Color? IndicatorGetHoverForeground(int indicator) => global::WxKit.Color.FromNative(WxKitNative.StyledTextCtrlIndicatorGetHoverForeground(Native, indicator));
 
 	/// <summary>Retrieve the hover style of an indicator.</summary>
-	public StyledTextIndicatorStyle IndicatorGetHoverStyle(int indicator) => (StyledTextIndicatorStyle)WxKitNative.StyledTextCtrlIndicatorGetHoverStyle(Native, indicator);
+	internal StyledTextIndicatorStyle IndicatorGetHoverStyle(int indicator) => (StyledTextIndicatorStyle)WxKitNative.StyledTextCtrlIndicatorGetHoverStyle(Native, indicator);
 
 	/// <summary>Get the alpha outline colour of the given indicator.</summary>
-	public int IndicatorGetOutlineAlpha(int indicator) => WxKitNative.StyledTextCtrlIndicatorGetOutlineAlpha(Native, indicator);
+	internal int IndicatorGetOutlineAlpha(int indicator) => WxKitNative.StyledTextCtrlIndicatorGetOutlineAlpha(Native, indicator);
 
 	/// <summary>Retrieve the style of an indicator.</summary>
-	public StyledTextIndicatorStyle IndicatorGetStyle(int indicator) => (StyledTextIndicatorStyle)WxKitNative.StyledTextCtrlIndicatorGetStyle(Native, indicator);
+	internal StyledTextIndicatorStyle IndicatorGetStyle(int indicator) => (StyledTextIndicatorStyle)WxKitNative.StyledTextCtrlIndicatorGetStyle(Native, indicator);
 
 	/// <summary>Retrieve whether indicator drawn under or over text.</summary>
-	public bool IndicatorGetUnder(int indicator) => WxKitNative.StyledTextCtrlIndicatorGetUnder(Native, indicator) != 0;
+	internal bool IndicatorGetUnder(int indicator) => WxKitNative.StyledTextCtrlIndicatorGetUnder(Native, indicator) != 0;
 
 	/// <summary>Set the alpha fill colour of the given indicator.</summary>
-	public void IndicatorSetAlpha(int indicator, int alpha) => WxKitNative.StyledTextCtrlIndicatorSetAlpha(Native, indicator, alpha);
+	internal void IndicatorSetAlpha(int indicator, int alpha) => WxKitNative.StyledTextCtrlIndicatorSetAlpha(Native, indicator, alpha);
 
 	/// <summary>Set the attributes of an indicator.</summary>
-	public void IndicatorSetFlags(int indicator, StyledTextIndicatorFlags flags) => WxKitNative.StyledTextCtrlIndicatorSetFlags(Native, indicator, (int)flags);
+	internal void IndicatorSetFlags(int indicator, StyledTextIndicatorFlags flags) => WxKitNative.StyledTextCtrlIndicatorSetFlags(Native, indicator, (int)flags);
 
 	/// <summary>Set the foreground colour of an indicator.</summary>
-	public void IndicatorSetForeground(int indicator, Color? foreground) => WxKitNative.StyledTextCtrlIndicatorSetForeground(Native, indicator, global::WxKit.Color.ToNative(foreground));
+	internal void IndicatorSetForeground(int indicator, Color? foreground) => WxKitNative.StyledTextCtrlIndicatorSetForeground(Native, indicator, global::WxKit.Color.ToNative(foreground));
 
 	/// <summary>Set the foreground hover colour of an indicator.</summary>
-	public void IndicatorSetHoverForeground(int indicator, Color? foreground) => WxKitNative.StyledTextCtrlIndicatorSetHoverForeground(Native, indicator, global::WxKit.Color.ToNative(foreground));
+	internal void IndicatorSetHoverForeground(int indicator, Color? foreground) => WxKitNative.StyledTextCtrlIndicatorSetHoverForeground(Native, indicator, global::WxKit.Color.ToNative(foreground));
 
 	/// <summary>Set a hover indicator to plain, squiggle or TT.</summary>
-	public void IndicatorSetHoverStyle(int indicator, StyledTextIndicatorStyle indicatorStyle) => WxKitNative.StyledTextCtrlIndicatorSetHoverStyle(Native, indicator, (int)indicatorStyle);
+	internal void IndicatorSetHoverStyle(int indicator, StyledTextIndicatorStyle indicatorStyle) => WxKitNative.StyledTextCtrlIndicatorSetHoverStyle(Native, indicator, (int)indicatorStyle);
 
 	/// <summary>Set the alpha outline colour of the given indicator.</summary>
-	public void IndicatorSetOutlineAlpha(int indicator, int alpha) => WxKitNative.StyledTextCtrlIndicatorSetOutlineAlpha(Native, indicator, alpha);
+	internal void IndicatorSetOutlineAlpha(int indicator, int alpha) => WxKitNative.StyledTextCtrlIndicatorSetOutlineAlpha(Native, indicator, alpha);
 
 	/// <summary>Set an indicator to plain, squiggle or TT.</summary>
-	public void IndicatorSetStyle(int indicator, StyledTextIndicatorStyle indicatorStyle) => WxKitNative.StyledTextCtrlIndicatorSetStyle(Native, indicator, (int)indicatorStyle);
+	internal void IndicatorSetStyle(int indicator, StyledTextIndicatorStyle indicatorStyle) => WxKitNative.StyledTextCtrlIndicatorSetStyle(Native, indicator, (int)indicatorStyle);
 
 	/// <summary>Set an indicator to draw under text or over(default).</summary>
-	public void IndicatorSetUnder(int indicator, bool under) => WxKitNative.StyledTextCtrlIndicatorSetUnder(Native, indicator, under ? (byte)1 : (byte)0);
-
-	/// <summary>Where does a particular indicator start?</summary>
-	public int IndicatorStart(int indicator, int position) => WxKitNative.StyledTextCtrlIndicatorStart(Native, indicator, position);
-
-	/// <summary>What value does a particular indicator have at a position?</summary>
-	public int IndicatorValueAt(int indicator, int position) => WxKitNative.StyledTextCtrlIndicatorValueAt(Native, indicator, position);
+	internal void IndicatorSetUnder(int indicator, bool under) => WxKitNative.StyledTextCtrlIndicatorSetUnder(Native, indicator, under ? (byte)1 : (byte)0);
 
 	/// <summary>Insert string at a position.</summary>
 	public void InsertText(int position, string text) {
@@ -1949,20 +1946,8 @@ public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Add a set of markers to a line.</summary>
 	public void MarkerAddSet(int line, int markerSet) => WxKitNative.StyledTextCtrlMarkerAddSet(Native, line, markerSet);
 
-	/// <summary>Set the symbol used for a particular marker number, and optionally the fore and background colours.</summary>
-	public void MarkerDefine(int markerNumber, StyledTextMarkerSymbol markerSymbol, Color? foreground = null, Color? background = null) => WxKitNative.StyledTextCtrlMarkerDefine(Native, markerNumber, (int)markerSymbol, global::WxKit.Color.ToNative(foreground), global::WxKit.Color.ToNative(background));
-
-	/// <summary>Define a marker with a wxBitmap.</summary>
-	public void MarkerDefineBitmap(int markerNumber, Bitmap bitmap) {
-		ArgumentNullException.ThrowIfNull(bitmap);
-		WxKitNative.StyledTextCtrlMarkerDefineBitmap(Native, markerNumber, bitmap.Native);
-	}
-
 	/// <summary>Delete a marker from a line.</summary>
 	public void MarkerDelete(int line, int markerNumber) => WxKitNative.StyledTextCtrlMarkerDelete(Native, line, markerNumber);
-
-	/// <summary>Delete all markers with a particular number from all lines.</summary>
-	public void MarkerDeleteAll(int markerNumber) => WxKitNative.StyledTextCtrlMarkerDeleteAll(Native, markerNumber);
 
 	/// <summary>Delete a marker.</summary>
 	public void MarkerDeleteHandle(int markerHandle) => WxKitNative.StyledTextCtrlMarkerDeleteHandle(Native, markerHandle);
@@ -1989,16 +1974,16 @@ public unsafe partial class StyledTextCtrl : Control {
 	public int MarkerPrevious(int lineStart, int markerMask) => WxKitNative.StyledTextCtrlMarkerPrevious(Native, lineStart, markerMask);
 
 	/// <summary>Set the alpha used for a marker that is drawn in the text area, not the margin.</summary>
-	public void MarkerSetAlpha(int markerNumber, int alpha) => WxKitNative.StyledTextCtrlMarkerSetAlpha(Native, markerNumber, alpha);
+	internal void MarkerSetAlpha(int markerNumber, int alpha) => WxKitNative.StyledTextCtrlMarkerSetAlpha(Native, markerNumber, alpha);
 
 	/// <summary>Set the background colour used for a particular marker number.</summary>
-	public void MarkerSetBackground(int markerNumber, Color? background) => WxKitNative.StyledTextCtrlMarkerSetBackground(Native, markerNumber, global::WxKit.Color.ToNative(background));
+	internal void MarkerSetBackground(int markerNumber, Color? background) => WxKitNative.StyledTextCtrlMarkerSetBackground(Native, markerNumber, global::WxKit.Color.ToNative(background));
 
 	/// <summary>Set the background colour used for a particular marker number when its folding block is selected.</summary>
-	public void MarkerSetBackgroundSelected(int markerNumber, Color? background) => WxKitNative.StyledTextCtrlMarkerSetBackgroundSelected(Native, markerNumber, global::WxKit.Color.ToNative(background));
+	internal void MarkerSetBackgroundSelected(int markerNumber, Color? background) => WxKitNative.StyledTextCtrlMarkerSetBackgroundSelected(Native, markerNumber, global::WxKit.Color.ToNative(background));
 
 	/// <summary>Set the foreground colour used for a particular marker number.</summary>
-	public void MarkerSetForeground(int markerNumber, Color? foreground) => WxKitNative.StyledTextCtrlMarkerSetForeground(Native, markerNumber, global::WxKit.Color.ToNative(foreground));
+	internal void MarkerSetForeground(int markerNumber, Color? foreground) => WxKitNative.StyledTextCtrlMarkerSetForeground(Native, markerNumber, global::WxKit.Color.ToNative(foreground));
 
 	/// <summary>Move the caret inside current view if it's not there already.</summary>
 	public void MoveCaretInsideView() => WxKitNative.StyledTextCtrlMoveCaretInsideView(Native);
@@ -2020,9 +2005,6 @@ public unsafe partial class StyledTextCtrl : Control {
 
 	/// <summary>Add the next occurrence of the main selection to the set of selections as main.</summary>
 	public void MultipleSelectAddNext() => WxKitNative.StyledTextCtrlMultipleSelectAddNext(Native);
-
-	/// <summary>Retrieve the name of a style.</summary>
-	public string NameOfStyle(int style) => NativeString.Take(WxKitNative.StyledTextCtrlNameOfStyle(Native, style));
 
 	/// <summary>Insert a new line, may use a CRLF, CR or LF depending on EOL mode.</summary>
 	public void NewLine() => WxKitNative.StyledTextCtrlNewLine(Native);
@@ -2277,22 +2259,22 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void SetLineState(int line, int state) => WxKitNative.StyledTextCtrlSetLineState(Native, line, state);
 
 	/// <summary>Set the background colour of a margin.</summary>
-	public void SetMarginBackground(int margin, Color? background) => WxKitNative.StyledTextCtrlSetMarginBackground(Native, margin, global::WxKit.Color.ToNative(background));
+	internal void SetMarginBackground(int margin, Color? background) => WxKitNative.StyledTextCtrlSetMarginBackground(Native, margin, global::WxKit.Color.ToNative(background));
 
 	/// <summary>Set the cursor shown when the mouse is inside a margin.</summary>
-	public void SetMarginCursor(int margin, StyledTextCursor cursor) => WxKitNative.StyledTextCtrlSetMarginCursor(Native, margin, (int)cursor);
+	internal void SetMarginCursor(int margin, StyledTextCursor cursor) => WxKitNative.StyledTextCtrlSetMarginCursor(Native, margin, (int)cursor);
 
 	/// <summary>Set a mask that determines which markers are displayed in a margin.</summary>
-	public void SetMarginMask(int margin, int mask) => WxKitNative.StyledTextCtrlSetMarginMask(Native, margin, mask);
+	internal void SetMarginMask(int margin, int mask) => WxKitNative.StyledTextCtrlSetMarginMask(Native, margin, mask);
 
 	/// <summary>Make a margin sensitive or insensitive to mouse clicks.</summary>
-	public void SetMarginSensitive(int margin, bool sensitive) => WxKitNative.StyledTextCtrlSetMarginSensitive(Native, margin, sensitive ? (byte)1 : (byte)0);
+	internal void SetMarginSensitive(int margin, bool sensitive) => WxKitNative.StyledTextCtrlSetMarginSensitive(Native, margin, sensitive ? (byte)1 : (byte)0);
 
 	/// <summary>Set a margin to be either numeric or symbolic.</summary>
-	public void SetMarginType(int margin, StyledTextMarginType marginType) => WxKitNative.StyledTextCtrlSetMarginType(Native, margin, (int)marginType);
+	internal void SetMarginType(int margin, StyledTextMarginType marginType) => WxKitNative.StyledTextCtrlSetMarginType(Native, margin, (int)marginType);
 
 	/// <summary>Set the width of a margin to a width expressed in pixels.</summary>
-	public void SetMarginWidth(int margin, int pixelWidth) => WxKitNative.StyledTextCtrlSetMarginWidth(Native, margin, pixelWidth);
+	internal void SetMarginWidth(int margin, int pixelWidth) => WxKitNative.StyledTextCtrlSetMarginWidth(Native, margin, pixelWidth);
 
 	/// <summary>Set the left and right margin in the edit area, measured in pixels.</summary>
 	public void SetMargins(int left, int right) => WxKitNative.StyledTextCtrlSetMargins(Native, left, right);
@@ -2333,22 +2315,22 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void SetSelectionForeground(Color? foreground) => WxKitNative.StyledTextCtrlSetSelForeground(Native, foreground is not null ? (byte)1 : (byte)0, global::WxKit.Color.ToNative(foreground.GetValueOrDefault()));
 
 	/// <summary>Set the anchor position of the nth selection.</summary>
-	public void SetSelectionNAnchor(int selection, int anchor) => WxKitNative.StyledTextCtrlSetSelectionNAnchor(Native, selection, anchor);
+	internal void SetSelectionNAnchor(int selection, int anchor) => WxKitNative.StyledTextCtrlSetSelectionNAnchor(Native, selection, anchor);
 
 	/// <summary>Set the virtual space of the anchor of the nth selection.</summary>
-	public void SetSelectionNAnchorVirtualSpace(int selection, int space) => WxKitNative.StyledTextCtrlSetSelectionNAnchorVirtualSpace(Native, selection, space);
+	internal void SetSelectionNAnchorVirtualSpace(int selection, int space) => WxKitNative.StyledTextCtrlSetSelectionNAnchorVirtualSpace(Native, selection, space);
 
 	/// <summary>Set the caret position of the nth selection.</summary>
-	public void SetSelectionNCaret(int selection, int caret) => WxKitNative.StyledTextCtrlSetSelectionNCaret(Native, selection, caret);
+	internal void SetSelectionNCaret(int selection, int caret) => WxKitNative.StyledTextCtrlSetSelectionNCaret(Native, selection, caret);
 
 	/// <summary>Set the virtual space of the caret of the nth selection.</summary>
-	public void SetSelectionNCaretVirtualSpace(int selection, int space) => WxKitNative.StyledTextCtrlSetSelectionNCaretVirtualSpace(Native, selection, space);
+	internal void SetSelectionNCaretVirtualSpace(int selection, int space) => WxKitNative.StyledTextCtrlSetSelectionNCaretVirtualSpace(Native, selection, space);
 
 	/// <summary>Sets the position that ends the selection - this becomes the currentPosition.</summary>
-	public void SetSelectionNEnd(int selection, int caret) => WxKitNative.StyledTextCtrlSetSelectionNEnd(Native, selection, caret);
+	internal void SetSelectionNEnd(int selection, int caret) => WxKitNative.StyledTextCtrlSetSelectionNEnd(Native, selection, caret);
 
 	/// <summary>Sets the position that starts the selection - this becomes the anchor.</summary>
-	public void SetSelectionNStart(int selection, int anchor) => WxKitNative.StyledTextCtrlSetSelectionNStart(Native, selection, anchor);
+	internal void SetSelectionNStart(int selection, int anchor) => WxKitNative.StyledTextCtrlSetSelectionNStart(Native, selection, anchor);
 
 	/// <summary>Change style from current styling position for length characters to a style and move the current styling position to after this newly styled segment.</summary>
 	public void SetStyling(int length, int style) => WxKitNative.StyledTextCtrlSetStyling(Native, length, style);
@@ -2411,73 +2393,73 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void StyleClearAll() => WxKitNative.StyledTextCtrlStyleClearAll(Native);
 
 	/// <summary>Get the background colour of a style.</summary>
-	public Color? StyleGetBackground(int style) => global::WxKit.Color.FromNative(WxKitNative.StyledTextCtrlStyleGetBackground(Native, style));
+	internal Color? StyleGetBackground(int style) => global::WxKit.Color.FromNative(WxKitNative.StyledTextCtrlStyleGetBackground(Native, style));
 
 	/// <summary>Get is a style bold or not.</summary>
-	public bool StyleGetBold(int style) => WxKitNative.StyledTextCtrlStyleGetBold(Native, style) != 0;
+	internal bool StyleGetBold(int style) => WxKitNative.StyledTextCtrlStyleGetBold(Native, style) != 0;
 
 	/// <summary>Get is a style mixed case, or to force upper or lower case.</summary>
-	public StyledTextCase StyleGetCase(int style) => (StyledTextCase)WxKitNative.StyledTextCtrlStyleGetCase(Native, style);
+	internal StyledTextCase StyleGetCase(int style) => (StyledTextCase)WxKitNative.StyledTextCtrlStyleGetCase(Native, style);
 
 	/// <summary>Get is a style changeable or not (read only).</summary>
-	public bool StyleGetChangeable(int style) => WxKitNative.StyledTextCtrlStyleGetChangeable(Native, style) != 0;
+	internal bool StyleGetChangeable(int style) => WxKitNative.StyledTextCtrlStyleGetChangeable(Native, style) != 0;
 
 	/// <summary>Get the character get of the font in a style.</summary>
-	public StyledTextCharacterSet StyleGetCharacterSet(int style) => (StyledTextCharacterSet)WxKitNative.StyledTextCtrlStyleGetCharacterSet(Native, style);
+	internal StyledTextCharacterSet StyleGetCharacterSet(int style) => (StyledTextCharacterSet)WxKitNative.StyledTextCtrlStyleGetCharacterSet(Native, style);
 
 	/// <summary>Get is a style to have its end of line filled or not.</summary>
-	public bool StyleGetEolFilled(int style) => WxKitNative.StyledTextCtrlStyleGetEOLFilled(Native, style) != 0;
+	internal bool StyleGetEolFilled(int style) => WxKitNative.StyledTextCtrlStyleGetEOLFilled(Native, style) != 0;
 
 	/// <summary>Get the font facename of a style.</summary>
-	public string StyleGetFaceName(int style) => NativeString.Take(WxKitNative.StyledTextCtrlStyleGetFaceName(Native, style));
+	internal string StyleGetFaceName(int style) => NativeString.Take(WxKitNative.StyledTextCtrlStyleGetFaceName(Native, style));
 
 	/// <summary>Get the font of a style.</summary>
-	public Font? StyleGetFont(int style) => global::WxKit.Font.Take(WxKitNative.StyledTextCtrlStyleGetFont(Native, style));
+	internal Font? StyleGetFont(int style) => global::WxKit.Font.Take(WxKitNative.StyledTextCtrlStyleGetFont(Native, style));
 
 	/// <summary>Get the foreground colour of a style.</summary>
-	public Color? StyleGetForeground(int style) => global::WxKit.Color.FromNative(WxKitNative.StyledTextCtrlStyleGetForeground(Native, style));
+	internal Color? StyleGetForeground(int style) => global::WxKit.Color.FromNative(WxKitNative.StyledTextCtrlStyleGetForeground(Native, style));
 
 	/// <summary>Get is a style a hotspot or not.</summary>
-	public bool StyleGetHotSpot(int style) => WxKitNative.StyledTextCtrlStyleGetHotSpot(Native, style) != 0;
+	internal bool StyleGetHotSpot(int style) => WxKitNative.StyledTextCtrlStyleGetHotSpot(Native, style) != 0;
 
 	/// <summary>Get is a style italic or not.</summary>
-	public bool StyleGetItalic(int style) => WxKitNative.StyledTextCtrlStyleGetItalic(Native, style) != 0;
+	internal bool StyleGetItalic(int style) => WxKitNative.StyledTextCtrlStyleGetItalic(Native, style) != 0;
 
 	/// <summary>Get the size of characters of a style.</summary>
-	public int StyleGetSize(int style) => WxKitNative.StyledTextCtrlStyleGetSize(Native, style);
+	internal int StyleGetSize(int style) => WxKitNative.StyledTextCtrlStyleGetSize(Native, style);
 
 	/// <summary>Get is a style underlined or not.</summary>
-	public bool StyleGetUnderline(int style) => WxKitNative.StyledTextCtrlStyleGetUnderline(Native, style) != 0;
+	internal bool StyleGetUnderline(int style) => WxKitNative.StyledTextCtrlStyleGetUnderline(Native, style) != 0;
 
 	/// <summary>Get is a style visible or not.</summary>
-	public bool StyleGetVisible(int style) => WxKitNative.StyledTextCtrlStyleGetVisible(Native, style) != 0;
+	internal bool StyleGetVisible(int style) => WxKitNative.StyledTextCtrlStyleGetVisible(Native, style) != 0;
 
 	/// <summary>Get the weight of characters of a style.</summary>
-	public FontWeight StyleGetWeight(int style) => (FontWeight)WxKitNative.StyledTextCtrlStyleGetWeight(Native, style);
+	internal FontWeight StyleGetWeight(int style) => (FontWeight)WxKitNative.StyledTextCtrlStyleGetWeight(Native, style);
 
 	/// <summary>Reset the default style to its state at startup.</summary>
 	public void StyleResetDefault() => WxKitNative.StyledTextCtrlStyleResetDefault(Native);
 
 	/// <summary>Set the background colour of a style.</summary>
-	public void StyleSetBackground(int style, Color? background) => WxKitNative.StyledTextCtrlStyleSetBackground(Native, style, global::WxKit.Color.ToNative(background));
+	internal void StyleSetBackground(int style, Color? background) => WxKitNative.StyledTextCtrlStyleSetBackground(Native, style, global::WxKit.Color.ToNative(background));
 
 	/// <summary>Set a style to be bold or not.</summary>
-	public void StyleSetBold(int style, bool bold) => WxKitNative.StyledTextCtrlStyleSetBold(Native, style, bold ? (byte)1 : (byte)0);
+	internal void StyleSetBold(int style, bool bold) => WxKitNative.StyledTextCtrlStyleSetBold(Native, style, bold ? (byte)1 : (byte)0);
 
 	/// <summary>Set a style to be mixed case, or to force upper or lower case.</summary>
-	public void StyleSetCase(int style, StyledTextCase caseVisible) => WxKitNative.StyledTextCtrlStyleSetCase(Native, style, (int)caseVisible);
+	internal void StyleSetCase(int style, StyledTextCase caseVisible) => WxKitNative.StyledTextCtrlStyleSetCase(Native, style, (int)caseVisible);
 
 	/// <summary>Set a style to be changeable or not (read only).</summary>
-	public void StyleSetChangeable(int style, bool changeable) => WxKitNative.StyledTextCtrlStyleSetChangeable(Native, style, changeable ? (byte)1 : (byte)0);
+	internal void StyleSetChangeable(int style, bool changeable) => WxKitNative.StyledTextCtrlStyleSetChangeable(Native, style, changeable ? (byte)1 : (byte)0);
 
 	/// <summary>Set the character set of the font in a style.</summary>
-	public void StyleSetCharacterSet(int style, StyledTextCharacterSet characterSet) => WxKitNative.StyledTextCtrlStyleSetCharacterSet(Native, style, (int)characterSet);
+	internal void StyleSetCharacterSet(int style, StyledTextCharacterSet characterSet) => WxKitNative.StyledTextCtrlStyleSetCharacterSet(Native, style, (int)characterSet);
 
 	/// <summary>Set a style to have its end of line filled or not.</summary>
-	public void StyleSetEolFilled(int style, bool eolFilled) => WxKitNative.StyledTextCtrlStyleSetEOLFilled(Native, style, eolFilled ? (byte)1 : (byte)0);
+	internal void StyleSetEolFilled(int style, bool eolFilled) => WxKitNative.StyledTextCtrlStyleSetEOLFilled(Native, style, eolFilled ? (byte)1 : (byte)0);
 
 	/// <summary>Set the font of a style.</summary>
-	public void StyleSetFaceName(int style, string fontName) {
+	internal void StyleSetFaceName(int style, string fontName) {
 		ArgumentNullException.ThrowIfNull(fontName);
 		fixed (char* fontNameText = fontName) {
 			WxKitNative.StyledTextCtrlStyleSetFaceName(Native, style, fontNameText, NativeString.Length(fontName));
@@ -2485,13 +2467,13 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Set style size, face, bold, italic, and underline attributes from a wxFont's attributes.</summary>
-	public void StyleSetFont(int styleNumber, Font font) {
+	internal void StyleSetFont(int styleNumber, Font font) {
 		ArgumentNullException.ThrowIfNull(font);
 		WxKitNative.StyledTextCtrlStyleSetFont(Native, styleNumber, font.Native);
 	}
 
 	/// <summary>Set all font style attributes at once.</summary>
-	public void StyleSetFontAttr(int styleNumber, int size, string faceName, bool bold, bool italic, bool underline, FontEncoding encoding = FontEncoding.Default) {
+	internal void StyleSetFontAttributes(int styleNumber, int size, string faceName, bool bold, bool italic, bool underline, FontEncoding encoding = FontEncoding.Default) {
 		ArgumentNullException.ThrowIfNull(faceName);
 		fixed (char* faceNameText = faceName) {
 			WxKitNative.StyledTextCtrlStyleSetFontAttr(Native, styleNumber, size, faceNameText, NativeString.Length(faceName), bold ? (byte)1 : (byte)0, italic ? (byte)1 : (byte)0, underline ? (byte)1 : (byte)0, (int)encoding);
@@ -2499,22 +2481,22 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Set the font encoding to be used by a style.</summary>
-	public void StyleSetFontEncoding(int style, FontEncoding encoding) => WxKitNative.StyledTextCtrlStyleSetFontEncoding(Native, style, (int)encoding);
+	internal void StyleSetFontEncoding(int style, FontEncoding encoding) => WxKitNative.StyledTextCtrlStyleSetFontEncoding(Native, style, (int)encoding);
 
 	/// <summary>Set the foreground colour of a style.</summary>
-	public void StyleSetForeground(int style, Color? foreground) => WxKitNative.StyledTextCtrlStyleSetForeground(Native, style, global::WxKit.Color.ToNative(foreground));
+	internal void StyleSetForeground(int style, Color? foreground) => WxKitNative.StyledTextCtrlStyleSetForeground(Native, style, global::WxKit.Color.ToNative(foreground));
 
 	/// <summary>Set a style to be a hotspot or not.</summary>
-	public void StyleSetHotSpot(int style, bool hotSpot) => WxKitNative.StyledTextCtrlStyleSetHotSpot(Native, style, hotSpot ? (byte)1 : (byte)0);
+	internal void StyleSetHotSpot(int style, bool hotSpot) => WxKitNative.StyledTextCtrlStyleSetHotSpot(Native, style, hotSpot ? (byte)1 : (byte)0);
 
 	/// <summary>Set a style to be italic or not.</summary>
-	public void StyleSetItalic(int style, bool italic) => WxKitNative.StyledTextCtrlStyleSetItalic(Native, style, italic ? (byte)1 : (byte)0);
+	internal void StyleSetItalic(int style, bool italic) => WxKitNative.StyledTextCtrlStyleSetItalic(Native, style, italic ? (byte)1 : (byte)0);
 
 	/// <summary>Set the size of characters of a style.</summary>
-	public void StyleSetSize(int style, int sizePoints) => WxKitNative.StyledTextCtrlStyleSetSize(Native, style, sizePoints);
+	internal void StyleSetSize(int style, int sizePoints) => WxKitNative.StyledTextCtrlStyleSetSize(Native, style, sizePoints);
 
 	/// <summary>Extract style settings from a spec-string which is composed of one or more of the following comma separated elements:</summary>
-	public void StyleSetSpec(int styleNumber, string spec) {
+	internal void StyleSetSpec(int styleNumber, string spec) {
 		ArgumentNullException.ThrowIfNull(spec);
 		fixed (char* specText = spec) {
 			WxKitNative.StyledTextCtrlStyleSetSpec(Native, styleNumber, specText, NativeString.Length(spec));
@@ -2522,22 +2504,19 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Set a style to be underlined or not.</summary>
-	public void StyleSetUnderline(int style, bool underline) => WxKitNative.StyledTextCtrlStyleSetUnderline(Native, style, underline ? (byte)1 : (byte)0);
+	internal void StyleSetUnderline(int style, bool underline) => WxKitNative.StyledTextCtrlStyleSetUnderline(Native, style, underline ? (byte)1 : (byte)0);
 
 	/// <summary>Set a style to be visible or not.</summary>
-	public void StyleSetVisible(int style, bool visible) => WxKitNative.StyledTextCtrlStyleSetVisible(Native, style, visible ? (byte)1 : (byte)0);
+	internal void StyleSetVisible(int style, bool visible) => WxKitNative.StyledTextCtrlStyleSetVisible(Native, style, visible ? (byte)1 : (byte)0);
 
 	/// <summary>Set the weight of characters of a style.</summary>
-	public void StyleSetWeight(int style, FontWeight weight) => WxKitNative.StyledTextCtrlStyleSetWeight(Native, style, (int)weight);
+	internal void StyleSetWeight(int style, FontWeight weight) => WxKitNative.StyledTextCtrlStyleSetWeight(Native, style, (int)weight);
 
 	/// <summary>Swap that caret and anchor of the main selection.</summary>
 	public void SwapMainAnchorCaret() => WxKitNative.StyledTextCtrlSwapMainAnchorCaret(Native);
 
 	/// <summary>If selection is empty or all on one line replace the selection with a tab character.</summary>
 	public void Tab() => WxKitNative.StyledTextCtrlTab(Native);
-
-	/// <summary>Retrieve a ' ' separated list of style tags like "literal quoted string".</summary>
-	public string TagsOfStyle(int style) => NativeString.Take(WxKitNative.StyledTextCtrlTagsOfStyle(Native, style));
 
 	/// <summary>Make the target range start and end be the same as the selection range start and end.</summary>
 	public void TargetFromSelection() => WxKitNative.StyledTextCtrlTargetFromSelection(Native);

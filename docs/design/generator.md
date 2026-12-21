@@ -21,7 +21,7 @@ tweaks.Class("wxListCtrl", list => list
 	.Director("OnGetItemText", "OnGetItemImage", "OnGetItemColumnImage", "OnGetItemIsChecked"));
 ```
 
-The methods are in `src/WxKit.Generator/Binding/Tweaks.cs`. They ignore members, rename them, pair properties, give a parameter an enum, name events, mark classes as hand-written, owned, static only, or value objects, make a class from a template, and bind C++ enums or groups of constants. The generator fails when a tweak names a class, member, enum, constant, or event that the headers do not have, so tweaks cannot rot quietly when wxWidgets changes.
+The methods are in `src/WxKit.Generator/Binding/Tweaks.cs`. They ignore members, rename them, pair properties, give a parameter an enum, name events, mark classes as hand-written, owned, static only, or value objects, make a class from a template, group the members that take an index into views, as `StyledTextCtrl.Styles` does, and bind C++ enums or groups of constants. The generator fails when a tweak names a class, member, enum, constant, or event that the headers do not have, so tweaks cannot rot quietly when wxWidgets changes.
 
 ## What it writes
 

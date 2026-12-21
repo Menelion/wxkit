@@ -8195,6 +8195,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int StyledTextCtrlCharPositionFromPointClose(WxkWindow* self, int x, int y);
 
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_DropSelectionN")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void StyledTextCtrlDropSelectionN(WxkWindow* self, int selection);
+
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_StyleSetSizeFractional")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlStyleSetSizeFractional(WxkWindow* self, int style, int sizeHundredthPoints);
@@ -8203,6 +8207,42 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int StyledTextCtrlStyleGetSizeFractional(WxkWindow* self, int style);
 
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_NameOfStyle")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkString* StyledTextCtrlNameOfStyle(WxkWindow* self, int style);
+
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_TagsOfStyle")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkString* StyledTextCtrlTagsOfStyle(WxkWindow* self, int style);
+
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_DescriptionOfStyle")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkString* StyledTextCtrlDescriptionOfStyle(WxkWindow* self, int style);
+
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_MarkerDefine")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void StyledTextCtrlMarkerDefine(WxkWindow* self, int markerNumber, int markerSymbol, WxkColor foreground, WxkColor background);
+
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_MarkerDeleteAll")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void StyledTextCtrlMarkerDeleteAll(WxkWindow* self, int markerNumber);
+
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetMarkerSymbolDefined")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int StyledTextCtrlGetMarkerSymbolDefined(WxkWindow* self, int markerNumber);
+
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_IndicatorValueAt")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int StyledTextCtrlIndicatorValueAt(WxkWindow* self, int indicator, int position);
+
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_IndicatorStart")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int StyledTextCtrlIndicatorStart(WxkWindow* self, int indicator, int position);
+
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_IndicatorEnd")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int StyledTextCtrlIndicatorEnd(WxkWindow* self, int indicator, int position);
+
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SaveFile")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte StyledTextCtrlSaveFile(WxkWindow* self, char* fileName, nuint fileNameLength);
@@ -8210,6 +8250,10 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_LoadFile")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte StyledTextCtrlLoadFile(WxkWindow* self, char* fileName, nuint fileNameLength);
+
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_MarkerDefineBitmap")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void StyledTextCtrlMarkerDefineBitmap(WxkWindow* self, int markerNumber, WxkObject* bitmap);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetSelection")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -8462,10 +8506,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_AddSelection")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlAddSelection(WxkWindow* self, int caret, int anchor);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_DropSelectionN")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlDropSelectionN(WxkWindow* self, int selection);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetSelectionNCaret")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -8907,18 +8947,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlEOLAnnotationClearAll(WxkWindow* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_NameOfStyle")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* StyledTextCtrlNameOfStyle(WxkWindow* self, int style);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_TagsOfStyle")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* StyledTextCtrlTagsOfStyle(WxkWindow* self, int style);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_DescriptionOfStyle")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* StyledTextCtrlDescriptionOfStyle(WxkWindow* self, int style);
-
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_BraceHighlight")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlBraceHighlight(WxkWindow* self, int positionA, int positionB);
@@ -8971,10 +8999,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlMarkerDeleteHandle(WxkWindow* self, int markerHandle);
 
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_MarkerDefine")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlMarkerDefine(WxkWindow* self, int markerNumber, int markerSymbol, WxkColor foreground, WxkColor background);
-
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_MarkerSetForeground")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlMarkerSetForeground(WxkWindow* self, int markerNumber, WxkColor foreground);
@@ -8999,10 +9023,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlMarkerDelete(WxkWindow* self, int line, int markerNumber);
 
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_MarkerDeleteAll")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlMarkerDeleteAll(WxkWindow* self, int markerNumber);
-
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_MarkerGet")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int StyledTextCtrlMarkerGet(WxkWindow* self, int line);
@@ -9022,10 +9042,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_MarkerSetAlpha")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlMarkerSetAlpha(WxkWindow* self, int markerNumber, int alpha);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetMarkerSymbolDefined")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int StyledTextCtrlGetMarkerSymbolDefined(WxkWindow* self, int markerNumber);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_RGBAImageSetWidth")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -9098,18 +9114,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_IndicatorAllOnFor")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int StyledTextCtrlIndicatorAllOnFor(WxkWindow* self, int position);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_IndicatorValueAt")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int StyledTextCtrlIndicatorValueAt(WxkWindow* self, int indicator, int position);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_IndicatorStart")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int StyledTextCtrlIndicatorStart(WxkWindow* self, int indicator, int position);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_IndicatorEnd")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int StyledTextCtrlIndicatorEnd(WxkWindow* self, int indicator, int position);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_IndicatorSetAlpha")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -9818,10 +9822,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_AnnotationClearLine")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlAnnotationClearLine(WxkWindow* self, int line);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_MarkerDefineBitmap")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlMarkerDefineBitmap(WxkWindow* self, int markerNumber, WxkObject* bitmap);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_RegisterImage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
