@@ -8295,6 +8295,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlSetSavePoint(WxkWindow* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetTextRange")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkString* StyledTextCtrlGetTextRange(WxkWindow* self, int rangeStart, int rangeEnd);
+
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_ReplaceSelection")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlReplaceSelection(WxkWindow* self, char* text, nuint textLength);
@@ -9879,10 +9883,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlChangeValue(WxkWindow* self, char* value, nuint valueLength);
 
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetRange")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* StyledTextCtrlGetRange(WxkWindow* self, int rangeStart, int rangeEnd);
-
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetInsertionPointEnd")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlSetInsertionPointEnd(WxkWindow* self);
@@ -9951,13 +9951,21 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlSetOvertype(WxkWindow* self, byte overType);
 
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetModEventMask")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int StyledTextCtrlGetModEventMask(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetModEventMask")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void StyledTextCtrlSetModEventMask(WxkWindow* self, int eventMask);
+
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_LinesOnScreen")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int StyledTextCtrlLinesOnScreen(WxkWindow* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetStringSelection")]
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetSelectedText")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* StyledTextCtrlGetStringSelection(WxkWindow* self);
+	public static partial WxkString* StyledTextCtrlGetSelectedText(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetNumberOfLines")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -11030,14 +11038,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetMouseDwellTime")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlSetMouseDwellTime(WxkWindow* self, int periodMilliseconds);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetModEventMask")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int StyledTextCtrlGetModEventMask(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_SetModEventMask")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void StyledTextCtrlSetModEventMask(WxkWindow* self, int eventMask);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_GetIdentifier")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

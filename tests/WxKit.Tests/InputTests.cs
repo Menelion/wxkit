@@ -122,7 +122,7 @@ public partial class InputTests {
 			typed = true;
 			e.Skip();
 		};
-		editor.CmdKeyAssign(StyledTextKey.Down, StyledTextKeyModifiers.None, StyledTextCommand.DocumentEnd);
+		editor.AssignCommandKey(StyledTextKey.Down, StyledTextKeyModifiers.None, StyledTextCommand.DocumentEnd);
 		editor.GoToPosition(0);
 		await Activate(frame, editor);
 		Assert.True(UIActionSimulator.Char(KeyCode.Down));

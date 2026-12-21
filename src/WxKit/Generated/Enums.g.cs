@@ -2639,9 +2639,9 @@ public enum StyledTextCommand {
 	/// <summary>Wraps wxSTC_CMD_ZOOMOUT.</summary>
 	ZoomOut = 2334,
 	/// <summary>Wraps wxSTC_CMD_DELWORDLEFT.</summary>
-	DelWordLeft = 2335,
+	DeleteWordLeft = 2335,
 	/// <summary>Wraps wxSTC_CMD_DELWORDRIGHT.</summary>
-	DelWordRight = 2336,
+	DeleteWordRight = 2336,
 	/// <summary>Wraps wxSTC_CMD_LINECUT.</summary>
 	LineCut = 2337,
 	/// <summary>Wraps wxSTC_CMD_LINEDELETE.</summary>
@@ -2677,19 +2677,19 @@ public enum StyledTextCommand {
 	/// <summary>Wraps wxSTC_CMD_WORDPARTRIGHTEXTEND.</summary>
 	WordPartRightExtend = 2393,
 	/// <summary>Wraps wxSTC_CMD_DELLINELEFT.</summary>
-	DelLineLeft = 2395,
+	DeleteLineLeft = 2395,
 	/// <summary>Wraps wxSTC_CMD_DELLINERIGHT.</summary>
-	DelLineRight = 2396,
+	DeleteLineRight = 2396,
 	/// <summary>Wraps wxSTC_CMD_LINEDUPLICATE.</summary>
 	LineDuplicate = 2404,
 	/// <summary>Wraps wxSTC_CMD_PARADOWN.</summary>
-	ParaDown = 2413,
+	ParagraphDown = 2413,
 	/// <summary>Wraps wxSTC_CMD_PARADOWNEXTEND.</summary>
-	ParaDownExtend = 2414,
+	ParagraphDownExtend = 2414,
 	/// <summary>Wraps wxSTC_CMD_PARAUP.</summary>
-	ParaUp = 2415,
+	ParagraphUp = 2415,
 	/// <summary>Wraps wxSTC_CMD_PARAUPEXTEND.</summary>
-	ParaUpExtend = 2416,
+	ParagraphUpExtend = 2416,
 	/// <summary>Wraps wxSTC_CMD_LINEDOWNRECTEXTEND.</summary>
 	LineDownRectExtend = 2426,
 	/// <summary>Wraps wxSTC_CMD_LINEUPRECTEXTEND.</summary>
@@ -2737,7 +2737,7 @@ public enum StyledTextCommand {
 	/// <summary>Wraps wxSTC_CMD_LINECOPY.</summary>
 	LineCopy = 2455,
 	/// <summary>Wraps wxSTC_CMD_DELWORDRIGHTEND.</summary>
-	DelWordRightEnd = 2518,
+	DeleteWordRightEnd = 2518,
 	/// <summary>Wraps wxSTC_CMD_VERTICALCENTRECARET.</summary>
 	VerticalCenterCaret = 2619,
 	/// <summary>Wraps wxSTC_CMD_MOVESELECTEDLINESUP.</summary>
@@ -3104,7 +3104,7 @@ public enum StyledTextLexer {
 	/// <summary>Wraps wxSTC_LEX_EIFFEL.</summary>
 	Eiffel = 23,
 	/// <summary>Wraps wxSTC_LEX_EIFFELKW.</summary>
-	EiffelKw = 24,
+	EiffelKeyword = 24,
 	/// <summary>Wraps wxSTC_LEX_TCL.</summary>
 	Tcl = 25,
 	/// <summary>Wraps wxSTC_LEX_NNCRONTAB.</summary>
@@ -3587,9 +3587,9 @@ public enum StyledTextStatus {
 	/// <summary>Wraps wxSTC_STATUS_BADALLOC.</summary>
 	BadAlloc = 2,
 	/// <summary>Wraps wxSTC_STATUS_WARN_START.</summary>
-	WarnStart = 1000,
+	WarningStart = 1000,
 	/// <summary>Wraps wxSTC_STATUS_WARN_REGEX.</summary>
-	WarnRegex = 1001,
+	WarningRegex = 1001,
 }
 
 /// <summary>Wraps wxSTC_TD_*.</summary>

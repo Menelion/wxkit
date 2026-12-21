@@ -80,6 +80,22 @@ public class StyledTextTests {
 	});
 
 	[Fact]
+	public Task ConvertsPositionsAndIndexes() => Gui.WithFrame(frame => {
+		string text = "né 😀 end";
+		StyledTextCtrl editor = new(frame) { Value = text };
+		Assert.Equal(12, editor.Length);
+		int end = editor.PositionFromIndex(text.IndexOf("end", StringComparison.Ordinal));
+		editor.Select(end..(end + 3));
+		Assert.Equal("end", editor.SelectedText);
+		Assert.Equal("é 😀", editor.GetRange(1..8));
+		Assert.Equal("end", editor.GetRange(^3..));
+		Assert.Equal(6, editor.IndexFromPosition(end));
+		Assert.Equal((0, 1, 3, 4, 4, 8, 12), (editor.PositionFromIndex(0), editor.PositionFromIndex(1), editor.PositionFromIndex(2), editor.PositionFromIndex(3), editor.PositionFromIndex(4), editor.PositionFromIndex(5), editor.PositionFromIndex(text.Length)));
+		Assert.Throws<ArgumentOutOfRangeException>(() => editor.PositionFromIndex(text.Length + 1));
+		Assert.Throws<ArgumentOutOfRangeException>(() => editor.IndexFromPosition(13));
+	});
+
+	[Fact]
 	public Task GivesItsPartsByNumber() => Gui.WithFrame(frame => {
 		StyledTextCtrl editor = new(frame) { Value = "one two three", MultipleSelection = true };
 		Assert.Throws<ArgumentOutOfRangeException>(() => editor.Styles[-1]);
@@ -143,13 +159,13 @@ public class StyledTextTests {
 		Assert.Equal(8..11, editor.FindText(1, editor.LastPosition, "one", StyledTextFindFlags.WholeWord));
 		Assert.Equal(4..7, editor.FindText(0, editor.LastPosition, "t[a-z]+", StyledTextFindFlags.Regex));
 		Assert.Null(editor.FindText(0, editor.LastPosition, "four"));
-		editor.AutoCompSeparator = ',';
-		Assert.Equal(',', editor.AutoCompSeparator);
+		editor.AutoCompleteSeparator = ',';
+		Assert.Equal(',', editor.AutoCompleteSeparator);
 		editor.Markers[1].Symbol = StyledTextMarkerSymbol.Arrow;
 		Assert.Equal(StyledTextMarkerSymbol.Arrow, editor.Markers[1].Symbol);
-		editor.CmdKeyAssign((StyledTextKey)'Q', StyledTextKeyModifiers.Control, StyledTextCommand.LineDelete);
-		editor.CmdKeyClear(StyledTextKey.Down, StyledTextKeyModifiers.Shift);
-		editor.CmdKeyExecute(StyledTextCommand.DocumentEnd);
+		editor.AssignCommandKey((StyledTextKey)'Q', StyledTextKeyModifiers.Control, StyledTextCommand.LineDelete);
+		editor.ClearCommandKey(StyledTextKey.Down, StyledTextKeyModifiers.Shift);
+		editor.ExecuteCommand(StyledTextCommand.DocumentEnd);
 		Assert.Equal(editor.LastPosition, editor.InsertionPoint);
 		Assert.True(editor.IsSelectionEmpty);
 		Assert.Equal(1, editor.SelectionCount);

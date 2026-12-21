@@ -120,6 +120,10 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_SetSavePoint(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetSavePoint(); });
 }
 
+WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_GetTextRange(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) noexcept {
+	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->GetTextRange(static_cast<int>(rangeStart), static_cast<int>(rangeEnd))); });
+}
+
 WXK_FUNCTION(void) wxk_StyledTextCtrl_ReplaceSelection(wxk_Window* self, const char16_t* text, size_t textLength) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->ReplaceSelection(wxk::FromUtf16(text, textLength)); });
 }
@@ -1704,10 +1708,6 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_ChangeValue(wxk_Window* self, const char16
 	wxk::Guard([&] { static_cast<wxTextEntryBase*>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self)))->ChangeValue(wxk::FromUtf16(value, valueLength)); });
 }
 
-WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_GetRange(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxTextEntryBase*>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self)))->GetRange(static_cast<long>(rangeStart), static_cast<long>(rangeEnd))); });
-}
-
 WXK_FUNCTION(void) wxk_StyledTextCtrl_SetInsertionPointEnd(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxTextEntryBase*>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self)))->SetInsertionPointEnd(); });
 }
@@ -1776,12 +1776,20 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_SetOvertype(wxk_Window* self, uint8_t over
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetOvertype(overType != 0); });
 }
 
+WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetModEventMask(wxk_Window* self) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->GetModEventMask()); });
+}
+
+WXK_FUNCTION(void) wxk_StyledTextCtrl_SetModEventMask(wxk_Window* self, int32_t eventMask) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetModEventMask(static_cast<int>(eventMask)); });
+}
+
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_LinesOnScreen(wxk_Window* self) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->LinesOnScreen()); });
 }
 
-WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_GetStringSelection(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxTextEntryBase*>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self)))->GetStringSelection()); });
+WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_GetSelectedText(wxk_Window* self) noexcept {
+	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->GetSelectedText()); });
 }
 
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetNumberOfLines(wxk_Window* self) noexcept {
@@ -2854,14 +2862,6 @@ WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetMouseDwellTime(wxk_Window* self) noe
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_SetMouseDwellTime(wxk_Window* self, int32_t periodMilliseconds) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetMouseDwellTime(static_cast<int>(periodMilliseconds)); });
-}
-
-WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetModEventMask(wxk_Window* self) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->GetModEventMask()); });
-}
-
-WXK_FUNCTION(void) wxk_StyledTextCtrl_SetModEventMask(wxk_Window* self, int32_t eventMask) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetModEventMask(static_cast<int>(eventMask)); });
 }
 
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetIdentifier(wxk_Window* self) noexcept {

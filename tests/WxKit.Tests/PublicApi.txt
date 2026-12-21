@@ -7712,14 +7712,14 @@ enum WxKit.StyledTextCommand : int
     CharRightRectExtend = 2429
     Copy = 2178
     Cut = 2177
-    DelLineLeft = 2395
-    DelLineRight = 2396
-    DelWordLeft = 2335
-    DelWordRight = 2336
-    DelWordRightEnd = 2518
     DeleteBack = 2326
     DeleteBackNotLine = 2344
+    DeleteLineLeft = 2395
+    DeleteLineRight = 2396
     DeleteSelection = 2180
+    DeleteWordLeft = 2335
+    DeleteWordRight = 2336
+    DeleteWordRightEnd = 2518
     DocumentEnd = 2318
     DocumentEndExtend = 2319
     DocumentStart = 2316
@@ -7763,10 +7763,10 @@ enum WxKit.StyledTextCommand : int
     PageUp = 2320
     PageUpExtend = 2321
     PageUpRectExtend = 2433
-    ParaDown = 2413
-    ParaDownExtend = 2414
-    ParaUp = 2415
-    ParaUpExtend = 2416
+    ParagraphDown = 2413
+    ParagraphDownExtend = 2414
+    ParagraphUp = 2415
+    ParagraphUpExtend = 2416
     Paste = 2179
     Redo = 2011
     ScrollToEnd = 2629
@@ -7823,12 +7823,12 @@ class WxKit.StyledTextCtrl : Control
     Range? FindText(int minPosition, int maxPosition, string text, StyledTextFindFlags flags = StyledTextFindFlags.None)
     StyledTextAccessibility Accessibility { get; set; }
     StyledTextAnnotationVisible AnnotationVisible { get; set; }
-    StyledTextAutoCompleteOrder AutoCompOrder { get; set; }
+    StyledTextAutoCompleteOrder AutoCompleteOrder { get; set; }
     StyledTextAutomaticFold AutomaticFold { get; set; }
     StyledTextBidirectional Bidirectional { get; set; }
     StyledTextCaretSticky CaretSticky { get; set; }
     StyledTextCaretStyle CaretStyle { get; set; }
-    StyledTextCaseInsensitiveBehavior AutoCompCaseInsensitiveBehavior { get; set; }
+    StyledTextCaseInsensitiveBehavior AutoCompleteCaseInsensitiveBehavior { get; set; }
     StyledTextCtrl(Window parent, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
     StyledTextCursor StyledTextCursor { get; set; }
     StyledTextDocumentOptions DocumentOptions { get; }
@@ -7848,8 +7848,8 @@ class WxKit.StyledTextCtrl : Control
     StyledTextLineEndTypes LineEndTypesAllowed { get; set; }
     StyledTextLineEndTypes LineEndTypesSupported { get; }
     StyledTextMarginOptions MarginOptions { get; set; }
-    StyledTextModificationFlags ModEventMask { get; set; }
-    StyledTextMultiAutoComplete AutoCompMulti { get; set; }
+    StyledTextModificationFlags ModificationEventMask { get; set; }
+    StyledTextMultiAutoComplete AutoCompleteMulti { get; set; }
     StyledTextMultiPaste MultiPaste { get; set; }
     StyledTextPhasesDraw PhasesDraw { get; set; }
     StyledTextPrintColorMode PrintColorMode { get; set; }
@@ -7872,11 +7872,11 @@ class WxKit.StyledTextCtrl : Control
     bool AdditionalCaretsVisible { get; set; }
     bool AdditionalSelectionTyping { get; set; }
     bool AllLinesVisible { get; }
-    bool AutoCompAutoHide { get; set; }
-    bool AutoCompCancelAtStart { get; set; }
-    bool AutoCompChooseSingle { get; set; }
-    bool AutoCompDropRestOfWord { get; set; }
-    bool AutoCompIgnoreCase { get; set; }
+    bool AutoCompleteAutoHide { get; set; }
+    bool AutoCompleteCancelAtStart { get; set; }
+    bool AutoCompleteChooseSingle { get; set; }
+    bool AutoCompleteDropRestOfWord { get; set; }
+    bool AutoCompleteIgnoreCase { get; set; }
     bool BackspaceUnindents { get; set; }
     bool BufferedDraw { get; set; }
     bool CanCopy { get; }
@@ -7892,7 +7892,7 @@ class WxKit.StyledTextCtrl : Control
     bool GetLineVisible(int line)
     bool HotSpotActiveUnderline { get; set; }
     bool HotSpotSingleLine { get; set; }
-    bool IsAutoCompActive { get; }
+    bool IsAutoCompleteActive { get; }
     bool IsCallTipActive { get; }
     bool IsEditable { get; set; }
     bool IsEmpty { get; }
@@ -7921,8 +7921,8 @@ class WxKit.StyledTextCtrl : Control
     bool ViewEol { get; set; }
     byte[] AnnotationGetStyles(int line)
     byte[] MarginGetStyles(int line)
-    char AutoCompSeparator { get; set; }
-    char AutoCompTypeSeparator { get; set; }
+    char AutoCompleteSeparator { get; set; }
+    char AutoCompleteTypeSeparator { get; set; }
     char ControlCharSymbol { get; set; }
     event EventHandler<StyledTextEventArgs>? AutoCompleteCanceled
     event EventHandler<StyledTextEventArgs>? AutoCompleteCharDeleted
@@ -7965,10 +7965,10 @@ class WxKit.StyledTextCtrl : Control
     int AnnotationGetLines(int line)
     int AnnotationGetStyle(int line)
     int AnnotationStyleOffset { get; set; }
-    int AutoCompCurrent { get; }
-    int AutoCompMaxHeight { get; set; }
-    int AutoCompMaxWidth { get; set; }
-    int AutoCompPositionStart()
+    int AutoCompleteCurrent { get; }
+    int AutoCompleteMaxHeight { get; set; }
+    int AutoCompleteMaxWidth { get; set; }
+    int AutoCompletePositionStart()
     int BraceMatch(int position, int maxReStyle = 0)
     int BraceMatchNext(int position, int startPosition)
     int CallTipPositionAtStart { get; set; }
@@ -8020,6 +8020,7 @@ class WxKit.StyledTextCtrl : Control
     int HighlightGuide { get; set; }
     int Identifier { get; set; }
     int Indent { get; set; }
+    int IndexFromPosition(int position)
     int IndicatorAllOnFor(int position)
     int IndicatorCurrent { get; set; }
     int IndicatorValue { get; set; }
@@ -8043,11 +8044,12 @@ class WxKit.StyledTextCtrl : Control
     int MarkerNumberFromLine(int line, int which)
     int MarkerPrevious(int lineStart, int markerMask)
     int MaxLineState { get; }
-    int NamedStyles { get; }
+    int NamedStyleCount { get; }
     int PositionAfter(int position)
     int PositionBefore(int position)
     int PositionCacheSize { get; set; }
     int PositionFromColumnAndLine(int column, int line)
+    int PositionFromIndex(int index)
     int PositionFromLine(int line)
     int PositionFromPoint(Point point)
     int PositionFromPointClose(Point point)
@@ -8059,7 +8061,7 @@ class WxKit.StyledTextCtrl : Control
     int RectangularSelectionCaret { get; set; }
     int RectangularSelectionCaretVirtualSpace { get; set; }
     int ReplaceTarget(string text)
-    int ReplaceTargetRE(string text)
+    int ReplaceTargetRegex(string text)
     int ScrollWidth { get; set; }
     int SearchInTarget(string text)
     int SearchNext(StyledTextFindFlags searchFlags, string text)
@@ -8085,7 +8087,7 @@ class WxKit.StyledTextCtrl : Control
     int XOffset { get; set; }
     int Zoom { get; set; }
     string AnnotationGetText(int line)
-    string AutoCompCurrentText { get; }
+    string AutoCompleteCurrentText { get; }
     string CurrentLineText { get; }
     string DefaultFoldDisplayText { get; set; }
     string DescribeKeyWordSets()
@@ -8118,12 +8120,13 @@ class WxKit.StyledTextCtrl : Control
     void AnnotationSetStyles(int line, ReadOnlySpan<byte> styles)
     void AnnotationSetText(int line, string text)
     void AppendText(string text)
-    void AutoCompCancel()
-    void AutoCompComplete()
-    void AutoCompSelect(string select)
-    void AutoCompSetFillUps(string characterSet)
-    void AutoCompShow(int lengthEntered, string itemList)
-    void AutoCompStops(string characterSet)
+    void AssignCommandKey(StyledTextKey key, StyledTextKeyModifiers modifiers, StyledTextCommand command)
+    void AutoCompleteCancel()
+    void AutoCompleteComplete()
+    void AutoCompleteSelect(string select)
+    void AutoCompleteSetFillUps(string characterSet)
+    void AutoCompleteShow(int lengthEntered, string itemList)
+    void AutoCompleteStops(string characterSet)
     void BackTab()
     void BeginUndoAction()
     void BraceBadLight(int position)
@@ -8149,31 +8152,29 @@ class WxKit.StyledTextCtrl : Control
     void CharRightRectExtend()
     void ChooseCaretX()
     void ClearAll()
+    void ClearCommandKey(StyledTextKey key, StyledTextKeyModifiers modifiers)
+    void ClearCommandKeys()
     void ClearDocumentStyle()
     void ClearRegisteredImages()
     void ClearRepresentation(string encodedCharacter)
     void ClearSelections()
     void ClearTabStops(int line)
-    void CmdKeyAssign(StyledTextKey key, StyledTextKeyModifiers modifiers, StyledTextCommand command)
-    void CmdKeyClear(StyledTextKey key, StyledTextKeyModifiers modifiers)
-    void CmdKeyClearAll()
-    void CmdKeyExecute(StyledTextCommand command)
     void Colorize(Range range)
-    void ConvertEOLs(StyledTextEolMode eolMode)
+    void ConvertLineEndings(StyledTextEolMode eolMode)
     void Copy()
     void CopyAllowLine()
     void CopyRange(Range range)
     void CopyText(string text)
     void Cut()
-    void DelLineLeft()
-    void DelLineRight()
-    void DelWordLeft()
-    void DelWordRight()
-    void DelWordRightEnd()
     void DeleteBack()
     void DeleteBackNotLine()
+    void DeleteLineLeft()
+    void DeleteLineRight()
     void DeleteRange(Range range)
     void DeleteSelection()
+    void DeleteWordLeft()
+    void DeleteWordRight()
+    void DeleteWordRightEnd()
     void DocumentEnd()
     void DocumentEndExtend()
     void DocumentStart()
@@ -8187,6 +8188,7 @@ class WxKit.StyledTextCtrl : Control
     void EolAnnotationClearAll()
     void EolAnnotationSetStyle(int line, int style)
     void EolAnnotationSetText(int line, string text)
+    void ExecuteCommand(StyledTextCommand command)
     void ExpandChildren(int line, int level)
     void FoldAll(StyledTextFoldAction action)
     void FoldChildren(int line, StyledTextFoldAction action)
@@ -8257,10 +8259,10 @@ class WxKit.StyledTextCtrl : Control
     void PageUp()
     void PageUpExtend()
     void PageUpRectExtend()
-    void ParaDown()
-    void ParaDownExtend()
-    void ParaUp()
-    void ParaUpExtend()
+    void ParagraphDown()
+    void ParagraphDownExtend()
+    void ParagraphUp()
+    void ParagraphUpExtend()
     void Paste()
     void Redo()
     void RegisterImage(int type, Bitmap bitmap)
@@ -8293,6 +8295,7 @@ class WxKit.StyledTextCtrl : Control
     void SetFoldLevel(int line, int level)
     void SetFoldMarginColor(Color? background)
     void SetFoldMarginHighlightColor(Color? foreground)
+    void SetHorizontalCaretPolicy(StyledTextCaretPolicy caretPolicy, int caretSlop)
     void SetHorizontalScrollBar(ScrollBar bar)
     void SetIdentifiers(int style, string identifiers)
     void SetInsertionPointEnd()
@@ -8300,7 +8303,7 @@ class WxKit.StyledTextCtrl : Control
     void SetLineIndentation(int line, int indentation)
     void SetLineState(int line, int state)
     void SetMargins(int left, int right)
-    void SetMirrorCtrl(StyledTextCtrl mirrorCtrl)
+    void SetMirrorControl(StyledTextCtrl mirrorCtrl)
     void SetProperty(string key, string value)
     void SetRepresentation(string encodedCharacter, string representation)
     void SetSavePoint()
@@ -8308,12 +8311,11 @@ class WxKit.StyledTextCtrl : Control
     void SetSelectionForeground(Color? foreground)
     void SetStyling(int length, int style)
     void SetTargetRange(Range range)
+    void SetVerticalCaretPolicy(StyledTextCaretPolicy caretPolicy, int caretSlop)
     void SetVerticalScrollBar(ScrollBar bar)
     void SetVisiblePolicy(StyledTextVisiblePolicy visiblePolicy, int visibleSlop)
     void SetWhitespaceBackground(Color? background)
     void SetWhitespaceForeground(Color? foreground)
-    void SetXCaretPolicy(StyledTextCaretPolicy caretPolicy, int caretSlop)
-    void SetYCaretPolicy(StyledTextCaretPolicy caretPolicy, int caretSlop)
     void ShowLines(int lineStart, int lineEnd)
     void ShowPosition(int position)
     void StartRecord()
@@ -8555,7 +8557,7 @@ enum WxKit.StyledTextLexer : int
     Ecl = 105
     Edifact = 121
     Eiffel = 23
-    EiffelKw = 24
+    EiffelKeyword = 24
     Erlang = 53
     ErrorList = 10
     EscapeSequence = 142
@@ -8794,8 +8796,8 @@ enum WxKit.StyledTextStatus : int
     BadAlloc = 2
     Failure = 1
     Ok = 0
-    WarnRegex = 1001
-    WarnStart = 1000
+    WarningRegex = 1001
+    WarningStart = 1000
 sealed class WxKit.StyledTextStyle
     Color? Background { get; set; }
     Color? Foreground { get; set; }

@@ -4,7 +4,7 @@ using WxKit.Interop;
 
 namespace WxKit;
 
-/// <summary>A wxWidgets implementation of the Scintilla source code editing component. Wraps wxStyledTextCtrl.</summary>
+/// <summary>A source code editor, built on Scintilla. Every position, length, and range of text it takes or gives counts bytes of UTF-8, not the characters of a .NET string: PositionFromIndex and IndexFromPosition convert between the two. Wraps wxStyledTextCtrl.</summary>
 public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Ctor.</summary>
 	public StyledTextCtrl(Window parent, int id = StandardId.Any, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None) : this(CreateNative(parent, id, position, size, style)) {
@@ -71,79 +71,79 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Retrieve whether or not autocompletion is hidden automatically when nothing matches.</summary>
-	public bool AutoCompAutoHide {
+	public bool AutoCompleteAutoHide {
 		get => WxKitNative.StyledTextCtrlAutoCompGetAutoHide(Native) != 0;
 		set => WxKitNative.StyledTextCtrlAutoCompSetAutoHide(Native, value ? (byte)1 : (byte)0);
 	}
 
 	/// <summary>Retrieve whether auto-completion cancelled by backspacing before start.</summary>
-	public bool AutoCompCancelAtStart {
+	public bool AutoCompleteCancelAtStart {
 		get => WxKitNative.StyledTextCtrlAutoCompGetCancelAtStart(Native) != 0;
 		set => WxKitNative.StyledTextCtrlAutoCompSetCancelAtStart(Native, value ? (byte)1 : (byte)0);
 	}
 
 	/// <summary>Get auto-completion case insensitive behaviour.</summary>
-	public StyledTextCaseInsensitiveBehavior AutoCompCaseInsensitiveBehavior {
+	public StyledTextCaseInsensitiveBehavior AutoCompleteCaseInsensitiveBehavior {
 		get => (StyledTextCaseInsensitiveBehavior)WxKitNative.StyledTextCtrlAutoCompGetCaseInsensitiveBehaviour(Native);
 		set => WxKitNative.StyledTextCtrlAutoCompSetCaseInsensitiveBehaviour(Native, (int)value);
 	}
 
 	/// <summary>Retrieve whether a single item auto-completion list automatically choose the item.</summary>
-	public bool AutoCompChooseSingle {
+	public bool AutoCompleteChooseSingle {
 		get => WxKitNative.StyledTextCtrlAutoCompGetChooseSingle(Native) != 0;
 		set => WxKitNative.StyledTextCtrlAutoCompSetChooseSingle(Native, value ? (byte)1 : (byte)0);
 	}
 
 	/// <summary>Get currently selected item position in the auto-completion list.</summary>
-	public int AutoCompCurrent => WxKitNative.StyledTextCtrlAutoCompGetCurrent(Native);
+	public int AutoCompleteCurrent => WxKitNative.StyledTextCtrlAutoCompGetCurrent(Native);
 
 	/// <summary>Get currently selected item text in the auto-completion list.</summary>
-	public string AutoCompCurrentText => NativeString.Take(WxKitNative.StyledTextCtrlAutoCompGetCurrentText(Native));
+	public string AutoCompleteCurrentText => NativeString.Take(WxKitNative.StyledTextCtrlAutoCompGetCurrentText(Native));
 
 	/// <summary>Retrieve whether or not autocompletion deletes any word characters after the inserted text upon completion.</summary>
-	public bool AutoCompDropRestOfWord {
+	public bool AutoCompleteDropRestOfWord {
 		get => WxKitNative.StyledTextCtrlAutoCompGetDropRestOfWord(Native) != 0;
 		set => WxKitNative.StyledTextCtrlAutoCompSetDropRestOfWord(Native, value ? (byte)1 : (byte)0);
 	}
 
 	/// <summary>Retrieve state of ignore case flag.</summary>
-	public bool AutoCompIgnoreCase {
+	public bool AutoCompleteIgnoreCase {
 		get => WxKitNative.StyledTextCtrlAutoCompGetIgnoreCase(Native) != 0;
 		set => WxKitNative.StyledTextCtrlAutoCompSetIgnoreCase(Native, value ? (byte)1 : (byte)0);
 	}
 
 	/// <summary>Set the maximum height, in rows, of auto-completion and user lists.</summary>
-	public int AutoCompMaxHeight {
+	public int AutoCompleteMaxHeight {
 		get => WxKitNative.StyledTextCtrlAutoCompGetMaxHeight(Native);
 		set => WxKitNative.StyledTextCtrlAutoCompSetMaxHeight(Native, value);
 	}
 
 	/// <summary>Get the maximum width, in characters, of auto-completion and user lists.</summary>
-	public int AutoCompMaxWidth {
+	public int AutoCompleteMaxWidth {
 		get => WxKitNative.StyledTextCtrlAutoCompGetMaxWidth(Native);
 		set => WxKitNative.StyledTextCtrlAutoCompSetMaxWidth(Native, value);
 	}
 
 	/// <summary>Retrieve the effect of autocompleting when there are multiple selections.</summary>
-	public StyledTextMultiAutoComplete AutoCompMulti {
+	public StyledTextMultiAutoComplete AutoCompleteMulti {
 		get => (StyledTextMultiAutoComplete)WxKitNative.StyledTextCtrlAutoCompGetMulti(Native);
 		set => WxKitNative.StyledTextCtrlAutoCompSetMulti(Native, (int)value);
 	}
 
 	/// <summary>Get the way autocompletion lists are ordered.</summary>
-	public StyledTextAutoCompleteOrder AutoCompOrder {
+	public StyledTextAutoCompleteOrder AutoCompleteOrder {
 		get => (StyledTextAutoCompleteOrder)WxKitNative.StyledTextCtrlAutoCompGetOrder(Native);
 		set => WxKitNative.StyledTextCtrlAutoCompSetOrder(Native, (int)value);
 	}
 
 	/// <summary>Retrieve the auto-completion list separator character.</summary>
-	public char AutoCompSeparator {
+	public char AutoCompleteSeparator {
 		get => (char)WxKitNative.StyledTextCtrlAutoCompGetSeparator(Native);
 		set => WxKitNative.StyledTextCtrlAutoCompSetSeparator(Native, (int)value);
 	}
 
 	/// <summary>Retrieve the auto-completion list type-separator character.</summary>
-	public char AutoCompTypeSeparator {
+	public char AutoCompleteTypeSeparator {
 		get => (char)WxKitNative.StyledTextCtrlAutoCompGetTypeSeparator(Native);
 		set => WxKitNative.StyledTextCtrlAutoCompSetTypeSeparator(Native, (int)value);
 	}
@@ -457,7 +457,7 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Is there an auto-completion list visible?</summary>
-	public bool IsAutoCompActive => WxKitNative.StyledTextCtrlAutoCompActive(Native) != 0;
+	public bool IsAutoCompleteActive => WxKitNative.StyledTextCtrlAutoCompActive(Native) != 0;
 
 	/// <summary>Is there an active call tip?</summary>
 	public bool IsCallTipActive => WxKitNative.StyledTextCtrlCallTipActive(Native) != 0;
@@ -579,7 +579,7 @@ public unsafe partial class StyledTextCtrl : Control {
 	public int MaxLineState => WxKitNative.StyledTextCtrlGetMaxLineState(Native);
 
 	/// <summary>Get which document modification events are sent to the container.</summary>
-	public StyledTextModificationFlags ModEventMask {
+	public StyledTextModificationFlags ModificationEventMask {
 		get => (StyledTextModificationFlags)WxKitNative.StyledTextCtrlGetModEventMask(Native);
 		set => WxKitNative.StyledTextCtrlSetModEventMask(Native, (int)value);
 	}
@@ -624,7 +624,7 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Retrieve the number of named styles for the lexer.</summary>
-	public int NamedStyles => WxKitNative.StyledTextCtrlGetNamedStyles(Native);
+	public int NamedStyleCount => WxKitNative.StyledTextCtrlGetNamedStyles(Native);
 
 	/// <summary>Get convert-on-paste setting.</summary>
 	public bool PasteConvertEndings {
@@ -721,8 +721,8 @@ public unsafe partial class StyledTextCtrl : Control {
 		set => WxKitNative.StyledTextCtrlSetSearchFlags(Native, (int)value);
 	}
 
-	/// <summary>Gets the text currently selected in the control.</summary>
-	public string SelectedText => NativeString.Take(WxKitNative.StyledTextCtrlGetStringSelection(Native));
+	/// <summary>Retrieve the selected text.</summary>
+	public string SelectedText => NativeString.Take(WxKitNative.StyledTextCtrlGetSelectedText(Native));
 
 	/// <summary>Get the alpha of the selection.</summary>
 	public int SelectionAlpha {
@@ -1243,17 +1243,20 @@ public unsafe partial class StyledTextCtrl : Control {
 		}
 	}
 
+	/// <summary>When key+modifier combination keyDefinition is pressed perform sciCommand.</summary>
+	public void AssignCommandKey(StyledTextKey key, StyledTextKeyModifiers modifiers, StyledTextCommand command) => WxKitNative.StyledTextCtrlCmdKeyAssign(Native, (int)key, (int)modifiers, (int)command);
+
 	/// <summary>Remove the auto-completion list from the screen.</summary>
-	public void AutoCompCancel() => WxKitNative.StyledTextCtrlAutoCompCancel(Native);
+	public void AutoCompleteCancel() => WxKitNative.StyledTextCtrlAutoCompCancel(Native);
 
 	/// <summary>User has selected an item so remove the list and insert the selection.</summary>
-	public void AutoCompComplete() => WxKitNative.StyledTextCtrlAutoCompComplete(Native);
+	public void AutoCompleteComplete() => WxKitNative.StyledTextCtrlAutoCompComplete(Native);
 
 	/// <summary>Retrieve the position of the caret when the auto-completion list was displayed.</summary>
-	public int AutoCompPositionStart() => WxKitNative.StyledTextCtrlAutoCompPosStart(Native);
+	public int AutoCompletePositionStart() => WxKitNative.StyledTextCtrlAutoCompPosStart(Native);
 
 	/// <summary>Select the item in the auto-completion list that starts with a string.</summary>
-	public void AutoCompSelect(string select) {
+	public void AutoCompleteSelect(string select) {
 		ArgumentNullException.ThrowIfNull(select);
 		fixed (char* selectText = select) {
 			WxKitNative.StyledTextCtrlAutoCompSelect(Native, selectText, NativeString.Length(select));
@@ -1261,7 +1264,7 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Define a set of characters that when typed will cause the autocompletion to choose the selected item.</summary>
-	public void AutoCompSetFillUps(string characterSet) {
+	public void AutoCompleteSetFillUps(string characterSet) {
 		ArgumentNullException.ThrowIfNull(characterSet);
 		fixed (char* characterSetText = characterSet) {
 			WxKitNative.StyledTextCtrlAutoCompSetFillUps(Native, characterSetText, NativeString.Length(characterSet));
@@ -1269,7 +1272,7 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Display a auto-completion list.</summary>
-	public void AutoCompShow(int lengthEntered, string itemList) {
+	public void AutoCompleteShow(int lengthEntered, string itemList) {
 		ArgumentNullException.ThrowIfNull(itemList);
 		fixed (char* itemListText = itemList) {
 			WxKitNative.StyledTextCtrlAutoCompShow(Native, lengthEntered, itemListText, NativeString.Length(itemList));
@@ -1277,7 +1280,7 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Define a set of character that when typed cancel the auto-completion list.</summary>
-	public void AutoCompStops(string characterSet) {
+	public void AutoCompleteStops(string characterSet) {
 		ArgumentNullException.ThrowIfNull(characterSet);
 		fixed (char* characterSetText = characterSet) {
 			WxKitNative.StyledTextCtrlAutoCompStops(Native, characterSetText, NativeString.Length(characterSet));
@@ -1378,6 +1381,12 @@ public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Delete all text in the document.</summary>
 	public void ClearAll() => WxKitNative.StyledTextCtrlClearAll(Native);
 
+	/// <summary>When key+modifier combination keyDefinition is pressed do nothing.</summary>
+	public void ClearCommandKey(StyledTextKey key, StyledTextKeyModifiers modifiers) => WxKitNative.StyledTextCtrlCmdKeyClear(Native, (int)key, (int)modifiers);
+
+	/// <summary>Drop all key mappings.</summary>
+	public void ClearCommandKeys() => WxKitNative.StyledTextCtrlCmdKeyClearAll(Native);
+
 	/// <summary>Set all style bytes to 0, remove all folding information.</summary>
 	public void ClearDocumentStyle() => WxKitNative.StyledTextCtrlClearDocumentStyle(Native);
 
@@ -1398,18 +1407,6 @@ public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Clear explicit tabstops on a line.</summary>
 	public void ClearTabStops(int line) => WxKitNative.StyledTextCtrlClearTabStops(Native, line);
 
-	/// <summary>When key+modifier combination keyDefinition is pressed perform sciCommand.</summary>
-	public void CmdKeyAssign(StyledTextKey key, StyledTextKeyModifiers modifiers, StyledTextCommand command) => WxKitNative.StyledTextCtrlCmdKeyAssign(Native, (int)key, (int)modifiers, (int)command);
-
-	/// <summary>When key+modifier combination keyDefinition is pressed do nothing.</summary>
-	public void CmdKeyClear(StyledTextKey key, StyledTextKeyModifiers modifiers) => WxKitNative.StyledTextCtrlCmdKeyClear(Native, (int)key, (int)modifiers);
-
-	/// <summary>Drop all key mappings.</summary>
-	public void CmdKeyClearAll() => WxKitNative.StyledTextCtrlCmdKeyClearAll(Native);
-
-	/// <summary>Perform one of the operations defined by the wxSTC_CMD_* constants.</summary>
-	public void CmdKeyExecute(StyledTextCommand command) => WxKitNative.StyledTextCtrlCmdKeyExecute(Native, (int)command);
-
 	/// <summary>Colourise a segment of the document using the current lexing language.</summary>
 	public void Colorize(Range range) {
 		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
@@ -1420,7 +1417,7 @@ public unsafe partial class StyledTextCtrl : Control {
 	public int ContractedFoldNext(int lineStart) => WxKitNative.StyledTextCtrlContractedFoldNext(Native, lineStart);
 
 	/// <summary>Convert all line endings in the document to one mode.</summary>
-	public void ConvertEOLs(StyledTextEolMode eolMode) => WxKitNative.StyledTextCtrlConvertEOLs(Native, (int)eolMode);
+	public void ConvertLineEndings(StyledTextEolMode eolMode) => WxKitNative.StyledTextCtrlConvertEOLs(Native, (int)eolMode);
 
 	/// <summary>Copy the selection to the clipboard.</summary>
 	public void Copy() => WxKitNative.StyledTextCtrlCopy(Native);
@@ -1449,26 +1446,17 @@ public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Cut the selection to the clipboard.</summary>
 	public void Cut() => WxKitNative.StyledTextCtrlCut(Native);
 
-	/// <summary>Delete back from the current position to the start of the line.</summary>
-	public void DelLineLeft() => WxKitNative.StyledTextCtrlDelLineLeft(Native);
-
-	/// <summary>Delete forwards from the current position to the end of the line.</summary>
-	public void DelLineRight() => WxKitNative.StyledTextCtrlDelLineRight(Native);
-
-	/// <summary>Delete the word to the left of the caret.</summary>
-	public void DelWordLeft() => WxKitNative.StyledTextCtrlDelWordLeft(Native);
-
-	/// <summary>Delete the word to the right of the caret.</summary>
-	public void DelWordRight() => WxKitNative.StyledTextCtrlDelWordRight(Native);
-
-	/// <summary>Delete the word to the right of the caret, but not the trailing non-word characters.</summary>
-	public void DelWordRightEnd() => WxKitNative.StyledTextCtrlDelWordRightEnd(Native);
-
 	/// <summary>Delete the selection or if no selection, the character before the caret.</summary>
 	public void DeleteBack() => WxKitNative.StyledTextCtrlDeleteBack(Native);
 
 	/// <summary>Delete the selection or if no selection, the character before the caret.</summary>
 	public void DeleteBackNotLine() => WxKitNative.StyledTextCtrlDeleteBackNotLine(Native);
+
+	/// <summary>Delete back from the current position to the start of the line.</summary>
+	public void DeleteLineLeft() => WxKitNative.StyledTextCtrlDelLineLeft(Native);
+
+	/// <summary>Delete forwards from the current position to the end of the line.</summary>
+	public void DeleteLineRight() => WxKitNative.StyledTextCtrlDelLineRight(Native);
 
 	/// <summary>Delete a range of text in the document.</summary>
 	public void DeleteRange(Range range) {
@@ -1478,6 +1466,15 @@ public unsafe partial class StyledTextCtrl : Control {
 
 	/// <summary>Clear the selection.</summary>
 	public void DeleteSelection() => WxKitNative.StyledTextCtrlClear(Native);
+
+	/// <summary>Delete the word to the left of the caret.</summary>
+	public void DeleteWordLeft() => WxKitNative.StyledTextCtrlDelWordLeft(Native);
+
+	/// <summary>Delete the word to the right of the caret.</summary>
+	public void DeleteWordRight() => WxKitNative.StyledTextCtrlDelWordRight(Native);
+
+	/// <summary>Delete the word to the right of the caret, but not the trailing non-word characters.</summary>
+	public void DeleteWordRightEnd() => WxKitNative.StyledTextCtrlDelWordRightEnd(Native);
 
 	/// <summary>Retrieve a '\n' separated list of descriptions of the keyword sets understood by the current lexer.</summary>
 	public string DescribeKeyWordSets() => NativeString.Take(WxKitNative.StyledTextCtrlDescribeKeyWordSets(Native));
@@ -1545,6 +1542,9 @@ public unsafe partial class StyledTextCtrl : Control {
 			WxKitNative.StyledTextCtrlEOLAnnotationSetText(Native, line, textText, NativeString.Length(text));
 		}
 	}
+
+	/// <summary>Perform one of the operations defined by the wxSTC_CMD_* constants.</summary>
+	public void ExecuteCommand(StyledTextCommand command) => WxKitNative.StyledTextCtrlCmdKeyExecute(Native, (int)command);
 
 	/// <summary>Expand a fold header and all children.</summary>
 	public void ExpandChildren(int line, int level) => WxKitNative.StyledTextCtrlExpandChildren(Native, line, level);
@@ -1674,7 +1674,7 @@ public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Returns the text in a range, such as 5..10, whose end isn't included.</summary>
 	public string GetRange(Range range) {
 		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
-		return NativeString.Take(WxKitNative.StyledTextCtrlGetRange(Native, rangeStart, rangeEnd));
+		return NativeString.Take(WxKitNative.StyledTextCtrlGetTextRange(Native, rangeStart, rangeEnd));
 	}
 
 	/// <summary>Set the way a character is drawn.</summary>
@@ -2028,16 +2028,16 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void PageUpRectExtend() => WxKitNative.StyledTextCtrlPageUpRectExtend(Native);
 
 	/// <summary>Move caret down one paragraph (delimited by empty lines).</summary>
-	public void ParaDown() => WxKitNative.StyledTextCtrlParaDown(Native);
+	public void ParagraphDown() => WxKitNative.StyledTextCtrlParaDown(Native);
 
 	/// <summary>Extend selection down one paragraph (delimited by empty lines).</summary>
-	public void ParaDownExtend() => WxKitNative.StyledTextCtrlParaDownExtend(Native);
+	public void ParagraphDownExtend() => WxKitNative.StyledTextCtrlParaDownExtend(Native);
 
 	/// <summary>Move caret up one paragraph (delimited by empty lines).</summary>
-	public void ParaUp() => WxKitNative.StyledTextCtrlParaUp(Native);
+	public void ParagraphUp() => WxKitNative.StyledTextCtrlParaUp(Native);
 
 	/// <summary>Extend selection up one paragraph (delimited by empty lines).</summary>
-	public void ParaUpExtend() => WxKitNative.StyledTextCtrlParaUpExtend(Native);
+	public void ParagraphUpExtend() => WxKitNative.StyledTextCtrlParaUpExtend(Native);
 
 	/// <summary>Paste the contents of the clipboard into the document replacing the selection.</summary>
 	public void Paste() => WxKitNative.StyledTextCtrlPaste(Native);
@@ -2121,7 +2121,7 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Replace the target text with the argument text after \d processing.</summary>
-	public int ReplaceTargetRE(string text) {
+	public int ReplaceTargetRegex(string text) {
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
 			return WxKitNative.StyledTextCtrlReplaceTargetRE(Native, textText, NativeString.Length(text));
@@ -2227,6 +2227,9 @@ public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Set the other colour used as a chequerboard pattern in the fold margin.</summary>
 	public void SetFoldMarginHighlightColor(Color? foreground) => WxKitNative.StyledTextCtrlSetFoldMarginHiColour(Native, foreground is not null ? (byte)1 : (byte)0, global::WxKit.Color.ToNative(foreground.GetValueOrDefault()));
 
+	/// <summary>Set the way the caret is kept visible when going sideways.</summary>
+	public void SetHorizontalCaretPolicy(StyledTextCaretPolicy caretPolicy, int caretSlop) => WxKitNative.StyledTextCtrlSetXCaretPolicy(Native, (int)caretPolicy, caretSlop);
+
 	/// <summary>Set the horizontal scrollbar to use instead of the one that's built-in.</summary>
 	public void SetHorizontalScrollBar(ScrollBar bar) {
 		ArgumentNullException.ThrowIfNull(bar);
@@ -2280,7 +2283,7 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void SetMargins(int left, int right) => WxKitNative.StyledTextCtrlSetMargins(Native, left, right);
 
 	/// <summary>Specify a control to synchronize with this control.</summary>
-	public void SetMirrorCtrl(StyledTextCtrl mirrorCtrl) {
+	public void SetMirrorControl(StyledTextCtrl mirrorCtrl) {
 		ArgumentNullException.ThrowIfNull(mirrorCtrl);
 		WxKitNative.StyledTextCtrlSetMirrorCtrl(Native, (WxkWindow*)mirrorCtrl.Native);
 	}
@@ -2341,6 +2344,9 @@ public unsafe partial class StyledTextCtrl : Control {
 		WxKitNative.StyledTextCtrlSetTargetRange(Native, rangeStart, rangeEnd);
 	}
 
+	/// <summary>Set the way the line the caret is on is kept visible.</summary>
+	public void SetVerticalCaretPolicy(StyledTextCaretPolicy caretPolicy, int caretSlop) => WxKitNative.StyledTextCtrlSetYCaretPolicy(Native, (int)caretPolicy, caretSlop);
+
 	/// <summary>Set the vertical scrollbar to use instead of the one that's built-in.</summary>
 	public void SetVerticalScrollBar(ScrollBar bar) {
 		ArgumentNullException.ThrowIfNull(bar);
@@ -2355,12 +2361,6 @@ public unsafe partial class StyledTextCtrl : Control {
 
 	/// <summary>Set the foreground colour of all whitespace and whether to use this setting.</summary>
 	public void SetWhitespaceForeground(Color? foreground) => WxKitNative.StyledTextCtrlSetWhitespaceForeground(Native, foreground is not null ? (byte)1 : (byte)0, global::WxKit.Color.ToNative(foreground.GetValueOrDefault()));
-
-	/// <summary>Set the way the caret is kept visible when going sideways.</summary>
-	public void SetXCaretPolicy(StyledTextCaretPolicy caretPolicy, int caretSlop) => WxKitNative.StyledTextCtrlSetXCaretPolicy(Native, (int)caretPolicy, caretSlop);
-
-	/// <summary>Set the way the line the caret is on is kept visible.</summary>
-	public void SetYCaretPolicy(StyledTextCaretPolicy caretPolicy, int caretSlop) => WxKitNative.StyledTextCtrlSetYCaretPolicy(Native, (int)caretPolicy, caretSlop);
 
 	/// <summary>Make a range of lines visible.</summary>
 	public void ShowLines(int lineStart, int lineEnd) => WxKitNative.StyledTextCtrlShowLines(Native, lineStart, lineEnd);

@@ -177,7 +177,7 @@ internal static class StyledText {
 		control.Ignore("CopyText", "ChangeInsertion", "AnnotationGetStyles", "AnnotationSetStyles", "MarginGetStyles", "MarginSetStyles");
 		// Back and Fore are respelled in parameters only, since BackTab and DeleteBack mean going back.
 		control
-			.RespellMembers(("Sel", "Selection"), ("Stc", "StyledText"), ("Goto", "GoTo"), ("Pos", "Position"), ("Hotspot", "HotSpot"), ("Hi", "Highlight"), ("Keydown", "KeyDown"), ("Doc", "Document"))
+			.RespellMembers(("Sel", "Selection"), ("Stc", "StyledText"), ("Goto", "GoTo"), ("Pos", "Position"), ("Hotspot", "HotSpot"), ("Hi", "Highlight"), ("Keydown", "KeyDown"), ("Doc", "Document"), ("Comp", "Complete"), ("Del", "Delete"), ("Para", "Paragraph"))
 			.RespellParameters(("Back", "Background"), ("Fore", "Foreground"))
 			.Rename("GetCaretLineBackAlpha", "CaretLineBackgroundAlpha")
 			.Rename("GetBackSpaceUnIndents", "BackspaceUnindents")
@@ -199,8 +199,20 @@ internal static class StyledText {
 			.Property("SelectionCount", "GetSelections")
 			.Property("IsSelectionEmpty", "GetSelectionEmpty")
 			.Property("IsOvertype", "GetOvertype", "SetOvertype");
+		control.Describe("A source code editor, built on Scintilla. Every position, length, and range of text it takes or gives counts bytes of UTF-8, not the characters of a .NET string: PositionFromIndex and IndexFromPosition convert between the two.");
 		control
 			.Rename("StyleSetFontAttr", "StyleSetFontAttributes")
+			.Rename("CmdKeyAssign", "AssignCommandKey")
+			.Rename("CmdKeyClear", "ClearCommandKey")
+			.Rename("CmdKeyClearAll", "ClearCommandKeys")
+			.Rename("CmdKeyExecute", "ExecuteCommand")
+			.Rename("ConvertEOLs", "ConvertLineEndings")
+			.Rename("ReplaceTargetRE", "ReplaceTargetRegex")
+			.Rename("SetXCaretPolicy", "SetHorizontalCaretPolicy")
+			.Rename("SetYCaretPolicy", "SetVerticalCaretPolicy")
+			.Rename("GetNamedStyles", "NamedStyleCount")
+			.Rename("SetMirrorCtrl", "SetMirrorControl")
+			.Property("ModificationEventMask", "GetModEventMask", "SetModEventMask")
 			.Internal("GetMarkerSymbolDefined", "MarkerDefineBitmap", "MarkerDeleteAll", "DropSelectionN", "IndicatorStart", "IndicatorEnd", "IndicatorValueAt")
 			.Internal("NameOfStyle", "DescriptionOfStyle", "TagsOfStyle", "MarkerDefine")
 			.View("Styles", "StyledTextStyle", "One of a styled text control's styles, such as <see cref=\"StyledText.PythonWord\"/>", "^Style(?<verb>Get|Set)(?<name>[A-Z]\\w*)$", "style", "styleNumber")

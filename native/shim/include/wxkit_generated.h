@@ -2618,6 +2618,7 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_ClearDocumentStyle(wxk_Window* self) WXK_N
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetCharAt(wxk_Window* self, int32_t position) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetStyleAt(wxk_Window* self, int32_t position) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_SetSavePoint(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_GetTextRange(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_ReplaceSelection(wxk_Window* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_AppendText(wxk_Window* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_Allocate(wxk_Window* self, int32_t bytes) WXK_NOEXCEPT;
@@ -3014,7 +3015,6 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_ShowPosition(wxk_Window* self, int32_t pos
 WXK_FUNCTION(void) wxk_StyledTextCtrl_SetMirrorCtrl(wxk_Window* self, wxk_Window* mirrorCtrl) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_SetCustomDrawn(wxk_Window* self, uint8_t customDrawn) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_ChangeValue(wxk_Window* self, const char16_t* value, size_t valueLength) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_GetRange(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_SetInsertionPointEnd(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_AnnotationGetVisible(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_AnnotationSetVisible(wxk_Window* self, int32_t visible) WXK_NOEXCEPT;
@@ -3032,8 +3032,10 @@ WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetSelections(wxk_Window* self) WXK_NOE
 WXK_FUNCTION(uint8_t) wxk_StyledTextCtrl_GetSelectionEmpty(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_StyledTextCtrl_GetOvertype(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_SetOvertype(wxk_Window* self, uint8_t overType) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetModEventMask(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_StyledTextCtrl_SetModEventMask(wxk_Window* self, int32_t eventMask) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_LinesOnScreen(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_GetStringSelection(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_GetSelectedText(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetNumberOfLines(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_StyledTextCtrl_AutoCompGetAutoHide(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_AutoCompSetAutoHide(wxk_Window* self, uint8_t autoHide) WXK_NOEXCEPT;
@@ -3302,8 +3304,6 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_SetLexerLanguage(wxk_Window* self, const c
 WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_GetSubStyleBases(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetMouseDwellTime(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_SetMouseDwellTime(wxk_Window* self, int32_t periodMilliseconds) WXK_NOEXCEPT;
-WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetModEventMask(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_StyledTextCtrl_SetModEventMask(wxk_Window* self, int32_t eventMask) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetIdentifier(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_SetIdentifier(wxk_Window* self, int32_t identifier) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetCurrentLine(wxk_Window* self) WXK_NOEXCEPT;

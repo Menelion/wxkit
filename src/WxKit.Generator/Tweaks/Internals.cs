@@ -96,7 +96,8 @@ internal static class Internals {
 		foreach (string topLevel in (string[])["wxTopLevelWindow", "wxDialog"]) tweaks.Class(topLevel).Ignore("SetIcons");
 		tweaks.Class("wxWindow").Ignore("GetMinWidth", "GetMaxWidth", "GetMinHeight", "GetMaxHeight", "HasExtraStyle");
 		tweaks.Class("wxStaticBox").Ignore("Enable");
-		tweaks.Class("wxStyledTextCtrl").Ignore("GetSelectedText");
+		// These cut the text by character, where the control's positions count bytes.
+		tweaks.Class("wxStyledTextCtrl").Ignore("GetStringSelection", "GetRange").Property("SelectedText", "GetSelectedText").Rename("GetTextRange", "GetRange").ParameterRange("GetTextRange", "startPos", "endPos").Summary("GetTextRange", "Returns the text in a range, such as 5..10, whose end isn't included.");
 		tweaks.ExcludeEnumMembers("wxSystemColour", "wxSYS_COLOUR_BTNHILIGHT", "wxSYS_COLOUR_3DHILIGHT");
 		tweaks.ExcludeEnumMembers("wxKeyModifier", "wxMOD_CMD", "wxMOD_WIN", "wxMOD_ALL");
 		tweaks.ExcludeEnumMembers("wxBrushStyle", "wxBRUSHSTYLE_FIRST_HATCH", "wxBRUSHSTYLE_LAST_HATCH");
@@ -161,7 +162,7 @@ internal static class Internals {
 		tweaks.NameEnumMember("wxSYS_DEFAULT_GUI_FONT", "DefaultGui");
 		tweaks.Enum("wxWebViewNavigationActionFlags", "WebViewNavigationAction");
 		tweaks.Enum("wxWebViewReloadFlags", "WebViewReload");
-		foreach (string text in (string[])["wxTextCtrl", "wxSearchCtrl", "wxStyledTextCtrl"]) tweaks.Class(text).Property("SelectedText", "GetStringSelection");
+		foreach (string text in (string[])["wxTextCtrl", "wxSearchCtrl"]) tweaks.Class(text).Property("SelectedText", "GetStringSelection");
 		tweaks.Class("wxListEvent").Property("Position", "GetPoint");
 		tweaks.Class("wxTreeEvent").Property("Position", "GetPoint");
 		tweaks.Class("wxSpinEvent").Ignore("GetPosition");
@@ -263,6 +264,6 @@ internal static class Internals {
 		tweaks.Class("wxPen").IgnoreOverload("SetColour", "red", "unsigned char");
 		tweaks.Class("wxColourPickerCtrl").IgnoreOverload("SetColour", "colname", "const wxString &");
 		foreach (string entry in (string[])["wxTextCtrl", "wxComboBox", "wxSearchCtrl", "wxStyledTextCtrl"]) tweaks.Class(entry).InternalOverload("GetSelection", "from", "long *");
-		tweaks.Class("wxStyledTextCtrl").Ignore("GetModify", "GetLine", "LineLength", "GetLineCount", "GetTextRange", "GetReadOnly", "SetReadOnly").Rename("Clear", "DeleteSelection");
+		tweaks.Class("wxStyledTextCtrl").Ignore("GetModify", "GetLine", "LineLength", "GetLineCount", "GetReadOnly", "SetReadOnly").Rename("Clear", "DeleteSelection");
 	}
 }
