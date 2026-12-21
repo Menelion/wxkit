@@ -5,21 +5,19 @@
 
 namespace {
 
-// Print leaves the last error as it was when a dialog is canceled or there's no printer.
-constexpr auto unset = static_cast<wxPrinterError>(-1);
-
+// Print leaves the last error as it was when there's no printer.
 struct LastError : wxPrinterBase {
-	static void Unset() { sm_lastError = unset; }
+	static void Reset() { sm_lastError = wxPRINTER_NO_ERROR; }
 };
 
 } // namespace
 
 WXK_FUNCTION(int32_t) wxk_Printer_TryPrint(wxk_Object* printer, wxk_Window* parent, wxk_Object* printout, uint8_t prompt) noexcept {
 	return wxk::Guard<int32_t>(-1, [&]() -> int32_t {
-		LastError::Unset();
+		LastError::Reset();
 		if (static_cast<wxPrinter*>(wxk::Unwrap(printer))->Print(wxk::Unwrap(parent), static_cast<wxPrintout*>(wxk::Unwrap(printout)), prompt != 0)) return 1;
 		const wxPrinterError error = wxPrinter::GetLastError();
-		return error == wxPRINTER_CANCELLED || (error == unset && prompt != 0) ? 0 : -1;
+		return error == wxPRINTER_CANCELLED || (error == wxPRINTER_NO_ERROR && prompt != 0) ? 0 : -1;
 	});
 }
 
