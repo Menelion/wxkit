@@ -480,7 +480,7 @@ public abstract class DataViewTreeModel<T> : DataViewTreeModel where T : class {
 /// The control shows the rows in the model's order, even when a column sorts them, which only shows
 /// the column's sort arrow. To sort the rows, handle <see cref="DataViewCtrl.ColumnSorted"/>: put
 /// the rows in the order <see cref="DataViewCtrl.SortingColumn"/> and its
-/// <see cref="DataViewColumn.IsSortOrderAscending"/> ask for, and call <see cref="Reset"/>.
+/// <see cref="DataViewColumn.SortDirection"/> ask for, and call <see cref="Reset"/>.
 /// </remarks>
 public abstract unsafe class DataViewVirtualListModel : DataViewModel {
 	private static bool _callbacksSet;

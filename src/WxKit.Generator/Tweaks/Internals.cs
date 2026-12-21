@@ -118,7 +118,7 @@ internal static class Internals {
 		tweaks.AllowEnumAlias("FileDialogStyle", "Default");
 		tweaks.AllowEnumAlias("FileCtrlStyle", "Default");
 		tweaks.AllowEnumAlias("ToolBarStyle", "Default");
-		tweaks.Class("wxCheckBox").Property("IsThreeState", "Is3State").Property("IsThirdStateAllowedForUser", "Is3rdStateAllowedForUser");
+		tweaks.Class("wxCheckBox").Property("CheckState", "Get3StateValue", "Set3StateValue").Property("IsThreeState", "Is3State").Property("IsThirdStateAllowedForUser", "Is3rdStateAllowedForUser");
 		tweaks.Class("wxListCtrl").Property("IsInReportView", "InReportView");
 		tweaks.Class("wxIdleEvent").Property("IsMoreRequested", "MoreRequested", "RequestMore");
 		tweaks.Class("wxWindow").Property("InheritsBackgroundColor", "InheritsBackgroundColour").Property("InheritsForegroundColor", "InheritsForegroundColour").Property("IsThemeEnabled", "GetThemeEnabled", "SetThemeEnabled");
@@ -127,12 +127,18 @@ internal static class Internals {
 		tweaks.Class("wxFont").Property("IsStrikethrough", "GetStrikethrough", "SetStrikethrough");
 		tweaks.Class("wxTopLevelWindow").Property("OsxIsModified", "OSXIsModified", "OSXSetModified");
 		tweaks.Class("wxDataViewCtrl").Property("IsMultiColumnSortAllowed", "IsMultiColumnSortAllowed", "AllowMultiColumnSort");
-		tweaks.Class("wxDataViewColumn").Property("IsSortOrderAscending", "IsSortOrderAscending", "SetSortOrder");
+		tweaks.Class("wxDataViewColumn").Internal("IsSortOrderAscending", "SetSortOrder");
+		tweaks.Class("wxListCtrl").Internal("GetSortIndicator", "IsAscendingSortIndicator", "ShowSortIndicator", "RemoveSortIndicator", "GetUpdatedAscendingSortIndicator");
+		tweaks.NameEnumMember("wxCHK_UNDETERMINED", "Indeterminate");
+		tweaks.NameEnumMember("wxSYS_DCLICK_MSEC", "DoubleClickTime");
+		tweaks.NameEnumMember("wxSYS_CARET_ON_MSEC", "CaretOnTime");
+		tweaks.NameEnumMember("wxSYS_CARET_OFF_MSEC", "CaretOffTime");
+		tweaks.NameEnumMember("wxSYS_CARET_TIMEOUT_MSEC", "CaretTimeout");
 		tweaks.Class("wxBitmap").Property("HasAlpha", "HasAlpha", "UseAlpha");
 		tweaks.Class("wxValidator").Property("IsSilent", "IsSilent", "SuppressBellOnError");
 		tweaks.Class("wxRichMessageDialog").Property("DetailedText", "GetDetailedText", "ShowDetailedText");
 		tweaks.Class("wxMenuBar").Property("MacCommonMenuBar", "MacGetCommonMenuBar", "MacSetCommonMenuBar").Property("OsxAppleMenu", "OSXGetAppleMenu");
-		tweaks.Class("wxUpdateUIEvent").Property("IsThreeState", "Is3State").Property("IsChecked", "GetChecked", "Check").Property("IsEnabled", "GetEnabled", "Enable").Property("IsShown", "GetShown", "Show")
+		tweaks.Class("wxUpdateUIEvent").Property("CheckState", "Get3StateValue", "Set3StateValue").Property("IsThreeState", "Is3State").Property("IsChecked", "GetChecked", "Check").Property("IsEnabled", "GetEnabled", "Enable").Property("IsShown", "GetShown", "Show")
 			.HidesInherited("IsChecked", "Text");
 		tweaks.Class("wxDC").Internal("MinX", "MaxX", "MinY", "MaxY");
 		tweaks.Class("wxFlexGridSizer").ParameterEnum("GetFlexibleDirection", "return", "Orientation").ParameterEnum("SetFlexibleDirection", "direction", "Orientation");

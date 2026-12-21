@@ -41,6 +41,14 @@ WXK_FUNCTION(uint8_t) wxk_UpdateUIEvent_GetSetText(wxk_Event* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxUpdateUIEvent*>(wxk::Unwrap(self))->GetSetText()) ? 1 : 0; });
 }
 
+WXK_FUNCTION(int32_t) wxk_UpdateUIEvent_Get3StateValue(wxk_Event* self) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxUpdateUIEvent*>(wxk::Unwrap(self))->Get3StateValue()); });
+}
+
+WXK_FUNCTION(void) wxk_UpdateUIEvent_Set3StateValue(wxk_Event* self, int32_t check) noexcept {
+	wxk::Guard([&] { static_cast<wxUpdateUIEvent*>(wxk::Unwrap(self))->Set3StateValue(static_cast<wxCheckBoxState>(check)); });
+}
+
 WXK_FUNCTION(uint8_t) wxk_UpdateUIEvent_Is3State(wxk_Event* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxUpdateUIEvent*>(wxk::Unwrap(self))->Is3State()) ? 1 : 0; });
 }
@@ -51,14 +59,6 @@ WXK_FUNCTION(uint8_t) wxk_UpdateUIEvent_GetChecked(wxk_Event* self) noexcept {
 
 WXK_FUNCTION(void) wxk_UpdateUIEvent_Check(wxk_Event* self, uint8_t check) noexcept {
 	wxk::Guard([&] { static_cast<wxUpdateUIEvent*>(wxk::Unwrap(self))->Check(check != 0); });
-}
-
-WXK_FUNCTION(int32_t) wxk_UpdateUIEvent_Get3StateValue(wxk_Event* self) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxUpdateUIEvent*>(wxk::Unwrap(self))->Get3StateValue()); });
-}
-
-WXK_FUNCTION(void) wxk_UpdateUIEvent_Set3StateValue(wxk_Event* self, int32_t check) noexcept {
-	wxk::Guard([&] { static_cast<wxUpdateUIEvent*>(wxk::Unwrap(self))->Set3StateValue(static_cast<wxCheckBoxState>(check)); });
 }
 
 WXK_FUNCTION(uint8_t) wxk_UpdateUIEvent_IsCheckable(wxk_Event* self) noexcept {

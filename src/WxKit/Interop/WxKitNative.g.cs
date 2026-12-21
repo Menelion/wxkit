@@ -695,14 +695,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void CheckBoxSetValue(WxkWindow* self, byte state);
 
-	[LibraryImport(Library, EntryPoint = "wxk_CheckBox_Is3State")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte CheckBoxIs3State(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_CheckBox_Is3rdStateAllowedForUser")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte CheckBoxIs3rdStateAllowedForUser(WxkWindow* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_CheckBox_Get3StateValue")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int CheckBoxGet3StateValue(WxkWindow* self);
@@ -710,6 +702,14 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_CheckBox_Set3StateValue")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void CheckBoxSet3StateValue(WxkWindow* self, int state);
+
+	[LibraryImport(Library, EntryPoint = "wxk_CheckBox_Is3State")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte CheckBoxIs3State(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_CheckBox_Is3rdStateAllowedForUser")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte CheckBoxIs3rdStateAllowedForUser(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_CheckListBox_new_WindowIntPointSizeStringsListBoxStyle")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -1819,6 +1819,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial Size DpiChangedEventGetNewDPI(WxkEvent* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_DataViewColumn_SetSortOrder")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void DataViewColumnSetSortOrder(WxkDataViewColumn* self, byte ascending);
+
+	[LibraryImport(Library, EntryPoint = "wxk_DataViewColumn_IsSortOrderAscending")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte DataViewColumnIsSortOrderAscending(WxkDataViewColumn* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewColumn_UnsetAsSortKey")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void DataViewColumnUnsetAsSortKey(WxkDataViewColumn* self);
@@ -1826,14 +1834,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewColumn_ToggleSortOrder")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void DataViewColumnToggleSortOrder(WxkDataViewColumn* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_DataViewColumn_IsSortOrderAscending")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte DataViewColumnIsSortOrderAscending(WxkDataViewColumn* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_DataViewColumn_SetSortOrder")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void DataViewColumnSetSortOrder(WxkDataViewColumn* self, byte ascending);
 
 	[LibraryImport(Library, EntryPoint = "wxk_DataViewColumn_GetModelColumn")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4651,6 +4651,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int InfoBarGetHideEffect(WxkWindow* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_InfoBar_ShowCloseButton")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void InfoBarShowCloseButton(WxkWindow* self, int show);
+
 	[LibraryImport(Library, EntryPoint = "wxk_InfoBar_ShowMessageFor")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void InfoBarShowMessageFor(WxkWindow* self, char* message, nuint messageLength, int timeoutInSeconds, int icon);
@@ -4682,10 +4686,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_InfoBar_RemoveAllButtons")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void InfoBarRemoveAllButtons(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_InfoBar_ShowCloseButton")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void InfoBarShowCloseButton(WxkWindow* self, int show);
 
 	[LibraryImport(Library, EntryPoint = "wxk_InfoBar_ShowMessage")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4898,6 +4898,26 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_GetItem")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ListCtrlGetItem(WxkWindow* self, WxkObject* info);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_ShowSortIndicator")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void ListCtrlShowSortIndicator(WxkWindow* self, int column, byte ascending);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_RemoveSortIndicator")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void ListCtrlRemoveSortIndicator(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_GetSortIndicator")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int ListCtrlGetSortIndicator(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_GetUpdatedAscendingSortIndicator")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte ListCtrlGetUpdatedAscendingSortIndicator(WxkWindow* self, int column);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_IsAscendingSortIndicator")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte ListCtrlIsAscendingSortIndicator(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_AppendColumn")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -5123,18 +5143,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void ListCtrlExtendRulesAndAlternateColour(WxkWindow* self, byte extend);
 
-	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_ShowSortIndicator")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void ListCtrlShowSortIndicator(WxkWindow* self, int column, byte ascending);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_RemoveSortIndicator")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void ListCtrlRemoveSortIndicator(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_GetUpdatedAscendingSortIndicator")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListCtrlGetUpdatedAscendingSortIndicator(WxkWindow* self, int column);
-
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_InReportView")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ListCtrlInReportView(WxkWindow* self);
@@ -5210,14 +5218,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_IsVirtual")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ListCtrlIsVirtual(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_GetSortIndicator")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int ListCtrlGetSortIndicator(WxkWindow* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_IsAscendingSortIndicator")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte ListCtrlIsAscendingSortIndicator(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListCtrl_SetDirectors")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -11115,6 +11115,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte StyledTextCtrlIsEmpty(WxkWindow* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextEvent_GetKey")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int StyledTextEventGetKey(WxkEvent* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextEvent_GetModifiers")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int StyledTextEventGetModifiers(WxkEvent* self);
@@ -11154,10 +11158,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextEvent_GetFoldLevelPrev")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int StyledTextEventGetFoldLevelPrev(WxkEvent* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_StyledTextEvent_GetKey")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int StyledTextEventGetKey(WxkEvent* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextEvent_GetLength")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -12683,6 +12683,14 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte UpdateUIEventGetSetText(WxkEvent* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_UpdateUIEvent_Get3StateValue")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int UpdateUIEventGet3StateValue(WxkEvent* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_UpdateUIEvent_Set3StateValue")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void UpdateUIEventSet3StateValue(WxkEvent* self, int check);
+
 	[LibraryImport(Library, EntryPoint = "wxk_UpdateUIEvent_Is3State")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte UpdateUIEventIs3State(WxkEvent* self);
@@ -12694,14 +12702,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_UpdateUIEvent_Check")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void UpdateUIEventCheck(WxkEvent* self, byte check);
-
-	[LibraryImport(Library, EntryPoint = "wxk_UpdateUIEvent_Get3StateValue")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int UpdateUIEventGet3StateValue(WxkEvent* self);
-
-	[LibraryImport(Library, EntryPoint = "wxk_UpdateUIEvent_Set3StateValue")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void UpdateUIEventSet3StateValue(WxkEvent* self, int check);
 
 	[LibraryImport(Library, EntryPoint = "wxk_UpdateUIEvent_IsCheckable")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

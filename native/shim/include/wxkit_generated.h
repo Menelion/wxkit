@@ -250,10 +250,10 @@ WXK_FUNCTION(int32_t) wxk_CalendarEvent_GetWeekDay(wxk_Event* self) WXK_NOEXCEPT
 WXK_FUNCTION(wxk_Window*) wxk_CheckBox_new(wxk_Window* parent, int32_t id, const char16_t* label, size_t labelLength, wxk_Point position, wxk_Size size, int64_t style) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_CheckBox_GetValue(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_CheckBox_SetValue(wxk_Window* self, uint8_t state) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_CheckBox_Is3State(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_CheckBox_Is3rdStateAllowedForUser(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_CheckBox_Get3StateValue(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_CheckBox_Set3StateValue(wxk_Window* self, int32_t state) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_CheckBox_Is3State(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_CheckBox_Is3rdStateAllowedForUser(wxk_Window* self) WXK_NOEXCEPT;
 
 // wxCheckListBox
 
@@ -603,10 +603,10 @@ WXK_FUNCTION(wxk_Size) wxk_DpiChangedEvent_GetNewDPI(wxk_Event* self) WXK_NOEXCE
 
 // wxDataViewColumn
 
+WXK_FUNCTION(void) wxk_DataViewColumn_SetSortOrder(wxk_DataViewColumn* self, uint8_t ascending) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_DataViewColumn_IsSortOrderAscending(wxk_DataViewColumn* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_DataViewColumn_UnsetAsSortKey(wxk_DataViewColumn* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_DataViewColumn_ToggleSortOrder(wxk_DataViewColumn* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_DataViewColumn_IsSortOrderAscending(wxk_DataViewColumn* self) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_DataViewColumn_SetSortOrder(wxk_DataViewColumn* self, uint8_t ascending) WXK_NOEXCEPT;
 WXK_FUNCTION(uint32_t) wxk_DataViewColumn_GetModelColumn(wxk_DataViewColumn* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Window*) wxk_DataViewColumn_GetOwner(wxk_DataViewColumn* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_DataViewColumn_GetTitle(wxk_DataViewColumn* self) WXK_NOEXCEPT;
@@ -1470,6 +1470,7 @@ WXK_FUNCTION(wxk_Window*) wxk_InfoBar_new(wxk_Window* parent, int32_t id, int64_
 WXK_FUNCTION(void) wxk_InfoBar_SetShowHideEffects(wxk_Window* self, int32_t showEffect, int32_t hideEffect) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_InfoBar_GetShowEffect(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_InfoBar_GetHideEffect(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_InfoBar_ShowCloseButton(wxk_Window* self, int32_t show) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_InfoBar_ShowMessageFor(wxk_Window* self, const char16_t* message, size_t messageLength, int32_t timeoutInSeconds, int32_t icon) WXK_NOEXCEPT;
 WXK_FUNCTION(size_t) wxk_InfoBar_GetButtonCount(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_InfoBar_GetButtonId(wxk_Window* self, size_t index) WXK_NOEXCEPT;
@@ -1478,7 +1479,6 @@ WXK_FUNCTION(void) wxk_InfoBar_AddButton(wxk_Window* self, int32_t buttonId, con
 WXK_FUNCTION(void) wxk_InfoBar_Dismiss(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_InfoBar_RemoveButton(wxk_Window* self, int32_t buttonId) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_InfoBar_RemoveAllButtons(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_InfoBar_ShowCloseButton(wxk_Window* self, int32_t show) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_InfoBar_ShowMessage(wxk_Window* self, const char16_t* message, size_t messageLength, int32_t icon) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_InfoBar_HasButtonId(wxk_Window* self, int32_t buttonId) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_InfoBar_GetEffectDuration(wxk_Window* self) WXK_NOEXCEPT;
@@ -1541,6 +1541,11 @@ WXK_FUNCTION(uint8_t) wxk_ListCtrl_base_OnGetItemIsChecked(wxk_Window* self, int
 WXK_FUNCTION(uint8_t) wxk_ListCtrl_GetColumn(wxk_Window* self, int32_t column, wxk_Object* item) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListCtrl_GetColumnCount(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListCtrl_GetItem(wxk_Window* self, wxk_Object* info) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ListCtrl_ShowSortIndicator(wxk_Window* self, int32_t column, uint8_t ascending) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_ListCtrl_RemoveSortIndicator(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_ListCtrl_GetSortIndicator(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_ListCtrl_GetUpdatedAscendingSortIndicator(wxk_Window* self, int32_t column) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_ListCtrl_IsAscendingSortIndicator(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_ListCtrl_AppendColumn(wxk_Window* self, const char16_t* heading, size_t headingLength, int32_t alignment, int32_t width) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListCtrl_Arrange(wxk_Window* self, int32_t flag) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListCtrl_ClearAll(wxk_Window* self) WXK_NOEXCEPT;
@@ -1597,9 +1602,6 @@ WXK_FUNCTION(void) wxk_ListCtrl_SetSingleStyle(wxk_Window* self, int64_t style, 
 WXK_FUNCTION(uint8_t) wxk_ListCtrl_IsItemChecked(wxk_Window* self, int32_t item) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListCtrl_CheckItem(wxk_Window* self, int32_t item, uint8_t check) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListCtrl_ExtendRulesAndAlternateColour(wxk_Window* self, uint8_t extend) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_ListCtrl_ShowSortIndicator(wxk_Window* self, int32_t column, uint8_t ascending) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_ListCtrl_RemoveSortIndicator(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_GetUpdatedAscendingSortIndicator(wxk_Window* self, int32_t column) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListCtrl_InReportView(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListCtrl_HasCheckBoxes(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListCtrl_EnableCheckBoxes(wxk_Window* self, uint8_t enable) WXK_NOEXCEPT;
@@ -1619,8 +1621,6 @@ WXK_FUNCTION(wxk_Colour) wxk_ListCtrl_GetAlternateRowColour(wxk_Window* self) WX
 WXK_FUNCTION(void) wxk_ListCtrl_SetAlternateRowColour(wxk_Window* self, wxk_Colour color) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListCtrl_IsEmpty(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListCtrl_IsVirtual(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(int32_t) wxk_ListCtrl_GetSortIndicator(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_IsAscendingSortIndicator(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListCtrl_SetDirectors(wxk_String* (*onGetItemText)(wxk_Window* self, void* userdata, int32_t item, int32_t column), int32_t (*onGetItemImage)(wxk_Window* self, void* userdata, int32_t item), int32_t (*onGetItemColumnImage)(wxk_Window* self, void* userdata, int32_t item, int32_t column), uint8_t (*onGetItemIsChecked)(wxk_Window* self, void* userdata, int32_t item)) WXK_NOEXCEPT;
 
 // wxListEvent
@@ -3326,6 +3326,7 @@ WXK_FUNCTION(uint8_t) wxk_StyledTextCtrl_IsEmpty(wxk_Window* self) WXK_NOEXCEPT;
 
 // wxStyledTextEvent
 
+WXK_FUNCTION(int32_t) wxk_StyledTextEvent_GetKey(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextEvent_GetModifiers(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextEvent_GetX(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextEvent_GetY(wxk_Event* self) WXK_NOEXCEPT;
@@ -3336,7 +3337,6 @@ WXK_FUNCTION(int32_t) wxk_StyledTextEvent_GetDragResult(wxk_Event* self) WXK_NOE
 WXK_FUNCTION(void) wxk_StyledTextEvent_SetDragResult(wxk_Event* self, int32_t value) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextEvent_GetFoldLevelNow(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextEvent_GetFoldLevelPrev(wxk_Event* self) WXK_NOEXCEPT;
-WXK_FUNCTION(int32_t) wxk_StyledTextEvent_GetKey(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextEvent_GetLength(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextEvent_GetLine(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_StyledTextEvent_GetLinesAdded(wxk_Event* self) WXK_NOEXCEPT;
@@ -3784,11 +3784,11 @@ WXK_FUNCTION(uint8_t) wxk_UpdateUIEvent_GetSetChecked(wxk_Event* self) WXK_NOEXC
 WXK_FUNCTION(uint8_t) wxk_UpdateUIEvent_GetSetEnabled(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_UpdateUIEvent_GetSetShown(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_UpdateUIEvent_GetSetText(wxk_Event* self) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_UpdateUIEvent_Get3StateValue(wxk_Event* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_UpdateUIEvent_Set3StateValue(wxk_Event* self, int32_t check) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_UpdateUIEvent_Is3State(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_UpdateUIEvent_GetChecked(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_UpdateUIEvent_Check(wxk_Event* self, uint8_t check) WXK_NOEXCEPT;
-WXK_FUNCTION(int32_t) wxk_UpdateUIEvent_Get3StateValue(wxk_Event* self) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_UpdateUIEvent_Set3StateValue(wxk_Event* self, int32_t check) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_UpdateUIEvent_IsCheckable(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_UpdateUIEvent_GetText(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_UpdateUIEvent_SetText(wxk_Event* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;

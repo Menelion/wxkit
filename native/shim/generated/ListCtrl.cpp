@@ -123,6 +123,26 @@ WXK_FUNCTION(uint8_t) wxk_ListCtrl_GetItem(wxk_Window* self, wxk_Object* info) n
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->GetItem(wxk::ValueRef<wxListItem>(info))) ? 1 : 0; });
 }
 
+WXK_FUNCTION(void) wxk_ListCtrl_ShowSortIndicator(wxk_Window* self, int32_t column, uint8_t ascending) noexcept {
+	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->ShowSortIndicator(static_cast<int>(column), ascending != 0); });
+}
+
+WXK_FUNCTION(void) wxk_ListCtrl_RemoveSortIndicator(wxk_Window* self) noexcept {
+	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->RemoveSortIndicator(); });
+}
+
+WXK_FUNCTION(int32_t) wxk_ListCtrl_GetSortIndicator(wxk_Window* self) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListCtrl*>(wxk::Unwrap(self))->GetSortIndicator()); });
+}
+
+WXK_FUNCTION(uint8_t) wxk_ListCtrl_GetUpdatedAscendingSortIndicator(wxk_Window* self, int32_t column) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->GetUpdatedAscendingSortIndicator(static_cast<int>(column))) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_ListCtrl_IsAscendingSortIndicator(wxk_Window* self) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->IsAscendingSortIndicator()) ? 1 : 0; });
+}
+
 WXK_FUNCTION(int32_t) wxk_ListCtrl_AppendColumn(wxk_Window* self, const char16_t* heading, size_t headingLength, int32_t alignment, int32_t width) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListCtrl*>(wxk::Unwrap(self))->AppendColumn(wxk::FromUtf16(heading, headingLength), static_cast<wxListColumnFormat>(alignment), static_cast<int>(width))); });
 }
@@ -347,18 +367,6 @@ WXK_FUNCTION(void) wxk_ListCtrl_ExtendRulesAndAlternateColour(wxk_Window* self, 
 	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->ExtendRulesAndAlternateColour(extend != 0); });
 }
 
-WXK_FUNCTION(void) wxk_ListCtrl_ShowSortIndicator(wxk_Window* self, int32_t column, uint8_t ascending) noexcept {
-	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->ShowSortIndicator(static_cast<int>(column), ascending != 0); });
-}
-
-WXK_FUNCTION(void) wxk_ListCtrl_RemoveSortIndicator(wxk_Window* self) noexcept {
-	wxk::Guard([&] { static_cast<wxListCtrl*>(wxk::Unwrap(self))->RemoveSortIndicator(); });
-}
-
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_GetUpdatedAscendingSortIndicator(wxk_Window* self, int32_t column) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->GetUpdatedAscendingSortIndicator(static_cast<int>(column))) ? 1 : 0; });
-}
-
 WXK_FUNCTION(uint8_t) wxk_ListCtrl_InReportView(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->InReportView()) ? 1 : 0; });
 }
@@ -433,14 +441,6 @@ WXK_FUNCTION(uint8_t) wxk_ListCtrl_IsEmpty(wxk_Window* self) noexcept {
 
 WXK_FUNCTION(uint8_t) wxk_ListCtrl_IsVirtual(wxk_Window* self) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->IsVirtual()) ? 1 : 0; });
-}
-
-WXK_FUNCTION(int32_t) wxk_ListCtrl_GetSortIndicator(wxk_Window* self) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListCtrl*>(wxk::Unwrap(self))->GetSortIndicator()); });
-}
-
-WXK_FUNCTION(uint8_t) wxk_ListCtrl_IsAscendingSortIndicator(wxk_Window* self) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListCtrl*>(wxk::Unwrap(self))->IsAscendingSortIndicator()) ? 1 : 0; });
 }
 
 WXK_FUNCTION(void) wxk_ListCtrl_SetDirectors(wxk_String* (*onGetItemText)(wxk_Window* self, void* userdata, int32_t item, int32_t column), int32_t (*onGetItemImage)(wxk_Window* self, void* userdata, int32_t item), int32_t (*onGetItemColumnImage)(wxk_Window* self, void* userdata, int32_t item, int32_t column), uint8_t (*onGetItemIsChecked)(wxk_Window* self, void* userdata, int32_t item)) noexcept {

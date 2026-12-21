@@ -69,6 +69,17 @@ public class StyledTextTests {
 	});
 
 	[Fact]
+	public Task GivesTheCharacterTyped() => Gui.WithFrame(frame => {
+		StyledTextCtrl editor = new(frame);
+		List<string> typed = [];
+		editor.CharAdded += (_, e) => typed.Add(e.Character.ToString());
+		editor.AddText("ab");
+		Assert.Empty(typed);
+		editor.NewLine();
+		Assert.Equal("\n", typed[^1]);
+	});
+
+	[Fact]
 	public Task HighlightsWithALexer() => Gui.WithFrame(frame => {
 		StyledTextCtrl editor = new(frame);
 		editor.Lexer = StyledTextLexer.Python;
@@ -106,6 +117,8 @@ public class StyledTextTests {
 		Assert.Equal(8..11, editor.FindText(1, editor.LastPosition, "one", StyledTextFindFlags.WholeWord));
 		Assert.Equal(4..7, editor.FindText(0, editor.LastPosition, "t[a-z]+", StyledTextFindFlags.Regex));
 		Assert.Null(editor.FindText(0, editor.LastPosition, "four"));
+		editor.AutoCompSeparator = ',';
+		Assert.Equal(',', editor.AutoCompSeparator);
 		editor.MarkerDefine(1, StyledTextMarkerSymbol.Arrow);
 		Assert.Equal(StyledTextMarkerSymbol.Arrow, editor.GetMarkerSymbolDefined(1));
 		editor.CmdKeyAssign((StyledTextKey)'Q', StyledTextKeyModifiers.Control, StyledTextCommand.LineDelete);

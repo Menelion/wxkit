@@ -9,6 +9,12 @@ public unsafe partial class UpdateUIEventArgs : CommandEventArgs {
 	internal UpdateUIEventArgs(WxkEvent* native) : base(native) {
 	}
 
+	/// <summary>Return the state a wxCheckBox with wxCHK_3STATE should display.</summary>
+	public CheckBoxState CheckState {
+		get => (CheckBoxState)WxKitNative.UpdateUIEventGet3StateValue(Handle);
+		set => WxKitNative.UpdateUIEventSet3StateValue(Handle, (int)value);
+	}
+
 	/// <summary>Returns true if the UI element can be checked.</summary>
 	public bool IsCheckable => WxKitNative.UpdateUIEventIsCheckable(Handle) != 0;
 
@@ -66,12 +72,6 @@ public unsafe partial class UpdateUIEventArgs : CommandEventArgs {
 				WxKitNative.UpdateUIEventSetText(Handle, valueText, NativeString.Length(value));
 			}
 		}
-	}
-
-	/// <summary>Return the state a wxCheckBox with wxCHK_3STATE should display.</summary>
-	public CheckBoxState ThreeStateValue {
-		get => (CheckBoxState)WxKitNative.UpdateUIEventGet3StateValue(Handle);
-		set => WxKitNative.UpdateUIEventSet3StateValue(Handle, (int)value);
 	}
 
 	/// <summary>Returns the current interval between updates in milliseconds.</summary>

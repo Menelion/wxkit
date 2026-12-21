@@ -127,7 +127,7 @@ internal static class Controls {
 			.ParameterName("ShowMessageFor", "msg", "message")
 			.ParameterName("ShowMessageFor", "flags", "icon")
 			.ParameterEnum("ShowMessageFor", "flags", "MessageIcon")
-			.Internal("ShowMessageFor"));
+			.Internal("ShowMessageFor", "ShowCloseButton"));
 		tweaks.Enum("wxInfoBar::ShowButton", "InfoBarCloseButton");
 		tweaks.Class("wxStaticBox").GuardOverload("defined(wxHAS_WINDOW_LABEL_IN_STATIC_BOX)", "wxStaticBox", "label", "wxWindow *");
 		tweaks.Class("wxValidator", validator => validator.Owned().NoConstructors().Ignore("SetWindow", "Clone"));

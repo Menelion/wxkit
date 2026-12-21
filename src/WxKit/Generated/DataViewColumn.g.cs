@@ -48,12 +48,6 @@ public unsafe partial class DataViewColumn {
 	/// <summary>Returns true if the column is currently used for sorting.</summary>
 	public bool IsSortKey => WxKitNative.DataViewColumnIsSortKey(Native) != 0;
 
-	/// <summary>Returns true, if the sort order is ascending.</summary>
-	public bool IsSortOrderAscending {
-		get => WxKitNative.DataViewColumnIsSortOrderAscending(Native) != 0;
-		set => WxKitNative.DataViewColumnSetSortOrder(Native, value ? (byte)1 : (byte)0);
-	}
-
 	/// <summary>Returns true if the column can be clicked by user to sort the control contents by the field in this column.</summary>
 	public bool IsSortable {
 		get => WxKitNative.DataViewColumnIsSortable(Native) != 0;

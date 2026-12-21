@@ -1,3 +1,5 @@
+using System.ComponentModel;
+
 namespace WxKit.Tests;
 
 public class ListTests {
@@ -151,6 +153,21 @@ public class ListTests {
 		tree.SetItemImage(novel, null);
 		Assert.Null(tree.GetItemImage(novel));
 		Assert.Throws<ArgumentNullException>(() => tree.SetImages([folder, null!]));
+	});
+
+	[Fact]
+	public Task ShowsWhatAListIsSortedBy() => Gui.WithFrame(frame => {
+		ListCtrl list = new(frame, style: ListCtrlStyle.Report);
+		list.AppendColumn("Name");
+		list.AppendColumn("Size");
+		Assert.Null(list.SortIndicator);
+		Assert.Equal(ListSortDirection.Ascending, list.GetNextSortDirection(1));
+		list.SortIndicator = new ListSortIndicator(1);
+		Assert.Equal(new ListSortIndicator(1, ListSortDirection.Ascending), list.SortIndicator);
+		Assert.Equal(ListSortDirection.Descending, list.GetNextSortDirection(1));
+		Assert.Throws<ArgumentOutOfRangeException>(() => list.SortIndicator = new ListSortIndicator(2));
+		list.SortIndicator = null;
+		Assert.Null(list.SortIndicator);
 	});
 
 	[Fact]

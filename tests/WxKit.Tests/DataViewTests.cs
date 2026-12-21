@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.Runtime.Versioning;
 
 namespace WxKit.Tests;
@@ -167,11 +168,11 @@ public class DataViewTests {
 		List<string> names = ["Zebra", "", "apple", "Mango"];
 		Names model = new(names, blanksLast: true);
 		(DataViewCtrl view, DataViewColumn column) = SortableView(frame, model);
-		column.IsSortOrderAscending = true;
+		column.SortDirection = ListSortDirection.Ascending;
 		model.Resort();
 		await Gui.WaitUntil(() => model.Compared > 0, Gui.Timeout);
 		Assert.Equal(["apple", "Mango", "Zebra", ""], Shown(view, model, names));
-		column.IsSortOrderAscending = false;
+		column.SortDirection = ListSortDirection.Descending;
 		model.Resort();
 		await Gui.WaitUntil(() => Shown(view, model, names)[0] == "Zebra", Gui.Timeout);
 		Assert.Equal(["Zebra", "Mango", "apple", ""], Shown(view, model, names));
@@ -182,7 +183,7 @@ public class DataViewTests {
 		List<string> names = ["Zebra", "", "apple", "Mango"];
 		Names model = new(names, blanksLast: false);
 		(DataViewCtrl view, DataViewColumn column) = SortableView(frame, model);
-		column.IsSortOrderAscending = true;
+		column.SortDirection = ListSortDirection.Ascending;
 		model.Resort();
 		await Gui.WaitUntil(() => model.Compared > 0, Gui.Timeout);
 		Assert.Equal(["", "Mango", "Zebra", "apple"], Shown(view, model, names));
@@ -193,7 +194,7 @@ public class DataViewTests {
 		string[] rows = ["Zebra", "", "apple", "Mango"];
 		Rows model = new(rows);
 		(DataViewCtrl view, DataViewColumn column) = SortableView(frame, model);
-		column.IsSortOrderAscending = false;
+		column.SortDirection = ListSortDirection.Descending;
 		model.Resort();
 		await Task.Delay(100);
 		Assert.Same(column, view.SortingColumn);

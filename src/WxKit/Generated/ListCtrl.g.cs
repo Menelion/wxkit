@@ -44,9 +44,6 @@ public unsafe partial class ListCtrl : Control {
 		set => WxKitNative.ListCtrlEnableCheckBoxes(Native, value ? (byte)1 : (byte)0);
 	}
 
-	/// <summary>Returns true if the sort indicator direction is ascending, false when the direction is descending.</summary>
-	public bool IsAscendingSortIndicator => WxKitNative.ListCtrlIsAscendingSortIndicator(Native) != 0;
-
 	/// <summary>Returns true if the control doesn't currently contain any items.</summary>
 	public bool IsEmpty => WxKitNative.ListCtrlIsEmpty(Native) != 0;
 
@@ -67,9 +64,6 @@ public unsafe partial class ListCtrl : Control {
 
 	/// <summary>Returns the number of selected items in the list control.</summary>
 	public int SelectedItemCount => WxKitNative.ListCtrlGetSelectedItemCount(Native);
-
-	/// <summary>Returns the column that shows the sort indicator.</summary>
-	public int SortIndicator => WxKitNative.ListCtrlGetSortIndicator(Native);
 
 	/// <summary>Gets the text colour of the list control.</summary>
 	public Color? TextColor {
@@ -327,9 +321,6 @@ public unsafe partial class ListCtrl : Control {
 	/// <summary>Returns the rectangle representing the size and position, in physical coordinates, of the given subitem, i.e. the part of the row item in the column subItem.</summary>
 	public Rect? GetSubItemRect(int item, int subItem, ListRect code = ListRect.Bounds) => WxKitNative.ListCtrlGetSubItemRect(Native, item, subItem, (int)code) is { Width: not int.MinValue } and Rect found ? found : null;
 
-	/// <summary>Returns the new value to use for sort indicator after clicking a column.</summary>
-	public bool GetUpdatedAscendingSortIndicator(int column) => WxKitNative.ListCtrlGetUpdatedAscendingSortIndicator(Native, column) != 0;
-
 	/// <summary>For report view mode (only), inserts a column.</summary>
 	public int InsertColumn(int column, ListItem info) {
 		ArgumentNullException.ThrowIfNull(info);
@@ -380,9 +371,6 @@ public unsafe partial class ListCtrl : Control {
 
 	/// <summary>Redraws the items between itemFrom and itemTo.</summary>
 	public void RefreshItems(int itemFrom, int itemTo) => WxKitNative.ListCtrlRefreshItems(Native, itemFrom, itemTo);
-
-	/// <summary>Remove the sort indicator from the column being used as sort key.</summary>
-	public void RemoveSortIndicator() => WxKitNative.ListCtrlRemoveSortIndicator(Native);
 
 	/// <summary>Scrolls the list control.</summary>
 	public void ScrollList(int dx, int dy) => WxKitNative.ListCtrlScrollList(Native, dx, dy);
@@ -469,9 +457,6 @@ public unsafe partial class ListCtrl : Control {
 			WxKitNative.ListCtrlSetSmallImages(Native, (WxkObject**)imagesPointer, (nuint)imagesNative.Handles.Length);
 		}
 	}
-
-	/// <summary>Show the sort indicator of a specific column in a specific direction.</summary>
-	public void ShowSortIndicator(int column, bool ascending = true) => WxKitNative.ListCtrlShowSortIndicator(Native, column, ascending ? (byte)1 : (byte)0);
 
 	/// <summary>Override this function in the derived class for a control with wxLC_VIRTUAL and wxLC_REPORT styles in order to specify the image index for the given line and column.</summary>
 	protected virtual int? OnGetItemColumnImage(int item, int column) => WxKitNative.ListCtrlBaseOnGetItemColumnImage(Native, item, column) is >= 0 and int found ? found : null;

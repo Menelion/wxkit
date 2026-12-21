@@ -32,6 +32,13 @@ public class StaticTests {
 	});
 
 	[Fact]
+	public Task GivesTheSystemsTimes() => Gui.Run(() => {
+		Assert.True(SystemSettings.DoubleClickTime is null || SystemSettings.DoubleClickTime > TimeSpan.Zero);
+		Assert.True(SystemSettings.CaretBlinkTime is null || SystemSettings.CaretBlinkTime >= TimeSpan.Zero);
+		if (OperatingSystem.IsWindows()) Assert.NotNull(SystemSettings.DoubleClickTime);
+	});
+
+	[Fact]
 	public Task GivesStandardArt() => Gui.Run(() => {
 		Assert.Equal(ArtId.Information, ArtProvider.GetMessageBoxIconId(MessageIcon.Information));
 		using Bitmap? information = ArtProvider.GetBitmap(ArtId.Information, ArtClient.MessageBox);

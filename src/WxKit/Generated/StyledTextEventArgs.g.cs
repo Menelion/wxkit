@@ -30,9 +30,6 @@ public unsafe partial class StyledTextEventArgs : CommandEventArgs {
 	/// <summary>Returns previous fold level for the line.</summary>
 	public int FoldLevelPrevious => WxKitNative.StyledTextEventGetFoldLevelPrev(Handle);
 
-	/// <summary>Returns the key code of the key that generated this event.</summary>
-	public int Key => WxKitNative.StyledTextEventGetKey(Handle);
-
 	/// <summary>Returns the length (number of characters) of this event.</summary>
 	public int Length => WxKitNative.StyledTextEventGetLength(Handle);
 

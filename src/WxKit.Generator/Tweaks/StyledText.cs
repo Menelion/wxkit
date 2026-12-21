@@ -199,7 +199,9 @@ internal static class StyledText {
 			.Property("SelectionCount", "GetSelections")
 			.Property("IsSelectionEmpty", "GetSelectionEmpty")
 			.Property("IsOvertype", "GetOvertype", "SetOvertype");
-		tweaks.Class("wxStyledTextEvent").Ignore("GetMessage", "GetWParam", "GetLParam").Internal("GetX", "GetY");
+		tweaks.Class("wxStyledTextEvent").Ignore("GetMessage", "GetWParam", "GetLParam").Internal("GetX", "GetY", "GetKey");
+		foreach (string separator in (string[])["AutoCompSetSeparator", "AutoCompSetTypeSeparator"]) control.ParameterEnum(separator, "separatorCharacter", "char").ParameterEnum(separator.Replace("Set", "Get", StringComparison.Ordinal), "return", "char");
+		control.ParameterEnum("SetControlCharSymbol", "symbol", "char").ParameterEnum("GetControlCharSymbol", "return", "char");
 		tweaks.Class("wxStyledTextEvent").ParameterEnum("GetModificationType", "return", "StyledTextModificationFlags").ParameterEnum("GetUpdated", "return", "StyledTextUpdateFlags").ParameterEnum("GetListCompletionMethod", "return", "StyledTextCompletionMethod");
 	}
 }

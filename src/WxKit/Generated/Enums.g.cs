@@ -521,7 +521,7 @@ public enum CheckBoxState {
 	/// <summary>Wraps wxCHK_CHECKED.</summary>
 	Checked = 1,
 	/// <summary>3-state checkbox only. Wraps wxCHK_UNDETERMINED.</summary>
-	Undetermined = 2,
+	Indeterminate = 2,
 }
 
 /// <summary>Wraps wxCompositionMode.</summary>
@@ -3901,13 +3901,13 @@ public enum SystemMetric {
 	/// <summary>Non-zero if the meanings of the left and right mouse buttons are swapped; zero otherwise. Wraps wxSYS_SWAP_BUTTONS.</summary>
 	SwapButtons = 37,
 	/// <summary>Maximal time, in milliseconds, which may pass between subsequent clicks for a double click to be generated. Wraps wxSYS_DCLICK_MSEC.</summary>
-	DoubleClickMsec = 38,
+	DoubleClickTime = 38,
 	/// <summary>Time, in milliseconds, for how long a blinking caret should stay visible during a single blink cycle before it disappears. Wraps wxSYS_CARET_ON_MSEC.</summary>
-	CaretOnMsec = 39,
+	CaretOnTime = 39,
 	/// <summary>Time, in milliseconds, for how long a blinking caret should stay invisible during a single blink cycle before it reappears. Wraps wxSYS_CARET_OFF_MSEC.</summary>
-	CaretOffMsec = 40,
+	CaretOffTime = 40,
 	/// <summary>Time, in milliseconds, for how long a caret should blink after a user interaction. Wraps wxSYS_CARET_TIMEOUT_MSEC.</summary>
-	CaretTimeoutMsec = 41,
+	CaretTimeout = 41,
 }
 
 /// <summary>Wraps wxSystemScreenType.</summary>

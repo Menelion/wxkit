@@ -725,7 +725,7 @@ enum WxKit.ChangedSystemMetric : int
     Other = 0
 class WxKit.CheckBox : Control
     CheckBox(Window parent, string label, int id = -1, Point? position = null, Size? size = null, CheckBoxStyle style = CheckBoxStyle.None)
-    CheckBoxState ThreeStateValue { get; set; }
+    CheckBoxState CheckState { get; set; }
     CheckBoxStyle Style { get; set; }
     bool IsChecked { get; set; }
     bool IsThirdStateAllowedForUser { get; }
@@ -733,8 +733,8 @@ class WxKit.CheckBox : Control
     event EventHandler<CommandEventArgs>? CheckedChanged
 enum WxKit.CheckBoxState : int
     Checked = 1
+    Indeterminate = 2
     Unchecked = 0
-    Undetermined = 2
 [Flags] enum WxKit.CheckBoxStyle : long
     AlignRight = 512
     AllowThirdStateForUser = 8192
@@ -1232,13 +1232,13 @@ sealed class WxKit.DataViewColumn
     Bitmap? Bitmap { get; set; }
     DataViewColumnFlags Flags { get; set; }
     DataViewCtrl? Owner { get; }
+    ListSortDirection SortDirection { get; set; }
     bool IsDisposed { get; }
     bool IsHidden { get; set; }
     bool IsReorderable { get; set; }
     bool IsResizable { get; set; }
     bool IsShown { get; }
     bool IsSortKey { get; }
-    bool IsSortOrderAscending { get; set; }
     bool IsSortable { get; set; }
     int MinWidth { get; set; }
     int ModelColumn { get; }
@@ -2990,6 +2990,7 @@ enum WxKit.ImageResizeQuality : int
 class WxKit.InfoBar : Control
     IReadOnlyList<int> ButtonIds { get; }
     InfoBar(Window parent, int id = -1, WindowStyle style = WindowStyle.None)
+    InfoBarCloseButton CloseButton { get; set; }
     ShowEffect HideEffect { get; set; }
     ShowEffect ShowEffect { get; set; }
     TimeSpan EffectDuration { get; set; }
@@ -3000,7 +3001,6 @@ class WxKit.InfoBar : Control
     void RemoveAllButtons()
     void RemoveButton(int buttonId)
     void ShowCheckBox(string checkBoxText, bool isChecked)
-    void ShowCloseButton(InfoBarCloseButton show)
     void ShowMessage(string message, MessageIcon icon = MessageIcon.Information)
     void ShowMessageFor(string message, TimeSpan? timeout = null, MessageIcon icon = MessageIcon.Information)
 enum WxKit.InfoBarCloseButton : int
@@ -3386,6 +3386,8 @@ class WxKit.ListCtrl : Control
     ListCtrlStyle Style { get; set; }
     ListItem? GetItem(int item, int column = 0)
     ListItemState GetItemState(int item, ListItemState stateMask)
+    ListSortDirection GetNextSortDirection(int column)
+    ListSortIndicator? SortIndicator { get; set; }
     Rect ViewRect { get; }
     Rect? GetItemRect(int item, ListRect code = ListRect.Bounds)
     Rect? GetSubItemRect(int item, int subItem, ListRect code = ListRect.Bounds)
@@ -3393,9 +3395,7 @@ class WxKit.ListCtrl : Control
     TextCtrl? EditControl { get; }
     TextCtrl? EditLabel(int item)
     bool EndEditLabel(bool cancel)
-    bool GetUpdatedAscendingSortIndicator(int column)
     bool HasCheckBoxes { get; set; }
-    bool IsAscendingSortIndicator { get; }
     bool IsEmpty { get; }
     bool IsInReportView { get; }
     bool IsItemChecked(int item)
@@ -3440,7 +3440,6 @@ class WxKit.ListCtrl : Control
     int InsertItem(int index, string label, int imageIndex)
     int ItemCount { get; set; }
     int SelectedItemCount { get; }
-    int SortIndicator { get; }
     int TopItem { get; }
     long GetItemData(int item)
     protected virtual bool OnGetItemIsChecked(int item)
@@ -3461,7 +3460,6 @@ class WxKit.ListCtrl : Control
     void ExtendRulesAndAlternateColor(bool extend = true)
     void RefreshItem(int item)
     void RefreshItems(int itemFrom, int itemTo)
-    void RemoveSortIndicator()
     void ScrollList(int dx, int dy)
     void SetColumn(int column, ListItem item)
     void SetColumnWidth(int column, int width)
@@ -3479,7 +3477,6 @@ class WxKit.ListCtrl : Control
     void SetNormalImages(IEnumerable<Bitmap> images)
     void SetSingleStyle(ListCtrlStyle style, bool add = true)
     void SetSmallImages(IEnumerable<Bitmap> images)
-    void ShowSortIndicator(int column, bool ascending = true)
 [Flags] enum WxKit.ListCtrlStyle : long
     AlignLeft = 128
     AlignTop = 64
@@ -3568,6 +3565,17 @@ enum WxKit.ListRect : int
     Bounds = 0
     Icon = 1
     Label = 2
+readonly record struct WxKit.ListSortIndicator : IEquatable<ListSortIndicator>
+    ListSortDirection Direction { get; init; }
+    ListSortIndicator(int Column, ListSortDirection Direction = ListSortDirection.Ascending)
+    bool Equals(ListSortIndicator other)
+    int Column { get; init; }
+    override bool Equals(object obj)
+    override int GetHashCode()
+    override string ToString()
+    static bool op_Equality(ListSortIndicator left, ListSortIndicator right)
+    static bool op_Inequality(ListSortIndicator left, ListSortIndicator right)
+    void Deconstruct(out int Column, out ListSortDirection Direction)
 class WxKit.ListView : ListCtrl
     ListView(Window parent, int id = -1, Point? position = null, Size? size = null, ListCtrlStyle style = ListCtrlStyle.Report)
     bool IsSelected(int index)
@@ -7930,6 +7938,9 @@ class WxKit.StyledTextCtrl : Control
     bool ViewEol { get; set; }
     byte[] AnnotationGetStyles(int line)
     byte[] MarginGetStyles(int line)
+    char AutoCompSeparator { get; set; }
+    char AutoCompTypeSeparator { get; set; }
+    char ControlCharSymbol { get; set; }
     double StyleGetSizeFractional(int style)
     event EventHandler<StyledTextEventArgs>? AutoCompleteCanceled
     event EventHandler<StyledTextEventArgs>? AutoCompleteCharDeleted
@@ -7976,8 +7987,6 @@ class WxKit.StyledTextCtrl : Control
     int AutoCompMaxHeight { get; set; }
     int AutoCompMaxWidth { get; set; }
     int AutoCompPositionStart()
-    int AutoCompSeparator { get; set; }
-    int AutoCompTypeSeparator { get; set; }
     int BraceMatch(int position, int maxReStyle = 0)
     int BraceMatchNext(int position, int startPosition)
     int CallTipPositionAtStart { get; set; }
@@ -7990,7 +7999,6 @@ class WxKit.StyledTextCtrl : Control
     int CharacterCategoryOptimization { get; set; }
     int CodePage { get; set; }
     int ContractedFoldNext(int lineStart)
-    int ControlCharSymbol { get; set; }
     int CountCharacters(Range range)
     int CountCodeUnits(Range range)
     int CurrentLine { get; }
@@ -8462,13 +8470,13 @@ class WxKit.StyledTextEventArgs : CommandEventArgs
     DragResult DragResult { get; set; }
     KeyModifiers Modifiers { get; }
     Point MousePosition { get; }
+    Rune Character { get; }
     StyledTextCompletionMethod ListCompletionMethod { get; }
     StyledTextModificationFlags ModificationType { get; }
     StyledTextUpdateFlags Updated { get; }
     int AnnotationsLinesAdded { get; }
     int FoldLevelNow { get; }
     int FoldLevelPrevious { get; }
-    int Key { get; }
     int Length { get; }
     int Line { get; }
     int LinesAdded { get; }
@@ -8948,11 +8956,11 @@ enum WxKit.SystemMetric : int
     BorderX = 2
     BorderY = 3
     CaptionY = 32
-    CaretOffMsec = 40
-    CaretOnMsec = 39
-    CaretTimeoutMsec = 41
+    CaretOffTime = 40
+    CaretOnTime = 39
+    CaretTimeout = 41
     CursorSize = 5
-    DoubleClickMsec = 38
+    DoubleClickTime = 38
     DoubleClickX = 6
     DoubleClickY = 7
     DragX = 8
@@ -8999,6 +9007,8 @@ static class WxKit.SystemSettings
     static Font? GetFont(SystemFont index)
     static SystemAppearance Appearance { get; }
     static SystemScreenType ScreenType { get; }
+    static TimeSpan? CaretBlinkTime { get; }
+    static TimeSpan? DoubleClickTime { get; }
     static bool ExceedsDragThreshold(Point origin, Point current, Window? window = null)
     static bool HasFeature(SystemFeature index)
     static int? GetMetric(SystemMetric index, Window? window = null)
@@ -9730,7 +9740,7 @@ static class WxKit.UILocale
     static bool UseDefault()
     static string CurrentName { get; }
 class WxKit.UpdateUIEventArgs : CommandEventArgs
-    CheckBoxState ThreeStateValue { get; set; }
+    CheckBoxState CheckState { get; set; }
     bool IsCheckable { get; }
     bool IsChecked { get; set; }
     bool IsCheckedSet { get; }

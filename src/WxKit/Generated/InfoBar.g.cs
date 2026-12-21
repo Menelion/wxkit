@@ -50,9 +50,6 @@ public unsafe partial class InfoBar : Control {
 		}
 	}
 
-	/// <summary>Choose when the default "Close" button is shown.</summary>
-	public void ShowCloseButton(InfoBarCloseButton show) => WxKitNative.InfoBarShowCloseButton(Native, (int)show);
-
 	/// <summary>Show a message in the bar.</summary>
 	public void ShowMessage(string message, MessageIcon icon = MessageIcon.Information) {
 		ArgumentNullException.ThrowIfNull(message);

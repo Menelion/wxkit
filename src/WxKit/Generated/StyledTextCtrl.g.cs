@@ -137,15 +137,15 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Retrieve the auto-completion list separator character.</summary>
-	public int AutoCompSeparator {
-		get => WxKitNative.StyledTextCtrlAutoCompGetSeparator(Native);
-		set => WxKitNative.StyledTextCtrlAutoCompSetSeparator(Native, value);
+	public char AutoCompSeparator {
+		get => (char)WxKitNative.StyledTextCtrlAutoCompGetSeparator(Native);
+		set => WxKitNative.StyledTextCtrlAutoCompSetSeparator(Native, (int)value);
 	}
 
 	/// <summary>Retrieve the auto-completion list type-separator character.</summary>
-	public int AutoCompTypeSeparator {
-		get => WxKitNative.StyledTextCtrlAutoCompGetTypeSeparator(Native);
-		set => WxKitNative.StyledTextCtrlAutoCompSetTypeSeparator(Native, value);
+	public char AutoCompTypeSeparator {
+		get => (char)WxKitNative.StyledTextCtrlAutoCompGetTypeSeparator(Native);
+		set => WxKitNative.StyledTextCtrlAutoCompSetTypeSeparator(Native, (int)value);
 	}
 
 	/// <summary>Get automatic folding behaviours.</summary>
@@ -272,9 +272,9 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Get the way control characters are displayed.</summary>
-	public int ControlCharSymbol {
-		get => WxKitNative.StyledTextCtrlGetControlCharSymbol(Native);
-		set => WxKitNative.StyledTextCtrlSetControlCharSymbol(Native, value);
+	public char ControlCharSymbol {
+		get => (char)WxKitNative.StyledTextCtrlGetControlCharSymbol(Native);
+		set => WxKitNative.StyledTextCtrlSetControlCharSymbol(Native, (int)value);
 	}
 
 	/// <summary>Returns the line number of the line with the caret.</summary>

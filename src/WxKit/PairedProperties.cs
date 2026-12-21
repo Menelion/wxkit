@@ -22,6 +22,15 @@ public unsafe partial class BookCtrlBase {
 }
 
 public unsafe partial class InfoBar {
+	/// <summary>When the bar has a Close button of its own, which <see cref="InfoBarCloseButton.Auto"/>, the default, gives it while it has no other buttons. Wraps ShowCloseButton.</summary>
+	public InfoBarCloseButton CloseButton {
+		get;
+		set {
+			WxKitNative.InfoBarShowCloseButton(Native, (int)value);
+			field = value;
+		}
+	} = InfoBarCloseButton.Auto;
+
 	/// <summary>The effect the info bar shows with. Wraps GetShowEffect and SetShowHideEffects.</summary>
 	public ShowEffect ShowEffect {
 		get => (ShowEffect)WxKitNative.InfoBarGetShowEffect(Native);

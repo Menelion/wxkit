@@ -13,6 +13,12 @@ public unsafe partial class CheckBox : Control {
 	internal CheckBox(WxkWindow* native) : base(native) {
 	}
 
+	/// <summary>Gets the state of a 3-state checkbox.</summary>
+	public CheckBoxState CheckState {
+		get => (CheckBoxState)WxKitNative.CheckBoxGet3StateValue(Native);
+		set => WxKitNative.CheckBoxSet3StateValue(Native, (int)value);
+	}
+
 	/// <summary>Gets the state of a 2-state checkbox.</summary>
 	public bool IsChecked {
 		get => WxKitNative.CheckBoxGetValue(Native) != 0;
@@ -24,12 +30,6 @@ public unsafe partial class CheckBox : Control {
 
 	/// <summary>Returns whether or not the checkbox is a 3-state checkbox.</summary>
 	public bool IsThreeState => WxKitNative.CheckBoxIs3State(Native) != 0;
-
-	/// <summary>Gets the state of a 3-state checkbox.</summary>
-	public CheckBoxState ThreeStateValue {
-		get => (CheckBoxState)WxKitNative.CheckBoxGet3StateValue(Native);
-		set => WxKitNative.CheckBoxSet3StateValue(Native, (int)value);
-	}
 
 	/// <summary>The window's styles. Some only take effect when the window is made, and some need <see cref="Window.Refresh"/> to show.</summary>
 	public new CheckBoxStyle Style {

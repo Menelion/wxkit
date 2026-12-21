@@ -122,7 +122,8 @@ public class MoreControlTests {
 			HideEffect = ShowEffect.None,
 		};
 		bar.AddButton(StandardId.Undo, "&Undo");
-		bar.ShowCloseButton(InfoBarCloseButton.Yes);
+		bar.CloseButton = InfoBarCloseButton.Yes;
+		Assert.Equal(InfoBarCloseButton.Yes, bar.CloseButton);
 		bar.ShowMessageFor("Saved.", TimeSpan.FromMilliseconds(100));
 		Assert.True(bar.IsShown);
 		await Gui.WaitUntil(() => !bar.IsShown);

@@ -16,19 +16,19 @@ WXK_FUNCTION(void) wxk_CheckBox_SetValue(wxk_Window* self, uint8_t state) noexce
 	wxk::Guard([&] { static_cast<wxCheckBox*>(wxk::Unwrap(self))->SetValue(state != 0); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_CheckBox_Is3State(wxk_Window* self) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxCheckBox*>(wxk::Unwrap(self))->Is3State()) ? 1 : 0; });
-}
-
-WXK_FUNCTION(uint8_t) wxk_CheckBox_Is3rdStateAllowedForUser(wxk_Window* self) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxCheckBox*>(wxk::Unwrap(self))->Is3rdStateAllowedForUser()) ? 1 : 0; });
-}
-
 WXK_FUNCTION(int32_t) wxk_CheckBox_Get3StateValue(wxk_Window* self) noexcept {
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxCheckBox*>(wxk::Unwrap(self))->Get3StateValue()); });
 }
 
 WXK_FUNCTION(void) wxk_CheckBox_Set3StateValue(wxk_Window* self, int32_t state) noexcept {
 	wxk::Guard([&] { static_cast<wxCheckBox*>(wxk::Unwrap(self))->Set3StateValue(static_cast<wxCheckBoxState>(state)); });
+}
+
+WXK_FUNCTION(uint8_t) wxk_CheckBox_Is3State(wxk_Window* self) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxCheckBox*>(wxk::Unwrap(self))->Is3State()) ? 1 : 0; });
+}
+
+WXK_FUNCTION(uint8_t) wxk_CheckBox_Is3rdStateAllowedForUser(wxk_Window* self) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxCheckBox*>(wxk::Unwrap(self))->Is3rdStateAllowedForUser()) ? 1 : 0; });
 }
 
