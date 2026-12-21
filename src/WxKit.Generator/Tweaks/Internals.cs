@@ -169,7 +169,8 @@ internal static class Internals {
 		foreach (string member in (string[])["PushStatusText", "PopStatusText", "SetStatusText"]) tweaks.Class("wxFrame").ParameterName(member, "number", "field");
 		tweaks.Class("wxFrame").ParameterName("CreateStatusBar", "number", "fieldCount");
 		tweaks.Class("wxListView").ParameterName("Select", "on", "select");
-		foreach (string member in (string[])["AppendContainer", "InsertContainer", "PrependContainer"]) tweaks.Class("wxDataViewTreeCtrl").ParameterName(member, "expanded", "expandedIcon");
+		foreach (string member in (string[])["AppendContainer", "InsertContainer", "PrependContainer"]) tweaks.Class("wxDataViewTreeCtrl").ParameterName(member, "expanded", "expandedIcon").NullForNegative(member, "icon").NullForNegative(member, "expanded");
+		foreach (string member in (string[])["AppendItem", "InsertItem", "PrependItem"]) tweaks.Class("wxDataViewTreeCtrl").NullForNegative(member, "icon");
 		foreach (string member in (string[])["Show", "GetItemHelpText", "SetItemHelpText", "SetItemToolTip"]) tweaks.Class("wxRadioBox").ParameterName(member, "item", "index");
 		tweaks.Class("wxFileDialog").ParameterName("AddShortcut", "flags", "placement");
 		tweaks.EnumMember("FileDialogShortcut", "Default", 0, "Where the platform puts it, which is after the others", "0, which wxWidgets takes as wxFD_SHORTCUT_BOTTOM");

@@ -7,7 +7,7 @@ internal static class Controls {
 		// Spell checking needs gspell on Linux, which WxKit leaves out.
 		tweaks.Class("wxTextCtrl", text => text.Event("EVT_TEXT", "TextChanged").Ignore("EnableProofCheck", "GetProofCheckOptions").IgnoreEvent("EVT_TEXT_URL"));
 		tweaks.Enum("wxTextCtrlFileType", "TextFileType");
-		tweaks.Class("wxTextCtrl").Internal("LoadFile", "SaveFile").ParameterEnum("LoadFile", "fileType", "wxTextCtrlFileType").ParameterEnum("SaveFile", "fileType", "wxTextCtrlFileType");
+		tweaks.Class("wxTextCtrl").Internal("LoadFile", "SaveFile", "PositionToCoords").ParameterEnum("LoadFile", "fileType", "wxTextCtrlFileType").ParameterEnum("SaveFile", "fileType", "wxTextCtrlFileType");
 		foreach (string entry in (string[])["wxTextCtrl", "wxComboBox", "wxSearchCtrl", "wxStyledTextCtrl"]) {
 			tweaks.Class(entry)
 				.Rename("SetSelection", "Select")
@@ -135,7 +135,7 @@ internal static class Controls {
 		tweaks.Class("wxTextValidator", validator => validator
 			.Owned()
 			.Ignore("Clone", "OnChar")
-			.Rename("IsValid", "GetError")
+			.Internal("IsValid")
 			.ParameterEnum("wxTextValidator", "style", "wxTextValidatorStyle")
 			.ParameterEnum("SetStyle", "style", "wxTextValidatorStyle")
 			.ParameterEnum("GetStyle", "return", "wxTextValidatorStyle"));

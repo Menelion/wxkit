@@ -398,10 +398,10 @@ public unsafe partial class ListCtrl : Control {
 	}
 
 	/// <summary>Sets an item string field at a particular column.</summary>
-	public void SetItem(int index, int column, string label, int image = -1) {
+	public void SetItem(int index, int column, string label, int? image = null) {
 		ArgumentNullException.ThrowIfNull(label);
 		fixed (char* labelText = label) {
-			WxKitNative.ListCtrlSetItemIntIntStringInt(Native, index, column, labelText, NativeString.Length(label), image);
+			WxKitNative.ListCtrlSetItemIntIntStringInt(Native, index, column, labelText, NativeString.Length(label), image ?? -1);
 		}
 	}
 
@@ -409,7 +409,7 @@ public unsafe partial class ListCtrl : Control {
 	public void SetItemBackgroundColor(int item, Color? color) => WxKitNative.ListCtrlSetItemBackgroundColour(Native, item, global::WxKit.Color.ToNative(color));
 
 	/// <summary>Sets the image associated with the item.</summary>
-	public void SetItemColumnImage(int item, int column, int image) => WxKitNative.ListCtrlSetItemColumnImage(Native, item, column, image);
+	public void SetItemColumnImage(int item, int column, int? image) => WxKitNative.ListCtrlSetItemColumnImage(Native, item, column, image ?? -1);
 
 	/// <summary>Associates application-defined data with this item.</summary>
 	public void SetItemData(int item, long data) => WxKitNative.ListCtrlSetItemData(Native, item, data);
@@ -421,7 +421,7 @@ public unsafe partial class ListCtrl : Control {
 	}
 
 	/// <summary>Sets the unselected and selected images associated with the item.</summary>
-	public void SetItemImage(int item, int image, int selectedImage = -1) => WxKitNative.ListCtrlSetItemImage(Native, item, image, selectedImage);
+	public void SetItemImage(int item, int? image, int? selectedImage = null) => WxKitNative.ListCtrlSetItemImage(Native, item, image ?? -1, selectedImage ?? -1);
 
 	/// <summary>Sets the position of the item, in icon or small icon view.</summary>
 	public void SetItemPosition(int item, Point position) {
@@ -484,10 +484,10 @@ public unsafe partial class ListCtrl : Control {
 	}
 
 	/// <summary>Override this function in the derived class for a control with wxLC_VIRTUAL and wxLC_REPORT styles in order to specify the image index for the given line and column.</summary>
-	protected virtual int OnGetItemColumnImage(int item, int column) => WxKitNative.ListCtrlBaseOnGetItemColumnImage(Native, item, column);
+	protected virtual int? OnGetItemColumnImage(int item, int column) => WxKitNative.ListCtrlBaseOnGetItemColumnImage(Native, item, column) is >= 0 and int found ? found : null;
 
 	/// <summary>This function must be overridden in the derived class for a control with wxLC_VIRTUAL style using images.</summary>
-	protected virtual int OnGetItemImage(int item) => WxKitNative.ListCtrlBaseOnGetItemImage(Native, item);
+	protected virtual int? OnGetItemImage(int item) => WxKitNative.ListCtrlBaseOnGetItemImage(Native, item) is >= 0 and int found ? found : null;
 
 	/// <summary>This function must be overridden in the derived class for a control with wxLC_VIRTUAL style that uses checkboxes.</summary>
 	protected virtual bool OnGetItemIsChecked(int item) => WxKitNative.ListCtrlBaseOnGetItemIsChecked(Native, item) != 0;
@@ -499,7 +499,7 @@ public unsafe partial class ListCtrl : Control {
 	private static int DirectorOnGetItemColumnImage(WxkWindow* self, void* userdata, int item, int column) {
 		try {
 			if (DirectorTarget.Find<ListCtrl>(userdata) is not ListCtrl owner) return WxKitNative.ListCtrlBaseOnGetItemColumnImage(self, item, column);
-			return owner.OnGetItemColumnImage(item, column);
+			return owner.OnGetItemColumnImage(item, column) ?? -1;
 		} catch (Exception error) {
 			Application.ReportException(error);
 			return default;
@@ -510,7 +510,7 @@ public unsafe partial class ListCtrl : Control {
 	private static int DirectorOnGetItemImage(WxkWindow* self, void* userdata, int item) {
 		try {
 			if (DirectorTarget.Find<ListCtrl>(userdata) is not ListCtrl owner) return WxKitNative.ListCtrlBaseOnGetItemImage(self, item);
-			return owner.OnGetItemImage(item);
+			return owner.OnGetItemImage(item) ?? -1;
 		} catch (Exception error) {
 			Application.ReportException(error);
 			return default;

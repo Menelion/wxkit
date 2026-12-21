@@ -47,9 +47,9 @@ public unsafe partial class ListItem : NativeObject {
 	}
 
 	/// <summary>Returns the zero-based index of the image associated with the item into the image list.</summary>
-	public int Image {
-		get => WxKitNative.ListItemGetImage(Native);
-		set => WxKitNative.ListItemSetImage(Native, value);
+	public int? Image {
+		get => WxKitNative.ListItemGetImage(Native) is >= 0 and int found ? found : null;
+		set => WxKitNative.ListItemSetImage(Native, value ?? -1);
 	}
 
 	/// <summary>Returns the zero-based item position.</summary>

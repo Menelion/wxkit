@@ -220,9 +220,6 @@ public unsafe partial class TextCtrl : Control {
 	/// <summary>Converts the given zero based column and line number to a position.</summary>
 	public int PositionFromColumnAndLine(int column, int line) => WxKitNative.TextCtrlXYToPosition(Native, column, line);
 
-	/// <summary>Converts given text position to client coordinates in pixels.</summary>
-	public Point PositionToCoords(int position) => WxKitNative.TextCtrlPositionToCoords(Native, position);
-
 	/// <summary>If there is a redo facility and the last operation can be redone, redoes the last operation.</summary>
 	public void Redo() => WxKitNative.TextCtrlRedo(Native);
 

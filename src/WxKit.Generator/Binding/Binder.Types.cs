@@ -26,9 +26,12 @@ internal sealed partial class Binder {
 		if (conversion == OutConversion.Long && owner.Tweak.HasIntIndexes) conversion = OutConversion.Index;
 		(string, string) key = (member, isReturn ? "return" : parameter ?? string.Empty);
 		if (conversion == NumberConversion.Int || conversion == NumberConversion.Index) conversion = owner.Tweak.CheckedIndexes.TryGetValue(key, out string? count) ? new CheckedIndexConversion((NumberConversion)conversion, count) : conversion;
+		if ((conversion == NumberConversion.Int || conversion == NumberConversion.Index) && (IsImageIndex(member, parameter) || owner.Tweak.NullWhenNegative.Contains(key))) conversion = new NullableIndexConversion((NumberConversion)conversion);
 		if (owner.Tweak.Uris.Contains(key)) return conversion == StringConversion.Instance ? UriConversion.Instance : throw new InvalidOperationException($"A tweak makes {owner.CppName}::{member}'s {key.Item2} a Uri, which isn't text.");
 		return conversion is not null && owner.Tweak.Milliseconds.Contains(key) ? new MillisecondsConversion(conversion, owner.Tweak.MillisecondsForever.TryGetValue(key, out int forever) ? forever : null) : conversion;
 	}
+
+	private static bool IsImageIndex(string member, string? parameter) => parameter is null ? ImageGetterPattern().IsMatch(member) : parameter is "image" or "imageId" or "selImage" or "selectedImage";
 
 	private Conversion? MapType(CppType type, BoundClass owner, string member, string? parameter, bool isReturn) {
 		if (type.Name == "wxToolBarBase") type = type with { Name = "wxToolBar" };
@@ -130,6 +133,11 @@ internal sealed partial class Binder {
 			isNull = true;
 			return true;
 		}
+		if (conversion is NullableIndexConversion && _constants.Evaluate(value) == -1) {
+			managed = "null";
+			isNull = true;
+			return true;
+		}
 		switch (conversion) {
 			case MillisecondsConversion when value == "0":
 				managed = "default";
@@ -203,6 +211,9 @@ internal sealed partial class Binder {
 		["wxString()"] = string.Empty,
 		["wxMessageBoxCaptionStr"] = "Message",
 	};
+
+	[GeneratedRegex("^(On)?Get\\w*Image$")]
+	private static partial Regex ImageGetterPattern();
 
 	[GeneratedRegex("^\".*\"$")]
 	private static partial Regex StringLiteralPattern();

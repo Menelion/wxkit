@@ -147,6 +147,9 @@ public class ListTests {
 		TreeItemId novel = tree.AppendItem(root, "A novel", image: 1);
 		Assert.Equal(0, tree.GetItemImage(root));
 		Assert.Equal(1, tree.GetItemImage(novel));
+		Assert.Null(tree.GetItemImage(tree.AppendItem(root, "A poem")));
+		tree.SetItemImage(novel, null);
+		Assert.Null(tree.GetItemImage(novel));
 		Assert.Throws<ArgumentNullException>(() => tree.SetImages([folder, null!]));
 	});
 

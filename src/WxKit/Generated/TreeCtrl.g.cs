@@ -186,18 +186,18 @@ public unsafe partial class TreeCtrl : Control {
 	}
 
 	/// <summary>Adds the root node to the tree, returning the new item.</summary>
-	public TreeItemId AddRoot(string text, int image = -1, int selectedImage = -1, object? data = null) {
+	public TreeItemId AddRoot(string text, int? image = null, int? selectedImage = null, object? data = null) {
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			return new global::WxKit.TreeItemId(WxKitNative.TreeCtrlAddRoot(Native, textText, NativeString.Length(text), image, selectedImage, global::WxKit.ItemData.Alloc(data)));
+			return new global::WxKit.TreeItemId(WxKitNative.TreeCtrlAddRoot(Native, textText, NativeString.Length(text), image ?? -1, selectedImage ?? -1, global::WxKit.ItemData.Alloc(data)));
 		}
 	}
 
 	/// <summary>Appends an item to the end of the branch identified by parent, return a new item id.</summary>
-	public TreeItemId AppendItem(TreeItemId parent, string text, int image = -1, int selectedImage = -1, object? data = null) {
+	public TreeItemId AppendItem(TreeItemId parent, string text, int? image = null, int? selectedImage = null, object? data = null) {
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			return new global::WxKit.TreeItemId(WxKitNative.TreeCtrlAppendItem(Native, parent.Value, textText, NativeString.Length(text), image, selectedImage, global::WxKit.ItemData.Alloc(data)));
+			return new global::WxKit.TreeItemId(WxKitNative.TreeCtrlAppendItem(Native, parent.Value, textText, NativeString.Length(text), image ?? -1, selectedImage ?? -1, global::WxKit.ItemData.Alloc(data)));
 		}
 	}
 
@@ -256,12 +256,12 @@ public unsafe partial class TreeCtrl : Control {
 	public Font? GetItemFont(TreeItemId item) => global::WxKit.Font.Take(WxKitNative.TreeCtrlGetItemFont(Native, item.Value));
 
 	/// <summary>Gets the specified item image.</summary>
-	public int GetItemImage(TreeItemId item, TreeItemIcon which = TreeItemIcon.Normal) => WxKitNative.TreeCtrlGetItemImage(Native, item.Value, (int)which);
+	public int? GetItemImage(TreeItemId item, TreeItemIcon which = TreeItemIcon.Normal) => WxKitNative.TreeCtrlGetItemImage(Native, item.Value, (int)which) is >= 0 and int found ? found : null;
 
 	/// <summary>Returns the item's parent.</summary>
 	public TreeItemId? GetItemParent(TreeItemId item) => global::WxKit.TreeItemId.OrNull(WxKitNative.TreeCtrlGetItemParent(Native, item.Value));
 
-	/// <summary>Gets the specified item state.</summary>
+	/// <summary>Returns the item's state, which is the index of its image in the list &lt;see cref="SetStateImages"/&gt; sets, or &lt;see cref="TreeItemState.None"/&gt;.</summary>
 	public int GetItemState(TreeItemId item) => WxKitNative.TreeCtrlGetItemState(Native, item.Value);
 
 	/// <summary>Returns the item label.</summary>
@@ -286,18 +286,18 @@ public unsafe partial class TreeCtrl : Control {
 	public TreeItemId? GetPreviousVisible(TreeItemId item) => global::WxKit.TreeItemId.OrNull(WxKitNative.TreeCtrlGetPrevVisible(Native, item.Value));
 
 	/// <summary>Inserts an item after a given one (previous).</summary>
-	public TreeItemId InsertItem(TreeItemId parent, TreeItemId previous, string text, int image = -1, int selectedImage = -1, object? data = null) {
+	public TreeItemId InsertItem(TreeItemId parent, TreeItemId previous, string text, int? image = null, int? selectedImage = null, object? data = null) {
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			return new global::WxKit.TreeItemId(WxKitNative.TreeCtrlInsertItemTreeItemIdTreeItemIdStringIntIntData(Native, parent.Value, previous.Value, textText, NativeString.Length(text), image, selectedImage, global::WxKit.ItemData.Alloc(data)));
+			return new global::WxKit.TreeItemId(WxKitNative.TreeCtrlInsertItemTreeItemIdTreeItemIdStringIntIntData(Native, parent.Value, previous.Value, textText, NativeString.Length(text), image ?? -1, selectedImage ?? -1, global::WxKit.ItemData.Alloc(data)));
 		}
 	}
 
 	/// <summary>Inserts an item before one identified by its position (pos).</summary>
-	public TreeItemId InsertItem(TreeItemId parent, int position, string text, int image = -1, int selectedImage = -1, object? data = null) {
+	public TreeItemId InsertItem(TreeItemId parent, int position, string text, int? image = null, int? selectedImage = null, object? data = null) {
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			return new global::WxKit.TreeItemId(WxKitNative.TreeCtrlInsertItemTreeItemIdSizeTStringIntIntData(Native, parent.Value, checked((nuint)position), textText, NativeString.Length(text), image, selectedImage, global::WxKit.ItemData.Alloc(data)));
+			return new global::WxKit.TreeItemId(WxKitNative.TreeCtrlInsertItemTreeItemIdSizeTStringIntIntData(Native, parent.Value, checked((nuint)position), textText, NativeString.Length(text), image ?? -1, selectedImage ?? -1, global::WxKit.ItemData.Alloc(data)));
 		}
 	}
 
@@ -317,10 +317,10 @@ public unsafe partial class TreeCtrl : Control {
 	public bool ItemHasChildren(TreeItemId item) => WxKitNative.TreeCtrlItemHasChildren(Native, item.Value) != 0;
 
 	/// <summary>Appends an item as the first child of parent, return a new item id.</summary>
-	public TreeItemId PrependItem(TreeItemId parent, string text, int image = -1, int selectedImage = -1, object? data = null) {
+	public TreeItemId PrependItem(TreeItemId parent, string text, int? image = null, int? selectedImage = null, object? data = null) {
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			return new global::WxKit.TreeItemId(WxKitNative.TreeCtrlPrependItem(Native, parent.Value, textText, NativeString.Length(text), image, selectedImage, global::WxKit.ItemData.Alloc(data)));
+			return new global::WxKit.TreeItemId(WxKitNative.TreeCtrlPrependItem(Native, parent.Value, textText, NativeString.Length(text), image ?? -1, selectedImage ?? -1, global::WxKit.ItemData.Alloc(data)));
 		}
 	}
 
@@ -361,9 +361,9 @@ public unsafe partial class TreeCtrl : Control {
 	public void SetItemHasChildren(TreeItemId item, bool hasChildren = true) => WxKitNative.TreeCtrlSetItemHasChildren(Native, item.Value, hasChildren ? (byte)1 : (byte)0);
 
 	/// <summary>Sets the specified item's image.</summary>
-	public void SetItemImage(TreeItemId item, int image, TreeItemIcon which = TreeItemIcon.Normal) => WxKitNative.TreeCtrlSetItemImage(Native, item.Value, image, (int)which);
+	public void SetItemImage(TreeItemId item, int? image, TreeItemIcon which = TreeItemIcon.Normal) => WxKitNative.TreeCtrlSetItemImage(Native, item.Value, image ?? -1, (int)which);
 
-	/// <summary>Sets the specified item state.</summary>
+	/// <summary>Sets the item's state, which is the index of its image in the list &lt;see cref="SetStateImages"/&gt; sets, or one of &lt;see cref="TreeItemState"/&gt;'s.</summary>
 	public void SetItemState(TreeItemId item, int state) => WxKitNative.TreeCtrlSetItemState(Native, item.Value, state);
 
 	/// <summary>Sets the item label.</summary>

@@ -65,7 +65,7 @@ WXK_FUNCTION(void) wxk_ListItem_SetFont(wxk_Object* self, const wxk_Object* font
 }
 
 WXK_FUNCTION(int32_t) wxk_ListItem_GetImage(wxk_Object* self) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListItem*>(wxk::Unwrap(self))->GetImage()); });
+	return wxk::Guard<int32_t>(-1, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListItem*>(wxk::Unwrap(self))->GetImage()); });
 }
 
 WXK_FUNCTION(void) wxk_ListItem_SetImage(wxk_Object* self, int32_t image) noexcept {

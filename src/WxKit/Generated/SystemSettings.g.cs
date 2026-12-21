@@ -32,10 +32,10 @@ public static unsafe partial class SystemSettings {
 		return global::WxKit.Font.Take(WxKitNative.SystemSettingsGetFont((int)index));
 	}
 
-	/// <summary>Returns the value of a system metric, or -1 if the metric is not supported on the current system.</summary>
-	public static int GetMetric(SystemMetric index, Window? window = null) {
+	/// <summary>Returns a system metric, or null for one the platform doesn't have. Some need a window to be given.</summary>
+	public static int? GetMetric(SystemMetric index, Window? window = null) {
 		Application.VerifyAccess();
-		return WxKitNative.SystemSettingsGetMetric((int)index, window is null ? null : (WxkWindow*)window.Native);
+		return WxKitNative.SystemSettingsGetMetric((int)index, window is null ? null : (WxkWindow*)window.Native) is >= 0 and int found ? found : null;
 	}
 
 	/// <summary>Returns true if the port has certain feature.</summary>

@@ -22,7 +22,7 @@ WXK_FUNCTION(wxk_Window*) wxk_BookCtrlBase_GetPage(wxk_Window* self, size_t page
 }
 
 WXK_FUNCTION(int32_t) wxk_BookCtrlBase_GetPageImage(wxk_Window* self, size_t page) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxBookCtrlBase*>(wxk::Unwrap(self))->GetPageImage(page)); });
+	return wxk::Guard<int32_t>(-1, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxBookCtrlBase*>(wxk::Unwrap(self))->GetPageImage(page)); });
 }
 
 WXK_FUNCTION(void) wxk_BookCtrlBase_SetPageImage(wxk_Window* self, size_t page, int32_t image) noexcept {

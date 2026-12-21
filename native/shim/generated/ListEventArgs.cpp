@@ -22,7 +22,7 @@ WXK_FUNCTION(int64_t) wxk_ListEvent_GetData(wxk_Event* self) noexcept {
 }
 
 WXK_FUNCTION(int32_t) wxk_ListEvent_GetImage(wxk_Event* self) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListEvent*>(wxk::Unwrap(self))->GetImage()); });
+	return wxk::Guard<int32_t>(-1, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListEvent*>(wxk::Unwrap(self))->GetImage()); });
 }
 
 WXK_FUNCTION(int32_t) wxk_ListEvent_GetIndex(wxk_Event* self) noexcept {

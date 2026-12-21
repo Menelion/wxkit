@@ -216,6 +216,39 @@ internal sealed class CheckedIndexConversion(NumberConversion number, string cou
 	public override IEnumerable<string> InteropArguments(string name, bool nullable) => number.InteropArguments(name, nullable);
 }
 
+/// <summary>A number that is null for none, which wxWidgets gives and takes as -1, such as the index of an image.</summary>
+internal sealed class NullableIndexConversion(NumberConversion number) : Conversion {
+	public override string Suffix => number.Suffix;
+
+	public override string? CallbackCType => number.CallbackCType;
+
+	public override string FromCallback(string expression) => number.FromCallback(expression);
+
+	public override string ToCallback(string expression) => $"{expression} ?? -1";
+
+	public override string CReturnType => number.CReturnType;
+
+	public override string Fallback => "-1";
+
+	public override string InteropReturnType => number.InteropReturnType;
+
+	public override IEnumerable<string> CParameters(string name) => number.CParameters(name);
+
+	public override string ToCpp(string name) => number.ToCpp(name);
+
+	public override string FromCpp(string expression) => number.FromCpp(expression);
+
+	public override IEnumerable<string> InteropParameters(string name) => number.InteropParameters(name);
+
+	public override string ManagedType(bool nullable) => number.ManagedType(nullable) + "?";
+
+	public override IEnumerable<string> InteropArguments(string name, bool nullable) => number.InteropArguments($"{name} ?? -1", nullable);
+
+	public override string ManagedReturn(string expression) => $"{number.ManagedReturn(expression)} is >= 0 and int found ? found : null";
+
+	public override bool AcceptsNull => true;
+}
+
 /// <summary>Two positions in a control's text, or a position and a length, as a Range, whose indexes can count from the end.</summary>
 internal sealed class RangeConversion(Conversion first, Conversion second, string length, bool isLength) : Conversion {
 	public override string Suffix => first.Suffix + second.Suffix;

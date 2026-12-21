@@ -562,19 +562,19 @@ class WxKit.BookCtrlBase : Control
     Window? CurrentPage { get; }
     bool HasImages { get; }
     int FindPage(Window page)
-    int GetPageImage(int page)
     int HitTest(Point point)
     int ImageCount { get; }
     int SelectedIndex { get; set; }
+    int? GetPageImage(int page)
     string GetPageText(int page)
-    void AddPage(Window page, string text, bool select = false, int image = -1)
+    void AddPage(Window page, string text, bool select = false, int? image = null)
     void AdvanceSelection(bool forward = true)
     void DeleteAllPages()
     void DeletePage(int page)
-    void InsertPage(int index, Window page, string text, bool select = false, int image = -1)
+    void InsertPage(int index, Window page, string text, bool select = false, int? image = null)
     void RemovePage(int page)
     void SetImages(IEnumerable<Bitmap> images)
-    void SetPageImage(int page, int image)
+    void SetPageImage(int page, int? image)
     void SetPageSize(Size size)
     void SetPageText(int page, string text)
 class WxKit.BookCtrlEventArgs : NotifyEventArgs
@@ -1410,14 +1410,14 @@ abstract class WxKit.DataViewModel
 class WxKit.DataViewTreeCtrl : DataViewCtrl
     Bitmap? GetItemExpandedIcon(DataViewItem item)
     Bitmap? GetItemIcon(DataViewItem item)
-    DataViewItem AppendContainer(DataViewItem parent, string text, int icon = -1, int expandedIcon = -1, object? data = null)
-    DataViewItem AppendItem(DataViewItem parent, string text, int icon = -1, object? data = null)
+    DataViewItem AppendContainer(DataViewItem parent, string text, int? icon = null, int? expandedIcon = null, object? data = null)
+    DataViewItem AppendItem(DataViewItem parent, string text, int? icon = null, object? data = null)
     DataViewItem GetItemParent(DataViewItem item)
     DataViewItem GetNthChild(DataViewItem parent, int position)
-    DataViewItem InsertContainer(DataViewItem parent, DataViewItem previous, string text, int icon = -1, int expandedIcon = -1, object? data = null)
-    DataViewItem InsertItem(DataViewItem parent, DataViewItem previous, string text, int icon = -1, object? data = null)
-    DataViewItem PrependContainer(DataViewItem parent, string text, int icon = -1, int expandedIcon = -1, object? data = null)
-    DataViewItem PrependItem(DataViewItem parent, string text, int icon = -1, object? data = null)
+    DataViewItem InsertContainer(DataViewItem parent, DataViewItem previous, string text, int? icon = null, int? expandedIcon = null, object? data = null)
+    DataViewItem InsertItem(DataViewItem parent, DataViewItem previous, string text, int? icon = null, object? data = null)
+    DataViewItem PrependContainer(DataViewItem parent, string text, int? icon = null, int? expandedIcon = null, object? data = null)
+    DataViewItem PrependItem(DataViewItem parent, string text, int? icon = null, object? data = null)
     DataViewTreeCtrl(Window parent, int id = -1, Point? position = null, Size? size = null, DataViewCtrlStyle style = DataViewCtrlStyle.NoHeader | DataViewCtrlStyle.RowLines)
     bool HasImages { get; }
     bool IsContainer(DataViewItem item)
@@ -3430,8 +3430,8 @@ class WxKit.ListCtrl : Control
     int TopItem { get; }
     long GetItemData(int item)
     protected virtual bool OnGetItemIsChecked(int item)
-    protected virtual int OnGetItemColumnImage(int item, int column)
-    protected virtual int OnGetItemImage(int item)
+    protected virtual int? OnGetItemColumnImage(int item, int column)
+    protected virtual int? OnGetItemImage(int item)
     protected virtual string OnGetItemText(int item, int column)
     string GetItemText(int item, int column = 0)
     void Arrange(ListArrangement flag = ListArrangement.Default)
@@ -3452,12 +3452,12 @@ class WxKit.ListCtrl : Control
     void SetColumn(int column, ListItem item)
     void SetColumnWidth(int column, int width)
     void SetItem(ListItem info)
-    void SetItem(int index, int column, string label, int image = -1)
+    void SetItem(int index, int column, string label, int? image = null)
     void SetItemBackgroundColor(int item, Color? color)
-    void SetItemColumnImage(int item, int column, int image)
+    void SetItemColumnImage(int item, int column, int? image)
     void SetItemData(int item, long data)
     void SetItemFont(int item, Font font)
-    void SetItemImage(int item, int image, int selectedImage = -1)
+    void SetItemImage(int item, int? image, int? selectedImage = null)
     void SetItemPosition(int item, Point position)
     void SetItemState(int item, ListItemState state, ListItemState stateMask)
     void SetItemText(int item, string text)
@@ -3505,8 +3505,8 @@ class WxKit.ListEventArgs : NotifyEventArgs
     int CacheFrom { get; }
     int CacheTo { get; }
     int Column { get; }
-    int Image { get; }
     int Index { get; }
+    int? Image { get; }
     long Data { get; }
     string Text { get; }
 enum WxKit.ListFindDirection : int
@@ -3523,9 +3523,9 @@ class WxKit.ListItem : NativeObject
     ListItemMask Mask { get; set; }
     ListItemState State { get; set; }
     int Column { get; set; }
-    int Image { get; set; }
     int Index { get; set; }
     int Width { get; set; }
+    int? Image { get; set; }
     long Data { get; set; }
     string Text { get; set; }
     void Clear()
@@ -3560,7 +3560,7 @@ class WxKit.ListView : ListCtrl
     int FocusedItem { get; set; }
     void ClearColumnImage(int column)
     void Select(int index, bool select = true)
-    void SetColumnImage(int column, int image)
+    void SetColumnImage(int column, int? image)
 class WxKit.Listbook : BookCtrlBase
     ListView? ListView { get; }
     Listbook(Window parent, int id = -1, Point? position = null, Size? size = null, ListbookStyle style = ListbookStyle.None)
@@ -8996,7 +8996,7 @@ static class WxKit.SystemSettings
     static SystemScreenType ScreenType { get; }
     static bool ExceedsDragThreshold(Point origin, Point current, Window? window = null)
     static bool HasFeature(SystemFeature index)
-    static int GetMetric(SystemMetric index, Window? window = null)
+    static int? GetMetric(SystemMetric index, Window? window = null)
 sealed class WxKit.TaskBarIcon : EvtHandler, IDisposable
     Menu? Menu { get; set; }
     TaskBarIcon(TaskBarIconType? type = null)
@@ -9025,7 +9025,7 @@ enum WxKit.TextAlignment : int
     Left = 1
     Right = 3
 class WxKit.TextCtrl : Control
-    Point PositionToCoords(int position)
+    Point? PositionToCoords(int position)
     Size Margins { get; set; }
     TextCtrl(Window parent, string value = "", int id = -1, Point? position = null, Size? size = null, TextCtrlStyle style = TextCtrlStyle.None)
     TextCtrlHitTestResult HitTest(Point point, out int position)
@@ -9215,7 +9215,7 @@ class WxKit.TextValidator : Validator
     TextValidatorStyle Style { get; set; }
     string CharExcludes { get; set; }
     string CharIncludes { get; set; }
-    string GetError(string value)
+    string? GetError(string value)
     void AddCharExcludes(string chars)
     void AddCharIncludes(string chars)
     void AddExclude(string exclude)
@@ -9449,11 +9449,11 @@ class WxKit.TreeCtrl : Control
     TextCtrl? EditLabel(TreeItemId item)
     TreeCtrl(Window parent, int id = -1, Point? position = null, Size? size = null, TreeCtrlStyle? style = null)
     TreeCtrlStyle Style { get; set; }
-    TreeItemId AddRoot(string text, int image = -1, int selectedImage = -1, object? data = null)
-    TreeItemId AppendItem(TreeItemId parent, string text, int image = -1, int selectedImage = -1, object? data = null)
-    TreeItemId InsertItem(TreeItemId parent, TreeItemId previous, string text, int image = -1, int selectedImage = -1, object? data = null)
-    TreeItemId InsertItem(TreeItemId parent, int position, string text, int image = -1, int selectedImage = -1, object? data = null)
-    TreeItemId PrependItem(TreeItemId parent, string text, int image = -1, int selectedImage = -1, object? data = null)
+    TreeItemId AddRoot(string text, int? image = null, int? selectedImage = null, object? data = null)
+    TreeItemId AppendItem(TreeItemId parent, string text, int? image = null, int? selectedImage = null, object? data = null)
+    TreeItemId InsertItem(TreeItemId parent, TreeItemId previous, string text, int? image = null, int? selectedImage = null, object? data = null)
+    TreeItemId InsertItem(TreeItemId parent, int position, string text, int? image = null, int? selectedImage = null, object? data = null)
+    TreeItemId PrependItem(TreeItemId parent, string text, int? image = null, int? selectedImage = null, object? data = null)
     TreeItemId? FirstVisibleItem { get; }
     TreeItemId? FocusedItem { get; set; }
     TreeItemId? GetItemParent(TreeItemId item)
@@ -9495,12 +9495,12 @@ class WxKit.TreeCtrl : Control
     event EventHandler<TreeEventArgs>? StateImageClicked
     int Count { get; }
     int GetChildrenCount(TreeItemId item, bool recursively = true)
-    int GetItemImage(TreeItemId item, TreeItemIcon which = TreeItemIcon.Normal)
     int GetItemState(TreeItemId item)
     int ImageCount { get; }
     int Indent { get; set; }
     int Spacing { get; set; }
     int StateImageCount { get; }
+    int? GetItemImage(TreeItemId item, TreeItemIcon which = TreeItemIcon.Normal)
     object? GetItemData(TreeItemId item)
     protected virtual int OnCompareItems(TreeItemId item1, TreeItemId item2)
     string GetItemText(TreeItemId item)
@@ -9527,7 +9527,7 @@ class WxKit.TreeCtrl : Control
     void SetItemDropHighlight(TreeItemId item, bool highlight = true)
     void SetItemFont(TreeItemId item, Font font)
     void SetItemHasChildren(TreeItemId item, bool hasChildren = true)
-    void SetItemImage(TreeItemId item, int image, TreeItemIcon which = TreeItemIcon.Normal)
+    void SetItemImage(TreeItemId item, int? image, TreeItemIcon which = TreeItemIcon.Normal)
     void SetItemState(TreeItemId item, int state)
     void SetItemText(TreeItemId item, string text)
     void SetItemTextColor(TreeItemId item, Color? color)
@@ -9583,6 +9583,10 @@ readonly record struct WxKit.TreeItemId : IEquatable<TreeItemId>
     override string ToString()
     static bool op_Equality(TreeItemId left, TreeItemId right)
     static bool op_Inequality(TreeItemId left, TreeItemId right)
+static class WxKit.TreeItemState
+    const int Next = -2
+    const int None = -1
+    const int Previous = -3
 class WxKit.TreeListCtrl : Window
     CheckBoxState GetCheckedState(TreeListItem item)
     DataViewCtrl? DataView { get; }
@@ -9676,10 +9680,10 @@ class WxKit.Treebook : BookCtrlBase
     event EventHandler<BookCtrlEventArgs>? PageChanged
     event EventHandler<BookCtrlEventArgs>? PageChanging
     int GetPageParent(int page)
-    void AddSubPage(Window page, string text, bool select = false, int image = -1)
+    void AddSubPage(Window page, string text, bool select = false, int? image = null)
     void CollapseNode(int page)
     void ExpandNode(int page, bool expand = true)
-    void InsertSubPage(int index, Window page, string text, bool select = false, int image = -1)
+    void InsertSubPage(int index, Window page, string text, bool select = false, int? image = null)
 class WxKit.TwoFingerTapEventArgs : GestureEventArgs
 static class WxKit.UIActionSimulator
     static bool Char(KeyCode key, KeyModifiers modifiers = KeyModifiers.None)

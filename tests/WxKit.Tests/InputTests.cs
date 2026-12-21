@@ -150,8 +150,8 @@ public partial class InputTests {
 		Size size = text.ClientSize;
 		Assert.True(UIActionSimulator.MouseMove(text.ClientToScreen(new Point(size.Width / 2, size.Height / 2))));
 		await Probe(() => moved);
-		int barWidth = SystemSettings.GetMetric(SystemMetric.VerticalScrollBarX, text);
-		int arrowHeight = SystemSettings.GetMetric(SystemMetric.VerticalScrollBarArrowY, text);
+		int barWidth = SystemSettings.GetMetric(SystemMetric.VerticalScrollBarX, text)!.Value;
+		int arrowHeight = SystemSettings.GetMetric(SystemMetric.VerticalScrollBarArrowY, text)!.Value;
 		Assert.True(UIActionSimulator.MouseMove(text.ClientToScreen(new Point(size.Width + barWidth / 2, size.Height - arrowHeight / 2))));
 		Assert.True(UIActionSimulator.MouseClick());
 		await Gui.WaitUntil(() => lineDowns == 1, Wait);

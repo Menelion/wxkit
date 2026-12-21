@@ -10,7 +10,7 @@ WXK_FUNCTION(wxk_Object*) wxk_SystemSettings_GetFont(int32_t index) noexcept {
 }
 
 WXK_FUNCTION(int32_t) wxk_SystemSettings_GetMetric(int32_t index, wxk_Window* window) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(wxSystemSettings::GetMetric(static_cast<wxSystemMetric>(index), static_cast<wxWindow*>(wxk::Unwrap(window)))); });
+	return wxk::Guard<int32_t>(-1, [&]() -> int32_t { return static_cast<int32_t>(wxSystemSettings::GetMetric(static_cast<wxSystemMetric>(index), static_cast<wxWindow*>(wxk::Unwrap(window)))); });
 }
 
 WXK_FUNCTION(uint8_t) wxk_SystemSettings_HasFeature(int32_t index) noexcept {

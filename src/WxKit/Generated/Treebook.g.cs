@@ -38,11 +38,11 @@ public unsafe partial class Treebook : BookCtrlBase {
 	}
 
 	/// <summary>Adds a new child-page to the last top-level page.</summary>
-	public void AddSubPage(Window page, string text, bool select = false, int image = -1) {
+	public void AddSubPage(Window page, string text, bool select = false, int? image = null) {
 		ArgumentNullException.ThrowIfNull(page);
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			WxKitNative.TreebookAddSubPage(Native, (WxkWindow*)page.Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0, image);
+			WxKitNative.TreebookAddSubPage(Native, (WxkWindow*)page.Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0, image ?? -1);
 		}
 	}
 
@@ -56,11 +56,11 @@ public unsafe partial class Treebook : BookCtrlBase {
 	public int GetPageParent(int page) => WxKitNative.TreebookGetPageParent(Native, checked((nuint)page));
 
 	/// <summary>Inserts a sub page under the specified page.</summary>
-	public void InsertSubPage(int index, Window page, string text, bool select = false, int image = -1) {
+	public void InsertSubPage(int index, Window page, string text, bool select = false, int? image = null) {
 		ArgumentNullException.ThrowIfNull(page);
 		ArgumentNullException.ThrowIfNull(text);
 		fixed (char* textText = text) {
-			WxKitNative.TreebookInsertSubPage(Native, checked((nuint)index), (WxkWindow*)page.Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0, image);
+			WxKitNative.TreebookInsertSubPage(Native, checked((nuint)index), (WxkWindow*)page.Native, textText, NativeString.Length(text), select ? (byte)1 : (byte)0, image ?? -1);
 		}
 	}
 

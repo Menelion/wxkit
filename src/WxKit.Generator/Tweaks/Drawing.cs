@@ -74,7 +74,9 @@ internal static class Drawing {
 			.ParameterName("AddQuadCurveToPoint", "e", "end"));
 		tweaks.ConstantEnumOf("DragFlags", isFlags: true, "wxDrag_CopyOnly", "wxDrag_AllowMove", "wxDrag_DefaultMove");
 		tweaks.Enum("wxDragResult", "DragResult", memberPrefix: "wxDrag");
-		tweaks.Class("wxSystemSettings").StaticOnly();
+		tweaks.Class("wxSystemSettings").StaticOnly()
+			.NullForNegative("GetMetric", "return")
+			.Summary("GetMetric", "Returns a system metric, or null for one the platform doesn't have. Some need a window to be given.");
 		// Without a Push, Pop removes one of wxWidgets' own providers, and the standard icons with it.
 		tweaks.Class("wxArtProvider", art => art
 			.StaticOnly()

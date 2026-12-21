@@ -156,7 +156,7 @@ WXK_FUNCTION(wxk_Object*) wxk_TreeCtrl_GetItemFont(wxk_Window* self, void* item)
 }
 
 WXK_FUNCTION(int32_t) wxk_TreeCtrl_GetItemImage(wxk_Window* self, void* item, int32_t which) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxTreeCtrl*>(wxk::Unwrap(self))->GetItemImage(wxTreeItemId(item), static_cast<wxTreeItemIcon>(which))); });
+	return wxk::Guard<int32_t>(-1, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxTreeCtrl*>(wxk::Unwrap(self))->GetItemImage(wxTreeItemId(item), static_cast<wxTreeItemIcon>(which))); });
 }
 
 WXK_FUNCTION(void*) wxk_TreeCtrl_GetItemParent(wxk_Window* self, void* item) noexcept {

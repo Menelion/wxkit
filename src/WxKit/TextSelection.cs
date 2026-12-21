@@ -3,6 +3,16 @@ using WxKit.Interop;
 namespace WxKit;
 
 public unsafe partial class TextCtrl {
+	/// <summary>
+	/// Returns where in the control the character at a position is shown, in pixels, or null where
+	/// the platform can't tell: always on macOS, and for a single-line control on Linux. Wraps
+	/// PositionToCoords.
+	/// </summary>
+	public Point? PositionToCoords(int position) {
+		Point point = WxKitNative.TextCtrlPositionToCoords(Native, position);
+		return point == Point.Default ? null : point;
+	}
+
 	private void GetSelection(out int from, out int to) {
 		long first = 0;
 		long end = 0;

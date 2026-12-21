@@ -3389,6 +3389,7 @@ WXK_FUNCTION(uint8_t) wxk_TaskBarIcon_IsAvailable(void) WXK_NOEXCEPT;
 
 WXK_FUNCTION(wxk_Window*) wxk_TextCtrl_new(wxk_Window* parent, int32_t id, const char16_t* value, size_t valueLength, wxk_Point position, wxk_Size size, int64_t style) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_TextCtrl_LoadFile(wxk_Window* self, const char16_t* fileName, size_t fileNameLength, int32_t fileType) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Point) wxk_TextCtrl_PositionToCoords(wxk_Window* self, int32_t position) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_TextCtrl_SaveFile(wxk_Window* self, const char16_t* fileName, size_t fileNameLength, int32_t fileType) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_TextCtrl_SetMargins_Point(wxk_Window* self, wxk_Point point) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TextCtrl_GetSelection(wxk_Window* self, int64_t* from, int64_t* to) WXK_NOEXCEPT;
@@ -3405,7 +3406,6 @@ WXK_FUNCTION(wxk_String*) wxk_TextCtrl_GetLineText(wxk_Window* self, int32_t lin
 WXK_FUNCTION(int32_t) wxk_TextCtrl_HitTest(wxk_Window* self, wxk_Point point, int64_t* position) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TextCtrl_MarkDirty(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_TextCtrl_PositionToXY(wxk_Window* self, int32_t position, int64_t* column, int64_t* line) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_Point) wxk_TextCtrl_PositionToCoords(wxk_Window* self, int32_t position) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TextCtrl_ShowPosition(wxk_Window* self, int32_t position) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_TextCtrl_XYToPosition(wxk_Window* self, int32_t column, int32_t line) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_TextCtrl_SetMargins_IntInt(wxk_Window* self, int32_t left, int32_t top) WXK_NOEXCEPT;
@@ -3469,11 +3469,11 @@ WXK_FUNCTION(void) wxk_TextEntryDialog_SetValue(wxk_Window* self, const char16_t
 // wxTextValidator
 
 WXK_FUNCTION(wxk_Object*) wxk_TextValidator_new(int64_t style) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_String*) wxk_TextValidator_IsValid(wxk_Object* self, const char16_t* value, size_t valueLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TextValidator_AddExclude(wxk_Object* self, const char16_t* exclude, size_t excludeLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TextValidator_AddInclude(wxk_Object* self, const char16_t* include, size_t includeLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TextValidator_AddCharExcludes(wxk_Object* self, const char16_t* chars, size_t charsLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TextValidator_AddCharIncludes(wxk_Object* self, const char16_t* chars, size_t charsLength) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_String*) wxk_TextValidator_IsValid(wxk_Object* self, const char16_t* value, size_t valueLength) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_TextValidator_GetCharExcludes(wxk_Object* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TextValidator_SetCharExcludes(wxk_Object* self, const char16_t* chars, size_t charsLength) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_TextValidator_GetCharIncludes(wxk_Object* self) WXK_NOEXCEPT;

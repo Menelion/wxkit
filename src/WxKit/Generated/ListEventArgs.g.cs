@@ -22,7 +22,7 @@ public unsafe partial class ListEventArgs : NotifyEventArgs {
 	public long Data => WxKitNative.ListEventGetData(Handle);
 
 	/// <summary>The image.</summary>
-	public int Image => WxKitNative.ListEventGetImage(Handle);
+	public int? Image => WxKitNative.ListEventGetImage(Handle) is >= 0 and int found ? found : null;
 
 	/// <summary>The item index.</summary>
 	public int Index => WxKitNative.ListEventGetIndex(Handle);

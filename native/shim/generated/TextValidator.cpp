@@ -8,6 +8,10 @@ WXK_FUNCTION(wxk_Object*) wxk_TextValidator_new(int64_t style) noexcept {
 	});
 }
 
+WXK_FUNCTION(wxk_String*) wxk_TextValidator_IsValid(wxk_Object* self, const char16_t* value, size_t valueLength) noexcept {
+	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxTextValidator*>(wxk::Unwrap(self))->IsValid(wxk::FromUtf16(value, valueLength))); });
+}
+
 WXK_FUNCTION(void) wxk_TextValidator_AddExclude(wxk_Object* self, const char16_t* exclude, size_t excludeLength) noexcept {
 	wxk::Guard([&] { static_cast<wxTextValidator*>(wxk::Unwrap(self))->AddExclude(wxk::FromUtf16(exclude, excludeLength)); });
 }
@@ -22,10 +26,6 @@ WXK_FUNCTION(void) wxk_TextValidator_AddCharExcludes(wxk_Object* self, const cha
 
 WXK_FUNCTION(void) wxk_TextValidator_AddCharIncludes(wxk_Object* self, const char16_t* chars, size_t charsLength) noexcept {
 	wxk::Guard([&] { static_cast<wxTextValidator*>(wxk::Unwrap(self))->AddCharIncludes(wxk::FromUtf16(chars, charsLength)); });
-}
-
-WXK_FUNCTION(wxk_String*) wxk_TextValidator_IsValid(wxk_Object* self, const char16_t* value, size_t valueLength) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxTextValidator*>(wxk::Unwrap(self))->IsValid(wxk::FromUtf16(value, valueLength))); });
 }
 
 WXK_FUNCTION(wxk_String*) wxk_TextValidator_GetCharExcludes(wxk_Object* self) noexcept {

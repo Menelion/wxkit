@@ -206,6 +206,8 @@ internal sealed class ClassTweak(string name) {
 	/// <summary>The number of milliseconds that means forever, for the members that take one, which Timeout.InfiniteTimeSpan is.</summary>
 	public Dictionary<(string Member, string Parameter), int> MillisecondsForever { get; } = [];
 
+	public HashSet<(string Member, string Parameter)> NullWhenNegative { get; } = [];
+
 	public HashSet<string> DiscardedResults { get; } = new(StringComparer.Ordinal);
 
 	public Dictionary<(string Member, string Parameter), string> CheckedIndexes { get; } = [];
@@ -588,6 +590,12 @@ internal sealed class ClassTweak(string name) {
 	/// <param name="count">The managed member with the count.</param>
 	public ClassTweak CheckIndex(string member, string parameter, string count) {
 		CheckedIndexes.Add((member, parameter), count);
+		return this;
+	}
+
+	/// <summary>Makes a number null where wxWidgets gives or takes -1. The parameter "return" names the return value.</summary>
+	public ClassTweak NullForNegative(string member, string parameter) {
+		NullWhenNegative.Add((member, parameter));
 		return this;
 	}
 

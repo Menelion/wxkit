@@ -69,9 +69,9 @@ public class SideEffectTests {
 		int lineTwelve = text.PositionFromColumnAndLine(0, 12);
 		Win32.Select(text, lineTwelve, lineTen);
 		int top = Win32.FirstVisibleLine(text);
-		Assert.Equal(text.PositionToCoords(lineTen).Y, Win32.CaretPosition.Y);
+		Assert.Equal(text.PositionToCoords(lineTen)!.Value.Y, Win32.CaretPosition.Y);
 		text.Font = text.Font!.WithBold();
-		Assert.Equal((lineTen, lineTwelve - lineTen, text.PositionToCoords(lineTen).Y, top), (text.SelectionStart, text.SelectionLength, Win32.CaretPosition.Y, Win32.FirstVisibleLine(text)));
+		Assert.Equal((lineTen, lineTwelve - lineTen, text.PositionToCoords(lineTen)!.Value.Y, top), (text.SelectionStart, text.SelectionLength, Win32.CaretPosition.Y, Win32.FirstVisibleLine(text)));
 	});
 
 	[Fact]
@@ -281,7 +281,7 @@ public class SideEffectTests {
 		int top = Win32.FirstVisibleLine(text);
 		text.ForegroundColor = new Color(0, 0, 200);
 		text.BackgroundColor = new Color(255, 255, 220);
-		Assert.Equal((lineTen, lineTwelve - lineTen, text.PositionToCoords(lineTen).Y, top), (text.SelectionStart, text.SelectionLength, Win32.CaretPosition.Y, Win32.FirstVisibleLine(text)));
+		Assert.Equal((lineTen, lineTwelve - lineTen, text.PositionToCoords(lineTen)!.Value.Y, top), (text.SelectionStart, text.SelectionLength, Win32.CaretPosition.Y, Win32.FirstVisibleLine(text)));
 	});
 
 	[Theory]

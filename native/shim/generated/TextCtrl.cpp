@@ -12,6 +12,16 @@ WXK_FUNCTION(uint8_t) wxk_TextCtrl_LoadFile(wxk_Window* self, const char16_t* fi
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxTextCtrl*>(wxk::Unwrap(self))->LoadFile(wxk::FromUtf16(fileName, fileNameLength), static_cast<int>(fileType))) ? 1 : 0; });
 }
 
+WXK_FUNCTION(wxk_Point) wxk_TextCtrl_PositionToCoords(wxk_Window* self, int32_t position) noexcept {
+	#if defined(__WXMSW__) || defined(__WXGTK__)
+	return wxk::Guard<wxk_Point>(wxk_Point{-1, -1}, [&]() -> wxk_Point { return wxk::ToPoint(static_cast<wxTextCtrl*>(wxk::Unwrap(self))->PositionToCoords(static_cast<long>(position))); });
+	#else
+	(void)self;
+	(void)position;
+	return wxk_Point{-1, -1};
+	#endif
+}
+
 WXK_FUNCTION(uint8_t) wxk_TextCtrl_SaveFile(wxk_Window* self, const char16_t* fileName, size_t fileNameLength, int32_t fileType) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxTextCtrl*>(wxk::Unwrap(self))->SaveFile(wxk::FromUtf16(fileName, fileNameLength), static_cast<int>(fileType))) ? 1 : 0; });
 }
@@ -100,16 +110,6 @@ WXK_FUNCTION(void) wxk_TextCtrl_MarkDirty(wxk_Window* self) noexcept {
 
 WXK_FUNCTION(uint8_t) wxk_TextCtrl_PositionToXY(wxk_Window* self, int32_t position, int64_t* column, int64_t* line) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxTextCtrl*>(wxk::Unwrap(self))->PositionToXY(static_cast<long>(position), wxk::OutLong{column}, wxk::OutLong{line})) ? 1 : 0; });
-}
-
-WXK_FUNCTION(wxk_Point) wxk_TextCtrl_PositionToCoords(wxk_Window* self, int32_t position) noexcept {
-	#if defined(__WXMSW__) || defined(__WXGTK__)
-	return wxk::Guard<wxk_Point>(wxk_Point{-1, -1}, [&]() -> wxk_Point { return wxk::ToPoint(static_cast<wxTextCtrl*>(wxk::Unwrap(self))->PositionToCoords(static_cast<long>(position))); });
-	#else
-	(void)self;
-	(void)position;
-	return wxk_Point{-1, -1};
-	#endif
 }
 
 WXK_FUNCTION(void) wxk_TextCtrl_ShowPosition(wxk_Window* self, int32_t position) noexcept {

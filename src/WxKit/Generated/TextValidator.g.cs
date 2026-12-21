@@ -93,14 +93,6 @@ public unsafe partial class TextValidator : Validator {
 		}
 	}
 
-	/// <summary>Returns the error message if the contents of val are invalid or the empty string if val is valid.</summary>
-	public string GetError(string value) {
-		ArgumentNullException.ThrowIfNull(value);
-		fixed (char* valueText = value) {
-			return NativeString.Take(WxKitNative.TextValidatorIsValid(Native, valueText, NativeString.Length(value)));
-		}
-	}
-
 	private static WxkObject* CreateNative(TextValidatorStyle style) {
 		Application.VerifyAccess();
 		return WxKitNative.TextValidatorNew((long)style);

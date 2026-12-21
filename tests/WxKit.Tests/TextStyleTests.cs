@@ -174,7 +174,7 @@ public class TextStyleTests {
 		Win32.Select(text, lineTwelve, lineTen);
 		int top = Win32.FirstVisibleLine(text);
 		Point caret = Win32.CaretPosition;
-		Assert.Equal(text.PositionToCoords(lineTen).Y, caret.Y);
+		Assert.Equal(text.PositionToCoords(lineTen)!.Value.Y, caret.Y);
 		Assert.True(text.SetStyle(lineFifty..(lineFifty + 7), new TextStyle { ForegroundColor = Red, Alignment = TextAlignment.Right }));
 		Assert.True(text.SetStyles([new(lineFiftyFive..(lineFiftyFive + 4), new TextStyle { ForegroundColor = Blue }), new((lineFiftyFive + 5)..(lineFiftyFive + 7), new TextStyle { Alignment = TextAlignment.Center })]));
 		Assert.True(text.SetDefaultTabInterval(8));
@@ -199,7 +199,7 @@ public class TextStyleTests {
 		Point scrolled = default;
 		if (OperatingSystem.IsWindows()) {
 			Win32.LayOutLines(text);
-			int lineHeight = text.PositionToCoords(value.IndexOf('\n') + 1).Y - text.PositionToCoords(0).Y;
+			int lineHeight = text.PositionToCoords(value.IndexOf('\n') + 1)!.Value.Y - text.PositionToCoords(0)!.Value.Y;
 			Assert.True(lineHeight > 1, $"A line is {lineHeight} pixels high.");
 			scrolled = new Point(0, (10 * lineHeight) + (lineHeight / 2));
 			Win32.ScrollTo(text, scrolled);
@@ -238,18 +238,18 @@ public class TextStyleTests {
 		frame.ShowWithoutActivating();
 		Win32.LayOutLines(text);
 		int lineTen = text.PositionFromColumnAndLine(0, 10);
-		int lineHeight = text.PositionToCoords(value.IndexOf('\n') + 1).Y - text.PositionToCoords(0).Y;
+		int lineHeight = text.PositionToCoords(value.IndexOf('\n') + 1)!.Value.Y - text.PositionToCoords(0)!.Value.Y;
 		Assert.True(lineHeight > 1, $"A line is {lineHeight} pixels high.");
 		Point scrolled = new(0, (10 * lineHeight) + (lineHeight / 2));
 		Win32.ScrollTo(text, scrolled);
 		Assert.Equal(10, Win32.FirstVisibleLine(text));
-		int lineTenTop = text.PositionToCoords(lineTen).Y;
+		int lineTenTop = text.PositionToCoords(lineTen)!.Value.Y;
 		Assert.True(lineTenTop < 0, $"Line 10 starts {lineTenTop} pixels from the top of the view.");
 		void AssertLineTenWhereItWas(int previous) {
 			text.Update();
 			Assert.True(Win32.ScrollPositionOf(text).Y > previous, "The lines above the view didn't grow taller.");
 			Assert.Equal(10, Win32.FirstVisibleLine(text));
-			Assert.Equal(lineTenTop, text.PositionToCoords(lineTen).Y);
+			Assert.Equal(lineTenTop, text.PositionToCoords(lineTen)!.Value.Y);
 		}
 		Assert.True(text.SetStyles([new(0..lineTen, new TextStyle { FontSize = 24 })]));
 		AssertLineTenWhereItWas(scrolled.Y);
@@ -410,12 +410,12 @@ public class TextStyleTests {
 		frame.Show();
 		Assert.True(text.SetDefaultTabInterval(5));
 		int lineOne = text.PositionFromColumnAndLine(0, 1);
-		int one = text.PositionToCoords(1).X - text.PositionToCoords(0).X;
-		int forty = text.PositionToCoords(lineOne + 40).X - text.PositionToCoords(lineOne).X;
+		int one = text.PositionToCoords(1)!.Value.X - text.PositionToCoords(0)!.Value.X;
+		int forty = text.PositionToCoords(lineOne + 40)!.Value.X - text.PositionToCoords(lineOne)!.Value.X;
 		Assert.True(one > 0);
 		Assert.InRange(forty, 39 * one, 41 * one);
 		Assert.True(text.SetDefaultTabInterval(10));
-		int two = text.PositionToCoords(1).X - text.PositionToCoords(0).X;
+		int two = text.PositionToCoords(1)!.Value.X - text.PositionToCoords(0)!.Value.X;
 		Assert.InRange(two, 2 * one - 2, 2 * one + 2);
 	});
 
@@ -429,7 +429,7 @@ public class TextStyleTests {
 		double millimeters = text.GetTextExtent("    ").Width * 25.4 / text.Dpi.Width;
 		Assert.True(text.SetDefaultTabInterval(millimeters));
 		int lineOne = text.PositionFromColumnAndLine(0, 1);
-		Assert.InRange(text.PositionToCoords(2).X, text.PositionToCoords(lineOne + 8).X - 1, text.PositionToCoords(lineOne + 8).X + 1);
+		Assert.InRange(text.PositionToCoords(2)!.Value.X, text.PositionToCoords(lineOne + 8)!.Value.X - 1, text.PositionToCoords(lineOne + 8)!.Value.X + 1);
 	});
 
 	[Fact]

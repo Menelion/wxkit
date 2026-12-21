@@ -8,8 +8,8 @@ public class ValidatorTests {
 		using TextValidator validator = new(TextValidatorStyle.Digits);
 		Assert.Equal(TextValidatorStyle.Digits, validator.Style);
 		Assert.True(validator.Style.HasFlag(TextValidatorStyle.Digits));
-		Assert.Empty(validator.GetError("123"));
-		Assert.NotEmpty(validator.GetError("12a"));
+		Assert.Null(validator.GetError("123"));
+		Assert.NotNull(validator.GetError("12a"));
 	});
 
 	[Fact]
@@ -18,8 +18,8 @@ public class ValidatorTests {
 		validator.Includes = ["red", "green"];
 		validator.AddInclude("blue");
 		Assert.Equal(["red", "green", "blue"], validator.Includes);
-		Assert.Empty(validator.GetError("blue"));
-		Assert.NotEmpty(validator.GetError("cyan"));
+		Assert.Null(validator.GetError("blue"));
+		Assert.NotNull(validator.GetError("cyan"));
 	});
 
 	[Fact]

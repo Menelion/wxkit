@@ -11319,6 +11319,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte TextCtrlLoadFile(WxkWindow* self, char* fileName, nuint fileNameLength, int fileType);
 
+	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_PositionToCoords")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial Point TextCtrlPositionToCoords(WxkWindow* self, int position);
+
 	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_SaveFile")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte TextCtrlSaveFile(WxkWindow* self, char* fileName, nuint fileNameLength, int fileType);
@@ -11382,10 +11386,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_PositionToXY")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte TextCtrlPositionToXY(WxkWindow* self, int position, long* column, long* line);
-
-	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_PositionToCoords")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial Point TextCtrlPositionToCoords(WxkWindow* self, int position);
 
 	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_ShowPosition")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -11615,6 +11615,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkObject* TextValidatorNew(long style);
 
+	[LibraryImport(Library, EntryPoint = "wxk_TextValidator_IsValid")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkString* TextValidatorIsValid(WxkObject* self, char* value, nuint valueLength);
+
 	[LibraryImport(Library, EntryPoint = "wxk_TextValidator_AddExclude")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void TextValidatorAddExclude(WxkObject* self, char* exclude, nuint excludeLength);
@@ -11630,10 +11634,6 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_TextValidator_AddCharIncludes")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void TextValidatorAddCharIncludes(WxkObject* self, char* chars, nuint charsLength);
-
-	[LibraryImport(Library, EntryPoint = "wxk_TextValidator_IsValid")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkString* TextValidatorIsValid(WxkObject* self, char* value, nuint valueLength);
 
 	[LibraryImport(Library, EntryPoint = "wxk_TextValidator_GetCharExcludes")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

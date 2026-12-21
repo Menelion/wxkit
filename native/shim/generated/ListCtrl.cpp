@@ -100,11 +100,11 @@ WXK_FUNCTION(wxk_String*) wxk_ListCtrl_base_OnGetItemText(wxk_Window* self, int3
 }
 
 WXK_FUNCTION(int32_t) wxk_ListCtrl_base_OnGetItemImage(wxk_Window* self, int32_t item) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(ListCtrlAccess::OnGetItemImage(static_cast<wxListCtrl*>(wxk::Unwrap(self)), static_cast<long>(item))); });
+	return wxk::Guard<int32_t>(-1, [&]() -> int32_t { return static_cast<int32_t>(ListCtrlAccess::OnGetItemImage(static_cast<wxListCtrl*>(wxk::Unwrap(self)), static_cast<long>(item))); });
 }
 
 WXK_FUNCTION(int32_t) wxk_ListCtrl_base_OnGetItemColumnImage(wxk_Window* self, int32_t item, int32_t column) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(ListCtrlAccess::OnGetItemColumnImage(static_cast<wxListCtrl*>(wxk::Unwrap(self)), static_cast<long>(item), static_cast<long>(column))); });
+	return wxk::Guard<int32_t>(-1, [&]() -> int32_t { return static_cast<int32_t>(ListCtrlAccess::OnGetItemColumnImage(static_cast<wxListCtrl*>(wxk::Unwrap(self)), static_cast<long>(item), static_cast<long>(column))); });
 }
 
 WXK_FUNCTION(uint8_t) wxk_ListCtrl_base_OnGetItemIsChecked(wxk_Window* self, int32_t item) noexcept {

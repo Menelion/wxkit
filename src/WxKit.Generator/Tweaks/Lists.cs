@@ -2,6 +2,9 @@ namespace WxKit.Generator.Tweaks;
 
 internal static class Lists {
 	public static void Apply(Binding.Tweaks tweaks) {
+		tweaks.Class("wxTreeCtrl")
+			.Summary("GetItemState", "Returns the item's state, which is the index of its image in the list <see cref=\"SetStateImages\"/> sets, or <see cref=\"TreeItemState.None\"/>.")
+			.Summary("SetItemState", "Sets the item's state, which is the index of its image in the list <see cref=\"SetStateImages\"/> sets, or one of <see cref=\"TreeItemState\"/>'s.");
 		tweaks.Class("wxTreeCtrl").NonNullReturn("AddRoot", "AppendItem", "InsertItem", "PrependItem");
 		tweaks.Class("wxTreeListCtrl").NonNullReturn("AppendItem", "InsertItem", "PrependItem", "GetRootItem");
 		tweaks.Class("wxGenericDirCtrl").NonNullReturn("GetRootId");

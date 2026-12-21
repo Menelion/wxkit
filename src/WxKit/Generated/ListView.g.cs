@@ -30,7 +30,7 @@ public unsafe partial class ListView : ListCtrl {
 	public void Select(int index, bool select = true) => WxKitNative.ListViewSelect(Native, index, select ? (byte)1 : (byte)0);
 
 	/// <summary>Sets the column image for the specified column.</summary>
-	public void SetColumnImage(int column, int image) => WxKitNative.ListViewSetColumnImage(Native, column, image);
+	public void SetColumnImage(int column, int? image) => WxKitNative.ListViewSetColumnImage(Native, column, image ?? -1);
 
 	private static WxkWindow* CreateNative(out DirectorTarget director, Window parent, int id, Point? position, Size? size, ListCtrlStyle style) {
 		Application.VerifyAccess();
