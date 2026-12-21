@@ -20,8 +20,8 @@ WXK_FUNCTION(void) wxk_SpinCtrl_SetRange(wxk_Window* self, int32_t min, int32_t 
 	wxk::Guard([&] { static_cast<wxSpinCtrl*>(wxk::Unwrap(self))->SetRange(static_cast<int>(min), static_cast<int>(max)); });
 }
 
-WXK_FUNCTION(void) wxk_SpinCtrl_SetSelection(wxk_Window* self, int32_t from, int32_t to) noexcept {
-	wxk::Guard([&] { static_cast<wxSpinCtrl*>(wxk::Unwrap(self))->SetSelection(static_cast<long>(from), static_cast<long>(to)); });
+WXK_FUNCTION(void) wxk_SpinCtrl_SetSelection(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) noexcept {
+	wxk::Guard([&] { static_cast<wxSpinCtrl*>(wxk::Unwrap(self))->SetSelection(static_cast<long>(rangeStart), static_cast<long>(rangeEnd)); });
 }
 
 WXK_FUNCTION(wxk_String*) wxk_SpinCtrl_GetTextValue(wxk_Window* self) noexcept {

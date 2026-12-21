@@ -206,6 +206,8 @@ internal sealed class ClassTweak(string name) {
 	/// <summary>The number of milliseconds that means forever, for the members that take one, which Timeout.InfiniteTimeSpan is.</summary>
 	public Dictionary<(string Member, string Parameter), int> MillisecondsForever { get; } = [];
 
+	public Dictionary<string, (string First, string Second, string Length, bool IsLength)> Ranges { get; } = [];
+
 	/// <summary>Words of the class's member names respelled, such as Sel as Selection, by whole word.</summary>
 	public Dictionary<string, string> MemberWords { get; } = new(StringComparer.Ordinal);
 
@@ -561,6 +563,14 @@ internal sealed class ClassTweak(string name) {
 	public ClassTweak ParameterMilliseconds(string member, string parameter, int? forever = null) {
 		Milliseconds.Add((member, parameter));
 		if (forever is int value) MillisecondsForever[(member, parameter)] = value;
+		return this;
+	}
+
+	/// <summary>Makes two parameters that say where text starts and ends one Range.</summary>
+	/// <param name="length">The managed member with the length of the text, which an index from the end counts from.</param>
+	/// <param name="isLength">Whether the second parameter is how long the text is, rather than where it ends.</param>
+	public ClassTweak ParameterRange(string member, string first, string second, string length = "LastPosition", bool isLength = false) {
+		Ranges.Add(member, (first, second, length, isLength));
 		return this;
 	}
 

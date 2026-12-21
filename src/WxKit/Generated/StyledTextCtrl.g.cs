@@ -1323,7 +1323,10 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void Cancel() => WxKitNative.StyledTextCtrlCancel(Native);
 
 	/// <summary>Indicate that the internal state of a lexer has changed over a range and therefore there may be a need to redraw.</summary>
-	public int ChangeLexerState(int start, int end) => WxKitNative.StyledTextCtrlChangeLexerState(Native, start, end);
+	public int ChangeLexerState(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		return WxKitNative.StyledTextCtrlChangeLexerState(Native, rangeStart, rangeEnd);
+	}
 
 	/// <summary>Sets the new text control value.</summary>
 	public void ChangeValue(string value) {
@@ -1390,7 +1393,10 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void CmdKeyExecute(StyledTextCommand command) => WxKitNative.StyledTextCtrlCmdKeyExecute(Native, (int)command);
 
 	/// <summary>Colourise a segment of the document using the current lexing language.</summary>
-	public void Colorize(int start, int end) => WxKitNative.StyledTextCtrlColourise(Native, start, end);
+	public void Colorize(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		WxKitNative.StyledTextCtrlColourise(Native, rangeStart, rangeEnd);
+	}
 
 	/// <summary>Find the next line at or after lineStart that is a contracted fold header line.</summary>
 	public int ContractedFoldNext(int lineStart) => WxKitNative.StyledTextCtrlContractedFoldNext(Native, lineStart);
@@ -1405,13 +1411,22 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void CopyAllowLine() => WxKitNative.StyledTextCtrlCopyAllowLine(Native);
 
 	/// <summary>Copy a range of text to the clipboard.</summary>
-	public void CopyRange(int start, int end) => WxKitNative.StyledTextCtrlCopyRange(Native, start, end);
+	public void CopyRange(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		WxKitNative.StyledTextCtrlCopyRange(Native, rangeStart, rangeEnd);
+	}
 
 	/// <summary>Count characters between two positions.</summary>
-	public int CountCharacters(int start, int end) => WxKitNative.StyledTextCtrlCountCharacters(Native, start, end);
+	public int CountCharacters(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		return WxKitNative.StyledTextCtrlCountCharacters(Native, rangeStart, rangeEnd);
+	}
 
 	/// <summary>Count code units between two positions.</summary>
-	public int CountCodeUnits(int start, int end) => WxKitNative.StyledTextCtrlCountCodeUnits(Native, start, end);
+	public int CountCodeUnits(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		return WxKitNative.StyledTextCtrlCountCodeUnits(Native, rangeStart, rangeEnd);
+	}
 
 	/// <summary>Cut the selection to the clipboard.</summary>
 	public void Cut() => WxKitNative.StyledTextCtrlCut(Native);
@@ -1438,7 +1453,10 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void DeleteBackNotLine() => WxKitNative.StyledTextCtrlDeleteBackNotLine(Native);
 
 	/// <summary>Delete a range of text in the document.</summary>
-	public void DeleteRange(int start, int lengthDelete) => WxKitNative.StyledTextCtrlDeleteRange(Native, start, lengthDelete);
+	public void DeleteRange(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		WxKitNative.StyledTextCtrlDeleteRange(Native, rangeStart, rangeEnd - rangeStart);
+	}
 
 	/// <summary>Clear the selection.</summary>
 	public void DeleteSelection() => WxKitNative.StyledTextCtrlClear(Native);
@@ -1546,10 +1564,11 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void FormFeed() => WxKitNative.StyledTextCtrlFormFeed(Native);
 
 	/// <summary>On Windows, will draw the document into a display context such as a printer.</summary>
-	public int FormatRange(bool doDraw, int startPosition, int endPosition, DC draw, DC target, Rect renderRect, Rect pageRect) {
+	public int FormatRange(bool doDraw, Range range, DC draw, DC target, Rect renderRect, Rect pageRect) {
 		ArgumentNullException.ThrowIfNull(draw);
 		ArgumentNullException.ThrowIfNull(target);
-		return WxKitNative.StyledTextCtrlFormatRange(Native, doDraw ? (byte)1 : (byte)0, startPosition, endPosition, draw.Native, target.Native, renderRect, pageRect);
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		return WxKitNative.StyledTextCtrlFormatRange(Native, doDraw ? (byte)1 : (byte)0, rangeStart, rangeEnd, draw.Native, target.Native, renderRect, pageRect);
 	}
 
 	/// <summary>Free allocated sub styles.</summary>
@@ -1654,8 +1673,11 @@ public unsafe partial class StyledTextCtrl : Control {
 		}
 	}
 
-	/// <summary>Returns the string containing the text starting in the positions from and up to to in the control.</summary>
-	public string GetRange(int from, int to) => NativeString.Take(WxKitNative.StyledTextCtrlGetRange(Native, from, to));
+	/// <summary>Returns the text in a range, such as 5..10, whose end isn't included.</summary>
+	public string GetRange(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		return NativeString.Take(WxKitNative.StyledTextCtrlGetRange(Native, rangeStart, rangeEnd));
+	}
 
 	/// <summary>Set the way a character is drawn.</summary>
 	public string GetRepresentation(string encodedCharacter) {
@@ -1749,13 +1771,19 @@ public unsafe partial class StyledTextCtrl : Control {
 	public int IndicatorAllOnFor(int position) => WxKitNative.StyledTextCtrlIndicatorAllOnFor(Native, position);
 
 	/// <summary>Turn a indicator off over a range.</summary>
-	public void IndicatorClearRange(int start, int lengthClear) => WxKitNative.StyledTextCtrlIndicatorClearRange(Native, start, lengthClear);
+	public void IndicatorClearRange(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		WxKitNative.StyledTextCtrlIndicatorClearRange(Native, rangeStart, rangeEnd - rangeStart);
+	}
 
 	/// <summary>Where does a particular indicator end?</summary>
 	public int IndicatorEnd(int indicator, int position) => WxKitNative.StyledTextCtrlIndicatorEnd(Native, indicator, position);
 
 	/// <summary>Turn a indicator on over a range.</summary>
-	public void IndicatorFillRange(int start, int lengthFill) => WxKitNative.StyledTextCtrlIndicatorFillRange(Native, start, lengthFill);
+	public void IndicatorFillRange(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		WxKitNative.StyledTextCtrlIndicatorFillRange(Native, rangeStart, rangeEnd - rangeStart);
+	}
 
 	/// <summary>Get the alpha fill colour of the given indicator.</summary>
 	public int IndicatorGetAlpha(int indicator) => WxKitNative.StyledTextCtrlIndicatorGetAlpha(Native, indicator);
@@ -1819,8 +1847,11 @@ public unsafe partial class StyledTextCtrl : Control {
 		}
 	}
 
-	/// <summary>Is the range start..end considered a word?</summary>
-	public bool IsRangeWord(int start, int end) => WxKitNative.StyledTextCtrlIsRangeWord(Native, start, end) != 0;
+	/// <summary>Whether a range is a word.</summary>
+	public bool IsRangeWord(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		return WxKitNative.StyledTextCtrlIsRangeWord(Native, rangeStart, rangeEnd) != 0;
+	}
 
 	/// <summary>Copy the line containing the caret.</summary>
 	public void LineCopy() => WxKitNative.StyledTextCtrlLineCopy(Native);
@@ -2106,14 +2137,18 @@ public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Release all extended (&gt;255) style numbers.</summary>
 	public void ReleaseAllExtendedStyles() => WxKitNative.StyledTextCtrlReleaseAllExtendedStyles(Native);
 
-	/// <summary>Removes the text starting at the first given position up to (but not including) the character at the last position.</summary>
-	public void Remove(int from, int to) => WxKitNative.StyledTextCtrlRemove(Native, from, to);
+	/// <summary>Removes the text in a range, such as 5..10, whose end stays.</summary>
+	public void Remove(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		WxKitNative.StyledTextCtrlRemove(Native, rangeStart, rangeEnd);
+	}
 
-	/// <summary>Replaces the text starting at the first position up to (but not including) the character at the last position with the given text.</summary>
-	public void Replace(int from, int to, string value) {
+	/// <summary>Replaces the text in a range, such as 5..10, whose end stays.</summary>
+	public void Replace(Range range, string value) {
 		ArgumentNullException.ThrowIfNull(value);
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
 		fixed (char* valueText = value) {
-			WxKitNative.StyledTextCtrlReplace(Native, from, to, valueText, NativeString.Length(value));
+			WxKitNative.StyledTextCtrlReplace(Native, rangeStart, rangeEnd, valueText, NativeString.Length(value));
 		}
 	}
 
@@ -2201,6 +2236,12 @@ public unsafe partial class StyledTextCtrl : Control {
 		fixed (char* textText = text) {
 			return WxKitNative.StyledTextCtrlSearchPrev(Native, (int)searchFlags, textText, NativeString.Length(text));
 		}
+	}
+
+	/// <summary>Selects a range of the text, such as 5..10, whose end isn't selected, or .. for all of it.</summary>
+	public void Select(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		WxKitNative.StyledTextCtrlSetSelection(Native, rangeStart, rangeEnd);
 	}
 
 	/// <summary>Select all the text in the document.</summary>
@@ -2323,9 +2364,6 @@ public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Remember the current position in the undo history as the position at which the document was saved.</summary>
 	public void SetSavePoint() => WxKitNative.StyledTextCtrlSetSavePoint(Native);
 
-	/// <summary>Selects the text starting at the first position up to (but not including) the character at the last position.</summary>
-	public void SetSelection(int from, int to) => WxKitNative.StyledTextCtrlSetSelection(Native, from, to);
-
 	/// <summary>Set the background colour of the main and additional selections and whether to use this setting.</summary>
 	public void SetSelectionBackground(Color? background) => WxKitNative.StyledTextCtrlSetSelBackground(Native, background is not null ? (byte)1 : (byte)0, global::WxKit.Color.ToNative(background.GetValueOrDefault()));
 
@@ -2354,7 +2392,10 @@ public unsafe partial class StyledTextCtrl : Control {
 	public void SetStyling(int length, int style) => WxKitNative.StyledTextCtrlSetStyling(Native, length, style);
 
 	/// <summary>Sets both the start and end of the target in one call.</summary>
-	public void SetTargetRange(int start, int end) => WxKitNative.StyledTextCtrlSetTargetRange(Native, start, end);
+	public void SetTargetRange(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		WxKitNative.StyledTextCtrlSetTargetRange(Native, rangeStart, rangeEnd);
+	}
 
 	/// <summary>Set the vertical scrollbar to use instead of the one that's built-in.</summary>
 	public void SetVerticalScrollBar(ScrollBar bar) {

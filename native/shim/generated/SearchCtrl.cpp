@@ -60,8 +60,8 @@ WXK_FUNCTION(void) wxk_SearchCtrl_ForceUpper(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxTextEntry*>(static_cast<wxSearchCtrl*>(wxk::Unwrap(self)))->ForceUpper(); });
 }
 
-WXK_FUNCTION(wxk_String*) wxk_SearchCtrl_GetRange(wxk_Window* self, int32_t from, int32_t to) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxTextEntry*>(static_cast<wxSearchCtrl*>(wxk::Unwrap(self)))->GetRange(static_cast<long>(from), static_cast<long>(to))); });
+WXK_FUNCTION(wxk_String*) wxk_SearchCtrl_GetRange(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) noexcept {
+	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxTextEntry*>(static_cast<wxSearchCtrl*>(wxk::Unwrap(self)))->GetRange(static_cast<long>(rangeStart), static_cast<long>(rangeEnd))); });
 }
 
 WXK_FUNCTION(void) wxk_SearchCtrl_Paste(wxk_Window* self) noexcept {
@@ -72,12 +72,12 @@ WXK_FUNCTION(void) wxk_SearchCtrl_Redo(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxTextEntry*>(static_cast<wxSearchCtrl*>(wxk::Unwrap(self)))->Redo(); });
 }
 
-WXK_FUNCTION(void) wxk_SearchCtrl_Remove(wxk_Window* self, int32_t from, int32_t to) noexcept {
-	wxk::Guard([&] { static_cast<wxTextEntry*>(static_cast<wxSearchCtrl*>(wxk::Unwrap(self)))->Remove(static_cast<long>(from), static_cast<long>(to)); });
+WXK_FUNCTION(void) wxk_SearchCtrl_Remove(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) noexcept {
+	wxk::Guard([&] { static_cast<wxTextEntry*>(static_cast<wxSearchCtrl*>(wxk::Unwrap(self)))->Remove(static_cast<long>(rangeStart), static_cast<long>(rangeEnd)); });
 }
 
-WXK_FUNCTION(void) wxk_SearchCtrl_Replace(wxk_Window* self, int32_t from, int32_t to, const char16_t* value, size_t valueLength) noexcept {
-	wxk::Guard([&] { static_cast<wxTextEntry*>(static_cast<wxSearchCtrl*>(wxk::Unwrap(self)))->Replace(static_cast<long>(from), static_cast<long>(to), wxk::FromUtf16(value, valueLength)); });
+WXK_FUNCTION(void) wxk_SearchCtrl_Replace(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd, const char16_t* value, size_t valueLength) noexcept {
+	wxk::Guard([&] { static_cast<wxTextEntry*>(static_cast<wxSearchCtrl*>(wxk::Unwrap(self)))->Replace(static_cast<long>(rangeStart), static_cast<long>(rangeEnd), wxk::FromUtf16(value, valueLength)); });
 }
 
 WXK_FUNCTION(void) wxk_SearchCtrl_SetInsertionPointEnd(wxk_Window* self) noexcept {
@@ -88,8 +88,8 @@ WXK_FUNCTION(void) wxk_SearchCtrl_SetMaxLength(wxk_Window* self, size_t length) 
 	wxk::Guard([&] { static_cast<wxTextEntry*>(static_cast<wxSearchCtrl*>(wxk::Unwrap(self)))->SetMaxLength(length); });
 }
 
-WXK_FUNCTION(void) wxk_SearchCtrl_SetSelection(wxk_Window* self, int32_t from, int32_t to) noexcept {
-	wxk::Guard([&] { static_cast<wxTextEntry*>(static_cast<wxSearchCtrl*>(wxk::Unwrap(self)))->SetSelection(static_cast<long>(from), static_cast<long>(to)); });
+WXK_FUNCTION(void) wxk_SearchCtrl_SetSelection(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) noexcept {
+	wxk::Guard([&] { static_cast<wxTextEntry*>(static_cast<wxSearchCtrl*>(wxk::Unwrap(self)))->SetSelection(static_cast<long>(rangeStart), static_cast<long>(rangeEnd)); });
 }
 
 WXK_FUNCTION(void) wxk_SearchCtrl_SelectAll(wxk_Window* self) noexcept {

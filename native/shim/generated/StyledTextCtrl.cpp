@@ -44,8 +44,8 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_ClearAll(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->ClearAll(); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_DeleteRange(wxk_Window* self, int32_t start, int32_t lengthDelete) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->DeleteRange(static_cast<int>(start), static_cast<int>(lengthDelete)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_DeleteRange(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->DeleteRange(static_cast<int>(rangeStart), static_cast<int>(rangeEnd)); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_ClearDocumentStyle(wxk_Window* self) noexcept {
@@ -88,8 +88,8 @@ WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_FindText(wxk_Window* self, int32_t minP
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->FindText(static_cast<int>(minPosition), static_cast<int>(maxPosition), wxk::FromUtf16(text, textLength), static_cast<int>(flags))); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_SetTargetRange(wxk_Window* self, int32_t start, int32_t end) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetTargetRange(static_cast<int>(start), static_cast<int>(end)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_SetTargetRange(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetTargetRange(static_cast<int>(rangeStart), static_cast<int>(rangeEnd)); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_TargetFromSelection(wxk_Window* self) noexcept {
@@ -144,8 +144,8 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_Clear(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->Clear(); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_CopyRange(wxk_Window* self, int32_t start, int32_t end) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->CopyRange(static_cast<int>(start), static_cast<int>(end)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_CopyRange(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->CopyRange(static_cast<int>(rangeStart), static_cast<int>(rangeEnd)); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_CopyAllowLine(wxk_Window* self) noexcept {
@@ -196,8 +196,8 @@ WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetColumn(wxk_Window* self, int32_t pos
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->GetColumn(static_cast<int>(position))); });
 }
 
-WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_CountCharacters(wxk_Window* self, int32_t start, int32_t end) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->CountCharacters(static_cast<int>(start), static_cast<int>(end))); });
+WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_CountCharacters(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->CountCharacters(static_cast<int>(rangeStart), static_cast<int>(rangeEnd))); });
 }
 
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_GetLineEndPosition(wxk_Window* self, int32_t line) noexcept {
@@ -404,8 +404,8 @@ WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_WordEndPosition(wxk_Window* self, int32
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->WordEndPosition(static_cast<int>(position), onlyWordCharacters != 0)); });
 }
 
-WXK_FUNCTION(uint8_t) wxk_StyledTextCtrl_IsRangeWord(wxk_Window* self, int32_t start, int32_t end) noexcept {
-	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->IsRangeWord(static_cast<int>(start), static_cast<int>(end))) ? 1 : 0; });
+WXK_FUNCTION(uint8_t) wxk_StyledTextCtrl_IsRangeWord(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) noexcept {
+	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->IsRangeWord(static_cast<int>(rangeStart), static_cast<int>(rangeEnd))) ? 1 : 0; });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_SetCharsDefault(wxk_Window* self) noexcept {
@@ -680,8 +680,8 @@ WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_MarkerNumberFromLine(wxk_Window* self, 
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MarkerNumberFromLine(static_cast<int>(line), static_cast<int>(which))); });
 }
 
-WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_CountCodeUnits(wxk_Window* self, int32_t start, int32_t end) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->CountCodeUnits(static_cast<int>(start), static_cast<int>(end))); });
+WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_CountCodeUnits(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->CountCodeUnits(static_cast<int>(rangeStart), static_cast<int>(rangeEnd))); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_LineReverse(wxk_Window* self) noexcept {
@@ -908,12 +908,12 @@ WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_IndicatorGetFlags(wxk_Window* self, int
 	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->IndicatorGetFlags(static_cast<int>(indicator))); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_IndicatorFillRange(wxk_Window* self, int32_t start, int32_t lengthFill) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->IndicatorFillRange(static_cast<int>(start), static_cast<int>(lengthFill)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_IndicatorFillRange(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->IndicatorFillRange(static_cast<int>(rangeStart), static_cast<int>(rangeEnd)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_IndicatorClearRange(wxk_Window* self, int32_t start, int32_t lengthClear) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->IndicatorClearRange(static_cast<int>(start), static_cast<int>(lengthClear)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_IndicatorClearRange(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->IndicatorClearRange(static_cast<int>(rangeStart), static_cast<int>(rangeEnd)); });
 }
 
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_IndicatorAllOnFor(wxk_Window* self, int32_t position) noexcept {
@@ -1396,8 +1396,8 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_StopRecord(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->StopRecord(); });
 }
 
-WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_FormatRange(wxk_Window* self, uint8_t doDraw, int32_t startPosition, int32_t endPosition, wxk_Object* draw, wxk_Object* target, wxk_Rect renderRect, wxk_Rect pageRect) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->FormatRange(doDraw != 0, static_cast<int>(startPosition), static_cast<int>(endPosition), static_cast<wxDC*>(wxk::Unwrap(draw)), static_cast<wxDC*>(wxk::Unwrap(target)), wxk::FromRect(renderRect), wxk::FromRect(pageRect))); });
+WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_FormatRange(wxk_Window* self, uint8_t doDraw, int32_t rangeStart, int32_t rangeEnd, wxk_Object* draw, wxk_Object* target, wxk_Rect renderRect, wxk_Rect pageRect) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->FormatRange(doDraw != 0, static_cast<int>(rangeStart), static_cast<int>(rangeEnd), static_cast<wxDC*>(wxk::Unwrap(draw)), static_cast<wxDC*>(wxk::Unwrap(target)), wxk::FromRect(renderRect), wxk::FromRect(pageRect))); });
 }
 
 WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_VisibleFromDocLine(wxk_Window* self, int32_t documentLine) noexcept {
@@ -1512,12 +1512,12 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_MultiEdgeClearAll(wxk_Window* self) noexce
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->MultiEdgeClearAll(); });
 }
 
-WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_ChangeLexerState(wxk_Window* self, int32_t start, int32_t end) noexcept {
-	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->ChangeLexerState(static_cast<int>(start), static_cast<int>(end))); });
+WXK_FUNCTION(int32_t) wxk_StyledTextCtrl_ChangeLexerState(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->ChangeLexerState(static_cast<int>(rangeStart), static_cast<int>(rangeEnd))); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_Colourise(wxk_Window* self, int32_t start, int32_t end) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->Colourise(static_cast<int>(start), static_cast<int>(end)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_Colourise(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->Colourise(static_cast<int>(rangeStart), static_cast<int>(rangeEnd)); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_SetProperty(wxk_Window* self, const char16_t* key, size_t keyLength, const char16_t* value, size_t valueLength) noexcept {
@@ -1660,16 +1660,16 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_WriteText(wxk_Window* self, const char16_t
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->WriteText(wxk::FromUtf16(text, textLength)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_Remove(wxk_Window* self, int32_t from, int32_t to) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->Remove(static_cast<long>(from), static_cast<long>(to)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_Remove(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->Remove(static_cast<long>(rangeStart), static_cast<long>(rangeEnd)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_Replace(wxk_Window* self, int32_t from, int32_t to, const char16_t* value, size_t valueLength) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->Replace(static_cast<long>(from), static_cast<long>(to), wxk::FromUtf16(value, valueLength)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_Replace(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd, const char16_t* value, size_t valueLength) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->Replace(static_cast<long>(rangeStart), static_cast<long>(rangeEnd), wxk::FromUtf16(value, valueLength)); });
 }
 
-WXK_FUNCTION(void) wxk_StyledTextCtrl_SetSelection(wxk_Window* self, int32_t from, int32_t to) noexcept {
-	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetSelection(static_cast<long>(from), static_cast<long>(to)); });
+WXK_FUNCTION(void) wxk_StyledTextCtrl_SetSelection(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->SetSelection(static_cast<long>(rangeStart), static_cast<long>(rangeEnd)); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_SelectNone(wxk_Window* self) noexcept {
@@ -1720,8 +1720,8 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_ChangeValue(wxk_Window* self, const char16
 	wxk::Guard([&] { static_cast<wxTextEntryBase*>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self)))->ChangeValue(wxk::FromUtf16(value, valueLength)); });
 }
 
-WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_GetRange(wxk_Window* self, int32_t from, int32_t to) noexcept {
-	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxTextEntryBase*>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self)))->GetRange(static_cast<long>(from), static_cast<long>(to))); });
+WXK_FUNCTION(wxk_String*) wxk_StyledTextCtrl_GetRange(wxk_Window* self, int32_t rangeStart, int32_t rangeEnd) noexcept {
+	return wxk::Guard<wxk_String*>(nullptr, [&]() -> wxk_String* { return wxk::ToUtf16(static_cast<wxTextEntryBase*>(static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self)))->GetRange(static_cast<long>(rangeStart), static_cast<long>(rangeEnd))); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_SetInsertionPointEnd(wxk_Window* self) noexcept {

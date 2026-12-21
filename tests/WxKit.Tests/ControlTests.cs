@@ -241,12 +241,35 @@ public class ControlTests {
 	[Fact]
 	public Task SelectsTextByStartAndLength() => Gui.WithFrame(frame => {
 		TextCtrl text = new(frame, "hello world");
-		text.SetSelection(6, 11);
+		text.Select(6..11);
 		Assert.Equal(6, text.SelectionStart);
 		Assert.Equal(5, text.SelectionLength);
 		text.SelectionStart = 0;
 		Assert.Equal("hello", text.SelectedText);
 		text.SelectionLength = 4;
 		Assert.Equal("hell", text.SelectedText);
+	});
+
+	[Fact]
+	public Task TakesRangesThatCountFromTheEnd() => Gui.WithFrame(frame => {
+		TextCtrl text = new(frame, "hello world");
+		text.Select(..);
+		Assert.Equal("hello world", text.SelectedText);
+		text.Select(^5..);
+		Assert.Equal("world", text.SelectedText);
+		Assert.Equal("hell", text.GetRange(..^7));
+		text.Remove(5..^0);
+		text.Replace(..1, "J");
+		Assert.Equal("Jello", text.Value);
+		ComboBox combo = new(frame, "one two");
+		combo.Replace(^3.., "three");
+		Assert.Equal("one three", combo.Value);
+		SearchCtrl search = new(frame, "one two");
+		Assert.Equal("two", search.GetRange(4..));
+		SpinCtrl spin = new(frame, 42);
+		spin.Select(..);
+		text.Value = "";
+		text.Select(^1..);
+		Assert.Equal(0, text.SelectionLength);
 	});
 }

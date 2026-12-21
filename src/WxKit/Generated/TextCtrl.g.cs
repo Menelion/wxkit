@@ -177,8 +177,11 @@ public unsafe partial class TextCtrl : Control {
 	/// <summary>Returns the contents of a given line in the text control, not including any trailing newline character(s).</summary>
 	public string GetLineText(int lineNumber) => NativeString.Take(WxKitNative.TextCtrlGetLineText(Native, lineNumber));
 
-	/// <summary>Returns the string containing the text starting in the positions from and up to to in the control.</summary>
-	public string GetRange(int from, int to) => NativeString.Take(WxKitNative.TextCtrlGetRange(Native, from, to));
+	/// <summary>Returns the text in a range, such as 5..10, whose end isn't included.</summary>
+	public string GetRange(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		return NativeString.Take(WxKitNative.TextCtrlGetRange(Native, rangeStart, rangeEnd));
+	}
 
 	/// <summary>Sets the content of a multiline text control from a Pango markup buffer.</summary>
 	public bool GtkSetPangoMarkup(string text) {
@@ -231,14 +234,18 @@ public unsafe partial class TextCtrl : Control {
 	/// <summary>If there is a redo facility and the last operation can be redone, redoes the last operation.</summary>
 	public void Redo() => WxKitNative.TextCtrlRedo(Native);
 
-	/// <summary>Removes the text starting at the first given position up to (but not including) the character at the last position.</summary>
-	public void Remove(int from, int to) => WxKitNative.TextCtrlRemove(Native, from, to);
+	/// <summary>Removes the text in a range, such as 5..10, whose end stays.</summary>
+	public void Remove(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		WxKitNative.TextCtrlRemove(Native, rangeStart, rangeEnd);
+	}
 
-	/// <summary>Replaces the text starting at the first position up to (but not including) the character at the last position with the given text.</summary>
-	public void Replace(int from, int to, string value) {
+	/// <summary>Replaces the text in a range, such as 5..10, whose end stays.</summary>
+	public void Replace(Range range, string value) {
 		ArgumentNullException.ThrowIfNull(value);
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
 		fixed (char* valueText = value) {
-			WxKitNative.TextCtrlReplace(Native, from, to, valueText, NativeString.Length(value));
+			WxKitNative.TextCtrlReplace(Native, rangeStart, rangeEnd, valueText, NativeString.Length(value));
 		}
 	}
 
@@ -248,6 +255,12 @@ public unsafe partial class TextCtrl : Control {
 		fixed (char* fileNameText = fileName) {
 			return WxKitNative.TextCtrlSaveFile(Native, fileNameText, NativeString.Length(fileName), (int)fileType) != 0;
 		}
+	}
+
+	/// <summary>Selects a range of the text, such as 5..10, whose end isn't selected, or .. for all of it.</summary>
+	public void Select(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		WxKitNative.TextCtrlSetSelection(Native, rangeStart, rangeEnd);
 	}
 
 	/// <summary>Selects all text in the control.</summary>
@@ -264,9 +277,6 @@ public unsafe partial class TextCtrl : Control {
 
 	/// <summary>This function sets the maximum number of characters the user can enter into the control.</summary>
 	public void SetMaxLength(int length) => WxKitNative.TextCtrlSetMaxLength(Native, checked((nuint)length));
-
-	/// <summary>Selects the text starting at the first position up to (but not including) the character at the last position.</summary>
-	public void SetSelection(int from, int to) => WxKitNative.TextCtrlSetSelection(Native, from, to);
 
 	/// <summary>Makes the line containing the given position visible.</summary>
 	public void ShowPosition(int position) => WxKitNative.TextCtrlShowPosition(Native, position);

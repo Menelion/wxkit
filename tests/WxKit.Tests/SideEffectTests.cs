@@ -27,7 +27,7 @@ public class SideEffectTests {
 	[Fact]
 	public Task ChangeValueWithTheSameShortValueKeepsTheInsertionPoint() => Gui.WithFrame(frame => {
 		TextCtrl text = new(frame, Lines(10), style: TextCtrlStyle.MultiLine);
-		text.SetSelection(20, 20);
+		text.Select(20..20);
 		text.ChangeValue(text.Value);
 		Assert.Equal(20, text.InsertionPoint);
 	});
@@ -38,7 +38,7 @@ public class SideEffectTests {
 		TextCtrl text = LongText(frame, TextCtrlStyle.None);
 		text.ChangeValue(Lines(200));
 		Assert.True(text.LastPosition > 0x400);
-		text.SetSelection(500, 500);
+		text.Select(500..500);
 		text.ChangeValue(text.Value);
 		Assert.Equal(500, text.InsertionPoint);
 	});
@@ -52,7 +52,7 @@ public class SideEffectTests {
 		int changes = 0;
 		text.TextChanged += (_, _) => changes++;
 		Win32.ScrollLinesOf(text, 100);
-		text.SetSelection(500, 500);
+		text.Select(500..500);
 		int top = Win32.FirstVisibleLine(text);
 		Assert.NotEqual(0, top);
 		text.Value = text.Value;
@@ -79,7 +79,7 @@ public class SideEffectTests {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Checks wxMSW's SetWindowStyleFlag, which recreates a rich control to align it.");
 		TextCtrl text = LongText(frame, TextCtrlStyle.Rich2);
 		await Focus(frame, text);
-		text.SetSelection(4, 13);
+		text.Select(4..13);
 		nint handle = text.NativeHandle;
 		text.Style |= TextCtrlStyle.Center;
 		Assert.Equal(Lines(60), text.Value);
@@ -90,7 +90,7 @@ public class SideEffectTests {
 	public Task ChangingTheAlignmentOfARichTextCtrlKeepsItsUndoAndStylesOnWindows() => Gui.WithFrame(frame => {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Checks wxMSW's SetWindowStyleFlag, which recreates a rich control to align it.");
 		TextCtrl text = LongText(frame, TextCtrlStyle.Rich2);
-		Assert.True(text.SetStyle(0, 4, new TextStyle { FontWeight = FontWeight.Bold }));
+		Assert.True(text.SetStyle(0..4, new TextStyle { FontWeight = FontWeight.Bold }));
 		text.Style |= TextCtrlStyle.Right;
 		Assert.Equal((FontWeight.Bold, true), (text.GetStyle(1)!.FontWeight, text.CanUndo));
 	});
@@ -109,7 +109,7 @@ public class SideEffectTests {
 		Assert.Equal(7, text.GetLineLength(40));
 		Assert.True(text.TryGetColumnAndLine(text.PositionFromColumnAndLine(3, 45), out int column, out int line));
 		Assert.Equal((3, 45), (column, line));
-		Assert.Equal("Line 50", text.GetRange(text.PositionFromColumnAndLine(0, 50), text.PositionFromColumnAndLine(7, 50)));
+		Assert.Equal("Line 50", text.GetRange(text.PositionFromColumnAndLine(0, 50)..text.PositionFromColumnAndLine(7, 50)));
 		Assert.Equal(top, Win32.FirstVisibleLine(text));
 		Assert.Equal(caret, Win32.CaretPosition);
 		text.ShowPosition(text.PositionFromColumnAndLine(0, 50));
@@ -125,13 +125,13 @@ public class SideEffectTests {
 			int second = text.PositionFromColumnAndLine(0, 1);
 			int third = text.PositionFromColumnAndLine(0, 2);
 			int last = text.LastPosition;
-			Assert.Equal("first", text.GetRange(0, 5));
-			Assert.Equal("line\nsecond", text.GetRange(6, second + 6));
-			Assert.Equal("second", text.GetRange(second, second + 6));
-			Assert.Equal("line\n", text.GetRange(second + 7, third));
-			Assert.Equal("third", text.GetRange(third, last));
-			Assert.Equal("first line\nsecond line\nthird", text.GetRange(0, last));
-			Assert.Equal("", text.GetRange(last, last));
+			Assert.Equal("first", text.GetRange(0..5));
+			Assert.Equal("line\nsecond", text.GetRange(6..(second + 6)));
+			Assert.Equal("second", text.GetRange(second..(second + 6)));
+			Assert.Equal("line\n", text.GetRange((second + 7)..third));
+			Assert.Equal("third", text.GetRange(third..last));
+			Assert.Equal("first line\nsecond line\nthird", text.GetRange(0..last));
+			Assert.Equal("", text.GetRange(last..last));
 			text.Destroy();
 		}
 	});
@@ -144,7 +144,7 @@ public class SideEffectTests {
 		foreach (TextCtrlStyle style in new[] { TextCtrlStyle.Rich, TextCtrlStyle.Rich2 }) {
 			TextCtrl text = new(frame, value, style: TextCtrlStyle.MultiLine | TextCtrlStyle.DontWrap | style);
 			int middle = text.LastPosition / 2;
-			TimeSpan range = Fastest(() => Assert.Equal(value.Substring(middle, 100), text.GetRange(middle, middle + 100)));
+			TimeSpan range = Fastest(() => Assert.Equal(value.Substring(middle, 100), text.GetRange(middle..(middle + 100))));
 			TimeSpan whole = Fastest(() => Assert.Equal(value.Length, text.Value.Length));
 			// It took a sixth of the time reading the whole text takes, and now takes a few hundredths of a millisecond.
 			Assert.True(range * 50 < whole, $"{style}: 100 characters took {range.TotalMilliseconds} ms, the whole text {whole.TotalMilliseconds} ms.");
@@ -442,7 +442,7 @@ public class SideEffectTests {
 			Win32.TypeCharacter(text, 'x');
 			Win32.TypeCharacter(text, 'y');
 			Assert.Equal(32769, text.LastPosition);
-			Assert.Equal("xy", text.GetRange(32767, 32769));
+			Assert.Equal("xy", text.GetRange(32767..32769));
 			Assert.Equal(0, limits);
 			text.Destroy();
 		}
@@ -456,7 +456,7 @@ public class SideEffectTests {
 		TextCtrl text = new(frame, value, size: new Size(200, 100), style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.DontWrap);
 		text.EmptyUndoBuffer();
 		text.DiscardEdits();
-		text.SetSelection(10, 20);
+		text.Select(10..20);
 		int changes = 0;
 		text.TextChanged += (_, _) => changes++;
 		nint handle = text.NativeHandle;

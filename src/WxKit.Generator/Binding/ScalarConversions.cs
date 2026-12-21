@@ -197,6 +197,25 @@ internal sealed class UseSettingConversion(Conversion value) : Conversion {
 	public override bool AcceptsNull => true;
 }
 
+/// <summary>Two positions in a control's text, or a position and a length, as a Range, whose indexes can count from the end.</summary>
+internal sealed class RangeConversion(Conversion first, Conversion second, string length, bool isLength) : Conversion {
+	public override string Suffix => first.Suffix + second.Suffix;
+
+	public override string Fallback => "0";
+
+	public override IEnumerable<string> CParameters(string name) => [.. first.CParameters(name + "Start"), .. second.CParameters(name + "End")];
+
+	public override string ToCpp(string name) => $"{first.ToCpp(name + "Start")}, {second.ToCpp(name + "End")}";
+
+	public override IEnumerable<string> InteropParameters(string name) => [.. first.InteropParameters(name + "Start"), .. second.InteropParameters(name + "End")];
+
+	public override string ManagedType(bool nullable) => "Range";
+
+	public override string? Prepare(string name) => $"(int {name}Start, int {name}End) = TextRanges.Resolve({name}, this, static control => control.{length});";
+
+	public override IEnumerable<string> InteropArguments(string name, bool nullable) => [.. first.InteropArguments(name + "Start", nullable), .. second.InteropArguments(isLength ? $"{name}End - {name}Start" : name + "End", nullable)];
+}
+
 internal sealed class DateTimeConversion : Conversion {
 	public static DateTimeConversion Instance { get; } = new();
 

@@ -18,6 +18,7 @@
 	<ItemGroup>
 		<Compile Include="Translation.fs" />
 		<Compile Include="Layout.fs" />
+		<Compile Include="Text.fs" />
 	</ItemGroup>
 
 	<ItemGroup>

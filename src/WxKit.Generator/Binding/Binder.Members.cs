@@ -18,7 +18,7 @@ internal sealed partial class Binder {
 		foreach (string kept in tweak.KeptAlive) {
 			if (!candidates.Any(member => member.Name == bound.CppName && member.Parameters.Any(parameter => parameter.Name == kept))) throw new InvalidOperationException($"A tweak keeps {bound.CppName}'s constructor parameter {kept} alive, which no constructor has.");
 		}
-		foreach (string named in (tweak.OnlyMembers ?? []).Concat(tweak.IgnoredMembers).Concat(tweak.InternalMembers).Concat(tweak.MemberGuards.Keys).Concat(tweak.OverloadGuards.Select(static guard => guard.Overload.Member)).Concat(tweak.IgnoredOverloads.Select(static ignored => ignored.Member)).Concat(tweak.NullableParameters.Select(static nullable => nullable.Member)).Concat(tweak.NonNullReturns).Concat(tweak.Summaries.Keys).Concat(tweak.Renames.Keys.Where(name => !tweak.PropertyPairs.ContainsKey(name))).Concat(tweak.PropertyPairs.Values.SelectMany(static pair => pair.Setter is null ? [pair.Getter] : new[] { pair.Getter, pair.Setter }))) {
+		foreach (string named in (tweak.OnlyMembers ?? []).Concat(tweak.IgnoredMembers).Concat(tweak.Ranges.Keys).Concat(tweak.InternalMembers).Concat(tweak.MemberGuards.Keys).Concat(tweak.OverloadGuards.Select(static guard => guard.Overload.Member)).Concat(tweak.IgnoredOverloads.Select(static ignored => ignored.Member)).Concat(tweak.NullableParameters.Select(static nullable => nullable.Member)).Concat(tweak.NonNullReturns).Concat(tweak.Summaries.Keys).Concat(tweak.Renames.Keys.Where(name => !tweak.PropertyPairs.ContainsKey(name))).Concat(tweak.PropertyPairs.Values.SelectMany(static pair => pair.Setter is null ? [pair.Getter] : new[] { pair.Getter, pair.Setter }))) {
 			if (!known.Contains(named)) throw new InvalidOperationException($"A tweak names {bound.CppName}::{named}, which the interface headers do not have.");
 		}
 		string shortName = bound.CppName;
@@ -210,6 +210,10 @@ internal sealed partial class Binder {
 			// wxWidgets abbreviates both a column and a color as col, and only a number is a column.
 			string managedName = owner.Tweak.ParameterNames.GetValueOrDefault((member.Name, parameter.Name)) ?? (parameter.Name == "col" && parameter.Type.Contains("wxColour", StringComparison.Ordinal) ? "color" : Naming.Respell(Naming.Respell(Naming.Parameter(parameter.Name), owner.Tweak.MemberWords), owner.Tweak.ParameterWords));
 			parameters.Add(new BoundParameter(parameter.Name, managedName, conversion, nullable, managedDefault));
+		}
+		if (owner.Tweak.Ranges.TryGetValue(member.Name, out (string First, string Second, string Length, bool IsLength) range) && parameters.FindIndex(parameter => parameter.CppName == range.First) is >= 0 and int start && start + 1 < parameters.Count && parameters[start + 1].CppName == range.Second) {
+			parameters[start] = new BoundParameter("range", "range", new RangeConversion(parameters[start].Conversion, parameters[start + 1].Conversion, range.Length, range.IsLength), false, null);
+			parameters.RemoveAt(start + 1);
 		}
 		List<int> lists = [.. parameters.Select(static (parameter, index) => (parameter, index)).Where(static pair => pair.parameter.Conversion is OutListConversion && pair.parameter.Default is null).Select(static pair => pair.index)];
 		if (!isConstructor && lists is [int position] && returns is VoidConversion or BoolConversion or NumberConversion or CountConversion) {

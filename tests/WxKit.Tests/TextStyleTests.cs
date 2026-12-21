@@ -19,7 +19,7 @@ public class TextStyleTests {
 	public Task MakesARangeBoldAndKeepsTheRestOfItsFont() => Gui.WithFrame(frame => {
 		TextCtrl text = RichText(frame, "plain bold plain");
 		Font font = text.Font!;
-		Assert.True(text.SetStyle(6, 10, new TextStyle { FontWeight = FontWeight.Bold }));
+		Assert.True(text.SetStyle(6..10, new TextStyle { FontWeight = FontWeight.Bold }));
 		TextStyle bold = text.GetStyle(7)!;
 		Assert.Equal(FontWeight.Bold, bold.FontWeight);
 		Assert.Equal(font.PointSize, bold.FontSize);
@@ -31,7 +31,7 @@ public class TextStyleTests {
 	[Fact]
 	public Task GivesBackColorsUnderlinesAndStrikethrough() => Gui.WithFrame(frame => {
 		TextCtrl text = RichText(frame, "some styled text");
-		Assert.True(text.SetStyle(5, 11, new TextStyle {
+		Assert.True(text.SetStyle(5..11, new TextStyle {
 			ForegroundColor = Red,
 			BackgroundColor = Blue,
 			Underline = TextUnderline.Solid,
@@ -69,7 +69,7 @@ public class TextStyleTests {
 	public Task GivesBackParagraphsOnWindows() => Gui.WithFrame(frame => {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows reports a paragraph's tabs and indents.");
 		TextCtrl text = RichText(frame, "a paragraph\twith a tab");
-		Assert.True(text.SetStyle(0, text.LastPosition, new TextStyle { LeftIndent = 5, LeftSubIndent = 2.5, RightIndent = 3, Tabs = [10, 20.5], Alignment = TextAlignment.Center }));
+		Assert.True(text.SetStyle(0..text.LastPosition, new TextStyle { LeftIndent = 5, LeftSubIndent = 2.5, RightIndent = 3, Tabs = [10, 20.5], Alignment = TextAlignment.Center }));
 		TextStyle styled = text.GetStyle(3)!;
 		Assert.Equal(5, styled.LeftIndent);
 		Assert.Equal(2.5, styled.LeftSubIndent);
@@ -81,9 +81,9 @@ public class TextStyleTests {
 	[Fact]
 	public Task KeepsWhatAStyleDoesNotSetAcrossARange() => Gui.WithFrame(frame => {
 		TextCtrl text = RichText(frame, "red blue");
-		Assert.True(text.SetStyle(0, 3, new TextStyle { ForegroundColor = Red }));
-		Assert.True(text.SetStyle(4, 8, new TextStyle { ForegroundColor = Blue }));
-		Assert.True(text.SetStyle(0, 8, new TextStyle { FontStyle = FontStyle.Italic }));
+		Assert.True(text.SetStyle(0..3, new TextStyle { ForegroundColor = Red }));
+		Assert.True(text.SetStyle(4..8, new TextStyle { ForegroundColor = Blue }));
+		Assert.True(text.SetStyle(0..8, new TextStyle { FontStyle = FontStyle.Italic }));
 		TextStyle red = text.GetStyle(1)!;
 		TextStyle blue = text.GetStyle(5)!;
 		AssertColor(Red, red.ForegroundColor);
@@ -95,8 +95,8 @@ public class TextStyleTests {
 	[Fact]
 	public Task ReadsTheCharacterAtTheInsertionPoint() => Gui.WithFrame(frame => {
 		TextCtrl text = RichText(frame, "redplain");
-		Assert.True(text.SetStyle(0, 3, new TextStyle { ForegroundColor = Red }));
-		text.SetSelection(3, 3);
+		Assert.True(text.SetStyle(0..3, new TextStyle { ForegroundColor = Red }));
+		text.Select(3..3);
 		Assert.Equal(text.GetStyle(5)!.ForegroundColor, text.GetStyle(3)!.ForegroundColor);
 		AssertColor(Red, text.GetStyle(2)!.ForegroundColor);
 		Assert.Equal(3, text.InsertionPoint);
@@ -106,10 +106,10 @@ public class TextStyleTests {
 	public Task LeavesTheSelectionAsItWas() => Gui.WithFrame(frame => {
 		TextCtrl text = RichText(frame, "one two three four");
 		frame.Show();
-		text.SetSelection(4, 13);
-		Assert.True(text.SetStyle(0, 3, new TextStyle { ForegroundColor = Red }));
-		Assert.True(text.SetStyle(14, 18, new TextStyle { FontWeight = FontWeight.Bold, Alignment = TextAlignment.Center }));
-		Assert.True(text.SetStyles([new(0, 3, new TextStyle { ForegroundColor = Blue }), new(14, 18, new TextStyle { Alignment = TextAlignment.Right })]));
+		text.Select(4..13);
+		Assert.True(text.SetStyle(0..3, new TextStyle { ForegroundColor = Red }));
+		Assert.True(text.SetStyle(14..18, new TextStyle { FontWeight = FontWeight.Bold, Alignment = TextAlignment.Center }));
+		Assert.True(text.SetStyles([new(0..3, new TextStyle { ForegroundColor = Blue }), new(14..18, new TextStyle { Alignment = TextAlignment.Right })]));
 		Assert.NotNull(text.GetStyle(16));
 		Assert.Equal(4, text.SelectionStart);
 		Assert.Equal(9, text.SelectionLength);
@@ -120,7 +120,7 @@ public class TextStyleTests {
 		TextCtrl text = RichText(frame, "some styled text");
 		int changes = 0;
 		text.TextChanged += (_, _) => changes++;
-		Assert.True(text.SetStyle(5, 11, new TextStyle { ForegroundColor = Red, FontWeight = FontWeight.Bold, Alignment = TextAlignment.Center }));
+		Assert.True(text.SetStyle(5..11, new TextStyle { ForegroundColor = Red, FontWeight = FontWeight.Bold, Alignment = TextAlignment.Center }));
 		Assert.Equal(0, changes);
 		text.Value = "other text";
 		Assert.NotEqual(0, changes);
@@ -130,10 +130,10 @@ public class TextStyleTests {
 	public Task LeavesTheModifiedFlagAsItWasForAStyle() => Gui.WithFrame(frame => {
 		TextCtrl text = RichText(frame, "some styled text");
 		text.DiscardEdits();
-		Assert.True(text.SetStyle(0, 4, new TextStyle { ForegroundColor = Red, Alignment = TextAlignment.Center }));
+		Assert.True(text.SetStyle(0..4, new TextStyle { ForegroundColor = Red, Alignment = TextAlignment.Center }));
 		Assert.False(text.IsModified);
 		text.MarkDirty();
-		Assert.True(text.SetStyle(5, 11, new TextStyle { FontWeight = FontWeight.Bold }));
+		Assert.True(text.SetStyle(5..11, new TextStyle { FontWeight = FontWeight.Bold }));
 		Assert.True(text.IsModified);
 	});
 
@@ -142,7 +142,7 @@ public class TextStyleTests {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows' rich text control keeps styles in its undo history.");
 		TextCtrl text = RichText(frame, "plain bold plain");
 		text.EmptyUndoBuffer();
-		Assert.True(text.SetStyle(6, 10, new TextStyle { FontWeight = FontWeight.Bold, ForegroundColor = Red }));
+		Assert.True(text.SetStyle(6..10, new TextStyle { FontWeight = FontWeight.Bold, ForegroundColor = Red }));
 		Assert.True(text.CanUndo);
 		text.Undo();
 		TextStyle undone = text.GetStyle(7)!;
@@ -175,8 +175,8 @@ public class TextStyleTests {
 		int top = Win32.FirstVisibleLine(text);
 		Point caret = Win32.CaretPosition;
 		Assert.Equal(text.PositionToCoords(lineTen).Y, caret.Y);
-		Assert.True(text.SetStyle(lineFifty, lineFifty + 7, new TextStyle { ForegroundColor = Red, Alignment = TextAlignment.Right }));
-		Assert.True(text.SetStyles([new(lineFiftyFive, lineFiftyFive + 4, new TextStyle { ForegroundColor = Blue }), new(lineFiftyFive + 5, lineFiftyFive + 7, new TextStyle { Alignment = TextAlignment.Center })]));
+		Assert.True(text.SetStyle(lineFifty..(lineFifty + 7), new TextStyle { ForegroundColor = Red, Alignment = TextAlignment.Right }));
+		Assert.True(text.SetStyles([new(lineFiftyFive..(lineFiftyFive + 4), new TextStyle { ForegroundColor = Blue }), new((lineFiftyFive + 5)..(lineFiftyFive + 7), new TextStyle { Alignment = TextAlignment.Center })]));
 		Assert.True(text.SetDefaultTabInterval(8));
 		AssertColor(Red, text.GetStyle(lineFifty + 1)!.ForegroundColor);
 		AssertColor(Blue, text.GetStyle(lineFiftyFive + 1)!.ForegroundColor);
@@ -193,7 +193,7 @@ public class TextStyleTests {
 		frame.ShowWithoutActivating();
 		text.EmptyUndoBuffer();
 		text.DiscardEdits();
-		text.SetSelection(2, 5);
+		text.Select(2..5);
 		int changes = 0;
 		text.TextChanged += (_, _) => changes++;
 		Point scrolled = default;
@@ -210,13 +210,13 @@ public class TextStyleTests {
 			// GTK and Cocoa keep a scroll offset of their own, which styling the text doesn't change.
 			if (OperatingSystem.IsWindows()) Assert.Equal(scrolled, Win32.ScrollPositionOf(text));
 		}
-		Assert.True(text.SetStyles([new(0, text.LastPosition, new TextStyle { ForegroundColor = Red })]));
+		Assert.True(text.SetStyles([new(0..text.LastPosition, new TextStyle { ForegroundColor = Red })]));
 		AssertScrolledAsItWas();
 		Assert.False(text.CanUndo);
-		Assert.True(text.SetStyles([new(0, text.LastPosition, new TextStyle { ForegroundColor = Blue, Alignment = TextAlignment.Left })]));
+		Assert.True(text.SetStyles([new(0..text.LastPosition, new TextStyle { ForegroundColor = Blue, Alignment = TextAlignment.Left })]));
 		AssertScrolledAsItWas();
 		Assert.False(text.CanUndo);
-		Assert.True(text.SetStyle(0, text.LastPosition, new TextStyle { FontWeight = FontWeight.Bold }));
+		Assert.True(text.SetStyle(0..text.LastPosition, new TextStyle { FontWeight = FontWeight.Bold }));
 		AssertScrolledAsItWas();
 		Assert.Equal(!OperatingSystem.IsMacOS(), text.SetDefaultTabInterval(8));
 		AssertScrolledAsItWas();
@@ -251,10 +251,10 @@ public class TextStyleTests {
 			Assert.Equal(10, Win32.FirstVisibleLine(text));
 			Assert.Equal(lineTenTop, text.PositionToCoords(lineTen).Y);
 		}
-		Assert.True(text.SetStyles([new(0, lineTen, new TextStyle { FontSize = 24 })]));
+		Assert.True(text.SetStyles([new(0..lineTen, new TextStyle { FontSize = 24 })]));
 		AssertLineTenWhereItWas(scrolled.Y);
 		int larger = Win32.ScrollPositionOf(text).Y;
-		Assert.True(text.SetStyle(0, lineTen, new TextStyle { FontSize = 36 }));
+		Assert.True(text.SetStyle(0..lineTen, new TextStyle { FontSize = 36 }));
 		AssertLineTenWhereItWas(larger);
 		Assert.False(text.IsModified);
 		Assert.Equal(value, text.Value);
@@ -267,9 +267,9 @@ public class TextStyleTests {
 		frame.Show();
 		int lineFiftyFive = text.PositionFromColumnAndLine(0, 55);
 		int lineFifty = text.PositionFromColumnAndLine(0, 50);
-		Assert.True(text.SetStyle(lineFifty, lineFifty + 7, new TextStyle { Alignment = TextAlignment.Right }));
+		Assert.True(text.SetStyle(lineFifty..(lineFifty + 7), new TextStyle { Alignment = TextAlignment.Right }));
 		Assert.Equal(lineFiftyFive, text.PositionFromColumnAndLine(0, 55));
-		Assert.True(text.SetStyles([new(lineFifty, lineFifty + 7, new TextStyle { Alignment = TextAlignment.Center })]));
+		Assert.True(text.SetStyles([new(lineFifty..(lineFifty + 7), new TextStyle { Alignment = TextAlignment.Center })]));
 		Assert.Equal(lineFiftyFive, text.PositionFromColumnAndLine(0, 55));
 	});
 
@@ -278,10 +278,10 @@ public class TextStyleTests {
 		TextCtrl text = RichText(frame, "one two three four");
 		TextStyle red = new() { ForegroundColor = Red };
 		Assert.True(text.SetStyles([
-			new(0, 3, red),
-			new(4, 7, new TextStyle { FontWeight = FontWeight.Bold, ForegroundColor = Blue }),
-			new(8, 8, new TextStyle { ForegroundColor = Blue }),
-			new(14, 18, red),
+			new(0..3, red),
+			new(4..7, new TextStyle { FontWeight = FontWeight.Bold, ForegroundColor = Blue }),
+			new(8..8, new TextStyle { ForegroundColor = Blue }),
+			new(14..18, red),
 		]));
 		AssertColor(Red, text.GetStyle(1)!.ForegroundColor);
 		TextStyle bold = text.GetStyle(5)!;
@@ -299,7 +299,7 @@ public class TextStyleTests {
 		text.ChangeValue("some styled text");
 		text.EmptyUndoBuffer();
 		text.DiscardEdits();
-		TextStyleRange[] ranges = [new(0, 4, new TextStyle { ForegroundColor = Red }), new(5, 11, new TextStyle { FontWeight = FontWeight.Bold, Alignment = TextAlignment.Center })];
+		TextStyleRange[] ranges = [new(0..4, new TextStyle { ForegroundColor = Red }), new(5..11, new TextStyle { FontWeight = FontWeight.Bold, Alignment = TextAlignment.Center })];
 		Assert.True(text.SetStyles(ranges));
 		Assert.False(text.CanUndo);
 		Assert.False(text.IsModified);
@@ -313,9 +313,9 @@ public class TextStyleTests {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows' rich text control has an undo history beside the styles.");
 		TextCtrl text = RichText(frame, "plain text");
 		text.EmptyUndoBuffer();
-		text.SetSelection(5, 5);
+		text.Select(5..5);
 		text.WriteText("x");
-		Assert.True(text.SetStyles([new(0, 5, new TextStyle { ForegroundColor = Red })]));
+		Assert.True(text.SetStyles([new(0..5, new TextStyle { ForegroundColor = Red })]));
 		text.Undo();
 		Assert.Equal("plain text", text.Value);
 		AssertColor(Red, text.GetStyle(1)!.ForegroundColor);
@@ -329,7 +329,7 @@ public class TextStyleTests {
 		TextCtrl text = RichText(frame, "some styled text");
 		int changes = 0;
 		text.TextChanged += (_, _) => changes++;
-		Assert.True(text.SetStyles([new(0, 4, new TextStyle { ForegroundColor = Red }), new(5, 11, new TextStyle { FontWeight = FontWeight.Bold, Alignment = TextAlignment.Center })]));
+		Assert.True(text.SetStyles([new(0..4, new TextStyle { ForegroundColor = Red }), new(5..11, new TextStyle { FontWeight = FontWeight.Bold, Alignment = TextAlignment.Center })]));
 		Assert.Equal(0, changes);
 		text.Value = "other text";
 		Assert.NotEqual(0, changes);
@@ -340,12 +340,12 @@ public class TextStyleTests {
 		TextCtrl text = new(frame, "one two three four", style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.ReadOnly);
 		text.EmptyUndoBuffer();
 		text.DiscardEdits();
-		text.SetSelection(2, 5);
+		text.Select(2..5);
 		int changes = 0;
 		text.TextChanged += (_, _) => changes++;
-		Assert.True(text.SetStyles([new(4, 7, new TextStyle { FontWeight = FontWeight.Bold, ForegroundColor = Blue }), new(8, 13, new TextStyle { Alignment = TextAlignment.Center })]));
+		Assert.True(text.SetStyles([new(4..7, new TextStyle { FontWeight = FontWeight.Bold, ForegroundColor = Blue }), new(8..13, new TextStyle { Alignment = TextAlignment.Center })]));
 		Assert.False(text.CanUndo);
-		Assert.True(text.SetStyle(0, 3, new TextStyle { ForegroundColor = Red }));
+		Assert.True(text.SetStyle(0..3, new TextStyle { ForegroundColor = Red }));
 		AssertColor(Red, text.GetStyle(1)!.ForegroundColor);
 		TextStyle bold = text.GetStyle(5)!;
 		Assert.Equal(FontWeight.Bold, bold.FontWeight);
@@ -369,8 +369,8 @@ public class TextStyleTests {
 		Assert.SkipUnless(OperatingSystem.IsWindows(), "Only Windows styles a single-line control.");
 		TextCtrl text = new(frame, "one two", style: TextCtrlStyle.Rich2 | TextCtrlStyle.ReadOnly);
 		text.DiscardEdits();
-		Assert.True(text.SetStyle(0, 3, new TextStyle { ForegroundColor = Red }));
-		Assert.True(text.SetStyles([new(4, 7, new TextStyle { ForegroundColor = Blue })]));
+		Assert.True(text.SetStyle(0..3, new TextStyle { ForegroundColor = Red }));
+		Assert.True(text.SetStyles([new(4..7, new TextStyle { ForegroundColor = Blue })]));
 		AssertColor(Red, text.GetStyle(1)!.ForegroundColor);
 		AssertColor(Blue, text.GetStyle(5)!.ForegroundColor);
 		Assert.False(text.IsEditable);
@@ -381,11 +381,11 @@ public class TextStyleTests {
 	public Task RefusesManyRangesBeforeStylingAny() => Gui.WithFrame(frame => {
 		TextCtrl text = RichText(frame, "short");
 		TextStyle red = new() { ForegroundColor = Red };
-		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetStyles([new(0, 2, red), new(0, 6, red)]));
-		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetStyles([new(0, 2, red), new(3, 2, red)]));
-		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetStyles([new(0, 2, red), new(-1, 2, red)]));
-		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetStyles([new(0, 2, red), new(3, 4, new TextStyle { FontSize = 0 })]));
-		Assert.Throws<ArgumentNullException>(() => text.SetStyles([new(0, 2, red), new(3, 4, null!)]));
+		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetStyles([new(0..2, red), new(0..6, red)]));
+		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetStyles([new(0..2, red), new(3..2, red)]));
+		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetStyles([new(0..2, red), new(^6..2, red)]));
+		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetStyles([new(0..2, red), new(3..4, new TextStyle { FontSize = 0 })]));
+		Assert.Throws<ArgumentNullException>(() => text.SetStyles([new(0..2, red), new(3..4, null!)]));
 		Assert.Throws<ArgumentNullException>(() => text.SetStyles(null!));
 		Assert.NotEqual(Red, text.GetStyle(1)!.ForegroundColor);
 	});
@@ -394,12 +394,12 @@ public class TextStyleTests {
 	public Task RefusesARangeOutsideTheText() => Gui.WithFrame(frame => {
 		TextCtrl text = RichText(frame, "short");
 		TextStyle bold = new() { FontWeight = FontWeight.Bold };
-		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetStyle(-1, 2, bold));
-		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetStyle(0, 6, bold));
-		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetStyle(3, 2, bold));
+		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetStyle(^6..2, bold));
+		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetStyle(0..6, bold));
+		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetStyle(3..2, bold));
 		Assert.Throws<ArgumentOutOfRangeException>(() => text.GetStyle(6));
-		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetStyle(0, 2, new TextStyle { FontSize = 0 }));
-		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetStyle(0, 2, new TextStyle { LeftIndent = double.NaN }));
+		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetStyle(0..2, new TextStyle { FontSize = 0 }));
+		Assert.Throws<ArgumentOutOfRangeException>(() => text.SetStyle(0..2, new TextStyle { LeftIndent = double.NaN }));
 	});
 
 	[Fact]
@@ -440,7 +440,7 @@ public class TextStyleTests {
 		frame.Show();
 		text.EmptyUndoBuffer();
 		text.DiscardEdits();
-		text.SetSelection(5, 11);
+		text.Select(5..11);
 		int changes = 0;
 		text.TextChanged += (_, _) => changes++;
 		Assert.True(text.SetDefaultTabInterval(20));

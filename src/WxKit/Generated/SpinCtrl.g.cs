@@ -50,9 +50,12 @@ public unsafe partial class SpinCtrl : Control {
 		remove => RemoveHandler(EventType.SpinCtrlValueChanged, StandardId.Any, StandardId.Any, value);
 	}
 
+	/// <summary>Selects a range of the text in the control, such as 0..2, whose end isn't selected, or .. for all of it.</summary>
+	public void Select(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.TextValue.Length);
+		WxKitNative.SpinCtrlSetSelection(Native, rangeStart, rangeEnd);
+	}
+
 	/// <summary>Sets range of allowable values.</summary>
 	public void SetRange(int min, int max) => WxKitNative.SpinCtrlSetRange(Native, min, max);
-
-	/// <summary>Select the text in the text part of the control between positions from (inclusive) and to (exclusive).</summary>
-	public void SetSelection(int from, int to) => WxKitNative.SpinCtrlSetSelection(Native, from, to);
 }

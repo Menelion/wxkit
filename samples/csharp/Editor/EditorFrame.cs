@@ -218,7 +218,7 @@ internal sealed class EditorFrame : Frame {
 	private void DeleteSelection() {
 		int from = _text.SelectionStart;
 		int to = from + _text.SelectionLength;
-		if (to > from) _text.Remove(from, to);
+		if (to > from) _text.Remove(from..to);
 	}
 
 	private void ShowFindDialog(bool replace) {
@@ -258,7 +258,7 @@ internal sealed class EditorFrame : Frame {
 			MessageBox.Show($"{AppName} cannot find \"{needle}\".", AppName, MessageDialogStyle.Ok | MessageDialogStyle.IconInformation, (Window?)_findDialog ?? this);
 			return false;
 		}
-		_text.SetSelection(found, found + needle.Length);
+		_text.Select(found..(found + needle.Length));
 		_text.ShowPosition(found);
 		return true;
 	}
@@ -266,9 +266,9 @@ internal sealed class EditorFrame : Frame {
 	private void Replace(string needle, string replacement, FindReplaceFlags flags) {
 		int from = _text.SelectionStart;
 		int to = from + _text.SelectionLength;
-		if (to > from && string.Equals(_text.GetRange(from, to), needle, Comparison(flags))) {
-			_text.Replace(from, to, replacement);
-			_text.SetSelection(from, from + replacement.Length);
+		if (to > from && string.Equals(_text.GetRange(from..to), needle, Comparison(flags))) {
+			_text.Replace(from..to, replacement);
+			_text.Select(from..(from + replacement.Length));
 		}
 		FindNext(needle, flags);
 	}
@@ -342,7 +342,7 @@ internal sealed class EditorFrame : Frame {
 		using Font? font = old.Font;
 		_text = CreateText(old.Value);
 		if (font is not null) _text.Font = font;
-		_text.SetSelection(from, to);
+		_text.Select(from..to);
 		if (modified) _text.MarkDirty();
 		old.Destroy();
 		SendSizeEvent();

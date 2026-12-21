@@ -21,6 +21,7 @@
 		<Compile Include="Gui.fs" />
 		<Compile Include="TranslationTests.fs" />
 		<Compile Include="LayoutTests.fs" />
+		<Compile Include="TextTests.fs" />
 		<Compile Include="Program.fs" />
 	</ItemGroup>
 

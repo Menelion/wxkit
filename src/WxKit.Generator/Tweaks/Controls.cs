@@ -8,6 +8,22 @@ internal static class Controls {
 		tweaks.Class("wxTextCtrl", text => text.Event("EVT_TEXT", "TextChanged").Ignore("EnableProofCheck", "GetProofCheckOptions").IgnoreEvent("EVT_TEXT_URL"));
 		tweaks.Enum("wxTextCtrlFileType", "TextFileType");
 		tweaks.Class("wxTextCtrl").ParameterEnum("LoadFile", "fileType", "wxTextCtrlFileType").ParameterEnum("SaveFile", "fileType", "wxTextCtrlFileType");
+		foreach (string entry in (string[])["wxTextCtrl", "wxComboBox", "wxSearchCtrl", "wxStyledTextCtrl"]) {
+			tweaks.Class(entry)
+				.Rename("SetSelection", "Select")
+				.ParameterRange("SetSelection", "from", "to")
+				.ParameterRange("GetRange", "from", "to")
+				.ParameterRange("Remove", "from", "to")
+				.ParameterRange("Replace", "from", "to")
+				.Summary("SetSelection", "Selects a range of the text, such as 5..10, whose end isn't selected, or .. for all of it.")
+				.Summary("GetRange", "Returns the text in a range, such as 5..10, whose end isn't included.")
+				.Summary("Remove", "Removes the text in a range, such as 5..10, whose end stays.")
+				.Summary("Replace", "Replaces the text in a range, such as 5..10, whose end stays.");
+		}
+		tweaks.Class("wxSpinCtrl")
+			.Rename("SetSelection", "Select")
+			.ParameterRange("SetSelection", "from", "to", "TextValue.Length")
+			.Summary("SetSelection", "Selects a range of the text in the control, such as 0..2, whose end isn't selected, or .. for all of it.");
 		foreach (string entry in (string[])["wxTextCtrl", "wxComboBox", "wxSearchCtrl"]) tweaks.Class(entry).Internal("GetMargins").InternalOverload("SetMargins", "pt", "const wxPoint &");
 		foreach (string control in (string[])[
 			"wxControl", "wxAnyButton", "wxControlWithItems", "wxCheckBox", "wxRadioButton", "wxRadioBox",

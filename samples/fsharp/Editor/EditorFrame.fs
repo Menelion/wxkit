@@ -5,6 +5,7 @@ open System.Globalization
 open System.IO
 open System.Threading.Tasks
 open WxKit
+open WxKit.FSharp
 
 module internal Commands =
     let [<Literal>] AppName = "Editor"
@@ -185,7 +186,7 @@ type EditorFrame() as this =
             let start = if flags &&& FindReplaceFlags.Down = FindReplaceFlags.Down then int last else int from - 1
             match Search.find text.Value needle start flags with
             | Some found ->
-                text.SetSelection(found, found + needle.Length)
+                text.Select(range found (found + needle.Length))
                 text.ShowPosition(found)
                 true
             | None ->
@@ -195,9 +196,9 @@ type EditorFrame() as this =
     and replaceOne needle replacement flags =
         let from = text.SelectionStart
         let last = from + text.SelectionLength
-        if last > from && String.Equals(text.GetRange(from, last), needle, Search.comparison flags) then
-            text.Replace(from, last, replacement)
-            text.SetSelection(from, from + replacement.Length)
+        if last > from && String.Equals(text.GetRange(range from last), needle, Search.comparison flags) then
+            text.Replace(range from last, replacement)
+            text.Select(range from (from + replacement.Length))
         findNext needle flags |> ignore
 
     and replaceAll needle replacement flags =
@@ -213,7 +214,7 @@ type EditorFrame() as this =
         let from = text.SelectionStart
         let last = from + text.SelectionLength
         if last > from then
-            text.Remove(from, last)
+            text.Remove(range from last)
 
     let goToLine () =
         let _, _, current = text.TryGetColumnAndLine text.InsertionPoint
@@ -246,7 +247,7 @@ type EditorFrame() as this =
         text <- createText old.Value
         if not (isNull font) then
             text.Font <- font
-        text.SetSelection(from, last)
+        text.Select(range from last)
         if modified then
             text.MarkDirty()
         old.Destroy() |> ignore

@@ -17,7 +17,7 @@ public unsafe partial class TextCtrl {
 			GetSelection(out int from, out _);
 			return from;
 		}
-		set => SetSelection(value, value + SelectionLength);
+		set => Select(value..(value + SelectionLength));
 	}
 
 	/// <summary>How many characters are selected. Setting it keeps the start.</summary>
@@ -26,7 +26,10 @@ public unsafe partial class TextCtrl {
 			GetSelection(out int from, out int to);
 			return to - from;
 		}
-		set => SetSelection(SelectionStart, SelectionStart + value);
+		set {
+			int start = SelectionStart;
+			Select(start..(start + value));
+		}
 	}
 }
 
@@ -45,7 +48,7 @@ public unsafe partial class ComboBox {
 			GetSelection(out int from, out _);
 			return from;
 		}
-		set => SetSelection(value, value + SelectionLength);
+		set => Select(value..(value + SelectionLength));
 	}
 
 	/// <summary>How many characters are selected in the text box. Setting it keeps the start.</summary>
@@ -54,7 +57,10 @@ public unsafe partial class ComboBox {
 			GetSelection(out int from, out int to);
 			return to - from;
 		}
-		set => SetSelection(SelectionStart, SelectionStart + value);
+		set {
+			int start = SelectionStart;
+			Select(start..(start + value));
+		}
 	}
 }
 
@@ -73,7 +79,7 @@ public unsafe partial class SearchCtrl {
 			GetSelection(out int from, out _);
 			return from;
 		}
-		set => SetSelection(value, value + SelectionLength);
+		set => Select(value..(value + SelectionLength));
 	}
 
 	/// <summary>How many characters are selected. Setting it keeps the start.</summary>
@@ -82,6 +88,9 @@ public unsafe partial class SearchCtrl {
 			GetSelection(out int from, out int to);
 			return to - from;
 		}
-		set => SetSelection(SelectionStart, SelectionStart + value);
+		set {
+			int start = SelectionStart;
+			Select(start..(start + value));
+		}
 	}
 }

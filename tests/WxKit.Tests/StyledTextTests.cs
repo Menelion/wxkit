@@ -15,6 +15,23 @@ public class StyledTextTests {
 	});
 
 	[Fact]
+	public Task TakesRanges() => Gui.WithFrame(frame => {
+		StyledTextCtrl editor = new(frame) { Value = "one two three" };
+		editor.Select(4..7);
+		Assert.Equal("two", editor.SelectedText);
+		editor.DeleteRange(3..7);
+		Assert.Equal("one three", editor.Value);
+		Assert.Equal(9, editor.CountCharacters(..));
+		Assert.True(editor.IsRangeWord(^5..));
+		editor.IndicatorCurrent = 8;
+		editor.IndicatorFillRange(4..9);
+		Assert.Equal(4, editor.IndicatorStart(8, 6));
+		Assert.Equal(9, editor.IndicatorEnd(8, 6));
+		editor.SetTargetRange(0..3);
+		Assert.Equal((0, 3), (editor.TargetStart, editor.TargetEnd));
+	});
+
+	[Fact]
 	public Task MovesTheCaretByLineAndPage() => Gui.WithFrame(frame => {
 		StyledTextCtrl editor = new(frame) { Value = "one\ntwo\nthree" };
 		editor.LineDown();

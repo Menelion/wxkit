@@ -211,8 +211,11 @@ public unsafe partial class ComboBox : Control {
 	/// <summary>Returns a pointer to the client data associated with the given item (if any).</summary>
 	public object? GetItemData(int index) => global::WxKit.ItemData.Get(WxKitNative.ComboBoxGetClientObject(Native, checked((uint)index)));
 
-	/// <summary>Returns the string containing the text starting in the positions from and up to to in the control.</summary>
-	public string GetRange(int from, int to) => NativeString.Take(WxKitNative.ComboBoxGetRange(Native, from, to));
+	/// <summary>Returns the text in a range, such as 5..10, whose end isn't included.</summary>
+	public string GetRange(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		return NativeString.Take(WxKitNative.ComboBoxGetRange(Native, rangeStart, rangeEnd));
+	}
 
 	/// <summary>Inserts item into the control.</summary>
 	public int Insert(string item, int position) {
@@ -246,15 +249,25 @@ public unsafe partial class ComboBox : Control {
 	/// <summary>If there is a redo facility and the last operation can be redone, redoes the last operation.</summary>
 	public void Redo() => WxKitNative.ComboBoxRedo(Native);
 
-	/// <summary>Removes the text starting at the first given position up to (but not including) the character at the last position.</summary>
-	public void Remove(int from, int to) => WxKitNative.ComboBoxRemove(Native, from, to);
+	/// <summary>Removes the text in a range, such as 5..10, whose end stays.</summary>
+	public void Remove(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		WxKitNative.ComboBoxRemove(Native, rangeStart, rangeEnd);
+	}
 
-	/// <summary>Replaces the text starting at the first position up to (but not including) the character at the last position with the given text.</summary>
-	public void Replace(int from, int to, string value) {
+	/// <summary>Replaces the text in a range, such as 5..10, whose end stays.</summary>
+	public void Replace(Range range, string value) {
 		ArgumentNullException.ThrowIfNull(value);
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
 		fixed (char* valueText = value) {
-			WxKitNative.ComboBoxReplace(Native, from, to, valueText, NativeString.Length(value));
+			WxKitNative.ComboBoxReplace(Native, rangeStart, rangeEnd, valueText, NativeString.Length(value));
 		}
+	}
+
+	/// <summary>Selects a range of the text, such as 5..10, whose end isn't selected, or .. for all of it.</summary>
+	public void Select(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		WxKitNative.ComboBoxSetSelectionIntInt(Native, rangeStart, rangeEnd);
 	}
 
 	/// <summary>Selects all text in the control.</summary>
@@ -281,9 +294,6 @@ public unsafe partial class ComboBox : Control {
 
 	/// <summary>This function sets the maximum number of characters the user can enter into the control.</summary>
 	public void SetMaxLength(int length) => WxKitNative.ComboBoxSetMaxLength(Native, checked((nuint)length));
-
-	/// <summary>Same as wxTextEntry::SetSelection().</summary>
-	public void SetSelection(int from, int to) => WxKitNative.ComboBoxSetSelectionIntInt(Native, from, to);
 
 	/// <summary>If there is an undo facility and the last operation can be undone, undoes the last operation.</summary>
 	public void Undo() => WxKitNative.ComboBoxUndo(Native);

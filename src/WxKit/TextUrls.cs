@@ -4,7 +4,7 @@ namespace WxKit;
 
 public unsafe partial class TextUrlEventArgs {
 	/// <summary>The link's text, as the control shows it, or empty when the event isn't from a <see cref="TextCtrl"/>.</summary>
-	public string Url => EventObject is TextCtrl text ? text.GetRange(UrlStart, UrlEnd) : string.Empty;
+	public string Url => EventObject is TextCtrl text ? text.GetRange(UrlStart..UrlEnd) : string.Empty;
 
 	/// <summary>The position in the control's text where the link starts.</summary>
 	public int UrlStart => Range.Start;

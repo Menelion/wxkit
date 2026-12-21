@@ -3,6 +3,13 @@ namespace WxKit.Generator.Tweaks;
 internal static class StyledText {
 	public static void Apply(Binding.Tweaks tweaks) {
 		Binding.ClassTweak control = tweaks.Class("wxStyledTextCtrl");
+		foreach (string ranged in (string[])["SetTargetRange", "CopyRange", "CountCharacters", "CountCodeUnits", "IsRangeWord", "ChangeLexerState", "Colourise"]) control.ParameterRange(ranged, "start", "end");
+		control
+			.ParameterRange("FormatRange", "startPos", "endPos")
+			.ParameterRange("DeleteRange", "start", "lengthDelete", isLength: true)
+			.ParameterRange("IndicatorFillRange", "start", "lengthFill", isLength: true)
+			.ParameterRange("IndicatorClearRange", "start", "lengthClear", isLength: true)
+			.Summary("IsRangeWord", "Whether a range is a word.");
 		tweaks.ConstantEnum("StyledTextLexer", "wxSTC_LEX_");
 		control.ParameterEnum("GetLexer", "return", "StyledTextLexer").ParameterEnum("SetLexer", "lexer", "StyledTextLexer");
 		tweaks.ConstantEnum("StyledTextCommand", "wxSTC_CMD_");

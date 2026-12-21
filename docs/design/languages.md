@@ -46,9 +46,10 @@ Application.Run(fun () ->
     frame.Show() |> ignore)
 ```
 
-WxKit.FSharp has two parts:
+WxKit.FSharp has three parts:
 
 - `tr`, `trn`, `trp`, and `trpn` translate text, as `_`, `_n`, `_p`, and `_pn` do in C#, whose `_` F# can't call. The string extractor finds them with their strings, as in `tr "&Open"` or `trn "{0} file" "{0} files" count`. Format with `String.Format`, since gettext's translations use .NET's placeholders, not printf's.
 - `column`, `row`, and `form` build a sizer from the items listed in them, one to a line. A window or a sizer on its own gets the platform's usual border. `grow`, `fill`, `center`, `alignRight`, `border`, and `noBorder` change how one is placed, and take a window, a sizer, or an item, as in `list |> grow` and `row { ... } |> fill`. `gap`, `stretch`, and a form's `field` add the rest. `Layout.item` and `Layout.section` make a window or a sizer an item where one is wanted by name, such as in a list of items. They aren't opened with the rest, since `item` is the name of many a loop's variable, as in `for item in items`. `if` and `for` work in them as in a list.
+- `range` gives the positions of some text, as `5..10` does in C#, as in `text.Select(range 5 10)`.
 
 Events appear as F# events, so `Add`, `Subscribe`, and the `Observable` functions work on them. Avoid `printf` and `sprintf` in an application that publishes with Native AOT: FSharp.Core formats them by reflection, which gives trim warnings. An interpolated string without format specifiers, such as `$"{count} done"`, is fine, since F# makes it a `String.Format`. Records and unions are fine too: F# would give each a `ToString` that prints it with `%A`, by reflection, so WxKit compiles an F# project that publishes with Native AOT with `--reflectionfree`, which leaves that out. Their `ToString` is then `object`'s, unless the type overrides it. Set `WxKitReflectionFree` to `false` to compile without it. F# files are indented with four spaces, since the compiler rejects tabs.

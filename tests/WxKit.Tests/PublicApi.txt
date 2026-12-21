@@ -964,7 +964,7 @@ class WxKit.ComboBox : Control, IItemContainer
     int SelectionLength { get; set; }
     int SelectionStart { get; set; }
     object? GetItemData(int index)
-    string GetRange(int from, int to)
+    string GetRange(Range range)
     string Hint { get; set; }
     string SelectedItem { get; set; }
     string Value { get; set; }
@@ -979,15 +979,15 @@ class WxKit.ComboBox : Control, IItemContainer
     void Paste()
     void Popup()
     void Redo()
-    void Remove(int from, int to)
-    void Replace(int from, int to, string value)
+    void Remove(Range range)
+    void Replace(Range range, string value)
+    void Select(Range range)
     void SelectAll()
     void SelectNone()
     void Set(IEnumerable<string> items)
     void SetInsertionPointEnd()
     void SetItemData(int index, object? data)
     void SetMaxLength(int length)
-    void SetSelection(int from, int to)
     void Undo()
     void WriteText(string text)
 [Flags] enum WxKit.ComboBoxStyle : long
@@ -4675,7 +4675,7 @@ class WxKit.SearchCtrl : Control
     int LastPosition { get; }
     int SelectionLength { get; set; }
     int SelectionStart { get; set; }
-    string GetRange(int from, int to)
+    string GetRange(Range range)
     string Hint { get; set; }
     string SelectedText { get; }
     string Value { get; set; }
@@ -4687,13 +4687,13 @@ class WxKit.SearchCtrl : Control
     void ForceUpper()
     void Paste()
     void Redo()
-    void Remove(int from, int to)
-    void Replace(int from, int to, string value)
+    void Remove(Range range)
+    void Replace(Range range, string value)
+    void Select(Range range)
     void SelectAll()
     void SelectNone()
     void SetInsertionPointEnd()
     void SetMaxLength(int length)
-    void SetSelection(int from, int to)
     void Undo()
     void WriteText(string text)
 [Flags] enum WxKit.SearchCtrlStyle : long
@@ -4975,8 +4975,8 @@ class WxKit.SpinCtrl : Control
     int Min { get; set; }
     int Value { get; set; }
     string TextValue { get; set; }
+    void Select(Range range)
     void SetRange(int min, int max)
-    void SetSelection(int from, int to)
 class WxKit.SpinCtrlDouble : Control
     SpinCtrlDouble(Window parent, double value = 0, double min = 0, double max = 100, double increment = 1, int id = -1, Point? position = null, Size? size = null, SpinCtrlDoubleStyle style = SpinCtrlDoubleStyle.ArrowKeys)
     SpinCtrlDoubleStyle Style { get; set; }
@@ -7897,7 +7897,7 @@ class WxKit.StyledTextCtrl : Control
     bool IsEmpty { get; }
     bool IsModified { get; }
     bool IsOvertype { get; set; }
-    bool IsRangeWord(int start, int end)
+    bool IsRangeWord(Range range)
     bool IsSelectionEmpty { get; }
     bool IsSelectionRectangle { get; }
     bool LastKeyDownProcessed { get; set; }
@@ -7983,15 +7983,15 @@ class WxKit.StyledTextCtrl : Control
     int CaretLineBackgroundAlpha { get; set; }
     int CaretLineFrame { get; set; }
     int CaretWidth { get; set; }
-    int ChangeLexerState(int start, int end)
+    int ChangeLexerState(Range range)
     int CharPositionFromPoint(Point point)
     int CharPositionFromPointClose(Point point)
     int CharacterCategoryOptimization { get; set; }
     int CodePage { get; set; }
     int ContractedFoldNext(int lineStart)
     int ControlCharSymbol { get; set; }
-    int CountCharacters(int start, int end)
-    int CountCodeUnits(int start, int end)
+    int CountCharacters(Range range)
+    int CountCodeUnits(Range range)
     int CurrentLine { get; }
     int DisplayLineCount { get; }
     int DistanceToSecondaryStyles()
@@ -8005,7 +8005,7 @@ class WxKit.StyledTextCtrl : Control
     int FindColumn(int line, int column)
     int FindText(int minPosition, int maxPosition, string text, StyledTextFindFlags flags = StyledTextFindFlags.None)
     int FirstVisibleLine { get; set; }
-    int FormatRange(bool doDraw, int startPosition, int endPosition, DC draw, DC target, Rect renderRect, Rect pageRect)
+    int FormatRange(bool doDraw, Range range, DC draw, DC target, Rect renderRect, Rect pageRect)
     int GapPosition { get; }
     int GetCharAt(int position)
     int GetColumn(int position)
@@ -8121,7 +8121,7 @@ class WxKit.StyledTextCtrl : Control
     string GetLineText(int lineNumber)
     string GetProperty(string key)
     string GetPropertyExpanded(string key)
-    string GetRange(int from, int to)
+    string GetRange(Range range)
     string GetRepresentation(string encodedCharacter)
     string GetTag(int tagNumber)
     string LexerLanguage { get; set; }
@@ -8188,11 +8188,11 @@ class WxKit.StyledTextCtrl : Control
     void CmdKeyClear(StyledTextKey key, StyledTextKeyModifiers modifiers)
     void CmdKeyClearAll()
     void CmdKeyExecute(StyledTextCommand command)
-    void Colorize(int start, int end)
+    void Colorize(Range range)
     void ConvertEOLs(StyledTextEolMode eolMode)
     void Copy()
     void CopyAllowLine()
-    void CopyRange(int start, int end)
+    void CopyRange(Range range)
     void CopyText(string text)
     void Cut()
     void DelLineLeft()
@@ -8202,7 +8202,7 @@ class WxKit.StyledTextCtrl : Control
     void DelWordRightEnd()
     void DeleteBack()
     void DeleteBackNotLine()
-    void DeleteRange(int start, int lengthDelete)
+    void DeleteRange(Range range)
     void DeleteSelection()
     void DiscardEdits()
     void DocumentEnd()
@@ -8236,8 +8236,8 @@ class WxKit.StyledTextCtrl : Control
     void HomeRectExtend()
     void HomeWrap()
     void HomeWrapExtend()
-    void IndicatorClearRange(int start, int lengthClear)
-    void IndicatorFillRange(int start, int lengthFill)
+    void IndicatorClearRange(Range range)
+    void IndicatorFillRange(Range range)
     void IndicatorSetAlpha(int indicator, int alpha)
     void IndicatorSetFlags(int indicator, StyledTextIndicatorFlags flags)
     void IndicatorSetForeground(int indicator, Color? foreground)
@@ -8311,8 +8311,8 @@ class WxKit.StyledTextCtrl : Control
     void Redo()
     void RegisterImage(int type, Bitmap bitmap)
     void ReleaseAllExtendedStyles()
-    void Remove(int from, int to)
-    void Replace(int from, int to, string value)
+    void Remove(Range range)
+    void Replace(Range range, string value)
     void ReplaceSelection(string text)
     void RgbaImageSetHeight(int height)
     void RgbaImageSetScale(int scalePercent)
@@ -8324,6 +8324,7 @@ class WxKit.StyledTextCtrl : Control
     void ScrollToLine(int line)
     void ScrollToStart()
     void SearchAnchor()
+    void Select(Range range)
     void SelectAll()
     void SelectNone()
     void SelectionDuplicate()
@@ -8354,7 +8355,6 @@ class WxKit.StyledTextCtrl : Control
     void SetProperty(string key, string value)
     void SetRepresentation(string encodedCharacter, string representation)
     void SetSavePoint()
-    void SetSelection(int from, int to)
     void SetSelectionBackground(Color? background)
     void SetSelectionForeground(Color? foreground)
     void SetSelectionNAnchor(int selection, int anchor)
@@ -8364,7 +8364,7 @@ class WxKit.StyledTextCtrl : Control
     void SetSelectionNEnd(int selection, int caret)
     void SetSelectionNStart(int selection, int anchor)
     void SetStyling(int length, int style)
-    void SetTargetRange(int start, int end)
+    void SetTargetRange(Range range)
     void SetVerticalScrollBar(ScrollBar bar)
     void SetVisiblePolicy(StyledTextVisiblePolicy visiblePolicy, int visibleSlop)
     void SetWhitespaceBackground(Color? background)
@@ -9059,7 +9059,7 @@ class WxKit.TextCtrl : Control
     bool SetDefaultStyle(TextStyle style)
     bool SetDefaultTabInterval(double millimeters)
     bool SetMargins(int left, int top = -1)
-    bool SetStyle(int start, int end, TextStyle style)
+    bool SetStyle(Range range, TextStyle style)
     bool SetStyles(IEnumerable<TextStyleRange> ranges)
     bool TryGetColumnAndLine(int position, out int column, out int line)
     event EventHandler<CommandEventArgs>? MaxLengthReached
@@ -9074,7 +9074,7 @@ class WxKit.TextCtrl : Control
     int SelectionLength { get; set; }
     int SelectionStart { get; set; }
     string GetLineText(int lineNumber)
-    string GetRange(int from, int to)
+    string GetRange(Range range)
     string Hint { get; set; }
     string RtfValue { get; set; }
     string SelectedText { get; }
@@ -9095,13 +9095,13 @@ class WxKit.TextCtrl : Control
     void OsxEnableNewLineReplacement(bool enable)
     void Paste()
     void Redo()
-    void Remove(int from, int to)
-    void Replace(int from, int to, string value)
+    void Remove(Range range)
+    void Replace(Range range, string value)
+    void Select(Range range)
     void SelectAll()
     void SelectNone()
     void SetInsertionPointEnd()
     void SetMaxLength(int length)
-    void SetSelection(int from, int to)
     void ShowPosition(int position)
     void Undo()
     void WriteText(string text)
@@ -9193,17 +9193,16 @@ sealed record WxKit.TextStyle : IEquatable<TextStyle>
     static bool op_Inequality(TextStyle? left, TextStyle? right)
     string? FaceName { get; init; }
 readonly record struct WxKit.TextStyleRange : IEquatable<TextStyleRange>
+    Range Range { get; init; }
     TextStyle Style { get; init; }
-    TextStyleRange(int Start, int End, TextStyle Style)
+    TextStyleRange(Range Range, TextStyle Style)
     bool Equals(TextStyleRange other)
-    int End { get; init; }
-    int Start { get; init; }
     override bool Equals(object obj)
     override int GetHashCode()
     override string ToString()
     static bool op_Equality(TextStyleRange left, TextStyleRange right)
     static bool op_Inequality(TextStyleRange left, TextStyleRange right)
-    void Deconstruct(out int Start, out int End, out TextStyle Style)
+    void Deconstruct(out Range Range, out TextStyle Style)
 enum WxKit.TextUnderline : int
     Double = 2
     None = 0

@@ -154,8 +154,11 @@ public unsafe partial class SearchCtrl : Control {
 	/// <summary>Convert all text entered into the control to upper case.</summary>
 	public void ForceUpper() => WxKitNative.SearchCtrlForceUpper(Native);
 
-	/// <summary>Returns the string containing the text starting in the positions from and up to to in the control.</summary>
-	public string GetRange(int from, int to) => NativeString.Take(WxKitNative.SearchCtrlGetRange(Native, from, to));
+	/// <summary>Returns the text in a range, such as 5..10, whose end isn't included.</summary>
+	public string GetRange(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		return NativeString.Take(WxKitNative.SearchCtrlGetRange(Native, rangeStart, rangeEnd));
+	}
 
 	/// <summary>Pastes text from the clipboard to the text item.</summary>
 	public void Paste() => WxKitNative.SearchCtrlPaste(Native);
@@ -163,15 +166,25 @@ public unsafe partial class SearchCtrl : Control {
 	/// <summary>If there is a redo facility and the last operation can be redone, redoes the last operation.</summary>
 	public void Redo() => WxKitNative.SearchCtrlRedo(Native);
 
-	/// <summary>Removes the text starting at the first given position up to (but not including) the character at the last position.</summary>
-	public void Remove(int from, int to) => WxKitNative.SearchCtrlRemove(Native, from, to);
+	/// <summary>Removes the text in a range, such as 5..10, whose end stays.</summary>
+	public void Remove(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		WxKitNative.SearchCtrlRemove(Native, rangeStart, rangeEnd);
+	}
 
-	/// <summary>Replaces the text starting at the first position up to (but not including) the character at the last position with the given text.</summary>
-	public void Replace(int from, int to, string value) {
+	/// <summary>Replaces the text in a range, such as 5..10, whose end stays.</summary>
+	public void Replace(Range range, string value) {
 		ArgumentNullException.ThrowIfNull(value);
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
 		fixed (char* valueText = value) {
-			WxKitNative.SearchCtrlReplace(Native, from, to, valueText, NativeString.Length(value));
+			WxKitNative.SearchCtrlReplace(Native, rangeStart, rangeEnd, valueText, NativeString.Length(value));
 		}
+	}
+
+	/// <summary>Selects a range of the text, such as 5..10, whose end isn't selected, or .. for all of it.</summary>
+	public void Select(Range range) {
+		(int rangeStart, int rangeEnd) = TextRanges.Resolve(range, this, static control => control.LastPosition);
+		WxKitNative.SearchCtrlSetSelection(Native, rangeStart, rangeEnd);
 	}
 
 	/// <summary>Selects all text in the control.</summary>
@@ -188,9 +201,6 @@ public unsafe partial class SearchCtrl : Control {
 
 	/// <summary>This function sets the maximum number of characters the user can enter into the control.</summary>
 	public void SetMaxLength(int length) => WxKitNative.SearchCtrlSetMaxLength(Native, checked((nuint)length));
-
-	/// <summary>Selects the text starting at the first position up to (but not including) the character at the last position.</summary>
-	public void SetSelection(int from, int to) => WxKitNative.SearchCtrlSetSelection(Native, from, to);
 
 	/// <summary>If there is an undo facility and the last operation can be undone, undoes the last operation.</summary>
 	public void Undo() => WxKitNative.SearchCtrlUndo(Native);

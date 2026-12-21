@@ -214,18 +214,17 @@ public sealed record TextStyle {
 }
 
 /// <summary>
-/// A range of a <see cref="TextCtrl"/>'s text, from <paramref name="Start"/> up to
-/// <paramref name="End"/>, and the style to give it, for <see cref="TextCtrl.SetStyles"/>.
+/// A range of a <see cref="TextCtrl"/>'s text, and the style to give it, for
+/// <see cref="TextCtrl.SetStyles"/>.
 /// </summary>
-/// <param name="Start">The position of the range's first character.</param>
-/// <param name="End">The position after the range's last character.</param>
+/// <param name="Range">The range, such as 5..10, whose end isn't included.</param>
 /// <param name="Style">The style to give the range.</param>
-public readonly record struct TextStyleRange(int Start, int End, TextStyle Style);
+public readonly record struct TextStyleRange(Range Range, TextStyle Style);
 
 public unsafe partial class TextCtrl {
 	/// <summary>
-	/// Gives the text from <paramref name="start"/> up to <paramref name="end"/> a style, changing
-	/// only what the style sets. A style that sets any part of the font, such as its weight, takes
+	/// Gives the text in a range, such as 5..10, whose end isn't included, a style, changing only
+	/// what the style sets. A style that sets any part of the font, such as its weight, takes
 	/// the parts it doesn't set from <see cref="DefaultStyle"/>, or else from the control's font,
 	/// for the whole range, so making a range bold also gives it the control's face and size.
 	/// Returns false when the control can't style its text. Wraps SetStyle.
@@ -238,17 +237,15 @@ public unsafe partial class TextCtrl {
 	/// A read-only control is styled as well, and stays read-only.
 	/// </remarks>
 	/// <exception cref="ArgumentOutOfRangeException">The range isn't within the text, from 0 to <see cref="LastPosition"/>, or ends before it starts.</exception>
-	public bool SetStyle(int start, int end, TextStyle style) {
+	public bool SetStyle(Range range, TextStyle style) {
 		ArgumentNullException.ThrowIfNull(style);
 		WxkWindow* native = Native;
-		ArgumentOutOfRangeException.ThrowIfNegative(start);
-		ArgumentOutOfRangeException.ThrowIfGreaterThan(end, LastPosition);
-		ArgumentOutOfRangeException.ThrowIfLessThan(end, start);
+		(int start, int length) = range.GetOffsetAndLength(LastPosition);
 		WxkTextStyle attributes = style.ToNative(out int[] tabs);
 		string face = style.FaceName ?? "";
 		fixed (char* faceName = face)
 		fixed (int* stops = tabs) {
-			return WxKitNative.TextCtrlSetStyle(native, start, end, &attributes, faceName, NativeString.Length(face), stops, (nuint)tabs.Length) != 0;
+			return WxKitNative.TextCtrlSetStyle(native, start, start + length, &attributes, faceName, NativeString.Length(face), stops, (nuint)tabs.Length) != 0;
 		}
 	}
 
@@ -283,7 +280,9 @@ public unsafe partial class TextCtrl {
 		List<nuint> tabCounts = [];
 		foreach (TextStyleRange range in ranges) {
 			if (range.Style is null) throw new ArgumentNullException(nameof(ranges), "A range has no style.");
-			if (range.Start < 0 || range.End > last || range.End < range.Start) throw new ArgumentOutOfRangeException(nameof(ranges), range, $"A range must be within the text, from 0 to {last}, and can't end before it starts.");
+			int start = range.Range.Start.GetOffset(last);
+			int end = range.Range.End.GetOffset(last);
+			if (start < 0 || end > last || end < start) throw new ArgumentOutOfRangeException(nameof(ranges), range, $"A range must be within the text, from 0 to {last}, and can't end before it starts.");
 			if (!indexes.TryGetValue(range.Style, out uint index)) {
 				index = (uint)styles.Count;
 				styles.Add(range.Style.ToNative(out int[] stops));
@@ -294,7 +293,7 @@ public unsafe partial class TextCtrl {
 				tabs.AddRange(stops);
 				tabCounts.Add((nuint)stops.Length);
 			}
-			runs.Add(new WxkTextStyleRange(range.Start, range.End, index));
+			runs.Add(new WxkTextStyleRange(start, end, index));
 		}
 		string faces = faceNames.ToString();
 		fixed (WxkTextStyleRange* nativeRuns = CollectionsMarshal.AsSpan(runs))
