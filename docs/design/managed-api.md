@@ -42,7 +42,7 @@ A `GridBagSizer` places items at a `GridPosition`, spanning a `GridSpan`, and ad
 
 ### Reference-counted objects and drawing contexts
 
-Bitmaps, fonts, pens, brushes, images, icons, and cursors are reference counted in wxWidgets. Each WxKit object holds one reference, through a `SafeHandle` in the hand-written `NativeObject` base class, and implements `IDisposable`. wxWidgets reference counting isn't thread safe, so `Dispose` on the GUI thread releases at once, and a release anywhere else, such as from the finalizer, is posted to the GUI thread.
+Bitmaps, fonts, pens, brushes, images, icons, and cursors are reference counted in wxWidgets. Each WxKit object holds one reference, through a `SafeHandle` in the hand-written `NativeObject` base class, and implements `IDisposable`. wxWidgets reference counting isn't thread safe, so `Dispose` on the GUI thread releases at once, and a release anywhere else, such as from the finalizer, is posted to the GUI thread. So disposing one is optional, including those a property such as `Window.Font` returns, which is a new object each time: `using` only frees it sooner.
 
 Null going in is the class's empty object, such as `wxNullFont`, and setting a window's font or cursor to null restores its default. An empty object coming back is null. An object that wxWidgets changes in place, such as the bitmap a `MemoryDC` draws into, is the managed object's own copy, so the change shows there. A parameter that takes a bitmap or icon bundle takes a `Bitmap` or `Icon`. The images of a tree, list view, or notebook are any sequence of bitmaps, given to `SetImages`, or a list view's `SetNormalImages` and `SetSmallImages`, and an item names its image by its position. The control keeps its own copies.
 
