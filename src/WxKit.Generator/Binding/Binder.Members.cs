@@ -99,10 +99,12 @@ internal sealed partial class Binder {
 	// reaches. A static one stays and hides the base's, since the derived one does something else.
 	private static void RemoveRedeclarations(BoundClass bound) {
 		HashSet<string> inherited = [];
+		HashSet<string> inheritedReturns = [];
 		HashSet<string> accessors = new(StringComparer.Ordinal);
 		for (BoundClass? ancestor = bound.Base; ancestor is not null; ancestor = ancestor.Base) {
 			inherited.UnionWith(ancestor.Properties.Select(static property => property.Name));
 			inherited.UnionWith(ancestor.Methods.Select(Signature));
+			inheritedReturns.UnionWith(ancestor.Methods.Select(SignatureAndReturn));
 			foreach (BoundProperty property in ancestor.Properties.Where(static property => !property.Getter.IsStatic)) {
 				accessors.Add(CppSignature(property.Getter));
 				if (property.Setter is BoundFunction setter) accessors.Add(CppSignature(setter));
@@ -112,7 +114,7 @@ internal sealed partial class Binder {
 		bound.Methods.RemoveAll(method => !method.Function.IsStatic && !inherited.Contains(Signature(method)) && accessors.Contains(CppSignature(method.Function)));
 		HashSet<string> seen = [];
 		bound.Properties.RemoveAll(property => !property.Getter.IsStatic && !bound.Tweak.HidingProperties.Contains(property.Name) && inherited.Contains(property.Name) || !seen.Add(property.Name));
-		bound.Methods.RemoveAll(method => !method.Function.IsStatic && inherited.Contains(Signature(method)) || !seen.Add(Signature(method)));
+		bound.Methods.RemoveAll(method => !method.Function.IsStatic && inheritedReturns.Contains(SignatureAndReturn(method)) || !seen.Add(Signature(method)));
 		for (int index = 0; index < bound.Properties.Count; index++) {
 			if (inherited.Contains(bound.Properties[index].Name) || bound.Tweak.HidingProperties.Contains(bound.Properties[index].Name)) bound.Properties[index] = bound.Properties[index] with { Hides = true };
 		}
@@ -125,6 +127,8 @@ internal sealed partial class Binder {
 	}
 
 	private static string CppSignature(BoundFunction function) => $"{function.Source.Name}({string.Join(",", function.Source.Parameters.Select(static parameter => parameter.Type))})";
+
+	private static string SignatureAndReturn(BoundMethod method) => $"{method.Function.Returns.ManagedType(false)} {Signature(method)}";
 
 	private static string Signature(BoundMethod method) => $"{method.Name}({string.Join(",", method.Function.ManagedParameters.Select(static parameter => parameter.Conversion.Suffix))})";
 

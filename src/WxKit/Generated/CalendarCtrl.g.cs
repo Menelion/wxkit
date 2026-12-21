@@ -61,6 +61,9 @@ public unsafe partial class CalendarCtrl : Control {
 	/// <summary>This function should be used instead of changing wxCAL_NO_MONTH_CHANGE style bit.</summary>
 	public bool EnableMonthChange(bool enable = true) => WxKitNative.CalendarCtrlEnableMonthChange(Native, enable ? (byte)1 : (byte)0) != 0;
 
+	/// <summary>Returns one of wxCalendarHitTestResult constants and fills either date or wd pointer with the corresponding value depending on the hit test code.</summary>
+	public new CalendarHitTestResult HitTest(Point position) => (CalendarHitTestResult)WxKitNative.CalendarCtrlHitTest(Native, position);
+
 	/// <summary>Mark or unmark the day.</summary>
 	public void Mark(int day, bool mark) => WxKitNative.CalendarCtrlMark(Native, checked((nuint)day), mark ? (byte)1 : (byte)0);
 

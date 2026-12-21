@@ -570,6 +570,7 @@ class WxKit.BookCtrlBase : Control
     bool SetPageText(int page, string text)
     int FindPage(Window page)
     int GetPageImage(int page)
+    int HitTest(Point point)
     int ImageCount { get; }
     int PageCount { get; }
     int Selection { get; set; }
@@ -651,6 +652,7 @@ class WxKit.Button : AnyButton
 class WxKit.CalendarCtrl : Control
     CalendarCtrl(Window parent, DateTime? date = null, int id = -1, Point? position = null, Size? size = null, CalendarCtrlStyle style = CalendarCtrlStyle.ShowHolidays)
     CalendarCtrlStyle Style { get; set; }
+    CalendarHitTestResult HitTest(Point position)
     Color? HeaderBackgroundColor { get; set; }
     Color? HeaderForegroundColor { get; set; }
     Color? HighlightBackgroundColor { get; set; }
@@ -3333,6 +3335,7 @@ class WxKit.ListBox : Control, IItemContainer
     int Count { get; }
     int CountPerPage { get; }
     int FindString(string text, bool caseSensitive = false)
+    int HitTest(Point point)
     int Insert(IEnumerable<string> items, int position)
     int Insert(string item, int position)
     int Insert(string item, int position, object? data)
@@ -8277,6 +8280,7 @@ class WxKit.StyledTextCtrl : Control
     void LineCopy()
     void LineCut()
     void LineDelete()
+    void LineDown()
     void LineDownExtend()
     void LineDownRectExtend()
     void LineDuplicate()
@@ -8292,6 +8296,7 @@ class WxKit.StyledTextCtrl : Control
     void LineScrollDown()
     void LineScrollUp()
     void LineTranspose()
+    void LineUp()
     void LineUpExtend()
     void LineUpRectExtend()
     void LinesJoin()
@@ -8322,8 +8327,10 @@ class WxKit.StyledTextCtrl : Control
     void MultipleSelectAddEach()
     void MultipleSelectAddNext()
     void NewLine()
+    void PageDown()
     void PageDownExtend()
     void PageDownRectExtend()
+    void PageUp()
     void PageUpExtend()
     void PageUpRectExtend()
     void ParaDown()

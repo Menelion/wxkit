@@ -48,7 +48,7 @@ Today 194 classes bind 3341 functions and 295 event types. The report lists abou
 ## Rules for members
 
 - Left out: a window's parameterless constructor and its `Create`, since two-step creation is not exposed, copy constructors, destructors, operators, deprecated members, and a constructor whose parameters are the start of another's that has only defaults after them, as `wxBannerWindow(parent, dir)` is.
-- A member that a derived class repeats is bound once, in the base, except a static member, which stays with the `new` modifier. Two members with the same managed signature, such as `CentreOnParent` and `CenterOnParent`, are bound once.
+- A member that a derived class repeats is bound once, in the base, except a static member, and one that returns another type, which hides the base's in C++, as `wxStyledTextCtrl::LineDown` moves the caret where `wxWindow::LineDown` scrolls. Both stay with the `new` modifier. Two members with the same managed signature, such as `CentreOnParent` and `CenterOnParent`, are bound once.
 - A trailing parameter the generator cannot convert, or whose default it cannot write, is left out with the ones after it, so the C++ default applies. An unconvertible parameter without a default leaves the whole function unbound.
 - A static member checks the thread itself, since it has no handle to check through.
 - A property and a method with the same name fail the generator until a tweak renames one.

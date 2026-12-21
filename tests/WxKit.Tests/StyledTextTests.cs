@@ -15,6 +15,19 @@ public class StyledTextTests {
 	});
 
 	[Fact]
+	public Task MovesTheCaretByLineAndPage() => Gui.WithFrame(frame => {
+		StyledTextCtrl editor = new(frame) { Value = "one\ntwo\nthree" };
+		editor.LineDown();
+		Assert.Equal(1, editor.CurrentLine);
+		editor.LineUp();
+		Assert.Equal(0, editor.CurrentLine);
+		editor.PageDown();
+		Assert.Equal(2, editor.CurrentLine);
+		editor.PageUp();
+		Assert.Equal(0, editor.CurrentLine);
+	});
+
+	[Fact]
 	public Task HighlightsWithALexer() => Gui.WithFrame(frame => {
 		StyledTextCtrl editor = new(frame);
 		editor.Lexer = StyledTextLexer.Python;

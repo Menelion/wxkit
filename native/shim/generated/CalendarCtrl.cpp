@@ -56,6 +56,10 @@ WXK_FUNCTION(uint8_t) wxk_CalendarCtrl_EnableMonthChange(wxk_Window* self, uint8
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxCalendarCtrl*>(wxk::Unwrap(self))->EnableMonthChange(enable != 0)) ? 1 : 0; });
 }
 
+WXK_FUNCTION(int32_t) wxk_CalendarCtrl_HitTest(wxk_Window* self, wxk_Point position) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxCalendarCtrl*>(wxk::Unwrap(self))->HitTest(wxk::FromPoint(position))); });
+}
+
 WXK_FUNCTION(void) wxk_CalendarCtrl_ResetAttr(wxk_Window* self, size_t day) noexcept {
 	wxk::Guard([&] { static_cast<wxCalendarCtrl*>(wxk::Unwrap(self))->ResetAttr(day); });
 }

@@ -16,6 +16,12 @@ public class ListTests {
 	});
 
 	[Fact]
+	public Task FindsTheItemAtAPoint() => Gui.WithFrame(frame => {
+		ListBox list = new(frame, ["one", "two"]);
+		Assert.Equal(-1, list.HitTest(new Point(-5, -5)));
+	});
+
+	[Fact]
 	public Task FillsAReportListView() => Gui.WithFrame(frame => {
 		ListView list = new(frame);
 		list.InsertColumn(0, "Name");

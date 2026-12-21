@@ -54,6 +54,9 @@ public unsafe partial class BookCtrlBase : Control {
 	/// <summary>Returns the string for the given page.</summary>
 	public string GetPageText(int page) => NativeString.Take(WxKitNative.BookCtrlBaseGetPageText(Native, checked((nuint)page)));
 
+	/// <summary>Returns the index of the tab at the specified position or wxNOT_FOUND if none.</summary>
+	public new int HitTest(Point point) => WxKitNative.BookCtrlBaseHitTest(Native, point);
+
 	/// <summary>Inserts a new page at the specified position.</summary>
 	public bool InsertPage(int index, Window page, string text, bool select = false, int image = -1) {
 		ArgumentNullException.ThrowIfNull(page);

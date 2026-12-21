@@ -1040,8 +1040,16 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_CallTipSetPosition(wxk_Window* self, uint8
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->CallTipSetPosition(above != 0); });
 }
 
+WXK_FUNCTION(void) wxk_StyledTextCtrl_LineDown(wxk_Window* self) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->LineDown(); });
+}
+
 WXK_FUNCTION(void) wxk_StyledTextCtrl_LineDownExtend(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->LineDownExtend(); });
+}
+
+WXK_FUNCTION(void) wxk_StyledTextCtrl_LineUp(wxk_Window* self) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->LineUp(); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_LineUpExtend(wxk_Window* self) noexcept {
@@ -1112,8 +1120,16 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_DocumentEndExtend(wxk_Window* self) noexce
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->DocumentEndExtend(); });
 }
 
+WXK_FUNCTION(void) wxk_StyledTextCtrl_PageUp(wxk_Window* self) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->PageUp(); });
+}
+
 WXK_FUNCTION(void) wxk_StyledTextCtrl_PageUpExtend(wxk_Window* self) noexcept {
 	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->PageUpExtend(); });
+}
+
+WXK_FUNCTION(void) wxk_StyledTextCtrl_PageDown(wxk_Window* self) noexcept {
+	wxk::Guard([&] { static_cast<wxStyledTextCtrl*>(wxk::Unwrap(self))->PageDown(); });
 }
 
 WXK_FUNCTION(void) wxk_StyledTextCtrl_PageDownExtend(wxk_Window* self) noexcept {

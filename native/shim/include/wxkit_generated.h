@@ -172,6 +172,7 @@ WXK_FUNCTION(uint8_t) wxk_BookCtrlBase_InsertPage(wxk_Window* self, size_t index
 WXK_FUNCTION(uint8_t) wxk_BookCtrlBase_RemovePage(wxk_Window* self, size_t page) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Window*) wxk_BookCtrlBase_GetPage(wxk_Window* self, size_t page) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_BookCtrlBase_SetPageSize(wxk_Window* self, wxk_Size size) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_BookCtrlBase_HitTest(wxk_Window* self, wxk_Point point) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_BookCtrlBase_SetImages(wxk_Window* self, wxk_Object* const* images, size_t imagesCount) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Window*) wxk_BookCtrlBase_GetCurrentPage(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(size_t) wxk_BookCtrlBase_GetPageCount(wxk_Window* self) WXK_NOEXCEPT;
@@ -232,6 +233,7 @@ WXK_FUNCTION(void) wxk_CalendarCtrl_SetHolidayColours(wxk_Window* self, wxk_Colo
 WXK_FUNCTION(uint8_t) wxk_CalendarCtrl_SetDateRange(wxk_Window* self, wxk_DateTime earliest, wxk_DateTime latest) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_CalendarCtrl_EnableHolidayDisplay(wxk_Window* self, uint8_t display) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_CalendarCtrl_EnableMonthChange(wxk_Window* self, uint8_t enable) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_CalendarCtrl_HitTest(wxk_Window* self, wxk_Point position) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_CalendarCtrl_ResetAttr(wxk_Window* self, size_t day) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_CalendarCtrl_SetHoliday(wxk_Window* self, size_t day) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_CalendarCtrl_Mark(wxk_Window* self, size_t day, uint8_t mark) WXK_NOEXCEPT;
@@ -1514,6 +1516,7 @@ WXK_FUNCTION(uint8_t) wxk_KeyEvent_HasModifiers(wxk_Event* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Window*) wxk_ListBox_new_WindowIntPointSizeStringsListBoxStyle(wxk_Window* parent, int32_t id, wxk_Point position, wxk_Size size, const wxk_StringArray* choices, int64_t style) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListBox_Deselect(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListBox_SetStringSelection_StringBool(wxk_Window* self, const char16_t* text, size_t textLength, uint8_t select) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_ListBox_HitTest(wxk_Window* self, wxk_Point point) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_ListBox_IsSelected(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListBox_SetFirstItem_Int(wxk_Window* self, int32_t index) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_ListBox_SetFirstItem_String(wxk_Window* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
@@ -2879,7 +2882,9 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_CallTipSetForeground(wxk_Window* self, wxk
 WXK_FUNCTION(void) wxk_StyledTextCtrl_CallTipSetForegroundHighlight(wxk_Window* self, wxk_Colour foreground) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_CallTipUseStyle(wxk_Window* self, int32_t tabSize) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_CallTipSetPosition(wxk_Window* self, uint8_t above) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_StyledTextCtrl_LineDown(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_LineDownExtend(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_StyledTextCtrl_LineUp(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_LineUpExtend(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_CharLeft(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_CharLeftExtend(wxk_Window* self) WXK_NOEXCEPT;
@@ -2897,7 +2902,9 @@ WXK_FUNCTION(void) wxk_StyledTextCtrl_DocumentStart(wxk_Window* self) WXK_NOEXCE
 WXK_FUNCTION(void) wxk_StyledTextCtrl_DocumentStartExtend(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_DocumentEnd(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_DocumentEndExtend(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_StyledTextCtrl_PageUp(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_PageUpExtend(wxk_Window* self) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_StyledTextCtrl_PageDown(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_PageDownExtend(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_EditToggleOvertype(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_Cancel(wxk_Window* self) WXK_NOEXCEPT;

@@ -479,6 +479,10 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void BookCtrlBaseSetPageSize(WxkWindow* self, Size size);
 
+	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_HitTest")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int BookCtrlBaseHitTest(WxkWindow* self, Point point);
+
 	[LibraryImport(Library, EntryPoint = "wxk_BookCtrlBase_SetImages")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void BookCtrlBaseSetImages(WxkWindow* self, WxkObject** images, nuint imagesCount);
@@ -646,6 +650,10 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_CalendarCtrl_EnableMonthChange")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte CalendarCtrlEnableMonthChange(WxkWindow* self, byte enable);
+
+	[LibraryImport(Library, EntryPoint = "wxk_CalendarCtrl_HitTest")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int CalendarCtrlHitTest(WxkWindow* self, Point position);
 
 	[LibraryImport(Library, EntryPoint = "wxk_CalendarCtrl_ResetAttr")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4802,6 +4810,10 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_ListBox_SetStringSelection_StringBool")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ListBoxSetStringSelectionStringBool(WxkWindow* self, char* text, nuint textLength, byte select);
+
+	[LibraryImport(Library, EntryPoint = "wxk_ListBox_HitTest")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial int ListBoxHitTest(WxkWindow* self, Point point);
 
 	[LibraryImport(Library, EntryPoint = "wxk_ListBox_IsSelected")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -9339,9 +9351,17 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlCallTipSetPosition(WxkWindow* self, byte above);
 
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_LineDown")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void StyledTextCtrlLineDown(WxkWindow* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_LineDownExtend")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlLineDownExtend(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_LineUp")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void StyledTextCtrlLineUp(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_LineUpExtend")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -9411,9 +9431,17 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlDocumentEndExtend(WxkWindow* self);
 
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_PageUp")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void StyledTextCtrlPageUp(WxkWindow* self);
+
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_PageUpExtend")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlPageUpExtend(WxkWindow* self);
+
+	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_PageDown")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void StyledTextCtrlPageDown(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_PageDownExtend")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

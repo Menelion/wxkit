@@ -121,6 +121,9 @@ public unsafe partial class ListBox : Control {
 	/// <summary>Returns the label of the item with the given index.</summary>
 	public string GetString(int index) => NativeString.Take(WxKitNative.ListBoxGetString(Native, checked((uint)index)));
 
+	/// <summary>Returns the item located at point, or wxNOT_FOUND if there is no item located at point.</summary>
+	public new int HitTest(Point point) => WxKitNative.ListBoxHitTest(Native, point);
+
 	/// <summary>Inserts item into the control.</summary>
 	public int Insert(string item, int position) {
 		ArgumentNullException.ThrowIfNull(item);

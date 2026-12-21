@@ -16,6 +16,10 @@ WXK_FUNCTION(uint8_t) wxk_ListBox_SetStringSelection_StringBool(wxk_Window* self
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListBox*>(wxk::Unwrap(self))->SetStringSelection(wxk::FromUtf16(text, textLength), select != 0)) ? 1 : 0; });
 }
 
+WXK_FUNCTION(int32_t) wxk_ListBox_HitTest(wxk_Window* self, wxk_Point point) noexcept {
+	return wxk::Guard<int32_t>(0, [&]() -> int32_t { return static_cast<int32_t>(static_cast<wxListBox*>(wxk::Unwrap(self))->HitTest(wxk::FromPoint(point))); });
+}
+
 WXK_FUNCTION(uint8_t) wxk_ListBox_IsSelected(wxk_Window* self, int32_t index) noexcept {
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxListBox*>(wxk::Unwrap(self))->IsSelected(static_cast<int>(index))) ? 1 : 0; });
 }

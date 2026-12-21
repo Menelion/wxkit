@@ -1858,6 +1858,9 @@ public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Delete the line containing the caret.</summary>
 	public void LineDelete() => WxKitNative.StyledTextCtrlLineDelete(Native);
 
+	/// <summary>Move caret down one line.</summary>
+	public new void LineDown() => WxKitNative.StyledTextCtrlLineDown(Native);
+
 	/// <summary>Move caret down one line extending selection to new caret position.</summary>
 	public void LineDownExtend() => WxKitNative.StyledTextCtrlLineDownExtend(Native);
 
@@ -1905,6 +1908,9 @@ public unsafe partial class StyledTextCtrl : Control {
 
 	/// <summary>Switch the current line with the previous.</summary>
 	public void LineTranspose() => WxKitNative.StyledTextCtrlLineTranspose(Native);
+
+	/// <summary>Move caret up one line.</summary>
+	public new void LineUp() => WxKitNative.StyledTextCtrlLineUp(Native);
 
 	/// <summary>Move caret up one line extending selection to new caret position.</summary>
 	public void LineUpExtend() => WxKitNative.StyledTextCtrlLineUpExtend(Native);
@@ -2058,11 +2064,17 @@ public unsafe partial class StyledTextCtrl : Control {
 	/// <summary>Insert a new line, may use a CRLF, CR or LF depending on EOL mode.</summary>
 	public void NewLine() => WxKitNative.StyledTextCtrlNewLine(Native);
 
+	/// <summary>Move caret one page down.</summary>
+	public new void PageDown() => WxKitNative.StyledTextCtrlPageDown(Native);
+
 	/// <summary>Move caret one page down extending selection to new caret position.</summary>
 	public void PageDownExtend() => WxKitNative.StyledTextCtrlPageDownExtend(Native);
 
 	/// <summary>Move caret one page down, extending rectangular selection to new caret position.</summary>
 	public void PageDownRectExtend() => WxKitNative.StyledTextCtrlPageDownRectExtend(Native);
+
+	/// <summary>Move caret one page up.</summary>
+	public new void PageUp() => WxKitNative.StyledTextCtrlPageUp(Native);
 
 	/// <summary>Move caret one page up extending selection to new caret position.</summary>
 	public void PageUpExtend() => WxKitNative.StyledTextCtrlPageUpExtend(Native);
