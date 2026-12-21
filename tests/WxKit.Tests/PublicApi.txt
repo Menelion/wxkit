@@ -284,11 +284,11 @@ enum WxKit.AntialiasMode : int
     None = 0
 class WxKit.AnyButton : Control
     Bitmap? Bitmap { get; }
-    Bitmap? BitmapCurrent { get; set; }
-    Bitmap? BitmapDisabled { get; set; }
-    Bitmap? BitmapFocus { get; set; }
-    Bitmap? BitmapLabel { get; set; }
-    Bitmap? BitmapPressed { get; set; }
+    Bitmap? CurrentBitmap { get; set; }
+    Bitmap? DisabledBitmap { get; set; }
+    Bitmap? FocusedBitmap { get; set; }
+    Bitmap? LabelBitmap { get; set; }
+    Bitmap? PressedBitmap { get; set; }
     Size BitmapMargins { get; set; }
     void SetBitmap(Bitmap bitmap, Direction direction = Direction.Left)
     void SetBitmapPosition(Direction direction)
@@ -488,7 +488,7 @@ class WxKit.Bitmap : NativeObject
 class WxKit.BitmapButton : Button
     BitmapButton(Window parent, Bitmap bitmap, int id = -1, Point? position = null, Size? size = null, BitmapButtonStyle style = BitmapButtonStyle.None)
     BitmapButtonStyle Style { get; set; }
-    static BitmapButton NewCloseButton(Window parent, int id = -1, string name = "")
+    static BitmapButton CreateCloseButton(Window parent, int id = -1, string name = "")
 [Flags] enum WxKit.BitmapButtonStyle : long
     AlwaysShowScrollBar = 8388608
     BorderNone = 2097152
@@ -802,7 +802,7 @@ class WxKit.Choice : Control, IItemContainer
     VerticalScrollBar = -2147483648
     WantsChars = 262144
 class WxKit.Choicebook : BookCtrlBase
-    Choice? ChoiceCtrl { get; }
+    Choice? Choice { get; }
     Choicebook(Window parent, int id = -1, Point? position = null, Size? size = null, ChoicebookStyle style = ChoicebookStyle.None)
     ChoicebookStyle Style { get; set; }
     event EventHandler<BookCtrlEventArgs>? PageChanged
@@ -1042,12 +1042,12 @@ enum WxKit.CompositionMode : int
     Add = 12
     Atop = 5
     Clear = 0
-    Dest = 6
-    DestAtop = 10
-    DestIn = 8
-    DestOut = 9
-    DestOver = 7
-    Diff = 13
+    Destination = 6
+    DestinationAtop = 10
+    DestinationIn = 8
+    DestinationOut = 9
+    DestinationOver = 7
+    Difference = 13
     In = 3
     Out = 4
     Over = 2
@@ -1122,11 +1122,11 @@ class WxKit.DC : NativeObject
     RasterOperationMode LogicalFunction { get; set; }
     Rect BoundingBox { get; }
     Rect? ClippingBox { get; }
-    Size DeviceToLogicalRel(Size dimension)
+    Size DeviceToLogicalRelative(Size dimension)
     Size FromDip(Size size)
     Size GetMultiLineTextExtent(string text)
     Size GetTextExtent(string text)
-    Size LogicalToDeviceRel(Size dimension)
+    Size LogicalToDeviceRelative(Size dimension)
     Size Ppi { get; }
     Size Size { get; }
     Size SizeInMillimeters { get; }
@@ -1147,27 +1147,27 @@ class WxKit.DC : NativeObject
     int CharWidth { get; }
     int Depth { get; }
     int DeviceToLogicalX(int x)
-    int DeviceToLogicalXRel(int x)
+    int DeviceToLogicalXRelative(int x)
     int DeviceToLogicalY(int y)
-    int DeviceToLogicalYRel(int y)
+    int DeviceToLogicalYRelative(int y)
     int FromDip(int value)
     int LogicalToDeviceX(int x)
-    int LogicalToDeviceXRel(int x)
+    int LogicalToDeviceXRelative(int x)
     int LogicalToDeviceY(int y)
-    int LogicalToDeviceYRel(int y)
+    int LogicalToDeviceYRelative(int y)
     int ToDip(int value)
     int[] GetPartialTextExtents(string text)
     nint NativeHandle { get; }
     void CalcBoundingBox(Point point)
     void Clear()
     void CopyAttributes(DC dc)
-    void CrossHair(Point point)
     void DestroyClippingRegion()
     void DisableAutomaticBoundingBoxUpdates()
     void DrawArc(Point start, Point end, Point center)
     void DrawBitmap(Bitmap bitmap, Point point, bool useMask = false)
     void DrawCheckMark(Rect rect)
     void DrawCircle(Point point, int radius)
+    void DrawCrossHair(Point point)
     void DrawEllipse(Point point, Size size)
     void DrawEllipse(Rect rect)
     void DrawEllipticArc(Point point, Size size, double startAngle, double endAngle)
@@ -2905,7 +2905,7 @@ class WxKit.Image : NativeObject
     Image? ChangeLightness(int alpha)
     Image? ConvertToDisabled(byte brightness = 255)
     Image? ConvertToGrayscale()
-    Image? ConvertToGrayscale(double weightR, double weightG, double weightB)
+    Image? ConvertToGrayscale(double redWeight, double greenWeight, double blueWeight)
     Image? ConvertToMono(Color white)
     Image? Copy()
     Image? GetSubImage(Rect rect)
@@ -2952,7 +2952,7 @@ class WxKit.Image : NativeObject
     static void AddXpmHandler()
     string GetOption(string name)
     void ChangeBrightness(double factor)
-    void ChangeHsv(double angleH, double factorS, double factorV)
+    void ChangeHsv(double hueAngle, double saturationFactor, double valueFactor)
     void ChangeSaturation(double factor)
     void Clear(byte value = 0)
     void ClearAlpha()
@@ -3769,9 +3769,6 @@ class WxKit.MouseEventArgs : NativeEventArgs
     MouseWheelAxis WheelAxis { get; }
     Point GetLogicalPosition(DC dc)
     Point Position { get; }
-    bool ButtonDoubleClick(MouseButton button = MouseButton.Any)
-    bool ButtonDown(MouseButton button = MouseButton.Any)
-    bool ButtonUp(MouseButton button = MouseButton.Any)
     bool HasAnyModifiers { get; }
     bool HasModifiers { get; }
     bool IsAux1ButtonPressed { get; }
@@ -3783,6 +3780,9 @@ class WxKit.MouseEventArgs : NativeEventArgs
     bool IsAux2Down { get; }
     bool IsAux2Up { get; }
     bool IsButton { get; }
+    bool IsButtonDoubleClick(MouseButton button = MouseButton.Any)
+    bool IsButtonDown(MouseButton button = MouseButton.Any)
+    bool IsButtonUp(MouseButton button = MouseButton.Any)
     bool IsDragging { get; }
     bool IsEntering { get; }
     bool IsFromButton(MouseButton button)
@@ -3998,55 +3998,47 @@ enum WxKit.PaperKind : int
     A6Rotated = 81
     APlus = 55
     B4 = 15
+    B4Envelope = 33
     B4JisRotated = 77
     B5 = 16
+    B5Envelope = 34
     B5Extra = 63
     B5JisRotated = 78
     B5Transverse = 60
+    B6Envelope = 35
     B6Jis = 86
     B6JisRotated = 87
     BPlus = 56
+    C3Envelope = 29
+    C4Envelope = 30
+    C5Envelope = 28
+    C65Envelope = 32
+    C6Envelope = 31
     CSheet = 4
+    DLEnvelope = 27
     DSheet = 5
-    DblJapanesePostcard = 67
-    DblJapanesePostcardRotated = 80
     ESheet = 6
-    Env10 = 23
-    Env11 = 24
-    Env12 = 25
-    Env14 = 26
-    Env9 = 22
-    EnvB4 = 33
-    EnvB5 = 34
-    EnvB6 = 35
-    EnvC3 = 29
-    EnvC4 = 30
-    EnvC5 = 28
-    EnvC6 = 31
-    EnvC65 = 32
-    EnvDl = 27
-    EnvInvite = 47
-    EnvItaly = 36
-    EnvMonarch = 37
-    EnvPersonal = 38
     Executive = 11
-    FanfoldLglGerman = 41
-    FanfoldStdGerman = 40
-    FanfoldUs = 39
     Folio = 17
+    GermanLegalFanfold = 41
+    GermanStandardFanfold = 40
+    InviteEnvelope = 47
     IsoB4 = 42
+    ItalyEnvelope = 36
+    JapaneseDoublePostcard = 67
+    JapaneseDoublePostcardRotated = 80
+    JapaneseEnvelopeChouNumber3 = 71
+    JapaneseEnvelopeChouNumber3Rotated = 84
+    JapaneseEnvelopeChouNumber4 = 72
+    JapaneseEnvelopeChouNumber4Rotated = 85
+    JapaneseEnvelopeKakuNumber2 = 69
+    JapaneseEnvelopeKakuNumber2Rotated = 82
+    JapaneseEnvelopeKakuNumber3 = 70
+    JapaneseEnvelopeKakuNumber3Rotated = 83
+    JapaneseEnvelopeYouNumber4 = 89
+    JapaneseEnvelopeYouNumber4Rotated = 90
     JapanesePostcard = 43
     JapanesePostcardRotated = 79
-    JenvChou3 = 71
-    JenvChou3Rotated = 84
-    JenvChou4 = 72
-    JenvChou4Rotated = 85
-    JenvKaku2 = 69
-    JenvKaku2Rotated = 82
-    JenvKaku3 = 70
-    JenvKaku3Rotated = 83
-    JenvYou4 = 89
-    JenvYou4Rotated = 90
     Ledger = 9
     Legal = 2
     LegalExtra = 49
@@ -4057,34 +4049,41 @@ enum WxKit.PaperKind : int
     LetterRotated = 73
     LetterSmall = 7
     LetterTransverse = 52
+    MonarchEnvelope = 37
     None = 0
     Note = 21
-    P16k = 91
-    P16kRotated = 104
-    P32k = 92
-    P32kBig = 93
-    P32kBigRotated = 106
-    P32kRotated = 105
-    Penv1 = 94
-    Penv10 = 103
-    Penv10Rotated = 116
-    Penv1Rotated = 107
-    Penv2 = 95
-    Penv2Rotated = 108
-    Penv3 = 96
-    Penv3Rotated = 109
-    Penv4 = 97
-    Penv4Rotated = 110
-    Penv5 = 98
-    Penv5Rotated = 111
-    Penv6 = 99
-    Penv6Rotated = 112
-    Penv7 = 100
-    Penv7Rotated = 113
-    Penv8 = 101
-    Penv8Rotated = 114
-    Penv9 = 102
-    Penv9Rotated = 115
+    Number10Envelope = 23
+    Number11Envelope = 24
+    Number12Envelope = 25
+    Number14Envelope = 26
+    Number9Envelope = 22
+    PersonalEnvelope = 38
+    Prc16K = 91
+    Prc16KRotated = 104
+    Prc32K = 92
+    Prc32KBig = 93
+    Prc32KBigRotated = 106
+    Prc32KRotated = 105
+    PrcEnvelopeNumber1 = 94
+    PrcEnvelopeNumber10 = 103
+    PrcEnvelopeNumber10Rotated = 116
+    PrcEnvelopeNumber1Rotated = 107
+    PrcEnvelopeNumber2 = 95
+    PrcEnvelopeNumber2Rotated = 108
+    PrcEnvelopeNumber3 = 96
+    PrcEnvelopeNumber3Rotated = 109
+    PrcEnvelopeNumber4 = 97
+    PrcEnvelopeNumber4Rotated = 110
+    PrcEnvelopeNumber5 = 98
+    PrcEnvelopeNumber5Rotated = 111
+    PrcEnvelopeNumber6 = 99
+    PrcEnvelopeNumber6Rotated = 112
+    PrcEnvelopeNumber7 = 100
+    PrcEnvelopeNumber7Rotated = 113
+    PrcEnvelopeNumber8 = 101
+    PrcEnvelopeNumber8Rotated = 114
+    PrcEnvelopeNumber9 = 102
+    PrcEnvelopeNumber9Rotated = 115
     Quarto = 18
     Standard10x11 = 45
     Standard10x14 = 19
@@ -4095,6 +4094,7 @@ enum WxKit.PaperKind : int
     Statement = 10
     Tabloid = 8
     TabloidExtra = 50
+    USStandardFanfold = 39
 class WxKit.PasswordEntryDialog : TextEntryDialog
     PasswordEntryDialog(Window? parent, string message, string? caption = null, string defaultValue = "", TextEntryDialogStyle style = TextEntryDialogStyle.Default, Point? position = null)
 class WxKit.Pen : NativeObject
@@ -4477,7 +4477,7 @@ enum WxKit.RasterOperationMode : int
     AndReverse = 4
     Clear = 0
     Copy = 5
-    Equiv = 10
+    Equivalent = 10
     Invert = 2
     Nand = 13
     NoOp = 8
@@ -4486,7 +4486,7 @@ enum WxKit.RasterOperationMode : int
     OrInvert = 12
     OrReverse = 3
     Set = 15
-    SrcInvert = 11
+    SourceInvert = 11
     Xor = 1
 class WxKit.RearrangeCtrl : Panel
     RearrangeCtrl(Window parent, IEnumerable<int> order, IEnumerable<string> items, int id = -1, Point? position = null, Size? size = null, WindowStyle style = WindowStyle.None)
@@ -4805,8 +4805,8 @@ sealed class WxKit.SingleInstanceChecker : IDisposable
     bool IsAnotherRunning { get; }
     void Dispose()
 sealed class WxKit.SingleInstanceMessageEventArgs : EventArgs
-    IReadOnlyList<string> Message { get; }
-    SingleInstanceMessageEventArgs(IReadOnlyList<string> message)
+    IReadOnlyList<string> Arguments { get; }
+    SingleInstanceMessageEventArgs(IReadOnlyList<string> arguments)
 readonly record struct WxKit.Size : IEquatable<Size>
     Size(int Width, int Height)
     bool Equals(Size other)
@@ -8986,16 +8986,16 @@ enum WxKit.SystemScreenType : int
     Small = 3
     Tiny = 1
 static class WxKit.SystemSettings
-    static Color? GetColor(SystemColor index)
+    static Color? GetColor(SystemColor color)
     static Color? SelectLightDark(Color? lightColor, Color? darkColor)
-    static Font? GetFont(SystemFont index)
+    static Font? GetFont(SystemFont font)
     static SystemAppearance Appearance { get; }
     static SystemScreenType ScreenType { get; }
     static TimeSpan? CaretBlinkTime { get; }
     static TimeSpan? DoubleClickTime { get; }
     static bool ExceedsDragThreshold(Point origin, Point current, Window? window = null)
-    static bool HasFeature(SystemFeature index)
-    static int? GetMetric(SystemMetric index, Window? window = null)
+    static bool HasFeature(SystemFeature feature)
+    static int? GetMetric(SystemMetric metric, Window? window = null)
 sealed class WxKit.TaskBarIcon : EvtHandler, IDisposable
     Menu? Menu { get; set; }
     TaskBarIcon(TaskBarIconType? type = null)
@@ -9245,7 +9245,6 @@ class WxKit.TextValidator : Validator
     Alphanumeric = 8
     Ascii = 2
     Digits = 16
-    Empty = 1
     ExcludeCharList = 512
     ExcludeList = 256
     HexDigits = 1024
@@ -9253,6 +9252,7 @@ class WxKit.TextValidator : Validator
     IncludeList = 64
     None = 0
     Numeric = 32
+    RejectEmpty = 1
     Space = 2048
 class WxKit.TimePickerCtrl : Control
     TimeOnly Value { get; set; }

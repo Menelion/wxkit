@@ -21,27 +21,27 @@ public static unsafe partial class SystemSettings {
 	}
 
 	/// <summary>Returns a system colour.</summary>
-	public static Color? GetColor(SystemColor index) {
+	public static Color? GetColor(SystemColor color) {
 		Application.VerifyAccess();
-		return global::WxKit.Color.FromNative(WxKitNative.SystemSettingsGetColour((int)index));
+		return global::WxKit.Color.FromNative(WxKitNative.SystemSettingsGetColour((int)color));
 	}
 
 	/// <summary>Returns a system font.</summary>
-	public static Font? GetFont(SystemFont index) {
+	public static Font? GetFont(SystemFont font) {
 		Application.VerifyAccess();
-		return global::WxKit.Font.Take(WxKitNative.SystemSettingsGetFont((int)index));
+		return global::WxKit.Font.Take(WxKitNative.SystemSettingsGetFont((int)font));
 	}
 
 	/// <summary>Returns a system metric, or null for one the platform doesn't have. Some need a window to be given.</summary>
-	public static int? GetMetric(SystemMetric index, Window? window = null) {
+	public static int? GetMetric(SystemMetric metric, Window? window = null) {
 		Application.VerifyAccess();
-		return WxKitNative.SystemSettingsGetMetric((int)index, window is null ? null : (WxkWindow*)window.Native) is >= 0 and int found ? found : null;
+		return WxKitNative.SystemSettingsGetMetric((int)metric, window is null ? null : (WxkWindow*)window.Native) is >= 0 and int found ? found : null;
 	}
 
 	/// <summary>Returns true if the port has certain feature.</summary>
-	public static bool HasFeature(SystemFeature index) {
+	public static bool HasFeature(SystemFeature feature) {
 		Application.VerifyAccess();
-		return WxKitNative.SystemSettingsHasFeature((int)index) != 0;
+		return WxKitNative.SystemSettingsHasFeature((int)feature) != 0;
 	}
 
 	/// <summary>Select one of the two colours depending on whether light or dark mode is used.</summary>

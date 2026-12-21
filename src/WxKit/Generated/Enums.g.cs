@@ -539,21 +539,21 @@ public enum CompositionMode {
 	/// <summary>R = S*Da +D*(1 - Sa). Wraps wxCOMPOSITION_ATOP.</summary>
 	Atop = 5,
 	/// <summary>R = D, essentially a noop. Wraps wxCOMPOSITION_DEST.</summary>
-	Dest = 6,
+	Destination = 6,
 	/// <summary>R = S*(1 - Da) + D. Wraps wxCOMPOSITION_DEST_OVER.</summary>
-	DestOver = 7,
+	DestinationOver = 7,
 	/// <summary>R = D*Sa. Wraps wxCOMPOSITION_DEST_IN.</summary>
-	DestIn = 8,
+	DestinationIn = 8,
 	/// <summary>R = D*(1 - Sa). Wraps wxCOMPOSITION_DEST_OUT.</summary>
-	DestOut = 9,
+	DestinationOut = 9,
 	/// <summary>R = S*(1 - Da) + D*Sa. Wraps wxCOMPOSITION_DEST_ATOP.</summary>
-	DestAtop = 10,
+	DestinationAtop = 10,
 	/// <summary>R = S*(1 - Da) + D*(1 - Sa). Wraps wxCOMPOSITION_XOR.</summary>
 	Xor = 11,
 	/// <summary>R = S + D. Wraps wxCOMPOSITION_ADD.</summary>
 	Add = 12,
 	/// <summary>Result is the absolute value of the difference between the source and the destination. Wraps wxCOMPOSITION_DIFF.</summary>
-	Diff = 13,
+	Difference = 13,
 }
 
 /// <summary>Wraps wxContentProtection.</summary>
@@ -1796,57 +1796,57 @@ public enum PaperKind {
 	/// <summary>C Sheet, 17 by 22 inches. Wraps wxPAPER_CSHEET.</summary>
 	CSheet = 4,
 	/// <summary>Japanese Double Postcard 200 x 148 mm. Wraps wxPAPER_DBL_JAPANESE_POSTCARD.</summary>
-	DblJapanesePostcard = 67,
+	JapaneseDoublePostcard = 67,
 	/// <summary>Double Japanese Postcard Rotated 148 x 200 mm. Wraps wxPAPER_DBL_JAPANESE_POSTCARD_ROTATED.</summary>
-	DblJapanesePostcardRotated = 80,
+	JapaneseDoublePostcardRotated = 80,
 	/// <summary>D Sheet, 22 by 34 inches. Wraps wxPAPER_DSHEET.</summary>
 	DSheet = 5,
 	/// <summary>#10 Envelope, 4 1/8 by 9 1/2 inches. Wraps wxPAPER_ENV_10.</summary>
-	Env10 = 23,
+	Number10Envelope = 23,
 	/// <summary>#11 Envelope, 4 1/2 by 10 3/8 inches. Wraps wxPAPER_ENV_11.</summary>
-	Env11 = 24,
+	Number11Envelope = 24,
 	/// <summary>#12 Envelope, 4 3/4 by 11 inches. Wraps wxPAPER_ENV_12.</summary>
-	Env12 = 25,
+	Number12Envelope = 25,
 	/// <summary>#14 Envelope, 5 by 11 1/2 inches. Wraps wxPAPER_ENV_14.</summary>
-	Env14 = 26,
+	Number14Envelope = 26,
 	/// <summary>#9 Envelope, 3 7/8 by 8 7/8 inches. Wraps wxPAPER_ENV_9.</summary>
-	Env9 = 22,
+	Number9Envelope = 22,
 	/// <summary>B4 Envelope, 250 by 353 millimeters. Wraps wxPAPER_ENV_B4.</summary>
-	EnvB4 = 33,
+	B4Envelope = 33,
 	/// <summary>B5 Envelope, 176 by 250 millimeters. Wraps wxPAPER_ENV_B5.</summary>
-	EnvB5 = 34,
+	B5Envelope = 34,
 	/// <summary>B6 Envelope, 176 by 125 millimeters. Wraps wxPAPER_ENV_B6.</summary>
-	EnvB6 = 35,
+	B6Envelope = 35,
 	/// <summary>C3 Envelope, 324 by 458 millimeters. Wraps wxPAPER_ENV_C3.</summary>
-	EnvC3 = 29,
+	C3Envelope = 29,
 	/// <summary>C4 Envelope, 229 by 324 millimeters. Wraps wxPAPER_ENV_C4.</summary>
-	EnvC4 = 30,
+	C4Envelope = 30,
 	/// <summary>C5 Envelope, 162 by 229 millimeters. Wraps wxPAPER_ENV_C5.</summary>
-	EnvC5 = 28,
+	C5Envelope = 28,
 	/// <summary>C6 Envelope, 114 by 162 millimeters. Wraps wxPAPER_ENV_C6.</summary>
-	EnvC6 = 31,
+	C6Envelope = 31,
 	/// <summary>C65 Envelope, 114 by 229 millimeters. Wraps wxPAPER_ENV_C65.</summary>
-	EnvC65 = 32,
+	C65Envelope = 32,
 	/// <summary>DL Envelope, 110 by 220 millimeters. Wraps wxPAPER_ENV_DL.</summary>
-	EnvDl = 27,
+	DLEnvelope = 27,
 	/// <summary>Envelope Invite 220 x 220 mm. Wraps wxPAPER_ENV_INVITE.</summary>
-	EnvInvite = 47,
+	InviteEnvelope = 47,
 	/// <summary>Italy Envelope, 110 by 230 millimeters. Wraps wxPAPER_ENV_ITALY.</summary>
-	EnvItaly = 36,
+	ItalyEnvelope = 36,
 	/// <summary>Monarch Envelope, 3 7/8 by 7 1/2 inches. Wraps wxPAPER_ENV_MONARCH.</summary>
-	EnvMonarch = 37,
+	MonarchEnvelope = 37,
 	/// <summary>6 3/4 Envelope, 3 5/8 by 6 1/2 inches. Wraps wxPAPER_ENV_PERSONAL.</summary>
-	EnvPersonal = 38,
+	PersonalEnvelope = 38,
 	/// <summary>E Sheet, 34 by 44 inches. Wraps wxPAPER_ESHEET.</summary>
 	ESheet = 6,
 	/// <summary>Executive, 7 1/4 by 10 1/2 inches. Wraps wxPAPER_EXECUTIVE.</summary>
 	Executive = 11,
 	/// <summary>German Legal Fanfold, 8 1/2 by 13 inches. Wraps wxPAPER_FANFOLD_LGL_GERMAN.</summary>
-	FanfoldLglGerman = 41,
+	GermanLegalFanfold = 41,
 	/// <summary>German Std Fanfold, 8 1/2 by 12 inches. Wraps wxPAPER_FANFOLD_STD_GERMAN.</summary>
-	FanfoldStdGerman = 40,
+	GermanStandardFanfold = 40,
 	/// <summary>US Std Fanfold, 14 7/8 by 11 inches. Wraps wxPAPER_FANFOLD_US.</summary>
-	FanfoldUs = 39,
+	USStandardFanfold = 39,
 	/// <summary>Folio, 8-1/2-by-13-inch paper. Wraps wxPAPER_FOLIO.</summary>
 	Folio = 17,
 	/// <summary>B4 (ISO) 250 x 353 mm. Wraps wxPAPER_ISO_B4.</summary>
@@ -1856,25 +1856,25 @@ public enum PaperKind {
 	/// <summary>Japanese Postcard Rotated 148 x 100 mm. Wraps wxPAPER_JAPANESE_POSTCARD_ROTATED.</summary>
 	JapanesePostcardRotated = 79,
 	/// <summary>Japanese Envelope Chou #3. Wraps wxPAPER_JENV_CHOU3.</summary>
-	JenvChou3 = 71,
+	JapaneseEnvelopeChouNumber3 = 71,
 	/// <summary>Japanese Envelope Chou #3 Rotated. Wraps wxPAPER_JENV_CHOU3_ROTATED.</summary>
-	JenvChou3Rotated = 84,
+	JapaneseEnvelopeChouNumber3Rotated = 84,
 	/// <summary>Japanese Envelope Chou #4. Wraps wxPAPER_JENV_CHOU4.</summary>
-	JenvChou4 = 72,
+	JapaneseEnvelopeChouNumber4 = 72,
 	/// <summary>Japanese Envelope Chou #4 Rotated. Wraps wxPAPER_JENV_CHOU4_ROTATED.</summary>
-	JenvChou4Rotated = 85,
+	JapaneseEnvelopeChouNumber4Rotated = 85,
 	/// <summary>Japanese Envelope Kaku #2. Wraps wxPAPER_JENV_KAKU2.</summary>
-	JenvKaku2 = 69,
+	JapaneseEnvelopeKakuNumber2 = 69,
 	/// <summary>Japanese Envelope Kaku #2 Rotated. Wraps wxPAPER_JENV_KAKU2_ROTATED.</summary>
-	JenvKaku2Rotated = 82,
+	JapaneseEnvelopeKakuNumber2Rotated = 82,
 	/// <summary>Japanese Envelope Kaku #3. Wraps wxPAPER_JENV_KAKU3.</summary>
-	JenvKaku3 = 70,
+	JapaneseEnvelopeKakuNumber3 = 70,
 	/// <summary>Japanese Envelope Kaku #3 Rotated. Wraps wxPAPER_JENV_KAKU3_ROTATED.</summary>
-	JenvKaku3Rotated = 83,
+	JapaneseEnvelopeKakuNumber3Rotated = 83,
 	/// <summary>Japanese Envelope You #4. Wraps wxPAPER_JENV_YOU4.</summary>
-	JenvYou4 = 89,
+	JapaneseEnvelopeYouNumber4 = 89,
 	/// <summary>Japanese Envelope You #4 Rotated. Wraps wxPAPER_JENV_YOU4_ROTATED.</summary>
-	JenvYou4Rotated = 90,
+	JapaneseEnvelopeYouNumber4Rotated = 90,
 	/// <summary>Ledger, 17 by 11 inches. Wraps wxPAPER_LEDGER.</summary>
 	Ledger = 9,
 	/// <summary>Legal, 8 1/2 by 14 inches. Wraps wxPAPER_LEGAL.</summary>
@@ -1900,57 +1900,57 @@ public enum PaperKind {
 	/// <summary>Note, 8 1/2 by 11 inches. Wraps wxPAPER_NOTE.</summary>
 	Note = 21,
 	/// <summary>PRC 16K 146 x 215 mm. Wraps wxPAPER_P16K.</summary>
-	P16k = 91,
+	Prc16K = 91,
 	/// <summary>PRC 16K Rotated. Wraps wxPAPER_P16K_ROTATED.</summary>
-	P16kRotated = 104,
+	Prc16KRotated = 104,
 	/// <summary>PRC 32K 97 x 151 mm. Wraps wxPAPER_P32K.</summary>
-	P32k = 92,
+	Prc32K = 92,
 	/// <summary>PRC 32K(Big) 97 x 151 mm. Wraps wxPAPER_P32KBIG.</summary>
-	P32kBig = 93,
+	Prc32KBig = 93,
 	/// <summary>PRC 32K(Big) Rotated. Wraps wxPAPER_P32KBIG_ROTATED.</summary>
-	P32kBigRotated = 106,
+	Prc32KBigRotated = 106,
 	/// <summary>PRC 32K Rotated. Wraps wxPAPER_P32K_ROTATED.</summary>
-	P32kRotated = 105,
+	Prc32KRotated = 105,
 	/// <summary>PRC Envelope #1 102 x 165 mm. Wraps wxPAPER_PENV_1.</summary>
-	Penv1 = 94,
+	PrcEnvelopeNumber1 = 94,
 	/// <summary>PRC Envelope #10 324 x 458 mm. Wraps wxPAPER_PENV_10.</summary>
-	Penv10 = 103,
+	PrcEnvelopeNumber10 = 103,
 	/// <summary>PRC Envelope #10 Rotated 458 x 324 m. Wraps wxPAPER_PENV_10_ROTATED.</summary>
-	Penv10Rotated = 116,
+	PrcEnvelopeNumber10Rotated = 116,
 	/// <summary>PRC Envelope #1 Rotated 165 x 102 mm. Wraps wxPAPER_PENV_1_ROTATED.</summary>
-	Penv1Rotated = 107,
+	PrcEnvelopeNumber1Rotated = 107,
 	/// <summary>PRC Envelope #2 102 x 176 mm. Wraps wxPAPER_PENV_2.</summary>
-	Penv2 = 95,
+	PrcEnvelopeNumber2 = 95,
 	/// <summary>PRC Envelope #2 Rotated 176 x 102 mm. Wraps wxPAPER_PENV_2_ROTATED.</summary>
-	Penv2Rotated = 108,
+	PrcEnvelopeNumber2Rotated = 108,
 	/// <summary>PRC Envelope #3 125 x 176 mm. Wraps wxPAPER_PENV_3.</summary>
-	Penv3 = 96,
+	PrcEnvelopeNumber3 = 96,
 	/// <summary>PRC Envelope #3 Rotated 176 x 125 mm. Wraps wxPAPER_PENV_3_ROTATED.</summary>
-	Penv3Rotated = 109,
+	PrcEnvelopeNumber3Rotated = 109,
 	/// <summary>PRC Envelope #4 110 x 208 mm. Wraps wxPAPER_PENV_4.</summary>
-	Penv4 = 97,
+	PrcEnvelopeNumber4 = 97,
 	/// <summary>PRC Envelope #4 Rotated 208 x 110 mm. Wraps wxPAPER_PENV_4_ROTATED.</summary>
-	Penv4Rotated = 110,
+	PrcEnvelopeNumber4Rotated = 110,
 	/// <summary>PRC Envelope #5 110 x 220 mm. Wraps wxPAPER_PENV_5.</summary>
-	Penv5 = 98,
+	PrcEnvelopeNumber5 = 98,
 	/// <summary>PRC Envelope #5 Rotated 220 x 110 mm. Wraps wxPAPER_PENV_5_ROTATED.</summary>
-	Penv5Rotated = 111,
+	PrcEnvelopeNumber5Rotated = 111,
 	/// <summary>PRC Envelope #6 120 x 230 mm. Wraps wxPAPER_PENV_6.</summary>
-	Penv6 = 99,
+	PrcEnvelopeNumber6 = 99,
 	/// <summary>PRC Envelope #6 Rotated 230 x 120 mm. Wraps wxPAPER_PENV_6_ROTATED.</summary>
-	Penv6Rotated = 112,
+	PrcEnvelopeNumber6Rotated = 112,
 	/// <summary>PRC Envelope #7 160 x 230 mm. Wraps wxPAPER_PENV_7.</summary>
-	Penv7 = 100,
+	PrcEnvelopeNumber7 = 100,
 	/// <summary>PRC Envelope #7 Rotated 230 x 160 mm. Wraps wxPAPER_PENV_7_ROTATED.</summary>
-	Penv7Rotated = 113,
+	PrcEnvelopeNumber7Rotated = 113,
 	/// <summary>PRC Envelope #8 120 x 309 mm. Wraps wxPAPER_PENV_8.</summary>
-	Penv8 = 101,
+	PrcEnvelopeNumber8 = 101,
 	/// <summary>PRC Envelope #8 Rotated 309 x 120 mm. Wraps wxPAPER_PENV_8_ROTATED.</summary>
-	Penv8Rotated = 114,
+	PrcEnvelopeNumber8Rotated = 114,
 	/// <summary>PRC Envelope #9 229 x 324 mm. Wraps wxPAPER_PENV_9.</summary>
-	Penv9 = 102,
+	PrcEnvelopeNumber9 = 102,
 	/// <summary>PRC Envelope #9 Rotated 324 x 229 mm. Wraps wxPAPER_PENV_9_ROTATED.</summary>
-	Penv9Rotated = 115,
+	PrcEnvelopeNumber9Rotated = 115,
 	/// <summary>Quarto, 215-by-275-millimeter paper. Wraps wxPAPER_QUARTO.</summary>
 	Quarto = 18,
 	/// <summary>Statement, 5 1/2 by 8 1/2 inches. Wraps wxPAPER_STATEMENT.</summary>
@@ -2184,9 +2184,9 @@ public enum RasterOperationMode {
 	/// <summary>(NOT src) AND (NOT dst). Wraps wxNOR.</summary>
 	Nor = 9,
 	/// <summary>(NOT src) XOR dst. Wraps wxEQUIV.</summary>
-	Equiv = 10,
+	Equivalent = 10,
 	/// <summary>(NOT src). Wraps wxSRC_INVERT.</summary>
-	SrcInvert = 11,
+	SourceInvert = 11,
 	/// <summary>(NOT src) OR dst. Wraps wxOR_INVERT.</summary>
 	OrInvert = 12,
 	/// <summary>(NOT src) OR (NOT dst). Wraps wxNAND.</summary>
@@ -3962,7 +3962,7 @@ public enum TextValidatorStyle {
 	/// <summary>No filtering takes place. Wraps wxFILTER_NONE.</summary>
 	None = 0,
 	/// <summary>Empty strings are filtered out. Wraps wxFILTER_EMPTY.</summary>
-	Empty = 1,
+	RejectEmpty = 1,
 	/// <summary>Non-ASCII characters are filtered out. See wxString::IsAscii. Wraps wxFILTER_ASCII.</summary>
 	Ascii = 2,
 	/// <summary>Non-alpha characters are filtered out. Wraps wxFILTER_ALPHA.</summary>

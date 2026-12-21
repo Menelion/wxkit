@@ -570,7 +570,7 @@ public sealed partial class SingleInstance : IDisposable {
 }
 
 /// <summary>What a copy of the application started later was started with.</summary>
-public sealed class SingleInstanceMessageEventArgs(IReadOnlyList<string> message) : EventArgs {
+public sealed class SingleInstanceMessageEventArgs(IReadOnlyList<string> arguments) : EventArgs {
 	/// <summary>The strings the copy passed to <see cref="SingleInstance.Claim"/>, such as files to open.</summary>
-	public IReadOnlyList<string> Message { get; } = message;
+	public IReadOnlyList<string> Arguments { get; } = arguments;
 }

@@ -9,10 +9,6 @@ WXK_FUNCTION(void) wxk_AnyButton_SetBitmapPosition(wxk_Window* self, int32_t dir
 	wxk::Guard([&] { static_cast<wxAnyButton*>(wxk::Unwrap(self))->SetBitmapPosition(static_cast<wxDirection>(direction)); });
 }
 
-WXK_FUNCTION(wxk_Object*) wxk_AnyButton_GetBitmap(wxk_Window* self) noexcept {
-	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxBitmap>(static_cast<wxAnyButton*>(wxk::Unwrap(self))->GetBitmap()); });
-}
-
 WXK_FUNCTION(wxk_Object*) wxk_AnyButton_GetBitmapCurrent(wxk_Window* self) noexcept {
 	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxBitmap>(static_cast<wxAnyButton*>(wxk::Unwrap(self))->GetBitmapCurrent()); });
 }
@@ -51,6 +47,10 @@ WXK_FUNCTION(wxk_Object*) wxk_AnyButton_GetBitmapPressed(wxk_Window* self) noexc
 
 WXK_FUNCTION(void) wxk_AnyButton_SetBitmapPressed(wxk_Window* self, const wxk_Object* bitmap) noexcept {
 	wxk::Guard([&] { static_cast<wxAnyButton*>(wxk::Unwrap(self))->SetBitmapPressed(wxBitmapBundle(wxk::ValueOf<wxBitmap>(bitmap))); });
+}
+
+WXK_FUNCTION(wxk_Object*) wxk_AnyButton_GetBitmap(wxk_Window* self) noexcept {
+	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxBitmap>(static_cast<wxAnyButton*>(wxk::Unwrap(self))->GetBitmap()); });
 }
 
 WXK_FUNCTION(wxk_Size) wxk_AnyButton_GetBitmapMargins(wxk_Window* self) noexcept {

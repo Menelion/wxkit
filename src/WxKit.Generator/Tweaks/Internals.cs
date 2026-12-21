@@ -173,7 +173,6 @@ internal static class Internals {
 		tweaks.Class("wxRadioBox").Rename("Enable", "EnableItem").Rename("Show", "ShowItem");
 		tweaks.Class("wxTreeCtrl").IgnoreEvent("EVT_TREE_GET_INFO", "EVT_TREE_SET_INFO").Rename("Delete", "DeleteItem").Internal("GetFocusedItem", "SetFocusedItem", "ClearFocusedItem");
 		tweaks.Class("wxTreeListCtrl").Rename("Select", "SelectItem").Rename("Unselect", "UnselectItem");
-		tweaks.Class("wxMouseEvent").Rename("ButtonDClick", "ButtonDoubleClick");
 		foreach (string member in (string[])["AddFieldControl", "GetFieldRect", "GetStatusText", "SetStatusText"]) tweaks.Class("wxStatusBar").ParameterName(member, "i", "field");
 		foreach (string member in (string[])["GetStatusStyle", "GetStatusWidth"]) tweaks.Class("wxStatusBar").ParameterName(member, "n", "field");
 		foreach (string member in (string[])["PushStatusText", "PopStatusText", "SetStatusText"]) tweaks.Class("wxFrame").ParameterName(member, "number", "field");

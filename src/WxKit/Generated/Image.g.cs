@@ -89,7 +89,7 @@ public unsafe partial class Image : NativeObject {
 	public void ChangeBrightness(double factor) => WxKitNative.ImageChangeBrightness(Native, factor);
 
 	/// <summary>Changes the hue, the saturation and the brightness (value) of each pixel in the image.</summary>
-	public void ChangeHsv(double angleH, double factorS, double factorV) => WxKitNative.ImageChangeHSV(Native, angleH, factorS, factorV);
+	public void ChangeHsv(double hueAngle, double saturationFactor, double valueFactor) => WxKitNative.ImageChangeHSV(Native, hueAngle, saturationFactor, valueFactor);
 
 	/// <summary>Returns a changed version of the image based on the given lightness.</summary>
 	public Image? ChangeLightness(int alpha) => global::WxKit.Image.Take(WxKitNative.ImageChangeLightness(Native, alpha));
@@ -110,7 +110,7 @@ public unsafe partial class Image : NativeObject {
 	public Image? ConvertToDisabled(byte brightness = 255) => global::WxKit.Image.Take(WxKitNative.ImageConvertToDisabled(Native, brightness));
 
 	/// <summary>Returns a greyscale version of the image.</summary>
-	public Image? ConvertToGrayscale(double weightR, double weightG, double weightB) => global::WxKit.Image.Take(WxKitNative.ImageConvertToGreyscaleDoubleDoubleDouble(Native, weightR, weightG, weightB));
+	public Image? ConvertToGrayscale(double redWeight, double greenWeight, double blueWeight) => global::WxKit.Image.Take(WxKitNative.ImageConvertToGreyscaleDoubleDoubleDouble(Native, redWeight, greenWeight, blueWeight));
 
 	/// <summary>Returns a greyscale version of the image.</summary>
 	public Image? ConvertToGrayscale() => global::WxKit.Image.Take(WxKitNative.ImageConvertToGreyscaleDefault(Native));

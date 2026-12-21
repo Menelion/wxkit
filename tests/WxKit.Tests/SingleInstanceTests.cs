@@ -32,7 +32,7 @@ public class SingleInstanceTests {
 		using SingleInstance? first = SingleInstance.Claim(name, []);
 		Assert.NotNull(first);
 		TaskCompletionSource<(IReadOnlyList<string> Message, bool OnGuiThread)> received = new();
-		first.MessageReceived += (_, e) => received.TrySetResult((e.Message, Application.IsGuiThread));
+		first.MessageReceived += (_, e) => received.TrySetResult((e.Arguments, Application.IsGuiThread));
 		Assert.Equal(Delivered, await RunAnotherCopy("claim", name, "one", "two three", "café", ""));
 		(IReadOnlyList<string> message, bool onGuiThread) = await received.Task.WaitAsync(Gui.Timeout);
 		Assert.Equal(["one", "two three", "café", ""], message);
@@ -49,7 +49,7 @@ public class SingleInstanceTests {
 		List<IReadOnlyList<string>> messages = [];
 		TaskCompletionSource both = new();
 		first.MessageReceived += (_, e) => {
-			messages.Add(e.Message);
+			messages.Add(e.Arguments);
 			if (messages.Count == 2) both.TrySetResult();
 		};
 		await both.Task.WaitAsync(Gui.Timeout);
@@ -63,7 +63,7 @@ public class SingleInstanceTests {
 		using SingleInstance? first = SingleInstance.Claim(name, []);
 		Assert.NotNull(first);
 		List<IReadOnlyList<string>> messages = [];
-		first.MessageReceived += (_, e) => messages.Add(e.Message);
+		first.MessageReceived += (_, e) => messages.Add(e.Arguments);
 		Task<int> one = RunAnotherCopy("claim", name, "one");
 		Task<int> two = RunAnotherCopy("claim", name, "two");
 		Stopwatch busy = Stopwatch.StartNew();

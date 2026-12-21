@@ -55,7 +55,6 @@ WXK_FUNCTION(wxk_Window*) wxk_AddRemoveCtrl_new(wxk_Window* parent, int32_t id, 
 
 WXK_FUNCTION(void) wxk_AnyButton_SetBitmap(wxk_Window* self, const wxk_Object* bitmap, int32_t direction) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_AnyButton_SetBitmapPosition(wxk_Window* self, int32_t direction) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_Object*) wxk_AnyButton_GetBitmap(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Object*) wxk_AnyButton_GetBitmapCurrent(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_AnyButton_SetBitmapCurrent(wxk_Window* self, const wxk_Object* bitmap) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Object*) wxk_AnyButton_GetBitmapDisabled(wxk_Window* self) WXK_NOEXCEPT;
@@ -66,6 +65,7 @@ WXK_FUNCTION(wxk_Object*) wxk_AnyButton_GetBitmapLabel(wxk_Window* self) WXK_NOE
 WXK_FUNCTION(void) wxk_AnyButton_SetBitmapLabel(wxk_Window* self, const wxk_Object* bitmap) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Object*) wxk_AnyButton_GetBitmapPressed(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_AnyButton_SetBitmapPressed(wxk_Window* self, const wxk_Object* bitmap) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_AnyButton_GetBitmap(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Size) wxk_AnyButton_GetBitmapMargins(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_AnyButton_SetBitmapMargins(wxk_Window* self, wxk_Size size) WXK_NOEXCEPT;
 
@@ -1435,10 +1435,10 @@ WXK_FUNCTION(wxk_Object*) wxk_Image_Rotate180(wxk_Object* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Image_RotateHue(wxk_Object* self, double angle) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Image_ChangeSaturation(wxk_Object* self, double factor) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_Image_ChangeBrightness(wxk_Object* self, double factor) WXK_NOEXCEPT;
-WXK_FUNCTION(void) wxk_Image_ChangeHSV(wxk_Object* self, double angleH, double factorS, double factorV) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_Image_ChangeHSV(wxk_Object* self, double hueAngle, double saturationFactor, double valueFactor) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Object*) wxk_Image_Scale(wxk_Object* self, wxk_Size size, int32_t quality) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_Image_ConvertAlphaToMask_Default(wxk_Object* self) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_Object*) wxk_Image_ConvertToGreyscale_DoubleDoubleDouble(wxk_Object* self, double weightR, double weightG, double weightB) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_Image_ConvertToGreyscale_DoubleDoubleDouble(wxk_Object* self, double redWeight, double greenWeight, double blueWeight) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Object*) wxk_Image_ConvertToGreyscale_Default(wxk_Object* self) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Object*) wxk_Image_ConvertToDisabled(wxk_Object* self, uint8_t brightness) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Object*) wxk_Image_ChangeLightness(wxk_Object* self, int32_t alpha) WXK_NOEXCEPT;
@@ -3354,10 +3354,10 @@ WXK_FUNCTION(int32_t) wxk_SysMetricChangedEvent_GetMetric(wxk_Event* self) WXK_N
 
 // wxSystemSettings
 
-WXK_FUNCTION(wxk_Colour) wxk_SystemSettings_GetColour(int32_t index) WXK_NOEXCEPT;
-WXK_FUNCTION(wxk_Object*) wxk_SystemSettings_GetFont(int32_t index) WXK_NOEXCEPT;
-WXK_FUNCTION(int32_t) wxk_SystemSettings_GetMetric(int32_t index, wxk_Window* window) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_SystemSettings_HasFeature(int32_t index) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Colour) wxk_SystemSettings_GetColour(int32_t color) WXK_NOEXCEPT;
+WXK_FUNCTION(wxk_Object*) wxk_SystemSettings_GetFont(int32_t font) WXK_NOEXCEPT;
+WXK_FUNCTION(int32_t) wxk_SystemSettings_GetMetric(int32_t metric, wxk_Window* window) WXK_NOEXCEPT;
+WXK_FUNCTION(uint8_t) wxk_SystemSettings_HasFeature(int32_t feature) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_Colour) wxk_SystemSettings_SelectLightDark(wxk_Colour lightColor, wxk_Colour darkColor) WXK_NOEXCEPT;
 WXK_FUNCTION(uint8_t) wxk_SystemSettings_ExceedsDragThreshold(wxk_Point origin, wxk_Point current, wxk_Window* window) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_SystemSettings_GetScreenType(void) WXK_NOEXCEPT;

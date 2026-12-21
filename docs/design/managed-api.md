@@ -211,11 +211,11 @@ if (instance is null) return 0;
 return Application.Run(() => {
 	MainFrame frame = new();
 	instance.MessageReceived += (_, e) => {
-		if (e.Message.Count == 0) {
+		if (e.Arguments.Count == 0) {
 			frame.IsMinimized = false;
 			frame.Raise();
 		}
-		foreach (string file in e.Message) frame.Open(file);
+		foreach (string file in e.Arguments) frame.Open(file);
 	};
 	frame.Show();
 });

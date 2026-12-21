@@ -14,7 +14,7 @@ public unsafe partial class Choicebook : BookCtrlBase {
 	}
 
 	/// <summary>Returns the wxChoice associated with the control.</summary>
-	public Choice? ChoiceCtrl => ObjectRegistry.Wrap<Choice>(WxKitNative.ChoicebookGetChoiceCtrl(Native));
+	public Choice? Choice => ObjectRegistry.Wrap<Choice>(WxKitNative.ChoicebookGetChoiceCtrl(Native));
 
 	/// <summary>The window's styles. Some only take effect when the window is made, and some need <see cref="Window.Refresh"/> to show.</summary>
 	public new ChoicebookStyle Style {

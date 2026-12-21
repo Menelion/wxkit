@@ -196,8 +196,8 @@ WXK_FUNCTION(void) wxk_Image_ChangeBrightness(wxk_Object* self, double factor) n
 	wxk::Guard([&] { static_cast<wxImage*>(wxk::Unwrap(self))->ChangeBrightness(static_cast<double>(factor)); });
 }
 
-WXK_FUNCTION(void) wxk_Image_ChangeHSV(wxk_Object* self, double angleH, double factorS, double factorV) noexcept {
-	wxk::Guard([&] { static_cast<wxImage*>(wxk::Unwrap(self))->ChangeHSV(static_cast<double>(angleH), static_cast<double>(factorS), static_cast<double>(factorV)); });
+WXK_FUNCTION(void) wxk_Image_ChangeHSV(wxk_Object* self, double hueAngle, double saturationFactor, double valueFactor) noexcept {
+	wxk::Guard([&] { static_cast<wxImage*>(wxk::Unwrap(self))->ChangeHSV(static_cast<double>(hueAngle), static_cast<double>(saturationFactor), static_cast<double>(valueFactor)); });
 }
 
 WXK_FUNCTION(wxk_Object*) wxk_Image_Scale(wxk_Object* self, wxk_Size size, int32_t quality) noexcept {
@@ -208,8 +208,8 @@ WXK_FUNCTION(uint8_t) wxk_Image_ConvertAlphaToMask_Default(wxk_Object* self) noe
 	return wxk::Guard<uint8_t>(0, [&]() -> uint8_t { return (static_cast<wxImage*>(wxk::Unwrap(self))->ConvertAlphaToMask()) ? 1 : 0; });
 }
 
-WXK_FUNCTION(wxk_Object*) wxk_Image_ConvertToGreyscale_DoubleDoubleDouble(wxk_Object* self, double weightR, double weightG, double weightB) noexcept {
-	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxImage>(static_cast<wxImage*>(wxk::Unwrap(self))->ConvertToGreyscale(static_cast<double>(weightR), static_cast<double>(weightG), static_cast<double>(weightB))); });
+WXK_FUNCTION(wxk_Object*) wxk_Image_ConvertToGreyscale_DoubleDoubleDouble(wxk_Object* self, double redWeight, double greenWeight, double blueWeight) noexcept {
+	return wxk::Guard<wxk_Object*>(nullptr, [&]() -> wxk_Object* { return wxk::CopyValue<wxImage>(static_cast<wxImage*>(wxk::Unwrap(self))->ConvertToGreyscale(static_cast<double>(redWeight), static_cast<double>(greenWeight), static_cast<double>(blueWeight))); });
 }
 
 WXK_FUNCTION(wxk_Object*) wxk_Image_ConvertToGreyscale_Default(wxk_Object* self) noexcept {

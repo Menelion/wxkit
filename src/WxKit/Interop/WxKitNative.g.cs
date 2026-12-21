@@ -107,10 +107,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void AnyButtonSetBitmapPosition(WxkWindow* self, int direction);
 
-	[LibraryImport(Library, EntryPoint = "wxk_AnyButton_GetBitmap")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkObject* AnyButtonGetBitmap(WxkWindow* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_AnyButton_GetBitmapCurrent")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial WxkObject* AnyButtonGetBitmapCurrent(WxkWindow* self);
@@ -150,6 +146,10 @@ internal static unsafe partial class WxKitNative {
 	[LibraryImport(Library, EntryPoint = "wxk_AnyButton_SetBitmapPressed")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void AnyButtonSetBitmapPressed(WxkWindow* self, WxkObject* bitmap);
+
+	[LibraryImport(Library, EntryPoint = "wxk_AnyButton_GetBitmap")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial WxkObject* AnyButtonGetBitmap(WxkWindow* self);
 
 	[LibraryImport(Library, EntryPoint = "wxk_AnyButton_GetBitmapMargins")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4525,7 +4525,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_Image_ChangeHSV")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial void ImageChangeHSV(WxkObject* self, double angleH, double factorS, double factorV);
+	public static partial void ImageChangeHSV(WxkObject* self, double hueAngle, double saturationFactor, double valueFactor);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Image_Scale")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -4537,7 +4537,7 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_Image_ConvertToGreyscale_DoubleDoubleDouble")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkObject* ImageConvertToGreyscaleDoubleDoubleDouble(WxkObject* self, double weightR, double weightG, double weightB);
+	public static partial WxkObject* ImageConvertToGreyscaleDoubleDoubleDouble(WxkObject* self, double redWeight, double greenWeight, double blueWeight);
 
 	[LibraryImport(Library, EntryPoint = "wxk_Image_ConvertToGreyscale_Default")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
@@ -11205,19 +11205,19 @@ internal static unsafe partial class WxKitNative {
 
 	[LibraryImport(Library, EntryPoint = "wxk_SystemSettings_GetColour")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkColor SystemSettingsGetColour(int index);
+	public static partial WxkColor SystemSettingsGetColour(int color);
 
 	[LibraryImport(Library, EntryPoint = "wxk_SystemSettings_GetFont")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial WxkObject* SystemSettingsGetFont(int index);
+	public static partial WxkObject* SystemSettingsGetFont(int font);
 
 	[LibraryImport(Library, EntryPoint = "wxk_SystemSettings_GetMetric")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial int SystemSettingsGetMetric(int index, WxkWindow* window);
+	public static partial int SystemSettingsGetMetric(int metric, WxkWindow* window);
 
 	[LibraryImport(Library, EntryPoint = "wxk_SystemSettings_HasFeature")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte SystemSettingsHasFeature(int index);
+	public static partial byte SystemSettingsHasFeature(int feature);
 
 	[LibraryImport(Library, EntryPoint = "wxk_SystemSettings_SelectLightDark")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]

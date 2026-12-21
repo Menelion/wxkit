@@ -111,9 +111,6 @@ public unsafe partial class DC : NativeObject {
 		WxKitNative.DCCopyAttributes(Native, dc.Native);
 	}
 
-	/// <summary>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.</summary>
-	public void CrossHair(Point point) => WxKitNative.DCCrossHair(Native, point);
-
 	/// <summary>Destroys the current clipping region so that none of the DC is clipped.</summary>
 	public void DestroyClippingRegion() => WxKitNative.DCDestroyClippingRegion(Native);
 
@@ -121,19 +118,19 @@ public unsafe partial class DC : NativeObject {
 	public Point DeviceToLogical(Point point) => WxKitNative.DCDeviceToLogical(Native, point);
 
 	/// <summary>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.</summary>
-	public Size DeviceToLogicalRel(Size dimension) => WxKitNative.DCDeviceToLogicalRel(Native, dimension);
+	public Size DeviceToLogicalRelative(Size dimension) => WxKitNative.DCDeviceToLogicalRel(Native, dimension);
 
 	/// <summary>Convert device X coordinate to logical coordinate, using the current mapping mode, user scale factor, device origin and axis orientation.</summary>
 	public int DeviceToLogicalX(int x) => WxKitNative.DCDeviceToLogicalX(Native, x);
 
 	/// <summary>Convert device X coordinate to relative logical coordinate, using the current mapping mode and user scale factor but ignoring the axis orientation.</summary>
-	public int DeviceToLogicalXRel(int x) => WxKitNative.DCDeviceToLogicalXRel(Native, x);
+	public int DeviceToLogicalXRelative(int x) => WxKitNative.DCDeviceToLogicalXRel(Native, x);
 
 	/// <summary>Converts device Y coordinate to logical coordinate, using the current mapping mode, user scale factor, device origin and axis orientation.</summary>
 	public int DeviceToLogicalY(int y) => WxKitNative.DCDeviceToLogicalY(Native, y);
 
 	/// <summary>Convert device Y coordinate to relative logical coordinate, using the current mapping mode and user scale factor but ignoring the axis orientation.</summary>
-	public int DeviceToLogicalYRel(int y) => WxKitNative.DCDeviceToLogicalYRel(Native, y);
+	public int DeviceToLogicalYRelative(int y) => WxKitNative.DCDeviceToLogicalYRel(Native, y);
 
 	/// <summary>Disable automatic bounding box updates.</summary>
 	public void DisableAutomaticBoundingBoxUpdates() => WxKitNative.DCDisableAutomaticBoundingBoxUpdates(Native);
@@ -152,6 +149,9 @@ public unsafe partial class DC : NativeObject {
 
 	/// <summary>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.</summary>
 	public void DrawCircle(Point point, int radius) => WxKitNative.DCDrawCircle(Native, point, radius);
+
+	/// <summary>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.</summary>
+	public void DrawCrossHair(Point point) => WxKitNative.DCCrossHair(Native, point);
 
 	/// <summary>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.</summary>
 	public void DrawEllipse(Point point, Size size) => WxKitNative.DCDrawEllipsePointSize(Native, point, size);
@@ -268,19 +268,19 @@ public unsafe partial class DC : NativeObject {
 	public Point LogicalToDevice(Point point) => WxKitNative.DCLogicalToDevice(Native, point);
 
 	/// <summary>This is an overloaded member function, provided for convenience. It differs from the above function only in what argument(s) it accepts.</summary>
-	public Size LogicalToDeviceRel(Size dimension) => WxKitNative.DCLogicalToDeviceRel(Native, dimension);
+	public Size LogicalToDeviceRelative(Size dimension) => WxKitNative.DCLogicalToDeviceRel(Native, dimension);
 
 	/// <summary>Converts logical X coordinate to device coordinate, using the current mapping mode, user scale factor, device origin and axis orientation.</summary>
 	public int LogicalToDeviceX(int x) => WxKitNative.DCLogicalToDeviceX(Native, x);
 
 	/// <summary>Converts logical X coordinate to relative device coordinate, using the current mapping mode and user scale factor but ignoring the axis orientation.</summary>
-	public int LogicalToDeviceXRel(int x) => WxKitNative.DCLogicalToDeviceXRel(Native, x);
+	public int LogicalToDeviceXRelative(int x) => WxKitNative.DCLogicalToDeviceXRel(Native, x);
 
 	/// <summary>Converts logical Y coordinate to device coordinate, using the current mapping mode, user scale factor, device origin and axis orientation.</summary>
 	public int LogicalToDeviceY(int y) => WxKitNative.DCLogicalToDeviceY(Native, y);
 
 	/// <summary>Converts logical Y coordinate to relative device coordinate, using the current mapping mode and user scale factor but ignoring the axis orientation.</summary>
-	public int LogicalToDeviceYRel(int y) => WxKitNative.DCLogicalToDeviceYRel(Native, y);
+	public int LogicalToDeviceYRelative(int y) => WxKitNative.DCLogicalToDeviceYRel(Native, y);
 
 	/// <summary>Resets the bounding box: after a call to this function, the bounding box doesn't contain anything.</summary>
 	public void ResetBoundingBox() => WxKitNative.DCResetBoundingBox(Native);
