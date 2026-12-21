@@ -52,8 +52,8 @@ public readonly record struct DataFormat {
 public static unsafe class DragDrop {
 	/// <summary>
 	/// Drags <paramref name="content"/> from <paramref name="source"/> until it is dropped or the
-	/// drag is cancelled, which the user does with Escape. Call it from a handler of the mouse
-	/// moving with a button held, such as a list's BeginDrag. It returns what the target did: when
+	/// drag is canceled, which the user does with Escape. Call it from a handler of the mouse
+	/// moving with a button held, such as a list's ItemDrag. It returns what the target did: when
 	/// it is <see cref="DragResult.Move"/>, remove what was dragged from the source.
 	/// </summary>
 	/// <param name="source">The window the drag starts in.</param>
@@ -71,7 +71,7 @@ public static unsafe class DragDrop {
 /// <summary>
 /// Takes content dropped on a window, in the formats given. Wraps wxDropTarget. Set a window's
 /// <see cref="Window.DropTarget"/> to it, and the window keeps it until it is destroyed, or given
-/// another, or null. To take only files, <see cref="Window.DragAcceptFiles"/> and its DropFiles
+/// another, or null. To take only files, <see cref="Window.DragAcceptFiles"/> and its FilesDropped
 /// event are enough.
 /// </summary>
 /// <example>

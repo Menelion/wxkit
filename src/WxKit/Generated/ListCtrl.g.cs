@@ -98,34 +98,10 @@ public unsafe partial class ListCtrl : Control {
 		remove => RemoveHandler(EventType.ListCtrlAllItemsDeleted, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>Begin dragging with the left mouse button. Processes a wxEVT_LIST_BEGIN_DRAG event type.</summary>
-	public event EventHandler<ListEventArgs>? BeginDrag {
-		add => AddHandler(EventType.ListCtrlBeginDrag, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ListCtrlBeginDrag, StandardId.Any, StandardId.Any, value);
-	}
-
-	/// <summary>Begin editing a label. Setting Cancel to true prevents it. Processes a wxEVT_LIST_BEGIN_LABEL_EDIT event type.</summary>
-	public event EventHandler<ListEventArgs>? BeginLabelEdit {
-		add => AddHandler(EventType.ListCtrlBeginLabelEdit, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ListCtrlBeginLabelEdit, StandardId.Any, StandardId.Any, value);
-	}
-
-	/// <summary>Begin dragging with the right mouse button. Processes a wxEVT_LIST_BEGIN_RDRAG event type.</summary>
-	public event EventHandler<ListEventArgs>? BeginRightDrag {
-		add => AddHandler(EventType.ListCtrlBeginRightDrag, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ListCtrlBeginRightDrag, StandardId.Any, StandardId.Any, value);
-	}
-
 	/// <summary>Prepare cache for a virtual list control. Processes a wxEVT_LIST_CACHE_HINT event type.</summary>
-	public event EventHandler<ListEventArgs>? CacheHint {
-		add => AddHandler(EventType.ListCtrlCacheHint, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ListCtrlCacheHint, StandardId.Any, StandardId.Any, value);
-	}
-
-	/// <summary>The user started resizing a column - can be canceled. Processes a wxEVT_LIST_COL_BEGIN_DRAG event type.</summary>
-	public event EventHandler<ListEventArgs>? ColumnBeginDrag {
-		add => AddHandler(EventType.ListCtrlColumnBeginDrag, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ListCtrlColumnBeginDrag, StandardId.Any, StandardId.Any, value);
+	public event EventHandler<ListEventArgs>? CacheHintRequested {
+		add => AddHandler(EventType.ListCtrlCacheHintRequested, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ListCtrlCacheHintRequested, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>A column (m_col) has been left-clicked. Processes a wxEVT_LIST_COL_CLICK event type.</summary>
@@ -134,28 +110,28 @@ public unsafe partial class ListCtrl : Control {
 		remove => RemoveHandler(EventType.ListCtrlColumnClick, StandardId.Any, StandardId.Any, value);
 	}
 
+	/// <summary>The user started resizing a column - can be canceled. Processes a wxEVT_LIST_COL_BEGIN_DRAG event type.</summary>
+	public event EventHandler<ListEventArgs>? ColumnDragStarting {
+		add => AddHandler(EventType.ListCtrlColumnDragStarting, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ListCtrlColumnDragStarting, StandardId.Any, StandardId.Any, value);
+	}
+
+	/// <summary>A column has been resized by the user. Processes a wxEVT_LIST_COL_END_DRAG event type.</summary>
+	public event EventHandler<ListEventArgs>? ColumnDragged {
+		add => AddHandler(EventType.ListCtrlColumnDragged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ListCtrlColumnDragged, StandardId.Any, StandardId.Any, value);
+	}
+
 	/// <summary>The divider between columns is being dragged. Processes a wxEVT_LIST_COL_DRAGGING event type.</summary>
 	public event EventHandler<ListEventArgs>? ColumnDragging {
 		add => AddHandler(EventType.ListCtrlColumnDragging, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlColumnDragging, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>A column has been resized by the user. Processes a wxEVT_LIST_COL_END_DRAG event type.</summary>
-	public event EventHandler<ListEventArgs>? ColumnEndDrag {
-		add => AddHandler(EventType.ListCtrlColumnEndDrag, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ListCtrlColumnEndDrag, StandardId.Any, StandardId.Any, value);
-	}
-
 	/// <summary>A column (m_col) has been right-clicked. Processes a wxEVT_LIST_COL_RIGHT_CLICK event type.</summary>
 	public event EventHandler<ListEventArgs>? ColumnRightClick {
 		add => AddHandler(EventType.ListCtrlColumnRightClick, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlColumnRightClick, StandardId.Any, StandardId.Any, value);
-	}
-
-	/// <summary>Finish editing a label. Setting Cancel to true prevents it. Processes a wxEVT_LIST_END_LABEL_EDIT event type.</summary>
-	public event EventHandler<ListEventArgs>? EndLabelEdit {
-		add => AddHandler(EventType.ListCtrlEndLabelEdit, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ListCtrlEndLabelEdit, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The item has been activated (ENTER or double click). Processes a wxEVT_LIST_ITEM_ACTIVATED event type.</summary>
@@ -180,6 +156,12 @@ public unsafe partial class ListCtrl : Control {
 	public event EventHandler<ListEventArgs>? ItemDeselected {
 		add => AddHandler(EventType.ListCtrlItemDeselected, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlItemDeselected, StandardId.Any, StandardId.Any, value);
+	}
+
+	/// <summary>Begin dragging with the left mouse button. Processes a wxEVT_LIST_BEGIN_DRAG event type.</summary>
+	public event EventHandler<ListEventArgs>? ItemDrag {
+		add => AddHandler(EventType.ListCtrlItemDrag, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ListCtrlItemDrag, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>The currently focused item has changed. Processes a wxEVT_LIST_ITEM_FOCUSED event type.</summary>
@@ -212,6 +194,12 @@ public unsafe partial class ListCtrl : Control {
 		remove => RemoveHandler(EventType.ListCtrlItemRightClick, StandardId.Any, StandardId.Any, value);
 	}
 
+	/// <summary>Begin dragging with the right mouse button. Processes a wxEVT_LIST_BEGIN_RDRAG event type.</summary>
+	public event EventHandler<ListEventArgs>? ItemRightDrag {
+		add => AddHandler(EventType.ListCtrlItemRightDrag, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ListCtrlItemRightDrag, StandardId.Any, StandardId.Any, value);
+	}
+
 	/// <summary>The item has been selected. Notice that the mouse is captured by the control itself when this event is generated, see event handling overview. Processes a wxEVT_LIST_ITEM_SELECTED event type.</summary>
 	public event EventHandler<ListEventArgs>? ItemSelected {
 		add => AddHandler(EventType.ListCtrlItemSelected, StandardId.Any, StandardId.Any, value, this);
@@ -222,6 +210,18 @@ public unsafe partial class ListCtrl : Control {
 	public event EventHandler<ListEventArgs>? ItemUnchecked {
 		add => AddHandler(EventType.ListCtrlItemUnchecked, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.ListCtrlItemUnchecked, StandardId.Any, StandardId.Any, value);
+	}
+
+	/// <summary>Finish editing a label. Setting Cancel to true prevents it. Processes a wxEVT_LIST_END_LABEL_EDIT event type.</summary>
+	public event EventHandler<ListEventArgs>? LabelEditEnding {
+		add => AddHandler(EventType.ListCtrlLabelEditEnding, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ListCtrlLabelEditEnding, StandardId.Any, StandardId.Any, value);
+	}
+
+	/// <summary>Begin editing a label. Setting Cancel to true prevents it. Processes a wxEVT_LIST_BEGIN_LABEL_EDIT event type.</summary>
+	public event EventHandler<ListEventArgs>? LabelEditStarting {
+		add => AddHandler(EventType.ListCtrlLabelEditStarting, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ListCtrlLabelEditStarting, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Adds a new column to the list control in report view mode.</summary>

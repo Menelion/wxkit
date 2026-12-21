@@ -71,36 +71,6 @@ public unsafe partial class TreeCtrl : Control {
 		set => WxKitNative.WindowSetWindowStyleFlag((WxkWindow*)Native, (long)value);
 	}
 
-	/// <summary>Begin dragging with the left mouse button. If you want to enable left-dragging you need to intercept this event and set Cancel to false, as it's canceled by default. Processes a wxEVT_TREE_BEGIN_DRAG event type.</summary>
-	public event EventHandler<TreeEventArgs>? BeginDrag {
-		add => AddHandler(EventType.TreeCtrlBeginDrag, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeCtrlBeginDrag, StandardId.Any, StandardId.Any, value);
-	}
-
-	/// <summary>Begin editing a label. Setting Cancel to true prevents it. Processes a wxEVT_TREE_BEGIN_LABEL_EDIT event type.</summary>
-	public event EventHandler<TreeEventArgs>? BeginLabelEdit {
-		add => AddHandler(EventType.TreeCtrlBeginLabelEdit, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeCtrlBeginLabelEdit, StandardId.Any, StandardId.Any, value);
-	}
-
-	/// <summary>Begin dragging with the right mouse button. If you want to enable right-dragging you need to intercept this event and set Cancel to false, as it's canceled by default. Processes a wxEVT_TREE_BEGIN_RDRAG event type.</summary>
-	public event EventHandler<TreeEventArgs>? BeginRightDrag {
-		add => AddHandler(EventType.TreeCtrlBeginRightDrag, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeCtrlBeginRightDrag, StandardId.Any, StandardId.Any, value);
-	}
-
-	/// <summary>End dragging with the left or right mouse button. Processes a wxEVT_TREE_END_DRAG event type.</summary>
-	public event EventHandler<TreeEventArgs>? EndDrag {
-		add => AddHandler(EventType.TreeCtrlEndDrag, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeCtrlEndDrag, StandardId.Any, StandardId.Any, value);
-	}
-
-	/// <summary>Finish editing a label. Setting Cancel to true prevents it. Processes a wxEVT_TREE_END_LABEL_EDIT event type.</summary>
-	public event EventHandler<TreeEventArgs>? EndLabelEdit {
-		add => AddHandler(EventType.TreeCtrlEndLabelEdit, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeCtrlEndLabelEdit, StandardId.Any, StandardId.Any, value);
-	}
-
 	/// <summary>The item has been activated, i.e. chosen by double clicking it with mouse or from keyboard. Processes a wxEVT_TREE_ITEM_ACTIVATED event type.</summary>
 	public event EventHandler<TreeEventArgs>? ItemActivated {
 		add => AddHandler(EventType.TreeCtrlItemActivated, StandardId.Any, StandardId.Any, value, this);
@@ -131,6 +101,18 @@ public unsafe partial class TreeCtrl : Control {
 		remove => RemoveHandler(EventType.TreeCtrlItemDeleted, StandardId.Any, StandardId.Any, value);
 	}
 
+	/// <summary>Begin dragging with the left mouse button. If you want to enable left-dragging you need to intercept this event and set Cancel to false, as it's canceled by default. Processes a wxEVT_TREE_BEGIN_DRAG event type.</summary>
+	public event EventHandler<TreeEventArgs>? ItemDrag {
+		add => AddHandler(EventType.TreeCtrlItemDrag, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlItemDrag, StandardId.Any, StandardId.Any, value);
+	}
+
+	/// <summary>End dragging with the left or right mouse button. Processes a wxEVT_TREE_END_DRAG event type.</summary>
+	public event EventHandler<TreeEventArgs>? ItemDropped {
+		add => AddHandler(EventType.TreeCtrlItemDropped, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlItemDropped, StandardId.Any, StandardId.Any, value);
+	}
+
 	/// <summary>The item has been expanded. Processes a wxEVT_TREE_ITEM_EXPANDED event type.</summary>
 	public event EventHandler<TreeEventArgs>? ItemExpanded {
 		add => AddHandler(EventType.TreeCtrlItemExpanded, StandardId.Any, StandardId.Any, value, this);
@@ -141,18 +123,6 @@ public unsafe partial class TreeCtrl : Control {
 	public event EventHandler<TreeEventArgs>? ItemExpanding {
 		add => AddHandler(EventType.TreeCtrlItemExpanding, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreeCtrlItemExpanding, StandardId.Any, StandardId.Any, value);
-	}
-
-	/// <summary>Request information from the application. Processes a wxEVT_TREE_GET_INFO event type.</summary>
-	public event EventHandler<TreeEventArgs>? ItemInfoRequested {
-		add => AddHandler(EventType.TreeCtrlItemInfoRequested, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeCtrlItemInfoRequested, StandardId.Any, StandardId.Any, value);
-	}
-
-	/// <summary>Information is being supplied. Processes a wxEVT_TREE_SET_INFO event type.</summary>
-	public event EventHandler<TreeEventArgs>? ItemInfoSet {
-		add => AddHandler(EventType.TreeCtrlItemInfoSet, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeCtrlItemInfoSet, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>A key has been pressed. Processes a wxEVT_TREE_KEY_DOWN event type.</summary>
@@ -173,10 +143,28 @@ public unsafe partial class TreeCtrl : Control {
 		remove => RemoveHandler(EventType.TreeCtrlItemRightClick, StandardId.Any, StandardId.Any, value);
 	}
 
+	/// <summary>Begin dragging with the right mouse button. If you want to enable right-dragging you need to intercept this event and set Cancel to false, as it's canceled by default. Processes a wxEVT_TREE_BEGIN_RDRAG event type.</summary>
+	public event EventHandler<TreeEventArgs>? ItemRightDrag {
+		add => AddHandler(EventType.TreeCtrlItemRightDrag, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlItemRightDrag, StandardId.Any, StandardId.Any, value);
+	}
+
 	/// <summary>The opportunity to set the item tooltip is being given to the application (call wxTreeEvent::SetToolTip). Windows only. Processes a wxEVT_TREE_ITEM_GETTOOLTIP event type.</summary>
 	public event EventHandler<TreeEventArgs>? ItemToolTipRequested {
 		add => AddHandler(EventType.TreeCtrlItemToolTipRequested, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.TreeCtrlItemToolTipRequested, StandardId.Any, StandardId.Any, value);
+	}
+
+	/// <summary>Finish editing a label. Setting Cancel to true prevents it. Processes a wxEVT_TREE_END_LABEL_EDIT event type.</summary>
+	public event EventHandler<TreeEventArgs>? LabelEditEnding {
+		add => AddHandler(EventType.TreeCtrlLabelEditEnding, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlLabelEditEnding, StandardId.Any, StandardId.Any, value);
+	}
+
+	/// <summary>Begin editing a label. Setting Cancel to true prevents it. Processes a wxEVT_TREE_BEGIN_LABEL_EDIT event type.</summary>
+	public event EventHandler<TreeEventArgs>? LabelEditStarting {
+		add => AddHandler(EventType.TreeCtrlLabelEditStarting, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlLabelEditStarting, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Selection has changed. Processes a wxEVT_TREE_SEL_CHANGED event type.</summary>
@@ -192,9 +180,9 @@ public unsafe partial class TreeCtrl : Control {
 	}
 
 	/// <summary>The state image has been clicked. Processes a wxEVT_TREE_STATE_IMAGE_CLICK event type.</summary>
-	public event EventHandler<TreeEventArgs>? StateImageClick {
-		add => AddHandler(EventType.TreeCtrlStateImageClick, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TreeCtrlStateImageClick, StandardId.Any, StandardId.Any, value);
+	public event EventHandler<TreeEventArgs>? StateImageClicked {
+		add => AddHandler(EventType.TreeCtrlStateImageClicked, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.TreeCtrlStateImageClicked, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Adds the root node to the tree, returning the new item.</summary>

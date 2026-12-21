@@ -336,9 +336,9 @@ public unsafe partial class Window : EvtHandler {
 	}
 
 	/// <summary>A right click (or other context menu command depending on platform) has been detected. See wxContextMenuEvent.</summary>
-	public event EventHandler<ContextMenuEventArgs>? ContextMenu {
-		add => AddHandler(EventType.ContextMenu, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.ContextMenu, StandardId.Any, StandardId.Any, value);
+	public event EventHandler<ContextMenuEventArgs>? ContextMenuRequested {
+		add => AddHandler(EventType.ContextMenuRequested, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.ContextMenuRequested, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_SET_CURSOR event. See wxSetCursorEvent.</summary>
@@ -347,16 +347,16 @@ public unsafe partial class Window : EvtHandler {
 		remove => RemoveHandler(EventType.CursorRequested, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>Process a wxEVT_DROP_FILES event. See wxDropFilesEvent.</summary>
-	public event EventHandler<DropFilesEventArgs>? DropFiles {
-		add => AddHandler(EventType.DropFiles, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DropFiles, StandardId.Any, StandardId.Any, value);
-	}
-
 	/// <summary>Process a wxEVT_ERASE_BACKGROUND event. See wxEraseEvent.</summary>
 	public event EventHandler<EraseEventArgs>? EraseBackground {
 		add => AddHandler(EventType.EraseBackground, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.EraseBackground, StandardId.Any, StandardId.Any, value);
+	}
+
+	/// <summary>Process a wxEVT_DROP_FILES event. See wxDropFilesEvent.</summary>
+	public event EventHandler<DropFilesEventArgs>? FilesDropped {
+		add => AddHandler(EventType.FilesDropped, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.FilesDropped, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_SET_FOCUS event. See wxFocusEvent.</summary>

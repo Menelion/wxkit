@@ -157,7 +157,7 @@ Image file formats work the same way. Images can always load and save BMP, and a
 
 ## Drag and drop
 
-`DragDrop.DoDragDrop(source, content, flags)` drags a `ClipboardContent`, the same content the clipboard takes, so each target takes a format it understands. Call it when the mouse moves with a button held, such as from a list's `BeginDrag`. It returns once the content is dropped or the drag is cancelled, with what the target did. When that is `DragResult.Move`, which `DragFlags.AllowMove` permits, remove what was dragged from the source.
+`DragDrop.DoDragDrop(source, content, flags)` drags a `ClipboardContent`, the same content the clipboard takes, so each target takes a format it understands. Call it when the mouse moves with a button held, such as from a list's `ItemDrag`. It returns once the content is dropped or the drag is cancelled, with what the target did. When that is `DragResult.Move`, which `DragFlags.AllowMove` permits, remove what was dragged from the source.
 
 A `DropTarget` takes content dropped on the window whose `DropTarget` it is set as, as in `list.DropTarget = target`, in the formats it names: `DataFormat.Text`, `Html`, `Bitmap`, `Files`, or `DataFormat.Named("MyApp.Shape")`. Content that has several arrives in the first of these the target takes. Its events are:
 
@@ -165,7 +165,7 @@ A `DropTarget` takes content dropped on the window whose `DropTarget` it is set 
 - `DragLeave`, when it leaves without a drop.
 - `Drop`, with the content as `Text`, `Html`, `Bitmap`, `Files`, or the named format's `Data`, and the `Effect` that says what was done with it.
 
-The window keeps the target until it is destroyed, given another, or `Remove` takes it away. A window that only takes files can use `DragAcceptFiles` and its `DropFiles` event instead. Dragging needs a mouse, so give every drag a keyboard equivalent, such as Cut and Paste, or Move Up and Move Down.
+The window keeps the target until it is destroyed, given another, or `Remove` takes it away. A window that only takes files can use `DragAcceptFiles` and its `FilesDropped` event instead. Dragging needs a mouse, so give every drag a keyboard equivalent, such as Cut and Paste, or Move Up and Move Down.
 
 ## Composite dialogs and controls
 
@@ -197,7 +197,7 @@ A document prints from a class derived from `Printout`. Its `GetPageInfo` return
 
 ## Dropped files
 
-A window that calls `DragAcceptFiles(true)` raises `DropFiles` when files are dropped on it, with their paths in the event's `Files`. A handler decides what a dropped file does, as the Editor sample opens it. Dragging other data, and dragging from the application, aren't bound yet.
+A window that calls `DragAcceptFiles(true)` raises `FilesDropped` when files are dropped on it, with their paths in the event's `Files`. A handler decides what a dropped file does, as the Editor sample opens it.
 
 ## One running copy
 

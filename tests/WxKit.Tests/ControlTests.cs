@@ -184,7 +184,7 @@ public class ControlTests {
 	public Task AcceptsDroppedFiles() => Gui.WithFrame(frame => {
 		TextCtrl text = new(frame);
 		text.DragAcceptFiles(true);
-		text.DropFiles += (_, _) => { };
+		text.FilesDropped += (_, _) => { };
 		text.DragAcceptFiles(false);
 	});
 

@@ -37,7 +37,7 @@ type EditorFrame() as this =
         let text = new TextCtrl(this, value, style = style)
         text.ProofCheck <- TextProofOptions(SpellCheck = true)
         text.DragAcceptFiles true
-        text.DropFiles.Add(fun e -> e.Files |> Seq.tryHead |> Option.iter dropped.Trigger)
+        text.FilesDropped.Add(fun e -> e.Files |> Seq.tryHead |> Option.iter dropped.Trigger)
         text
 
     let mutable text = createText ""

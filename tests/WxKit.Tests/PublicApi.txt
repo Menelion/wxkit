@@ -1054,9 +1054,9 @@ class WxKit.Control : Window
     Size GetSizeFromText(string text)
     Size GetSizeFromTextSize(Size textSize)
     bool SetLabelMarkup(string markup)
-    event EventHandler<CommandEventArgs>? TextCopy
-    event EventHandler<CommandEventArgs>? TextCut
-    event EventHandler<CommandEventArgs>? TextPaste
+    event EventHandler<CommandEventArgs>? Copying
+    event EventHandler<CommandEventArgs>? Cutting
+    event EventHandler<CommandEventArgs>? Pasting
     static string EscapeMnemonics(string text)
     static string RemoveMnemonics(string text)
     string LabelText { get; set; }
@@ -1299,13 +1299,13 @@ class WxKit.DataViewCtrl : Control
     event EventHandler<DataViewEventArgs>? ColumnReordered
     event EventHandler<DataViewEventArgs>? ColumnSorted
     event EventHandler<DataViewEventArgs>? ItemActivated
-    event EventHandler<DataViewEventArgs>? ItemBeginDrag
     event EventHandler<DataViewEventArgs>? ItemCollapsed
     event EventHandler<DataViewEventArgs>? ItemCollapsing
     event EventHandler<DataViewEventArgs>? ItemContextMenu
+    event EventHandler<DataViewEventArgs>? ItemDrag
     event EventHandler<DataViewEventArgs>? ItemDrop
     event EventHandler<DataViewEventArgs>? ItemDropPossible
-    event EventHandler<DataViewEventArgs>? ItemEditingDone
+    event EventHandler<DataViewEventArgs>? ItemEdited
     event EventHandler<DataViewEventArgs>? ItemEditingStarted
     event EventHandler<DataViewEventArgs>? ItemEditingStarting
     event EventHandler<DataViewEventArgs>? ItemExpanded
@@ -1787,9 +1787,9 @@ static class WxKit.EventType
     static EventType<CommandEventArgs> CommandLeftDoubleClick { get; }
     static EventType<CommandEventArgs> CommandLostFocus { get; }
     static EventType<CommandEventArgs> CommandRightClick { get; }
-    static EventType<CommandEventArgs> ControlTextCopy { get; }
-    static EventType<CommandEventArgs> ControlTextCut { get; }
-    static EventType<CommandEventArgs> ControlTextPaste { get; }
+    static EventType<CommandEventArgs> ControlCopying { get; }
+    static EventType<CommandEventArgs> ControlCutting { get; }
+    static EventType<CommandEventArgs> ControlPasting { get; }
     static EventType<CommandEventArgs> Destroying { get; }
     static EventType<CommandEventArgs> ListBoxItemDoubleClicked { get; }
     static EventType<CommandEventArgs> ListBoxSelectionChanged { get; }
@@ -1810,20 +1810,20 @@ static class WxKit.EventType
     static EventType<CommandEventArgs> ToolBarToolDropDown { get; }
     static EventType<CommandEventArgs> ToolBarToolHovered { get; }
     static EventType<CommandEventArgs> ToolBarToolRightClicked { get; }
-    static EventType<ContextMenuEventArgs> ContextMenu { get; }
+    static EventType<ContextMenuEventArgs> ContextMenuRequested { get; }
     static EventType<DataViewEventArgs> DataViewCacheHint { get; }
     static EventType<DataViewEventArgs> DataViewCtrlColumnHeaderClick { get; }
     static EventType<DataViewEventArgs> DataViewCtrlColumnHeaderRightClick { get; }
     static EventType<DataViewEventArgs> DataViewCtrlColumnReordered { get; }
     static EventType<DataViewEventArgs> DataViewCtrlColumnSorted { get; }
     static EventType<DataViewEventArgs> DataViewCtrlItemActivated { get; }
-    static EventType<DataViewEventArgs> DataViewCtrlItemBeginDrag { get; }
     static EventType<DataViewEventArgs> DataViewCtrlItemCollapsed { get; }
     static EventType<DataViewEventArgs> DataViewCtrlItemCollapsing { get; }
     static EventType<DataViewEventArgs> DataViewCtrlItemContextMenu { get; }
+    static EventType<DataViewEventArgs> DataViewCtrlItemDrag { get; }
     static EventType<DataViewEventArgs> DataViewCtrlItemDrop { get; }
     static EventType<DataViewEventArgs> DataViewCtrlItemDropPossible { get; }
-    static EventType<DataViewEventArgs> DataViewCtrlItemEditingDone { get; }
+    static EventType<DataViewEventArgs> DataViewCtrlItemEdited { get; }
     static EventType<DataViewEventArgs> DataViewCtrlItemEditingStarted { get; }
     static EventType<DataViewEventArgs> DataViewCtrlItemEditingStarting { get; }
     static EventType<DataViewEventArgs> DataViewCtrlItemExpanded { get; }
@@ -1834,7 +1834,7 @@ static class WxKit.EventType
     static EventType<DateEventArgs> TimePickerCtrlTimeChanged { get; }
     static EventType<DisplayChangedEventArgs> DisplayChanged { get; }
     static EventType<DpiChangedEventArgs> DpiChanged { get; }
-    static EventType<DropFilesEventArgs> DropFiles { get; }
+    static EventType<DropFilesEventArgs> FilesDropped { get; }
     static EventType<EraseEventArgs> EraseBackground { get; }
     static EventType<FileCtrlEventArgs> FileCtrlFileActivated { get; }
     static EventType<FileCtrlEventArgs> FileCtrlFilterChanged { get; }
@@ -1861,27 +1861,27 @@ static class WxKit.EventType
     static EventType<KeyEventArgs> KeyDown { get; }
     static EventType<KeyEventArgs> KeyUp { get; }
     static EventType<ListEventArgs> ListCtrlAllItemsDeleted { get; }
-    static EventType<ListEventArgs> ListCtrlBeginDrag { get; }
-    static EventType<ListEventArgs> ListCtrlBeginLabelEdit { get; }
-    static EventType<ListEventArgs> ListCtrlBeginRightDrag { get; }
-    static EventType<ListEventArgs> ListCtrlCacheHint { get; }
-    static EventType<ListEventArgs> ListCtrlColumnBeginDrag { get; }
+    static EventType<ListEventArgs> ListCtrlCacheHintRequested { get; }
     static EventType<ListEventArgs> ListCtrlColumnClick { get; }
+    static EventType<ListEventArgs> ListCtrlColumnDragStarting { get; }
+    static EventType<ListEventArgs> ListCtrlColumnDragged { get; }
     static EventType<ListEventArgs> ListCtrlColumnDragging { get; }
-    static EventType<ListEventArgs> ListCtrlColumnEndDrag { get; }
     static EventType<ListEventArgs> ListCtrlColumnRightClick { get; }
-    static EventType<ListEventArgs> ListCtrlEndLabelEdit { get; }
     static EventType<ListEventArgs> ListCtrlItemActivated { get; }
     static EventType<ListEventArgs> ListCtrlItemChecked { get; }
     static EventType<ListEventArgs> ListCtrlItemDeleted { get; }
     static EventType<ListEventArgs> ListCtrlItemDeselected { get; }
+    static EventType<ListEventArgs> ListCtrlItemDrag { get; }
     static EventType<ListEventArgs> ListCtrlItemFocused { get; }
     static EventType<ListEventArgs> ListCtrlItemInserted { get; }
     static EventType<ListEventArgs> ListCtrlItemKeyDown { get; }
     static EventType<ListEventArgs> ListCtrlItemMiddleClick { get; }
     static EventType<ListEventArgs> ListCtrlItemRightClick { get; }
+    static EventType<ListEventArgs> ListCtrlItemRightDrag { get; }
     static EventType<ListEventArgs> ListCtrlItemSelected { get; }
     static EventType<ListEventArgs> ListCtrlItemUnchecked { get; }
+    static EventType<ListEventArgs> ListCtrlLabelEditEnding { get; }
+    static EventType<ListEventArgs> ListCtrlLabelEditStarting { get; }
     static EventType<LongPressEventArgs> LongPressed { get; }
     static EventType<MaximizeEventArgs> Maximized { get; }
     static EventType<MenuEventArgs> FrameMenuClosed { get; }
@@ -1959,7 +1959,6 @@ static class WxKit.EventType
     static EventType<StyledTextEventArgs> StyledTextCtrlAutoCompleteSelected { get; }
     static EventType<StyledTextEventArgs> StyledTextCtrlAutoCompleteSelectionChanged { get; }
     static EventType<StyledTextEventArgs> StyledTextCtrlCallTipClick { get; }
-    static EventType<StyledTextEventArgs> StyledTextCtrlChanged { get; }
     static EventType<StyledTextEventArgs> StyledTextCtrlCharAdded { get; }
     static EventType<StyledTextEventArgs> StyledTextCtrlClipboardCopying { get; }
     static EventType<StyledTextEventArgs> StyledTextCtrlClipboardPasting { get; }
@@ -1970,7 +1969,7 @@ static class WxKit.EventType
     static EventType<StyledTextEventArgs> StyledTextCtrlDwellStarted { get; }
     static EventType<StyledTextEventArgs> StyledTextCtrlHotSpotClick { get; }
     static EventType<StyledTextEventArgs> StyledTextCtrlHotSpotDoubleClick { get; }
-    static EventType<StyledTextEventArgs> StyledTextCtrlHotSpotReleaseClick { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlHotSpotReleased { get; }
     static EventType<StyledTextEventArgs> StyledTextCtrlIndicatorClick { get; }
     static EventType<StyledTextEventArgs> StyledTextCtrlIndicatorReleased { get; }
     static EventType<StyledTextEventArgs> StyledTextCtrlMacroRecorded { get; }
@@ -1983,6 +1982,7 @@ static class WxKit.EventType
     static EventType<StyledTextEventArgs> StyledTextCtrlSavePointReached { get; }
     static EventType<StyledTextEventArgs> StyledTextCtrlShowNeeded { get; }
     static EventType<StyledTextEventArgs> StyledTextCtrlStyleNeeded { get; }
+    static EventType<StyledTextEventArgs> StyledTextCtrlTextChanged { get; }
     static EventType<StyledTextEventArgs> StyledTextCtrlTextDropping { get; }
     static EventType<StyledTextEventArgs> StyledTextCtrlUIUpdated { get; }
     static EventType<StyledTextEventArgs> StyledTextCtrlUserListSelected { get; }
@@ -2001,27 +2001,27 @@ static class WxKit.EventType
     static EventType<TimerEventArgs> TimerTick { get; }
     static EventType<TreeEventArgs> GenericDirCtrlFileActivated { get; }
     static EventType<TreeEventArgs> GenericDirCtrlSelectionChanged { get; }
-    static EventType<TreeEventArgs> TreeCtrlBeginDrag { get; }
-    static EventType<TreeEventArgs> TreeCtrlBeginLabelEdit { get; }
-    static EventType<TreeEventArgs> TreeCtrlBeginRightDrag { get; }
-    static EventType<TreeEventArgs> TreeCtrlEndDrag { get; }
-    static EventType<TreeEventArgs> TreeCtrlEndLabelEdit { get; }
     static EventType<TreeEventArgs> TreeCtrlItemActivated { get; }
     static EventType<TreeEventArgs> TreeCtrlItemCollapsed { get; }
     static EventType<TreeEventArgs> TreeCtrlItemCollapsing { get; }
     static EventType<TreeEventArgs> TreeCtrlItemContextMenu { get; }
     static EventType<TreeEventArgs> TreeCtrlItemDeleted { get; }
+    static EventType<TreeEventArgs> TreeCtrlItemDrag { get; }
+    static EventType<TreeEventArgs> TreeCtrlItemDropped { get; }
     static EventType<TreeEventArgs> TreeCtrlItemExpanded { get; }
     static EventType<TreeEventArgs> TreeCtrlItemExpanding { get; }
-    static EventType<TreeEventArgs> TreeCtrlItemInfoRequested { get; }
-    static EventType<TreeEventArgs> TreeCtrlItemInfoSet { get; }
     static EventType<TreeEventArgs> TreeCtrlItemKeyDown { get; }
     static EventType<TreeEventArgs> TreeCtrlItemMiddleClick { get; }
     static EventType<TreeEventArgs> TreeCtrlItemRightClick { get; }
+    static EventType<TreeEventArgs> TreeCtrlItemRightDrag { get; }
     static EventType<TreeEventArgs> TreeCtrlItemToolTipRequested { get; }
+    static EventType<TreeEventArgs> TreeCtrlLabelEditEnding { get; }
+    static EventType<TreeEventArgs> TreeCtrlLabelEditStarting { get; }
     static EventType<TreeEventArgs> TreeCtrlSelectionChanged { get; }
     static EventType<TreeEventArgs> TreeCtrlSelectionChanging { get; }
-    static EventType<TreeEventArgs> TreeCtrlStateImageClick { get; }
+    static EventType<TreeEventArgs> TreeCtrlStateImageClicked { get; }
+    static EventType<TreeEventArgs> TreeGetInfo { get; }
+    static EventType<TreeEventArgs> TreeSetInfo { get; }
     static EventType<TreeListEventArgs> TreeListCtrlColumnSorted { get; }
     static EventType<TreeListEventArgs> TreeListCtrlItemActivated { get; }
     static EventType<TreeListEventArgs> TreeListCtrlItemChecked { get; }
@@ -3424,27 +3424,27 @@ class WxKit.ListCtrl : Control
     bool TryGetItemRect(int item, out Rect rect, ListRect code = ListRect.Bounds)
     bool TryGetSubItemRect(int item, int subItem, out Rect rect, ListRect code = ListRect.Bounds)
     event EventHandler<ListEventArgs>? AllItemsDeleted
-    event EventHandler<ListEventArgs>? BeginDrag
-    event EventHandler<ListEventArgs>? BeginLabelEdit
-    event EventHandler<ListEventArgs>? BeginRightDrag
-    event EventHandler<ListEventArgs>? CacheHint
-    event EventHandler<ListEventArgs>? ColumnBeginDrag
+    event EventHandler<ListEventArgs>? CacheHintRequested
     event EventHandler<ListEventArgs>? ColumnClick
+    event EventHandler<ListEventArgs>? ColumnDragStarting
+    event EventHandler<ListEventArgs>? ColumnDragged
     event EventHandler<ListEventArgs>? ColumnDragging
-    event EventHandler<ListEventArgs>? ColumnEndDrag
     event EventHandler<ListEventArgs>? ColumnRightClick
-    event EventHandler<ListEventArgs>? EndLabelEdit
     event EventHandler<ListEventArgs>? ItemActivated
     event EventHandler<ListEventArgs>? ItemChecked
     event EventHandler<ListEventArgs>? ItemDeleted
     event EventHandler<ListEventArgs>? ItemDeselected
+    event EventHandler<ListEventArgs>? ItemDrag
     event EventHandler<ListEventArgs>? ItemFocused
     event EventHandler<ListEventArgs>? ItemInserted
     event EventHandler<ListEventArgs>? ItemKeyDown
     event EventHandler<ListEventArgs>? ItemMiddleClick
     event EventHandler<ListEventArgs>? ItemRightClick
+    event EventHandler<ListEventArgs>? ItemRightDrag
     event EventHandler<ListEventArgs>? ItemSelected
     event EventHandler<ListEventArgs>? ItemUnchecked
+    event EventHandler<ListEventArgs>? LabelEditEnding
+    event EventHandler<ListEventArgs>? LabelEditStarting
     int AppendColumn(string heading, ListColumnAlignment alignment = ListColumnAlignment.Left, int width = -1)
     int ColumnCount { get; }
     int CountPerPage { get; }
@@ -7962,7 +7962,6 @@ class WxKit.StyledTextCtrl : Control
     event EventHandler<StyledTextEventArgs>? AutoCompleteSelected
     event EventHandler<StyledTextEventArgs>? AutoCompleteSelectionChanged
     event EventHandler<StyledTextEventArgs>? CallTipClick
-    event EventHandler<StyledTextEventArgs>? Changed
     event EventHandler<StyledTextEventArgs>? CharAdded
     event EventHandler<StyledTextEventArgs>? ClipboardCopying
     event EventHandler<StyledTextEventArgs>? ClipboardPasting
@@ -7973,7 +7972,7 @@ class WxKit.StyledTextCtrl : Control
     event EventHandler<StyledTextEventArgs>? DwellStarted
     event EventHandler<StyledTextEventArgs>? HotSpotClick
     event EventHandler<StyledTextEventArgs>? HotSpotDoubleClick
-    event EventHandler<StyledTextEventArgs>? HotSpotReleaseClick
+    event EventHandler<StyledTextEventArgs>? HotSpotReleased
     event EventHandler<StyledTextEventArgs>? IndicatorClick
     event EventHandler<StyledTextEventArgs>? IndicatorReleased
     event EventHandler<StyledTextEventArgs>? MacroRecorded
@@ -7986,6 +7985,7 @@ class WxKit.StyledTextCtrl : Control
     event EventHandler<StyledTextEventArgs>? SavePointReached
     event EventHandler<StyledTextEventArgs>? ShowNeeded
     event EventHandler<StyledTextEventArgs>? StyleNeeded
+    event EventHandler<StyledTextEventArgs>? TextChanged
     event EventHandler<StyledTextEventArgs>? TextDropping
     event EventHandler<StyledTextEventArgs>? UIUpdated
     event EventHandler<StyledTextEventArgs>? UserListSelected
@@ -9512,27 +9512,25 @@ class WxKit.TreeCtrl : Control
     bool ItemHasChildren(TreeItemId item)
     bool QuickBestSize { get; set; }
     bool TryGetBoundingRect(TreeItemId item, out Rect rect, bool textOnly = false)
-    event EventHandler<TreeEventArgs>? BeginDrag
-    event EventHandler<TreeEventArgs>? BeginLabelEdit
-    event EventHandler<TreeEventArgs>? BeginRightDrag
-    event EventHandler<TreeEventArgs>? EndDrag
-    event EventHandler<TreeEventArgs>? EndLabelEdit
     event EventHandler<TreeEventArgs>? ItemActivated
     event EventHandler<TreeEventArgs>? ItemCollapsed
     event EventHandler<TreeEventArgs>? ItemCollapsing
     event EventHandler<TreeEventArgs>? ItemContextMenu
     event EventHandler<TreeEventArgs>? ItemDeleted
+    event EventHandler<TreeEventArgs>? ItemDrag
+    event EventHandler<TreeEventArgs>? ItemDropped
     event EventHandler<TreeEventArgs>? ItemExpanded
     event EventHandler<TreeEventArgs>? ItemExpanding
-    event EventHandler<TreeEventArgs>? ItemInfoRequested
-    event EventHandler<TreeEventArgs>? ItemInfoSet
     event EventHandler<TreeEventArgs>? ItemKeyDown
     event EventHandler<TreeEventArgs>? ItemMiddleClick
     event EventHandler<TreeEventArgs>? ItemRightClick
+    event EventHandler<TreeEventArgs>? ItemRightDrag
     event EventHandler<TreeEventArgs>? ItemToolTipRequested
+    event EventHandler<TreeEventArgs>? LabelEditEnding
+    event EventHandler<TreeEventArgs>? LabelEditStarting
     event EventHandler<TreeEventArgs>? SelectionChanged
     event EventHandler<TreeEventArgs>? SelectionChanging
-    event EventHandler<TreeEventArgs>? StateImageClick
+    event EventHandler<TreeEventArgs>? StateImageClicked
     int Count { get; }
     int GetChildrenCount(TreeItemId item, bool recursively = true)
     int GetItemImage(TreeItemId item, TreeItemIcon which = TreeItemIcon.Normal)
@@ -9813,7 +9811,6 @@ class WxKit.WebView : Control
     event EventHandler<WebViewEventArgs>? Navigated
     event EventHandler<WebViewEventArgs>? Navigating
     event EventHandler<WebViewEventArgs>? NavigationFailed
-    event EventHandler<WebViewEventArgs>? NewWindowFeatures
     event EventHandler<WebViewEventArgs>? NewWindowRequested
     event EventHandler<WebViewEventArgs>? PdfSaved
     event EventHandler<WebViewEventArgs>? ScriptMessageReceived
@@ -10009,8 +10006,8 @@ class WxKit.Window : EvtHandler
     double DpiScaleFactor { get; }
     event EventHandler<ActivateEventArgs>? Activated
     event EventHandler<ChildFocusEventArgs>? ChildFocused
-    event EventHandler<ContextMenuEventArgs>? ContextMenu
-    event EventHandler<DropFilesEventArgs>? DropFiles
+    event EventHandler<ContextMenuEventArgs>? ContextMenuRequested
+    event EventHandler<DropFilesEventArgs>? FilesDropped
     event EventHandler<EraseEventArgs>? EraseBackground
     event EventHandler<FocusEventArgs>? GotFocus
     event EventHandler<FocusEventArgs>? LostFocus

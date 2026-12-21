@@ -265,30 +265,30 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_CONTEXT_MENU.</summary>
-	public static EventType<ContextMenuEventArgs> ContextMenu => ContextMenuType.Value;
+	public static EventType<ContextMenuEventArgs> ContextMenuRequested => ContextMenuRequestedType.Value;
 
-	private static class ContextMenuType {
+	private static class ContextMenuRequestedType {
 		public static readonly EventType<ContextMenuEventArgs> Value = new(WxKitNative.EventTypeContextMenu(), static native => new ContextMenuEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TEXT_COPY.</summary>
-	public static EventType<CommandEventArgs> ControlTextCopy => ControlTextCopyType.Value;
+	public static EventType<CommandEventArgs> ControlCopying => ControlCopyingType.Value;
 
-	private static class ControlTextCopyType {
+	private static class ControlCopyingType {
 		public static readonly EventType<CommandEventArgs> Value = new(WxKitNative.EventTypeTextCopy(), static native => new CommandEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TEXT_CUT.</summary>
-	public static EventType<CommandEventArgs> ControlTextCut => ControlTextCutType.Value;
+	public static EventType<CommandEventArgs> ControlCutting => ControlCuttingType.Value;
 
-	private static class ControlTextCutType {
+	private static class ControlCuttingType {
 		public static readonly EventType<CommandEventArgs> Value = new(WxKitNative.EventTypeTextCut(), static native => new CommandEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TEXT_PASTE.</summary>
-	public static EventType<CommandEventArgs> ControlTextPaste => ControlTextPasteType.Value;
+	public static EventType<CommandEventArgs> ControlPasting => ControlPastingType.Value;
 
-	private static class ControlTextPasteType {
+	private static class ControlPastingType {
 		public static readonly EventType<CommandEventArgs> Value = new(WxKitNative.EventTypeTextPaste(), static native => new CommandEventArgs((WxkEvent*)native));
 	}
 
@@ -341,13 +341,6 @@ public static unsafe partial class EventType {
 		public static readonly EventType<DataViewEventArgs> Value = new(WxKitNative.EventTypeDataViewItemActivated(), static native => new DataViewEventArgs((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_DATAVIEW_ITEM_BEGIN_DRAG.</summary>
-	public static EventType<DataViewEventArgs> DataViewCtrlItemBeginDrag => DataViewCtrlItemBeginDragType.Value;
-
-	private static class DataViewCtrlItemBeginDragType {
-		public static readonly EventType<DataViewEventArgs> Value = new(WxKitNative.EventTypeDataViewItemBeginDrag(), static native => new DataViewEventArgs((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_DATAVIEW_ITEM_COLLAPSED.</summary>
 	public static EventType<DataViewEventArgs> DataViewCtrlItemCollapsed => DataViewCtrlItemCollapsedType.Value;
 
@@ -369,6 +362,13 @@ public static unsafe partial class EventType {
 		public static readonly EventType<DataViewEventArgs> Value = new(WxKitNative.EventTypeDataViewItemContextMenu(), static native => new DataViewEventArgs((WxkEvent*)native));
 	}
 
+	/// <summary>Wraps wxEVT_DATAVIEW_ITEM_BEGIN_DRAG.</summary>
+	public static EventType<DataViewEventArgs> DataViewCtrlItemDrag => DataViewCtrlItemDragType.Value;
+
+	private static class DataViewCtrlItemDragType {
+		public static readonly EventType<DataViewEventArgs> Value = new(WxKitNative.EventTypeDataViewItemBeginDrag(), static native => new DataViewEventArgs((WxkEvent*)native));
+	}
+
 	/// <summary>Wraps wxEVT_DATAVIEW_ITEM_DROP.</summary>
 	public static EventType<DataViewEventArgs> DataViewCtrlItemDrop => DataViewCtrlItemDropType.Value;
 
@@ -384,9 +384,9 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_DATAVIEW_ITEM_EDITING_DONE.</summary>
-	public static EventType<DataViewEventArgs> DataViewCtrlItemEditingDone => DataViewCtrlItemEditingDoneType.Value;
+	public static EventType<DataViewEventArgs> DataViewCtrlItemEdited => DataViewCtrlItemEditedType.Value;
 
-	private static class DataViewCtrlItemEditingDoneType {
+	private static class DataViewCtrlItemEditedType {
 		public static readonly EventType<DataViewEventArgs> Value = new(WxKitNative.EventTypeDataViewItemEditingDone(), static native => new DataViewEventArgs((WxkEvent*)native));
 	}
 
@@ -481,13 +481,6 @@ public static unsafe partial class EventType {
 		public static readonly EventType<DpiChangedEventArgs> Value = new(WxKitNative.EventTypeDpiChanged(), static native => new DpiChangedEventArgs((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_DROP_FILES.</summary>
-	public static EventType<DropFilesEventArgs> DropFiles => DropFilesType.Value;
-
-	private static class DropFilesType {
-		public static readonly EventType<DropFilesEventArgs> Value = new(WxKitNative.EventTypeDropFiles(), static native => new DropFilesEventArgs((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_ERASE_BACKGROUND.</summary>
 	public static EventType<EraseEventArgs> EraseBackground => EraseBackgroundType.Value;
 
@@ -528,6 +521,13 @@ public static unsafe partial class EventType {
 
 	private static class FilePickerCtrlPathChangedType {
 		public static readonly EventType<FileDirPickerEventArgs> Value = new(WxKitNative.EventTypeFilePickerChanged(), static native => new FileDirPickerEventArgs((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_DROP_FILES.</summary>
+	public static EventType<DropFilesEventArgs> FilesDropped => FilesDroppedType.Value;
+
+	private static class FilesDroppedType {
+		public static readonly EventType<DropFilesEventArgs> Value = new(WxKitNative.EventTypeDropFiles(), static native => new DropFilesEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_FIND_CLOSE.</summary>
@@ -712,39 +712,11 @@ public static unsafe partial class EventType {
 		public static readonly EventType<ListEventArgs> Value = new(WxKitNative.EventTypeListDeleteAllItems(), static native => new ListEventArgs((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_LIST_BEGIN_DRAG.</summary>
-	public static EventType<ListEventArgs> ListCtrlBeginDrag => ListCtrlBeginDragType.Value;
-
-	private static class ListCtrlBeginDragType {
-		public static readonly EventType<ListEventArgs> Value = new(WxKitNative.EventTypeListBeginDrag(), static native => new ListEventArgs((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_LIST_BEGIN_LABEL_EDIT.</summary>
-	public static EventType<ListEventArgs> ListCtrlBeginLabelEdit => ListCtrlBeginLabelEditType.Value;
-
-	private static class ListCtrlBeginLabelEditType {
-		public static readonly EventType<ListEventArgs> Value = new(WxKitNative.EventTypeListBeginLabelEdit(), static native => new ListEventArgs((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_LIST_BEGIN_RDRAG.</summary>
-	public static EventType<ListEventArgs> ListCtrlBeginRightDrag => ListCtrlBeginRightDragType.Value;
-
-	private static class ListCtrlBeginRightDragType {
-		public static readonly EventType<ListEventArgs> Value = new(WxKitNative.EventTypeListBeginRightDrag(), static native => new ListEventArgs((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_LIST_CACHE_HINT.</summary>
-	public static EventType<ListEventArgs> ListCtrlCacheHint => ListCtrlCacheHintType.Value;
+	public static EventType<ListEventArgs> ListCtrlCacheHintRequested => ListCtrlCacheHintRequestedType.Value;
 
-	private static class ListCtrlCacheHintType {
+	private static class ListCtrlCacheHintRequestedType {
 		public static readonly EventType<ListEventArgs> Value = new(WxKitNative.EventTypeListCacheHint(), static native => new ListEventArgs((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_LIST_COL_BEGIN_DRAG.</summary>
-	public static EventType<ListEventArgs> ListCtrlColumnBeginDrag => ListCtrlColumnBeginDragType.Value;
-
-	private static class ListCtrlColumnBeginDragType {
-		public static readonly EventType<ListEventArgs> Value = new(WxKitNative.EventTypeListColumnBeginDrag(), static native => new ListEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_LIST_COL_CLICK.</summary>
@@ -754,6 +726,20 @@ public static unsafe partial class EventType {
 		public static readonly EventType<ListEventArgs> Value = new(WxKitNative.EventTypeListColumnClick(), static native => new ListEventArgs((WxkEvent*)native));
 	}
 
+	/// <summary>Wraps wxEVT_LIST_COL_BEGIN_DRAG.</summary>
+	public static EventType<ListEventArgs> ListCtrlColumnDragStarting => ListCtrlColumnDragStartingType.Value;
+
+	private static class ListCtrlColumnDragStartingType {
+		public static readonly EventType<ListEventArgs> Value = new(WxKitNative.EventTypeListColumnBeginDrag(), static native => new ListEventArgs((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_LIST_COL_END_DRAG.</summary>
+	public static EventType<ListEventArgs> ListCtrlColumnDragged => ListCtrlColumnDraggedType.Value;
+
+	private static class ListCtrlColumnDraggedType {
+		public static readonly EventType<ListEventArgs> Value = new(WxKitNative.EventTypeListColumnEndDrag(), static native => new ListEventArgs((WxkEvent*)native));
+	}
+
 	/// <summary>Wraps wxEVT_LIST_COL_DRAGGING.</summary>
 	public static EventType<ListEventArgs> ListCtrlColumnDragging => ListCtrlColumnDraggingType.Value;
 
@@ -761,25 +747,11 @@ public static unsafe partial class EventType {
 		public static readonly EventType<ListEventArgs> Value = new(WxKitNative.EventTypeListColumnDragging(), static native => new ListEventArgs((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_LIST_COL_END_DRAG.</summary>
-	public static EventType<ListEventArgs> ListCtrlColumnEndDrag => ListCtrlColumnEndDragType.Value;
-
-	private static class ListCtrlColumnEndDragType {
-		public static readonly EventType<ListEventArgs> Value = new(WxKitNative.EventTypeListColumnEndDrag(), static native => new ListEventArgs((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_LIST_COL_RIGHT_CLICK.</summary>
 	public static EventType<ListEventArgs> ListCtrlColumnRightClick => ListCtrlColumnRightClickType.Value;
 
 	private static class ListCtrlColumnRightClickType {
 		public static readonly EventType<ListEventArgs> Value = new(WxKitNative.EventTypeListColumnRightClick(), static native => new ListEventArgs((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_LIST_END_LABEL_EDIT.</summary>
-	public static EventType<ListEventArgs> ListCtrlEndLabelEdit => ListCtrlEndLabelEditType.Value;
-
-	private static class ListCtrlEndLabelEditType {
-		public static readonly EventType<ListEventArgs> Value = new(WxKitNative.EventTypeListEndLabelEdit(), static native => new ListEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_LIST_ITEM_ACTIVATED.</summary>
@@ -808,6 +780,13 @@ public static unsafe partial class EventType {
 
 	private static class ListCtrlItemDeselectedType {
 		public static readonly EventType<ListEventArgs> Value = new(WxKitNative.EventTypeListItemDeselected(), static native => new ListEventArgs((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_LIST_BEGIN_DRAG.</summary>
+	public static EventType<ListEventArgs> ListCtrlItemDrag => ListCtrlItemDragType.Value;
+
+	private static class ListCtrlItemDragType {
+		public static readonly EventType<ListEventArgs> Value = new(WxKitNative.EventTypeListBeginDrag(), static native => new ListEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_LIST_ITEM_FOCUSED.</summary>
@@ -845,6 +824,13 @@ public static unsafe partial class EventType {
 		public static readonly EventType<ListEventArgs> Value = new(WxKitNative.EventTypeListItemRightClick(), static native => new ListEventArgs((WxkEvent*)native));
 	}
 
+	/// <summary>Wraps wxEVT_LIST_BEGIN_RDRAG.</summary>
+	public static EventType<ListEventArgs> ListCtrlItemRightDrag => ListCtrlItemRightDragType.Value;
+
+	private static class ListCtrlItemRightDragType {
+		public static readonly EventType<ListEventArgs> Value = new(WxKitNative.EventTypeListBeginRightDrag(), static native => new ListEventArgs((WxkEvent*)native));
+	}
+
 	/// <summary>Wraps wxEVT_LIST_ITEM_SELECTED.</summary>
 	public static EventType<ListEventArgs> ListCtrlItemSelected => ListCtrlItemSelectedType.Value;
 
@@ -857,6 +843,20 @@ public static unsafe partial class EventType {
 
 	private static class ListCtrlItemUncheckedType {
 		public static readonly EventType<ListEventArgs> Value = new(WxKitNative.EventTypeListItemUnchecked(), static native => new ListEventArgs((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_LIST_END_LABEL_EDIT.</summary>
+	public static EventType<ListEventArgs> ListCtrlLabelEditEnding => ListCtrlLabelEditEndingType.Value;
+
+	private static class ListCtrlLabelEditEndingType {
+		public static readonly EventType<ListEventArgs> Value = new(WxKitNative.EventTypeListEndLabelEdit(), static native => new ListEventArgs((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_LIST_BEGIN_LABEL_EDIT.</summary>
+	public static EventType<ListEventArgs> ListCtrlLabelEditStarting => ListCtrlLabelEditStartingType.Value;
+
+	private static class ListCtrlLabelEditStartingType {
+		public static readonly EventType<ListEventArgs> Value = new(WxKitNative.EventTypeListBeginLabelEdit(), static native => new ListEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_LISTBOOK_PAGE_CHANGED.</summary>
@@ -1398,13 +1398,6 @@ public static unsafe partial class EventType {
 		public static readonly EventType<StyledTextEventArgs> Value = new(WxKitNative.EventTypeStyledTextCallTipClick(), static native => new StyledTextEventArgs((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_STC_CHANGE.</summary>
-	public static EventType<StyledTextEventArgs> StyledTextCtrlChanged => StyledTextCtrlChangedType.Value;
-
-	private static class StyledTextCtrlChangedType {
-		public static readonly EventType<StyledTextEventArgs> Value = new(WxKitNative.EventTypeStyledTextChange(), static native => new StyledTextEventArgs((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_STC_CHARADDED.</summary>
 	public static EventType<StyledTextEventArgs> StyledTextCtrlCharAdded => StyledTextCtrlCharAddedType.Value;
 
@@ -1476,9 +1469,9 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_STC_HOTSPOT_RELEASE_CLICK.</summary>
-	public static EventType<StyledTextEventArgs> StyledTextCtrlHotSpotReleaseClick => StyledTextCtrlHotSpotReleaseClickType.Value;
+	public static EventType<StyledTextEventArgs> StyledTextCtrlHotSpotReleased => StyledTextCtrlHotSpotReleasedType.Value;
 
-	private static class StyledTextCtrlHotSpotReleaseClickType {
+	private static class StyledTextCtrlHotSpotReleasedType {
 		public static readonly EventType<StyledTextEventArgs> Value = new(WxKitNative.EventTypeStyledTextHotspotReleaseClick(), static native => new StyledTextEventArgs((WxkEvent*)native));
 	}
 
@@ -1564,6 +1557,13 @@ public static unsafe partial class EventType {
 
 	private static class StyledTextCtrlStyleNeededType {
 		public static readonly EventType<StyledTextEventArgs> Value = new(WxKitNative.EventTypeStyledTextStyleNeeded(), static native => new StyledTextEventArgs((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_STC_CHANGE.</summary>
+	public static EventType<StyledTextEventArgs> StyledTextCtrlTextChanged => StyledTextCtrlTextChangedType.Value;
+
+	private static class StyledTextCtrlTextChangedType {
+		public static readonly EventType<StyledTextEventArgs> Value = new(WxKitNative.EventTypeStyledTextChange(), static native => new StyledTextEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_STC_DO_DROP.</summary>
@@ -1755,41 +1755,6 @@ public static unsafe partial class EventType {
 		public static readonly EventType<BookCtrlEventArgs> Value = new(WxKitNative.EventTypeToolbookPageChanging(), static native => new BookCtrlEventArgs((WxkEvent*)native));
 	}
 
-	/// <summary>Wraps wxEVT_TREE_BEGIN_DRAG.</summary>
-	public static EventType<TreeEventArgs> TreeCtrlBeginDrag => TreeCtrlBeginDragType.Value;
-
-	private static class TreeCtrlBeginDragType {
-		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeBeginDrag(), static native => new TreeEventArgs((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_TREE_BEGIN_LABEL_EDIT.</summary>
-	public static EventType<TreeEventArgs> TreeCtrlBeginLabelEdit => TreeCtrlBeginLabelEditType.Value;
-
-	private static class TreeCtrlBeginLabelEditType {
-		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeBeginLabelEdit(), static native => new TreeEventArgs((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_TREE_BEGIN_RDRAG.</summary>
-	public static EventType<TreeEventArgs> TreeCtrlBeginRightDrag => TreeCtrlBeginRightDragType.Value;
-
-	private static class TreeCtrlBeginRightDragType {
-		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeBeginRightDrag(), static native => new TreeEventArgs((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_TREE_END_DRAG.</summary>
-	public static EventType<TreeEventArgs> TreeCtrlEndDrag => TreeCtrlEndDragType.Value;
-
-	private static class TreeCtrlEndDragType {
-		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeEndDrag(), static native => new TreeEventArgs((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_TREE_END_LABEL_EDIT.</summary>
-	public static EventType<TreeEventArgs> TreeCtrlEndLabelEdit => TreeCtrlEndLabelEditType.Value;
-
-	private static class TreeCtrlEndLabelEditType {
-		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeEndLabelEdit(), static native => new TreeEventArgs((WxkEvent*)native));
-	}
-
 	/// <summary>Wraps wxEVT_TREE_ITEM_ACTIVATED.</summary>
 	public static EventType<TreeEventArgs> TreeCtrlItemActivated => TreeCtrlItemActivatedType.Value;
 
@@ -1825,6 +1790,20 @@ public static unsafe partial class EventType {
 		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeDeleteItem(), static native => new TreeEventArgs((WxkEvent*)native));
 	}
 
+	/// <summary>Wraps wxEVT_TREE_BEGIN_DRAG.</summary>
+	public static EventType<TreeEventArgs> TreeCtrlItemDrag => TreeCtrlItemDragType.Value;
+
+	private static class TreeCtrlItemDragType {
+		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeBeginDrag(), static native => new TreeEventArgs((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_TREE_END_DRAG.</summary>
+	public static EventType<TreeEventArgs> TreeCtrlItemDropped => TreeCtrlItemDroppedType.Value;
+
+	private static class TreeCtrlItemDroppedType {
+		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeEndDrag(), static native => new TreeEventArgs((WxkEvent*)native));
+	}
+
 	/// <summary>Wraps wxEVT_TREE_ITEM_EXPANDED.</summary>
 	public static EventType<TreeEventArgs> TreeCtrlItemExpanded => TreeCtrlItemExpandedType.Value;
 
@@ -1837,20 +1816,6 @@ public static unsafe partial class EventType {
 
 	private static class TreeCtrlItemExpandingType {
 		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeItemExpanding(), static native => new TreeEventArgs((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_TREE_GET_INFO.</summary>
-	public static EventType<TreeEventArgs> TreeCtrlItemInfoRequested => TreeCtrlItemInfoRequestedType.Value;
-
-	private static class TreeCtrlItemInfoRequestedType {
-		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeGetInfo(), static native => new TreeEventArgs((WxkEvent*)native));
-	}
-
-	/// <summary>Wraps wxEVT_TREE_SET_INFO.</summary>
-	public static EventType<TreeEventArgs> TreeCtrlItemInfoSet => TreeCtrlItemInfoSetType.Value;
-
-	private static class TreeCtrlItemInfoSetType {
-		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeSetInfo(), static native => new TreeEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TREE_KEY_DOWN.</summary>
@@ -1874,11 +1839,32 @@ public static unsafe partial class EventType {
 		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeItemRightClick(), static native => new TreeEventArgs((WxkEvent*)native));
 	}
 
+	/// <summary>Wraps wxEVT_TREE_BEGIN_RDRAG.</summary>
+	public static EventType<TreeEventArgs> TreeCtrlItemRightDrag => TreeCtrlItemRightDragType.Value;
+
+	private static class TreeCtrlItemRightDragType {
+		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeBeginRightDrag(), static native => new TreeEventArgs((WxkEvent*)native));
+	}
+
 	/// <summary>Wraps wxEVT_TREE_ITEM_GETTOOLTIP.</summary>
 	public static EventType<TreeEventArgs> TreeCtrlItemToolTipRequested => TreeCtrlItemToolTipRequestedType.Value;
 
 	private static class TreeCtrlItemToolTipRequestedType {
 		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeItemGetToolTip(), static native => new TreeEventArgs((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_TREE_END_LABEL_EDIT.</summary>
+	public static EventType<TreeEventArgs> TreeCtrlLabelEditEnding => TreeCtrlLabelEditEndingType.Value;
+
+	private static class TreeCtrlLabelEditEndingType {
+		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeEndLabelEdit(), static native => new TreeEventArgs((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_TREE_BEGIN_LABEL_EDIT.</summary>
+	public static EventType<TreeEventArgs> TreeCtrlLabelEditStarting => TreeCtrlLabelEditStartingType.Value;
+
+	private static class TreeCtrlLabelEditStartingType {
+		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeBeginLabelEdit(), static native => new TreeEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TREE_SEL_CHANGED.</summary>
@@ -1896,10 +1882,17 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_TREE_STATE_IMAGE_CLICK.</summary>
-	public static EventType<TreeEventArgs> TreeCtrlStateImageClick => TreeCtrlStateImageClickType.Value;
+	public static EventType<TreeEventArgs> TreeCtrlStateImageClicked => TreeCtrlStateImageClickedType.Value;
 
-	private static class TreeCtrlStateImageClickType {
+	private static class TreeCtrlStateImageClickedType {
 		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeStateImageClick(), static native => new TreeEventArgs((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_TREE_GET_INFO.</summary>
+	public static EventType<TreeEventArgs> TreeGetInfo => TreeGetInfoType.Value;
+
+	private static class TreeGetInfoType {
+		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeGetInfo(), static native => new TreeEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TREELIST_COLUMN_SORTED.</summary>
@@ -1949,6 +1942,13 @@ public static unsafe partial class EventType {
 
 	private static class TreeListCtrlSelectionChangedType {
 		public static readonly EventType<TreeListEventArgs> Value = new(WxKitNative.EventTypeTreeListSelectionChanged(), static native => new TreeListEventArgs((WxkEvent*)native));
+	}
+
+	/// <summary>Wraps wxEVT_TREE_SET_INFO.</summary>
+	public static EventType<TreeEventArgs> TreeSetInfo => TreeSetInfoType.Value;
+
+	private static class TreeSetInfoType {
+		public static readonly EventType<TreeEventArgs> Value = new(WxKitNative.EventTypeTreeSetInfo(), static native => new TreeEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TREEBOOK_NODE_COLLAPSED.</summary>

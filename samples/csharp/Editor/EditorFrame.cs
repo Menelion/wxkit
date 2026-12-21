@@ -55,7 +55,7 @@ internal sealed class EditorFrame : Frame {
 		TextCtrl text = new(this, value, style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.ProcessTab | wrap);
 		text.ProofCheck = new TextProofOptions { SpellCheck = true };
 		text.DragAcceptFiles(true);
-		text.DropFiles += async (_, e) => {
+		text.FilesDropped += async (_, e) => {
 			IReadOnlyList<string> files = e.Files;
 			if (files.Count > 0) await ConfirmAndOpenAsync(files[0]);
 		};

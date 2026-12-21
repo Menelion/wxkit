@@ -997,12 +997,6 @@ public unsafe partial class StyledTextCtrl : Control {
 		remove => RemoveHandler(EventType.StyledTextCtrlCallTipClick, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>Process a wxEVT_STC_CHANGE event.</summary>
-	public event EventHandler<StyledTextEventArgs>? Changed {
-		add => AddHandler(EventType.StyledTextCtrlChanged, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextCtrlChanged, StandardId.Any, StandardId.Any, value);
-	}
-
 	/// <summary>Process a wxEVT_STC_CHARADDED event.</summary>
 	public event EventHandler<StyledTextEventArgs>? CharAdded {
 		add => AddHandler(EventType.StyledTextCtrlCharAdded, StandardId.Any, StandardId.Any, value, this);
@@ -1064,9 +1058,9 @@ public unsafe partial class StyledTextCtrl : Control {
 	}
 
 	/// <summary>Process a wxEVT_STC_HOTSPOT_RELEASE_CLICK event.</summary>
-	public event EventHandler<StyledTextEventArgs>? HotSpotReleaseClick {
-		add => AddHandler(EventType.StyledTextCtrlHotSpotReleaseClick, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.StyledTextCtrlHotSpotReleaseClick, StandardId.Any, StandardId.Any, value);
+	public event EventHandler<StyledTextEventArgs>? HotSpotReleased {
+		add => AddHandler(EventType.StyledTextCtrlHotSpotReleased, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlHotSpotReleased, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_INDICATOR_CLICK event.</summary>
@@ -1139,6 +1133,12 @@ public unsafe partial class StyledTextCtrl : Control {
 	public event EventHandler<StyledTextEventArgs>? StyleNeeded {
 		add => AddHandler(EventType.StyledTextCtrlStyleNeeded, StandardId.Any, StandardId.Any, value, this);
 		remove => RemoveHandler(EventType.StyledTextCtrlStyleNeeded, StandardId.Any, StandardId.Any, value);
+	}
+
+	/// <summary>Process a wxEVT_STC_CHANGE event.</summary>
+	public event EventHandler<StyledTextEventArgs>? TextChanged {
+		add => AddHandler(EventType.StyledTextCtrlTextChanged, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.StyledTextCtrlTextChanged, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_STC_DO_DROP event.</summary>

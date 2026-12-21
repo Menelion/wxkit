@@ -115,12 +115,6 @@ public unsafe partial class DataViewCtrl : Control {
 		remove => RemoveHandler(EventType.DataViewCtrlItemActivated, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>Process a wxEVT_DATAVIEW_ITEM_BEGIN_DRAG event which is generated when the user starts dragging a valid item. This event must be processed and wxDataViewEvent::SetDataObject() must be called to actually start dragging the item.</summary>
-	public event EventHandler<DataViewEventArgs>? ItemBeginDrag {
-		add => AddHandler(EventType.DataViewCtrlItemBeginDrag, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DataViewCtrlItemBeginDrag, StandardId.Any, StandardId.Any, value);
-	}
-
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_COLLAPSED event.</summary>
 	public event EventHandler<DataViewEventArgs>? ItemCollapsed {
 		add => AddHandler(EventType.DataViewCtrlItemCollapsed, StandardId.Any, StandardId.Any, value, this);
@@ -139,6 +133,12 @@ public unsafe partial class DataViewCtrl : Control {
 		remove => RemoveHandler(EventType.DataViewCtrlItemContextMenu, StandardId.Any, StandardId.Any, value);
 	}
 
+	/// <summary>Process a wxEVT_DATAVIEW_ITEM_BEGIN_DRAG event which is generated when the user starts dragging a valid item. This event must be processed and wxDataViewEvent::SetDataObject() must be called to actually start dragging the item.</summary>
+	public event EventHandler<DataViewEventArgs>? ItemDrag {
+		add => AddHandler(EventType.DataViewCtrlItemDrag, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DataViewCtrlItemDrag, StandardId.Any, StandardId.Any, value);
+	}
+
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_DROP event.</summary>
 	public event EventHandler<DataViewEventArgs>? ItemDrop {
 		add => AddHandler(EventType.DataViewCtrlItemDrop, StandardId.Any, StandardId.Any, value, this);
@@ -152,9 +152,9 @@ public unsafe partial class DataViewCtrl : Control {
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_EDITING_DONE event.</summary>
-	public event EventHandler<DataViewEventArgs>? ItemEditingDone {
-		add => AddHandler(EventType.DataViewCtrlItemEditingDone, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.DataViewCtrlItemEditingDone, StandardId.Any, StandardId.Any, value);
+	public event EventHandler<DataViewEventArgs>? ItemEdited {
+		add => AddHandler(EventType.DataViewCtrlItemEdited, StandardId.Any, StandardId.Any, value, this);
+		remove => RemoveHandler(EventType.DataViewCtrlItemEdited, StandardId.Any, StandardId.Any, value);
 	}
 
 	/// <summary>Process a wxEVT_DATAVIEW_ITEM_EDITING_STARTED event.</summary>

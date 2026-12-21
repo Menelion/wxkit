@@ -134,12 +134,6 @@ public unsafe partial class WebView : Control {
 		remove => RemoveHandler(EventType.WebViewNavigationFailed, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>Process a wxEVT_WEBVIEW_NEWWINDOW_FEATURES event, generated when window features are available for the new window. For usage details see wxWebViewWindowFeatures. Available only in wxWidgets 3.3.0 or later.</summary>
-	public event EventHandler<WebViewEventArgs>? NewWindowFeatures {
-		add => AddHandler(EventType.WebViewNewWindowFeatures, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.WebViewNewWindowFeatures, StandardId.Any, StandardId.Any, value);
-	}
-
 	/// <summary>Process a wxEVT_WEBVIEW_NEWWINDOW event, generated when a new window is created. You must handle this event if you want anything to happen, for example to load the page in a new window or tab. For usage details see wxWebViewWindowFeatures.</summary>
 	public event EventHandler<WebViewEventArgs>? NewWindowRequested {
 		add => AddHandler(EventType.WebViewNewWindowRequested, StandardId.Any, StandardId.Any, value, this);
