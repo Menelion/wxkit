@@ -177,7 +177,7 @@ public unsafe partial class ToolBar {
 		fixed (char* shortHelpText = shortHelp)
 		fixed (char* longHelpText = longHelp) {
 			WxkToolBarTool* tool = WxKitNative.ToolBarInsertTool(Native, (nuint)position, id, labelText, NativeString.Length(label), bitmap.Native, disabledBitmap is null ? null : disabledBitmap.Native, (int)kind, shortHelpText, NativeString.Length(shortHelp), longHelpText, NativeString.Length(longHelp));
-			return ToolBarTool.Wrap(tool) ?? throw new InvalidOperationException("wxWidgets could not add the tool.");
+			return ObjectRegistry.Created(ToolBarTool.Wrap(tool));
 		}
 	}
 

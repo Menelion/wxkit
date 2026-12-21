@@ -65,19 +65,19 @@ public unsafe partial class ToolBar : Control {
 	}
 
 	/// <summary>Adds any control to the toolbar, typically e.g. a wxComboBox.</summary>
-	public ToolBarTool? AddControl(Control control, string label = "") {
+	public ToolBarTool AddControl(Control control, string label = "") {
 		ArgumentNullException.ThrowIfNull(control);
 		ArgumentNullException.ThrowIfNull(label);
 		fixed (char* labelText = label) {
-			return ToolBarTool.Wrap(WxKitNative.ToolBarAddControl(Native, (WxkWindow*)control.Native, labelText, NativeString.Length(label)));
+			return ObjectRegistry.Created(ToolBarTool.Wrap(WxKitNative.ToolBarAddControl(Native, (WxkWindow*)control.Native, labelText, NativeString.Length(label))));
 		}
 	}
 
 	/// <summary>Adds a separator for spacing groups of tools.</summary>
-	public ToolBarTool? AddSeparator() => ToolBarTool.Wrap(WxKitNative.ToolBarAddSeparator(Native));
+	public ToolBarTool AddSeparator() => ObjectRegistry.Created(ToolBarTool.Wrap(WxKitNative.ToolBarAddSeparator(Native)));
 
 	/// <summary>Adds a stretchable space to the toolbar.</summary>
-	public ToolBarTool? AddStretchableSpace() => ToolBarTool.Wrap(WxKitNative.ToolBarAddStretchableSpace(Native));
+	public ToolBarTool AddStretchableSpace() => ObjectRegistry.Created(ToolBarTool.Wrap(WxKitNative.ToolBarAddStretchableSpace(Native)));
 
 	/// <summary>Returns a pointer to the tool identified by id or nullptr if no corresponding tool is found.</summary>
 	public ToolBarTool? FindById(int id) => ToolBarTool.Wrap(WxKitNative.ToolBarFindById(Native, id));
@@ -86,19 +86,19 @@ public unsafe partial class ToolBar : Control {
 	public Control? FindControl(int id) => ObjectRegistry.Wrap<Control>(WxKitNative.ToolBarFindControl(Native, id));
 
 	/// <summary>Inserts the control into the toolbar at the given position.</summary>
-	public ToolBarTool? InsertControl(int position, Control control, string label = "") {
+	public ToolBarTool InsertControl(int position, Control control, string label = "") {
 		ArgumentNullException.ThrowIfNull(control);
 		ArgumentNullException.ThrowIfNull(label);
 		fixed (char* labelText = label) {
-			return ToolBarTool.Wrap(WxKitNative.ToolBarInsertControl(Native, checked((nuint)position), (WxkWindow*)control.Native, labelText, NativeString.Length(label)));
+			return ObjectRegistry.Created(ToolBarTool.Wrap(WxKitNative.ToolBarInsertControl(Native, checked((nuint)position), (WxkWindow*)control.Native, labelText, NativeString.Length(label))));
 		}
 	}
 
 	/// <summary>Inserts the separator into the toolbar at the given position.</summary>
-	public ToolBarTool? InsertSeparator(int position) => ToolBarTool.Wrap(WxKitNative.ToolBarInsertSeparator(Native, checked((nuint)position)));
+	public ToolBarTool InsertSeparator(int position) => ObjectRegistry.Created(ToolBarTool.Wrap(WxKitNative.ToolBarInsertSeparator(Native, checked((nuint)position))));
 
 	/// <summary>Inserts a stretchable space at the given position.</summary>
-	public ToolBarTool? InsertStretchableSpace(int position) => ToolBarTool.Wrap(WxKitNative.ToolBarInsertStretchableSpace(Native, checked((nuint)position)));
+	public ToolBarTool InsertStretchableSpace(int position) => ObjectRegistry.Created(ToolBarTool.Wrap(WxKitNative.ToolBarInsertStretchableSpace(Native, checked((nuint)position))));
 
 	/// <summary>This function should be called after you have added tools.</summary>
 	public bool Realize() => WxKitNative.ToolBarRealize(Native) != 0;

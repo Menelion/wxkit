@@ -157,7 +157,7 @@ public abstract unsafe class DataViewCustomRenderer {
 		return false;
 	}
 
-	internal DataViewColumn? AddTo(DataViewCtrl view, bool prepend, string label, int modelColumn, DataViewCellMode mode, int width, Alignment alignment, DataViewColumnFlags flags) {
+	internal DataViewColumn AddTo(DataViewCtrl view, bool prepend, string label, int modelColumn, DataViewCellMode mode, int width, Alignment alignment, DataViewColumnFlags flags) {
 		ArgumentNullException.ThrowIfNull(label);
 		ArgumentOutOfRangeException.ThrowIfNegative(modelColumn);
 		if (_native is not null) throw new InvalidOperationException("The renderer already draws a column. Give each column a renderer of its own.");
@@ -165,9 +165,12 @@ public abstract unsafe class DataViewCustomRenderer {
 		SetCallbacks();
 		GCHandle handle = GCHandle.Alloc(this);
 		WxkObject* native = WxKitNative.ManagedRendererNew((void*)GCHandle.ToIntPtr(handle), (int)mode);
-		if (native is null) return null;
+		if (native is null) {
+			handle.Free();
+			throw new InvalidOperationException("wxWidgets could not create the renderer.");
+		}
 		_native = native;
-		fixed (char* text = label) return DataViewColumn.Wrap(WxKitNative.DataViewCtrlAddCustomColumn(viewNative, prepend ? (byte)1 : (byte)0, text, NativeString.Length(label), native, modelColumn, width, (int)alignment, (int)flags));
+		fixed (char* text = label) return ObjectRegistry.Created(DataViewColumn.Wrap(WxKitNative.DataViewCtrlAddCustomColumn(viewNative, prepend ? (byte)1 : (byte)0, text, NativeString.Length(label), native, modelColumn, width, (int)alignment, (int)flags)));
 	}
 
 	private static void SetCallbacks() {
@@ -271,7 +274,7 @@ public unsafe partial class DataViewCtrl {
 	/// AppendColumn with a wxDataViewColumn of a wxDataViewCustomRenderer.
 	/// </summary>
 	/// <exception cref="InvalidOperationException">The renderer already draws a column.</exception>
-	public DataViewColumn? AppendColumn(string label, DataViewCustomRenderer renderer, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = ColumnWidth.Default, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn AppendColumn(string label, DataViewCustomRenderer renderer, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = ColumnWidth.Default, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(renderer);
 		return renderer.AddTo(this, prepend: false, label, modelColumn, mode, width, alignment, flags);
 	}
@@ -281,7 +284,7 @@ public unsafe partial class DataViewCtrl {
 	/// <see cref="AppendColumn"/> does after them. Wraps PrependColumn.
 	/// </summary>
 	/// <exception cref="InvalidOperationException">The renderer already draws a column.</exception>
-	public DataViewColumn? PrependColumn(string label, DataViewCustomRenderer renderer, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = ColumnWidth.Default, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
+	public DataViewColumn PrependColumn(string label, DataViewCustomRenderer renderer, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = ColumnWidth.Default, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable) {
 		ArgumentNullException.ThrowIfNull(renderer);
 		return renderer.AddTo(this, prepend: true, label, modelColumn, mode, width, alignment, flags);
 	}

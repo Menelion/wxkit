@@ -34,7 +34,7 @@ public class DataViewCustomRendererTests {
 		DataViewCtrl view = new(frame);
 		// AppKit doesn't remove the first column, its outline's.
 		view.AppendTextColumn("Name", 0);
-		DataViewColumn column = view.AppendColumn("Rating", stars, 1)!;
+		DataViewColumn column = view.AppendColumn("Rating", stars, 1);
 		Assert.Throws<InvalidOperationException>(() => view.AppendColumn("Again", stars, 1));
 		Assert.True(view.DeleteColumn(column));
 		Assert.False(stars.IsInColumn);
@@ -82,7 +82,7 @@ public class DataViewCustomRendererTests {
 		Ratings model = new();
 		DataViewCtrl view = new(frame, size: new Size(300, 200));
 		view.AppendTextColumn("Name", 0);
-		DataViewColumn column = view.AppendColumn("Rating", stars, 1, DataViewCellMode.Editable, width: 120)!;
+		DataViewColumn column = view.AppendColumn("Rating", stars, 1, DataViewCellMode.Editable, width: 120);
 		view.Model = model;
 		frame.Show();
 		await Gui.WaitUntil(() => stars.Drawn.Count > 0);

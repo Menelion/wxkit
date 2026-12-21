@@ -20,12 +20,12 @@ public unsafe partial class BitmapButton : Button {
 	}
 
 	/// <summary>Helper function creating a standard-looking "Close" button.</summary>
-	public static BitmapButton? NewCloseButton(Window parent, int id = StandardId.Any, string name = "") {
+	public static BitmapButton NewCloseButton(Window parent, int id = StandardId.Any, string name = "") {
 		Application.VerifyAccess();
 		ArgumentNullException.ThrowIfNull(parent);
 		ArgumentNullException.ThrowIfNull(name);
 		fixed (char* nameText = name) {
-			return ObjectRegistry.Wrap<BitmapButton>(WxKitNative.BitmapButtonNewCloseButton((WxkWindow*)parent.Native, id, nameText, NativeString.Length(name)));
+			return ObjectRegistry.Created(ObjectRegistry.Wrap<BitmapButton>(WxKitNative.BitmapButtonNewCloseButton((WxkWindow*)parent.Native, id, nameText, NativeString.Length(name))));
 		}
 	}
 

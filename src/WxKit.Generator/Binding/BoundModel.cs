@@ -133,10 +133,13 @@ internal sealed class BoundFunction(BoundClass owner, DoxygenMember source, Conv
 	public Conversion Returns { get; } = returns;
 
 	/// <summary>Whether the object returned can be null, as a pointer can, unless a tweak says it never is.</summary>
-	public bool ReturnsNullable => Returns is ObjectConversion or AnyObjectConversion or ValueConversion or ItemIdConversion { NullWhenNone: true } && !Owner.Tweak.NonNullReturns.Contains(Source.Name);
+	public bool ReturnsNullable => Returns is ObjectConversion or AnyObjectConversion or ValueConversion or ItemIdConversion { NullWhenNone: true } && !Creates && !Owner.Tweak.NonNullReturns.Contains(Source.Name);
+
+	/// <summary>Whether this makes the object it returns, as AppendTextColumn does, so it throws when wxWidgets gives none.</summary>
+	private bool Creates => Returns is ObjectConversion && !IsDirectorBase && ((string[])["Add", "Append", "Create", "Insert", "New", "Prepend"]).Any(verb => Source.Name.StartsWith(verb, StringComparison.Ordinal) && !(Source.Name.Length > verb.Length && char.IsLower(Source.Name[verb.Length])));
 
 	/// <summary>The managed expression for the value returned, which says it isn't null when it never is.</summary>
-	public string ManagedReturn(string expression) => Returns is ItemIdConversion item && ReturnsNullable ? item.ManagedReturnOrNull(expression) : Returns is ObjectConversion or ValueConversion && !ReturnsNullable ? Returns.ManagedReturn(expression) + "!" : Returns.ManagedReturn(expression);
+	public string ManagedReturn(string expression) => Creates ? $"ObjectRegistry.Created({Returns.ManagedReturn(expression)})" : Returns is ItemIdConversion item && ReturnsNullable ? item.ManagedReturnOrNull(expression) : Returns is ObjectConversion or ValueConversion && !ReturnsNullable ? Returns.ManagedReturn(expression) + "!" : Returns.ManagedReturn(expression);
 
 	/// <summary>In the order the C++ function takes them.</summary>
 	public IReadOnlyList<BoundParameter> Parameters { get; } = parameters;

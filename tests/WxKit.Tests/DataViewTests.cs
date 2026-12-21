@@ -49,8 +49,8 @@ public class DataViewTests {
 	[Fact]
 	public Task GivesBackItsColumns() => Gui.WithFrame(frame => {
 		DataViewListCtrl list = new(frame);
-		DataViewColumn? task = list.AppendTextColumn("Task", width: 120);
-		DataViewColumn? done = list.AppendToggleColumn("Done");
+		DataViewColumn task = list.AppendTextColumn("Task", width: 120);
+		DataViewColumn done = list.AppendToggleColumn("Done");
 		Assert.NotNull(task);
 		Assert.NotNull(done);
 		Assert.Same(task, list.Columns[0]);
@@ -74,7 +74,7 @@ public class DataViewTests {
 		Assert.SkipWhen(OperatingSystem.IsMacOS(), "AppKit doesn't remove the outline's column, which the expander column is.");
 		DataViewCtrl view = new(frame);
 		view.AppendTextColumn("Name", 0);
-		DataViewColumn size = view.AppendTextColumn("Size", 1)!;
+		DataViewColumn size = view.AppendTextColumn("Size", 1);
 		view.ExpanderColumn = size;
 		Assert.True(view.DeleteColumn(size));
 		Assert.NotSame(size, view.ExpanderColumn);
@@ -84,16 +84,16 @@ public class DataViewTests {
 	[Fact]
 	public Task MarksItsColumnsDestroyed() => Gui.WithFrame(frame => {
 		DataViewListCtrl list = new(frame);
-		DataViewColumn task = list.AppendTextColumn("Task")!;
-		DataViewColumn done = list.AppendToggleColumn("Done")!;
-		DataViewColumn notes = list.AppendTextColumn("Notes")!;
+		DataViewColumn task = list.AppendTextColumn("Task");
+		DataViewColumn done = list.AppendToggleColumn("Done");
+		DataViewColumn notes = list.AppendTextColumn("Notes");
 		Assert.True(list.DeleteColumn(done));
 		Assert.True(done.IsDisposed);
 		Assert.Throws<ObjectDisposedException>(() => done.Title);
 		Assert.Equal(2, list.Columns.Count);
 		Assert.Same(notes, list.Columns[1]);
 		DataViewListCtrl other = new(frame);
-		DataViewColumn elsewhere = other.AppendTextColumn("Elsewhere")!;
+		DataViewColumn elsewhere = other.AppendTextColumn("Elsewhere");
 		Assert.False(list.DeleteColumn(elsewhere));
 		Assert.False(elsewhere.IsDisposed);
 		Assert.True(list.ClearColumns());
@@ -156,7 +156,7 @@ public class DataViewTests {
 
 	private static (DataViewCtrl View, DataViewColumn Column) SortableView(Frame frame, DataViewModel model) {
 		DataViewCtrl view = new(frame);
-		DataViewColumn column = view.AppendTextColumn("Name", 0, flags: DataViewColumnFlags.Resizable | DataViewColumnFlags.Sortable)!;
+		DataViewColumn column = view.AppendTextColumn("Name", 0, flags: DataViewColumnFlags.Resizable | DataViewColumnFlags.Sortable);
 		view.Model = model;
 		frame.Show();
 		return (view, column);

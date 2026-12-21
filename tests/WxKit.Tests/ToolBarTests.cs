@@ -3,7 +3,7 @@ namespace WxKit.Tests;
 public class ToolBarTests {
 	[Fact]
 	public Task AddsToolsToAFramesToolBar() => Gui.WithFrame(frame => {
-		ToolBar? toolBar = frame.CreateToolBar();
+		ToolBar toolBar = frame.CreateToolBar();
 		Assert.NotNull(toolBar);
 		Assert.Same(toolBar, frame.ToolBar);
 		using Bitmap? open = ArtProvider.GetBitmap(ArtId.FileOpen, ArtClient.ToolBar);
@@ -17,11 +17,11 @@ public class ToolBarTests {
 
 	[Fact]
 	public Task GivesBackItsTools() => Gui.WithFrame(frame => {
-		ToolBar toolBar = frame.CreateToolBar()!;
+		ToolBar toolBar = frame.CreateToolBar();
 		using Bitmap? open = ArtProvider.GetBitmap(ArtId.FileOpen, ArtClient.ToolBar);
 		Assert.NotNull(open);
 		ToolBarTool tool = toolBar.AddTool("Open", open, "Open a file", id: StandardId.Open);
-		ToolBarTool? separator = toolBar.AddSeparator();
+		ToolBarTool separator = toolBar.AddSeparator();
 		ToolBarTool bold = toolBar.AddTool("Bold", open, kind: MenuItemKind.Check);
 		Assert.True(toolBar.Realize());
 		Assert.NotNull(separator);
@@ -59,7 +59,7 @@ public class ToolBarTests {
 	[Fact]
 	public Task RaisesAToolsClick() => Gui.WithFrame(frame => {
 		if (!OperatingSystem.IsWindows()) return;
-		ToolBar toolBar = frame.CreateToolBar()!;
+		ToolBar toolBar = frame.CreateToolBar();
 		using Bitmap picture = new(16, 16);
 		ToolBarTool open = toolBar.AddTool("Open", picture);
 		ToolBarTool bold = toolBar.AddTool("Bold", picture, kind: MenuItemKind.Check);
@@ -82,7 +82,7 @@ public class ToolBarTests {
 
 	[Fact]
 	public Task MarksItsToolsDestroyed() => Gui.WithFrame(frame => {
-		ToolBar toolBar = frame.CreateToolBar()!;
+		ToolBar toolBar = frame.CreateToolBar();
 		using Bitmap? open = ArtProvider.GetBitmap(ArtId.FileOpen, ArtClient.ToolBar);
 		Assert.NotNull(open);
 		ToolBarTool first = toolBar.AddTool("First", open, id: 6200);

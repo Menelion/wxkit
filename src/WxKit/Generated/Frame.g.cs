@@ -62,16 +62,16 @@ public unsafe partial class Frame : TopLevelWindow {
 	}
 
 	/// <summary>Creates a status bar at the bottom of the frame.</summary>
-	public StatusBar? CreateStatusBar(int fieldCount = 1, StatusBarStyle style = StatusBarStyle.Default, int id = StandardId.Any, string? name = null) {
+	public StatusBar CreateStatusBar(int fieldCount = 1, StatusBarStyle style = StatusBarStyle.Default, int id = StandardId.Any, string? name = null) {
 		fixed (char* nameText = name) {
-			return ObjectRegistry.Wrap<StatusBar>(WxKitNative.FrameCreateStatusBar(Native, fieldCount, (long)style, id, nameText, name is null ? 0 : NativeString.Length(name)));
+			return ObjectRegistry.Created(ObjectRegistry.Wrap<StatusBar>(WxKitNative.FrameCreateStatusBar(Native, fieldCount, (long)style, id, nameText, name is null ? 0 : NativeString.Length(name))));
 		}
 	}
 
 	/// <summary>Creates a toolbar at the top or left of the frame.</summary>
-	public ToolBar? CreateToolBar(ToolBarStyle style = ToolBarStyle.Default, int id = StandardId.Any, string? name = null) {
+	public ToolBar CreateToolBar(ToolBarStyle style = ToolBarStyle.Default, int id = StandardId.Any, string? name = null) {
 		fixed (char* nameText = name) {
-			return ObjectRegistry.Wrap<ToolBar>(WxKitNative.FrameCreateToolBar(Native, (long)style, id, nameText, name is null ? 0 : NativeString.Length(name)));
+			return ObjectRegistry.Created(ObjectRegistry.Wrap<ToolBar>(WxKitNative.FrameCreateToolBar(Native, (long)style, id, nameText, name is null ? 0 : NativeString.Length(name))));
 		}
 	}
 

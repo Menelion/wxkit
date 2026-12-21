@@ -27,6 +27,8 @@ internal static unsafe partial class ObjectRegistry {
 		return factory?.Invoke((nint)native) as T;
 	}
 
+	internal static T Created<T>(T? created) where T : class => created ?? throw new InvalidOperationException($"wxWidgets could not create the {typeof(T).Name}.");
+
 	internal static void Clear() {
 		foreach (EvtHandler handler in Handlers.Values.ToArray()) handler.OnNativeDestroyed(raise: false);
 		Handlers.Clear();

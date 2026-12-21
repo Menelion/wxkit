@@ -472,7 +472,7 @@ class WxKit.Bitmap : NativeObject
 class WxKit.BitmapButton : Button
     BitmapButton(Window parent, Bitmap bitmap, int id = -1, Point? position = null, Size? size = null, BitmapButtonStyle style = BitmapButtonStyle.None)
     BitmapButtonStyle Style { get; set; }
-    static BitmapButton? NewCloseButton(Window parent, int id = -1, string name = "")
+    static BitmapButton NewCloseButton(Window parent, int id = -1, string name = "")
 [Flags] enum WxKit.BitmapButtonStyle : long
     AlwaysShowScrollBar = 8388608
     BorderNone = 2097152
@@ -1237,34 +1237,34 @@ sealed class WxKit.DataViewColumn
     Resizable = 1
     Sortable = 2
 class WxKit.DataViewCtrl : Control
-    DataViewColumn? AppendBitmapColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendBitmapColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendColumn(string label, DataViewCustomRenderer renderer, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendDateColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendDateColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendIconTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendIconTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendProgressColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendProgressColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendToggleColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendToggleColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn AppendBitmapColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn AppendBitmapColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn AppendColumn(string label, DataViewCustomRenderer renderer, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn AppendDateColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn AppendDateColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn AppendIconTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn AppendIconTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn AppendProgressColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn AppendProgressColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn AppendTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn AppendTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn AppendToggleColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn AppendToggleColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn PrependBitmapColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn PrependBitmapColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn PrependColumn(string label, DataViewCustomRenderer renderer, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn PrependDateColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn PrependDateColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn PrependIconTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn PrependIconTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn PrependProgressColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn PrependProgressColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn PrependTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn PrependTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn PrependToggleColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn PrependToggleColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
     DataViewColumn? CurrentColumn { get; }
     DataViewColumn? ExpanderColumn { get; set; }
-    DataViewColumn? PrependBitmapColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependBitmapColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependColumn(string label, DataViewCustomRenderer renderer, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependDateColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependDateColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependIconTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependIconTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependProgressColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependProgressColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 80, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependTextColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependTextColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependToggleColumn(Bitmap label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? PrependToggleColumn(string label, int modelColumn, DataViewCellMode mode = DataViewCellMode.Inert, int width = 30, Alignment alignment = Alignment.Center, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
     DataViewColumn? SortingColumn { get; }
     DataViewCtrl(Window parent, int id = -1, Point? position = null, Size? size = null, DataViewCtrlStyle style = DataViewCtrlStyle.None)
     DataViewCtrlStyle Style { get; set; }
@@ -1380,10 +1380,10 @@ readonly record struct WxKit.DataViewItem : IEquatable<DataViewItem>
     static bool op_Inequality(DataViewItem left, DataViewItem right)
     void Deconstruct(out nint Value)
 class WxKit.DataViewListCtrl : DataViewCtrl
-    DataViewColumn? AppendIconTextColumn(string label, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendProgressColumn(string label, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendTextColumn(string label, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
-    DataViewColumn? AppendToggleColumn(string label, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn AppendIconTextColumn(string label, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn AppendProgressColumn(string label, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn AppendTextColumn(string label, DataViewCellMode mode = DataViewCellMode.Inert, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
+    DataViewColumn AppendToggleColumn(string label, DataViewCellMode mode = DataViewCellMode.Activatable, int width = -1, Alignment alignment = Alignment.Left, DataViewColumnFlags flags = DataViewColumnFlags.Resizable)
     DataViewItem RowToItem(int row)
     DataViewListCtrl(Window parent, int id = -1, Point? position = null, Size? size = null, DataViewCtrlStyle style = DataViewCtrlStyle.RowLines)
     bool GetToggleValue(int row, int column)
@@ -2465,9 +2465,9 @@ class WxKit.Frame : TopLevelWindow
     Frame(Window? parent, string title, int id = -1, Point? position = null, Size? size = null, FrameStyle style = FrameStyle.Default)
     FrameStyle Style { get; set; }
     MenuBar? MenuBar { get; set; }
-    StatusBar? CreateStatusBar(int fieldCount = 1, StatusBarStyle style = StatusBarStyle.Default, int id = -1, string? name = null)
+    StatusBar CreateStatusBar(int fieldCount = 1, StatusBarStyle style = StatusBarStyle.Default, int id = -1, string? name = null)
     StatusBar? StatusBar { get; set; }
-    ToolBar? CreateToolBar(ToolBarStyle style = ToolBarStyle.Default, int id = -1, string? name = null)
+    ToolBar CreateToolBar(ToolBarStyle style = ToolBarStyle.Default, int id = -1, string? name = null)
     ToolBar? ToolBar { get; set; }
     bool ProcessCommand(int id)
     event EventHandler<MenuEventArgs>? MenuClosed
@@ -9273,16 +9273,16 @@ class WxKit.ToolBar : Control
     Size ToolSize { get; }
     ToolBar(Window parent, int id = -1, Point? position = null, Size? size = null, ToolBarStyle style = ToolBarStyle.Default)
     ToolBarStyle Style { get; set; }
+    ToolBarTool AddControl(Control control, string label = "")
+    ToolBarTool AddSeparator()
+    ToolBarTool AddStretchableSpace()
     ToolBarTool AddTool(string label, Bitmap bitmap, string shortHelp = "", MenuItemKind kind = MenuItemKind.Normal, Bitmap? disabledBitmap = null, string longHelp = "", int id = -1)
+    ToolBarTool InsertControl(int position, Control control, string label = "")
+    ToolBarTool InsertSeparator(int position)
+    ToolBarTool InsertStretchableSpace(int position)
     ToolBarTool InsertTool(int position, string label, Bitmap bitmap, string shortHelp = "", MenuItemKind kind = MenuItemKind.Normal, Bitmap? disabledBitmap = null, string longHelp = "", int id = -1)
-    ToolBarTool? AddControl(Control control, string label = "")
-    ToolBarTool? AddSeparator()
-    ToolBarTool? AddStretchableSpace()
     ToolBarTool? FindById(int id)
     ToolBarTool? FindToolForPosition(Point point)
-    ToolBarTool? InsertControl(int position, Control control, string label = "")
-    ToolBarTool? InsertSeparator(int position)
-    ToolBarTool? InsertStretchableSpace(int position)
     bool DeleteTool(int toolId)
     bool DeleteToolByPosition(int position)
     bool Realize()

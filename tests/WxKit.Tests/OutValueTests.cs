@@ -3,8 +3,7 @@ namespace WxKit.Tests;
 public class OutValueTests {
 	[Fact]
 	public Task GivesAStatusBarFieldsWidths() => Gui.WithFrame(frame => {
-		StatusBar? bar = frame.CreateStatusBar(3);
-		Assert.NotNull(bar);
+		StatusBar bar = frame.CreateStatusBar(3);
 		frame.SetStatusWidths([-1, 120, 60]);
 		bar.SetStatusStyles([StatusBarFieldStyle.Normal, StatusBarFieldStyle.Flat, StatusBarFieldStyle.Sunken]);
 		Assert.Equal(StatusBarFieldStyle.Flat, bar.GetStatusStyle(1));
