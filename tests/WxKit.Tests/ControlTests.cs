@@ -151,7 +151,33 @@ public class ControlTests {
 	[Fact]
 	public Task ChecksSpellingWhereThePlatformCan() => Gui.WithFrame(frame => {
 		TextCtrl text = new(frame, style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2);
-		Assert.Equal(!OperatingSystem.IsLinux(), text.EnableProofCheck());
+		Assert.Null(text.ProofCheck);
+		TextProofOptions spelling = new() { SpellCheck = true };
+		text.ProofCheck = spelling;
+		Assert.Equal(OperatingSystem.IsLinux() ? null : spelling, text.ProofCheck);
+		text.ProofCheck = null;
+		Assert.Null(text.ProofCheck);
+	});
+
+	[Fact]
+	public Task RaisesUrlClickedOnlyForAClick() => Gui.WithFrame(frame => {
+		if (!OperatingSystem.IsWindows()) return;
+		TextCtrl text = new(frame, "See https://example.com/a now", style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.AutoUrl);
+		List<(string, int, int)> clicked = [];
+		List<bool> seen = [];
+		text.UrlClicked += (sender, e) => {
+			Assert.Same(text, sender);
+			clicked.Add((e.Url, e.UrlStart, e.UrlEnd));
+		};
+		text.Bind(EventType.TextCtrlUrl, (_, e) => {
+			seen.Add(e.IsClick);
+			e.Skip();
+		});
+		Win32.UseLink(text, Win32.LinkMessage.MouseMove, 4, 25);
+		Win32.UseLink(text, Win32.LinkMessage.LeftDown, 4, 25);
+		Win32.UseLink(text, Win32.LinkMessage.LeftUp, 4, 25);
+		Assert.Equal([("https://example.com/a", 4, 25)], clicked);
+		Assert.Equal([false, false, true], seen);
 	});
 
 	[Fact]

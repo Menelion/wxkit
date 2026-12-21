@@ -5,7 +5,7 @@ internal static class Controls {
 		tweaks.Class("wxButton", button => button.Event("EVT_BUTTON", "Click"));
 		tweaks.Class("wxStaticText");
 		// Spell checking needs gspell on Linux, which WxKit leaves out.
-		tweaks.Class("wxTextCtrl", text => text.Event("EVT_TEXT", "TextChanged").Guard("wxUSE_SPELLCHECK", "EnableProofCheck"));
+		tweaks.Class("wxTextCtrl", text => text.Event("EVT_TEXT", "TextChanged").Ignore("EnableProofCheck", "GetProofCheckOptions").IgnoreEvent("EVT_TEXT_URL"));
 		tweaks.Enum("wxTextCtrlFileType", "TextFileType");
 		tweaks.Class("wxTextCtrl").ParameterEnum("LoadFile", "fileType", "wxTextCtrlFileType").ParameterEnum("SaveFile", "fileType", "wxTextCtrlFileType");
 		foreach (string entry in (string[])["wxTextCtrl", "wxComboBox", "wxSearchCtrl"]) tweaks.Class(entry).Internal("GetMargins").InternalOverload("SetMargins", "pt", "const wxPoint &");

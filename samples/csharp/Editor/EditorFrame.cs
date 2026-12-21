@@ -53,7 +53,7 @@ internal sealed class EditorFrame : Frame {
 		TextCtrlStyle wrap = _wordWrap ? TextCtrlStyle.WordWrap : TextCtrlStyle.DontWrap;
 		// On Windows, Rich2 counts a line break as one character, so positions match the text.
 		TextCtrl text = new(this, value, style: TextCtrlStyle.MultiLine | TextCtrlStyle.Rich2 | TextCtrlStyle.ProcessTab | wrap);
-		text.EnableProofCheck();
+		text.ProofCheck = new TextProofOptions { SpellCheck = true };
 		text.DragAcceptFiles(true);
 		text.DropFiles += async (_, e) => {
 			IReadOnlyList<string> files = e.Files;

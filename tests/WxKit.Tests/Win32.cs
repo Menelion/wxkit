@@ -42,6 +42,21 @@ internal static partial class Win32 {
 	// WM_HOTKEY, with the modifiers below the virtual key.
 	public static void PressHotKey(Window window, int id, uint modifiers, int virtualKey) => SendMessage(window.NativeHandle, 0x0312, id, (nint)(((uint)virtualKey << 16) | modifiers));
 
+	public enum LinkMessage { MouseMove = 0x0200, LeftDown = 0x0201, LeftUp = 0x0202 }
+
+	// WM_NOTIFY with EN_LINK, whose ENLINK is packed to 4 bytes after its NMHDR.
+	public static unsafe void UseLink(TextCtrl text, LinkMessage message, int start, int end) {
+		byte* link = stackalloc byte[52];
+		new Span<byte>(link, 52).Clear();
+		*(nint*)link = text.NativeHandle;
+		*(nint*)(link + 8) = text.Id & 0xFFFF;
+		*(int*)(link + 16) = 0x070B;
+		*(int*)(link + 24) = (int)message;
+		*(int*)(link + 44) = start;
+		*(int*)(link + 48) = end;
+		SendMessage(text.Parent!.NativeHandle, 0x004E, text.Id & 0xFFFF, (nint)link);
+	}
+
 	// WM_VSCROLL
 	public static void UseScrollBar(Window window, ScrollRequest request, int thumb = 0) => SendMessage(window.NativeHandle, 0x0115, (thumb << 16) | (int)request, 0);
 

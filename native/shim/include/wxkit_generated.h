@@ -3421,7 +3421,6 @@ WXK_FUNCTION(void) wxk_TextCtrl_OSXDisableAllSmartSubstitutions(wxk_Window* self
 WXK_FUNCTION(uint8_t) wxk_TextCtrl_GTKSetPangoMarkup(wxk_Window* self, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TextCtrl_DiscardEdits(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_TextCtrl_EmptyUndoBuffer(wxk_Window* self) WXK_NOEXCEPT;
-WXK_FUNCTION(uint8_t) wxk_TextCtrl_EnableProofCheck(wxk_Window* self) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_TextCtrl_GetLineLength(wxk_Window* self, int32_t lineNumber) WXK_NOEXCEPT;
 WXK_FUNCTION(wxk_String*) wxk_TextCtrl_GetLineText(wxk_Window* self, int32_t lineNumber) WXK_NOEXCEPT;
 WXK_FUNCTION(int32_t) wxk_TextCtrl_HitTest(wxk_Window* self, wxk_Point point, int64_t* position) WXK_NOEXCEPT;

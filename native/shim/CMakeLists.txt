@@ -89,6 +89,7 @@ set(WXK_SOURCES
 	src/hyperlink.cpp
 	src/iconbundle.cpp
 	src/accelerators.cpp
+	src/textctrl.cpp
 	src/textstyle.cpp
 	src/graphics.cpp
 	src/notices.cpp
@@ -130,7 +131,7 @@ set(WXK_SOURCES
 
 # Uses AppKit for an SF Symbol icon on macOS.
 if(APPLE)
-	set_source_files_properties(src/preferences.cpp PROPERTIES COMPILE_OPTIONS "-xobjective-c++" SKIP_PRECOMPILE_HEADERS ON)
+	set_source_files_properties(src/preferences.cpp src/textctrl.cpp PROPERTIES COMPILE_OPTIONS "-xobjective-c++" SKIP_PRECOMPILE_HEADERS ON)
 endif()
 
 # Not wxkit: Windows ignores case, so wxkit.dll would collide with WxKit.dll.

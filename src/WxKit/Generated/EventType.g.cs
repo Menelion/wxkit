@@ -1679,10 +1679,10 @@ public static unsafe partial class EventType {
 	}
 
 	/// <summary>Wraps wxEVT_TEXT_URL.</summary>
-	public static EventType<CommandEventArgs> TextCtrlUrlClicked => TextCtrlUrlClickedType.Value;
+	public static EventType<TextUrlEventArgs> TextCtrlUrl => TextCtrlUrlType.Value;
 
-	private static class TextCtrlUrlClickedType {
-		public static readonly EventType<CommandEventArgs> Value = new(WxKitNative.EventTypeTextUrl(), static native => new CommandEventArgs((WxkEvent*)native));
+	private static class TextCtrlUrlType {
+		public static readonly EventType<TextUrlEventArgs> Value = new(WxKitNative.EventTypeTextUrl(), static native => new TextUrlEventArgs((WxkEvent*)native));
 	}
 
 	/// <summary>Wraps wxEVT_TEXT_ENTER.</summary>

@@ -35,7 +35,7 @@ type EditorFrame() as this =
         // On Windows, Rich2 counts a line break as one character, so positions match the text.
         let style = TextCtrlStyle.MultiLine ||| TextCtrlStyle.Rich2 ||| TextCtrlStyle.ProcessTab ||| wrap
         let text = new TextCtrl(this, value, style = style)
-        text.EnableProofCheck() |> ignore
+        text.ProofCheck <- TextProofOptions(SpellCheck = true)
         text.DragAcceptFiles true
         text.DropFiles.Add(fun e -> e.Files |> Seq.tryHead |> Option.iter dropped.Trigger)
         text

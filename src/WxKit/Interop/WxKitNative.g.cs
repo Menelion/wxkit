@@ -11447,10 +11447,6 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void TextCtrlEmptyUndoBuffer(WxkWindow* self);
 
-	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_EnableProofCheck")]
-	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
-	public static partial byte TextCtrlEnableProofCheck(WxkWindow* self);
-
 	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_GetLineLength")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial int TextCtrlGetLineLength(WxkWindow* self, int lineNumber);

@@ -452,7 +452,6 @@ internal static partial class Naming {
 		{ "EVT_SIZE", "SizeChanged" },
 		{ "EVT_SYS_COLOUR_CHANGED", "SystemColorsChanged" },
 		{ "EVT_TEXT_MAXLEN", "MaxLengthReached" },
-		{ "EVT_TEXT_URL", "UrlClicked" },
 		{ "EVT_CHECKBOX", "CheckedChanged" },
 		{ "EVT_CHECKLISTBOX", "ItemCheckedChanged" },
 		{ "EVT_CHOICE", "SelectionChanged" },

@@ -124,12 +124,6 @@ public unsafe partial class TextCtrl : Control {
 		remove => RemoveHandler(EventType.TextEnter, StandardId.Any, StandardId.Any, value);
 	}
 
-	/// <summary>A mouse event occurred over an URL in the text control.</summary>
-	public event EventHandler<CommandEventArgs>? UrlClicked {
-		add => AddHandler(EventType.TextCtrlUrlClicked, StandardId.Any, StandardId.Any, value, this);
-		remove => RemoveHandler(EventType.TextCtrlUrlClicked, StandardId.Any, StandardId.Any, value);
-	}
-
 	/// <summary>Appends the text to the end of the text control.</summary>
 	public void AppendText(string text) {
 		ArgumentNullException.ThrowIfNull(text);
@@ -173,9 +167,6 @@ public unsafe partial class TextCtrl : Control {
 
 	/// <summary>Delete the undo history.</summary>
 	public void EmptyUndoBuffer() => WxKitNative.TextCtrlEmptyUndoBuffer(Native);
-
-	/// <summary>Enable or disable native spell checking on this text control if it is available on the current platform.</summary>
-	public bool EnableProofCheck() => WxKitNative.TextCtrlEnableProofCheck(Native) != 0;
 
 	/// <summary>Convert all text entered into the control to upper case.</summary>
 	public void ForceUpper() => WxKitNative.TextCtrlForceUpper(Native);

@@ -471,6 +471,12 @@ WXK_FUNCTION(void) wxk_ManagedRenderer_RenderText(wxk_Object* renderer, const ch
 // The style the model gave the cell, or 0 for none.
 WXK_FUNCTION(uint8_t) wxk_ManagedRenderer_GetStyle(wxk_Object* renderer, wxk_Colour* foreground, wxk_Colour* background, uint8_t* bold, uint8_t* italic, uint8_t* strikethrough) WXK_NOEXCEPT;
 
+// Whether the left button clicked the link, among the mouse events over it.
+WXK_FUNCTION(uint8_t) wxk_TextUrlEvent_IsClick(wxk_Event* event) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_TextUrlEvent_GetRange(wxk_Event* event, int32_t* start, int32_t* end) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_TextCtrl_SetProofCheck(wxk_Window* control, uint8_t spelling, uint8_t grammar) WXK_NOEXCEPT;
+WXK_FUNCTION(void) wxk_TextCtrl_GetProofCheck(wxk_Window* control, uint8_t* spelling, uint8_t* grammar) WXK_NOEXCEPT;
+
 WXK_FUNCTION(void) wxk_StyledTextCtrl_CopyText(wxk_Window* control, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 WXK_FUNCTION(void) wxk_StyledTextCtrl_ChangeInsertion(wxk_Window* control, const char16_t* text, size_t textLength) WXK_NOEXCEPT;
 // The bytes of UTF-8 in the line's margin text, or its annotation.

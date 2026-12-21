@@ -1805,7 +1805,6 @@ static class WxKit.EventType
     static EventType<CommandEventArgs> SliderValueChanged { get; }
     static EventType<CommandEventArgs> TextChanged { get; }
     static EventType<CommandEventArgs> TextCtrlMaxLengthReached { get; }
-    static EventType<CommandEventArgs> TextCtrlUrlClicked { get; }
     static EventType<CommandEventArgs> TextEnter { get; }
     static EventType<CommandEventArgs> ToggleButtonToggled { get; }
     static EventType<CommandEventArgs> ToolBarToolClicked { get; }
@@ -1999,6 +1998,7 @@ static class WxKit.EventType
     static EventType<TaskBarIconEventArgs> TaskBarIconRightDoubleClick { get; }
     static EventType<TaskBarIconEventArgs> TaskBarIconRightDown { get; }
     static EventType<TaskBarIconEventArgs> TaskBarIconRightUp { get; }
+    static EventType<TextUrlEventArgs> TextCtrlUrl { get; }
     static EventType<TimerEventArgs> TimerTick { get; }
     static EventType<TreeEventArgs> GenericDirCtrlFileActivated { get; }
     static EventType<TreeEventArgs> GenericDirCtrlSelectionChanged { get; }
@@ -9065,6 +9065,7 @@ class WxKit.TextCtrl : Control
     TextCtrl(Window parent, string value = "", int id = -1, Point? position = null, Size? size = null, TextCtrlStyle style = TextCtrlStyle.None)
     TextCtrlHitTestResult HitTest(Point point, out int position)
     TextCtrlStyle Style { get; set; }
+    TextProofOptions? ProofCheck { get; set; }
     TextStyle DefaultStyle { get; }
     TextStyle? GetStyle(int position)
     bool AutoComplete(Func<string, IEnumerable<string>> complete)
@@ -9076,7 +9077,6 @@ class WxKit.TextCtrl : Control
     bool CanPaste { get; }
     bool CanRedo { get; }
     bool CanUndo { get; }
-    bool EnableProofCheck()
     bool GtkSetPangoMarkup(string text)
     bool IsEditable { get; set; }
     bool IsEmpty { get; }
@@ -9095,7 +9095,7 @@ class WxKit.TextCtrl : Control
     event EventHandler<CommandEventArgs>? MaxLengthReached
     event EventHandler<CommandEventArgs>? TextChanged
     event EventHandler<CommandEventArgs>? TextEnter
-    event EventHandler<CommandEventArgs>? UrlClicked
+    event EventHandler<TextUrlEventArgs>? UrlClicked
     int GetLineLength(int lineNumber)
     int InsertionPoint { get; set; }
     int LastPosition { get; }
@@ -9190,6 +9190,16 @@ enum WxKit.TextFileType : int
     Any = 0
     Plain = 1
     Rtf = 2
+sealed record WxKit.TextProofOptions : IEquatable<TextProofOptions>
+    TextProofOptions()
+    bool Equals(TextProofOptions? other)
+    bool GrammarCheck { get; init; }
+    bool SpellCheck { get; init; }
+    override bool Equals(object? obj)
+    override int GetHashCode()
+    override string ToString()
+    static bool op_Equality(TextProofOptions? left, TextProofOptions? right)
+    static bool op_Inequality(TextProofOptions? left, TextProofOptions? right)
 sealed record WxKit.TextStyle : IEquatable<TextStyle>
     Color? BackgroundColor { get; init; }
     Color? ForegroundColor { get; init; }
@@ -9229,6 +9239,11 @@ enum WxKit.TextUnderline : int
     None = 0
     Solid = 1
     Special = 3
+class WxKit.TextUrlEventArgs : CommandEventArgs
+    bool IsClick { get; }
+    int UrlEnd { get; }
+    int UrlStart { get; }
+    string Url { get; }
 class WxKit.TextValidator : Validator
     IReadOnlyList<string> Excludes { get; set; }
     IReadOnlyList<string> Includes { get; set; }

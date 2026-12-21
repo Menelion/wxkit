@@ -530,6 +530,22 @@ internal static unsafe partial class WxKitNative {
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial byte ManagedRendererGetStyle(WxkObject* renderer, WxkColor* foreground, WxkColor* background, byte* bold, byte* italic, byte* strikethrough);
 
+	[LibraryImport(Library, EntryPoint = "wxk_TextUrlEvent_IsClick")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial byte TextUrlEventIsClick(WxkEvent* @event);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TextUrlEvent_GetRange")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void TextUrlEventGetRange(WxkEvent* @event, int* start, int* end);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_SetProofCheck")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void TextCtrlSetProofCheck(WxkWindow* control, byte spelling, byte grammar);
+
+	[LibraryImport(Library, EntryPoint = "wxk_TextCtrl_GetProofCheck")]
+	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
+	public static partial void TextCtrlGetProofCheck(WxkWindow* control, byte* spelling, byte* grammar);
+
 	[LibraryImport(Library, EntryPoint = "wxk_StyledTextCtrl_CopyText")]
 	[UnmanagedCallConv(CallConvs = [typeof(CallConvCdecl)])]
 	public static partial void StyledTextCtrlCopyText(WxkWindow* control, char* text, nuint textLength);
