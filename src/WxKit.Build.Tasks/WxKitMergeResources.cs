@@ -8,6 +8,9 @@ using Microsoft.Build.Utilities;
 
 // The linker takes one set of Win32 resources, so the application's and WxKit's are merged, the application's winning.
 public sealed class WxKitMergeResources : Task {
+	// The name the application's icon is copied under, which sorts before every name wxWidgets gives its own icons.
+	internal const string FirstIconName = "AAAA";
+
 	[Required]
 	public string Assembly { get; set; } = string.Empty;
 
@@ -19,6 +22,7 @@ public sealed class WxKitMergeResources : Task {
 	public override bool Execute() {
 		try {
 			List<Resource> merged = ReadAssembly(File.ReadAllBytes(Assembly));
+			merged.AddRange(FirstIconCopies(merged));
 			HashSet<string> seen = new();
 			foreach (Resource resource in merged) seen.Add(resource.Key);
 			foreach (ITaskItem item in Resources) {
@@ -76,6 +80,29 @@ public sealed class WxKitMergeResources : Task {
 			}
 		}
 		return resources;
+	}
+
+	// Windows takes an executable's icon from its first icon group, named groups coming before numbered ones. wxWidgets'
+	// are named, WXICON_AAA first, and .NET numbers the application's own, ApplicationIcon's, so wxWidgets' would be
+	// the executable's icon. As wxWidgets advises for an application's .rc, the application's icon is given the name
+	// AAAA too, which sorts before them all. The copy is only the group, which lists the same images.
+	private static List<Resource> FirstIconCopies(List<Resource> application) {
+		const ushort groupIcon = 14;
+		List<Resource> copies = new();
+		Resource? first = null;
+		foreach (Resource resource in application) {
+			if (resource.Type.Name is not null || resource.Type.Id != groupIcon) continue;
+			// An application that names its icon chose which comes first itself.
+			if (resource.Name.Name is not null) return copies;
+			if (first is null || resource.Name.Id < first.Name.Id) first = resource;
+		}
+		if (first is null) return copies;
+		foreach (Resource resource in application) {
+			if (resource.Type.Name is null && resource.Type.Id == groupIcon && resource.Name.Name is null && resource.Name.Id == first.Name.Id) {
+				copies.Add(new Resource(resource.Type, new ResourceName(FirstIconName), resource.Language, resource.Flags, resource.Data));
+			}
+		}
+		return copies;
 	}
 
 	// Offsets are from the resource section's start; the top bit marks a subdirectory.
